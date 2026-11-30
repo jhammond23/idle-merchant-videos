@@ -9,6 +9,15 @@ Each folder holds:
 
 Builder: build every story folder here that has no `ready/<story-name>/` folder on the main branch yet. When a video is done, upload `<story-name>.mp4`, `<story-name>-cover.png` and `notes.json` to `ready/<story-name>/` on main. Claude checks and posts from there.
 
+## STYLE CHANGE Mon 11-30, 3:58 PM: sky-knight now uses CINEMA SAGA (not Bright Snap Cut)
+Jake switched Sky Knight to the new style 5. **Read `styles/cinema-saga/STYLE.md`.** It means:
+- detailed anime-style faces (Anime Shine set) on our blocky bodies;
+- cinematic light (rim light, haze, god rays, bloom, particles, shallow depth of field);
+- full animation, about 1 shot per second;
+- big white CENTRED captions with red key words;
+- day scenes about 110-135 brightness.
+`sky-knight/BUILD-PACKAGE.md` and `SHOT-IDEAS.md` are updated. Everything else (models, voice, Kling plan, deliverables) is unchanged.
+
 ## NEW Mon 11-30, 3:50 PM: sky-knight (FULL ANIMATION, for a NEW Codex chat on GPT-6.2 Astra Extra High)
 
 `sky-knight/` = "MY SWORD WAS TOO BIG FOR THE CHEST" (about 2 min). Jake approved the script, the voice and every model (stills in `sky-knight/approve/`). It's a new story-first style.

@@ -5,7 +5,7 @@
 **Approvals (Mon 11-30):**
 - Jake approved the script (11:54 AM). The voice is final at 121.7 s; never re-voice or re-time it.
 - Jake approved every model (3:40 PM): the gold chest, the weapons, the stone giants, the orb, the armor and wings of light, and the cast.
-- The style is **Bright Snap Cut with FULL ANIMATION** (2:56-3:08 PM).
+- The style is **CINEMA SAGA with FULL ANIMATION** (Jake switched to it at 3:55 PM, from Bright Snap Cut). Spec: `../styles/cinema-saga/STYLE.md`.
 - **Build the whole film**: Jake said no test clip first. **Best quality, no rush.**
 
 **Jake's bar:** "The script is great, so the visuals and animations have to be top tier." The film is about 2 minutes long, so it must hold attention all the way through.
@@ -14,10 +14,13 @@
 1. `SHOT-IDEAS.md`: the storytelling camera for every beat. Jake asked for unique, creative angles, perspectives and actions, so the camera supports the fast story. Fast beats get kinetic cameras (whip-pans, crash zooms, follow-cams, impact shakes); quiet beats get slow push-ins. You may improve on the ideas, but never fall back to flat repeated medium shots.
 2. `approve/*.jpg`: the 12 stills Jake approved. The models, cast, colours and light in the film must MATCH these.
 3. `ASSET-PACKAGE.md`: what each model is (chest states, weapons, giant poses, orb states, armor and wings).
-4. `../styles/bright-cut/STYLE.md` + `../styles/bright-cut/pack/`: the Bright Snap Cut look.
-   - Bright daylight; mean brightness 135-155.
-   - A new shot about every 1 s, with every shot drifting.
-   - Small white captions with one red key word.
+4. **`../styles/cinema-saga/STYLE.md` (THE STYLE, read it closely).**
+   - Fully animated, about 1 shot per second.
+   - DETAILED ANIME-STYLE FACES (Anime Shine set) on our blocky bodies.
+   - Cinematic light: rim light, haze, god rays, bloom, particles, shallow depth of field.
+   - Big white centred captions with red key words.
+   - Brightness: day scenes about 110-135; magic moments may dip to about 80-100.
+   - `../styles/bright-cut/` is NOT the style any more. You may still reuse its code helpers (cut_plan, camera functions).
 5. Code that builds the approved models and sets (Blender 5.x, bpy):
    - `models/src/sk_models.py` (all procedural; `filigree.py` + `models/tex/` give the chest scrollwork);
    - `src/sk_scene.py`, `src/sk_lib.py`, `src/sk_costumes.py` (the cast on Cast v2 `../cast-v2/cast_v2.py` with its faces), `src/stills.py` (how each approved still was staged), `src/grade_still.py`;
@@ -73,11 +76,11 @@ Nothing should be a frozen pose. Everything that's alive moves.
 
 ## Frame 0, title and finishing (Claude does these afterwards)
 - Frame 0 is the kneel clip. Do NOT burn in a title, rarity roll or tags; Claude adds the title band, THE ROLL rarity reveal, tags, bounce captions and the sponsor ending.
-- Do burn in the Bright Snap Cut captions on the captioned edition only.
+- Burn in the Cinema Saga captions (big, white, centred, red key words) on the captioned edition only.
 
 ## DELIVER to `ready/sky-knight/` on main
 - `sky-knight-notext.mp4`: picture only, no captions or text, with the full sound mix. 1080x1920, 30 fps, about 122.7 s (the voice plus 1 s held on the last shot).
-- `sky-knight-clean.mp4`: the same with the Bright Snap Cut captions.
+- `sky-knight-clean.mp4`: the same with the Cinema Saga captions.
 - `sky-knight-cover.png`: a frame-0 still with no text.
 - `notes.json`: the shot list with times, what the Kling clips replaced, and anything Jake should know.
 - Halfway, push a progress proof of the first ~30 s to `proofs/sky-knight/progress-30s.mp4` and say so in the chat. Don't stop and wait for an answer.
@@ -90,7 +93,7 @@ Nothing should be a frozen pose. Everything that's alive moves.
 - No paid services (Claude handles Kling).
 - Keep the PC's disk healthy.
 - Run your own checks before delivering:
-  - brightness 135-155;
+  - brightness as in the Cinema Saga spec;
   - average shot length about 1.0 s;
   - no blank, broken or frozen shots;
   - no faces cut off;

@@ -1,6 +1,6 @@
-# Sky Knight: animated Bright Snap Cut + storytelling camera (Jake 11-30, 3:08 PM)
+# Sky Knight: animated CINEMA SAGA + storytelling camera (Jake 11-30; style switched at 3:55 PM)
 
-**Style:** Bright Snap Cut (`/home/claude/styles/bright-cut/STYLE.md` + `pack/`): bright daylight, a new shot about every 1 s, small white captions with one coloured key word.
+**Style:** CINEMA SAGA (`styles/cinema-saga/STYLE.md`): fully animated, a new shot about every 0.8-1 s, detailed anime faces, cinematic light, big centred captions with red key words.
 
 **FULL ANIMATION** (Jake 2:56 PM): characters walk, gesture, react, mouths move on quotes and faces change; the world moves (clouds, banners, grass, water, dust, sparks, crowd).
 
