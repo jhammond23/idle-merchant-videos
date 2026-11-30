@@ -9,6 +9,12 @@ Each folder holds:
 
 Builder: build every story folder here that has no `ready/<story-name>/` folder on the main branch yet. When a video is done, upload `<story-name>.mp4`, `<story-name>-cover.png` and `notes.json` to `ready/<story-name>/` on main. Claude checks and posts from there.
 
+## KLING CLIPS Mon 11-30, 5:50 PM: sky-knight/kling/kneel.mp4 + blade.mp4 are here
+- These are made from the relit frames (main 7de7c14), 5.04 s, 1080x1920.
+- Use the kneel clip as the first ~2.5 s of the film and again at "And they knelt. To me."
+- Use the blade clip at "A blade of light shot out." Speed or trim the clips to fit the beats, and skip any frame that warps.
+- wings.mp4 comes after the wings frame is fixed: Remy's chest must read as glowing gold-white ARMOR of light, not bare skin.
+
 ## STYLE CHANGE Mon 11-30, 3:58 PM: sky-knight now uses CINEMA SAGA (not Bright Snap Cut)
 Jake switched Sky Knight to the new style 5. **Read `styles/cinema-saga/STYLE.md`.** It means:
 - detailed anime-style faces (Anime Shine set) on our blocky bodies;
