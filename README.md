@@ -9,6 +9,24 @@ Each folder holds:
 
 Builder: build every story folder here that has no `ready/<story-name>/` folder on the main branch yet. When a video is done, upload `<story-name>.mp4`, `<story-name>-cover.png` and `notes.json` to `ready/<story-name>/` on main. Claude checks and posts from there.
 
+## NEW Mon 11-30, 3:50 PM: sky-knight (FULL ANIMATION, for a NEW Codex chat on GPT-6.2 Astra Extra High)
+
+`sky-knight/` = "MY SWORD WAS TOO BIG FOR THE CHEST" (about 2 min). Jake approved the script, the voice and every model (stills in `sky-knight/approve/`). It's a new story-first style.
+
+**Build:**
+- Build the WHOLE film (no test clip first; best quality, no rush) in **Bright Snap Cut** (`styles/bright-cut/`) with **FULL character and world animation**.
+- Use creative storytelling camera angles (`sky-knight/SHOT-IDEAS.md`).
+- Use real CC0 sounds from `sfx-bank/`.
+- Render 3 Kling source frames early and push them to `proofs/sky-knight/kling/`; Claude makes the Kling clips.
+
+**Read `sky-knight/BUILD-PACKAGE.md` first.** The models and sets are procedural Blender code in `sky-knight/models/src/` and `sky-knight/src/`, plus `backlot/town_square/` and the newly added `backlot/sky_isles/`.
+
+**Deliver** `ready/sky-knight/`:
+- `sky-knight-notext.mp4`
+- `sky-knight-clean.mp4`
+- `sky-knight-cover.png`
+- `notes.json`
+
 ## NEW Sat 11-28, 1:45 AM: the BACKLOT (6 ready sets) in `backlot/`
 Claude's pre-lit sets, with CC0 photo-scan textures: Town Square, Bridge & River, Throne Hall, Castle Courtyard, Forest Edge, Harbor. Each `backlot/<set>/<set>.blend` opens as `<Set> DAY / GOLDEN / NIGHT` scenes with named cameras and marks (HERO, RIVAL, SIBLING, RULER, CROWD_1..8, GIANT, GUARD_..). **Read `backlot/BACKLOT.md` first.** When a build package names a place (the app's "Where it happens" picks), append `Backlot | <Set>` (or use `source/backlot_api.py`) and shoot in the picked light.
 - **Textures:** the .blends link the CC0 scans by relative path to a pack that is NOT in this repo (348 MB). Right after appending, call `backlot_api.use_texture_proxies()`: it points every scan at the 1K copies in `backlot/textures_1k/` (fine at 1080x1920). If you have the full pack locally, relink with `source/apply_cc0.py <pack>` instead. Pink surfaces = textures not found.

@@ -1,0 +1,3239 @@
+[
+ {
+  "id": "sk_abstract-movement-riser",
+  "file": "sk_abstract-movement-riser.mp3",
+  "title": "Abstract Movement Riser FX",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.91,
+  "loop": false
+ },
+ {
+  "id": "sk_accelerating-cinematic-riser",
+  "file": "sk_accelerating-cinematic-riser.mp3",
+  "title": "Accelerating Cinematic Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.96,
+  "loop": false
+ },
+ {
+  "id": "sk_achievement-sparkle",
+  "file": "sk_achievement-sparkle.mp3",
+  "title": "Achievement Sparkle",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.38,
+  "loop": false
+ },
+ {
+  "id": "sk_affirmative-decision-chime",
+  "file": "sk_affirmative-decision-chime.mp3",
+  "title": "Affirmative Decision Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.21,
+  "loop": false
+ },
+ {
+  "id": "sk_aggressive-braam",
+  "file": "sk_aggressive-braam.mp3",
+  "title": "Aggressive Braam Hit",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.14,
+  "loop": false
+ },
+ {
+  "id": "sk_air-whoosh",
+  "file": "sk_air-whoosh.mp3",
+  "title": "Air Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.74,
+  "loop": false
+ },
+ {
+  "id": "sk_airy-shimmer-riser",
+  "file": "sk_airy-shimmer-riser.mp3",
+  "title": "Airy Shimmer Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.11,
+  "loop": false
+ },
+ {
+  "id": "sk_airy-sweep",
+  "file": "sk_airy-sweep.mp3",
+  "title": "Airy Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.19,
+  "loop": false
+ },
+ {
+  "id": "sk_ascending-space-sweep",
+  "file": "sk_ascending-space-sweep.mp3",
+  "title": "Ascending Space Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.61,
+  "loop": false
+ },
+ {
+  "id": "sk_back-1",
+  "file": "sk_back-1.mp3",
+  "title": "Back 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.1,
+  "loop": false
+ },
+ {
+  "id": "sk_bah-dum-tss-sting",
+  "file": "sk_bah-dum-tss-sting.mp3",
+  "title": "Bah Dum Tss Sting",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.85,
+  "loop": false
+ },
+ {
+  "id": "sk_bamboo-swing-transition",
+  "file": "sk_bamboo-swing-transition.mp3",
+  "title": "Bamboo Swing Transition Effect",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.47,
+  "loop": false
+ },
+ {
+  "id": "sk_bamboo-swoosh-3",
+  "file": "sk_bamboo-swoosh-3.mp3",
+  "title": "Bamboo Swoosh 3",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.63,
+  "loop": false
+ },
+ {
+  "id": "sk_bell-chime-synth",
+  "file": "sk_bell-chime-synth.mp3",
+  "title": "Bell Chime Synth",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.71,
+  "loop": false
+ },
+ {
+  "id": "sk_big-sparkle-26",
+  "file": "sk_big-sparkle-26.mp3",
+  "title": "Big Sparkle 26",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.54,
+  "loop": false
+ },
+ {
+  "id": "sk_big-whoosh-swipe",
+  "file": "sk_big-whoosh-swipe.mp3",
+  "title": "Big Whoosh Swipe",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.0,
+  "loop": false
+ },
+ {
+  "id": "sk_book-page-flip",
+  "file": "sk_book-page-flip.mp3",
+  "title": "Book Page Flip 3",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.1,
+  "loop": false
+ },
+ {
+  "id": "sk_brass-fanfare-stinger",
+  "file": "sk_brass-fanfare-stinger.mp3",
+  "title": "Brass Fanfare Stinger",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.98,
+  "loop": false
+ },
+ {
+  "id": "sk_breath-whoosh",
+  "file": "sk_breath-whoosh.mp3",
+  "title": "Breath Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.2,
+  "loop": false
+ },
+ {
+  "id": "sk_bright-bell-chime",
+  "file": "sk_bright-bell-chime.mp3",
+  "title": "Bright Bell Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.36,
+  "loop": false
+ },
+ {
+  "id": "sk_bright-bell-synth-notification",
+  "file": "sk_bright-bell-synth-notification.mp3",
+  "title": "Bright Bell Synth Notification",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.81,
+  "loop": false
+ },
+ {
+  "id": "sk_bright-cloth-swish",
+  "file": "sk_bright-cloth-swish.mp3",
+  "title": "Bright Cloth Swish",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.18,
+  "loop": false
+ },
+ {
+  "id": "sk_bright-notification-chime",
+  "file": "sk_bright-notification-chime.mp3",
+  "title": "Bright Notification Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.5,
+  "loop": false
+ },
+ {
+  "id": "sk_bright-ui-hover",
+  "file": "sk_bright-ui-hover.mp3",
+  "title": "Bright UI Hover",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.18,
+  "loop": false
+ },
+ {
+  "id": "sk_bubble-1-2",
+  "file": "sk_bubble-1-2.mp3",
+  "title": "Bubble 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.58,
+  "loop": false
+ },
+ {
+  "id": "sk_bubble-1",
+  "file": "sk_bubble-1.mp3",
+  "title": "Bubble 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.42,
+  "loop": false
+ },
+ {
+  "id": "sk_bubble-pop-ui-tap",
+  "file": "sk_bubble-pop-ui-tap.mp3",
+  "title": "Bubble Pop UI Tap",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.29,
+  "loop": false
+ },
+ {
+  "id": "sk_buzzer",
+  "file": "sk_buzzer.mp3",
+  "title": "Buzzer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.96,
+  "loop": false
+ },
+ {
+  "id": "sk_camera-flash-clicks",
+  "file": "sk_camera-flash-clicks.mp3",
+  "title": "Camera Flash Clicks",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.54,
+  "loop": false
+ },
+ {
+  "id": "sk_camera-shutter-click",
+  "file": "sk_camera-shutter-click.mp3",
+  "title": "Camera Shutter Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.3,
+  "loop": false
+ },
+ {
+  "id": "sk_camera-shutter-flash",
+  "file": "sk_camera-shutter-flash.mp3",
+  "title": "Camera Shutter and Flash",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.95,
+  "loop": false
+ },
+ {
+  "id": "sk_camera-shutter-snap",
+  "file": "sk_camera-shutter-snap.mp3",
+  "title": "Camera Shutter Snap",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.31,
+  "loop": false
+ },
+ {
+  "id": "sk_cartoon-balloon-pop",
+  "file": "sk_cartoon-balloon-pop.mp3",
+  "title": "Cartoon Balloon Pop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.1,
+  "loop": false
+ },
+ {
+  "id": "sk_cartoon-pop-up-appearance",
+  "file": "sk_cartoon-pop-up-appearance.mp3",
+  "title": "Cartoon Pop-Up Appearance",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.5,
+  "loop": false
+ },
+ {
+  "id": "sk_cartoon-pop",
+  "file": "sk_cartoon-pop.mp3",
+  "title": "Cartoon Pop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.13,
+  "loop": false
+ },
+ {
+  "id": "sk_cartoon-ui-cancel",
+  "file": "sk_cartoon-ui-cancel.mp3",
+  "title": "Cartoon UI Cancel",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.18,
+  "loop": false
+ },
+ {
+  "id": "sk_cartoon-wink-sparkle",
+  "file": "sk_cartoon-wink-sparkle.mp3",
+  "title": "Cartoon Wink Magic Sparkle",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.91,
+  "loop": false
+ },
+ {
+  "id": "sk_cash-register-closing",
+  "file": "sk_cash-register-closing.mp3",
+  "title": "Cash Register Closing",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.93,
+  "loop": false
+ },
+ {
+  "id": "sk_champagne-cork-pop",
+  "file": "sk_champagne-cork-pop.mp3",
+  "title": "Champagne Cork Pop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.57,
+  "loop": false
+ },
+ {
+  "id": "sk_chime-notification",
+  "file": "sk_chime-notification.mp3",
+  "title": "Chime Notification",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.37,
+  "loop": false
+ },
+ {
+  "id": "sk_cinematic-braam",
+  "file": "sk_cinematic-braam.mp3",
+  "title": "Fast Cinematic Braam Hit",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.35,
+  "loop": false
+ },
+ {
+  "id": "sk_cinematic-crash-riser",
+  "file": "sk_cinematic-crash-riser.mp3",
+  "title": "Cinematic Crash Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.34,
+  "loop": false
+ },
+ {
+  "id": "sk_cinematic-dramatic-film-riser",
+  "file": "sk_cinematic-dramatic-film-riser.mp3",
+  "title": "Cinematic Dramatic Film Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.14,
+  "loop": false
+ },
+ {
+  "id": "sk_cinematic-strings-riser",
+  "file": "sk_cinematic-strings-riser.mp3",
+  "title": "Cinematic Strings Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.56,
+  "loop": false
+ },
+ {
+  "id": "sk_cinematic-sub-drop",
+  "file": "sk_cinematic-sub-drop.mp3",
+  "title": "Cinematic Sub Drop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 6.03,
+  "loop": false
+ },
+ {
+  "id": "sk_cinematic-tension-riser",
+  "file": "sk_cinematic-tension-riser.mp3",
+  "title": "Cinematic Tension Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.51,
+  "loop": false
+ },
+ {
+  "id": "sk_classic-bleep-error-sound",
+  "file": "sk_classic-bleep-error-sound.mp3",
+  "title": "Classic Bleep/Error Sound",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.04,
+  "loop": false
+ },
+ {
+  "id": "sk_clean-digital-error",
+  "file": "sk_clean-digital-error.mp3",
+  "title": "Clean Digital Error",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.47,
+  "loop": false
+ },
+ {
+  "id": "sk_clean-mouth-pop",
+  "file": "sk_clean-mouth-pop.mp3",
+  "title": "Clean Mouth Pop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.52,
+  "loop": false
+ },
+ {
+  "id": "sk_clicky-keyboard-click",
+  "file": "sk_clicky-keyboard-click.mp3",
+  "title": "Clicky Keyboard Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "sk_close-1",
+  "file": "sk_close-1.mp3",
+  "title": "Close 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.18,
+  "loop": false
+ },
+ {
+  "id": "sk_close-2",
+  "file": "sk_close-2.mp3",
+  "title": "Close 2",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.37,
+  "loop": false
+ },
+ {
+  "id": "sk_compressed-air-whoosh",
+  "file": "sk_compressed-air-whoosh.mp3",
+  "title": "Compressed Air Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.55,
+  "loop": false
+ },
+ {
+  "id": "sk_computer-error-beep",
+  "file": "sk_computer-error-beep.mp3",
+  "title": "Computer Error Beep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "sk_computer-keyboard-click",
+  "file": "sk_computer-keyboard-click.mp3",
+  "title": "Computer Keyboard Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "sk_confirm-ui-beep",
+  "file": "sk_confirm-ui-beep.mp3",
+  "title": "Confirm UI Beep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.29,
+  "loop": false
+ },
+ {
+  "id": "sk_confirm-ui-chime",
+  "file": "sk_confirm-ui-chime.mp3",
+  "title": "Confirm UI Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.57,
+  "loop": false
+ },
+ {
+  "id": "sk_confirmation-1",
+  "file": "sk_confirmation-1.mp3",
+  "title": "Confirmation 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "sk_countdown-beeper",
+  "file": "sk_countdown-beeper.mp3",
+  "title": "Countdown Beeper",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.36,
+  "loop": false
+ },
+ {
+  "id": "sk_cover-paper-tear-1",
+  "file": "sk_cover-paper-tear-1.mp3",
+  "title": "Cover Paper Tear 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.12,
+  "loop": false
+ },
+ {
+  "id": "sk_crisp-block-click",
+  "file": "sk_crisp-block-click.mp3",
+  "title": "Crisp Block Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.81,
+  "loop": false
+ },
+ {
+  "id": "sk_crisp-mouth-pop",
+  "file": "sk_crisp-mouth-pop.mp3",
+  "title": "Crisp Mouth Pop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.08,
+  "loop": false
+ },
+ {
+  "id": "sk_crowd-clapping",
+  "file": "sk_crowd-clapping.mp3",
+  "title": "Crowd Clapping Crisp",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.73,
+  "loop": false
+ },
+ {
+  "id": "sk_crystal-shimmer",
+  "file": "sk_crystal-shimmer.mp3",
+  "title": "Crystal Shimmer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.37,
+  "loop": false
+ },
+ {
+  "id": "sk_crystalline-shimmer-sting",
+  "file": "sk_crystalline-shimmer-sting.mp3",
+  "title": "Crystalline Shimmer Sting",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.57,
+  "loop": false
+ },
+ {
+  "id": "sk_cute-pop-up-zip",
+  "file": "sk_cute-pop-up-zip.mp3",
+  "title": "Cute Pop-Up Zip",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.71,
+  "loop": false
+ },
+ {
+  "id": "sk_cute-ui-confirm",
+  "file": "sk_cute-ui-confirm.mp3",
+  "title": "Cute UI Confirm",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.55,
+  "loop": false
+ },
+ {
+  "id": "sk_cymbal-reverse-riser",
+  "file": "sk_cymbal-reverse-riser.mp3",
+  "title": "Cymbal Reverse Riser FX",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.95,
+  "loop": false
+ },
+ {
+  "id": "sk_cymbal-scrape",
+  "file": "sk_cymbal-scrape.mp3",
+  "title": "Cymbal Scrape",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.82,
+  "loop": false
+ },
+ {
+  "id": "sk_deep-bass-thump",
+  "file": "sk_deep-bass-thump.mp3",
+  "title": "Deep Bass Thump",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.31,
+  "loop": false
+ },
+ {
+  "id": "sk_deep-sub-drop",
+  "file": "sk_deep-sub-drop.mp3",
+  "title": "Deep Sub Drop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.04,
+  "loop": false
+ },
+ {
+  "id": "sk_digital-click",
+  "file": "sk_digital-click.mp3",
+  "title": "Digital Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "sk_digital-glitch-hit",
+  "file": "sk_digital-glitch-hit.mp3",
+  "title": "Digital Glitch Hit",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.6,
+  "loop": false
+ },
+ {
+  "id": "sk_digital-glitch-transition",
+  "file": "sk_digital-glitch-transition.mp3",
+  "title": "Glitchy Digital Transition",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.39,
+  "loop": false
+ },
+ {
+  "id": "sk_digital-textured-riser",
+  "file": "sk_digital-textured-riser.mp3",
+  "title": "Digital Textured Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.57,
+  "loop": false
+ },
+ {
+  "id": "sk_digital-zap",
+  "file": "sk_digital-zap.mp3",
+  "title": "Digital Zap",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.21,
+  "loop": false
+ },
+ {
+  "id": "sk_distant-bass-boom",
+  "file": "sk_distant-bass-boom.mp3",
+  "title": "Distant Bass Boom",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.8,
+  "loop": false
+ },
+ {
+  "id": "sk_distant-star-sparkle",
+  "file": "sk_distant-star-sparkle.mp3",
+  "title": "Distant Star Sparkle",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.66,
+  "loop": false
+ },
+ {
+  "id": "sk_drop-1",
+  "file": "sk_drop-1.mp3",
+  "title": "Drop 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.16,
+  "loop": false
+ },
+ {
+  "id": "sk_drop-2",
+  "file": "sk_drop-2.mp3",
+  "title": "Drop 2",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.24,
+  "loop": false
+ },
+ {
+  "id": "sk_dslr-camera-shots",
+  "file": "sk_dslr-camera-shots.mp3",
+  "title": "DSLR Camera Shots",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.46,
+  "loop": false
+ },
+ {
+  "id": "sk_dubbed-sub-drop",
+  "file": "sk_dubbed-sub-drop.mp3",
+  "title": "Dubbed Sub Drop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.46,
+  "loop": false
+ },
+ {
+  "id": "sk_dubstep-drum-roll",
+  "file": "sk_dubstep-drum-roll.mp3",
+  "title": "Dubstep Drum Roll",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.75,
+  "loop": false
+ },
+ {
+  "id": "sk_echoed-pitch-bend-sweep",
+  "file": "sk_echoed-pitch-bend-sweep.mp3",
+  "title": "Echoed Pitch Bend Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.94,
+  "loop": false
+ },
+ {
+  "id": "sk_epic-descending-riser",
+  "file": "sk_epic-descending-riser.mp3",
+  "title": "Epic Descending Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.84,
+  "loop": false
+ },
+ {
+  "id": "sk_error-1",
+  "file": "sk_error-1.mp3",
+  "title": "Error 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.21,
+  "loop": false
+ },
+ {
+  "id": "sk_error-5",
+  "file": "sk_error-5.mp3",
+  "title": "Error 5",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.24,
+  "loop": false
+ },
+ {
+  "id": "sk_error-beep",
+  "file": "sk_error-beep.mp3",
+  "title": "Error Beep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.47,
+  "loop": false
+ },
+ {
+  "id": "sk_error-notification-tone",
+  "file": "sk_error-notification-tone.mp3",
+  "title": "Error Notification Tone",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.37,
+  "loop": false
+ },
+ {
+  "id": "sk_error-wrong-action",
+  "file": "sk_error-wrong-action.mp3",
+  "title": "Error Wrong Action",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.44,
+  "loop": false
+ },
+ {
+  "id": "sk_explosive-impact-whoosh",
+  "file": "sk_explosive-impact-whoosh.mp3",
+  "title": "Explosive Impact Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.53,
+  "loop": false
+ },
+ {
+  "id": "sk_fail-party-horn-wah-wah",
+  "file": "sk_fail-party-horn-wah-wah.mp3",
+  "title": "Fail Party Horn Wah-Wah",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.0,
+  "loop": false
+ },
+ {
+  "id": "sk_fairy-dust-shimmer",
+  "file": "sk_fairy-dust-shimmer.mp3",
+  "title": "Fairy Dust Shimmer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.43,
+  "loop": false
+ },
+ {
+  "id": "sk_fantasy-ui-chime",
+  "file": "sk_fantasy-ui-chime.mp3",
+  "title": "Fantasy UI Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.38,
+  "loop": false
+ },
+ {
+  "id": "sk_fast-ascend-riser",
+  "file": "sk_fast-ascend-riser.mp3",
+  "title": "Fast Ascend Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.5,
+  "loop": false
+ },
+ {
+  "id": "sk_fast-cloth-swish",
+  "file": "sk_fast-cloth-swish.mp3",
+  "title": "Fast Cloth Swish",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.29,
+  "loop": false
+ },
+ {
+  "id": "sk_fast-cloth-whoosh",
+  "file": "sk_fast-cloth-whoosh.mp3",
+  "title": "Fast Cloth Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.55,
+  "loop": false
+ },
+ {
+  "id": "sk_fast-metal-whoosh",
+  "file": "sk_fast-metal-whoosh.mp3",
+  "title": "Fast Metal Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "sk_filtered-sci-fi-riser",
+  "file": "sk_filtered-sci-fi-riser.mp3",
+  "title": "Filtered Sci-Fi Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.36,
+  "loop": false
+ },
+ {
+  "id": "sk_filtered-sweep-in-c",
+  "file": "sk_filtered-sweep-in-c.mp3",
+  "title": "Filtered Sweep in C",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.05,
+  "loop": false
+ },
+ {
+  "id": "sk_filtering-build-riser",
+  "file": "sk_filtering-build-riser.mp3",
+  "title": "Filtering Build Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 6.97,
+  "loop": false
+ },
+ {
+  "id": "sk_finger-snap",
+  "file": "sk_finger-snap.mp3",
+  "title": "Clean Finger Snap",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.37,
+  "loop": false
+ },
+ {
+  "id": "sk_funky-morph-swoosh",
+  "file": "sk_funky-morph-swoosh.mp3",
+  "title": "Funky Morph Swoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.32,
+  "loop": false
+ },
+ {
+  "id": "sk_game-show-buzzer",
+  "file": "sk_game-show-buzzer.mp3",
+  "title": "Game Show Buzzer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.49,
+  "loop": false
+ },
+ {
+  "id": "sk_gated-noise-riser",
+  "file": "sk_gated-noise-riser.mp3",
+  "title": "Gated Noise Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.83,
+  "loop": false
+ },
+ {
+  "id": "sk_glass-3",
+  "file": "sk_glass-3.mp3",
+  "title": "Glass 3",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.16,
+  "loop": false
+ },
+ {
+  "id": "sk_glass-ding",
+  "file": "sk_glass-ding.mp3",
+  "title": "Glass Ding",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.6,
+  "loop": false
+ },
+ {
+  "id": "sk_glassy-reverse-sweep",
+  "file": "sk_glassy-reverse-sweep.mp3",
+  "title": "Glassy Reverse Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.55,
+  "loop": false
+ },
+ {
+  "id": "sk_glassy-shimmer",
+  "file": "sk_glassy-shimmer.mp3",
+  "title": "Glassy Shimmer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.67,
+  "loop": false
+ },
+ {
+  "id": "sk_glassy-tension-riser",
+  "file": "sk_glassy-tension-riser.mp3",
+  "title": "Glassy Tension Riser in D",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.69,
+  "loop": false
+ },
+ {
+  "id": "sk_glitch-transition-fx",
+  "file": "sk_glitch-transition-fx.mp3",
+  "title": "Glitch Transition FX",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.55,
+  "loop": false
+ },
+ {
+  "id": "sk_glitchy-beepy-digital-static",
+  "file": "sk_glitchy-beepy-digital-static.mp3",
+  "title": "Glitchy Beepy Digital Static",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.93,
+  "loop": false
+ },
+ {
+  "id": "sk_glitchy-digital-hit",
+  "file": "sk_glitchy-digital-hit.mp3",
+  "title": "Glitchy Digital Hit",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.96,
+  "loop": false
+ },
+ {
+  "id": "sk_glitchy-impact",
+  "file": "sk_glitchy-impact.mp3",
+  "title": "Glitchy Impact",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.84,
+  "loop": false
+ },
+ {
+  "id": "sk_glitchy-robotic-whoosh",
+  "file": "sk_glitchy-robotic-whoosh.mp3",
+  "title": "Glitchy Robotic Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.97,
+  "loop": false
+ },
+ {
+  "id": "sk_glitchy-sci-fi-sweep",
+  "file": "sk_glitchy-sci-fi-sweep.mp3",
+  "title": "Glitchy Sci-Fi Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 6.74,
+  "loop": false
+ },
+ {
+  "id": "sk_glitchy-synth-hit",
+  "file": "sk_glitchy-synth-hit.mp3",
+  "title": "Glitchy Synth Hit",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.39,
+  "loop": false
+ },
+ {
+  "id": "sk_glockenspiel-chime",
+  "file": "sk_glockenspiel-chime.mp3",
+  "title": "Glockenspiel Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.46,
+  "loop": false
+ },
+ {
+  "id": "sk_glockenspiel-success-chime",
+  "file": "sk_glockenspiel-success-chime.mp3",
+  "title": "Glockenspiel Success Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.46,
+  "loop": false
+ },
+ {
+  "id": "sk_grimy-radio-static-texture",
+  "file": "sk_grimy-radio-static-texture.mp3",
+  "title": "Grimy Radio Static Texture",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.8,
+  "loop": false
+ },
+ {
+  "id": "sk_high-cello-bow-swoosh",
+  "file": "sk_high-cello-bow-swoosh.mp3",
+  "title": "High Cello Bow Swoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.31,
+  "loop": false
+ },
+ {
+  "id": "sk_high-chime-notification",
+  "file": "sk_high-chime-notification.mp3",
+  "title": "High Chime Notification",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.37,
+  "loop": false
+ },
+ {
+  "id": "sk_high-whoosh-transition",
+  "file": "sk_high-whoosh-transition.mp3",
+  "title": "High Whoosh Transition",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.67,
+  "loop": false
+ },
+ {
+  "id": "sk_hit-4",
+  "file": "sk_hit-4.mp3",
+  "title": "Hit 4",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.22,
+  "loop": false
+ },
+ {
+  "id": "sk_horn-fail-wah-wah-low",
+  "file": "sk_horn-fail-wah-wah-low.mp3",
+  "title": "Horn Fail Wah-Wah Low",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.94,
+  "loop": false
+ },
+ {
+  "id": "sk_incorrect-buzzer",
+  "file": "sk_incorrect-buzzer.mp3",
+  "title": "Incorrect Buzzer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.63,
+  "loop": false
+ },
+ {
+  "id": "sk_level-complete-stinger",
+  "file": "sk_level-complete-stinger.mp3",
+  "title": "Level Complete Victory Stinger",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.53,
+  "loop": false
+ },
+ {
+  "id": "sk_level-up-success-fanfare",
+  "file": "sk_level-up-success-fanfare.mp3",
+  "title": "Level Up Success Fanfare",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.47,
+  "loop": false
+ },
+ {
+  "id": "sk_light-rope-whoosh",
+  "file": "sk_light-rope-whoosh.mp3",
+  "title": "Light Rope Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.41,
+  "loop": false
+ },
+ {
+  "id": "sk_light-switch-click-off",
+  "file": "sk_light-switch-click-off.mp3",
+  "title": "Light Switch Click Off",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.18,
+  "loop": false
+ },
+ {
+  "id": "sk_light-switch-click",
+  "file": "sk_light-switch-click.mp3",
+  "title": "Light Switch Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.22,
+  "loop": false
+ },
+ {
+  "id": "sk_lip-pop",
+  "file": "sk_lip-pop.mp3",
+  "title": "Lip Pop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 6.7,
+  "loop": false
+ },
+ {
+  "id": "sk_lofi-reverse-riser",
+  "file": "sk_lofi-reverse-riser.mp3",
+  "title": "Lo-Fi Reverse Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.35,
+  "loop": false
+ },
+ {
+  "id": "sk_long-crash-cymbal",
+  "file": "sk_long-crash-cymbal.mp3",
+  "title": "Long Crash Cymbal",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.1,
+  "loop": false
+ },
+ {
+  "id": "sk_low-bubble-pop",
+  "file": "sk_low-bubble-pop.mp3",
+  "title": "Low Bubble Pop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.22,
+  "loop": false
+ },
+ {
+  "id": "sk_low-reversed-crash",
+  "file": "sk_low-reversed-crash.mp3",
+  "title": "Low Reversed Crash Cymbal",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.56,
+  "loop": false
+ },
+ {
+  "id": "sk_magic-potion-cork-pop",
+  "file": "sk_magic-potion-cork-pop.mp3",
+  "title": "Magic Potion Cork Pop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.18,
+  "loop": false
+ },
+ {
+  "id": "sk_magic-shimmer-burst",
+  "file": "sk_magic-shimmer-burst.mp3",
+  "title": "Magic Shimmer Burst",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.65,
+  "loop": false
+ },
+ {
+  "id": "sk_magical-appearance-poof",
+  "file": "sk_magical-appearance-poof.mp3",
+  "title": "Magical Appearance Poof",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.87,
+  "loop": false
+ },
+ {
+  "id": "sk_magical-sparkle-shimmer",
+  "file": "sk_magical-sparkle-shimmer.mp3",
+  "title": "Magical Sparkle Shimmer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.54,
+  "loop": false
+ },
+ {
+  "id": "sk_maximize-1",
+  "file": "sk_maximize-1.mp3",
+  "title": "Maximize 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.29,
+  "loop": false
+ },
+ {
+  "id": "sk_mechanical-glitch-stutter",
+  "file": "sk_mechanical-glitch-stutter.mp3",
+  "title": "Mechanical Glitch Stutter",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.07,
+  "loop": false
+ },
+ {
+  "id": "sk_mechanical-keyboard-click",
+  "file": "sk_mechanical-keyboard-click.mp3",
+  "title": "Mechanical Keyboard Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "sk_mechanical-keyboard-keystroke",
+  "file": "sk_mechanical-keyboard-keystroke.mp3",
+  "title": "Mechanical Keyboard Keystroke",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.44,
+  "loop": false
+ },
+ {
+  "id": "sk_melodic-shimmer-sting",
+  "file": "sk_melodic-shimmer-sting.mp3",
+  "title": "Melodic Shimmer Sting",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.28,
+  "loop": false
+ },
+ {
+  "id": "sk_menu-selection-click",
+  "file": "sk_menu-selection-click.mp3",
+  "title": "Menu Selection Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.13,
+  "loop": false
+ },
+ {
+  "id": "sk_metal-hammer-hit-1",
+  "file": "sk_metal-hammer-hit-1.mp3",
+  "title": "Metal Hammer Hit 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.18,
+  "loop": false
+ },
+ {
+  "id": "sk_metal-skimmer-whoosh",
+  "file": "sk_metal-skimmer-whoosh.mp3",
+  "title": "Metal Skimmer Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.86,
+  "loop": false
+ },
+ {
+  "id": "sk_metallic-grate-hit",
+  "file": "sk_metallic-grate-hit.mp3",
+  "title": "Metallic Grate Hit",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.29,
+  "loop": false
+ },
+ {
+  "id": "sk_metallic-riser-hit",
+  "file": "sk_metallic-riser-hit.mp3",
+  "title": "Metallic Riser Hit",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.46,
+  "loop": false
+ },
+ {
+  "id": "sk_microwave-ding",
+  "file": "sk_microwave-ding.mp3",
+  "title": "Microwave Ding",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.85,
+  "loop": false
+ },
+ {
+  "id": "sk_minimalist-sci-fi-ui-error",
+  "file": "sk_minimalist-sci-fi-ui-error.mp3",
+  "title": "Minimalist Sci-Fi UI Error",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.18,
+  "loop": false
+ },
+ {
+  "id": "sk_minimize-1",
+  "file": "sk_minimize-1.mp3",
+  "title": "Minimize 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.29,
+  "loop": false
+ },
+ {
+  "id": "sk_modern-ui-hover",
+  "file": "sk_modern-ui-hover.mp3",
+  "title": "Modern UI Hover",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.16,
+  "loop": false
+ },
+ {
+  "id": "sk_money-bag-jingle",
+  "file": "sk_money-bag-jingle.mp3",
+  "title": "Money Bag Jingle",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.52,
+  "loop": false
+ },
+ {
+  "id": "sk_mouse-button-click",
+  "file": "sk_mouse-button-click.mp3",
+  "title": "Mouse Button Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "sk_mouse-click-crisp",
+  "file": "sk_mouse-click-crisp.mp3",
+  "title": "Mouse Click Crisp",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "sk_mouse-click",
+  "file": "sk_mouse-click.mp3",
+  "title": "Mouse Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.1,
+  "loop": false
+ },
+ {
+  "id": "sk_mouse-release",
+  "file": "sk_mouse-release.mp3",
+  "title": "Mouse Release",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.1,
+  "loop": false
+ },
+ {
+  "id": "sk_mouth-bubble-pop-2",
+  "file": "sk_mouth-bubble-pop-2.mp3",
+  "title": "Mouth Bubble Pop 2",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.17,
+  "loop": false
+ },
+ {
+  "id": "sk_mouth-swoosh-sweep",
+  "file": "sk_mouth-swoosh-sweep.mp3",
+  "title": "Mouth Swoosh Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.75,
+  "loop": false
+ },
+ {
+  "id": "sk_muffled-sub-drop",
+  "file": "sk_muffled-sub-drop.mp3",
+  "title": "Muffled Sub Drop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.64,
+  "loop": false
+ },
+ {
+  "id": "sk_noise-fade-riser",
+  "file": "sk_noise-fade-riser.mp3",
+  "title": "Noise Fade Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.03,
+  "loop": false
+ },
+ {
+  "id": "sk_noise-riser-sound-fx",
+  "file": "sk_noise-riser-sound-fx.mp3",
+  "title": "Noise Riser Sound Fx",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.8,
+  "loop": false
+ },
+ {
+  "id": "sk_olympus-camera-shutter-click",
+  "file": "sk_olympus-camera-shutter-click.mp3",
+  "title": "Olympus Camera Shutter Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.23,
+  "loop": false
+ },
+ {
+  "id": "sk_open-1",
+  "file": "sk_open-1.mp3",
+  "title": "Open 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.18,
+  "loop": false
+ },
+ {
+  "id": "sk_open-2",
+  "file": "sk_open-2.mp3",
+  "title": "Open 2",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.37,
+  "loop": false
+ },
+ {
+  "id": "sk_orchestral-tension-riser",
+  "file": "sk_orchestral-tension-riser.mp3",
+  "title": "Orchestral Tension Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.09,
+  "loop": false
+ },
+ {
+  "id": "sk_organic-noise-riser",
+  "file": "sk_organic-noise-riser.mp3",
+  "title": "Organic Noise Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.79,
+  "loop": false
+ },
+ {
+  "id": "sk_paper-3",
+  "file": "sk_paper-3.mp3",
+  "title": "Paper 3",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.58,
+  "loop": false
+ },
+ {
+  "id": "sk_paper-crumple",
+  "file": "sk_paper-crumple.mp3",
+  "title": "Paper Crumple",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.27,
+  "loop": false
+ },
+ {
+  "id": "sk_paper-rip",
+  "file": "sk_paper-rip.mp3",
+  "title": "Paper Rip",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.47,
+  "loop": false
+ },
+ {
+  "id": "sk_paper-tear-8",
+  "file": "sk_paper-tear-8.mp3",
+  "title": "Paper Tear 8",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.5,
+  "loop": false
+ },
+ {
+  "id": "sk_party-popper-pop-with-air-rush",
+  "file": "sk_party-popper-pop-with-air-rush.mp3",
+  "title": "Party Popper Pop With Air Rush",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.65,
+  "loop": false
+ },
+ {
+  "id": "sk_phone-notification-chime",
+  "file": "sk_phone-notification-chime.mp3",
+  "title": "Phone Notification Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.25,
+  "loop": false
+ },
+ {
+  "id": "sk_pizzicato-jingle-6",
+  "file": "sk_pizzicato-jingle-6.mp3",
+  "title": "Pizzicato Jingle 6",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.57,
+  "loop": false
+ },
+ {
+  "id": "sk_plastic-ruler-swoosh",
+  "file": "sk_plastic-ruler-swoosh.mp3",
+  "title": "Plastic Ruler Swoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.24,
+  "loop": false
+ },
+ {
+  "id": "sk_plastic-swipe-whoosh",
+  "file": "sk_plastic-swipe-whoosh.mp3",
+  "title": "Plastic Swipe Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.55,
+  "loop": false
+ },
+ {
+  "id": "sk_plop-2",
+  "file": "sk_plop-2.mp3",
+  "title": "Plop 2",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.24,
+  "loop": false
+ },
+ {
+  "id": "sk_pop-lip-cork",
+  "file": "sk_pop-lip-cork.mp3",
+  "title": "Pop Lip Cork",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "sk_pop-up-notification-chime",
+  "file": "sk_pop-up-notification-chime.mp3",
+  "title": "Pop-Up Notification Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.47,
+  "loop": false
+ },
+ {
+  "id": "sk_popping-squeak",
+  "file": "sk_popping-squeak.mp3",
+  "title": "Popping Squeak",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.7,
+  "loop": false
+ },
+ {
+  "id": "sk_power-down-sweep",
+  "file": "sk_power-down-sweep.mp3",
+  "title": "Descending Power Down Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.52,
+  "loop": false
+ },
+ {
+  "id": "sk_power-up-apply-chime",
+  "file": "sk_power-up-apply-chime.mp3",
+  "title": "Power-Up Apply Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.15,
+  "loop": false
+ },
+ {
+  "id": "sk_punch-swish",
+  "file": "sk_punch-swish.mp3",
+  "title": "Crisp Punch Swish",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.31,
+  "loop": false
+ },
+ {
+  "id": "sk_question-1",
+  "file": "sk_question-1.mp3",
+  "title": "Question 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.52,
+  "loop": false
+ },
+ {
+  "id": "sk_quick-air-whoosh",
+  "file": "sk_quick-air-whoosh.mp3",
+  "title": "Quick Air Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.36,
+  "loop": false
+ },
+ {
+  "id": "sk_quick-finger-snap",
+  "file": "sk_quick-finger-snap.mp3",
+  "title": "Quick Finger Snap",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.16,
+  "loop": false
+ },
+ {
+  "id": "sk_quick-wrong-buzzer",
+  "file": "sk_quick-wrong-buzzer.mp3",
+  "title": "Quick Wrong Buzzer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.52,
+  "loop": false
+ },
+ {
+  "id": "sk_radio-static-transition",
+  "file": "sk_radio-static-transition.mp3",
+  "title": "Radio Static Transition",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.81,
+  "loop": false
+ },
+ {
+  "id": "sk_record-rewind-whoosh",
+  "file": "sk_record-rewind-whoosh.mp3",
+  "title": "Record Rewind Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.46,
+  "loop": false
+ },
+ {
+  "id": "sk_retro-menu-click",
+  "file": "sk_retro-menu-click.mp3",
+  "title": "Retro Menu Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.31,
+  "loop": false
+ },
+ {
+  "id": "sk_reverberant-synth-bell",
+  "file": "sk_reverberant-synth-bell.mp3",
+  "title": "Reverberant Synth Bell",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 6.9,
+  "loop": false
+ },
+ {
+  "id": "sk_reverse-bell-sweep",
+  "file": "sk_reverse-bell-sweep.mp3",
+  "title": "Bright Reverse Bell Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.82,
+  "loop": false
+ },
+ {
+  "id": "sk_reverse-cymbal-crash",
+  "file": "sk_reverse-cymbal-crash.mp3",
+  "title": "Reverse Cymbal Crash",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.11,
+  "loop": false
+ },
+ {
+  "id": "sk_reverse-impact-riser",
+  "file": "sk_reverse-impact-riser.mp3",
+  "title": "High Reverse Impact Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.96,
+  "loop": false
+ },
+ {
+  "id": "sk_reverse-mallet-riser",
+  "file": "sk_reverse-mallet-riser.mp3",
+  "title": "Reverse Mallet Riser C3",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.0,
+  "loop": false
+ },
+ {
+  "id": "sk_reverse-reverbed-breath-whoosh",
+  "file": "sk_reverse-reverbed-breath-whoosh.mp3",
+  "title": "Reverse Reverbed Breath Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.01,
+  "loop": false
+ },
+ {
+  "id": "sk_reverse-whoosh",
+  "file": "sk_reverse-whoosh.mp3",
+  "title": "Reverse Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.04,
+  "loop": false
+ },
+ {
+  "id": "sk_reversed-clap-sweep",
+  "file": "sk_reversed-clap-sweep.mp3",
+  "title": "Reversed Clap Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.23,
+  "loop": false
+ },
+ {
+  "id": "sk_reversed-cymbal-crash",
+  "file": "sk_reversed-cymbal-crash.mp3",
+  "title": "Reversed Cymbal Crash",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.7,
+  "loop": false
+ },
+ {
+  "id": "sk_reversing-noise-sweep",
+  "file": "sk_reversing-noise-sweep.mp3",
+  "title": "Reversing Noise Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.94,
+  "loop": false
+ },
+ {
+  "id": "sk_rollover-2",
+  "file": "sk_rollover-2.mp3",
+  "title": "Rollover 2",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.1,
+  "loop": false
+ },
+ {
+  "id": "sk_roomy-finger-snap",
+  "file": "sk_roomy-finger-snap.mp3",
+  "title": "Roomy Finger Snap",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.25,
+  "loop": false
+ },
+ {
+  "id": "sk_sci-fi-glitch-blip",
+  "file": "sk_sci-fi-glitch-blip.mp3",
+  "title": "Sci-Fi Glitch Blip",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.52,
+  "loop": false
+ },
+ {
+  "id": "sk_sci-fi-success-chime",
+  "file": "sk_sci-fi-success-chime.mp3",
+  "title": "Sci-Fi Success Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.09,
+  "loop": false
+ },
+ {
+  "id": "sk_select-1",
+  "file": "sk_select-1.mp3",
+  "title": "Select 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.08,
+  "loop": false
+ },
+ {
+  "id": "sk_sharp-mouse-click",
+  "file": "sk_sharp-mouse-click.mp3",
+  "title": "Sharp Mouse Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.22,
+  "loop": false
+ },
+ {
+  "id": "sk_shimmering-harp-arpeggio",
+  "file": "sk_shimmering-harp-arpeggio.mp3",
+  "title": "Shimmering Harp Arpeggio",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.87,
+  "loop": false
+ },
+ {
+  "id": "sk_short-crash-cymbal",
+  "file": "sk_short-crash-cymbal.mp3",
+  "title": "Short Crash Cymbal",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.49,
+  "loop": false
+ },
+ {
+  "id": "sk_short-pop",
+  "file": "sk_short-pop.mp3",
+  "title": "Pop 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.16,
+  "loop": false
+ },
+ {
+  "id": "sk_short-ui-click",
+  "file": "sk_short-ui-click.mp3",
+  "title": "Short UI Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.1,
+  "loop": false
+ },
+ {
+  "id": "sk_sliding-trailer-whoosh",
+  "file": "sk_sliding-trailer-whoosh.mp3",
+  "title": "Sliding Trailer Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.62,
+  "loop": false
+ },
+ {
+  "id": "sk_small-padlock-opening",
+  "file": "sk_small-padlock-opening.mp3",
+  "title": "Small Padlock Opening",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.16,
+  "loop": false
+ },
+ {
+  "id": "sk_snare-drumroll",
+  "file": "sk_snare-drumroll.mp3",
+  "title": "Snare Drumroll",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 6.27,
+  "loop": false
+ },
+ {
+  "id": "sk_soft-keyboard-click",
+  "file": "sk_soft-keyboard-click.mp3",
+  "title": "Soft Keyboard Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.39,
+  "loop": false
+ },
+ {
+  "id": "sk_soft-light-switch-click",
+  "file": "sk_soft-light-switch-click.mp3",
+  "title": "Soft Light Switch Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.31,
+  "loop": false
+ },
+ {
+  "id": "sk_soft-mouse-click",
+  "file": "sk_soft-mouse-click.mp3",
+  "title": "Soft Mouse Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.38,
+  "loop": false
+ },
+ {
+  "id": "sk_soft-ui-button-click",
+  "file": "sk_soft-ui-button-click.mp3",
+  "title": "Soft UI Button Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.74,
+  "loop": false
+ },
+ {
+  "id": "sk_soft-ui-tap",
+  "file": "sk_soft-ui-tap.mp3",
+  "title": "Soft UI Tap",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "sk_space-bar-keystroke",
+  "file": "sk_space-bar-keystroke.mp3",
+  "title": "Space Bar Keystroke",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.31,
+  "loop": false
+ },
+ {
+  "id": "sk_space-swoosh",
+  "file": "sk_space-swoosh.mp3",
+  "title": "Space Swoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.91,
+  "loop": false
+ },
+ {
+  "id": "sk_spacebar-keystroke",
+  "file": "sk_spacebar-keystroke.mp3",
+  "title": "Spacebar Keystroke",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "sk_sparkle-1",
+  "file": "sk_sparkle-1.mp3",
+  "title": "Sparkle 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.22,
+  "loop": false
+ },
+ {
+  "id": "sk_sparkle-shimmer",
+  "file": "sk_sparkle-shimmer.mp3",
+  "title": "Sparkle Shimmer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.69,
+  "loop": false
+ },
+ {
+  "id": "sk_sparkling-star-shimmer",
+  "file": "sk_sparkling-star-shimmer.mp3",
+  "title": "Sparkling Star Shimmer 2",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.06,
+  "loop": false
+ },
+ {
+  "id": "sk_sports-buzzer",
+  "file": "sk_sports-buzzer.mp3",
+  "title": "Sports Buzzer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.38,
+  "loop": false
+ },
+ {
+  "id": "sk_stadium-crowd-applause",
+  "file": "sk_stadium-crowd-applause.mp3",
+  "title": "Stadium Crowd Applause",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.88,
+  "loop": false
+ },
+ {
+  "id": "sk_standard-mouse-click",
+  "file": "sk_standard-mouse-click.mp3",
+  "title": "Standard Mouse Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.21,
+  "loop": false
+ },
+ {
+  "id": "sk_steel-drum-jingle-12",
+  "file": "sk_steel-drum-jingle-12.mp3",
+  "title": "Steel Drum Jingle 12",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.86,
+  "loop": false
+ },
+ {
+  "id": "sk_strong-cymbal-riser",
+  "file": "sk_strong-cymbal-riser.mp3",
+  "title": "Strong Cymbal Riser",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.69,
+  "loop": false
+ },
+ {
+  "id": "sk_stuttering-digital-glitch",
+  "file": "sk_stuttering-digital-glitch.mp3",
+  "title": "Stuttering Digital Glitch",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.7,
+  "loop": false
+ },
+ {
+  "id": "sk_stuttering-glitch",
+  "file": "sk_stuttering-glitch.mp3",
+  "title": "Stuttering Glitch Noise",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.8,
+  "loop": false
+ },
+ {
+  "id": "sk_success-beep",
+  "file": "sk_success-beep.mp3",
+  "title": "Success Beep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.55,
+  "loop": false
+ },
+ {
+  "id": "sk_success-fanfare",
+  "file": "sk_success-fanfare.mp3",
+  "title": "Success Fanfare",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.47,
+  "loop": false
+ },
+ {
+  "id": "sk_super-slow-whoosh",
+  "file": "sk_super-slow-whoosh.mp3",
+  "title": "Super Slow Whoosh",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.74,
+  "loop": false
+ },
+ {
+  "id": "sk_swipe-ui-transition",
+  "file": "sk_swipe-ui-transition.mp3",
+  "title": "Swipe UI Transition",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.91,
+  "loop": false
+ },
+ {
+  "id": "sk_switch-1",
+  "file": "sk_switch-1.mp3",
+  "title": "Switch 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.24,
+  "loop": false
+ },
+ {
+  "id": "sk_switch-14",
+  "file": "sk_switch-14.mp3",
+  "title": "Switch 14",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.08,
+  "loop": false
+ },
+ {
+  "id": "sk_switch-30",
+  "file": "sk_switch-30.mp3",
+  "title": "Switch 30",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.39,
+  "loop": false
+ },
+ {
+  "id": "sk_synthetic-bell-tone",
+  "file": "sk_synthetic-bell-tone.mp3",
+  "title": "Synthetic Bell Tone",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.79,
+  "loop": false
+ },
+ {
+  "id": "sk_teleport-shimmer",
+  "file": "sk_teleport-shimmer.mp3",
+  "title": "Teleport Shimmer",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.78,
+  "loop": false
+ },
+ {
+  "id": "sk_tick-1",
+  "file": "sk_tick-1.mp3",
+  "title": "Tick 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.05,
+  "loop": false
+ },
+ {
+  "id": "sk_tight-snare-drumroll",
+  "file": "sk_tight-snare-drumroll.mp3",
+  "title": "Tight Snare Drumroll",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "sk_toggle-1",
+  "file": "sk_toggle-1.mp3",
+  "title": "Toggle 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.16,
+  "loop": false
+ },
+ {
+  "id": "sk_toggle-2",
+  "file": "sk_toggle-2.mp3",
+  "title": "Toggle 2",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.16,
+  "loop": false
+ },
+ {
+  "id": "sk_toggle-3",
+  "file": "sk_toggle-3.mp3",
+  "title": "Toggle 3",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.16,
+  "loop": false
+ },
+ {
+  "id": "sk_toggle-switch",
+  "file": "sk_toggle-switch.mp3",
+  "title": "Switch 38",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "sk_two-tone-hint-chime",
+  "file": "sk_two-tone-hint-chime.mp3",
+  "title": "Two-Tone Hint Chime",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "sk_typewriter-ding",
+  "file": "sk_typewriter-ding.mp3",
+  "title": "Typewriter Ding",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.08,
+  "loop": false
+ },
+ {
+  "id": "sk_ui-chime",
+  "file": "sk_ui-chime.mp3",
+  "title": "UI Sound 10",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.7,
+  "loop": false
+ },
+ {
+  "id": "sk_ui-click",
+  "file": "sk_ui-click.mp3",
+  "title": "UI Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.08,
+  "loop": false
+ },
+ {
+  "id": "sk_ui-hover-beep",
+  "file": "sk_ui-hover-beep.mp3",
+  "title": "UI Hover Beep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.05,
+  "loop": false
+ },
+ {
+  "id": "sk_ui-submit-click",
+  "file": "sk_ui-submit-click.mp3",
+  "title": "UI Submit Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.31,
+  "loop": false
+ },
+ {
+  "id": "sk_ui-toggle-click",
+  "file": "sk_ui-toggle-click.mp3",
+  "title": "UI Toggle Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "sk_ui-toggle-switch-off",
+  "file": "sk_ui-toggle-switch-off.mp3",
+  "title": "UI Toggle Switch Off",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.19,
+  "loop": false
+ },
+ {
+  "id": "sk_ui-toggle-switch-on",
+  "file": "sk_ui-toggle-switch-on.mp3",
+  "title": "UI Toggle Switch On",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.19,
+  "loop": false
+ },
+ {
+  "id": "sk_uplifting-success-stinger",
+  "file": "sk_uplifting-success-stinger.mp3",
+  "title": "Uplifting Success Stinger",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.34,
+  "loop": false
+ },
+ {
+  "id": "sk_vhs-glitch",
+  "file": "sk_vhs-glitch.mp3",
+  "title": "Analog Glitch from VHS",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.25,
+  "loop": false
+ },
+ {
+  "id": "sk_vibraphone-sting",
+  "file": "sk_vibraphone-sting.mp3",
+  "title": "Vibraphone Sting",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 5.75,
+  "loop": false
+ },
+ {
+  "id": "sk_victory-fanfare-sting",
+  "file": "sk_victory-fanfare-sting.mp3",
+  "title": "Victory Fanfare Sting",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.91,
+  "loop": false
+ },
+ {
+  "id": "sk_vinyl-rewind",
+  "file": "sk_vinyl-rewind.mp3",
+  "title": "Dark Vinyl Rewind",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.55,
+  "loop": false
+ },
+ {
+  "id": "sk_vinyl-scratch",
+  "file": "sk_vinyl-scratch.mp3",
+  "title": "Vinyl Scratch",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.84,
+  "loop": false
+ },
+ {
+  "id": "sk_vocal-bubble-pop",
+  "file": "sk_vocal-bubble-pop.mp3",
+  "title": "Vocal Bubble Pop",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 4.21,
+  "loop": false
+ },
+ {
+  "id": "sk_warm-crash-cymbal",
+  "file": "sk_warm-crash-cymbal.mp3",
+  "title": "Warm Crash Cymbal",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.87,
+  "loop": false
+ },
+ {
+  "id": "sk_warm-piano-bell",
+  "file": "sk_warm-piano-bell.mp3",
+  "title": "Warm Piano Bell",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 3.94,
+  "loop": false
+ },
+ {
+  "id": "sk_waterdrop-ui-click",
+  "file": "sk_waterdrop-ui-click.mp3",
+  "title": "Waterdrop UI Click",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.62,
+  "loop": false
+ },
+ {
+  "id": "sk_white-noise-riser-1",
+  "file": "sk_white-noise-riser-1.mp3",
+  "title": "White Noise Riser 1",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 6.95,
+  "loop": false
+ },
+ {
+  "id": "sk_white-noise-sweep",
+  "file": "sk_white-noise-sweep.mp3",
+  "title": "White Noise Sweep",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.31,
+  "loop": false
+ },
+ {
+  "id": "sk_whoosh-for-whip-zoom",
+  "file": "sk_whoosh-for-whip-zoom.mp3",
+  "title": "Whoosh For Whip Zoom",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 2.16,
+  "loop": false
+ },
+ {
+  "id": "sk_wrong-answer-buzzer-long",
+  "file": "sk_wrong-answer-buzzer-long.mp3",
+  "title": "Wrong Answer Buzzer Long",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.1,
+  "loop": false
+ },
+ {
+  "id": "sk_wrong-answer-buzzer",
+  "file": "sk_wrong-answer-buzzer.mp3",
+  "title": "Wrong Answer Buzzer Short",
+  "src": "soundza/soundkit (GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.31,
+  "loop": false
+ },
+ {
+  "id": "kn_beltHandle1",
+  "file": "kn_beltHandle1.wav",
+  "title": "beltHandle1",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.28,
+  "loop": false
+ },
+ {
+  "id": "kn_beltHandle2",
+  "file": "kn_beltHandle2.wav",
+  "title": "beltHandle2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.48,
+  "loop": false
+ },
+ {
+  "id": "kn_bookClose",
+  "file": "kn_bookClose.wav",
+  "title": "bookClose",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.23,
+  "loop": false
+ },
+ {
+  "id": "kn_bookFlip1",
+  "file": "kn_bookFlip1.wav",
+  "title": "bookFlip1",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.77,
+  "loop": false
+ },
+ {
+  "id": "kn_bookFlip2",
+  "file": "kn_bookFlip2.wav",
+  "title": "bookFlip2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.43,
+  "loop": false
+ },
+ {
+  "id": "kn_bookFlip3",
+  "file": "kn_bookFlip3.wav",
+  "title": "bookFlip3",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.23,
+  "loop": false
+ },
+ {
+  "id": "kn_bookOpen",
+  "file": "kn_bookOpen.wav",
+  "title": "bookOpen",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.15,
+  "loop": false
+ },
+ {
+  "id": "kn_bookPlace1",
+  "file": "kn_bookPlace1.wav",
+  "title": "bookPlace1",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.28,
+  "loop": false
+ },
+ {
+  "id": "kn_bookPlace2",
+  "file": "kn_bookPlace2.wav",
+  "title": "bookPlace2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.35,
+  "loop": false
+ },
+ {
+  "id": "kn_bookPlace3",
+  "file": "kn_bookPlace3.wav",
+  "title": "bookPlace3",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "kn_chop",
+  "file": "kn_chop.wav",
+  "title": "chop",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.24,
+  "loop": false
+ },
+ {
+  "id": "kn_cloth1",
+  "file": "kn_cloth1.wav",
+  "title": "cloth1",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.66,
+  "loop": false
+ },
+ {
+  "id": "kn_cloth2",
+  "file": "kn_cloth2.wav",
+  "title": "cloth2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.42,
+  "loop": false
+ },
+ {
+  "id": "kn_cloth3",
+  "file": "kn_cloth3.wav",
+  "title": "cloth3",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.48,
+  "loop": false
+ },
+ {
+  "id": "kn_cloth4",
+  "file": "kn_cloth4.wav",
+  "title": "cloth4",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.38,
+  "loop": false
+ },
+ {
+  "id": "kn_clothBelt",
+  "file": "kn_clothBelt.wav",
+  "title": "clothBelt",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.72,
+  "loop": false
+ },
+ {
+  "id": "kn_clothBelt2",
+  "file": "kn_clothBelt2.wav",
+  "title": "clothBelt2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.75,
+  "loop": false
+ },
+ {
+  "id": "kn_creak1",
+  "file": "kn_creak1.wav",
+  "title": "creak1",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.66,
+  "loop": false
+ },
+ {
+  "id": "kn_creak2",
+  "file": "kn_creak2.wav",
+  "title": "creak2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.83,
+  "loop": false
+ },
+ {
+  "id": "kn_creak3",
+  "file": "kn_creak3.wav",
+  "title": "creak3",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "kn_doorClose_1",
+  "file": "kn_doorClose_1.wav",
+  "title": "doorClose_1",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.68,
+  "loop": false
+ },
+ {
+  "id": "kn_doorClose_2",
+  "file": "kn_doorClose_2.wav",
+  "title": "doorClose_2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.61,
+  "loop": false
+ },
+ {
+  "id": "kn_doorClose_3",
+  "file": "kn_doorClose_3.wav",
+  "title": "doorClose_3",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.71,
+  "loop": false
+ },
+ {
+  "id": "kn_doorClose_4",
+  "file": "kn_doorClose_4.wav",
+  "title": "doorClose_4",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.6,
+  "loop": false
+ },
+ {
+  "id": "kn_doorOpen_1",
+  "file": "kn_doorOpen_1.wav",
+  "title": "doorOpen_1",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.92,
+  "loop": false
+ },
+ {
+  "id": "kn_doorOpen_2",
+  "file": "kn_doorOpen_2.wav",
+  "title": "doorOpen_2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.41,
+  "loop": false
+ },
+ {
+  "id": "kn_drawKnife1",
+  "file": "kn_drawKnife1.wav",
+  "title": "drawKnife1",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.4,
+  "loop": false
+ },
+ {
+  "id": "kn_drawKnife2",
+  "file": "kn_drawKnife2.wav",
+  "title": "drawKnife2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.45,
+  "loop": false
+ },
+ {
+  "id": "kn_drawKnife3",
+  "file": "kn_drawKnife3.wav",
+  "title": "drawKnife3",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.48,
+  "loop": false
+ },
+ {
+  "id": "kn_dropLeather",
+  "file": "kn_dropLeather.wav",
+  "title": "dropLeather",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.42,
+  "loop": false
+ },
+ {
+  "id": "kn_footstep00",
+  "file": "kn_footstep00.wav",
+  "title": "footstep00",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.25,
+  "loop": false
+ },
+ {
+  "id": "kn_footstep01",
+  "file": "kn_footstep01.wav",
+  "title": "footstep01",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.28,
+  "loop": false
+ },
+ {
+  "id": "kn_footstep02",
+  "file": "kn_footstep02.wav",
+  "title": "footstep02",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.24,
+  "loop": false
+ },
+ {
+  "id": "kn_footstep03",
+  "file": "kn_footstep03.wav",
+  "title": "footstep03",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.27,
+  "loop": false
+ },
+ {
+  "id": "kn_footstep04",
+  "file": "kn_footstep04.wav",
+  "title": "footstep04",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.32,
+  "loop": false
+ },
+ {
+  "id": "kn_footstep05",
+  "file": "kn_footstep05.wav",
+  "title": "footstep05",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.28,
+  "loop": false
+ },
+ {
+  "id": "kn_footstep06",
+  "file": "kn_footstep06.wav",
+  "title": "footstep06",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.24,
+  "loop": false
+ },
+ {
+  "id": "kn_footstep07",
+  "file": "kn_footstep07.wav",
+  "title": "footstep07",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "kn_footstep08",
+  "file": "kn_footstep08.wav",
+  "title": "footstep08",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "kn_footstep09",
+  "file": "kn_footstep09.wav",
+  "title": "footstep09",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.22,
+  "loop": false
+ },
+ {
+  "id": "kn_handleCoins",
+  "file": "kn_handleCoins.wav",
+  "title": "handleCoins",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.85,
+  "loop": false
+ },
+ {
+  "id": "kn_handleCoins2",
+  "file": "kn_handleCoins2.wav",
+  "title": "handleCoins2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "kn_handleSmallLeather",
+  "file": "kn_handleSmallLeather.wav",
+  "title": "handleSmallLeather",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.34,
+  "loop": false
+ },
+ {
+  "id": "kn_handleSmallLeather2",
+  "file": "kn_handleSmallLeather2.wav",
+  "title": "handleSmallLeather2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.31,
+  "loop": false
+ },
+ {
+  "id": "kn_knifeSlice",
+  "file": "kn_knifeSlice.wav",
+  "title": "knifeSlice",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.6,
+  "loop": false
+ },
+ {
+  "id": "kn_knifeSlice2",
+  "file": "kn_knifeSlice2.wav",
+  "title": "knifeSlice2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.57,
+  "loop": false
+ },
+ {
+  "id": "kn_metalClick",
+  "file": "kn_metalClick.wav",
+  "title": "metalClick",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.45,
+  "loop": false
+ },
+ {
+  "id": "kn_metalLatch",
+  "file": "kn_metalLatch.wav",
+  "title": "metalLatch",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.26,
+  "loop": false
+ },
+ {
+  "id": "kn_metalPot1",
+  "file": "kn_metalPot1.wav",
+  "title": "metalPot1",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 1.46,
+  "loop": false
+ },
+ {
+  "id": "kn_metalPot2",
+  "file": "kn_metalPot2.wav",
+  "title": "metalPot2",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.94,
+  "loop": false
+ },
+ {
+  "id": "kn_metalPot3",
+  "file": "kn_metalPot3.wav",
+  "title": "metalPot3",
+  "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+  "license": "CC0-1.0",
+  "dur": 0.91,
+  "loop": false
+ },
+ {
+  "id": "fs_arrow-whoosh-five-passes-3",
+  "file": "fs_arrow-whoosh-five-passes-3.mp3",
+  "title": "arrow-whoosh-five-passes-3.mp3",
+  "src": "Freesound via GPT download 11-30: [S27-05 Five arrows whoosh by.wav](https://freesound.org/people/craigsmith/sounds/675821/) by craigsmith",
+  "license": "CC0-1.0",
+  "dur": 5.59,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_boulder-hit-cave-stone-2",
+  "file": "fs_boulder-hit-cave-stone-2.flac",
+  "title": "boulder-hit-cave-stone-2.wav",
+  "src": "Freesound via GPT download 11-30: [ROCK_IMPACT_GALETS_OUTDOORS_260128 48](https://freesound.org/people/kevinklang/sounds/843547/) by kevinklang",
+  "license": "CC0-1.0",
+  "dur": 0.81,
+  "loop": false,
+  "note": "Recorded Foley, pitched down with a low-frequency boost."
+ },
+ {
+  "id": "fs_boulder-hit-rock-pile-1",
+  "file": "fs_boulder-hit-rock-pile-1.flac",
+  "title": "boulder-hit-rock-pile-1.wav",
+  "src": "Freesound via GPT download 11-30: [Foley_Rocks_Stones_Impacts_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/567701/) by Nox_Sound",
+  "license": "CC0-1.0",
+  "dur": 52.58,
+  "loop": false,
+  "note": "Recorded Foley, pitched down with a low-frequency boost."
+ },
+ {
+  "id": "fs_bow-release-arrow-flyby-2",
+  "file": "fs_bow-release-arrow-flyby-2.mp3",
+  "title": "bow-release-arrow-flyby-2.mp3",
+  "src": "Freesound via GPT download 11-30: [Arrow Loose and Flyby](https://freesound.org/people/saturdaysoundguy/sounds/394180/) by saturdaysoundguy",
+  "license": "CC0-1.0",
+  "dur": 0.67,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_bow-release-string-1",
+  "file": "fs_bow-release-string-1.mp3",
+  "title": "bow-release-string-1.mp3",
+  "src": "Freesound via GPT download 11-30: [Bow Release (Bow and Arrow) 4](https://freesound.org/people/Ali_6868/sounds/384917/) by Ali_6868",
+  "license": "CC0-1.0",
+  "dur": 1.85,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_chest-open-antique-trunk-1",
+  "file": "fs_chest-open-antique-trunk-1.mp3",
+  "title": "chest-open-antique-trunk-1.mp3",
+  "src": "Freesound via GPT download 11-30: [Opening Antique Trunk - Latches and Opening.wav](https://freesound.org/people/OverlookHotelRecords/sounds/271378/) by OverlookHotelRecords",
+  "license": "CC0-1.0",
+  "dur": 6.74,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_chest-open-metal-lid-2",
+  "file": "fs_chest-open-metal-lid-2.mp3",
+  "title": "chest-open-metal-lid-2.mp3",
+  "src": "Freesound via GPT download 11-30: [Foley_Object_Metal_Chest_Open&Close_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/570484/) by Nox_Sound",
+  "license": "CC0-1.0",
+  "dur": 12.02,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_cliff-wind-pyrenees-loop-1",
+  "file": "fs_cliff-wind-pyrenees-loop-1.flac",
+  "title": "cliff-wind-pyrenees-loop-1.wav",
+  "src": "Freesound via GPT download 11-30: [Tramontane Wind on Top of the Canigou Mountain (French Pyrenees)](https://freesound.org/people/davidlagarde/sounds/759918/) by davidlagarde",
+  "license": "CC0-1.0",
+  "dur": 46.0,
+  "loop": true,
+  "note": "46.0 s seamless loop, 2 s wrap crossfade."
+ },
+ {
+  "id": "fs_cliff-wind-swiss-alps-loop-2",
+  "file": "fs_cliff-wind-swiss-alps-loop-2.flac",
+  "title": "cliff-wind-swiss-alps-loop-2.wav",
+  "src": "Freesound via GPT download 11-30: [mountain wind heavy strong gusts Swiss Alps.flac](https://freesound.org/people/kyles/sounds/454092/) by kyles",
+  "license": "CC0-1.0",
+  "dur": 46.0,
+  "loop": true,
+  "note": "46.0 s seamless loop, 2 s wrap crossfade."
+ },
+ {
+  "id": "fs_crowd-gasp-drawn-out-2",
+  "file": "fs_crowd-gasp-drawn-out-2.mp3",
+  "title": "crowd-gasp-drawn-out-2.mp3",
+  "src": "Freesound via GPT download 11-30: [CRWDReac_Crowd Gasping In Surprise, Voiced 01_ShaneVincent_GSC24_XY-AKG214-96k.wav](https://freesound.org/people/ShangusBurger/sounds/763875/) by ShangusBurger",
+  "license": "CC0-1.0",
+  "dur": 3.58,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_crowd-gasp-small-hall-1",
+  "file": "fs_crowd-gasp-small-hall-1.mp3",
+  "title": "crowd-gasp-small-hall-1.mp3",
+  "src": "Freesound via GPT download 11-30: [small crowd gasp shock surprise](https://freesound.org/people/HowardV/sounds/264376/) by HowardV",
+  "license": "CC0-1.0",
+  "dur": 8.66,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_crowd-laugh-outdoor-kids-1",
+  "file": "fs_crowd-laugh-outdoor-kids-1.mp3",
+  "title": "crowd-laugh-outdoor-kids-1.mp3",
+  "src": "Freesound via GPT download 11-30: [S10-33 Large group of kids talk and laugh outside.wav](https://freesound.org/people/craigsmith/sounds/675110/) by craigsmith",
+  "license": "CC0-1.0",
+  "dur": 41.52,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_crowd-laugh-playground-2",
+  "file": "fs_crowd-laugh-playground-2.mp3",
+  "title": "crowd-laugh-playground-2.mp3",
+  "src": "Freesound via GPT download 11-30: [kids playing on the street.mp3](https://freesound.org/people/trashbagins/sounds/530367/) by trashbagins",
+  "license": "CC0-1.0",
+  "dur": 37.9,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_giant-stomp-forest-1",
+  "file": "fs_giant-stomp-forest-1.flac",
+  "title": "giant-stomp-forest-1.wav",
+  "src": "Freesound via GPT download 11-30: [HeavyFootStompsInForest4.wav](https://freesound.org/people/GaryBran/sounds/75266/) by GaryBran",
+  "license": "CC0-1.0",
+  "dur": 26.57,
+  "loop": false,
+  "note": "Recorded Foley, pitched down with a low-frequency boost."
+ },
+ {
+  "id": "fs_giant-stomp-heavy-run-2",
+  "file": "fs_giant-stomp-heavy-run-2.flac",
+  "title": "giant-stomp-heavy-run-2.wav",
+  "src": "Freesound via GPT download 11-30: [Stomp run](https://freesound.org/people/katarina.bubalo/sounds/737595/) by katarina.bubalo",
+  "license": "CC0-1.0",
+  "dur": 7.94,
+  "loop": false,
+  "note": "Recorded Foley, pitched down with a low-frequency boost."
+ },
+ {
+  "id": "fs_magic-charge-up-bowed-cymbal-3",
+  "file": "fs_magic-charge-up-bowed-cymbal-3.mp3",
+  "title": "magic-charge-up-bowed-cymbal-3.mp3",
+  "src": "Freesound via GPT download 11-30: [Cymbal_Swell_012.wav](https://freesound.org/people/FiatLuxx/sounds/317060/) by FiatLuxx",
+  "license": "CC0-1.0",
+  "dur": 22.03,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_magic-hum-resonant-bass-1",
+  "file": "fs_magic-hum-resonant-bass-1.mp3",
+  "title": "magic-hum-resonant-bass-1.mp3",
+  "src": "Freesound via GPT download 11-30: [Water Heater Resonant Bass.wav](https://freesound.org/people/theoddcastdark/sounds/634435/) by theoddcastdark",
+  "license": "CC0-1.0",
+  "dur": 36.6,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_magic-hum-singing-bowl-2",
+  "file": "fs_magic-hum-singing-bowl-2.mp3",
+  "title": "magic-hum-singing-bowl-2.mp3",
+  "src": "Freesound via GPT download 11-30: [Singing Bowl, long without reverb](https://freesound.org/people/hollandm/sounds/573805/) by hollandm",
+  "license": "CC0-1.0",
+  "dur": 127.03,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_magic-sparkle-chime-bar-2",
+  "file": "fs_magic-sparkle-chime-bar-2.flac",
+  "title": "magic-sparkle-chime-bar-2.wav",
+  "src": "Freesound via GPT download 11-30: [chimes bar](https://freesound.org/people/urupin/sounds/122056/) by urupin",
+  "license": "CC0-1.0",
+  "dur": 2.4,
+  "loop": false,
+  "note": "Selected excerpt with short edge fades."
+ },
+ {
+  "id": "fs_magic-sparkle-wind-chimes-1",
+  "file": "fs_magic-sparkle-wind-chimes-1.flac",
+  "title": "magic-sparkle-wind-chimes-1.wav",
+  "src": "Freesound via GPT download 11-30: [chimes](https://freesound.org/people/opalmirage/sounds/666751/) by opalmirage",
+  "license": "CC0-1.0",
+  "dur": 2.4,
+  "loop": false,
+  "note": "Selected excerpt with short edge fades."
+ },
+ {
+  "id": "fs_rock-crack-falling-rock-2",
+  "file": "fs_rock-crack-falling-rock-2.mp3",
+  "title": "rock-crack-falling-rock-2.mp3",
+  "src": "Freesound via GPT download 11-30: [rock falls with cracking.mp3](https://freesound.org/people/SoundCollectah/sounds/157804/) by SoundCollectah",
+  "license": "CC0-1.0",
+  "dur": 5.9,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_rock-crack-fracture-1",
+  "file": "fs_rock-crack-fracture-1.mp3",
+  "title": "rock-crack-fracture-1.mp3",
+  "src": "Freesound via GPT download 11-30: [RockCrack03](https://freesound.org/people/falcospizaetus/sounds/489905/) by falcospizaetus",
+  "license": "CC0-1.0",
+  "dur": 4.18,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_stone-grind-dragged-slab-1",
+  "file": "fs_stone-grind-dragged-slab-1.mp3",
+  "title": "stone-grind-dragged-slab-1.mp3",
+  "src": "Freesound via GPT download 11-30: [Heavy Stone Scraping, Being Dragged](https://freesound.org/people/CheatinSloth/sounds/738784/) by CheatinSloth",
+  "license": "CC0-1.0",
+  "dur": 27.84,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_stone-grind-heavy-door-2",
+  "file": "fs_stone-grind-heavy-door-2.mp3",
+  "title": "stone-grind-heavy-door-2.mp3",
+  "src": "Freesound via GPT download 11-30: [Heavy stone door opens 2](https://freesound.org/people/PostProdDog/sounds/578491/) by PostProdDog",
+  "license": "CC0-1.0",
+  "dur": 14.42,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_sword-draw-machete-ring-1",
+  "file": "fs_sword-draw-machete-ring-1.mp3",
+  "title": "sword-draw-machete-ring-1.mp3",
+  "src": "Freesound via GPT download 11-30: [Sword draw unsheathe](https://freesound.org/people/SamsterBirdies/sounds/581594/) by SamsterBirdies",
+  "license": "CC0-1.0",
+  "dur": 3.08,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_sword-draw-unsheathe-2",
+  "file": "fs_sword-draw-unsheathe-2.mp3",
+  "title": "sword-draw-unsheathe-2.mp3",
+  "src": "Freesound via GPT download 11-30: [Unsheathing Sword](https://freesound.org/people/whi1ter1ce/sounds/708080/) by whi1ter1ce",
+  "license": "CC0-1.0",
+  "dur": 4.03,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_town-square-quiet-chatter-loop-2",
+  "file": "fs_town-square-quiet-chatter-loop-2.flac",
+  "title": "town-square-quiet-chatter-loop-2.wav",
+  "src": "Freesound via GPT download 11-30: [Village Square, Kardamyli, Ciccadas and distant chat.aif](https://freesound.org/people/surrey_film/sounds/162238/) by surrey_film",
+  "license": "CC0-1.0",
+  "dur": 42.0,
+  "loop": true,
+  "note": "42.0 s seamless loop, 2 s wrap crossfade."
+ },
+ {
+  "id": "fs_town-square-swallows-market-loop-1",
+  "file": "fs_town-square-swallows-market-loop-1.flac",
+  "title": "town-square-swallows-market-loop-1.wav",
+  "src": "Freesound via GPT download 11-30: [Village square voices birds](https://freesound.org/people/Martin.Sadoux/sounds/422585/) by Martin.Sadoux and [S13-06 Crowd walla at outdoor farmers\u2019 market.wav](https://freesound.org/people/craigsmith/sounds/675026/) by craigsmith",
+  "license": "CC0-1.0",
+  "dur": 46.0,
+  "loop": true,
+  "note": "46.0 s seamless loop, 2 s wrap crossfade. Village voices and swallows with a distant outdoor market."
+ },
+ {
+  "id": "fs_wind-gust-heavy-1",
+  "file": "fs_wind-gust-heavy-1.mp3",
+  "title": "wind-gust-heavy-1.mp3",
+  "src": "Freesound via GPT download 11-30: [Heavy gusts of wind](https://freesound.org/people/SamsterBirdies/sounds/565140/) by SamsterBirdies",
+  "license": "CC0-1.0",
+  "dur": 55.09,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_wind-gust-trees-2",
+  "file": "fs_wind-gust-trees-2.flac",
+  "title": "wind-gust-trees-2.wav",
+  "src": "Freesound via GPT download 11-30: [medium heavy wind gusts 1](https://freesound.org/people/Yoyodaman234/sounds/331222/) by Yoyodaman234",
+  "license": "CC0-1.0",
+  "dur": 8.0,
+  "loop": false,
+  "note": "Selected excerpt with short edge fades."
+ },
+ {
+  "id": "fs_wing-flaps-close-bird-2",
+  "file": "fs_wing-flaps-close-bird-2.mp3",
+  "title": "wing-flaps-close-bird-2.mp3",
+  "src": "Freesound via GPT download 11-30: [bird wings flapping.wav](https://freesound.org/people/21100495/sounds/655322/) by 21100495",
+  "license": "CC0-1.0",
+  "dur": 11.26,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_wing-flaps-giant-foley-3",
+  "file": "fs_wing-flaps-giant-foley-3.mp3",
+  "title": "wing-flaps-giant-foley-3.mp3",
+  "src": "Freesound via GPT download 11-30: [Giant Wings Flapping.mp3](https://freesound.org/people/shatterstars/sounds/572216/) by shatterstars",
+  "license": "CC0-1.0",
+  "dur": 14.34,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ },
+ {
+  "id": "fs_wing-flaps-large-bird-1",
+  "file": "fs_wing-flaps-large-bird-1.mp3",
+  "title": "wing-flaps-large-bird-1.mp3",
+  "src": "Freesound via GPT download 11-30: [1. Wings Flapping](https://freesound.org/people/Lsoundaccount/sounds/753219/) by Lsoundaccount",
+  "license": "CC0-1.0",
+  "dur": 37.64,
+  "loop": false,
+  "note": "Full public HQ MP3."
+ }
+]
