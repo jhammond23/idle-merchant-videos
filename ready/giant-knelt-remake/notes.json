@@ -2,7 +2,7 @@
   "title": "A Giant Knelt to Me",
   "length_seconds": 101.6,
   "style": "Cinema Saga",
-  "camera": "105 planned timed Blender setups with the same reviewed Kling kneel footage inserted twice",
+  "camera": "V1 timing with eleven wider setups across the seven requested passages",
   "summary": "A child receives a guardian rarer than the queen’s law allows and discovers how the queen earned her crown.",
   "frame_0": "In the sunlit square the moss guardian bows to the child, who stands beside its hand with the soldiers watching.",
   "package_commit": "8e20ae5",
@@ -78,250 +78,241 @@
   },
   "cover": "First decoded frame of notext.mp4",
   "checksums_sha256": {
-    "clean.mp4": "b76831295b5729c9747dbc6255f3a79b08cd036ccf02807b334353134484f9ac",
-    "notext.mp4": "a5ccaf933fde1ad85a75984594dd4b74c92455d7749466e715ced90c6bac0e35",
-    "cover.png": "0ac2444b2c30c75b7b441004b08d03702341bdb522705310256429125323f01c"
+    "clean.mp4": "4839d95e617ef949ba6c6919adb66c4c1e25154f28eb019986776d48f35ec900",
+    "notext.mp4": "8ac6c262a7cc9a927f40f6b333e1a4e829b31dbb0f6cc1cb67e295b81142c99d",
+    "cover.png": "2077d95bc0827d451882f2e15c86272da19072acf09ad8bcb872018be8390e95"
   },
   "checks": {
     "verification_mode": "Decoded-frame visual review and measured sound",
-    "caption_title_band_mean_rgb_delta": 0.696,
+    "caption_title_band_mean_rgb_delta": 0.621,
     "cover_matches_first_decoded_notext_frame": true,
     "common_audio_payload": "SHA256=6dc74de99d67611d52dd106e823bf84442196c23ea58b5b608a44c6e8ac207c0",
+    "v1_aac_packets_match": true,
     "measured_frame_rgb_percentiles": [
-      73.08,
-      109.86,
-      127.29,
-      135.06,
-      152.66
+      98.7,
+      110.63,
+      127.92,
+      137.36,
+      143.77
     ],
     "time_series_notext": {
       "frames_analyzed": 3048,
-      "intentional_cut_boundaries": 102,
+      "intentional_cut_boundaries": 85,
       "largest_noncut_changes": [
-        {
-          "frame": 892,
-          "time": 29.7,
-          "mean_rgb_step": 28.69
-        },
-        {
-          "frame": 891,
-          "time": 29.667,
-          "mean_rgb_step": 28.02
-        },
-        {
-          "frame": 895,
-          "time": 29.8,
-          "mean_rgb_step": 28.01
-        },
-        {
-          "frame": 893,
-          "time": 29.733,
-          "mean_rgb_step": 27.9
-        },
-        {
-          "frame": 894,
-          "time": 29.767,
-          "mean_rgb_step": 27.65
-        },
         {
           "frame": 306,
           "time": 10.167,
-          "mean_rgb_step": 27.41
+          "mean_rgb_step": 27.45
         },
         {
           "frame": 137,
           "time": 4.533,
-          "mean_rgb_step": 27.08
+          "mean_rgb_step": 27.1
         },
         {
           "frame": 136,
           "time": 4.5,
-          "mean_rgb_step": 26.99
-        },
-        {
-          "frame": 896,
-          "time": 29.833,
-          "mean_rgb_step": 26.95
-        },
-        {
-          "frame": 890,
-          "time": 29.633,
-          "mean_rgb_step": 26.34
-        },
-        {
-          "frame": 501,
-          "time": 16.667,
-          "mean_rgb_step": 26.33
-        },
-        {
-          "frame": 516,
-          "time": 17.167,
-          "mean_rgb_step": 26.03
-        },
-        {
-          "frame": 889,
-          "time": 29.6,
-          "mean_rgb_step": 25.95
-        },
-        {
-          "frame": 503,
-          "time": 16.733,
-          "mean_rgb_step": 25.75
+          "mean_rgb_step": 26.98
         },
         {
           "frame": 135,
           "time": 4.467,
-          "mean_rgb_step": 25.31
-        },
-        {
-          "frame": 502,
-          "time": 16.7,
-          "mean_rgb_step": 25.24
-        },
-        {
-          "frame": 888,
-          "time": 29.567,
-          "mean_rgb_step": 24.97
-        },
-        {
-          "frame": 897,
-          "time": 29.867,
-          "mean_rgb_step": 24.92
-        },
-        {
-          "frame": 912,
-          "time": 30.367,
-          "mean_rgb_step": 24.09
+          "mean_rgb_step": 25.3
         },
         {
           "frame": 134,
           "time": 4.433,
-          "mean_rgb_step": 24.08
-        },
-        {
-          "frame": 911,
-          "time": 30.333,
-          "mean_rgb_step": 23.89
-        },
-        {
-          "frame": 913,
-          "time": 30.4,
-          "mean_rgb_step": 23.88
-        },
-        {
-          "frame": 908,
-          "time": 30.233,
-          "mean_rgb_step": 23.85
-        },
-        {
-          "frame": 910,
-          "time": 30.3,
-          "mean_rgb_step": 23.83
-        },
-        {
-          "frame": 515,
-          "time": 17.133,
-          "mean_rgb_step": 23.75
+          "mean_rgb_step": 24.07
         },
         {
           "frame": 305,
           "time": 10.133,
-          "mean_rgb_step": 23.69
-        },
-        {
-          "frame": 909,
-          "time": 30.267,
-          "mean_rgb_step": 23.65
-        },
-        {
-          "frame": 907,
-          "time": 30.2,
-          "mean_rgb_step": 23.56
+          "mean_rgb_step": 23.67
         },
         {
           "frame": 2658,
           "time": 88.567,
-          "mean_rgb_step": 23.52
-        },
-        {
-          "frame": 906,
-          "time": 30.167,
-          "mean_rgb_step": 23.35
-        },
-        {
-          "frame": 514,
-          "time": 17.1,
-          "mean_rgb_step": 23.24
-        },
-        {
-          "frame": 513,
-          "time": 17.067,
-          "mean_rgb_step": 23.21
-        },
-        {
-          "frame": 905,
-          "time": 30.133,
-          "mean_rgb_step": 23.18
-        },
-        {
-          "frame": 898,
-          "time": 29.9,
-          "mean_rgb_step": 22.72
-        },
-        {
-          "frame": 500,
-          "time": 16.633,
-          "mean_rgb_step": 22.62
-        },
-        {
-          "frame": 499,
-          "time": 16.6,
-          "mean_rgb_step": 21.89
-        },
-        {
-          "frame": 904,
-          "time": 30.1,
-          "mean_rgb_step": 21.88
+          "mean_rgb_step": 23.6
         },
         {
           "frame": 307,
           "time": 10.2,
-          "mean_rgb_step": 21.61
+          "mean_rgb_step": 21.56
         },
         {
-          "frame": 922,
-          "time": 30.7,
-          "mean_rgb_step": 21.41
+          "frame": 2656,
+          "time": 88.5,
+          "mean_rgb_step": 20.89
         },
         {
-          "frame": 919,
-          "time": 30.6,
-          "mean_rgb_step": 21.3
+          "frame": 133,
+          "time": 4.4,
+          "mean_rgb_step": 20.76
         },
         {
-          "frame": 921,
-          "time": 30.667,
-          "mean_rgb_step": 21.19
+          "frame": 2655,
+          "time": 88.467,
+          "mean_rgb_step": 19.8
         },
         {
-          "frame": 504,
-          "time": 16.767,
-          "mean_rgb_step": 21.11
+          "frame": 2653,
+          "time": 88.4,
+          "mean_rgb_step": 19.18
         },
         {
-          "frame": 493,
-          "time": 16.4,
-          "mean_rgb_step": 21.08
+          "frame": 2567,
+          "time": 85.533,
+          "mean_rgb_step": 19.05
         },
         {
-          "frame": 924,
-          "time": 30.767,
-          "mean_rgb_step": 21.05
+          "frame": 2657,
+          "time": 88.533,
+          "mean_rgb_step": 18.47
         },
         {
-          "frame": 903,
-          "time": 30.067,
-          "mean_rgb_step": 20.93
+          "frame": 257,
+          "time": 8.533,
+          "mean_rgb_step": 18.3
+        },
+        {
+          "frame": 2651,
+          "time": 88.333,
+          "mean_rgb_step": 17.9
+        },
+        {
+          "frame": 2667,
+          "time": 88.867,
+          "mean_rgb_step": 17.77
+        },
+        {
+          "frame": 2654,
+          "time": 88.433,
+          "mean_rgb_step": 17.54
+        },
+        {
+          "frame": 2669,
+          "time": 88.933,
+          "mean_rgb_step": 17.2
+        },
+        {
+          "frame": 300,
+          "time": 9.967,
+          "mean_rgb_step": 16.96
+        },
+        {
+          "frame": 132,
+          "time": 4.367,
+          "mean_rgb_step": 16.95
+        },
+        {
+          "frame": 299,
+          "time": 9.933,
+          "mean_rgb_step": 16.86
+        },
+        {
+          "frame": 2664,
+          "time": 88.767,
+          "mean_rgb_step": 16.57
+        },
+        {
+          "frame": 718,
+          "time": 23.9,
+          "mean_rgb_step": 16.49
+        },
+        {
+          "frame": 272,
+          "time": 9.033,
+          "mean_rgb_step": 16.4
+        },
+        {
+          "frame": 271,
+          "time": 9.0,
+          "mean_rgb_step": 16.31
+        },
+        {
+          "frame": 2671,
+          "time": 89.0,
+          "mean_rgb_step": 16.03
+        },
+        {
+          "frame": 262,
+          "time": 8.7,
+          "mean_rgb_step": 15.86
+        },
+        {
+          "frame": 270,
+          "time": 8.967,
+          "mean_rgb_step": 15.86
+        },
+        {
+          "frame": 269,
+          "time": 8.933,
+          "mean_rgb_step": 15.29
+        },
+        {
+          "frame": 2672,
+          "time": 89.033,
+          "mean_rgb_step": 15.09
+        },
+        {
+          "frame": 268,
+          "time": 8.9,
+          "mean_rgb_step": 14.92
+        },
+        {
+          "frame": 2665,
+          "time": 88.8,
+          "mean_rgb_step": 14.9
+        },
+        {
+          "frame": 301,
+          "time": 10.0,
+          "mean_rgb_step": 14.22
+        },
+        {
+          "frame": 2674,
+          "time": 89.1,
+          "mean_rgb_step": 14.2
+        },
+        {
+          "frame": 263,
+          "time": 8.733,
+          "mean_rgb_step": 14.17
+        },
+        {
+          "frame": 267,
+          "time": 8.867,
+          "mean_rgb_step": 14.11
+        },
+        {
+          "frame": 2666,
+          "time": 88.833,
+          "mean_rgb_step": 13.95
+        },
+        {
+          "frame": 258,
+          "time": 8.567,
+          "mean_rgb_step": 13.89
+        },
+        {
+          "frame": 70,
+          "time": 2.3,
+          "mean_rgb_step": 13.88
+        },
+        {
+          "frame": 302,
+          "time": 10.033,
+          "mean_rgb_step": 13.39
+        },
+        {
+          "frame": 2652,
+          "time": 88.367,
+          "mean_rgb_step": 13.37
+        },
+        {
+          "frame": 259,
+          "time": 8.6,
+          "mean_rgb_step": 13.35
         }
       ],
       "alternation_candidates_seconds": [],
@@ -329,27 +320,12 @@
     },
     "time_series_clean": {
       "frames_analyzed": 3048,
-      "intentional_cut_boundaries": 102,
+      "intentional_cut_boundaries": 85,
       "largest_noncut_changes": [
         {
-          "frame": 892,
-          "time": 29.7,
-          "mean_rgb_step": 27.81
-        },
-        {
-          "frame": 891,
-          "time": 29.667,
-          "mean_rgb_step": 27.35
-        },
-        {
-          "frame": 893,
-          "time": 29.733,
-          "mean_rgb_step": 27.22
-        },
-        {
-          "frame": 895,
-          "time": 29.8,
-          "mean_rgb_step": 27.14
+          "frame": 137,
+          "time": 4.533,
+          "mean_rgb_step": 26.92
         },
         {
           "frame": 306,
@@ -357,204 +333,189 @@
           "mean_rgb_step": 26.91
         },
         {
-          "frame": 137,
-          "time": 4.533,
-          "mean_rgb_step": 26.87
-        },
-        {
-          "frame": 894,
-          "time": 29.767,
-          "mean_rgb_step": 26.73
-        },
-        {
           "frame": 136,
           "time": 4.5,
           "mean_rgb_step": 26.65
         },
         {
-          "frame": 896,
-          "time": 29.833,
-          "mean_rgb_step": 26.04
-        },
-        {
-          "frame": 890,
-          "time": 29.633,
-          "mean_rgb_step": 25.93
-        },
-        {
-          "frame": 889,
-          "time": 29.6,
-          "mean_rgb_step": 25.69
-        },
-        {
           "frame": 135,
           "time": 4.467,
-          "mean_rgb_step": 25.1
-        },
-        {
-          "frame": 888,
-          "time": 29.567,
-          "mean_rgb_step": 25.05
-        },
-        {
-          "frame": 501,
-          "time": 16.667,
-          "mean_rgb_step": 24.93
-        },
-        {
-          "frame": 516,
-          "time": 17.167,
-          "mean_rgb_step": 24.69
-        },
-        {
-          "frame": 909,
-          "time": 30.267,
-          "mean_rgb_step": 24.49
-        },
-        {
-          "frame": 503,
-          "time": 16.733,
-          "mean_rgb_step": 24.42
-        },
-        {
-          "frame": 897,
-          "time": 29.867,
-          "mean_rgb_step": 24.12
-        },
-        {
-          "frame": 910,
-          "time": 30.3,
-          "mean_rgb_step": 24.09
-        },
-        {
-          "frame": 911,
-          "time": 30.333,
-          "mean_rgb_step": 23.83
-        },
-        {
-          "frame": 502,
-          "time": 16.7,
-          "mean_rgb_step": 23.79
+          "mean_rgb_step": 25.14
         },
         {
           "frame": 134,
           "time": 4.433,
-          "mean_rgb_step": 23.78
-        },
-        {
-          "frame": 913,
-          "time": 30.4,
-          "mean_rgb_step": 23.44
-        },
-        {
-          "frame": 912,
-          "time": 30.367,
-          "mean_rgb_step": 23.42
-        },
-        {
-          "frame": 908,
-          "time": 30.233,
-          "mean_rgb_step": 23.29
+          "mean_rgb_step": 23.82
         },
         {
           "frame": 305,
           "time": 10.133,
-          "mean_rgb_step": 23.14
-        },
-        {
-          "frame": 907,
-          "time": 30.2,
-          "mean_rgb_step": 22.89
-        },
-        {
-          "frame": 906,
-          "time": 30.167,
-          "mean_rgb_step": 22.59
-        },
-        {
-          "frame": 515,
-          "time": 17.133,
-          "mean_rgb_step": 22.5
+          "mean_rgb_step": 23.13
         },
         {
           "frame": 2658,
           "time": 88.567,
-          "mean_rgb_step": 22.47
-        },
-        {
-          "frame": 905,
-          "time": 30.133,
-          "mean_rgb_step": 22.34
-        },
-        {
-          "frame": 514,
-          "time": 17.1,
-          "mean_rgb_step": 22.19
-        },
-        {
-          "frame": 898,
-          "time": 29.9,
-          "mean_rgb_step": 22.12
-        },
-        {
-          "frame": 513,
-          "time": 17.067,
-          "mean_rgb_step": 22.06
-        },
-        {
-          "frame": 500,
-          "time": 16.633,
-          "mean_rgb_step": 21.33
-        },
-        {
-          "frame": 904,
-          "time": 30.1,
-          "mean_rgb_step": 21.3
+          "mean_rgb_step": 22.49
         },
         {
           "frame": 307,
           "time": 10.2,
-          "mean_rgb_step": 21.26
+          "mean_rgb_step": 21.29
         },
         {
-          "frame": 493,
-          "time": 16.4,
-          "mean_rgb_step": 21.09
+          "frame": 133,
+          "time": 4.4,
+          "mean_rgb_step": 20.11
         },
         {
-          "frame": 925,
-          "time": 30.8,
-          "mean_rgb_step": 20.77
+          "frame": 2656,
+          "time": 88.5,
+          "mean_rgb_step": 19.97
         },
         {
-          "frame": 499,
-          "time": 16.6,
-          "mean_rgb_step": 20.62
+          "frame": 2567,
+          "time": 85.533,
+          "mean_rgb_step": 18.47
         },
         {
-          "frame": 919,
-          "time": 30.6,
-          "mean_rgb_step": 20.61
+          "frame": 2655,
+          "time": 88.467,
+          "mean_rgb_step": 18.47
         },
         {
-          "frame": 921,
-          "time": 30.667,
-          "mean_rgb_step": 20.58
+          "frame": 2653,
+          "time": 88.4,
+          "mean_rgb_step": 17.91
         },
         {
-          "frame": 1051,
-          "time": 35.0,
-          "mean_rgb_step": 20.55
+          "frame": 257,
+          "time": 8.533,
+          "mean_rgb_step": 17.54
         },
         {
-          "frame": 1049,
-          "time": 34.933,
-          "mean_rgb_step": 20.42
+          "frame": 268,
+          "time": 8.9,
+          "mean_rgb_step": 17.37
         },
         {
-          "frame": 923,
-          "time": 30.733,
-          "mean_rgb_step": 20.41
+          "frame": 299,
+          "time": 9.933,
+          "mean_rgb_step": 17.27
+        },
+        {
+          "frame": 2657,
+          "time": 88.533,
+          "mean_rgb_step": 17.16
+        },
+        {
+          "frame": 2667,
+          "time": 88.867,
+          "mean_rgb_step": 17.01
+        },
+        {
+          "frame": 718,
+          "time": 23.9,
+          "mean_rgb_step": 16.51
+        },
+        {
+          "frame": 132,
+          "time": 4.367,
+          "mean_rgb_step": 16.51
+        },
+        {
+          "frame": 2669,
+          "time": 88.933,
+          "mean_rgb_step": 16.42
+        },
+        {
+          "frame": 270,
+          "time": 8.967,
+          "mean_rgb_step": 16.32
+        },
+        {
+          "frame": 2654,
+          "time": 88.433,
+          "mean_rgb_step": 16.3
+        },
+        {
+          "frame": 272,
+          "time": 9.033,
+          "mean_rgb_step": 16.29
+        },
+        {
+          "frame": 2651,
+          "time": 88.333,
+          "mean_rgb_step": 16.18
+        },
+        {
+          "frame": 300,
+          "time": 9.967,
+          "mean_rgb_step": 16.09
+        },
+        {
+          "frame": 2664,
+          "time": 88.767,
+          "mean_rgb_step": 15.94
+        },
+        {
+          "frame": 271,
+          "time": 9.0,
+          "mean_rgb_step": 15.86
+        },
+        {
+          "frame": 269,
+          "time": 8.933,
+          "mean_rgb_step": 15.7
+        },
+        {
+          "frame": 2671,
+          "time": 89.0,
+          "mean_rgb_step": 15.37
+        },
+        {
+          "frame": 262,
+          "time": 8.7,
+          "mean_rgb_step": 15.11
+        },
+        {
+          "frame": 2672,
+          "time": 89.033,
+          "mean_rgb_step": 14.53
+        },
+        {
+          "frame": 70,
+          "time": 2.3,
+          "mean_rgb_step": 14.51
+        },
+        {
+          "frame": 2665,
+          "time": 88.8,
+          "mean_rgb_step": 14.29
+        },
+        {
+          "frame": 2674,
+          "time": 89.1,
+          "mean_rgb_step": 13.67
+        },
+        {
+          "frame": 263,
+          "time": 8.733,
+          "mean_rgb_step": 13.5
+        },
+        {
+          "frame": 267,
+          "time": 8.867,
+          "mean_rgb_step": 13.48
+        },
+        {
+          "frame": 2666,
+          "time": 88.833,
+          "mean_rgb_step": 13.48
+        },
+        {
+          "frame": 258,
+          "time": 8.567,
+          "mean_rgb_step": 13.14
         }
       ],
       "alternation_candidates_seconds": [],
@@ -761,6 +722,11 @@
         ]
       ]
     },
+    "compression_against_pre_encode_grade": {
+      "one_sample_per_second": 102,
+      "mean": 97.81,
+      "minimum": 84.76
+    },
     "files": {
       "clean.mp4": {
         "width": 1080,
@@ -773,8 +739,8 @@
         "audio_hz": 48000,
         "lufs": -14.04,
         "true_peak_dbtp": -1.82,
-        "bytes": 24587112,
-        "sha256": "b76831295b5729c9747dbc6255f3a79b08cd036ccf02807b334353134484f9ac"
+        "bytes": 24608993,
+        "sha256": "4839d95e617ef949ba6c6919adb66c4c1e25154f28eb019986776d48f35ec900"
       },
       "notext.mp4": {
         "width": 1080,
@@ -787,17 +753,93 @@
         "audio_hz": 48000,
         "lufs": -14.04,
         "true_peak_dbtp": -1.82,
-        "bytes": 24597083,
-        "sha256": "a5ccaf933fde1ad85a75984594dd4b74c92455d7749466e715ced90c6bac0e35"
+        "bytes": 24615810,
+        "sha256": "8ac6c262a7cc9a927f40f6b333e1a4e829b31dbb0f6cc1cb67e295b81142c99d"
       }
-    },
-    "compression_against_pre_encode_grade": {
-      "one_sample_per_second": 102,
-      "mean": 96.87,
-      "minimum": 79.91
     }
   },
   "package_differences": [
     "Claude approved generating the Kling insert from a tag-free source. The film restores the rainbow plaque over the guardian."
-  ]
+  ],
+  "version": 2,
+  "supersedes_commit": "13ecb4655bc39cada4c507ade37c89a13ca7c1d9",
+  "revision": {
+    "picture_only": true,
+    "caption_ass_sha256": "9c8931b69f9e95357c939baaba030a39660060f0084929f2867d46ae906c43e3",
+    "v1_captions_reused_exactly": true,
+    "unchanged_opening_and_kling_pictures_before_delivery_encode": true,
+    "conform": {
+      "revised_frames": 773,
+      "unchanged_pre_encode_frames": 2275,
+      "unchanged_frames_sha256": "296bacc8381a4c65048483d108211556714a4831df164011f922c2cea550e800"
+    },
+    "setups": [
+      {
+        "name": "march",
+        "in": 15.33,
+        "out": 17.31,
+        "description": "The full blue-armored patrol marches across the square."
+      },
+      {
+        "name": "gate",
+        "in": 17.31,
+        "out": 18.25,
+        "description": "Both iron-braced gate leaves slam together between the towers."
+      },
+      {
+        "name": "palm",
+        "in": 29.46,
+        "out": 32.49,
+        "description": "The giant lowers its complete hand, palm flat, beside the boy."
+      },
+      {
+        "name": "climb",
+        "in": 32.49,
+        "out": 35.3,
+        "description": "The boy steps up onto the planted hand, then rises with it."
+      },
+      {
+        "name": "river",
+        "in": 47.8,
+        "out": 49.3,
+        "description": "The giant wades through the river with the boy on its shoulder and splashes at its feet."
+      },
+      {
+        "name": "ridge",
+        "in": 49.3,
+        "out": 51.16,
+        "description": "The whole pair crosses a high rocky ridge above the valley."
+      },
+      {
+        "name": "court",
+        "in": 53.33,
+        "out": 57.0,
+        "description": "The camera reveals rows of kneeling giants along the court aisle."
+      },
+      {
+        "name": "kneeler",
+        "in": 64.79,
+        "out": 67.38,
+        "description": "The full-length boy stands beside and in front of his kneeling giant."
+      },
+      {
+        "name": "billion",
+        "in": 79.43,
+        "out": 81.9,
+        "description": "The boy and glowing plaque stay in frame as surrounding giants lift their heads."
+      },
+      {
+        "name": "bow",
+        "in": 94.39,
+        "out": 96.99,
+        "description": "The kneeling rows bow lower in a wave around the boy and his giant."
+      },
+      {
+        "name": "shield",
+        "in": 96.99,
+        "out": 99.3,
+        "description": "The giant steps between the boy and the threat in a low, full-body two-shot."
+      }
+    ]
+  }
 }
