@@ -1,0 +1,3585 @@
+{
+  "title": "THE STORM DRAGON KNELT TO ME",
+  "style": "Cinema Saga",
+  "key": "sky-knight-2",
+  "length_seconds": 123.8,
+  "narration_length_seconds": 123.755833,
+  "frames": 3714,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "frame_rate": 30,
+  "shot_count": 121,
+  "blender_render_dimensions": [
+    [
+      756,
+      1344
+    ],
+    [
+      864,
+      1536
+    ]
+  ],
+  "mean_shot_seconds": 1.023,
+  "summary": "Pip spots the tiny stone holding a storm dragon together. His Common slingshot succeeds where Remy’s enormous sword cannot.",
+  "frame_0": "Armored Remy raises the blade of light beside Pip. The enormous cloud dragon faces them low over the clearing plaza, and the two stone sentinels rise behind them.",
+  "package_commit": "f7610d0f1c914ee625b0e1f7c09efb0b8d3e0974",
+  "asset_approval_revision": "a20a54baf3e699c3e7e6ef56c2e6dbfe1a2bd4eb",
+  "kling_source_commit": "e6aa55df7b644183408571a757bbae93e3ffeeed",
+  "kling_clip_commit": "d95dc5394e5bd542d6a1df662824e77bc952c704",
+  "kling_inserts": [
+    {
+      "number": 1,
+      "in_s": 0.0,
+      "out_s": 1.5,
+      "start_frame": 0,
+      "end_frame_exclusive": 45,
+      "angle": "oath",
+      "action": "The enormous storm dragon lowers its head to Remy",
+      "picture": "Kling",
+      "clip": "bow.mp4",
+      "source_in_s": 0.0,
+      "source_out_s": 1.5,
+      "playback_rate": 1,
+      "sha256": "ea8eb343e62fb01f38aeb20e406b50b67c18af379866ab0d729d2ab29b9fdbec"
+    },
+    {
+      "number": 100,
+      "in_s": 99.733,
+      "out_s": 102.6,
+      "start_frame": 2992,
+      "end_frame_exclusive": 3078,
+      "angle": "oath",
+      "action": "The dragon looks to the blade, then bows to Remy",
+      "picture": "Kling",
+      "clip": "bow.mp4",
+      "source_in_s": 1.5,
+      "source_out_s": 5.04167,
+      "playback_rate": 1.23547,
+      "sha256": "ea8eb343e62fb01f38aeb20e406b50b67c18af379866ab0d729d2ab29b9fdbec"
+    }
+  ],
+  "captions": {
+    "phrases": 156,
+    "placements": 234,
+    "words": 434
+  },
+  "shot_list": [
+    {
+      "number": 1,
+      "in_s": 0.0,
+      "out_s": 1.5,
+      "start_frame": 0,
+      "end_frame_exclusive": 45,
+      "angle": "oath",
+      "action": "The enormous storm dragon lowers its head to Remy",
+      "picture": "Kling"
+    },
+    {
+      "number": 2,
+      "in_s": 1.5,
+      "out_s": 2.433,
+      "start_frame": 45,
+      "end_frame_exclusive": 73,
+      "angle": "crane",
+      "action": "Descend through the sunlit square to the golden chest",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 3,
+      "in_s": 2.433,
+      "out_s": 3.633,
+      "start_frame": 73,
+      "end_frame_exclusive": 109,
+      "angle": "low",
+      "action": "The lid opens and floods the ring of children with light",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 4,
+      "in_s": 3.633,
+      "out_s": 4.733,
+      "start_frame": 109,
+      "end_frame_exclusive": 142,
+      "angle": "palm",
+      "action": "The bare handle drops into Remy's palm",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 5,
+      "in_s": 4.733,
+      "out_s": 5.967,
+      "start_frame": 142,
+      "end_frame_exclusive": 179,
+      "angle": "reaction",
+      "action": "The townsfolk laugh and point",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 6,
+      "in_s": 5.967,
+      "out_s": 6.833,
+      "start_frame": 179,
+      "end_frame_exclusive": 205,
+      "angle": "macro",
+      "action": "Light comes to life in the wrapped grip",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 7,
+      "in_s": 6.833,
+      "out_s": 8.067,
+      "start_frame": 205,
+      "end_frame_exclusive": 242,
+      "angle": "low",
+      "action": "The blade erupts upward",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 8,
+      "in_s": 8.067,
+      "out_s": 8.867,
+      "start_frame": 242,
+      "end_frame_exclusive": 266,
+      "angle": "rocket",
+      "action": "The blade leaves the cloud deck behind",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 9,
+      "in_s": 8.867,
+      "out_s": 9.933,
+      "start_frame": 266,
+      "end_frame_exclusive": 298,
+      "angle": "low",
+      "action": "The chest stands beneath the impossible blade",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 10,
+      "in_s": 9.933,
+      "out_s": 11.067,
+      "start_frame": 298,
+      "end_frame_exclusive": 332,
+      "angle": "low",
+      "action": "Both stone sentinels kneel at Remy's feet",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 11,
+      "in_s": 11.067,
+      "out_s": 12.367,
+      "start_frame": 332,
+      "end_frame_exclusive": 371,
+      "angle": "risehero",
+      "action": "The feather wings of light unfurl behind him",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 12,
+      "in_s": 12.367,
+      "out_s": 13.433,
+      "start_frame": 371,
+      "end_frame_exclusive": 403,
+      "angle": "low",
+      "action": "The market looks up as a wing shadow crosses",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 13,
+      "in_s": 13.433,
+      "out_s": 14.5,
+      "start_frame": 403,
+      "end_frame_exclusive": 435,
+      "angle": "flight",
+      "action": "Remy banks above the blue clouds",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 14,
+      "in_s": 14.5,
+      "out_s": 15.633,
+      "start_frame": 435,
+      "end_frame_exclusive": 469,
+      "angle": "swing",
+      "action": "He winds his shoulders into the sword swing",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 15,
+      "in_s": 15.633,
+      "out_s": 16.467,
+      "start_frame": 469,
+      "end_frame_exclusive": 494,
+      "angle": "panorama",
+      "action": "A canyon opens between the cloud banks",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 16,
+      "in_s": 16.467,
+      "out_s": 17.4,
+      "start_frame": 494,
+      "end_frame_exclusive": 522,
+      "angle": "rise",
+      "action": "Rush through the split toward the sun",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 17,
+      "in_s": 17.4,
+      "out_s": 18.533,
+      "start_frame": 522,
+      "end_frame_exclusive": 556,
+      "angle": "eye",
+      "action": "A lantern eye opens deep in the clouds",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 18,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 18,
+      "in_s": 18.533,
+      "out_s": 19.567,
+      "start_frame": 556,
+      "end_frame_exclusive": 587,
+      "angle": "crane",
+      "action": "Cloud shadow sweeps over the unchanged square",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 19,
+      "in_s": 19.567,
+      "out_s": 20.467,
+      "start_frame": 587,
+      "end_frame_exclusive": 614,
+      "angle": "side",
+      "action": "The town hall banners snap in the wind",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 20,
+      "in_s": 20.467,
+      "out_s": 21.233,
+      "start_frame": 614,
+      "end_frame_exclusive": 637,
+      "angle": "low",
+      "action": "The crowd looks up together",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 21,
+      "in_s": 21.233,
+      "out_s": 22.233,
+      "start_frame": 637,
+      "end_frame_exclusive": 667,
+      "angle": "jolt",
+      "action": "The ground rumbles under the belfry",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 22,
+      "in_s": 22.233,
+      "out_s": 23.267,
+      "start_frame": 667,
+      "end_frame_exclusive": 698,
+      "angle": "tower",
+      "action": "A wing rises behind the actual bell tower",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 16,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 23,
+      "in_s": 23.267,
+      "out_s": 24.3,
+      "start_frame": 698,
+      "end_frame_exclusive": 729,
+      "angle": "low",
+      "action": "The dragon's horns and head emerge from storm vapor",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 16,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 24,
+      "in_s": 24.3,
+      "out_s": 25.467,
+      "start_frame": 729,
+      "end_frame_exclusive": 764,
+      "angle": "tower",
+      "action": "Its wings dwarf the entire town",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 18,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 25,
+      "in_s": 25.467,
+      "out_s": 26.333,
+      "start_frame": 764,
+      "end_frame_exclusive": 790,
+      "angle": "sweep",
+      "action": "The long tail sweeps between the clouds",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 14,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 26,
+      "in_s": 26.333,
+      "out_s": 27.367,
+      "start_frame": 790,
+      "end_frame_exclusive": 821,
+      "angle": "eye",
+      "action": "Lightning catches inside the lantern eye",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 16,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 27,
+      "in_s": 27.367,
+      "out_s": 28.3,
+      "start_frame": 821,
+      "end_frame_exclusive": 849,
+      "angle": "low",
+      "action": "The other eye ignites in the fog",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 15,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 28,
+      "in_s": 28.3,
+      "out_s": 29.0,
+      "start_frame": 849,
+      "end_frame_exclusive": 870,
+      "angle": "side",
+      "action": "Lightning travels beneath the cloud skin",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 11,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 29,
+      "in_s": 29.0,
+      "out_s": 30.067,
+      "start_frame": 870,
+      "end_frame_exclusive": 902,
+      "angle": "side",
+      "action": "The orb hangs beneath the straining sentinels",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 17,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 30,
+      "in_s": 30.067,
+      "out_s": 31.233,
+      "start_frame": 902,
+      "end_frame_exclusive": 937,
+      "angle": "low",
+      "action": "The giants brace both palms against the storm",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 18,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 31,
+      "in_s": 31.233,
+      "out_s": 32.367,
+      "start_frame": 937,
+      "end_frame_exclusive": 971,
+      "angle": "ground",
+      "action": "A stone shoulder and upturned palm hold the cloud shelf",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 18,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 32,
+      "in_s": 32.367,
+      "out_s": 33.567,
+      "start_frame": 971,
+      "end_frame_exclusive": 1007,
+      "angle": "quiet",
+      "action": "Remy realizes his swing released the storm",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 33,
+      "in_s": 33.567,
+      "out_s": 34.6,
+      "start_frame": 1007,
+      "end_frame_exclusive": 1038,
+      "angle": "crane",
+      "action": "The crowd parts before Tara, Gus and Remy",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 34,
+      "in_s": 34.6,
+      "out_s": 35.467,
+      "start_frame": 1038,
+      "end_frame_exclusive": 1064,
+      "angle": "portrait",
+      "action": "Tara steps into the opening with the wind bow",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 35,
+      "in_s": 35.467,
+      "out_s": 36.167,
+      "start_frame": 1064,
+      "end_frame_exclusive": 1085,
+      "angle": "low",
+      "action": "Gus raises his stone fist",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 36,
+      "in_s": 36.167,
+      "out_s": 36.833,
+      "start_frame": 1085,
+      "end_frame_exclusive": 1105,
+      "angle": "track",
+      "action": "Remy takes point on the open street",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 37,
+      "in_s": 36.833,
+      "out_s": 37.867,
+      "start_frame": 1105,
+      "end_frame_exclusive": 1136,
+      "angle": "chase",
+      "action": "Follow Pip between the taller children",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 38,
+      "in_s": 37.867,
+      "out_s": 39.1,
+      "start_frame": 1136,
+      "end_frame_exclusive": 1173,
+      "angle": "dialog",
+      "action": "Pip catches up and asks to come",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 39,
+      "in_s": 39.1,
+      "out_s": 40.067,
+      "start_frame": 1173,
+      "end_frame_exclusive": 1202,
+      "angle": "insert",
+      "action": "The plain fork settles into Pip's hand",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 40,
+      "in_s": 40.067,
+      "out_s": 41.067,
+      "start_frame": 1202,
+      "end_frame_exclusive": 1232,
+      "angle": "side",
+      "action": "The band stretches and the pebble flies",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 41,
+      "in_s": 41.067,
+      "out_s": 42.067,
+      "start_frame": 1232,
+      "end_frame_exclusive": 1262,
+      "angle": "arrow",
+      "action": "The top apple snaps from its stem",
+      "picture": "Part 1 original animation"
+    },
+    {
+      "number": 42,
+      "in_s": 42.067,
+      "out_s": 43.6,
+      "start_frame": 1262,
+      "end_frame_exclusive": 1308,
+      "angle": "recede",
+      "action": "The bigger children pass Pip at the edge of the square",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 43,
+      "in_s": 43.6,
+      "out_s": 44.667,
+      "start_frame": 1308,
+      "end_frame_exclusive": 1340,
+      "angle": "low",
+      "action": "Gus lets out one cocky laugh",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 44,
+      "in_s": 44.667,
+      "out_s": 45.533,
+      "start_frame": 1340,
+      "end_frame_exclusive": 1366,
+      "angle": "insert",
+      "action": "He flexes his gauntlet toward the storm",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 45,
+      "in_s": 45.533,
+      "out_s": 46.8,
+      "start_frame": 1366,
+      "end_frame_exclusive": 1404,
+      "angle": "dialog",
+      "action": "Gus delivers the apple tree line",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 46,
+      "in_s": 46.8,
+      "out_s": 47.533,
+      "start_frame": 1404,
+      "end_frame_exclusive": 1426,
+      "angle": "shoulder",
+      "action": "Remy turns back and vouches for Pip",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 47,
+      "in_s": 47.533,
+      "out_s": 48.333,
+      "start_frame": 1426,
+      "end_frame_exclusive": 1450,
+      "angle": "recede",
+      "action": "Pip lights up at Remy's answer",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 48,
+      "in_s": 48.333,
+      "out_s": 49.4,
+      "start_frame": 1450,
+      "end_frame_exclusive": 1482,
+      "angle": "riders",
+      "action": "The two sentinels stride with four riders on their shoulders",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 49,
+      "in_s": 49.4,
+      "out_s": 50.467,
+      "start_frame": 1482,
+      "end_frame_exclusive": 1514,
+      "angle": "riders",
+      "action": "Close on Tara and Gus, then Remy and Pip, seated on the giants' shoulders",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 50,
+      "in_s": 50.467,
+      "out_s": 51.4,
+      "start_frame": 1514,
+      "end_frame_exclusive": 1542,
+      "angle": "orbit",
+      "action": "Tara draws back the bowstring in the wind",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 51,
+      "in_s": 51.4,
+      "out_s": 52.4,
+      "start_frame": 1542,
+      "end_frame_exclusive": 1572,
+      "angle": "dialog",
+      "action": "She calls Gale shot and steadies her arm",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 52,
+      "in_s": 52.4,
+      "out_s": 53.3,
+      "start_frame": 1572,
+      "end_frame_exclusive": 1599,
+      "angle": "arrow",
+      "action": "Follow the teal bolt away on Fwoosh",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 53,
+      "in_s": 53.3,
+      "out_s": 54.267,
+      "start_frame": 1599,
+      "end_frame_exclusive": 1628,
+      "angle": "sweep",
+      "action": "The storm takes hold of the wind ribbons and twists them inward",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 15,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 54,
+      "in_s": 54.267,
+      "out_s": 55.5,
+      "start_frame": 1628,
+      "end_frame_exclusive": 1665,
+      "angle": "macro",
+      "action": "The last bright trace disappears into the vortex",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 19,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 55,
+      "in_s": 55.5,
+      "out_s": 56.4,
+      "start_frame": 1665,
+      "end_frame_exclusive": 1692,
+      "angle": "rise",
+      "action": "Gus plants his foot and jumps",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 56,
+      "in_s": 56.4,
+      "out_s": 57.333,
+      "start_frame": 1692,
+      "end_frame_exclusive": 1720,
+      "angle": "dialog",
+      "action": "Gus calls Boulder punch on his way up",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 57,
+      "in_s": 57.333,
+      "out_s": 58.267,
+      "start_frame": 1720,
+      "end_frame_exclusive": 1748,
+      "angle": "low",
+      "action": "The stone fist parts the cloud without hitting anything solid",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 58,
+      "in_s": 58.267,
+      "out_s": 58.833,
+      "start_frame": 1748,
+      "end_frame_exclusive": 1765,
+      "angle": "chase",
+      "action": "Gus tumbles clear of the cloud toward the plaza",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 59,
+      "in_s": 58.833,
+      "out_s": 59.567,
+      "start_frame": 1765,
+      "end_frame_exclusive": 1787,
+      "angle": "jolt",
+      "action": "He lands safely in the puddle with a big splash",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 60,
+      "in_s": 59.567,
+      "out_s": 60.467,
+      "start_frame": 1787,
+      "end_frame_exclusive": 1814,
+      "angle": "ground",
+      "action": "Water drips as the grumpy kid sits up",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 61,
+      "in_s": 60.467,
+      "out_s": 61.3,
+      "start_frame": 1814,
+      "end_frame_exclusive": 1839,
+      "angle": "quiet",
+      "action": "Remy takes a breath and sets his feet",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 62,
+      "in_s": 61.3,
+      "out_s": 62.4,
+      "start_frame": 1839,
+      "end_frame_exclusive": 1872,
+      "angle": "swing",
+      "action": "He draws the blade through a wide shoulder-led sweep",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 63,
+      "in_s": 62.4,
+      "out_s": 63.4,
+      "start_frame": 1872,
+      "end_frame_exclusive": 1902,
+      "angle": "air",
+      "action": "A bright seam splits the storm in half",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 64,
+      "in_s": 63.4,
+      "out_s": 64.367,
+      "start_frame": 1902,
+      "end_frame_exclusive": 1931,
+      "angle": "rise",
+      "action": "The two cloud edges roll toward one another",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 65,
+      "in_s": 64.367,
+      "out_s": 65.467,
+      "start_frame": 1931,
+      "end_frame_exclusive": 1964,
+      "angle": "orbit",
+      "action": "Vapor closes the opening like smoke",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 17,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 66,
+      "in_s": 65.467,
+      "out_s": 66.567,
+      "start_frame": 1964,
+      "end_frame_exclusive": 1997,
+      "angle": "sweep",
+      "action": "The lantern eyes flare with the dragon's rumbling laugh",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 17,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 67,
+      "in_s": 66.567,
+      "out_s": 67.333,
+      "start_frame": 1997,
+      "end_frame_exclusive": 2020,
+      "angle": "jolt",
+      "action": "Lightning rattles the clock tower on Thunder",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 68,
+      "in_s": 67.333,
+      "out_s": 68.133,
+      "start_frame": 2020,
+      "end_frame_exclusive": 2044,
+      "angle": "low",
+      "action": "Push closer as the bell swings inside its arch",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 69,
+      "in_s": 68.133,
+      "out_s": 69.2,
+      "start_frame": 2044,
+      "end_frame_exclusive": 2076,
+      "angle": "dialog",
+      "action": "Pip spots something no one else sees",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 70,
+      "in_s": 69.2,
+      "out_s": 70.367,
+      "start_frame": 2076,
+      "end_frame_exclusive": 2111,
+      "angle": "shoulder",
+      "action": "The pointing hand leads us through the storm",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 71,
+      "in_s": 70.367,
+      "out_s": 71.433,
+      "start_frame": 2111,
+      "end_frame_exclusive": 2143,
+      "angle": "rocket",
+      "action": "Crash through the dark swirl toward a small glint",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 17,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 72,
+      "in_s": 71.433,
+      "out_s": 72.567,
+      "start_frame": 2143,
+      "end_frame_exclusive": 2177,
+      "angle": "macro",
+      "action": "The apple-sized crystal crackles alone",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 73,
+      "in_s": 72.567,
+      "out_s": 73.667,
+      "start_frame": 2177,
+      "end_frame_exclusive": 2210,
+      "angle": "orbit",
+      "action": "Clouds draw inward around the stone",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 17,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 74,
+      "in_s": 73.667,
+      "out_s": 74.8,
+      "start_frame": 2210,
+      "end_frame_exclusive": 2244,
+      "angle": "side",
+      "action": "The vortex holds a clean gap around its heart",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 18,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 75,
+      "in_s": 74.8,
+      "out_s": 75.9,
+      "start_frame": 2244,
+      "end_frame_exclusive": 2277,
+      "angle": "swing",
+      "action": "Remy takes another huge swing",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 76,
+      "in_s": 75.9,
+      "out_s": 76.9,
+      "start_frame": 2277,
+      "end_frame_exclusive": 2307,
+      "angle": "air",
+      "action": "The blade clips the clouds wide of the target",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 77,
+      "in_s": 76.9,
+      "out_s": 78.0,
+      "start_frame": 2307,
+      "end_frame_exclusive": 2340,
+      "angle": "side",
+      "action": "The crystal remains in place behind the passing blade",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 17,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 78,
+      "in_s": 78.0,
+      "out_s": 79.167,
+      "start_frame": 2340,
+      "end_frame_exclusive": 2375,
+      "angle": "reaction",
+      "action": "Remy sees that he missed",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 79,
+      "in_s": 79.167,
+      "out_s": 80.267,
+      "start_frame": 2375,
+      "end_frame_exclusive": 2408,
+      "angle": "jolt",
+      "action": "Wind rattles the group and sweeps across the plaza",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 80,
+      "in_s": 80.267,
+      "out_s": 81.6,
+      "start_frame": 2408,
+      "end_frame_exclusive": 2448,
+      "angle": "low",
+      "action": "Tara protects her eyes from the gale",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 81,
+      "in_s": 81.6,
+      "out_s": 82.9,
+      "start_frame": 2448,
+      "end_frame_exclusive": 2487,
+      "angle": "quiet",
+      "action": "Only Pip holds still enough to aim",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ],
+      "native_frames": 20,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 82,
+      "in_s": 82.9,
+      "out_s": 83.9,
+      "start_frame": 2487,
+      "end_frame_exclusive": 2517,
+      "angle": "low",
+      "action": "A sentinel scoops Pip up on its open palm",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 83,
+      "in_s": 83.9,
+      "out_s": 84.9,
+      "start_frame": 2517,
+      "end_frame_exclusive": 2547,
+      "angle": "rise",
+      "action": "The hand rises clear of the storm line",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 84,
+      "in_s": 84.9,
+      "out_s": 85.867,
+      "start_frame": 2547,
+      "end_frame_exclusive": 2576,
+      "angle": "insert",
+      "action": "The leather pouch comes back to Pip's hand",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 85,
+      "in_s": 85.867,
+      "out_s": 86.833,
+      "start_frame": 2576,
+      "end_frame_exclusive": 2605,
+      "angle": "macro",
+      "action": "Show the plain wooden Common fork clearly",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 86,
+      "in_s": 86.833,
+      "out_s": 87.867,
+      "start_frame": 2605,
+      "end_frame_exclusive": 2636,
+      "angle": "profile",
+      "action": "Pip sights the stone without blinking",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 87,
+      "in_s": 87.867,
+      "out_s": 88.433,
+      "start_frame": 2636,
+      "end_frame_exclusive": 2653,
+      "angle": "arrow",
+      "action": "Thwip sends the small pebble down the narrow lane",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 88,
+      "in_s": 88.433,
+      "out_s": 89.0,
+      "start_frame": 2653,
+      "end_frame_exclusive": 2670,
+      "angle": "arrow",
+      "action": "The pebble threads past the swirling cloud",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 89,
+      "in_s": 89.0,
+      "out_s": 89.467,
+      "start_frame": 2670,
+      "end_frame_exclusive": 2684,
+      "angle": "jolt",
+      "action": "A small spark marks its exact contact with the gem",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 90,
+      "in_s": 89.467,
+      "out_s": 90.567,
+      "start_frame": 2684,
+      "end_frame_exclusive": 2717,
+      "angle": "rise",
+      "action": "The stone pops free and rises into clear air",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 91,
+      "in_s": 90.567,
+      "out_s": 91.533,
+      "start_frame": 2717,
+      "end_frame_exclusive": 2746,
+      "angle": "side",
+      "action": "The bright stone follows an apple-like arc",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 92,
+      "in_s": 91.533,
+      "out_s": 92.333,
+      "start_frame": 2746,
+      "end_frame_exclusive": 2770,
+      "angle": "air",
+      "action": "The storm starts to lose its shape",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 13,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 93,
+      "in_s": 92.333,
+      "out_s": 93.433,
+      "start_frame": 2770,
+      "end_frame_exclusive": 2803,
+      "angle": "recede",
+      "action": "Loose cloud banks separate around the missing stone",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 17,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 94,
+      "in_s": 93.433,
+      "out_s": 94.733,
+      "start_frame": 2803,
+      "end_frame_exclusive": 2842,
+      "angle": "dialog",
+      "action": "Pip calls Now, Remy",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 95,
+      "in_s": 94.733,
+      "out_s": 95.733,
+      "start_frame": 2842,
+      "end_frame_exclusive": 2872,
+      "angle": "rocket",
+      "action": "Remy leaps under a great downstroke of his wings",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 96,
+      "in_s": 95.733,
+      "out_s": 96.667,
+      "start_frame": 2872,
+      "end_frame_exclusive": 2900,
+      "angle": "swing",
+      "action": "The raised blade carves one bright arc across the sky",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 97,
+      "in_s": 96.667,
+      "out_s": 97.767,
+      "start_frame": 2900,
+      "end_frame_exclusive": 2933,
+      "angle": "air",
+      "action": "The storm bursts open along the arc",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 98,
+      "in_s": 97.767,
+      "out_s": 98.733,
+      "start_frame": 2933,
+      "end_frame_exclusive": 2962,
+      "angle": "rise",
+      "action": "Sun shafts spread from the gap into the isles",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 99,
+      "in_s": 98.733,
+      "out_s": 99.733,
+      "start_frame": 2962,
+      "end_frame_exclusive": 2992,
+      "angle": "low",
+      "action": "Warm light comes back to the two giants",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ],
+      "native_frames": 16,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 100,
+      "in_s": 99.733,
+      "out_s": 102.6,
+      "start_frame": 2992,
+      "end_frame_exclusive": 3078,
+      "angle": "oath",
+      "action": "The dragon looks to the blade, then bows to Remy",
+      "picture": "Kling"
+    },
+    {
+      "number": 101,
+      "in_s": 102.6,
+      "out_s": 103.667,
+      "start_frame": 3078,
+      "end_frame_exclusive": 3110,
+      "angle": "recede",
+      "action": "The huge cloud shape condenses into a bright puff",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 102,
+      "in_s": 103.667,
+      "out_s": 104.467,
+      "start_frame": 3110,
+      "end_frame_exclusive": 3134,
+      "angle": "orbit",
+      "action": "Lightning curls around the shrinking horns",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 103,
+      "in_s": 104.467,
+      "out_s": 105.533,
+      "start_frame": 3134,
+      "end_frame_exclusive": 3166,
+      "angle": "quiet",
+      "action": "The small cloud dragon emerges from the vapor",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 104,
+      "in_s": 105.533,
+      "out_s": 106.533,
+      "start_frame": 3166,
+      "end_frame_exclusive": 3196,
+      "angle": "portrait",
+      "action": "The little wings and tail move above a tiny rain shower",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 105,
+      "in_s": 106.533,
+      "out_s": 107.633,
+      "start_frame": 3196,
+      "end_frame_exclusive": 3229,
+      "angle": "ground",
+      "action": "The first sentinel pushes off the paving",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 106,
+      "in_s": 107.633,
+      "out_s": 108.733,
+      "start_frame": 3229,
+      "end_frame_exclusive": 3262,
+      "angle": "rise",
+      "action": "Both rise to their full height through dusty sunlight",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 107,
+      "in_s": 108.733,
+      "out_s": 109.733,
+      "start_frame": 3262,
+      "end_frame_exclusive": 3292,
+      "angle": "patina",
+      "action": "The visor light softens as they straighten",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ],
+      "native_frames": 16,
+      "cadence": "Rendered alternate frames and both cut boundaries. In-between samples use temporal interpolation."
+    },
+    {
+      "number": 108,
+      "in_s": 109.733,
+      "out_s": 110.867,
+      "start_frame": 3292,
+      "end_frame_exclusive": 3326,
+      "angle": "air",
+      "action": "The two stand tall together, their job done",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        756,
+        1344
+      ]
+    },
+    {
+      "number": 109,
+      "in_s": 110.867,
+      "out_s": 111.867,
+      "start_frame": 3326,
+      "end_frame_exclusive": 3356,
+      "angle": "profile",
+      "action": "The recovered stone drops out of the clearing sky",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 110,
+      "in_s": 111.867,
+      "out_s": 112.933,
+      "start_frame": 3356,
+      "end_frame_exclusive": 3388,
+      "angle": "palm",
+      "action": "It lands in Pip's block hand",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 111,
+      "in_s": 112.933,
+      "out_s": 113.733,
+      "start_frame": 3388,
+      "end_frame_exclusive": 3412,
+      "angle": "portrait",
+      "action": "Light from the stone reaches Pip's eyes",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 112,
+      "in_s": 113.733,
+      "out_s": 114.533,
+      "start_frame": 3412,
+      "end_frame_exclusive": 3436,
+      "angle": "insert",
+      "action": "He fits the stone into the fork",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 113,
+      "in_s": 114.533,
+      "out_s": 115.3,
+      "start_frame": 3436,
+      "end_frame_exclusive": 3459,
+      "angle": "side",
+      "action": "The Common slingshot begins to warm",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 114,
+      "in_s": 115.3,
+      "out_s": 116.3,
+      "start_frame": 3459,
+      "end_frame_exclusive": 3489,
+      "angle": "orbit",
+      "action": "Gold light climbs the fork with each rarity beat",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 115,
+      "in_s": 116.3,
+      "out_s": 117.167,
+      "start_frame": 3489,
+      "end_frame_exclusive": 3515,
+      "angle": "jewel",
+      "action": "The finished Legendary slingshot radiates gold light",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 116,
+      "in_s": 117.167,
+      "out_s": 118.267,
+      "start_frame": 3515,
+      "end_frame_exclusive": 3548,
+      "angle": "track",
+      "action": "The small dragon follows Gus back across the square",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 117,
+      "in_s": 118.267,
+      "out_s": 119.433,
+      "start_frame": 3548,
+      "end_frame_exclusive": 3583,
+      "angle": "reaction",
+      "action": "Gus looks up as cold drops hit his hair",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 118,
+      "in_s": 119.433,
+      "out_s": 120.6,
+      "start_frame": 3583,
+      "end_frame_exclusive": 3618,
+      "angle": "side",
+      "action": "He hurries toward the chest with rain still following him",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 119,
+      "in_s": 120.6,
+      "out_s": 121.6,
+      "start_frame": 3618,
+      "end_frame_exclusive": 3648,
+      "angle": "low",
+      "action": "He reaches up and touches the golden chest",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 120,
+      "in_s": 121.6,
+      "out_s": 122.533,
+      "start_frame": 3648,
+      "end_frame_exclusive": 3676,
+      "angle": "rise",
+      "action": "The lid opens and an umbrella springs into his hand",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    },
+    {
+      "number": 121,
+      "in_s": 122.533,
+      "out_s": 123.8,
+      "start_frame": 3676,
+      "end_frame_exclusive": 3714,
+      "angle": "quiet",
+      "action": "The canopy catches the downpour as Gus gives a deadpan stare",
+      "picture": "Blender",
+      "blender_render_dimensions": [
+        864,
+        1536
+      ]
+    }
+  ],
+  "title_band": "The area 9–20% from the top during the first three seconds is clear for the finishing title.",
+  "cover_from_first_decoded_frame": true,
+  "audio": {
+    "lines_checked": 40,
+    "max_alignment_offset_ms": 0.0,
+    "min_line_correlation": 0.9107,
+    "mono_phone_voice_over_residual_p05_db": 9.44,
+    "stereo_fold_to_mono_verified": true,
+    "locked_voice": "skyknight2-voice-final.mp3",
+    "voice_sha256": "9afcca35d0a2a99ec263124c8f58f03df147a94a87d0a898c7591684085bb916",
+    "cues": 219,
+    "ambience_regions": 22,
+    "recordings": [
+      "bell",
+      "fs_arrow-whoosh-five-passes-3",
+      "fs_boulder-hit-rock-pile-1",
+      "fs_bow-release-arrow-flyby-2",
+      "fs_bow-release-string-1",
+      "fs_chest-open-antique-trunk-1",
+      "fs_chest-open-metal-lid-2",
+      "fs_cliff-wind-pyrenees-loop-1",
+      "fs_cliff-wind-swiss-alps-loop-2",
+      "fs_crowd-gasp-small-hall-1",
+      "fs_crowd-laugh-outdoor-kids-1",
+      "fs_crowd-laugh-playground-2",
+      "fs_giant-stomp-forest-1",
+      "fs_giant-stomp-heavy-run-2",
+      "fs_magic-hum-resonant-bass-1",
+      "fs_magic-hum-singing-bowl-2",
+      "fs_magic-sparkle-chime-bar-2",
+      "fs_magic-sparkle-wind-chimes-1",
+      "fs_rock-crack-falling-rock-2",
+      "fs_stone-grind-dragged-slab-1",
+      "fs_stone-grind-heavy-door-2",
+      "fs_sword-draw-machete-ring-1",
+      "fs_sword-draw-unsheathe-2",
+      "fs_town-square-quiet-chatter-loop-2",
+      "fs_town-square-swallows-market-loop-1",
+      "fs_wind-gust-heavy-1",
+      "fs_wind-gust-trees-2",
+      "fs_wing-flaps-close-bird-2",
+      "fs_wing-flaps-giant-foley-3",
+      "kn_beltHandle1",
+      "kn_chop",
+      "kn_cloth1",
+      "kn_cloth2",
+      "kn_cloth3",
+      "kn_cloth4",
+      "kn_clothBelt",
+      "kn_clothBelt2",
+      "kn_creak1",
+      "kn_creak2",
+      "kn_creak3",
+      "kn_dropLeather",
+      "kn_footstep00",
+      "kn_footstep01",
+      "kn_footstep02",
+      "kn_footstep03",
+      "kn_footstep04",
+      "kn_footstep05",
+      "kn_footstep06",
+      "kn_footstep07",
+      "kn_footstep08",
+      "kn_footstep09",
+      "kn_handleSmallLeather",
+      "kn_handleSmallLeather2",
+      "kn_metalClick",
+      "kn_metalLatch",
+      "rain",
+      "thunder",
+      "umbrella-rain",
+      "water-splash"
+    ],
+    "new_cc0_recordings": {
+      "thunder": {
+        "recordist": "Fission9",
+        "source": "https://freesound.org/people/Fission9/sounds/534023/",
+        "license": "CC0 1.0"
+      },
+      "rain": {
+        "recordist": "soundrecorder7",
+        "source": "https://freesound.org/people/soundrecorder7/sounds/167034/",
+        "license": "CC0 1.0"
+      },
+      "umbrella-rain": {
+        "recordist": "T.I.B",
+        "source": "https://freesound.org/people/T.I.B/sounds/788719/",
+        "license": "CC0 1.0"
+      },
+      "water-splash": {
+        "recordist": "yurkobb",
+        "source": "https://freesound.org/people/yurkobb/sounds/280219/",
+        "license": "CC0 1.0"
+      },
+      "bell": {
+        "recordist": "crooner",
+        "source": "https://freesound.org/people/crooner/sounds/42928/",
+        "license": "CC0 1.0"
+      }
+    },
+    "exact_effect_seconds": {
+      "Rrrumble": 21.23,
+      "Fwoosh": 52.389,
+      "Splash": 58.82,
+      "Thunder": 66.558,
+      "Thwip": 87.857,
+      "stone pops": 89.899,
+      "storm burst": 96.651,
+      "bow": 101.373,
+      "Legendary": 116.304,
+      "umbrella": 123.141
+    },
+    "sound_design": "Separate recorded wind, rainfall, town ambience, footsteps and contact layers. The Master soundtrack contains no music.",
+    "review_method": "Decoded loudness and peak, mono phone-band comparison, identical encoded audio across editions, and waveform alignment across all 40 narration lines. Audio playback was unavailable in the review interface."
+  },
+  "package_differences": [],
+  "files": {
+    "notext.mp4": {
+      "frames": 3714,
+      "mean_luma": 114.74,
+      "frame_0_mean_luma": 122.99,
+      "min_luma": 81.19,
+      "max_luma": 163.46,
+      "blank_frames": [],
+      "missing_texture_frames": [],
+      "shot_readback": [
+        {
+          "shot": 1,
+          "mean_luma": 124.37,
+          "mean_motion": 1.086,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 36
+        },
+        {
+          "shot": 2,
+          "mean_luma": 125.16,
+          "mean_motion": 7.135,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 71
+        },
+        {
+          "shot": 3,
+          "mean_luma": 125.05,
+          "mean_motion": 1.344,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 76
+        },
+        {
+          "shot": 4,
+          "mean_luma": 124.86,
+          "mean_motion": 12.11,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 139
+        },
+        {
+          "shot": 5,
+          "mean_luma": 124.63,
+          "mean_motion": 3.011,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 159
+        },
+        {
+          "shot": 6,
+          "mean_luma": 124.77,
+          "mean_motion": 6.612,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 187
+        },
+        {
+          "shot": 7,
+          "mean_luma": 125.03,
+          "mean_motion": 2.594,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 239
+        },
+        {
+          "shot": 8,
+          "mean_luma": 123.9,
+          "mean_motion": 12.052,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 249
+        },
+        {
+          "shot": 9,
+          "mean_luma": 128.93,
+          "mean_motion": 6.295,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 280
+        },
+        {
+          "shot": 10,
+          "mean_luma": 125.08,
+          "mean_motion": 1.619,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 315
+        },
+        {
+          "shot": 11,
+          "mean_luma": 124.68,
+          "mean_motion": 2.468,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 339
+        },
+        {
+          "shot": 12,
+          "mean_luma": 124.96,
+          "mean_motion": 4.013,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 384
+        },
+        {
+          "shot": 13,
+          "mean_luma": 125.18,
+          "mean_motion": 5.623,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 434
+        },
+        {
+          "shot": 14,
+          "mean_luma": 126.16,
+          "mean_motion": 11.372,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 442
+        },
+        {
+          "shot": 15,
+          "mean_luma": 124.5,
+          "mean_motion": 3.784,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 471
+        },
+        {
+          "shot": 16,
+          "mean_luma": 125.72,
+          "mean_motion": 5.467,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 495
+        },
+        {
+          "shot": 17,
+          "mean_luma": 92.75,
+          "mean_motion": 3.956,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 552
+        },
+        {
+          "shot": 18,
+          "mean_luma": 101.09,
+          "mean_motion": 4.615,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 558
+        },
+        {
+          "shot": 19,
+          "mean_luma": 100.68,
+          "mean_motion": 2.496,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 612
+        },
+        {
+          "shot": 20,
+          "mean_luma": 102.33,
+          "mean_motion": 7.979,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 625
+        },
+        {
+          "shot": 21,
+          "mean_luma": 101.36,
+          "mean_motion": 2.925,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 638
+        },
+        {
+          "shot": 22,
+          "mean_luma": 97.65,
+          "mean_motion": 2.018,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 684
+        },
+        {
+          "shot": 23,
+          "mean_luma": 97.54,
+          "mean_motion": 1.749,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 703
+        },
+        {
+          "shot": 24,
+          "mean_luma": 97.35,
+          "mean_motion": 1.584,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 734
+        },
+        {
+          "shot": 25,
+          "mean_luma": 97.47,
+          "mean_motion": 2.499,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 789
+        },
+        {
+          "shot": 26,
+          "mean_luma": 92.48,
+          "mean_motion": 3.759,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 813
+        },
+        {
+          "shot": 27,
+          "mean_luma": 92.94,
+          "mean_motion": 1.303,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 848
+        },
+        {
+          "shot": 28,
+          "mean_luma": 92.79,
+          "mean_motion": 2.62,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 859
+        },
+        {
+          "shot": 29,
+          "mean_luma": 113.21,
+          "mean_motion": 2.324,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 889
+        },
+        {
+          "shot": 30,
+          "mean_luma": 114.79,
+          "mean_motion": 1.224,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 910
+        },
+        {
+          "shot": 31,
+          "mean_luma": 112.3,
+          "mean_motion": 1.399,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 968
+        },
+        {
+          "shot": 32,
+          "mean_luma": 114.61,
+          "mean_motion": 1.841,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1000
+        },
+        {
+          "shot": 33,
+          "mean_luma": 116.79,
+          "mean_motion": 12.226,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1030
+        },
+        {
+          "shot": 34,
+          "mean_luma": 117.67,
+          "mean_motion": 6.389,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1050
+        },
+        {
+          "shot": 35,
+          "mean_luma": 116.17,
+          "mean_motion": 7.39,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1066
+        },
+        {
+          "shot": 36,
+          "mean_luma": 117.66,
+          "mean_motion": 7.48,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1086
+        },
+        {
+          "shot": 37,
+          "mean_luma": 117.3,
+          "mean_motion": 14.117,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1135
+        },
+        {
+          "shot": 38,
+          "mean_luma": 121.43,
+          "mean_motion": 6.47,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1141
+        },
+        {
+          "shot": 39,
+          "mean_luma": 118.86,
+          "mean_motion": 4.706,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1187
+        },
+        {
+          "shot": 40,
+          "mean_luma": 117.56,
+          "mean_motion": 0.839,
+          "near_identical_frames": [
+            1231
+          ],
+          "greatest_motion_frame": 1214
+        },
+        {
+          "shot": 41,
+          "mean_luma": 116.5,
+          "mean_motion": 5.019,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1259
+        },
+        {
+          "shot": 42,
+          "mean_luma": 116.48,
+          "mean_motion": 3.532,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1303
+        },
+        {
+          "shot": 43,
+          "mean_luma": 116.67,
+          "mean_motion": 1.911,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1311
+        },
+        {
+          "shot": 44,
+          "mean_luma": 117.72,
+          "mean_motion": 4.245,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1353
+        },
+        {
+          "shot": 45,
+          "mean_luma": 119.23,
+          "mean_motion": 2.979,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1399
+        },
+        {
+          "shot": 46,
+          "mean_luma": 115.76,
+          "mean_motion": 7.653,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1424
+        },
+        {
+          "shot": 47,
+          "mean_luma": 117.2,
+          "mean_motion": 1.561,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1439
+        },
+        {
+          "shot": 48,
+          "mean_luma": 113.2,
+          "mean_motion": 2.666,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1474
+        },
+        {
+          "shot": 49,
+          "mean_luma": 117.01,
+          "mean_motion": 5.655,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1498
+        },
+        {
+          "shot": 50,
+          "mean_luma": 112.71,
+          "mean_motion": 11.273,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1532
+        },
+        {
+          "shot": 51,
+          "mean_luma": 113.06,
+          "mean_motion": 3.581,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1557
+        },
+        {
+          "shot": 52,
+          "mean_luma": 112.55,
+          "mean_motion": 18.34,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1583
+        },
+        {
+          "shot": 53,
+          "mean_luma": 103.32,
+          "mean_motion": 5.342,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1606
+        },
+        {
+          "shot": 54,
+          "mean_luma": 103.57,
+          "mean_motion": 4.297,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1649
+        },
+        {
+          "shot": 55,
+          "mean_luma": 114.32,
+          "mean_motion": 11.717,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1690
+        },
+        {
+          "shot": 56,
+          "mean_luma": 114.64,
+          "mean_motion": 4.517,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1708
+        },
+        {
+          "shot": 57,
+          "mean_luma": 112.21,
+          "mean_motion": 6.173,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1745
+        },
+        {
+          "shot": 58,
+          "mean_luma": 114.64,
+          "mean_motion": 13.788,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1750
+        },
+        {
+          "shot": 59,
+          "mean_luma": 115.29,
+          "mean_motion": 11.99,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1768
+        },
+        {
+          "shot": 60,
+          "mean_luma": 114.68,
+          "mean_motion": 3.788,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1813
+        },
+        {
+          "shot": 61,
+          "mean_luma": 110.77,
+          "mean_motion": 10.949,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1823
+        },
+        {
+          "shot": 62,
+          "mean_luma": 112.18,
+          "mean_motion": 11.093,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1845
+        },
+        {
+          "shot": 63,
+          "mean_luma": 102.08,
+          "mean_motion": 7.09,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1895
+        },
+        {
+          "shot": 64,
+          "mean_luma": 102.81,
+          "mean_motion": 9.181,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1930
+        },
+        {
+          "shot": 65,
+          "mean_luma": 102.95,
+          "mean_motion": 4.477,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1944
+        },
+        {
+          "shot": 66,
+          "mean_luma": 92.51,
+          "mean_motion": 1.319,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1970
+        },
+        {
+          "shot": 67,
+          "mean_luma": 101.51,
+          "mean_motion": 3.613,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1998
+        },
+        {
+          "shot": 68,
+          "mean_luma": 101.72,
+          "mean_motion": 9.837,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2043
+        },
+        {
+          "shot": 69,
+          "mean_luma": 101.38,
+          "mean_motion": 2.352,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2053
+        },
+        {
+          "shot": 70,
+          "mean_luma": 112.26,
+          "mean_motion": 0.302,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2110
+        },
+        {
+          "shot": 71,
+          "mean_luma": 103.31,
+          "mean_motion": 4.587,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2142
+        },
+        {
+          "shot": 72,
+          "mean_luma": 104.17,
+          "mean_motion": 5.875,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2144
+        },
+        {
+          "shot": 73,
+          "mean_luma": 103.65,
+          "mean_motion": 4.523,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2203
+        },
+        {
+          "shot": 74,
+          "mean_luma": 103.35,
+          "mean_motion": 4.355,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2243
+        },
+        {
+          "shot": 75,
+          "mean_luma": 112.45,
+          "mean_motion": 13.403,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2261
+        },
+        {
+          "shot": 76,
+          "mean_luma": 105.33,
+          "mean_motion": 9.574,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2289
+        },
+        {
+          "shot": 77,
+          "mean_luma": 105.93,
+          "mean_motion": 8.107,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2325
+        },
+        {
+          "shot": 78,
+          "mean_luma": 115.78,
+          "mean_motion": 5.313,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2341
+        },
+        {
+          "shot": 79,
+          "mean_luma": 114.78,
+          "mean_motion": 9.76,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2376
+        },
+        {
+          "shot": 80,
+          "mean_luma": 112.36,
+          "mean_motion": 3.524,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2429
+        },
+        {
+          "shot": 81,
+          "mean_luma": 112.04,
+          "mean_motion": 3.488,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2485
+        },
+        {
+          "shot": 82,
+          "mean_luma": 112.25,
+          "mean_motion": 2.23,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2489
+        },
+        {
+          "shot": 83,
+          "mean_luma": 112.27,
+          "mean_motion": 3.807,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2541
+        },
+        {
+          "shot": 84,
+          "mean_luma": 112.6,
+          "mean_motion": 2.988,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2574
+        },
+        {
+          "shot": 85,
+          "mean_luma": 113.01,
+          "mean_motion": 2.597,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2601
+        },
+        {
+          "shot": 86,
+          "mean_luma": 113.4,
+          "mean_motion": 1.38,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2631
+        },
+        {
+          "shot": 87,
+          "mean_luma": 117.35,
+          "mean_motion": 22.487,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2644
+        },
+        {
+          "shot": 88,
+          "mean_luma": 113.8,
+          "mean_motion": 18.17,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2668
+        },
+        {
+          "shot": 89,
+          "mean_luma": 103.82,
+          "mean_motion": 19.76,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2672
+        },
+        {
+          "shot": 90,
+          "mean_luma": 103.02,
+          "mean_motion": 8.308,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2708
+        },
+        {
+          "shot": 91,
+          "mean_luma": 105.6,
+          "mean_motion": 10.105,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2721
+        },
+        {
+          "shot": 92,
+          "mean_luma": 102.02,
+          "mean_motion": 4.656,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2769
+        },
+        {
+          "shot": 93,
+          "mean_luma": 103.26,
+          "mean_motion": 4.917,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2799
+        },
+        {
+          "shot": 94,
+          "mean_luma": 128.53,
+          "mean_motion": 9.067,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2821
+        },
+        {
+          "shot": 95,
+          "mean_luma": 112.33,
+          "mean_motion": 17.215,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2867
+        },
+        {
+          "shot": 96,
+          "mean_luma": 112.26,
+          "mean_motion": 13.045,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2875
+        },
+        {
+          "shot": 97,
+          "mean_luma": 102.54,
+          "mean_motion": 5.129,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2925
+        },
+        {
+          "shot": 98,
+          "mean_luma": 123.26,
+          "mean_motion": 9.784,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2934
+        },
+        {
+          "shot": 99,
+          "mean_luma": 124.52,
+          "mean_motion": 1.733,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2991
+        },
+        {
+          "shot": 100,
+          "mean_luma": 124.19,
+          "mean_motion": 1.078,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3033
+        },
+        {
+          "shot": 101,
+          "mean_luma": 125.66,
+          "mean_motion": 7.221,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3089
+        },
+        {
+          "shot": 102,
+          "mean_luma": 124.33,
+          "mean_motion": 9.778,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3117
+        },
+        {
+          "shot": 103,
+          "mean_luma": 125.04,
+          "mean_motion": 5.551,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3160
+        },
+        {
+          "shot": 104,
+          "mean_luma": 126.11,
+          "mean_motion": 6.716,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3187
+        },
+        {
+          "shot": 105,
+          "mean_luma": 124.42,
+          "mean_motion": 1.752,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3225
+        },
+        {
+          "shot": 106,
+          "mean_luma": 124.39,
+          "mean_motion": 1.802,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3232
+        },
+        {
+          "shot": 107,
+          "mean_luma": 124.27,
+          "mean_motion": 2.124,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3278
+        },
+        {
+          "shot": 108,
+          "mean_luma": 124.29,
+          "mean_motion": 3.533,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3293
+        },
+        {
+          "shot": 109,
+          "mean_luma": 125.26,
+          "mean_motion": 10.087,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3350
+        },
+        {
+          "shot": 110,
+          "mean_luma": 125.62,
+          "mean_motion": 6.623,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3366
+        },
+        {
+          "shot": 111,
+          "mean_luma": 124.11,
+          "mean_motion": 2.393,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3401
+        },
+        {
+          "shot": 112,
+          "mean_luma": 125.41,
+          "mean_motion": 6.871,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3415
+        },
+        {
+          "shot": 113,
+          "mean_luma": 125.51,
+          "mean_motion": 7.146,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3439
+        },
+        {
+          "shot": 114,
+          "mean_luma": 125.4,
+          "mean_motion": 5.645,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3473
+        },
+        {
+          "shot": 115,
+          "mean_luma": 125.6,
+          "mean_motion": 6.409,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3491
+        },
+        {
+          "shot": 116,
+          "mean_luma": 123.32,
+          "mean_motion": 6.972,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3518
+        },
+        {
+          "shot": 117,
+          "mean_luma": 123.32,
+          "mean_motion": 6.203,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3566
+        },
+        {
+          "shot": 118,
+          "mean_luma": 123.82,
+          "mean_motion": 5.545,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3598
+        },
+        {
+          "shot": 119,
+          "mean_luma": 124.83,
+          "mean_motion": 6.892,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3629
+        },
+        {
+          "shot": 120,
+          "mean_luma": 124.67,
+          "mean_motion": 15.997,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3663
+        },
+        {
+          "shot": 121,
+          "mean_luma": 124.36,
+          "mean_motion": 2.308,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3677
+        }
+      ],
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -2.1,
+      "audio_sha256": "SHA256=d19257d1452ab098e7e06d46fc695159ba739ccfb9d6b4d74c80347e077fbb70",
+      "sha256": "33f5dc3bdc8f3a7109b8c1a990af03790241421ec492a62908bb59914f98b0ff",
+      "bytes": 98501370
+    },
+    "clean.mp4": {
+      "frames": 3714,
+      "mean_luma": 114.61,
+      "frame_0_mean_luma": 124.07,
+      "min_luma": 83.57,
+      "max_luma": 161.12,
+      "blank_frames": [],
+      "missing_texture_frames": [],
+      "shot_readback": [
+        {
+          "shot": 1,
+          "mean_luma": 125.67,
+          "mean_motion": 1.365,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 25
+        },
+        {
+          "shot": 2,
+          "mean_luma": 124.32,
+          "mean_motion": 7.235,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 71
+        },
+        {
+          "shot": 3,
+          "mean_luma": 125.55,
+          "mean_motion": 1.719,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 85
+        },
+        {
+          "shot": 4,
+          "mean_luma": 124.21,
+          "mean_motion": 11.892,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 139
+        },
+        {
+          "shot": 5,
+          "mean_luma": 123.88,
+          "mean_motion": 3.234,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 149
+        },
+        {
+          "shot": 6,
+          "mean_luma": 125.35,
+          "mean_motion": 6.877,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 186
+        },
+        {
+          "shot": 7,
+          "mean_luma": 124.82,
+          "mean_motion": 2.706,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 222
+        },
+        {
+          "shot": 8,
+          "mean_luma": 123.51,
+          "mean_motion": 12.326,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 248
+        },
+        {
+          "shot": 9,
+          "mean_luma": 128.51,
+          "mean_motion": 6.504,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 280
+        },
+        {
+          "shot": 10,
+          "mean_luma": 124.09,
+          "mean_motion": 1.939,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 323
+        },
+        {
+          "shot": 11,
+          "mean_luma": 123.23,
+          "mean_motion": 2.706,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 342
+        },
+        {
+          "shot": 12,
+          "mean_luma": 125.39,
+          "mean_motion": 4.232,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 384
+        },
+        {
+          "shot": 13,
+          "mean_luma": 124.87,
+          "mean_motion": 5.803,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 431
+        },
+        {
+          "shot": 14,
+          "mean_luma": 126.25,
+          "mean_motion": 11.583,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 442
+        },
+        {
+          "shot": 15,
+          "mean_luma": 123.23,
+          "mean_motion": 4.111,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 472
+        },
+        {
+          "shot": 16,
+          "mean_luma": 124.89,
+          "mean_motion": 5.592,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 502
+        },
+        {
+          "shot": 17,
+          "mean_luma": 92.81,
+          "mean_motion": 4.123,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 552
+        },
+        {
+          "shot": 18,
+          "mean_luma": 102.13,
+          "mean_motion": 4.901,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 558
+        },
+        {
+          "shot": 19,
+          "mean_luma": 102.43,
+          "mean_motion": 2.705,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 609
+        },
+        {
+          "shot": 20,
+          "mean_luma": 103.12,
+          "mean_motion": 8.131,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 625
+        },
+        {
+          "shot": 21,
+          "mean_luma": 100.81,
+          "mean_motion": 3.019,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 638
+        },
+        {
+          "shot": 22,
+          "mean_luma": 98.0,
+          "mean_motion": 2.522,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 683
+        },
+        {
+          "shot": 23,
+          "mean_luma": 97.69,
+          "mean_motion": 1.991,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 711
+        },
+        {
+          "shot": 24,
+          "mean_luma": 97.75,
+          "mean_motion": 1.958,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 744
+        },
+        {
+          "shot": 25,
+          "mean_luma": 97.33,
+          "mean_motion": 2.496,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 785
+        },
+        {
+          "shot": 26,
+          "mean_luma": 92.45,
+          "mean_motion": 3.838,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 814
+        },
+        {
+          "shot": 27,
+          "mean_luma": 92.63,
+          "mean_motion": 1.714,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 822
+        },
+        {
+          "shot": 28,
+          "mean_luma": 92.74,
+          "mean_motion": 2.663,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 866
+        },
+        {
+          "shot": 29,
+          "mean_luma": 111.47,
+          "mean_motion": 2.907,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 894
+        },
+        {
+          "shot": 30,
+          "mean_luma": 114.36,
+          "mean_motion": 1.426,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 921
+        },
+        {
+          "shot": 31,
+          "mean_luma": 112.8,
+          "mean_motion": 1.689,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 940
+        },
+        {
+          "shot": 32,
+          "mean_luma": 114.12,
+          "mean_motion": 1.98,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 972
+        },
+        {
+          "shot": 33,
+          "mean_luma": 116.42,
+          "mean_motion": 12.306,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1026
+        },
+        {
+          "shot": 34,
+          "mean_luma": 117.35,
+          "mean_motion": 6.575,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1060
+        },
+        {
+          "shot": 35,
+          "mean_luma": 116.82,
+          "mean_motion": 7.365,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1066
+        },
+        {
+          "shot": 36,
+          "mean_luma": 118.39,
+          "mean_motion": 7.658,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1086
+        },
+        {
+          "shot": 37,
+          "mean_luma": 117.81,
+          "mean_motion": 13.872,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1135
+        },
+        {
+          "shot": 38,
+          "mean_luma": 120.64,
+          "mean_motion": 6.752,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1141
+        },
+        {
+          "shot": 39,
+          "mean_luma": 118.8,
+          "mean_motion": 4.946,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1185
+        },
+        {
+          "shot": 40,
+          "mean_luma": 117.12,
+          "mean_motion": 1.168,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1214
+        },
+        {
+          "shot": 41,
+          "mean_luma": 115.8,
+          "mean_motion": 5.42,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1258
+        },
+        {
+          "shot": 42,
+          "mean_luma": 115.95,
+          "mean_motion": 3.974,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1305
+        },
+        {
+          "shot": 43,
+          "mean_luma": 116.2,
+          "mean_motion": 2.423,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1311
+        },
+        {
+          "shot": 44,
+          "mean_luma": 116.8,
+          "mean_motion": 4.365,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1341
+        },
+        {
+          "shot": 45,
+          "mean_luma": 118.41,
+          "mean_motion": 3.202,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1399
+        },
+        {
+          "shot": 46,
+          "mean_luma": 115.42,
+          "mean_motion": 7.686,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1425
+        },
+        {
+          "shot": 47,
+          "mean_luma": 116.37,
+          "mean_motion": 1.965,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1446
+        },
+        {
+          "shot": 48,
+          "mean_luma": 111.99,
+          "mean_motion": 2.835,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1473
+        },
+        {
+          "shot": 49,
+          "mean_luma": 116.45,
+          "mean_motion": 6.05,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1498
+        },
+        {
+          "shot": 50,
+          "mean_luma": 112.61,
+          "mean_motion": 11.197,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1515
+        },
+        {
+          "shot": 51,
+          "mean_luma": 112.77,
+          "mean_motion": 3.893,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1543
+        },
+        {
+          "shot": 52,
+          "mean_luma": 111.51,
+          "mean_motion": 18.179,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1583
+        },
+        {
+          "shot": 53,
+          "mean_luma": 104.06,
+          "mean_motion": 5.517,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1622
+        },
+        {
+          "shot": 54,
+          "mean_luma": 104.26,
+          "mean_motion": 4.408,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1660
+        },
+        {
+          "shot": 55,
+          "mean_luma": 114.31,
+          "mean_motion": 12.001,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1666
+        },
+        {
+          "shot": 56,
+          "mean_luma": 114.14,
+          "mean_motion": 4.966,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1708
+        },
+        {
+          "shot": 57,
+          "mean_luma": 112.84,
+          "mean_motion": 6.287,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1745
+        },
+        {
+          "shot": 58,
+          "mean_luma": 115.27,
+          "mean_motion": 14.174,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1750
+        },
+        {
+          "shot": 59,
+          "mean_luma": 115.05,
+          "mean_motion": 11.89,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1768
+        },
+        {
+          "shot": 60,
+          "mean_luma": 114.0,
+          "mean_motion": 4.085,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1813
+        },
+        {
+          "shot": 61,
+          "mean_luma": 110.76,
+          "mean_motion": 11.209,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1823
+        },
+        {
+          "shot": 62,
+          "mean_luma": 112.86,
+          "mean_motion": 11.121,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1840
+        },
+        {
+          "shot": 63,
+          "mean_luma": 102.05,
+          "mean_motion": 7.305,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1899
+        },
+        {
+          "shot": 64,
+          "mean_luma": 102.66,
+          "mean_motion": 9.289,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1930
+        },
+        {
+          "shot": 65,
+          "mean_luma": 103.62,
+          "mean_motion": 4.592,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1939
+        },
+        {
+          "shot": 66,
+          "mean_luma": 92.69,
+          "mean_motion": 1.614,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1995
+        },
+        {
+          "shot": 67,
+          "mean_luma": 101.47,
+          "mean_motion": 3.59,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 1998
+        },
+        {
+          "shot": 68,
+          "mean_luma": 101.21,
+          "mean_motion": 9.648,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2041
+        },
+        {
+          "shot": 69,
+          "mean_luma": 101.71,
+          "mean_motion": 2.75,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2075
+        },
+        {
+          "shot": 70,
+          "mean_luma": 112.55,
+          "mean_motion": 0.605,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2077
+        },
+        {
+          "shot": 71,
+          "mean_luma": 103.42,
+          "mean_motion": 4.662,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2127
+        },
+        {
+          "shot": 72,
+          "mean_luma": 105.34,
+          "mean_motion": 6.13,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2144
+        },
+        {
+          "shot": 73,
+          "mean_luma": 104.09,
+          "mean_motion": 5.118,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2203
+        },
+        {
+          "shot": 74,
+          "mean_luma": 104.74,
+          "mean_motion": 4.224,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2239
+        },
+        {
+          "shot": 75,
+          "mean_luma": 113.43,
+          "mean_motion": 13.545,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2245
+        },
+        {
+          "shot": 76,
+          "mean_luma": 104.82,
+          "mean_motion": 9.551,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2288
+        },
+        {
+          "shot": 77,
+          "mean_luma": 105.71,
+          "mean_motion": 8.334,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2308
+        },
+        {
+          "shot": 78,
+          "mean_luma": 115.41,
+          "mean_motion": 5.522,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2341
+        },
+        {
+          "shot": 79,
+          "mean_luma": 115.57,
+          "mean_motion": 9.737,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2376
+        },
+        {
+          "shot": 80,
+          "mean_luma": 113.5,
+          "mean_motion": 3.894,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2424
+        },
+        {
+          "shot": 81,
+          "mean_luma": 111.69,
+          "mean_motion": 3.673,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2485
+        },
+        {
+          "shot": 82,
+          "mean_luma": 112.61,
+          "mean_motion": 2.675,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2488
+        },
+        {
+          "shot": 83,
+          "mean_luma": 112.87,
+          "mean_motion": 4.131,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2518
+        },
+        {
+          "shot": 84,
+          "mean_luma": 112.95,
+          "mean_motion": 3.355,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2548
+        },
+        {
+          "shot": 85,
+          "mean_luma": 113.28,
+          "mean_motion": 2.831,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2594
+        },
+        {
+          "shot": 86,
+          "mean_luma": 112.51,
+          "mean_motion": 1.559,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2617
+        },
+        {
+          "shot": 87,
+          "mean_luma": 116.62,
+          "mean_motion": 22.402,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2644
+        },
+        {
+          "shot": 88,
+          "mean_luma": 113.68,
+          "mean_motion": 17.44,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2668
+        },
+        {
+          "shot": 89,
+          "mean_luma": 104.63,
+          "mean_motion": 19.318,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2672
+        },
+        {
+          "shot": 90,
+          "mean_luma": 102.9,
+          "mean_motion": 8.272,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2707
+        },
+        {
+          "shot": 91,
+          "mean_luma": 105.4,
+          "mean_motion": 10.037,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2725
+        },
+        {
+          "shot": 92,
+          "mean_luma": 102.02,
+          "mean_motion": 4.782,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2769
+        },
+        {
+          "shot": 93,
+          "mean_luma": 104.19,
+          "mean_motion": 5.129,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2792
+        },
+        {
+          "shot": 94,
+          "mean_luma": 127.64,
+          "mean_motion": 9.257,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2821
+        },
+        {
+          "shot": 95,
+          "mean_luma": 111.67,
+          "mean_motion": 16.918,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2867
+        },
+        {
+          "shot": 96,
+          "mean_luma": 112.16,
+          "mean_motion": 12.842,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2875
+        },
+        {
+          "shot": 97,
+          "mean_luma": 103.5,
+          "mean_motion": 4.995,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2901
+        },
+        {
+          "shot": 98,
+          "mean_luma": 122.98,
+          "mean_motion": 10.007,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2934
+        },
+        {
+          "shot": 99,
+          "mean_luma": 123.95,
+          "mean_motion": 2.05,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 2967
+        },
+        {
+          "shot": 100,
+          "mean_luma": 124.82,
+          "mean_motion": 1.414,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3013
+        },
+        {
+          "shot": 101,
+          "mean_luma": 125.25,
+          "mean_motion": 7.473,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3089
+        },
+        {
+          "shot": 102,
+          "mean_luma": 123.5,
+          "mean_motion": 10.104,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3118
+        },
+        {
+          "shot": 103,
+          "mean_luma": 122.41,
+          "mean_motion": 5.716,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3135
+        },
+        {
+          "shot": 104,
+          "mean_luma": 124.11,
+          "mean_motion": 6.856,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3174
+        },
+        {
+          "shot": 105,
+          "mean_luma": 124.71,
+          "mean_motion": 2.269,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3222
+        },
+        {
+          "shot": 106,
+          "mean_luma": 123.93,
+          "mean_motion": 1.873,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3246
+        },
+        {
+          "shot": 107,
+          "mean_luma": 123.38,
+          "mean_motion": 2.496,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3287
+        },
+        {
+          "shot": 108,
+          "mean_luma": 124.55,
+          "mean_motion": 3.54,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3323
+        },
+        {
+          "shot": 109,
+          "mean_luma": 123.9,
+          "mean_motion": 10.43,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3348
+        },
+        {
+          "shot": 110,
+          "mean_luma": 125.34,
+          "mean_motion": 7.072,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3366
+        },
+        {
+          "shot": 111,
+          "mean_luma": 123.08,
+          "mean_motion": 2.675,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3407
+        },
+        {
+          "shot": 112,
+          "mean_luma": 125.2,
+          "mean_motion": 6.831,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3434
+        },
+        {
+          "shot": 113,
+          "mean_luma": 125.03,
+          "mean_motion": 7.224,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3439
+        },
+        {
+          "shot": 114,
+          "mean_luma": 125.27,
+          "mean_motion": 5.716,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3473
+        },
+        {
+          "shot": 115,
+          "mean_luma": 124.68,
+          "mean_motion": 6.565,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3513
+        },
+        {
+          "shot": 116,
+          "mean_luma": 122.84,
+          "mean_motion": 7.277,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3538
+        },
+        {
+          "shot": 117,
+          "mean_luma": 121.93,
+          "mean_motion": 6.775,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3549
+        },
+        {
+          "shot": 118,
+          "mean_luma": 123.7,
+          "mean_motion": 5.852,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3599
+        },
+        {
+          "shot": 119,
+          "mean_luma": 125.59,
+          "mean_motion": 7.288,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3637
+        },
+        {
+          "shot": 120,
+          "mean_luma": 124.8,
+          "mean_motion": 15.808,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3663
+        },
+        {
+          "shot": 121,
+          "mean_luma": 123.62,
+          "mean_motion": 2.543,
+          "near_identical_frames": [],
+          "greatest_motion_frame": 3677
+        }
+      ],
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -2.1,
+      "audio_sha256": "SHA256=d19257d1452ab098e7e06d46fc695159ba739ccfb9d6b4d74c80347e077fbb70",
+      "sha256": "18c5baabb37ccbee1d65c4db2e5198f2e691b579c84749c1d54143adf52d7d77",
+      "bytes": 98507761
+    },
+    "cover.png": {
+      "sha256": "c9142557c08829f3599ed0155fff1ab72345ace79b1dfe17e0acf4d4cb52b05e"
+    }
+  }
+}
