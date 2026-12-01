@@ -1,0 +1,87 @@
+TEX = os.environ.get('WTEX', '/tmp/claude-0/cast2/wardrobe/tex/')
+
+
+def _img(path):
+    p = TEX + path
+    if not os.path.exists(p): return None
+    return bpy.data.images.get(os.path.basename(p)) or bpy.data.images.load(p)
+
+
+def tile(name, tile_file, tint=None, base=(0.5, 0.5, 0.5), scale=0.6, hem=True, trim_file=None, trim_tint=None, sheen=0.0,
+         metal=0.0, rough=0.82, bump=0.35, kind='cotton', top=True):
+    """box-projected image tile (+tint) with procedural folds, hem band (optionally filled with a trim strip), stitches, AO, edge wear"""
+    im = _img(tile_file) if tile_file else None
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    if im is None:   # procedural fallback
+        rgb = tint or base
+        b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*rgb, 1)
+        {'cotton': CT.cotton, 'denim': CT.denim, 'velvet': CT.velvet, 'leather': CT.leather}.get(kind, CT.cotton)(m, rgb)
+        return m
+    nt, b = _fresh(m); g = G(nt)
+    o = g.coords('Object'); gen = g.sep(g.coords('Generated'))
+    mp = g.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (scale, scale, scale); g.l(o, mp.inputs['Vector'])
+    t = g.n('ShaderNodeTexImage', projection='BOX', projection_blend=0.25, extension='REPEAT'); t.image = im; g.l(mp.outputs['Vector'], t.inputs['Vector'])
+    col = t.outputs['Color']
+    if tint: col = g.mixc(1.0, col, tint, blend='MULTIPLY')
+    # folds
+    fm = g.n('ShaderNodeMapping'); fm.inputs['Scale'].default_value = (1.0, 1.0, 3.2); g.l(o, fm.inputs['Vector'])
+    folds = g.noise(fm.outputs['Vector'], 2.2, 3, 0.5)
+    fr = g.n('ShaderNodeMapRange'); fr.inputs['From Min'].default_value = 0.35; fr.inputs['From Max'].default_value = 0.65; g.l(folds, fr.inputs['Value'])
+    shade = g.math('MULTIPLY_ADD', fr.outputs['Result'], 0.38, 0.74)
+    sh = g.n('ShaderNodeCombineColor'); [g.l(shade, sh.inputs[i]) for i in range(3)]
+    col = g.mixc(1.0, col, sh.outputs[0], blend='MULTIPLY')
+    h = g.math('ADD', t.outputs['Alpha'], g.math('MULTIPLY', fr.outputs['Result'], 1.0))
+    lum = g.n('ShaderNodeRGBToBW'); g.l(t.outputs['Color'], lum.inputs[0]); h = g.math('ADD', h, lum.outputs[0])
+    if hem:
+        hb = g.math('MAXIMUM', g.band(gen[2], -0.01, 0.12), g.band(gen[2], 0.92, 1.01)) if top else g.band(gen[2], -0.01, 0.12)
+        tim = _img(trim_file) if trim_file else None
+        if tim is not None:
+            # trim strip: U along the part (object X+Y), V across the band
+            uv = g.n('ShaderNodeCombineXYZ'); xs = g.sep(o)
+            g.l(g.math('MULTIPLY', g.math('ADD', xs[0], xs[1]), 0.5), uv.inputs[0])
+            lo = g.math('LESS_THAN', gen[2], 0.5)
+            vlo = g.math('DIVIDE', gen[2], 0.12); vhi = g.math('DIVIDE', g.math('SUBTRACT', gen[2], 0.92), 0.08)
+            g.l(g.math('ADD', g.math('MULTIPLY', lo, vlo), g.math('MULTIPLY', g.math('SUBTRACT', 1.0, lo), vhi)), uv.inputs[1])
+            tt = g.n('ShaderNodeTexImage', extension='REPEAT'); tt.image = tim; g.l(uv.outputs[0], tt.inputs['Vector'])
+            tc = tt.outputs['Color']
+            if trim_tint: tc = g.mixc(1.0, tc, trim_tint, blend='MULTIPLY')
+            col = g.mixc(hb, col, tc)
+            h = g.math('ADD', h, g.math('MULTIPLY', hb, 0.8))
+        else:
+            dk = g.mixc(1.0, col, (0.6, 0.6, 0.6), blend='MULTIPLY'); col = g.mixc(hb, col, dk)
+            dash = g.math('GREATER_THAN', g.wave(o, 7, 'X', profile='SAW'), 0.45)
+            sb = g.math('MAXIMUM', g.band(gen[2], 0.132, 0.152), g.band(gen[2], 0.888, 0.908)) if top else g.band(gen[2], 0.132, 0.152)
+            st = g.math('MULTIPLY', dash, sb)
+            col = g.mixc(st, col, g.mixc(0.42, col, (1, 1, 1))); h = g.math('ADD', h, g.math('MULTIPLY', hb, -1.0))
+    col = g.mixc(g.math('MULTIPLY', g.math('SUBTRACT', 1.0, g.ao(0.35)), 0.6), col, (0.05, 0.05, 0.06), blend='MIX')
+    col = g.mixc(g.math('MULTIPLY', g.edgewear(0.06), 0.25), col, (1, 1, 1), blend='SCREEN')
+    g.l(col, b.inputs['Base Color']); g.l(g.bump(h, bump), b.inputs['Normal'])
+    b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
+    if sheen:
+        try: b.inputs['Sheen Weight'].default_value = sheen; b.inputs['Sheen Roughness'].default_value = 0.35
+        except KeyError: pass
+    return m
+
+
+def decal(name, img_file, size, loc, parent, rot=(math.radians(90), 0, 0)):
+    """emblem: a thin plane with an alpha image, placed on the chest"""
+    im = _img(img_file)
+    if im is None: return None
+    bpy.ops.mesh.primitive_plane_add(size=1, location=loc); p = bpy.context.active_object; p.name = name
+    p.scale = (size, size, 1); p.rotation_euler = rot; p.parent = parent
+    m = bpy.data.materials.new(name + 'm'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
+    t = nt.nodes.new('ShaderNodeTexImage'); t.image = im
+    nt.links.new(t.outputs['Color'], b.inputs['Base Color']); nt.links.new(t.outputs['Alpha'], b.inputs['Alpha'])
+    b.inputs['Roughness'].default_value = 0.4; b.inputs['Metallic'].default_value = 0.3
+    try: m.surface_render_method = 'BLENDED'
+    except Exception: pass
+    p.data.materials.append(m); return p
+
+
+def swap(name, shirt=None, pants=None):
+    for sfx, m in (('T', shirt), ('AL', shirt), ('AR', shirt), ('LL', pants), ('LR', pants)):
+        if m is None: continue
+        o = bpy.data.objects.get(name + sfx)
+        if o: o.data.materials.clear(); o.data.materials.append(m)
+
+

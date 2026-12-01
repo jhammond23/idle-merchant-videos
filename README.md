@@ -1,3 +1,6 @@
+## HOUSE WARDROBE (12-01, Jake approved the direction): cast-v2/cast-v2-wardrobe.blend
+39 collections "Cast v2 | <Name> | <Basic|Adventurer|Royal>" (textured, packed). New films append people from here. Rules + table: cast-v2/WARDROBE.md.
+
 ## GIANT KNELT REMAKE (11-30 11:15 PM): giant-knelt-remake/
 New Codex chat (GPT Sol 6.2). Read giant-knelt-remake/BUILD-PACKAGE.md. All-new models + full animation, same script/voice (101.6 s). Phase A stills -> main proofs/giant-knelt-remake/approve/, then continue straight into the film. Due Tue morning.
 
