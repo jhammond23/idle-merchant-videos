@@ -21,6 +21,13 @@ SETS = {
     'castle_courtyard': ('CC', 'Backlot | Castle Courtyard'),
     'forest_edge': ('FE', 'Backlot | Forest Edge'),
     'harbor': ('HB', 'Backlot | Harbor'),
+    # Nov 28 places (built by build_<set>.py + apply_cc0_new.py; materials from materials/mats3.py)
+    'dungeon_hall': ('DH', 'Backlot | Dungeon Hall'),
+    'arena': ('AR', 'Backlot | Arena'),
+    'mountain_pass': ('MP', 'Backlot | Mountain Pass'),
+    'snowy_village': ('SV', 'Backlot | Snowy Village'),
+    'sky_isles': ('SI', 'Backlot | Sky Isles'),
+    'market_street': ('MS', 'Backlot | Market Street'),
 }
 PRESETS = ('DAY', 'GOLDEN', 'NIGHT')
 

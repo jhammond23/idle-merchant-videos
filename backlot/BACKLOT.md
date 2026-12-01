@@ -12,6 +12,14 @@ daylight, moonlit nights with warm practicals. Scale 1 m = 3.3 BU (Cast v2 Hero 
 | Castle Courtyard | `castle_courtyard/castle_courtyard.blend` | `Backlot | Castle Courtyard` | `CC` |
 | Forest Edge | `forest_edge/forest_edge.blend` | `Backlot | Forest Edge` | `FE` |
 | Harbor | `harbor/harbor.blend` | `Backlot | Harbor` | `HB` |
+| Dungeon Hall (Nov 28) | `dungeon_hall/dungeon_hall.blend` | `Backlot | Dungeon Hall` | `DH` |
+| Arena (Nov 28) | `arena/arena.blend` | `Backlot | Arena` | `AR` |
+| Mountain Pass (Nov 28) | `mountain_pass/mountain_pass.blend` | `Backlot | Mountain Pass` | `MP` |
+| Snowy Village (Nov 28) | `snowy_village/snowy_village.blend` | `Backlot | Snowy Village` | `SV` |
+| Sky Isles (Nov 28) | `sky_isles/sky_isles.blend` | `Backlot | Sky Isles` | `SI` |
+| Market Street (Nov 28) | `market_street/market_street.blend` | `Backlot | Market Street` | `MS` |
+
+The six Nov 28 places are described in their own section at the end of this file (same conventions).
 
 Previews: `previews/<set>_<CAMERA>_<PRESET>.jpg` (WIDE_ESTABLISH and LOW_HERO at 1080x1920 for DAY and NIGHT;
 the other bookmarks and the GOLDEN wides at 540x960) and `previews/<set>_contact.jpg` (tiles marked `(v1)` were
@@ -386,3 +394,195 @@ Subdivision" on the `... D` objects and give them 3 levels of plain subdivision.
   higher detail instead of re-skinning their flat box shapes.
 - Marks point the way a character should face for the bookmark cameras; turn the cast root after
   `drop_on_mark` if a shot needs a different facing.
+
+# Nov 28 places: Dungeon Hall, Arena, Mountain Pass, Snowy Village, Sky Isles, Market Street
+
+Six more ready-to-shoot sets, built the same way as the six above (same collections, presets, camera and mark
+conventions, CC0 scans linked from the pack, 1K proxies at render time). Scale 1 m = 3.3 BU.
+
+| Set | File | Collection to append | Code |
+|---|---|---|---|
+| Dungeon Hall | `dungeon_hall/dungeon_hall.blend` | `Backlot | Dungeon Hall` | `DH` |
+| Arena | `arena/arena.blend` | `Backlot | Arena` | `AR` |
+| Mountain Pass | `mountain_pass/mountain_pass.blend` | `Backlot | Mountain Pass` | `MP` |
+| Snowy Village | `snowy_village/snowy_village.blend` | `Backlot | Snowy Village` | `SV` |
+| Sky Isles | `sky_isles/sky_isles.blend` | `Backlot | Sky Isles` | `SI` |
+| Market Street | `market_street/market_street.blend` | `Backlot | Market Street` | `MS` |
+
+`bl.append_set('<code_name>', scene, preset='DAY')`, `bl.use_preset`, `bl.camera`, `bl.mark`, `bl.drop_on_mark` work
+for all six (registered in `source/backlot_api.py`). Each .blend opens as `<Name> DAY / GOLDEN / NIGHT`.
+Previews: `previews/<set>_<CAMERA>_<PRESET>.jpg` + `previews/<set>_contact.jpg`; a short review sheet
+(WIDE DAY / GOLDEN / NIGHT + LOW_HERO DAY / NIGHT, 360x640 tiles) is in `<set>/<set>_contact.jpg`.
+App thumbnails (360x640): `<set>/app/<set>_day.jpg`, `_golden.jpg`, `_night.jpg` (WIDE_ESTABLISH) and `_hero.jpg`
+(LOW_HERO DAY). Every NIGHT preset has a warm light named `<CODE> hero key NIGHT` in `Light NIGHT`, aimed at
+MARK_HERO from the LOW_HERO side, so the hero's face reads at night; move it with the mark if you move the hero.
+
+## Dungeon Hall (DH)
+
+A vast underground hall, 26 x 44 m, nave vault 16.4 m, running north from the iron-bound main doors (y = -22) to
+a raised dais (y 15.6 .. 22). Two arcades of huge round pillars (2 m, iron bands, x = +-6.5) under round arches,
+side aisles with four arched iron-bound side doors, transverse ribs, pilasters. A **deep pit** across the nave
+(y -7.5 .. -0.5, 14 m deep, rough rock walls, edge stones) crossed by a **rope bridge** (planks, hand ropes,
+posts). Hanging chains from the vault, chains draped between the pillars and looped on the walls, an **empty**
+iron cage over the pit. 3-step dais with a worn red runner, an **iron throne** (barred back with spear-tip
+finials, gold crown emblem, red cushion), a **treasure pile** (heap of gold coins, spilled coins, open and closed
+chests, crown, goblets, gems, a shield), deep arched niche with two tall banners (black dragon, gold lion).
+24 wall torches + 8 braziers that burn in **every** preset (flames in the set, one light per preset), a candle
+on a map table, barrels, crates, rubble, 18 **puddles** (dark mirror water) on wet flagstones (scan with puddles).
+Kid-safe: no bones, skulls or cell contents.
+**Light:** a grate in the vault apex over MARK_HERO. DAY = torch-lit + a shaft of daylight through the grate
+(crisp grid of light on the floor, visible beam: crossed-plane `Shaft Grate Day`, cool daylight bounce);
+GOLDEN = torches + warm orange shaft; NIGHT = clearly night: cooler and darker, a dim blue moon shaft through the
+grate, blue shadow / vault fills, warm torch pools. DAY's shaft is the brightest of the three.
+Exposure DAY +0.1, GOLDEN 0.0, NIGHT -0.35. NIGHT has a 70 W warm hero key on MARK_HERO.
+
+Cameras: WIDE_ESTABLISH 18 mm (from the main doors down the nave over the pit and bridge to the throne) ·
+LOW_HERO 20 mm (hero in the shaft of light, throne and treasure behind) · CROWD_MED 28 mm (from the west aisle
+through the arcade) · TWO_SHOT 35 mm · CLOSE_A / CLOSE_B 50 mm · INSERT_TREASURE 28 mm · INSERT_BRIDGE 24 mm (along
+the rope bridge) · INSERT_DOOR 26 mm (side door, torches, wall chains) · WIDE_REVERSE 20 mm (from the dais).
+Marks: HERO / RIVAL / SIBLING in the shaft pool, RULER on the dais before the throne (+ RULER_SEATED on the seat),
+CROWD_1..8 along the nave, GIANT mid-hall south of the pit (vault 16.4 m: a 25 m creature must crouch),
+GUARD_1..2 at the dais, GUARD_3..4 at the main doors, BRIDGE (mid-span on the deck), TREASURE (by the pile).
+Good for: dungeon kings, prisons-without-prisoners, treasure reveals, crossing the pit, "chosen one in the light".
+
+## Arena (AR)
+
+A round sand arena (radius 20 m, scanned trampled sand) inside a 3.6 m podium wall (ashlar, red-and-gold frieze,
+parapet with a walkway), 16 tiers of stone stands up to 11.6 m with radial stair aisles, an arcaded crenellated
+outer wall with pennant poles and bunting all round. **Crowd:** 383 instanced row segments = 2298 seated blocky
+figures (12 prototypes, mixed shirts / skins / hair, arms down / up / waving) fill every tier, so the bowl reads
+full at any angle. Two wedge-shaped **gate towers facing each other** (west x<0, east x>0) with big lowered
+**iron portcullises**, a dark passage and a closed door behind, torches, tall banners; the **royal box** (north)
+is a loggia with a striped red-and-gold canopy, two gold chairs, a gilded balustrade, red drapes and lion
+banners. Wooden **weapon racks** (practice swords, staffs, painted shields; kid-safe) by both gates, hay bales,
+barrels, an archery target, two straw dummies, 17 hanging banners round the podium. Night: braziers on the
+podium rim, gate torches, royal-box lanterns, a soft warm glow over the sand (high moon, so no dark moon-shadow
+band across the sand), 30 W warm hero key on MARK_HERO.
+
+Cameras: WIDE_ESTABLISH 20 mm (5 m up over the south end of the sand, tilted up: packed tiers, royal box) · LOW_HERO 20 mm · CROWD_MED 28 mm ·
+TWO_SHOT 35 mm · CLOSE_A / CLOSE_B 50 mm · INSERT_GATE 24 mm (east portcullis) · INSERT_ROYAL_BOX 30 mm ·
+INSERT_RACK 30 mm · GATE_TO_GATE 20 mm (from the west gate across the sand to the east portcullis) ·
+WIDE_REVERSE 20 mm (ruler POV from the royal box).
+Marks: HERO / RIVAL / SIBLING near the centre, RULER in the royal box (+ RULER_SEATED in a gold chair),
+CROWD_1..8 on the sand, GIANT north of centre (open sky), GUARD_1..2 by the west gate, GUARD_3..4 in the royal
+box, GATE_W / GATE_E (inside the gate passages, facing the sand: where the challenger / the beast waits).
+Good for: tournaments, duels, "the crowd goes wild", beast-gate reveals.
+
+## Mountain Pass (MP)
+
+A narrow rock path high in the mountains running north along a ledge: a sheer cliff on its east side, a rock
+shelf on the west with four **giant footprints** (3 m bare feet with toes, 0.36 m deep, a trail heading for the
+gorge; a thin layer of snow lies in each print, so they read as white feet on grey rock at phone size), then the drop to a hazy valley 140 m below. At y = 14 the path meets a **deep gorge** (26 m across,
+mist far below) crossed by a 28 m **rope-and-plank bridge** (lanterns on the posts at night). A **waterfall**
+pours off the far cliff out of a stream notch and dissolves into the mist; beyond, the path climbs past a
+**ruined round watchtower** (jagged broken top, collapsed side, arched door with a torch, fallen blocks) on a crag.
+**Wind-bent pines** (wind from the west, instanced, 20 near + 90 small ones in the valley), boulders, snow drifts
+in the lee of rocks, a cairn and a rope rail where the shelf narrows. Snowy peaks all round (a 5 km mountain
+backdrop with snow by height and slope, haze with distance).
+
+Cameras: WIDE_ESTABLISH 18 mm (down the path: footprints, cliff, bridge, waterfall, tower, peaks) · LOW_HERO
+20 mm · CROWD_MED 28 mm (from the shelf) · TWO_SHOT 35 mm · CLOSE_A / CLOSE_B 50 mm · INSERT_FOOTPRINTS 24 mm
+(high, looking down at the prints) · INSERT_BRIDGE 24 mm (deck level along the rope bridge over the misty gorge:
+**the set's bridge shot**) · BRIDGE_WIDE 18 mm (side-on from the air in the gorge; a bookmark only, not used in
+the app) · INSERT_WATERFALL 28 mm (from the bridge) · TOWER 26 mm · WIDE_REVERSE 20 mm (from the far side back
+over the gorge).
+The path rock ('Rock Path') has a light patchy dusting of snow so the trail reads as a mountain path, not cracked
+mud. NIGHT: lanterns on the bridge posts, tower torch, 30 W warm hero key on MARK_HERO.
+Marks: HERO / RIVAL / SIBLING on the path near the bridge head, RULER at the tower door, CROWD_1..8 on the
+path and shelf, GIANT at the end of the footprint trail by the gorge edge, GUARD_1..2 at the bridge head,
+BRIDGE (mid-span), FOOTPRINT (standing inside a print, for scale).
+Good for: journeys, giants, "don't look down" bridge crossings, lookout towers.
+
+## Snowy Village (SV)
+
+A snow-covered village street (9 m between the house fronts) at the foot of the mountains, opening into a
+little square. 19 timber-framed houses on the street and square + 7 behind (generator: plaster colours, shutters,
+lit windows, chimneys, shop fronts, signs: loaf, mug, key, potion, horseshoe) with **heavy snow on every roof**
+(snow slabs over each roof face, rounded snow lips at the eaves, snow rolls on the ridges), **icicles** hanging
+from every eave, snow on sills, beams and chimney tops. Snow ground with soft drifts, banks along the house
+fronts, and **footprints**: two boot-print trails up the street plus a small pair, and a sled track, carved
+into the snow. In the square: the **frozen well** (ice inside, icicles), a **frozen pond** (cracked ice, reeds)
+with a **snowman**, a red sled and a bench, and the little stone **chapel with its bell tower** (open belfry,
+bronze bell, slate spire with a gold orb and weathervane, lit windows, lanterns by the door). 7 lamp posts + wall
+lanterns lit at night, snowy pines (instanced) round the square and over the hills, snowy mountains behind.
+DAY exposure -0.75 (snow), GOLDEN -0.2, NIGHT +0.2. GOLDEN: low sun straight down the street + a lilac sky fill,
+so the snow stays bright (peach highlights, lilac shadows, never muddy). NIGHT: cool night-sky fill + moon fill
+(dusky blue-lilac snow), lamps and windows warm but dimmed (x0.15), and a 60 W warm **spot** on the hero's face
+(no warm pool on the snow at the feet).
+
+Cameras: WIDE_ESTABLISH 18 mm (up the street to the square, chapel tower, mountains) · LOW_HERO 20 mm ·
+CROWD_MED 28 mm · TWO_SHOT 35 mm · CLOSE_A / CLOSE_B 50 mm · INSERT_POND 28 mm (snowman, sled, ice) · INSERT_WELL
+30 mm · INSERT_ICICLES 30 mm (looking up at icicled eaves and a sign) · INSERT_FOOTPRINTS 30 mm (low over the
+prints and the sled track) · WIDE_REVERSE 20 mm (from the chapel steps).
+Marks: HERO / RIVAL / SIBLING in the street, RULER on the chapel steps, CROWD_1..8 in the street, GIANT in the
+square, GUARD_1..2 before the chapel, POND (on the ice).
+Good for: winter stories, first snow, cozy night scenes with warm windows.
+
+## Sky Isles (SI)
+
+Floating grassy islands above a sea of clouds (cloud tops ~45 m below the hero island). The hero island
+(B, origin) has flowers, bushes, two oaks, a signpost (CASTLE) and a kite stake; a 18 m rope bridge (lanterns)
+leads to the big castle island (A) with a **cloud-white castle**: white ashlar curtain walls, four round towers
+and a gatehouse with **blue cone roofs and gold finials**, raised portcullis and open blue doors, a tall keep with
+four turrets and a central spire, banners, pennants, lit windows at night. A second bridge runs to a small wooded
+island (D); a stream on A and a spring on the little east island (C) spill as **waterfalls off the edges** and
+fade into the clouds. Rocky undersides with hanging roots, five small floating rocks, five far islands in the
+haze. **Kites** (one tied to the hero island, two to the castle walls, one free) and **flocks of white birds**.
+The cloud sea: a soft base sheet + 420 instanced billowy clumps out to ~1.4 km + wisps under the islands.
+
+NIGHT: lit windows, bridge lanterns, 30 W warm hero key on MARK_HERO.
+
+Cameras: WIDE_ESTABLISH 18 mm (from the west rim of the hero island: the castle island clearly floating, its rocky
+underside and roots, the sea of clouds below, sky all round, bridge, kites) · LOW_HERO
+20 mm · CROWD_MED 28 mm · TWO_SHOT 35 mm · CLOSE_A / CLOSE_B 50 mm · INSERT_EDGE 24 mm (over the edge: the east
+island's waterfall into the clouds) · INSERT_BRIDGE 24 mm · INSERT_CASTLE 26 mm (the gate) · INSERT_KITES 35 mm ·
+WIDE_REVERSE 20 mm (from the castle gate back to the hero island).
+Marks: HERO / RIVAL / SIBLING on the hero island, RULER at the castle gate, CROWD_1..8 on the hero island,
+GIANT on the castle island's west meadow, GUARD_1..2 at the gate, BRIDGE (mid-span), KITE (holding the kite string).
+Good for: dream / sky-kingdom episodes, "level up" reveals, kites and flying.
+
+## Market Street (MS)
+
+A busy merchant street (cobbles with puddles, 10 m between the fronts) running north into a small market plaza
+(20 m wide) with a two-tier fountain, closed by the three-storey **Merchants' Guild hall** (banners, steps).
+17 shop houses (open shop fronts with goods, hanging signs: boot, loaf, potion, mug, sword, horseshoe, key),
+11 **market stalls** with striped awnings and goods, strings of **hanging goods** under every awning (onions,
+garlic, red peppers, herb bundles, clay pots, cloth, little lanterns that light at night), crates of apples,
+oranges, cabbages and pumpkins, barrels, sacks, a produce cart, pigeons, bunting across the street and plaza,
+5 lamp posts (NIGHT: 45 W warm lantern key on MARK_HERO). For the channel: a **merchant's counting table** (brass scales, stacks of gold coins, open chest,
+ledger, potion bottles, money bag) and a **guild ranking board** with 10 blank plaques + a gold header, each a
+separate object `MS_RANK_PLAQUE_01..10 / HEADER` with a text anchor `MS_RANK_TEXT_xx` (local Z out of the plaque;
+`text_height_bu` / `text_width_bu` give a safe text size), exactly like the Town Square board.
+
+Cameras: WIDE_ESTABLISH 18 mm (up the busy street to the plaza and guild hall) · LOW_HERO 20 mm · CROWD_MED
+28 mm · TWO_SHOT 35 mm · CLOSE_A / CLOSE_B 50 mm · INSERT_STALL 30 mm · INSERT_FOUNTAIN 30 mm · INSERT_BOARD 35 mm ·
+INSERT_MERCHANT 35 mm (the counting table) · WIDE_REVERSE 20 mm (from the guild hall steps).
+Marks: HERO / RIVAL / SIBLING in the street before the plaza, RULER on the guild hall steps, CROWD_1..8 round
+them, GIANT in the plaza, GUARD_1..2 at the guild hall, MERCHANT (behind the counting table).
+Good for: Idle Merchant RNG episodes (prices, rankings, deals), market chases.
+
+## How these six were built
+
+`source/build_dungeon_hall.py`, `build_arena.py`, `build_mountain_pass.py`, `build_snowy_village.py`,
+`build_sky_isles.py`, `build_market_street.py` (2-16 s each), then `python3 -I source/apply_cc0_new.py
+[--sets=...]` (CC0 scans; `apply_cc0.py` is unchanged and still covers the six older sets). New pieces live in
+`source/kit3.py` (chains, iron doors, portcullis, empty cage, rope bridge, treasure / chests / coins / gems /
+crown, iron throne, blocky crowd figures, conifers with wind bend and snow, roof snow + icicles post-process,
+boot / giant footprint height functions, watchtower ruin, waterfalls, mist, floating islands, cloud clumps,
+kites, birds, sector lathes for the arena, pennants, bunting, weapon racks, royal chairs, canopies, hanging
+goods, merchant table, chapel with bell tower, snowman, sled, bench). New materials live in
+`materials/mats3.py`: importing it extends the shared library in memory (`mats.py` itself is unchanged):
+Snow (displaced), Snow Cap, Ice, Icicle, Sand Arena (wet_mud scan tinted to sand), Cliff Rock / Cliff Rock Snow /
+Cliff Rock Warm / Rock Path, Mountain Far (+ Village), Cloud, Mist, Puddle, Pit Dark, Gold Coins, Gems,
+Leaf Pine, Grass Lush, Iron Dark, Canvas Royal / Blue White / Green White, extra cloth colours, crowd flats,
+`Shaft Grate Day / Golden / Night` (crossed-plane light shafts with a UV falloff), Water Falling Fade / Gorge
+(falls that dissolve into clouds / mist), and scanned variants Ashlar Dungeon, Flagstones Dungeon (puddles),
+Ashlar White, Ashlar Sand, Roof Slate Blue. Every scan they use comes from a pack folder that already had a 1K
+proxy, so no new texture images were added.
+
+Instancing (memory): arena crowd rows (12 prototypes), pines (4 per set), oaks (3), cloud clumps (5) are linked
+copies (`kit2.place`); prototypes that are not placed sit 200 m under the arena.
+
+Known limits: the crowd is static filler (good from 5 m away and further, not for close-ups); clouds are surface
+clumps, not volumes (no fly-through); the dungeon's light shafts are camera-only cards (they do not show in
+reflections); footprints are carved in the ground mesh, so moving them means re-running the build.
