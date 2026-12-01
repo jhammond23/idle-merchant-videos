@@ -1,0 +1,1611 @@
+{
+  "title": "MY SWORD WAS TOO BIG FOR THE CHEST",
+  "key": "sky-knight",
+  "style": "Cinema Saga",
+  "length_seconds": 122.7,
+  "frame_rate": 30,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "summary": "Laughed at for drawing a bare handle from the town chest, Remy stands his ground on Crown Isle and discovers the sword the giants have waited five hundred years to see.",
+  "frame_0": "From the flagstones, Remy holds a white-gold blade between two bowed stone guardians beneath a break in the clouds.",
+  "package_commit": "dc2e7bc620277fd0b9ac873238469c0aead60505",
+  "kling_source_commit": "bfd981bf19e5da7be5768f137f1cf412a5acc156",
+  "kling_frame_commits": {
+    "kneel": "7de7c1485a31aeeed83ee7ca41434877e1e745e6",
+    "blade": "7de7c1485a31aeeed83ee7ca41434877e1e745e6",
+    "wings": "bfd981bf19e5da7be5768f137f1cf412a5acc156"
+  },
+  "kling_footage_commits": {
+    "kneel.mp4": "072d3c34877d16ba2884498ae8ff6ff5b72a26d9",
+    "blade.mp4": "072d3c34877d16ba2884498ae8ff6ff5b72a26d9",
+    "wings.mp4": "f1c20289ef763ee6a6ba70d9fa7e80c11ddd43d9"
+  },
+  "armor": "The transformation and flight use the same pearl-white faceted cuirass, shoulder plates and bracers with luminous gold edging as the revised wings source.",
+  "lighting": {
+    "mean_brightness_target_0_to_255": [
+      120,
+      135
+    ],
+    "source_frames_measured": {
+      "kneel": 129.94,
+      "blade": 130.47,
+      "wings": 130.64
+    },
+    "direction": "Warm sunlight, a dedicated silhouette light per camera setup, atmospheric shafts and lit Anime Shine faces."
+  },
+  "cast": {
+    "Remy": "Cast v2 Hero kid",
+    "Tara": "Cast v2 Girl hero",
+    "Gus": "Cast v2 Big kid, purple shirt",
+    "Pip": "Cast v2 Bacon kid at the approved smaller scale",
+    "faces": "Anime Shine per the revised package",
+    "laughter_at_22s": "Cast v3 Whisperer in a berry bonnet and teal dress, Cheerer in blue and the flat-capped Gasper in saffron. The child joins the laughter and points at the empty hilt."
+  },
+  "editions": {
+    "sky-knight-notext.mp4": "Full mix and text-free picture.",
+    "sky-knight-clean.mp4": "Same cut and mix with the centred, red-keyword Cinema Saga captions.",
+    "sky-knight-cover.png": "First decoded frame of the text-free edition."
+  },
+  "audio": {
+    "locked_voice_file": "skyknight-voice-final.mp3",
+    "voice_sha256": "4c24379ce637b34d6879f4532472b96a711f2e3b2a417974eaa9f9572f0e6fca",
+    "voice_seconds": 121.68322916666666,
+    "foley_and_ambience": "CC0 sfx-bank recordings, town and cliff beds. No music.",
+    "recordings_used": [
+      "fs_arrow-whoosh-five-passes-3",
+      "fs_boulder-hit-cave-stone-2",
+      "fs_bow-release-arrow-flyby-2",
+      "fs_bow-release-string-1",
+      "fs_chest-open-antique-trunk-1",
+      "fs_chest-open-metal-lid-2",
+      "fs_cliff-wind-pyrenees-loop-1",
+      "fs_cliff-wind-swiss-alps-loop-2",
+      "fs_crowd-gasp-small-hall-1",
+      "fs_crowd-laugh-outdoor-kids-1",
+      "fs_crowd-laugh-playground-2",
+      "fs_giant-stomp-heavy-run-2",
+      "fs_magic-charge-up-bowed-cymbal-3",
+      "fs_magic-hum-resonant-bass-1",
+      "fs_magic-hum-singing-bowl-2",
+      "fs_magic-sparkle-chime-bar-2",
+      "fs_magic-sparkle-wind-chimes-1",
+      "fs_rock-crack-falling-rock-2",
+      "fs_rock-crack-fracture-1",
+      "fs_stone-grind-dragged-slab-1",
+      "fs_stone-grind-heavy-door-2",
+      "fs_sword-draw-machete-ring-1",
+      "fs_sword-draw-unsheathe-2",
+      "fs_town-square-quiet-chatter-loop-2",
+      "fs_town-square-swallows-market-loop-1",
+      "fs_wind-gust-heavy-1",
+      "fs_wind-gust-trees-2",
+      "fs_wing-flaps-giant-foley-3",
+      "fs_wing-flaps-large-bird-1",
+      "kn_bookFlip1",
+      "kn_bookPlace1",
+      "kn_chop",
+      "kn_cloth2",
+      "kn_dropLeather",
+      "kn_footstep00",
+      "kn_footstep01",
+      "kn_footstep02",
+      "kn_footstep03",
+      "kn_footstep04",
+      "kn_footstep05",
+      "kn_footstep06",
+      "kn_footstep07",
+      "kn_footstep08",
+      "kn_footstep09",
+      "kn_handleSmallLeather",
+      "kn_metalClick",
+      "kn_metalLatch",
+      "kn_metalPot1",
+      "kn_metalPot2"
+    ],
+    "location_beds": [
+      {
+        "recording": "fs_cliff-wind-pyrenees-loop-1",
+        "in_s": 0,
+        "out_s": 2.65
+      },
+      {
+        "recording": "fs_town-square-swallows-market-loop-1",
+        "in_s": 2.38,
+        "out_s": 34.65
+      },
+      {
+        "recording": "fs_cliff-wind-swiss-alps-loop-2",
+        "in_s": 33.72,
+        "out_s": 116.65
+      },
+      {
+        "recording": "fs_town-square-quiet-chatter-loop-2",
+        "in_s": 116.23,
+        "out_s": 120.48
+      },
+      {
+        "recording": "fs_cliff-wind-pyrenees-loop-1",
+        "in_s": 119.84,
+        "out_s": 122.7
+      }
+    ],
+    "sound_words_seconds": {
+      "Rrrumble": 53.061,
+      "Fwoosh": 55.96,
+      "BOOM": 63.993,
+      "first Thud": 72.418,
+      "second Thud": 73.013
+    }
+  },
+  "shots": [
+    {
+      "number": 1,
+      "in_frame": 0,
+      "out_frame_exclusive": 75,
+      "start_s": 0.0,
+      "end_s": 2.5,
+      "camera": "poster",
+      "action": "Both bowed sentinels frame Remy and the blade through the cloud break",
+      "source": "Kling"
+    },
+    {
+      "number": 2,
+      "in_frame": 75,
+      "out_frame_exclusive": 92,
+      "start_s": 2.5,
+      "end_s": 3.067,
+      "camera": "crane",
+      "action": "Descend from the tower rail into the ring around the chest",
+      "source": "Blender"
+    },
+    {
+      "number": 3,
+      "in_frame": 92,
+      "out_frame_exclusive": 110,
+      "start_s": 3.067,
+      "end_s": 3.667,
+      "camera": "jewel",
+      "action": "The sunburst clasp and inset amethyst catch the light",
+      "source": "Blender"
+    },
+    {
+      "number": 4,
+      "in_frame": 110,
+      "out_frame_exclusive": 132,
+      "start_s": 3.667,
+      "end_s": 4.4,
+      "camera": "low",
+      "action": "The lid tips back and light climbs above the four children",
+      "source": "Blender"
+    },
+    {
+      "number": 5,
+      "in_frame": 132,
+      "out_frame_exclusive": 154,
+      "start_s": 4.4,
+      "end_s": 5.133,
+      "camera": "track",
+      "action": "A sideways move picks out the waiting children",
+      "source": "Blender"
+    },
+    {
+      "number": 6,
+      "in_frame": 154,
+      "out_frame_exclusive": 176,
+      "start_s": 5.133,
+      "end_s": 5.867,
+      "camera": "portrait",
+      "action": "Pip straightens and brings up his little slingshot",
+      "source": "Blender"
+    },
+    {
+      "number": 7,
+      "in_frame": 176,
+      "out_frame_exclusive": 196,
+      "start_s": 5.867,
+      "end_s": 6.533,
+      "camera": "insert",
+      "action": "The leather pouch pulls away from the fork",
+      "source": "Blender"
+    },
+    {
+      "number": 8,
+      "in_frame": 196,
+      "out_frame_exclusive": 214,
+      "start_s": 6.533,
+      "end_s": 7.133,
+      "camera": "side",
+      "action": "Pip sights the apple and releases the pebble",
+      "source": "Blender"
+    },
+    {
+      "number": 9,
+      "in_frame": 214,
+      "out_frame_exclusive": 233,
+      "start_s": 7.133,
+      "end_s": 7.767,
+      "camera": "projectile",
+      "action": "Ride the pebble into the top apple",
+      "source": "Blender"
+    },
+    {
+      "number": 10,
+      "in_frame": 233,
+      "out_frame_exclusive": 246,
+      "start_s": 7.767,
+      "end_s": 8.2,
+      "camera": "profile",
+      "action": "The apple drops away from its stem",
+      "source": "Blender"
+    },
+    {
+      "number": 11,
+      "in_frame": 246,
+      "out_frame_exclusive": 271,
+      "start_s": 8.2,
+      "end_s": 9.033,
+      "camera": "portrait",
+      "action": "Tara turns the teal bow toward us",
+      "source": "Blender"
+    },
+    {
+      "number": 12,
+      "in_frame": 271,
+      "out_frame_exclusive": 295,
+      "start_s": 9.033,
+      "end_s": 9.833,
+      "camera": "jewel",
+      "action": "Wind ribbons trail as she draws",
+      "source": "Blender"
+    },
+    {
+      "number": 13,
+      "in_frame": 295,
+      "out_frame_exclusive": 315,
+      "start_s": 9.833,
+      "end_s": 10.5,
+      "camera": "arrow",
+      "action": "Follow the sealed letter from the string",
+      "source": "Blender"
+    },
+    {
+      "number": 14,
+      "in_frame": 315,
+      "out_frame_exclusive": 333,
+      "start_s": 10.5,
+      "end_s": 11.1,
+      "camera": "roof",
+      "action": "The letter crosses the eaves",
+      "source": "Blender"
+    },
+    {
+      "number": 15,
+      "in_frame": 333,
+      "out_frame_exclusive": 352,
+      "start_s": 11.1,
+      "end_s": 11.733,
+      "camera": "side",
+      "action": "The arrow delivers its envelope through the window",
+      "source": "Blender"
+    },
+    {
+      "number": 16,
+      "in_frame": 352,
+      "out_frame_exclusive": 377,
+      "start_s": 11.733,
+      "end_s": 12.567,
+      "camera": "portrait",
+      "action": "Gus lifts his chin at the bakery table",
+      "source": "Blender"
+    },
+    {
+      "number": 17,
+      "in_frame": 377,
+      "out_frame_exclusive": 404,
+      "start_s": 12.567,
+      "end_s": 13.467,
+      "camera": "low",
+      "action": "Violet seams gleam as the gauntlet winds up",
+      "source": "Blender"
+    },
+    {
+      "number": 18,
+      "in_frame": 404,
+      "out_frame_exclusive": 429,
+      "start_s": 13.467,
+      "end_s": 14.3,
+      "camera": "macro",
+      "action": "Gus cracks a walnut and the shell jumps toward the lens",
+      "source": "Blender"
+    },
+    {
+      "number": 19,
+      "in_frame": 429,
+      "out_frame_exclusive": 461,
+      "start_s": 14.3,
+      "end_s": 15.367,
+      "camera": "top",
+      "action": "Broken shells tumble onto the baker's board",
+      "source": "Blender"
+    },
+    {
+      "number": 20,
+      "in_frame": 461,
+      "out_frame_exclusive": 481,
+      "start_s": 15.367,
+      "end_s": 16.033,
+      "camera": "portrait",
+      "action": "Remy steps away from the others",
+      "source": "Blender"
+    },
+    {
+      "number": 21,
+      "in_frame": 481,
+      "out_frame_exclusive": 512,
+      "start_s": 16.033,
+      "end_s": 17.067,
+      "camera": "side",
+      "action": "He climbs the dais and puts a block hand to the gold case",
+      "source": "Blender"
+    },
+    {
+      "number": 22,
+      "in_frame": 512,
+      "out_frame_exclusive": 548,
+      "start_s": 17.067,
+      "end_s": 18.267,
+      "camera": "jewel",
+      "action": "The clasp jerks in one direction and then the other",
+      "source": "Blender"
+    },
+    {
+      "number": 23,
+      "in_frame": 548,
+      "out_frame_exclusive": 590,
+      "start_s": 18.267,
+      "end_s": 19.667,
+      "camera": "interior",
+      "action": "Through a rattling lid gap Remy leans into the light",
+      "source": "Blender"
+    },
+    {
+      "number": 24,
+      "in_frame": 590,
+      "out_frame_exclusive": 604,
+      "start_s": 19.667,
+      "end_s": 20.133,
+      "camera": "low",
+      "action": "The lid bursts open",
+      "source": "Blender"
+    },
+    {
+      "number": 25,
+      "in_frame": 604,
+      "out_frame_exclusive": 629,
+      "start_s": 20.133,
+      "end_s": 20.967,
+      "camera": "palm",
+      "action": "The worn handle lands in his palm",
+      "source": "Blender"
+    },
+    {
+      "number": 26,
+      "in_frame": 629,
+      "out_frame_exclusive": 646,
+      "start_s": 20.967,
+      "end_s": 21.533,
+      "camera": "insert",
+      "action": "His wrist turns to show the empty guard",
+      "source": "Blender"
+    },
+    {
+      "number": 27,
+      "in_frame": 646,
+      "out_frame_exclusive": 668,
+      "start_s": 21.533,
+      "end_s": 22.267,
+      "camera": "recede",
+      "action": "Pull focus from the handle to Remy's reaction",
+      "source": "Blender"
+    },
+    {
+      "number": 28,
+      "in_frame": 668,
+      "out_frame_exclusive": 695,
+      "start_s": 22.267,
+      "end_s": 23.167,
+      "camera": "reaction",
+      "action": "A bonneted woman breaks into laughter and the child catches it",
+      "source": "Blender"
+    },
+    {
+      "number": 29,
+      "in_frame": 695,
+      "out_frame_exclusive": 738,
+      "start_s": 23.167,
+      "end_s": 24.6,
+      "camera": "track",
+      "action": "The child and the headbanded neighbour point together at Remy's empty hilt",
+      "source": "Blender"
+    },
+    {
+      "number": 30,
+      "in_frame": 738,
+      "out_frame_exclusive": 777,
+      "start_s": 24.6,
+      "end_s": 25.9,
+      "camera": "portrait",
+      "action": "Gus throws his head back",
+      "source": "Blender"
+    },
+    {
+      "number": 31,
+      "in_frame": 777,
+      "out_frame_exclusive": 793,
+      "start_s": 25.9,
+      "end_s": 26.433,
+      "camera": "dialog",
+      "action": "He looks straight at Remy to deliver Great",
+      "source": "Blender"
+    },
+    {
+      "number": 32,
+      "in_frame": 793,
+      "out_frame_exclusive": 832,
+      "start_s": 26.433,
+      "end_s": 27.733,
+      "camera": "shoulder",
+      "action": "Over Remy's shoulder Gus stirs an imaginary pot",
+      "source": "Blender"
+    },
+    {
+      "number": 33,
+      "in_frame": 832,
+      "out_frame_exclusive": 856,
+      "start_s": 27.733,
+      "end_s": 28.533,
+      "camera": "portrait",
+      "action": "Remy's smile falls as the others keep laughing",
+      "source": "Blender"
+    },
+    {
+      "number": 34,
+      "in_frame": 856,
+      "out_frame_exclusive": 881,
+      "start_s": 28.533,
+      "end_s": 29.367,
+      "camera": "macro",
+      "action": "His fingers tilt the warm grip into the light",
+      "source": "Blender"
+    },
+    {
+      "number": 35,
+      "in_frame": 881,
+      "out_frame_exclusive": 905,
+      "start_s": 29.367,
+      "end_s": 30.167,
+      "camera": "quiet",
+      "action": "He looks up from the handle, listening",
+      "source": "Blender"
+    },
+    {
+      "number": 36,
+      "in_frame": 905,
+      "out_frame_exclusive": 932,
+      "start_s": 30.167,
+      "end_s": 31.067,
+      "camera": "pastoral",
+      "action": "A little barnyard opens around a stack of hay",
+      "source": "Blender"
+    },
+    {
+      "number": 37,
+      "in_frame": 932,
+      "out_frame_exclusive": 952,
+      "start_s": 31.067,
+      "end_s": 31.733,
+      "camera": "low",
+      "action": "Young Remy looks at a bird crossing above him",
+      "source": "Blender"
+    },
+    {
+      "number": 38,
+      "in_frame": 952,
+      "out_frame_exclusive": 976,
+      "start_s": 31.733,
+      "end_s": 32.533,
+      "camera": "side",
+      "action": "Crouch and spring from the top bale",
+      "source": "Blender"
+    },
+    {
+      "number": 39,
+      "in_frame": 976,
+      "out_frame_exclusive": 1001,
+      "start_s": 32.533,
+      "end_s": 33.367,
+      "camera": "profile",
+      "action": "His arms beat twice at the top of his arc",
+      "source": "Blender"
+    },
+    {
+      "number": 40,
+      "in_frame": 1001,
+      "out_frame_exclusive": 1020,
+      "start_s": 33.367,
+      "end_s": 34.0,
+      "camera": "low",
+      "action": "He drops softly into the straw",
+      "source": "Blender"
+    },
+    {
+      "number": 41,
+      "in_frame": 1020,
+      "out_frame_exclusive": 1055,
+      "start_s": 34.0,
+      "end_s": 35.167,
+      "camera": "rise",
+      "action": "A crane rises through the lower cloud layer toward Crown Isle",
+      "source": "Blender"
+    },
+    {
+      "number": 42,
+      "in_frame": 1055,
+      "out_frame_exclusive": 1078,
+      "start_s": 35.167,
+      "end_s": 35.933,
+      "camera": "low",
+      "action": "The suspended orb appears between the stone pillars",
+      "source": "Blender"
+    },
+    {
+      "number": 43,
+      "in_frame": 1078,
+      "out_frame_exclusive": 1102,
+      "start_s": 35.933,
+      "end_s": 36.733,
+      "camera": "orbit",
+      "action": "Its gilded hoops turn around a breathing point of blue",
+      "source": "Blender"
+    },
+    {
+      "number": 44,
+      "in_frame": 1102,
+      "out_frame_exclusive": 1122,
+      "start_s": 36.733,
+      "end_s": 37.4,
+      "camera": "side",
+      "action": "An ivory feather lifts on the orb's updraft before the cut to the bird",
+      "source": "Blender"
+    },
+    {
+      "number": 45,
+      "in_frame": 1122,
+      "out_frame_exclusive": 1144,
+      "start_s": 37.4,
+      "end_s": 38.133,
+      "camera": "flight",
+      "action": "A bird floats upward past the guardian",
+      "source": "Blender"
+    },
+    {
+      "number": 46,
+      "in_frame": 1144,
+      "out_frame_exclusive": 1172,
+      "start_s": 38.133,
+      "end_s": 39.067,
+      "camera": "giantwide",
+      "action": "The two sentinels tower over the plaza",
+      "source": "Blender"
+    },
+    {
+      "number": 47,
+      "in_frame": 1172,
+      "out_frame_exclusive": 1199,
+      "start_s": 39.067,
+      "end_s": 39.967,
+      "camera": "ground",
+      "action": "Travel past a carved boot and lift toward its owner",
+      "source": "Blender"
+    },
+    {
+      "number": 48,
+      "in_frame": 1199,
+      "out_frame_exclusive": 1227,
+      "start_s": 39.967,
+      "end_s": 40.9,
+      "camera": "low",
+      "action": "Climb to the helmet and find the small bird beside it",
+      "source": "Blender"
+    },
+    {
+      "number": 49,
+      "in_frame": 1227,
+      "out_frame_exclusive": 1250,
+      "start_s": 40.9,
+      "end_s": 41.667,
+      "camera": "spire",
+      "action": "Match the giant's silhouette to the town clock tower",
+      "source": "Blender"
+    },
+    {
+      "number": 50,
+      "in_frame": 1250,
+      "out_frame_exclusive": 1289,
+      "start_s": 41.667,
+      "end_s": 42.967,
+      "camera": "side",
+      "action": "Stone hands rest on the weapon they have been guarding",
+      "source": "Blender"
+    },
+    {
+      "number": 51,
+      "in_frame": 1289,
+      "out_frame_exclusive": 1330,
+      "start_s": 42.967,
+      "end_s": 44.333,
+      "camera": "quiet",
+      "action": "Beyond the first sword, the orb remains untouched",
+      "source": "Blender"
+    },
+    {
+      "number": 52,
+      "in_frame": 1330,
+      "out_frame_exclusive": 1354,
+      "start_s": 44.333,
+      "end_s": 45.133,
+      "camera": "time",
+      "action": "Long shadows sweep the statues as the sky cycles",
+      "source": "Blender"
+    },
+    {
+      "number": 53,
+      "in_frame": 1354,
+      "out_frame_exclusive": 1391,
+      "start_s": 45.133,
+      "end_s": 46.367,
+      "camera": "patina",
+      "action": "The moving light reveals the moss on the second helm",
+      "source": "Blender"
+    },
+    {
+      "number": 54,
+      "in_frame": 1391,
+      "out_frame_exclusive": 1420,
+      "start_s": 46.367,
+      "end_s": 47.333,
+      "camera": "backlit",
+      "action": "Three children crest the plaza steps together",
+      "source": "Blender"
+    },
+    {
+      "number": 55,
+      "in_frame": 1420,
+      "out_frame_exclusive": 1456,
+      "start_s": 47.333,
+      "end_s": 48.533,
+      "camera": "ground",
+      "action": "Three sizes of boot cross the same stone in sequence",
+      "source": "Blender"
+    },
+    {
+      "number": 56,
+      "in_frame": 1456,
+      "out_frame_exclusive": 1475,
+      "start_s": 48.533,
+      "end_s": 49.167,
+      "camera": "track",
+      "action": "Track alongside the three hopefuls",
+      "source": "Blender"
+    },
+    {
+      "number": 57,
+      "in_frame": 1475,
+      "out_frame_exclusive": 1492,
+      "start_s": 49.167,
+      "end_s": 49.733,
+      "camera": "portrait",
+      "action": "Tara raises the bow",
+      "source": "Blender"
+    },
+    {
+      "number": 58,
+      "in_frame": 1492,
+      "out_frame_exclusive": 1514,
+      "start_s": 49.733,
+      "end_s": 50.467,
+      "camera": "sideface",
+      "action": "Gus rolls the stone shoulder forward",
+      "source": "Blender"
+    },
+    {
+      "number": 59,
+      "in_frame": 1514,
+      "out_frame_exclusive": 1530,
+      "start_s": 50.467,
+      "end_s": 51.0,
+      "camera": "quiet",
+      "action": "Remy brings up his empty grip last",
+      "source": "Blender"
+    },
+    {
+      "number": 60,
+      "in_frame": 1530,
+      "out_frame_exclusive": 1552,
+      "start_s": 51.0,
+      "end_s": 51.733,
+      "camera": "giantwide",
+      "action": "The children arrive directly underneath the sentinels",
+      "source": "Blender"
+    },
+    {
+      "number": 61,
+      "in_frame": 1552,
+      "out_frame_exclusive": 1575,
+      "start_s": 51.733,
+      "end_s": 52.5,
+      "camera": "low",
+      "action": "Dust slides across the dark visor",
+      "source": "Blender"
+    },
+    {
+      "number": 62,
+      "in_frame": 1575,
+      "out_frame_exclusive": 1592,
+      "start_s": 52.5,
+      "end_s": 53.067,
+      "camera": "patina",
+      "action": "The second pair of eyes ignites",
+      "source": "Blender"
+    },
+    {
+      "number": 63,
+      "in_frame": 1592,
+      "out_frame_exclusive": 1624,
+      "start_s": 53.067,
+      "end_s": 54.133,
+      "camera": "ground",
+      "action": "Rock fragments drop toward the camera on Rrrumble",
+      "source": "Blender"
+    },
+    {
+      "number": 64,
+      "in_frame": 1624,
+      "out_frame_exclusive": 1657,
+      "start_s": 54.133,
+      "end_s": 55.233,
+      "camera": "orbit",
+      "action": "Tara steps clear and raises the bow",
+      "source": "Blender"
+    },
+    {
+      "number": 65,
+      "in_frame": 1657,
+      "out_frame_exclusive": 1679,
+      "start_s": 55.233,
+      "end_s": 55.967,
+      "camera": "dialog",
+      "action": "Gale shot, through the bow-side shoulder",
+      "source": "Blender"
+    },
+    {
+      "number": 66,
+      "in_frame": 1679,
+      "out_frame_exclusive": 1706,
+      "start_s": 55.967,
+      "end_s": 56.867,
+      "camera": "arrow",
+      "action": "Release through a tunnel of teal arrows",
+      "source": "Blender"
+    },
+    {
+      "number": 67,
+      "in_frame": 1706,
+      "out_frame_exclusive": 1730,
+      "start_s": 56.867,
+      "end_s": 57.667,
+      "camera": "siege",
+      "action": "The formation climbs toward the first giant",
+      "source": "Blender"
+    },
+    {
+      "number": 68,
+      "in_frame": 1730,
+      "out_frame_exclusive": 1761,
+      "start_s": 57.667,
+      "end_s": 58.7,
+      "camera": "hit",
+      "action": "Arrows burst across its stone chest",
+      "source": "Blender"
+    },
+    {
+      "number": 69,
+      "in_frame": 1761,
+      "out_frame_exclusive": 1793,
+      "start_s": 58.7,
+      "end_s": 59.767,
+      "camera": "quiet",
+      "action": "The stone head remains steady through the ricochet",
+      "source": "Blender"
+    },
+    {
+      "number": 70,
+      "in_frame": 1793,
+      "out_frame_exclusive": 1822,
+      "start_s": 59.767,
+      "end_s": 60.733,
+      "camera": "sweep",
+      "action": "The returning wind curls toward Tara",
+      "source": "Blender"
+    },
+    {
+      "number": 71,
+      "in_frame": 1822,
+      "out_frame_exclusive": 1848,
+      "start_s": 60.733,
+      "end_s": 61.6,
+      "camera": "profile",
+      "action": "A comic tumble carries her into the flowers",
+      "source": "Blender"
+    },
+    {
+      "number": 72,
+      "in_frame": 1848,
+      "out_frame_exclusive": 1866,
+      "start_s": 61.6,
+      "end_s": 62.2,
+      "camera": "low",
+      "action": "The bush shakes and two boots settle above it",
+      "source": "Blender"
+    },
+    {
+      "number": 73,
+      "in_frame": 1866,
+      "out_frame_exclusive": 1893,
+      "start_s": 62.2,
+      "end_s": 63.1,
+      "camera": "track",
+      "action": "Gus charges in from the other side",
+      "source": "Blender"
+    },
+    {
+      "number": 74,
+      "in_frame": 1893,
+      "out_frame_exclusive": 1920,
+      "start_s": 63.1,
+      "end_s": 64.0,
+      "camera": "dialog",
+      "action": "He calls Boulder punch and draws the fist back",
+      "source": "Blender"
+    },
+    {
+      "number": 75,
+      "in_frame": 1920,
+      "out_frame_exclusive": 1943,
+      "start_s": 64.0,
+      "end_s": 64.767,
+      "camera": "hit",
+      "action": "The fist meets stone on BOOM",
+      "source": "Blender"
+    },
+    {
+      "number": 76,
+      "in_frame": 1943,
+      "out_frame_exclusive": 1973,
+      "start_s": 64.767,
+      "end_s": 65.767,
+      "camera": "ground",
+      "action": "A fork of cracks runs toward the lens",
+      "source": "Blender"
+    },
+    {
+      "number": 77,
+      "in_frame": 1973,
+      "out_frame_exclusive": 2013,
+      "start_s": 65.767,
+      "end_s": 67.1,
+      "camera": "patina",
+      "action": "The second giant watches from its visor",
+      "source": "Blender"
+    },
+    {
+      "number": 78,
+      "in_frame": 2013,
+      "out_frame_exclusive": 2043,
+      "start_s": 67.1,
+      "end_s": 68.1,
+      "camera": "low",
+      "action": "A broad open hand descends",
+      "source": "Blender"
+    },
+    {
+      "number": 79,
+      "in_frame": 2043,
+      "out_frame_exclusive": 2060,
+      "start_s": 68.1,
+      "end_s": 68.667,
+      "camera": "top",
+      "action": "The palm lands with Gus's face clear of its edge",
+      "source": "Blender"
+    },
+    {
+      "number": 80,
+      "in_frame": 2060,
+      "out_frame_exclusive": 2078,
+      "start_s": 68.667,
+      "end_s": 69.267,
+      "camera": "groundface",
+      "action": "Gus scowls, unharmed",
+      "source": "Blender"
+    },
+    {
+      "number": 81,
+      "in_frame": 2078,
+      "out_frame_exclusive": 2110,
+      "start_s": 69.267,
+      "end_s": 70.333,
+      "camera": "shadow",
+      "action": "Two shadows frame the small boy on the ground",
+      "source": "Blender"
+    },
+    {
+      "number": 82,
+      "in_frame": 2110,
+      "out_frame_exclusive": 2131,
+      "start_s": 70.333,
+      "end_s": 71.033,
+      "camera": "insert",
+      "action": "Remy's handle shakes in his fist",
+      "source": "Blender"
+    },
+    {
+      "number": 83,
+      "in_frame": 2131,
+      "out_frame_exclusive": 2173,
+      "start_s": 71.033,
+      "end_s": 72.433,
+      "camera": "ground",
+      "action": "The first giant takes a deliberate step",
+      "source": "Blender"
+    },
+    {
+      "number": 84,
+      "in_frame": 2173,
+      "out_frame_exclusive": 2190,
+      "start_s": 72.433,
+      "end_s": 73.0,
+      "camera": "hit",
+      "action": "Loose stones jump on the first Thud",
+      "source": "Blender"
+    },
+    {
+      "number": 85,
+      "in_frame": 2190,
+      "out_frame_exclusive": 2211,
+      "start_s": 73.0,
+      "end_s": 73.7,
+      "camera": "ground",
+      "action": "The second foot comes down on Thud",
+      "source": "Blender"
+    },
+    {
+      "number": 86,
+      "in_frame": 2211,
+      "out_frame_exclusive": 2242,
+      "start_s": 73.7,
+      "end_s": 74.733,
+      "camera": "low",
+      "action": "A visor tilts at the empty guard",
+      "source": "Blender"
+    },
+    {
+      "number": 87,
+      "in_frame": 2242,
+      "out_frame_exclusive": 2272,
+      "start_s": 74.733,
+      "end_s": 75.733,
+      "camera": "overhead",
+      "action": "From above, the stone shadow reaches Remy",
+      "source": "Blender"
+    },
+    {
+      "number": 88,
+      "in_frame": 2272,
+      "out_frame_exclusive": 2298,
+      "start_s": 75.733,
+      "end_s": 76.6,
+      "camera": "patina",
+      "action": "The first sentinel inclines its helm to speak",
+      "source": "Blender"
+    },
+    {
+      "number": 89,
+      "in_frame": 2298,
+      "out_frame_exclusive": 2325,
+      "start_s": 76.6,
+      "end_s": 77.5,
+      "camera": "quiet",
+      "action": "Remy hears little one and looks for an exit",
+      "source": "Blender"
+    },
+    {
+      "number": 90,
+      "in_frame": 2325,
+      "out_frame_exclusive": 2362,
+      "start_s": 77.5,
+      "end_s": 78.733,
+      "camera": "profile",
+      "action": "His shoulders turn as if he might run",
+      "source": "Blender"
+    },
+    {
+      "number": 91,
+      "in_frame": 2362,
+      "out_frame_exclusive": 2382,
+      "start_s": 78.733,
+      "end_s": 79.4,
+      "camera": "ground",
+      "action": "He digs the first heel into the plaza",
+      "source": "Blender"
+    },
+    {
+      "number": 92,
+      "in_frame": 2382,
+      "out_frame_exclusive": 2401,
+      "start_s": 79.4,
+      "end_s": 80.033,
+      "camera": "quiet",
+      "action": "A slow push reaches his set jaw",
+      "source": "Blender"
+    },
+    {
+      "number": 93,
+      "in_frame": 2401,
+      "out_frame_exclusive": 2430,
+      "start_s": 80.033,
+      "end_s": 81.0,
+      "camera": "low",
+      "action": "The bare grip rises above his shoulder",
+      "source": "Blender"
+    },
+    {
+      "number": 94,
+      "in_frame": 2430,
+      "out_frame_exclusive": 2463,
+      "start_s": 81.0,
+      "end_s": 82.1,
+      "camera": "macro",
+      "action": "A thread of gold wakes in the wrap",
+      "source": "Blender"
+    },
+    {
+      "number": 95,
+      "in_frame": 2463,
+      "out_frame_exclusive": 2486,
+      "start_s": 82.1,
+      "end_s": 82.867,
+      "camera": "low",
+      "action": "Warm light crosses the irises on Mythic",
+      "source": "Blender"
+    },
+    {
+      "number": 96,
+      "in_frame": 2486,
+      "out_frame_exclusive": 2530,
+      "start_s": 82.867,
+      "end_s": 84.333,
+      "camera": "poster",
+      "action": "The blade of light shoots out of the grip",
+      "source": "Kling"
+    },
+    {
+      "number": 97,
+      "in_frame": 2530,
+      "out_frame_exclusive": 2559,
+      "start_s": 84.333,
+      "end_s": 85.3,
+      "camera": "low",
+      "action": "The blade passes the giant's eyes",
+      "source": "Blender"
+    },
+    {
+      "number": 98,
+      "in_frame": 2559,
+      "out_frame_exclusive": 2588,
+      "start_s": 85.3,
+      "end_s": 86.267,
+      "camera": "rocket",
+      "action": "Ride the blade above the cloud deck",
+      "source": "Blender"
+    },
+    {
+      "number": 99,
+      "in_frame": 2588,
+      "out_frame_exclusive": 2633,
+      "start_s": 86.267,
+      "end_s": 87.767,
+      "camera": "panorama",
+      "action": "The shaft towers over the distant isles",
+      "source": "Blender"
+    },
+    {
+      "number": 100,
+      "in_frame": 2633,
+      "out_frame_exclusive": 2653,
+      "start_s": 87.767,
+      "end_s": 88.433,
+      "camera": "jewel",
+      "action": "Flash back to the jeweled chest",
+      "source": "Blender"
+    },
+    {
+      "number": 101,
+      "in_frame": 2653,
+      "out_frame_exclusive": 2680,
+      "start_s": 88.433,
+      "end_s": 89.333,
+      "camera": "portrait",
+      "action": "Remy understands what the chest gave him",
+      "source": "Blender"
+    },
+    {
+      "number": 102,
+      "in_frame": 2680,
+      "out_frame_exclusive": 2701,
+      "start_s": 89.333,
+      "end_s": 90.033,
+      "camera": "low",
+      "action": "The entire blade grows out of the ordinary handle",
+      "source": "Blender"
+    },
+    {
+      "number": 103,
+      "in_frame": 2701,
+      "out_frame_exclusive": 2720,
+      "start_s": 90.033,
+      "end_s": 90.667,
+      "camera": "panorama",
+      "action": "Use the cloud banks as a ruler for its length",
+      "source": "Blender"
+    },
+    {
+      "number": 104,
+      "in_frame": 2720,
+      "out_frame_exclusive": 2741,
+      "start_s": 90.667,
+      "end_s": 91.367,
+      "camera": "low",
+      "action": "The old chest lid closes on the memory",
+      "source": "Blender"
+    },
+    {
+      "number": 105,
+      "in_frame": 2741,
+      "out_frame_exclusive": 2771,
+      "start_s": 91.367,
+      "end_s": 92.367,
+      "camera": "swing",
+      "action": "Remy winds up and swings once",
+      "source": "Blender"
+    },
+    {
+      "number": 106,
+      "in_frame": 2771,
+      "out_frame_exclusive": 2796,
+      "start_s": 92.367,
+      "end_s": 93.2,
+      "camera": "panorama",
+      "action": "Two cloud banks shear apart along the arc",
+      "source": "Blender"
+    },
+    {
+      "number": 107,
+      "in_frame": 2796,
+      "out_frame_exclusive": 2827,
+      "start_s": 93.2,
+      "end_s": 94.233,
+      "camera": "rise",
+      "action": "Look down the new opening between them",
+      "source": "Blender"
+    },
+    {
+      "number": 108,
+      "in_frame": 2827,
+      "out_frame_exclusive": 2863,
+      "start_s": 94.233,
+      "end_s": 95.433,
+      "camera": "giantwide",
+      "action": "Sun pours across the two standing giants",
+      "source": "Blender"
+    },
+    {
+      "number": 109,
+      "in_frame": 2863,
+      "out_frame_exclusive": 2887,
+      "start_s": 95.433,
+      "end_s": 96.233,
+      "camera": "patina",
+      "action": "One stone head follows the weapon, then lowers",
+      "source": "Blender"
+    },
+    {
+      "number": 110,
+      "in_frame": 2887,
+      "out_frame_exclusive": 2907,
+      "start_s": 96.233,
+      "end_s": 96.9,
+      "camera": "low",
+      "action": "The blade settles to vertical",
+      "source": "Blender"
+    },
+    {
+      "number": 111,
+      "in_frame": 2907,
+      "out_frame_exclusive": 2959,
+      "start_s": 96.9,
+      "end_s": 98.633,
+      "camera": "ground",
+      "action": "A huge knee bends with the sound of grinding stone",
+      "source": "Blender"
+    },
+    {
+      "number": 112,
+      "in_frame": 2959,
+      "out_frame_exclusive": 3002,
+      "start_s": 98.633,
+      "end_s": 100.067,
+      "camera": "poster",
+      "action": "Both knights bow before Remy",
+      "source": "Kling"
+    },
+    {
+      "number": 113,
+      "in_frame": 3002,
+      "out_frame_exclusive": 3035,
+      "start_s": 100.067,
+      "end_s": 101.167,
+      "camera": "patina",
+      "action": "The ancient eyes soften",
+      "source": "Blender"
+    },
+    {
+      "number": 114,
+      "in_frame": 3035,
+      "out_frame_exclusive": 3071,
+      "start_s": 101.167,
+      "end_s": 102.367,
+      "camera": "jewel",
+      "action": "A piece of moss falls beside the planted sword",
+      "source": "Blender"
+    },
+    {
+      "number": 115,
+      "in_frame": 3071,
+      "out_frame_exclusive": 3094,
+      "start_s": 102.367,
+      "end_s": 103.133,
+      "camera": "top",
+      "action": "Gus looks up as the hand loosens",
+      "source": "Blender"
+    },
+    {
+      "number": 116,
+      "in_frame": 3094,
+      "out_frame_exclusive": 3125,
+      "start_s": 103.133,
+      "end_s": 104.167,
+      "camera": "groundface",
+      "action": "He gets his elbows underneath him and pops up",
+      "source": "Blender"
+    },
+    {
+      "number": 117,
+      "in_frame": 3125,
+      "out_frame_exclusive": 3168,
+      "start_s": 104.167,
+      "end_s": 105.6,
+      "camera": "sideface",
+      "action": "Tara peers through the flowers, astonished",
+      "source": "Blender"
+    },
+    {
+      "number": 118,
+      "in_frame": 3168,
+      "out_frame_exclusive": 3202,
+      "start_s": 105.6,
+      "end_s": 106.733,
+      "camera": "side",
+      "action": "Remy's free hand touches the orb",
+      "source": "Blender"
+    },
+    {
+      "number": 119,
+      "in_frame": 3202,
+      "out_frame_exclusive": 3234,
+      "start_s": 106.733,
+      "end_s": 107.8,
+      "camera": "hit",
+      "action": "The orb breaks into a ring of sparks",
+      "source": "Blender"
+    },
+    {
+      "number": 120,
+      "in_frame": 3234,
+      "out_frame_exclusive": 3256,
+      "start_s": 107.8,
+      "end_s": 108.533,
+      "camera": "orbit",
+      "action": "The sparks turn back toward him",
+      "source": "Blender"
+    },
+    {
+      "number": 121,
+      "in_frame": 3256,
+      "out_frame_exclusive": 3284,
+      "start_s": 108.533,
+      "end_s": 109.467,
+      "camera": "orbit",
+      "action": "Orbit the spiralling stream as it winds around him",
+      "source": "Blender"
+    },
+    {
+      "number": 122,
+      "in_frame": 3284,
+      "out_frame_exclusive": 3306,
+      "start_s": 109.467,
+      "end_s": 110.2,
+      "camera": "low",
+      "action": "Greaves and shoulder plates assemble in order",
+      "source": "Blender"
+    },
+    {
+      "number": 123,
+      "in_frame": 3306,
+      "out_frame_exclusive": 3322,
+      "start_s": 110.2,
+      "end_s": 110.733,
+      "camera": "portrait",
+      "action": "Light glints off the breastplate beneath his face",
+      "source": "Blender"
+    },
+    {
+      "number": 124,
+      "in_frame": 3322,
+      "out_frame_exclusive": 3407,
+      "start_s": 110.733,
+      "end_s": 113.567,
+      "camera": "poster",
+      "action": "The huge luminous wings unfold",
+      "source": "Kling"
+    },
+    {
+      "number": 125,
+      "in_frame": 3407,
+      "out_frame_exclusive": 3428,
+      "start_s": 113.567,
+      "end_s": 114.267,
+      "camera": "ground",
+      "action": "Stay on his boots as they lift from the ground",
+      "source": "Blender"
+    },
+    {
+      "number": 126,
+      "in_frame": 3428,
+      "out_frame_exclusive": 3448,
+      "start_s": 114.267,
+      "end_s": 114.933,
+      "camera": "risehero",
+      "action": "Tilt up on the first great wingbeat",
+      "source": "Blender"
+    },
+    {
+      "number": 127,
+      "in_frame": 3448,
+      "out_frame_exclusive": 3490,
+      "start_s": 114.933,
+      "end_s": 116.333,
+      "camera": "flight",
+      "action": "He rises clear of the stone rim, with no hay underneath him",
+      "source": "Blender"
+    },
+    {
+      "number": 128,
+      "in_frame": 3490,
+      "out_frame_exclusive": 3516,
+      "start_s": 116.333,
+      "end_s": 117.2,
+      "camera": "crane",
+      "action": "Return to the square directly below him",
+      "source": "Blender"
+    },
+    {
+      "number": 129,
+      "in_frame": 3516,
+      "out_frame_exclusive": 3544,
+      "start_s": 117.2,
+      "end_s": 118.133,
+      "camera": "low",
+      "action": "Heads turn upward in sequence",
+      "source": "Blender"
+    },
+    {
+      "number": 130,
+      "in_frame": 3544,
+      "out_frame_exclusive": 3566,
+      "start_s": 118.133,
+      "end_s": 118.867,
+      "camera": "profile",
+      "action": "Pip drops the apple as the wing shadow passes",
+      "source": "Blender"
+    },
+    {
+      "number": 131,
+      "in_frame": 3566,
+      "out_frame_exclusive": 3602,
+      "start_s": 118.867,
+      "end_s": 120.067,
+      "camera": "flight",
+      "action": "Follow the light over the roofs",
+      "source": "Blender"
+    },
+    {
+      "number": 132,
+      "in_frame": 3602,
+      "out_frame_exclusive": 3638,
+      "start_s": 120.067,
+      "end_s": 121.267,
+      "camera": "skyhero",
+      "action": "Remy banks past the camera",
+      "source": "Blender"
+    },
+    {
+      "number": 133,
+      "in_frame": 3638,
+      "out_frame_exclusive": 3681,
+      "start_s": 121.267,
+      "end_s": 122.7,
+      "camera": "quietflight",
+      "action": "Pull back from Remy's armor to his complete wing silhouette above the cloud sea",
+      "source": "Blender"
+    }
+  ],
+  "average_shot_seconds": 0.923,
+  "kling_inserts": [
+    {
+      "shot": 1,
+      "source_filename": "kneel.mp4",
+      "source_sha256": "a99b18dc4e1babc1d552f36b9e914fcb02a1bdaad10e054e6017b9efd992f667",
+      "source_in_s": 0,
+      "start_s": 0.0,
+      "end_s": 2.5,
+      "replaced": "Both bowed sentinels frame Remy and the blade through the cloud break"
+    },
+    {
+      "shot": 96,
+      "source_filename": "blade.mp4",
+      "source_sha256": "9bf9dc29c90f27bcdbf4f46a9dc7b4577e17b843bf6cc49d0dd9df524ddb184c",
+      "source_in_s": 0,
+      "start_s": 82.867,
+      "end_s": 84.333,
+      "replaced": "The blade of light shoots out of the grip"
+    },
+    {
+      "shot": 112,
+      "source_filename": "kneel.mp4",
+      "source_sha256": "a99b18dc4e1babc1d552f36b9e914fcb02a1bdaad10e054e6017b9efd992f667",
+      "source_in_s": 3.25,
+      "start_s": 98.633,
+      "end_s": 100.067,
+      "replaced": "Both knights bow before Remy"
+    },
+    {
+      "shot": 124,
+      "source_filename": "wings.mp4",
+      "source_sha256": "582d4633c2348ef02f5fbe6a01d4db3e07fa3b1a8b7a33c91a35887098b31bb7",
+      "source_in_s": 0.0,
+      "start_s": 110.733,
+      "end_s": 113.567,
+      "replaced": "The huge luminous wings unfold"
+    }
+  ],
+  "measured_editions": {
+    "sky-knight-notext": {
+      "frames": 3681,
+      "mean_luma": 127.36,
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -3.1,
+      "bytes": 98951338,
+      "sha256": "d1b393ec1fabdd325474ae0144d90a09470f638446b20af948ba0d52178084a2"
+    },
+    "sky-knight-clean": {
+      "frames": 3681,
+      "mean_luma": 126.99,
+      "integrated_lufs": -14.0,
+      "true_peak_dbtp": -3.1,
+      "bytes": 98912348,
+      "sha256": "620cb11ba87a699dc0b74690e94ea5df2d0e6361744dbb8c4dfd06e1a45f9ffd"
+    }
+  },
+  "picture_review": "Every frame decoded for exposure, missing textures, repeated pictures and abrupt changes. Graded shots and the completed editions checked visually at phone size.",
+  "motion_review": {
+    "overhead_at_74_73s": "The camera descends and tracks across the plaza as the giant looks down at Remy.",
+    "reviewed_contact_frames": {
+      "482–485": "Remy reaches from the paving toward the chest jewel.",
+      "1673–1674": "Tara turns the drawn bow toward the giant.",
+      "1917": "Gus dips his shoulder into his punch."
+    },
+    "blank_or_repeated_frames": {
+      "sky-knight-notext": {
+        "near_blank": [],
+        "near_identical": []
+      },
+      "sky-knight-clean": {
+        "near_blank": [],
+        "near_identical": []
+      }
+    }
+  },
+  "sound_check": {
+    "method": "Decoded loudness, peak, stereo-to-mono comparison and waveform alignment with the locked narration at every spoken line. Audio playback was unavailable in the review interface.",
+    "editions": {
+      "sky-knight-notext": {
+        "lines_checked": 36,
+        "maximum_narration_offset_ms": 0.0,
+        "minimum_correlation": 0.9691
+      },
+      "sky-knight-clean": {
+        "lines_checked": 36,
+        "maximum_narration_offset_ms": 0.0,
+        "minimum_correlation": 0.9691
+      }
+    }
+  },
+  "shot_brightness_0_to_255": {
+    "sky-knight-notext": {
+      "minimum_shot_mean": 123.1,
+      "maximum_shot_mean": 133.93,
+      "outside_requested_range": []
+    },
+    "sky-knight-clean": {
+      "minimum_shot_mean": 122.03,
+      "maximum_shot_mean": 132.98,
+      "outside_requested_range": []
+    }
+  },
+  "producer_notes": [
+    "Both supplied lines containing 500 have the number in the locked script and SRT but omit it in the word array. The captions retain both numbers, grouped with their corresponding spoken phrase.",
+    "Gus uses the bakery spoon to act out his soup joke, so Remy can keep the unique sword handle in his hand across the cut.",
+    "The picture holds in flight through the extra second after the locked voice. The title band, rarity roll, tags, sponsor ending and posting are with Claude."
+  ],
+  "caption_style": {
+    "font": "Montserrat ExtraBold",
+    "chunks": 145,
+    "approved_script_words_verified": 424,
+    "words_per_chunk": [
+      2,
+      4
+    ],
+    "primary": "#FFFFFF",
+    "emphasis": "#E8323C",
+    "position": "Centred with vertical clearance for faces and featured actions. Longer phrases break over two lines to preserve phone readability."
+  },
+  "package_differences": [
+    "For the suggested soup gag, Gus borrows a wooden spoon at the bakery board. The script and voice are unchanged."
+  ],
+  "comparison_of_editions": {
+    "frames_compared": 3681,
+    "mean_rgb_difference_outside_caption_band": 0.9495,
+    "largest_difference": 1.745,
+    "largest_frame": 326,
+    "frames_to_inspect": []
+  },
+  "delivery_compression_check": {
+    "reference": "Graded picture before delivery encoding",
+    "sampling": "One frame per second across the film",
+    "samples": 123,
+    "vmaf_mean": 95.04,
+    "vmaf_minimum": 87.58
+  }
+}
