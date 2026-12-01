@@ -1,0 +1,233 @@
+[
+  {
+    "file": "basic_linen.png",
+    "group": "basic",
+    "name": "Linen",
+    "suggested_tint": true,
+    "notes": "Fine slubbed plain weave for shirts and lining. Wraps on both axes."
+  },
+  {
+    "file": "basic_chunky_wool_knit.png",
+    "group": "basic",
+    "name": "Chunky wool knit",
+    "suggested_tint": true,
+    "notes": "Large stockinette loops for sweaters, cuffs, and caps. Wraps on both axes."
+  },
+  {
+    "file": "basic_cotton_twill.png",
+    "group": "basic",
+    "name": "Cotton twill",
+    "suggested_tint": true,
+    "notes": "Fine diagonal ribs for skirts, trousers, and jackets. Wraps on both axes."
+  },
+  {
+    "file": "basic_denim.png",
+    "group": "basic",
+    "name": "Denim",
+    "suggested_tint": true,
+    "notes": "Two-tone diagonal weave for heavier workwear. Wraps on both axes."
+  },
+  {
+    "file": "basic_canvas.png",
+    "group": "basic",
+    "name": "Canvas",
+    "suggested_tint": true,
+    "notes": "Heavy basket weave for work clothes and aprons. Wraps on both axes."
+  },
+  {
+    "file": "basic_quilted_gambeson.png",
+    "group": "basic",
+    "name": "Quilted gambeson",
+    "suggested_tint": true,
+    "notes": "Diamond quilting with visible stitches for padded armor. Wraps on both axes."
+  },
+  {
+    "file": "basic_suede.png",
+    "group": "basic",
+    "name": "Suede",
+    "suggested_tint": true,
+    "notes": "Fine brushed nap for soft boots, gloves, and panels. Wraps on both axes."
+  },
+  {
+    "file": "basic_worn_leather.png",
+    "group": "basic",
+    "name": "Worn leather",
+    "suggested_tint": true,
+    "notes": "Matte pebble grain with worn flecks for belts and outerwear. Wraps on both axes."
+  },
+  {
+    "file": "basic_felt.png",
+    "group": "basic",
+    "name": "Felt",
+    "suggested_tint": true,
+    "notes": "Short compressed wool fibers for caps and appliques. Wraps on both axes."
+  },
+  {
+    "file": "decorative_gold_damask_deep_red.png",
+    "group": "decorative",
+    "name": "Gold damask brocade, deep red",
+    "suggested_tint": false,
+    "notes": "Antique gold embroidery on deep crimson. Shares the brocade pattern with both other colorways. Wraps on both axes."
+  },
+  {
+    "file": "decorative_gold_damask_royal_blue.png",
+    "group": "decorative",
+    "name": "Gold damask brocade, royal blue",
+    "suggested_tint": false,
+    "notes": "Antique gold embroidery on royal blue. Shares the brocade pattern with both other colorways. Wraps on both axes."
+  },
+  {
+    "file": "decorative_gold_damask_emerald.png",
+    "group": "decorative",
+    "name": "Gold damask brocade, emerald",
+    "suggested_tint": false,
+    "notes": "Antique gold embroidery on emerald. Shares the brocade pattern with both other colorways. Wraps on both axes."
+  },
+  {
+    "file": "decorative_embroidered_vine_flowers.png",
+    "group": "decorative",
+    "name": "Embroidered vine and flowers",
+    "suggested_tint": false,
+    "notes": "Peacock cloth with trailing vines and stitched flowers. Wraps on both axes."
+  },
+  {
+    "file": "decorative_tartan_red_green.png",
+    "group": "decorative",
+    "name": "Red and green tartan",
+    "suggested_tint": false,
+    "notes": "Red and forest green checks with fine warm accent stripes. Wraps on both axes."
+  },
+  {
+    "file": "decorative_tartan_blue_black.png",
+    "group": "decorative",
+    "name": "Blue and black tartan",
+    "suggested_tint": false,
+    "notes": "Cobalt and ink checks with fine icy accent stripes. Wraps on both axes."
+  },
+  {
+    "file": "decorative_wizard_cloth.png",
+    "group": "decorative",
+    "name": "Wizard cloth",
+    "suggested_tint": false,
+    "notes": "Midnight cloth with small golden moons and stars. Wraps on both axes."
+  },
+  {
+    "file": "decorative_dragon_scales.png",
+    "group": "decorative",
+    "name": "Dragon scales",
+    "suggested_tint": false,
+    "notes": "Staggered jade and gold scalloped scales. Wraps on both axes."
+  },
+  {
+    "file": "decorative_ermine_fur.png",
+    "group": "decorative",
+    "name": "Royal ermine fur",
+    "suggested_tint": false,
+    "notes": "Ivory fur with black ermine tail tips for royal garments. Wraps on both axes."
+  },
+  {
+    "file": "decorative_chainmail.png",
+    "group": "decorative",
+    "name": "Chainmail",
+    "suggested_tint": false,
+    "notes": "Interwoven silver and slate rings for armor layers. Wraps on both axes."
+  },
+  {
+    "file": "decorative_engraved_steel_filigree.png",
+    "group": "decorative",
+    "name": "Engraved steel with filigree",
+    "suggested_tint": false,
+    "notes": "Steel-blue plate color with repeating engraved scrollwork. Wraps on both axes."
+  },
+  {
+    "file": "decorative_dark_leather_silver_studs.png",
+    "group": "decorative",
+    "name": "Dark leather with silver studs",
+    "suggested_tint": false,
+    "notes": "Espresso leather with a staggered repeat of silver studs. Wraps on both axes."
+  },
+  {
+    "file": "trim_gold_greek_key.png",
+    "group": "trim",
+    "name": "Gold Greek-key border",
+    "suggested_tint": false,
+    "notes": "Gold meander on burgundy for hems and cuffs. Wraps horizontally."
+  },
+  {
+    "file": "trim_embroidered_flowers.png",
+    "group": "trim",
+    "name": "Embroidered flower border",
+    "suggested_tint": false,
+    "notes": "Flower-and-leaf embroidery on teal for hems and collars. Wraps horizontally."
+  },
+  {
+    "file": "trim_rope_braid.png",
+    "group": "trim",
+    "name": "Rope braid",
+    "suggested_tint": false,
+    "notes": "Tawny braided rope for edges and seams. Wraps horizontally."
+  },
+  {
+    "file": "trim_studded_leather_strap.png",
+    "group": "trim",
+    "name": "Studded leather strap",
+    "suggested_tint": false,
+    "notes": "Saddle-stitched oxblood leather with a single row of metal studs. Wraps horizontally."
+  },
+  {
+    "file": "trim_silver_filigree.png",
+    "group": "trim",
+    "name": "Silver filigree band",
+    "suggested_tint": false,
+    "notes": "Pale silver scrollwork on a dark steel-blue backing. Wraps horizontally."
+  },
+  {
+    "file": "trim_fur.png",
+    "group": "trim",
+    "name": "Fur trim",
+    "suggested_tint": false,
+    "notes": "Warm ivory fur with a stitched tan edge for collars and cuffs. Wraps horizontally."
+  },
+  {
+    "file": "emblem_lion_crest.png",
+    "group": "emblem",
+    "name": "Lion crest",
+    "suggested_tint": false,
+    "notes": "Gold lion rampant on garnet for badges and shields. Transparent background."
+  },
+  {
+    "file": "emblem_dragon_crest.png",
+    "group": "emblem",
+    "name": "Dragon crest",
+    "suggested_tint": false,
+    "notes": "Curled emerald dragon for badges and shields. Transparent background."
+  },
+  {
+    "file": "emblem_sun_crest.png",
+    "group": "emblem",
+    "name": "Sun crest",
+    "suggested_tint": false,
+    "notes": "Amber sun medallion with alternating rays. Transparent background."
+  },
+  {
+    "file": "emblem_star_and_moon.png",
+    "group": "emblem",
+    "name": "Star-and-moon",
+    "suggested_tint": false,
+    "notes": "Gold crescent and star for wizard cloth and badges. Transparent background."
+  },
+  {
+    "file": "emblem_shield_crossed_swords.png",
+    "group": "emblem",
+    "name": "Shield with crossed swords",
+    "suggested_tint": false,
+    "notes": "Blue shield with silver crossed swords. Transparent background."
+  },
+  {
+    "file": "emblem_oak_leaf.png",
+    "group": "emblem",
+    "name": "Oak leaf",
+    "suggested_tint": false,
+    "notes": "Rounded, stitched green oak-leaf insignia. Transparent background."
+  }
+]
