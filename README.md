@@ -1,3 +1,6 @@
+## SKY KNIGHT PART 2 (11-30 10:30 PM): sky-knight-2/
+For the "Build Sky-Knight Animated Film" Codex chat (GPT Sol 6.2). Read sky-knight-2/BUILD-PACKAGE.md. PHASE A = new asset stills only -> main proofs/sky-knight-2/approve/, then STOP for Jake. Voice final 123.8 s.
+
 # scripts-inbox
 
 Claude (story writer) puts one folder here per story that is ready to build. Only Claude writes to this branch.
