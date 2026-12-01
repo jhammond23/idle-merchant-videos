@@ -52,10 +52,11 @@
     "locked_voice_file": "skyknight-voice-final.mp3",
     "voice_sha256": "4c24379ce637b34d6879f4532472b96a711f2e3b2a417974eaa9f9572f0e6fca",
     "voice_seconds": 121.68322916666666,
-    "foley_and_ambience": "CC0 sfx-bank recordings, town and cliff beds. No music.",
+    "foley_and_ambience": "Recorded CC0 Foley and field recordings from the supplied sound bank. No music.",
     "recordings_used": [
       "fs_arrow-whoosh-five-passes-3",
       "fs_boulder-hit-cave-stone-2",
+      "fs_boulder-hit-rock-pile-1",
       "fs_bow-release-arrow-flyby-2",
       "fs_bow-release-string-1",
       "fs_chest-open-antique-trunk-1",
@@ -65,6 +66,7 @@
       "fs_crowd-gasp-small-hall-1",
       "fs_crowd-laugh-outdoor-kids-1",
       "fs_crowd-laugh-playground-2",
+      "fs_giant-stomp-forest-1",
       "fs_giant-stomp-heavy-run-2",
       "fs_magic-charge-up-bowed-cymbal-3",
       "fs_magic-hum-resonant-bass-1",
@@ -81,12 +83,29 @@
       "fs_town-square-swallows-market-loop-1",
       "fs_wind-gust-heavy-1",
       "fs_wind-gust-trees-2",
+      "fs_wing-flaps-close-bird-2",
       "fs_wing-flaps-giant-foley-3",
       "fs_wing-flaps-large-bird-1",
+      "kn_beltHandle1",
+      "kn_beltHandle2",
       "kn_bookFlip1",
+      "kn_bookFlip2",
+      "kn_bookFlip3",
       "kn_bookPlace1",
+      "kn_bookPlace2",
+      "kn_bookPlace3",
       "kn_chop",
+      "kn_cloth1",
       "kn_cloth2",
+      "kn_cloth3",
+      "kn_cloth4",
+      "kn_clothBelt",
+      "kn_clothBelt2",
+      "kn_creak1",
+      "kn_creak2",
+      "kn_creak3",
+      "kn_drawKnife1",
+      "kn_drawKnife2",
       "kn_dropLeather",
       "kn_footstep00",
       "kn_footstep01",
@@ -99,36 +118,132 @@
       "kn_footstep08",
       "kn_footstep09",
       "kn_handleSmallLeather",
+      "kn_handleSmallLeather2",
       "kn_metalClick",
       "kn_metalLatch",
       "kn_metalPot1",
-      "kn_metalPot2"
+      "kn_metalPot2",
+      "kn_metalPot3"
     ],
     "location_beds": [
       {
-        "recording": "fs_cliff-wind-pyrenees-loop-1",
         "in_s": 0,
-        "out_s": 2.65
-      },
-      {
-        "recording": "fs_town-square-swallows-market-loop-1",
-        "in_s": 2.38,
-        "out_s": 34.65
-      },
-      {
-        "recording": "fs_cliff-wind-swiss-alps-loop-2",
-        "in_s": 33.72,
-        "out_s": 116.65
-      },
-      {
-        "recording": "fs_town-square-quiet-chatter-loop-2",
-        "in_s": 116.23,
-        "out_s": 120.48
-      },
-      {
+        "out_s": 2.78,
         "recording": "fs_cliff-wind-pyrenees-loop-1",
-        "in_s": 119.84,
-        "out_s": 122.7
+        "source_in_s": 13,
+        "target_rms_dbfs": -29
+      },
+      {
+        "in_s": 2.33,
+        "out_s": 30.62,
+        "recording": "fs_town-square-swallows-market-loop-1",
+        "source_in_s": 4,
+        "target_rms_dbfs": -28
+      },
+      {
+        "in_s": 3.92,
+        "out_s": 15.66,
+        "recording": "fs_town-square-quiet-chatter-loop-2",
+        "source_in_s": 20,
+        "target_rms_dbfs": -34
+      },
+      {
+        "in_s": 21.98,
+        "out_s": 28.56,
+        "recording": "fs_town-square-quiet-chatter-loop-2",
+        "source_in_s": 6,
+        "target_rms_dbfs": -31
+      },
+      {
+        "in_s": 30.03,
+        "out_s": 34.26,
+        "recording": "fs_wind-gust-trees-2",
+        "source_in_s": 1.38,
+        "target_rms_dbfs": -31
+      },
+      {
+        "in_s": 33.71,
+        "out_s": 51.21,
+        "recording": "fs_cliff-wind-pyrenees-loop-1",
+        "source_in_s": 6,
+        "target_rms_dbfs": -28
+      },
+      {
+        "in_s": 44.08,
+        "out_s": 53.69,
+        "recording": "fs_cliff-wind-swiss-alps-loop-2",
+        "source_in_s": 24,
+        "target_rms_dbfs": -34
+      },
+      {
+        "in_s": 50.5,
+        "out_s": 69.55,
+        "recording": "fs_cliff-wind-swiss-alps-loop-2",
+        "source_in_s": 2,
+        "target_rms_dbfs": -28
+      },
+      {
+        "in_s": 68.78,
+        "out_s": 81.36,
+        "recording": "fs_cliff-wind-pyrenees-loop-1",
+        "source_in_s": 22,
+        "target_rms_dbfs": -33
+      },
+      {
+        "in_s": 80.74,
+        "out_s": 88.05,
+        "recording": "fs_cliff-wind-swiss-alps-loop-2",
+        "source_in_s": 16,
+        "target_rms_dbfs": -28
+      },
+      {
+        "in_s": 87.71,
+        "out_s": 91.35,
+        "recording": "fs_town-square-swallows-market-loop-1",
+        "source_in_s": 30,
+        "target_rms_dbfs": -33
+      },
+      {
+        "in_s": 89.08,
+        "out_s": 96.74,
+        "recording": "fs_cliff-wind-pyrenees-loop-1",
+        "source_in_s": 32,
+        "target_rms_dbfs": -29
+      },
+      {
+        "in_s": 95.96,
+        "out_s": 105.99,
+        "recording": "fs_cliff-wind-pyrenees-loop-1",
+        "source_in_s": 5,
+        "target_rms_dbfs": -31
+      },
+      {
+        "in_s": 105.1,
+        "out_s": 116.76,
+        "recording": "fs_cliff-wind-swiss-alps-loop-2",
+        "source_in_s": 23,
+        "target_rms_dbfs": -28
+      },
+      {
+        "in_s": 116.08,
+        "out_s": 120.14,
+        "recording": "fs_town-square-swallows-market-loop-1",
+        "source_in_s": 24,
+        "target_rms_dbfs": -27
+      },
+      {
+        "in_s": 116.51,
+        "out_s": 119.02,
+        "recording": "fs_town-square-quiet-chatter-loop-2",
+        "source_in_s": 15,
+        "target_rms_dbfs": -32
+      },
+      {
+        "in_s": 119.68,
+        "out_s": 122.7,
+        "recording": "fs_cliff-wind-pyrenees-loop-1",
+        "source_in_s": 32,
+        "target_rms_dbfs": -27
       }
     ],
     "sound_words_seconds": {
@@ -137,6 +252,1058 @@
       "BOOM": 63.993,
       "first Thud": 72.418,
       "second Thud": 73.013
+    },
+    "sound_revision": {
+      "previous_delivery_commit": "87022116a03a2e8ca4ca300308096c8828737bc8",
+      "placed_foley_layers": 285,
+      "new_foley_layers": 148,
+      "ambience_regions": 17,
+      "editorial_feedback": "Jake found too few effects audible and asked for a more realistic soundscape.",
+      "mix_choices": [
+        "The market has birds, vendors and near and far reactions. Straw and breeze carry the childhood memory.",
+        "Foley follows contacts and rebounds, including the letter landing on wood, walnut shells, chest hardware and the apple bouncing on cobbles.",
+        "Varied stone footfalls, joint friction, grit and short reflections give the giants weight. The cliff wind recedes as Remy decides to stay.",
+        "The transformation uses a moving field of chimes, individually seated plates and bracers, and layers of individual feathers and large wing strokes.",
+        "Air and wing detail follow Remy from his boots to the roofline and recede in the final pullback."
+      ],
+      "new_cues": [
+        {
+          "time": 0.07,
+          "action": "Knee settling into the stone",
+          "sound": "fs_boulder-hit-rock-pile-1",
+          "source_in_s": 6.3,
+          "rendered_seconds": 0.42
+        },
+        {
+          "time": 0.32,
+          "action": "Loose chips skitter toward Remy",
+          "sound": "fs_rock-crack-falling-rock-2",
+          "source_in_s": 0.21,
+          "rendered_seconds": 0.7
+        },
+        {
+          "time": 0.86,
+          "action": "Air moving high through the split",
+          "sound": "fs_wing-flaps-large-bird-1",
+          "source_in_s": 27.7,
+          "rendered_seconds": 1.02
+        },
+        {
+          "time": 1.34,
+          "action": "Blade resonance still hanging in the air",
+          "sound": "fs_magic-hum-singing-bowl-2",
+          "source_in_s": 3.0,
+          "rendered_seconds": 1.1
+        },
+        {
+          "time": 2.69,
+          "action": "Pigeon crossing the square",
+          "sound": "fs_wing-flaps-close-bird-2",
+          "source_in_s": 5.74,
+          "rendered_seconds": 0.45
+        },
+        {
+          "time": 3.61,
+          "action": "Load comes onto the hinge",
+          "sound": "kn_creak1",
+          "source_in_s": 0.1605,
+          "rendered_seconds": 0.47
+        },
+        {
+          "time": 4.13,
+          "action": "Lid reaches its stop",
+          "sound": "kn_metalPot3",
+          "source_in_s": 0.0617,
+          "rendered_seconds": 0.19
+        },
+        {
+          "time": 4.62,
+          "action": "Pip edges forward in the crowd",
+          "sound": "kn_footstep04",
+          "source_in_s": 0.0291,
+          "rendered_seconds": 0.21
+        },
+        {
+          "time": 5.63,
+          "action": "Fingers take the leather band",
+          "sound": "kn_beltHandle2",
+          "source_in_s": 0.0857,
+          "rendered_seconds": 0.3
+        },
+        {
+          "time": 6.17,
+          "action": "Tension in the slingshot fork",
+          "sound": "kn_creak3",
+          "source_in_s": 0.0283,
+          "rendered_seconds": 0.1999
+        },
+        {
+          "time": 7.72,
+          "action": "Leaf cluster shakes after the pebble hits",
+          "sound": "fs_wind-gust-trees-2",
+          "source_in_s": 0.52,
+          "rendered_seconds": 0.52
+        },
+        {
+          "time": 8.73,
+          "action": "Tara pulls against the leather grip",
+          "sound": "kn_handleSmallLeather2",
+          "source_in_s": 0.0813,
+          "rendered_seconds": 0.2759
+        },
+        {
+          "time": 9.52,
+          "action": "Bow limb loads before release",
+          "sound": "kn_creak2",
+          "source_in_s": 0.0149,
+          "rendered_seconds": 0.31
+        },
+        {
+          "time": 10.48,
+          "action": "Envelope flutters over the roofs",
+          "sound": "kn_bookFlip2",
+          "source_in_s": 0.0346,
+          "rendered_seconds": 0.3021
+        },
+        {
+          "time": 11.489,
+          "action": "Shaft hits the oak mail shelf",
+          "sound": "kn_chop",
+          "source_in_s": 0.0472,
+          "rendered_seconds": 0.12
+        },
+        {
+          "time": 11.58,
+          "action": "Envelope settles",
+          "sound": "kn_bookFlip3",
+          "source_in_s": 0.0294,
+          "rendered_seconds": 0.13
+        },
+        {
+          "time": 12.65,
+          "action": "Stone gauntlet rotates",
+          "sound": "fs_stone-grind-dragged-slab-1",
+          "source_in_s": 8.12,
+          "rendered_seconds": 0.71
+        },
+        {
+          "time": 13.555,
+          "action": "Board takes the blow under the shell",
+          "sound": "kn_bookPlace2",
+          "source_in_s": 0.0329,
+          "rendered_seconds": 0.29
+        },
+        {
+          "time": 14.36,
+          "action": "First shell strikes the board",
+          "sound": "kn_chop",
+          "source_in_s": 0.0472,
+          "rendered_seconds": 0.08
+        },
+        {
+          "time": 14.49,
+          "action": "Opposite shell lands",
+          "sound": "kn_bookPlace3",
+          "source_in_s": 0.0111,
+          "rendered_seconds": 0.1
+        },
+        {
+          "time": 14.6,
+          "action": "Last light bounce",
+          "sound": "kn_chop",
+          "source_in_s": 0.0472,
+          "rendered_seconds": 0.07
+        },
+        {
+          "time": 16.14,
+          "action": "Remy's strap shifts on the step",
+          "sound": "kn_clothBelt",
+          "source_in_s": 0.0411,
+          "rendered_seconds": 0.25
+        },
+        {
+          "time": 16.53,
+          "action": "Palm rubs the chest surface",
+          "sound": "kn_handleSmallLeather",
+          "source_in_s": 0.0649,
+          "rendered_seconds": 0.21
+        },
+        {
+          "time": 17.35,
+          "action": "First clasp rebound",
+          "sound": "kn_metalLatch",
+          "source_in_s": 0.0395,
+          "rendered_seconds": 0.16
+        },
+        {
+          "time": 17.75,
+          "action": "Heavy wooden body rocks",
+          "sound": "kn_creak2",
+          "source_in_s": 0.0149,
+          "rendered_seconds": 0.46
+        },
+        {
+          "time": 18.08,
+          "action": "Lid catches",
+          "sound": "fs_chest-open-metal-lid-2",
+          "source_in_s": 1.24,
+          "rendered_seconds": 0.22
+        },
+        {
+          "time": 18.34,
+          "action": "Clasp knocks back",
+          "sound": "kn_metalLatch",
+          "source_in_s": 0.0395,
+          "rendered_seconds": 0.2
+        },
+        {
+          "time": 18.66,
+          "action": "Heavy body rocks the opposite way",
+          "sound": "fs_chest-open-antique-trunk-1",
+          "source_in_s": 2.22,
+          "rendered_seconds": 0.38
+        },
+        {
+          "time": 19.09,
+          "action": "Hinge under strain",
+          "sound": "kn_creak3",
+          "source_in_s": 0.0283,
+          "rendered_seconds": 0.3734
+        },
+        {
+          "time": 19.43,
+          "action": "Final knock before release",
+          "sound": "fs_chest-open-metal-lid-2",
+          "source_in_s": 7.48,
+          "rendered_seconds": 0.23
+        },
+        {
+          "time": 19.85,
+          "action": "Lid throws its weight backward",
+          "sound": "fs_chest-open-metal-lid-2",
+          "source_in_s": 6.34,
+          "rendered_seconds": 0.49
+        },
+        {
+          "time": 20.17,
+          "action": "Hilt lands in Remy's palm",
+          "sound": "kn_beltHandle1",
+          "source_in_s": 0.0167,
+          "rendered_seconds": 0.2
+        },
+        {
+          "time": 21.29,
+          "action": "Sleeve settles as he checks the guard",
+          "sound": "kn_cloth1",
+          "source_in_s": 0.0747,
+          "rendered_seconds": 0.3
+        },
+        {
+          "time": 23.11,
+          "action": "Laugh crosses from the grown-up to the child",
+          "sound": "fs_crowd-laugh-outdoor-kids-1",
+          "source_in_s": 21.85,
+          "rendered_seconds": 1.45
+        },
+        {
+          "time": 24.68,
+          "action": "A closer lower laugh from Gus",
+          "sound": "fs_crowd-laugh-playground-2",
+          "source_in_s": 14.84,
+          "rendered_seconds": 1.16
+        },
+        {
+          "time": 25.98,
+          "action": "Gus leans toward Remy",
+          "sound": "kn_cloth3",
+          "source_in_s": 0.0231,
+          "rendered_seconds": 0.3
+        },
+        {
+          "time": 26.49,
+          "action": "Gus picks up the spoon",
+          "sound": "kn_beltHandle1",
+          "source_in_s": 0.0167,
+          "rendered_seconds": 0.2
+        },
+        {
+          "time": 27.4,
+          "action": "Spoon grazes the opposite rim",
+          "sound": "kn_metalPot3",
+          "source_in_s": 0.0617,
+          "rendered_seconds": 0.21
+        },
+        {
+          "time": 27.7,
+          "action": "Last laugh falls back behind Remy",
+          "sound": "fs_crowd-laugh-outdoor-kids-1",
+          "source_in_s": 3.05,
+          "rendered_seconds": 0.72
+        },
+        {
+          "time": 28.61,
+          "action": "His fingers close on the warm grip",
+          "sound": "kn_handleSmallLeather2",
+          "source_in_s": 0.0813,
+          "rendered_seconds": 0.2661
+        },
+        {
+          "time": 31.12,
+          "action": "Bird overhead in the memory",
+          "sound": "fs_wing-flaps-close-bird-2",
+          "source_in_s": 7.2,
+          "rendered_seconds": 0.72
+        },
+        {
+          "time": 31.84,
+          "action": "Dry straw compresses at takeoff",
+          "sound": "kn_bookFlip3",
+          "source_in_s": 0.0294,
+          "rendered_seconds": 0.2579
+        },
+        {
+          "time": 32.58,
+          "action": "First sleeve beats the air",
+          "sound": "kn_cloth4",
+          "source_in_s": 0.0249,
+          "rendered_seconds": 0.2808
+        },
+        {
+          "time": 32.9,
+          "action": "Second sleeve",
+          "sound": "kn_cloth1",
+          "source_in_s": 0.0747,
+          "rendered_seconds": 0.31
+        },
+        {
+          "time": 33.37,
+          "action": "Body lands in the bale",
+          "sound": "kn_dropLeather",
+          "source_in_s": 0.0445,
+          "rendered_seconds": 0.32
+        },
+        {
+          "time": 33.42,
+          "action": "Loose stalks brush past after landing",
+          "sound": "kn_bookFlip2",
+          "source_in_s": 0.0346,
+          "rendered_seconds": 0.49
+        },
+        {
+          "time": 34.18,
+          "action": "Leaving the cloud layer",
+          "sound": "fs_wind-gust-heavy-1",
+          "source_in_s": 8.0,
+          "rendered_seconds": 1.42
+        },
+        {
+          "time": 35.74,
+          "action": "Moving air under the floating orb",
+          "sound": "fs_magic-hum-singing-bowl-2",
+          "source_in_s": 4.3,
+          "rendered_seconds": 2.08
+        },
+        {
+          "time": 36.73,
+          "action": "Feather lifts on an updraft",
+          "sound": "fs_wind-gust-trees-2",
+          "source_in_s": 1.0,
+          "rendered_seconds": 0.65
+        },
+        {
+          "time": 37.41,
+          "action": "Real feathers passing the camera",
+          "sound": "fs_wing-flaps-close-bird-2",
+          "source_in_s": 0.2,
+          "rendered_seconds": 0.64
+        },
+        {
+          "time": 39.14,
+          "action": "A loose grain drops at the giant's boot",
+          "sound": "fs_rock-crack-falling-rock-2",
+          "source_in_s": 3.65,
+          "rendered_seconds": 0.23
+        },
+        {
+          "time": 40.06,
+          "action": "Small bird beside the tall helm",
+          "sound": "fs_wing-flaps-close-bird-2",
+          "source_in_s": 6.31,
+          "rendered_seconds": 0.47
+        },
+        {
+          "time": 42.73,
+          "action": "Air moving between the pillars",
+          "sound": "fs_wind-gust-heavy-1",
+          "source_in_s": 34.0,
+          "rendered_seconds": 1.63
+        },
+        {
+          "time": 44.63,
+          "action": "Wind rises in the time-lapse",
+          "sound": "fs_wind-gust-trees-2",
+          "source_in_s": 5.61,
+          "rendered_seconds": 1.0
+        },
+        {
+          "time": 46.59,
+          "action": "Second child comes over the top stair",
+          "sound": "kn_footstep05",
+          "source_in_s": 0.0149,
+          "rendered_seconds": 0.2104
+        },
+        {
+          "time": 46.93,
+          "action": "Gus's heavier boot",
+          "sound": "kn_footstep08",
+          "source_in_s": 0.007,
+          "rendered_seconds": 0.3106
+        },
+        {
+          "time": 47.6,
+          "action": "Smaller sole in the step close-up",
+          "sound": "kn_footstep01",
+          "source_in_s": 0.0335,
+          "rendered_seconds": 0.19
+        },
+        {
+          "time": 48.24,
+          "action": "Movement of Gus's clothing",
+          "sound": "kn_clothBelt2",
+          "source_in_s": 0.0633,
+          "rendered_seconds": 0.32
+        },
+        {
+          "time": 49.23,
+          "action": "Tara raises the bow",
+          "sound": "kn_beltHandle2",
+          "source_in_s": 0.0857,
+          "rendered_seconds": 0.21
+        },
+        {
+          "time": 49.84,
+          "action": "Gus brings his shoulder round",
+          "sound": "fs_stone-grind-dragged-slab-1",
+          "source_in_s": 16.9,
+          "rendered_seconds": 0.41
+        },
+        {
+          "time": 50.57,
+          "action": "Remy lifts the bare hilt",
+          "sound": "kn_handleSmallLeather",
+          "source_in_s": 0.0649,
+          "rendered_seconds": 0.2653
+        },
+        {
+          "time": 51.86,
+          "action": "Grit falls off the visor",
+          "sound": "fs_rock-crack-falling-rock-2",
+          "source_in_s": 0.22,
+          "rendered_seconds": 0.6
+        },
+        {
+          "time": 52.52,
+          "action": "Stone eyelids wake",
+          "sound": "fs_stone-grind-dragged-slab-1",
+          "source_in_s": 8.08,
+          "rendered_seconds": 0.7
+        },
+        {
+          "time": 53.061,
+          "action": "Rumbling stones hit the plaza",
+          "sound": "fs_boulder-hit-rock-pile-1",
+          "source_in_s": 42.2,
+          "rendered_seconds": 0.52
+        },
+        {
+          "time": 53.43,
+          "action": "Scattered fragments settle",
+          "sound": "fs_rock-crack-falling-rock-2",
+          "source_in_s": 4.32,
+          "rendered_seconds": 0.59
+        },
+        {
+          "time": 54.18,
+          "action": "Tara steps out of the group",
+          "sound": "kn_footstep04",
+          "source_in_s": 0.0291,
+          "rendered_seconds": 0.277
+        },
+        {
+          "time": 54.71,
+          "action": "Bow wood under strain",
+          "sound": "kn_creak2",
+          "source_in_s": 0.0149,
+          "rendered_seconds": 0.56
+        },
+        {
+          "time": 55.96,
+          "action": "Bowstring releases on Fwoosh",
+          "sound": "fs_bow-release-string-1",
+          "source_in_s": 0.335,
+          "rendered_seconds": 0.28
+        },
+        {
+          "time": 56.17,
+          "action": "One shaft passing camera",
+          "sound": "fs_arrow-whoosh-five-passes-3",
+          "source_in_s": 1.43,
+          "rendered_seconds": 0.42
+        },
+        {
+          "time": 56.6,
+          "action": "A second shaft behind it",
+          "sound": "fs_arrow-whoosh-five-passes-3",
+          "source_in_s": 3.59,
+          "rendered_seconds": 0.45
+        },
+        {
+          "time": 57.64,
+          "action": "First arrow hits stone",
+          "sound": "kn_chop",
+          "source_in_s": 0.0472,
+          "rendered_seconds": 0.16
+        },
+        {
+          "time": 57.82,
+          "action": "Right of breastplate",
+          "sound": "fs_boulder-hit-rock-pile-1",
+          "source_in_s": 19.05,
+          "rendered_seconds": 0.2
+        },
+        {
+          "time": 58.02,
+          "action": "Lower hit in the volley",
+          "sound": "kn_chop",
+          "source_in_s": 0.0472,
+          "rendered_seconds": 0.16
+        },
+        {
+          "time": 58.2,
+          "action": "Last shafts scatter across the chest",
+          "sound": "fs_boulder-hit-rock-pile-1",
+          "source_in_s": 29.45,
+          "rendered_seconds": 0.24
+        },
+        {
+          "time": 58.52,
+          "action": "Bits fall away below the motionless head",
+          "sound": "fs_rock-crack-falling-rock-2",
+          "source_in_s": 2.69,
+          "rendered_seconds": 0.43
+        },
+        {
+          "time": 60.28,
+          "action": "Returning gust crosses back over the plaza",
+          "sound": "fs_wind-gust-heavy-1",
+          "source_in_s": 44.62,
+          "rendered_seconds": 0.94
+        },
+        {
+          "time": 61.04,
+          "action": "Tara rolls away",
+          "sound": "kn_cloth3",
+          "source_in_s": 0.0231,
+          "rendered_seconds": 0.45
+        },
+        {
+          "time": 61.614,
+          "action": "Leaves and branches take her weight",
+          "sound": "fs_wind-gust-trees-2",
+          "source_in_s": 3.27,
+          "rendered_seconds": 1.01
+        },
+        {
+          "time": 62.02,
+          "action": "Two boots settle in the bush",
+          "sound": "kn_cloth4",
+          "source_in_s": 0.0249,
+          "rendered_seconds": 0.31
+        },
+        {
+          "time": 62.29,
+          "action": "Gus starts his run",
+          "sound": "kn_footstep04",
+          "source_in_s": 0.0291,
+          "rendered_seconds": 0.23
+        },
+        {
+          "time": 63.03,
+          "action": "Planted boot before the punch",
+          "sound": "kn_footstep09",
+          "source_in_s": 0.0165,
+          "rendered_seconds": 0.2547
+        },
+        {
+          "time": 63.72,
+          "action": "Gauntlet cocks back",
+          "sound": "fs_stone-grind-dragged-slab-1",
+          "source_in_s": 8.16,
+          "rendered_seconds": 0.29
+        },
+        {
+          "time": 63.993,
+          "action": "Stone body under the sharp punch",
+          "sound": "fs_boulder-hit-rock-pile-1",
+          "source_in_s": 6.29,
+          "rendered_seconds": 0.79
+        },
+        {
+          "time": 64.28,
+          "action": "Pebbles run out along the fracture",
+          "sound": "fs_rock-crack-falling-rock-2",
+          "source_in_s": 5.15,
+          "rendered_seconds": 0.35
+        },
+        {
+          "time": 64.8,
+          "action": "Crack reaches the foreground",
+          "sound": "fs_rock-crack-fracture-1",
+          "source_in_s": 0.91,
+          "rendered_seconds": 0.89
+        },
+        {
+          "time": 65.44,
+          "action": "Final little stones",
+          "sound": "fs_rock-crack-falling-rock-2",
+          "source_in_s": 3.65,
+          "rendered_seconds": 0.52
+        },
+        {
+          "time": 67.17,
+          "action": "Broad stone hand moves down",
+          "sound": "fs_stone-grind-dragged-slab-1",
+          "source_in_s": 16.15,
+          "rendered_seconds": 1.05
+        },
+        {
+          "time": 68.095,
+          "action": "Hand's weight reaches the ground",
+          "sound": "fs_giant-stomp-forest-1",
+          "source_in_s": 2.21,
+          "rendered_seconds": 0.5
+        },
+        {
+          "time": 68.68,
+          "action": "Gus moves underneath it",
+          "sound": "kn_clothBelt",
+          "source_in_s": 0.0411,
+          "rendered_seconds": 0.32
+        },
+        {
+          "time": 70.39,
+          "action": "Close shaking fingers on the handle",
+          "sound": "kn_beltHandle2",
+          "source_in_s": 0.0857,
+          "rendered_seconds": 0.4441
+        },
+        {
+          "time": 71.16,
+          "action": "Ankle joint takes the giant's weight",
+          "sound": "fs_stone-grind-heavy-door-2",
+          "source_in_s": 5.37,
+          "rendered_seconds": 0.89
+        },
+        {
+          "time": 72.418,
+          "action": "Air and earth under the first foot",
+          "sound": "fs_giant-stomp-forest-1",
+          "source_in_s": 15.235,
+          "rendered_seconds": 0.62
+        },
+        {
+          "time": 72.62,
+          "action": "Stones jump to the near side",
+          "sound": "fs_rock-crack-falling-rock-2",
+          "source_in_s": 4.37,
+          "rendered_seconds": 0.36
+        },
+        {
+          "time": 73.013,
+          "action": "Opposite foot, slightly lower and further away",
+          "sound": "fs_giant-stomp-forest-1",
+          "source_in_s": 8.73,
+          "rendered_seconds": 0.69
+        },
+        {
+          "time": 73.27,
+          "action": "Small debris on second landing",
+          "sound": "fs_boulder-hit-rock-pile-1",
+          "source_in_s": 44.42,
+          "rendered_seconds": 0.37
+        },
+        {
+          "time": 73.9,
+          "action": "Visor weighs forward on No blade",
+          "sound": "fs_stone-grind-dragged-slab-1",
+          "source_in_s": 22.1,
+          "rendered_seconds": 0.6
+        },
+        {
+          "time": 75.82,
+          "action": "Head inclines toward the child",
+          "sound": "fs_stone-grind-heavy-door-2",
+          "source_in_s": 9.1,
+          "rendered_seconds": 0.62
+        },
+        {
+          "time": 77.7,
+          "action": "Remy almost turns away",
+          "sound": "kn_clothBelt2",
+          "source_in_s": 0.0633,
+          "rendered_seconds": 0.36
+        },
+        {
+          "time": 78.72,
+          "action": "First heel shifts against the stone",
+          "sound": "kn_handleSmallLeather2",
+          "source_in_s": 0.0813,
+          "rendered_seconds": 0.3142
+        },
+        {
+          "time": 79.14,
+          "action": "Grit under the second sole",
+          "sound": "fs_boulder-hit-rock-pile-1",
+          "source_in_s": 19.045,
+          "rendered_seconds": 0.16
+        },
+        {
+          "time": 80.25,
+          "action": "Remy's sleeve follows the grip up",
+          "sound": "kn_cloth3",
+          "source_in_s": 0.0231,
+          "rendered_seconds": 0.43
+        },
+        {
+          "time": 81.1,
+          "action": "Grip vibrating before it lights",
+          "sound": "fs_magic-hum-resonant-bass-1",
+          "source_in_s": 4.32,
+          "rendered_seconds": 1.57
+        },
+        {
+          "time": 82.87,
+          "action": "First edge of the light blade",
+          "sound": "fs_sword-draw-unsheathe-2",
+          "source_in_s": 0.48,
+          "rendered_seconds": 0.54
+        },
+        {
+          "time": 83.08,
+          "action": "Blade displaces air close to the grip",
+          "sound": "fs_wind-gust-heavy-1",
+          "source_in_s": 44.63,
+          "rendered_seconds": 1.28
+        },
+        {
+          "time": 84.99,
+          "action": "Air rush as the tip overtakes the camera",
+          "sound": "fs_arrow-whoosh-five-passes-3",
+          "source_in_s": 2.47,
+          "rendered_seconds": 0.57
+        },
+        {
+          "time": 86.34,
+          "action": "Blade resonates across the isles",
+          "sound": "fs_magic-hum-singing-bowl-2",
+          "source_in_s": 3.0,
+          "rendered_seconds": 1.52
+        },
+        {
+          "time": 87.81,
+          "action": "Hinge in the flashback",
+          "sound": "kn_creak1",
+          "source_in_s": 0.1605,
+          "rendered_seconds": 0.39
+        },
+        {
+          "time": 89.4,
+          "action": "Blade grows in the memory",
+          "sound": "fs_sword-draw-machete-ring-1",
+          "source_in_s": 0.56,
+          "rendered_seconds": 0.76
+        },
+        {
+          "time": 90.72,
+          "action": "Chest lid comes home",
+          "sound": "fs_chest-open-antique-trunk-1",
+          "source_in_s": 4.61,
+          "rendered_seconds": 0.42
+        },
+        {
+          "time": 91.37,
+          "action": "Remy's shoulder winds into the swing",
+          "sound": "kn_cloth4",
+          "source_in_s": 0.0249,
+          "rendered_seconds": 0.4
+        },
+        {
+          "time": 91.92,
+          "action": "Air follows the single swing",
+          "sound": "fs_arrow-whoosh-five-passes-3",
+          "source_in_s": 3.59,
+          "rendered_seconds": 0.55
+        },
+        {
+          "time": 92.43,
+          "action": "Cloud bank opens under the blade",
+          "sound": "fs_wind-gust-heavy-1",
+          "source_in_s": 33.94,
+          "rendered_seconds": 1.89
+        },
+        {
+          "time": 94.36,
+          "action": "Air passes the standing giants",
+          "sound": "fs_wind-gust-trees-2",
+          "source_in_s": 6.38,
+          "rendered_seconds": 0.8
+        },
+        {
+          "time": 95.58,
+          "action": "Head turns toward the sword",
+          "sound": "fs_stone-grind-heavy-door-2",
+          "source_in_s": 10.0,
+          "rendered_seconds": 0.7
+        },
+        {
+          "time": 96.45,
+          "action": "Grip settles upright",
+          "sound": "kn_handleSmallLeather2",
+          "source_in_s": 0.0813,
+          "rendered_seconds": 0.2432
+        },
+        {
+          "time": 97.1,
+          "action": "Separate joint grinding in the second giant",
+          "sound": "fs_stone-grind-dragged-slab-1",
+          "source_in_s": 21.72,
+          "rendered_seconds": 1.71
+        },
+        {
+          "time": 98.834,
+          "action": "First knee contacts the plaza",
+          "sound": "fs_boulder-hit-rock-pile-1",
+          "source_in_s": 49.88,
+          "rendered_seconds": 0.82
+        },
+        {
+          "time": 99.25,
+          "action": "Weight settles on the other knee",
+          "sound": "fs_giant-stomp-forest-1",
+          "source_in_s": 11.96,
+          "rendered_seconds": 0.6
+        },
+        {
+          "time": 99.55,
+          "action": "Loose grit after the kneel",
+          "sound": "fs_rock-crack-falling-rock-2",
+          "source_in_s": 2.21,
+          "rendered_seconds": 0.64
+        },
+        {
+          "time": 101.33,
+          "action": "One little piece beside the sword",
+          "sound": "fs_rock-crack-falling-rock-2",
+          "source_in_s": 0.235,
+          "rendered_seconds": 0.13
+        },
+        {
+          "time": 102.47,
+          "action": "Stone hand shifts before lifting",
+          "sound": "fs_stone-grind-dragged-slab-1",
+          "source_in_s": 16.2,
+          "rendered_seconds": 0.95
+        },
+        {
+          "time": 103.38,
+          "action": "Gus slides his elbows under him",
+          "sound": "kn_clothBelt",
+          "source_in_s": 0.0411,
+          "rendered_seconds": 0.42
+        },
+        {
+          "time": 104.18,
+          "action": "Leaves brush Tara as she gets up",
+          "sound": "fs_wind-gust-trees-2",
+          "source_in_s": 0.44,
+          "rendered_seconds": 0.95
+        },
+        {
+          "time": 104.72,
+          "action": "Sleeve pulls free",
+          "sound": "kn_cloth2",
+          "source_in_s": 0.0631,
+          "rendered_seconds": 0.28
+        },
+        {
+          "time": 105.68,
+          "action": "Remy's fingers on the orb",
+          "sound": "kn_handleSmallLeather",
+          "source_in_s": 0.0649,
+          "rendered_seconds": 0.22
+        },
+        {
+          "time": 106.73,
+          "action": "Hard bright core of the orb burst",
+          "sound": "fs_sword-draw-machete-ring-1",
+          "source_in_s": 0.32,
+          "rendered_seconds": 0.69
+        },
+        {
+          "time": 107.1,
+          "action": "Shards pass the right shoulder",
+          "sound": "fs_magic-sparkle-wind-chimes-1",
+          "source_in_s": 0.79,
+          "rendered_seconds": 0.65
+        },
+        {
+          "time": 107.95,
+          "action": "Sparks swing past the opposite side",
+          "sound": "fs_magic-sparkle-wind-chimes-1",
+          "source_in_s": 1.86,
+          "rendered_seconds": 0.3552
+        },
+        {
+          "time": 108.75,
+          "action": "Last orbit around his body",
+          "sound": "fs_magic-sparkle-wind-chimes-1",
+          "source_in_s": 0.31,
+          "rendered_seconds": 0.56
+        },
+        {
+          "time": 109.51,
+          "action": "Left greave takes shape",
+          "sound": "kn_drawKnife2",
+          "source_in_s": 0.0018,
+          "rendered_seconds": 0.22
+        },
+        {
+          "time": 109.68,
+          "action": "Second greave seats",
+          "sound": "kn_metalLatch",
+          "source_in_s": 0.0395,
+          "rendered_seconds": 0.176
+        },
+        {
+          "time": 109.86,
+          "action": "Shoulder plate",
+          "sound": "kn_metalPot3",
+          "source_in_s": 0.0617,
+          "rendered_seconds": 0.27
+        },
+        {
+          "time": 110.02,
+          "action": "Opposite bracer",
+          "sound": "kn_drawKnife1",
+          "source_in_s": 0.0689,
+          "rendered_seconds": 0.25
+        },
+        {
+          "time": 110.21,
+          "action": "Central cuirass seats with a lower resonance",
+          "sound": "kn_metalPot1",
+          "source_in_s": 0.089,
+          "rendered_seconds": 0.34
+        },
+        {
+          "time": 110.83,
+          "action": "First fan of feathers extends",
+          "sound": "fs_wing-flaps-close-bird-2",
+          "source_in_s": 5.76,
+          "rendered_seconds": 0.69
+        },
+        {
+          "time": 111.38,
+          "action": "Opposite wing unfolds",
+          "sound": "fs_wing-flaps-close-bird-2",
+          "source_in_s": 7.89,
+          "rendered_seconds": 0.91
+        },
+        {
+          "time": 112.26,
+          "action": "Wings displace a broad wave of air",
+          "sound": "fs_wing-flaps-giant-foley-3",
+          "source_in_s": 5.43,
+          "rendered_seconds": 1.03
+        },
+        {
+          "time": 113.58,
+          "action": "Plated boots leave the plaza",
+          "sound": "kn_beltHandle1",
+          "source_in_s": 0.0167,
+          "rendered_seconds": 0.24
+        },
+        {
+          "time": 114.29,
+          "action": "Downstroke lifts Remy past the stone rim",
+          "sound": "fs_wing-flaps-giant-foley-3",
+          "source_in_s": 9.47,
+          "rendered_seconds": 1.13
+        },
+        {
+          "time": 115.3,
+          "action": "Wing above the camera",
+          "sound": "fs_wing-flaps-large-bird-1",
+          "source_in_s": 31.54,
+          "rendered_seconds": 0.79
+        },
+        {
+          "time": 116.11,
+          "action": "Air recedes as the camera returns to town",
+          "sound": "fs_wind-gust-heavy-1",
+          "source_in_s": 34.0,
+          "rendered_seconds": 0.93
+        },
+        {
+          "time": 117.36,
+          "action": "The wing shadow passes across the square",
+          "sound": "fs_wing-flaps-giant-foley-3",
+          "source_in_s": 5.49,
+          "rendered_seconds": 1.07
+        },
+        {
+          "time": 118.31,
+          "action": "Apple body reaches cobblestones",
+          "sound": "kn_dropLeather",
+          "source_in_s": 0.0445,
+          "rendered_seconds": 0.29
+        },
+        {
+          "time": 118.58,
+          "action": "Apple's visibly smaller second bounce",
+          "sound": "kn_bookPlace3",
+          "source_in_s": 0.0111,
+          "rendered_seconds": 0.13
+        },
+        {
+          "time": 118.73,
+          "action": "Skin brushes stone as the apple rolls",
+          "sound": "kn_handleSmallLeather2",
+          "source_in_s": 0.0813,
+          "rendered_seconds": 0.174
+        },
+        {
+          "time": 119.18,
+          "action": "Wing passing above the roofline",
+          "sound": "fs_wing-flaps-giant-foley-3",
+          "source_in_s": 8.8,
+          "rendered_seconds": 0.92
+        },
+        {
+          "time": 120.31,
+          "action": "Close feathers as he banks past camera",
+          "sound": "fs_wing-flaps-close-bird-2",
+          "source_in_s": 6.3,
+          "rendered_seconds": 0.7
+        },
+        {
+          "time": 121.35,
+          "action": "Final wingbeat recedes with the pullback",
+          "sound": "fs_wing-flaps-giant-foley-3",
+          "source_in_s": 1.42,
+          "rendered_seconds": 1.12
+        }
+      ]
     }
   },
   "shots": [
@@ -1515,17 +2682,17 @@
       "frames": 3681,
       "mean_luma": 127.36,
       "integrated_lufs": -14.0,
-      "true_peak_dbtp": -3.1,
-      "bytes": 98951338,
-      "sha256": "d1b393ec1fabdd325474ae0144d90a09470f638446b20af948ba0d52178084a2"
+      "true_peak_dbtp": -1.7,
+      "bytes": 99420449,
+      "sha256": "92a73c70dbb5b32ed808d2b3205c9d4b35953ba4032b177de35f3d94dae2c65a"
     },
     "sky-knight-clean": {
       "frames": 3681,
       "mean_luma": 126.99,
       "integrated_lufs": -14.0,
-      "true_peak_dbtp": -3.1,
-      "bytes": 98912348,
-      "sha256": "620cb11ba87a699dc0b74690e94ea5df2d0e6361744dbb8c4dfd06e1a45f9ffd"
+      "true_peak_dbtp": -1.7,
+      "bytes": 99381459,
+      "sha256": "2cbadd06fa25ff4bb113a3c4889a918578e678cf32f53381619a9359618609f1"
     }
   },
   "picture_review": "Every frame decoded for exposure, missing textures, repeated pictures and abrupt changes. Graded shots and the completed editions checked visually at phone size.",
@@ -1548,17 +2715,83 @@
     }
   },
   "sound_check": {
-    "method": "Decoded loudness, peak, stereo-to-mono comparison and waveform alignment with the locked narration at every spoken line. Audio playback was unavailable in the review interface.",
-    "editions": {
-      "sky-knight-notext": {
-        "lines_checked": 36,
-        "maximum_narration_offset_ms": 0.0,
-        "minimum_correlation": 0.9691
+    "method": "Both final AAC streams verified identical. Compared voice and residual effects by local waveform projection across all 36 line samples and measured all timed words. Simulated phone response in mono between 250 and 4800 Hz. Listening playback was unavailable in this interface.",
+    "narration": {
+      "lines": 36,
+      "max_offset_ms": 0.0,
+      "min_correlation": 0.9061
+    },
+    "line_sample_median_voice_over_residual_db": {
+      "full_band_mono": {
+        "first_median_db": 25.93,
+        "revised_median_db": 14.93,
+        "median_change_db": 10.06,
+        "word_p05_db": 6.86
       },
-      "sky-knight-clean": {
-        "lines_checked": 36,
-        "maximum_narration_offset_ms": 0.0,
-        "minimum_correlation": 0.9691
+      "phone_band_mono": {
+        "first_median_db": 26.13,
+        "revised_median_db": 16.56,
+        "median_change_db": 8.58,
+        "word_p05_db": 7.84
+      }
+    },
+    "matched_video_packets_per_edition": 3681,
+    "exact_original_picture_and_frame_zero": true,
+    "common_audio_sha256": "SHA256=d9d82b13dd8fae48316e7c12c60f9de2bba820aaae9f9a7a46a2fa53e746af69",
+    "stereo_and_tail": {
+      "max_measured_loss_folding_selected_effects_to_mono_db": 1.66,
+      "final_flight_after_voice_rms_dbfs": -23.84,
+      "selected_passages": {
+        "walnut": {
+          "effect_stereo_rms_dbfs": -28.73,
+          "mono_change_db": -0.44,
+          "decoded_master_rms_dbfs": -15.46
+        },
+        "chest": {
+          "effect_stereo_rms_dbfs": -28.62,
+          "mono_change_db": -0.21,
+          "decoded_master_rms_dbfs": -17.98
+        },
+        "arrows": {
+          "effect_stereo_rms_dbfs": -27.3,
+          "mono_change_db": -0.95,
+          "decoded_master_rms_dbfs": -15.92
+        },
+        "first thud": {
+          "effect_stereo_rms_dbfs": -19.12,
+          "mono_change_db": -0.56,
+          "decoded_master_rms_dbfs": -15.69
+        },
+        "kneel": {
+          "effect_stereo_rms_dbfs": -26.44,
+          "mono_change_db": -1.2,
+          "decoded_master_rms_dbfs": -16.98
+        },
+        "armor": {
+          "effect_stereo_rms_dbfs": -26.38,
+          "mono_change_db": -0.64,
+          "decoded_master_rms_dbfs": -15.87
+        },
+        "wings": {
+          "effect_stereo_rms_dbfs": -27.28,
+          "mono_change_db": -0.96,
+          "decoded_master_rms_dbfs": -16.83
+        },
+        "apple": {
+          "effect_stereo_rms_dbfs": -26.92,
+          "mono_change_db": -1.66,
+          "decoded_master_rms_dbfs": -15.81
+        },
+        "last eight": {
+          "effect_stereo_rms_dbfs": -27.44,
+          "mono_change_db": -0.93,
+          "decoded_master_rms_dbfs": -17.48
+        },
+        "flight after narration": {
+          "effect_stereo_rms_dbfs": -23.44,
+          "mono_change_db": -1.22,
+          "decoded_master_rms_dbfs": -23.84
+        }
       }
     }
   },
