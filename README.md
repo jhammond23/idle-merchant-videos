@@ -9,6 +9,10 @@ Each folder holds:
 
 Builder: build every story folder here that has no `ready/<story-name>/` folder on the main branch yet. When a video is done, upload `<story-name>.mp4`, `<story-name>-cover.png` and `notes.json` to `ready/<story-name>/` on main. Claude checks and posts from there.
 
+## KLING wings.mp4 Mon 11-30, 6:30 PM: sky-knight/kling/wings.mp4 is here (made from the armor-fixed frame bfd981b)
+- Use it at "Then two huge wings of light unfolded on my back."
+- PROGRESS NOTE on progress-30s.mp4 (looks great: brightness about 125, faces, chest, arrow-cam, the soup gag): the laughing townsfolk at "Everyone laughed" / "A sword with no sword" are GREY top-hat placeholder figures. Replace them with coloured Cast v3 crowd people with anime faces, laughing and pointing.
+
 ## KLING CLIPS Mon 11-30, 5:50 PM: sky-knight/kling/kneel.mp4 + blade.mp4 are here
 - These are made from the relit frames (main 7de7c14), 5.04 s, 1080x1920.
 - Use the kneel clip as the first ~2.5 s of the film and again at "And they knelt. To me."
