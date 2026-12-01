@@ -1,3 +1,6 @@
+## GIANT KNELT REMAKE (11-30 11:15 PM): giant-knelt-remake/
+New Codex chat (GPT Sol 6.2). Read giant-knelt-remake/BUILD-PACKAGE.md. All-new models + full animation, same script/voice (101.6 s). Phase A stills -> main proofs/giant-knelt-remake/approve/, then continue straight into the film. Due Tue morning.
+
 ## SKY KNIGHT PART 2 (11-30 10:30 PM): sky-knight-2/
 For the "Build Sky-Knight Animated Film" Codex chat (GPT Sol 6.2). Read sky-knight-2/BUILD-PACKAGE.md. PHASE A = new asset stills only -> main proofs/sky-knight-2/approve/, then STOP for Jake. Voice final 123.8 s.
 
