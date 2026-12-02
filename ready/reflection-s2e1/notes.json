@@ -6,10 +6,11 @@
   "setting": "The snow mirror",
   "length_seconds": 137.2,
   "summary": "A boy and his crowned reflection enter the king’s snow mirror to rescue his mother’s reflection and five others, only to discover why the king let them in.",
-  "frame_0": "Inside the gold-framed snow mirror, Mom's blue reflection presses her palms against the frost. Her son looks up from the hall with his crowned reflection behind him.",
+  "frame_0": "In the king’s mirror room, Mom’s blue reflection presses both palms inside the snowy glass. Her son looks up from the carpet, and his crowned giant stands beside the mirror with both hands and feet visible.",
   "package_differences": [
     "Jake’s progress review replaced the abandoned boot and rope with snowy footprints leading to the glass and stopping.",
-    "Jake requested plain, unlettered gold plates on the forest and sea mirrors. The snow and desert plates read MOM and TIANNA."
+    "Jake requested plain, unlettered gold plates on the forest and sea mirrors. The snow and desert plates read MOM and TIANNA.",
+    "Jake requested a native mirror-room push-in for the first 1.50 seconds so the giant’s right arm stays in frame."
   ],
   "size": [
     1080,
@@ -145,23 +146,8 @@
     ],
     "source_fps": 24,
     "output_fps": 30,
-    "selected_frames": 227,
+    "selected_frames": 182,
     "ranges_end_exclusive": [
-      {
-        "clip": "hook.mp4",
-        "source_seconds": [
-          0.0,
-          2.5
-        ],
-        "timeline_frames": [
-          0,
-          45
-        ],
-        "timeline_seconds": [
-          0.0,
-          1.5
-        ]
-      },
       {
         "clip": "avalanche.mp4",
         "source_seconds": [
@@ -238,24 +224,155 @@
         ]
       }
     ],
-    "lowest_conformed_to_encoded_rgb_correlation": 0.9944,
     "shatter_edit": "Cut around four blurred source frames during the pull. The staff cracks the glass, then original animated splinters burst and enter the desert, forest and sea."
   },
   "picture_checks": {
-    "frame_zero_luma_0_255": 124.79,
-    "story_mean_luma_0_255": 127.2,
+    "frame_zero_luma_0_255": 125.85,
+    "story_mean_luma_0_255": 127.225,
     "clean_caption_phrases": 188,
     "source_words": 463,
     "first_black_frame": 4086,
     "cover_matches_notext_frame_0": true
   },
   "file_sizes_bytes": {
-    "notext.mp4": 24404680,
-    "clean.mp4": 24393897
+    "notext.mp4": 24961652,
+    "clean.mp4": 24949018,
+    "cover.png": 1701031
   },
   "sha256": {
-    "notext.mp4": "851d18f154d4cd0363ff2e2a7a8762b58805e78a2ee8d9687ef44cac60c181e0",
-    "clean.mp4": "1cf2f4b774aec7001f709dd806177b06f1fe8a9cfae2d3ad08e2168aab588b17",
-    "cover.png": "f8105b4245d7424c4cb76f21d2f19d375aa700fb85faf7cf76f40dfd23735658"
+    "notext.mp4": "4d9caf6ca5dd901decd21fd4dab98bd8286da903c1ed237c799f22e5d1c041e3",
+    "clean.mp4": "7ad9a0565fa76fd2298697b48975dcf8eb02c9c60df9e41b4ba33a20e3bcb08e",
+    "cover.png": "c35751c14e3b7b044deb113047169a70b7f7b60d557c6d0e3d4bfcadc53dac1c"
+  },
+  "opening_framing_revision": {
+    "previous_delivery_commit": "7a3d930dd54d62ec265f3ff001edb6a536c03d37",
+    "new_picture_end_exclusive_seconds": 1.5,
+    "first_original_frame_zero_based": 45,
+    "full_figure_native_shot_minimum_side_clearance_px": 74,
+    "highest_native_crown_from_top_px": 814,
+    "audio_check": "The full decoded PCM and every AAC packet, including its timestamp and duration, match the previous edition.",
+    "edition_checks": {
+      "clean": {
+        "version": "A",
+        "edition": "clean",
+        "presented_frames": 4116,
+        "first_copied_frame": 45,
+        "untouched_decoded_frames": 4071,
+        "tail_mismatches": 0,
+        "opening_matches_checked_encode": true,
+        "all_audio_packets_and_timestamps_equal": true,
+        "audio_packet_count": 6433,
+        "decoded_audio_pcm_sha256": "7a21ebca2856613147d515e324a4ed323982355d8d0a3781762393e6e3e2bfd3",
+        "tail_video_packets_and_timestamps_equal": true,
+        "original_sha256": "1cf2f4b774aec7001f709dd806177b06f1fe8a9cfae2d3ad08e2168aab588b17",
+        "revised_sha256": "7ad9a0565fa76fd2298697b48975dcf8eb02c9c60df9e41b4ba33a20e3bcb08e",
+        "frame_zero_luma": 125.43
+      },
+      "notext": {
+        "version": "A",
+        "edition": "notext",
+        "presented_frames": 4116,
+        "first_copied_frame": 45,
+        "untouched_decoded_frames": 4071,
+        "tail_mismatches": 0,
+        "opening_matches_checked_encode": true,
+        "all_audio_packets_and_timestamps_equal": true,
+        "audio_packet_count": 6433,
+        "decoded_audio_pcm_sha256": "7a21ebca2856613147d515e324a4ed323982355d8d0a3781762393e6e3e2bfd3",
+        "tail_video_packets_and_timestamps_equal": true,
+        "original_sha256": "851d18f154d4cd0363ff2e2a7a8762b58805e78a2ee8d9687ef44cac60c181e0",
+        "revised_sha256": "4d9caf6ca5dd901decd21fd4dab98bd8286da903c1ed237c799f22e5d1c041e3",
+        "frame_zero_luma": 125.85
+      }
+    },
+    "opening_source_and_framing_checks": {
+      "clean": {
+        "all_opening_frames_checked": 45,
+        "lowest_picture_to_authored_source_correlation": 0.9965
+      },
+      "notext": {
+        "all_opening_frames_checked": 45,
+        "lowest_picture_to_authored_source_correlation": 0.99651
+      }
+    },
+    "native_arm_visibility_samples": {
+      "L": {
+        "all_frames": 45,
+        "isolated_arm_samples": 6592,
+        "samples_occluded_by_set_or_other_actor": 0,
+        "sampled_x_range_px": [
+          502,
+          645
+        ]
+      },
+      "R": {
+        "all_frames": 45,
+        "isolated_arm_samples": 7492,
+        "samples_occluded_by_set_or_other_actor": 0,
+        "sampled_x_range_px": [
+          853,
+          996
+        ]
+      }
+    },
+    "opening_caption_check": {
+      "tested_frames": 45,
+      "captioned_frames": 45,
+      "lowest_matching_white_glyph_core_fraction": 1.0,
+      "lowest_matching_red_glyph_core_fraction": 1.0,
+      "captioned_rows_at_480_high": [
+        413,
+        429
+      ]
+    },
+    "phone_review": {
+      "clean": {
+        "sha256": "7ad9a0565fa76fd2298697b48975dcf8eb02c9c60df9e41b4ba33a20e3bcb08e",
+        "phone_size": [
+          300,
+          534
+        ],
+        "frames_checked": 4116,
+        "seconds_played": 136.69,
+        "suspect_single_frames": [],
+        "first_frame_luma": 124.736,
+        "story_mean_luma": 126.797,
+        "opening_luma_range": [
+          124.72,
+          125.422
+        ],
+        "black_hold_frames": 30
+      },
+      "notext": {
+        "sha256": "4d9caf6ca5dd901decd21fd4dab98bd8286da903c1ed237c799f22e5d1c041e3",
+        "phone_size": [
+          300,
+          534
+        ],
+        "frames_checked": 4116,
+        "seconds_played": 136.67,
+        "suspect_single_frames": [],
+        "first_frame_luma": 125.168,
+        "story_mean_luma": 127.225,
+        "opening_luma_range": [
+          125.168,
+          126.41
+        ],
+        "black_hold_frames": 30
+      }
+    },
+    "playback_checks": {
+      "clean": {
+        "player": "Microsoft Edge",
+        "random_access_matches": 15,
+        "continuous_tail_frames_matched": 23
+      },
+      "notext": {
+        "player": "Microsoft Edge",
+        "random_access_matches": 15,
+        "continuous_tail_frames_matched": 23
+      }
+    },
+    "action": "Both palms stay planted on the inside surface. Frost branches grow from each hand as the camera slowly pushes in. The child looks directly at Mom."
   }
 }
