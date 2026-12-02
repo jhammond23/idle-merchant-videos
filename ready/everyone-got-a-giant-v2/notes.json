@@ -234,7 +234,7 @@
       "shot": "firstknock",
       "start": 42.9333,
       "end": 44.2333,
-      "action": "A child kneels and knocks",
+      "action": "Pip stands beside the snow bank, raises his right arm and knocks three times, shaking snow loose.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -504,7 +504,7 @@
       "shot": "sunrise",
       "start": 92.9667,
       "end": 95.4667,
-      "action": "The three friends gather at sunrise",
+      "action": "Nell and Otto approach Pim and Lefty from opposite sides of the square.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -513,7 +513,7 @@
       "shot": "greet",
       "start": 95.4667,
       "end": 97.1667,
-      "action": "Nell waves and Lefty answers",
+      "action": "Nell greets the stone hand and Lefty waves back behind the friends.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -522,7 +522,7 @@
       "shot": "comfort",
       "start": 97.1667,
       "end": 99.2667,
-      "action": "Otto puts an arm around Pim",
+      "action": "Otto turns to Pim and gestures reassuringly while Nell and Lefty listen.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -531,7 +531,7 @@
       "shot": "point",
       "start": 99.2667,
       "end": 101.1667,
-      "action": "Otto points toward the castle",
+      "action": "Otto raises an arm toward the castle. Pim follows his gesture.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -549,7 +549,7 @@
       "shot": "leap",
       "start": 103.7667,
       "end": 105.5667,
-      "action": "Otto vaults onto a stone shoulder",
+      "action": "Otto vaults onto the walking cliff’s stone shoulder while Nell, Pim and Lefty watch.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -558,7 +558,7 @@
       "shot": "haul",
       "start": 105.5667,
       "end": 107.4667,
-      "action": "Otto pulls Pim clear with the knotted rope",
+      "action": "Pim flounders in a snowdrift, takes Otto’s rope and is pulled clear onto the cobbles.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -567,7 +567,7 @@
       "shot": "wink",
       "start": 107.4667,
       "end": 108.6,
-      "action": "Otto winks with his hand on Pim",
+      "action": "Otto looks back at Pim and winks.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -576,7 +576,7 @@
       "shot": "pie",
       "start": 108.6,
       "end": 110.7333,
-      "action": "Nell claps as Otto presents the pie",
+      "action": "Otto presents the pie to Lefty and places it on the stand as Nell claps.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -585,7 +585,7 @@
       "shot": "splat",
       "start": 110.7333,
       "end": 112.6667,
-      "action": "Lefty flattens the pie and the friends laugh",
+      "action": "Lefty drops his palm onto the pie. Cherries and crust scatter as he lifts his hand.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -621,7 +621,7 @@
       "shot": "parade",
       "start": 118.5,
       "end": 121.1333,
-      "action": "Lanterns above the harbor parade",
+      "action": "The feast procession starts on the lantern-lit quay. The lighthouse, moored boats and open harbor lie beyond the giants.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -630,7 +630,7 @@
       "shot": "drums",
       "start": 121.1333,
       "end": 122.4,
-      "action": "A drumroll passes through the marching giants",
+      "action": "A drummer plays beside the marching giants with the water and moorings behind him.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -639,7 +639,7 @@
       "shot": "rehearse",
       "start": 122.4,
       "end": 125.0667,
-      "action": "Pim rehearses for the queen on the balcony",
+      "action": "Pim rehearses his bow toward the queen’s reviewing platform at the harbor.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -648,7 +648,7 @@
       "shot": "bow",
       "start": 125.0667,
       "end": 127.9,
-      "action": "Pim bows to Lefty and gets patted flat",
+      "action": "Pim bows to Lefty and gets patted flat beside the harbor.",
       "picture_source": "Native Blender animation"
     },
     {
@@ -782,12 +782,21 @@
       "location": "cliff",
       "shot": "betray",
       "start": 163.5333,
-      "end": 166.3,
-      "action": "Otto smiles at the queen and she nods",
+      "end": 165.5333,
+      "action": "Otto grips the taut rope in both hands. He turns toward the queen and smiles.",
       "picture_source": "Native Blender animation"
     },
     {
       "id": 84,
+      "location": "cliff",
+      "shot": "queen_nod",
+      "start": 165.5333,
+      "end": 166.3,
+      "action": "In the reverse angle, the queen meets Otto’s look and gives him one cold nod.",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 85,
       "location": "summit",
       "shot": "hobb",
       "start": 166.3,
@@ -4259,14 +4268,14 @@
         22,
         42.933,
         43.716,
-        1382,
+        1325,
         "decides everything."
       ],
       [
         22,
         43.899,
         44.233,
-        1382,
+        1325,
         "You knock"
       ],
       [
@@ -4742,70 +4751,70 @@
         52,
         92.967,
         93.673,
-        864,
+        1382,
         "At sunrise,"
       ],
       [
         52,
         93.819,
         94.284,
-        864,
+        1382,
         "I showed him"
       ],
       [
         52,
         94.284,
         95.274,
-        864,
+        1382,
         "to Nell and Otto."
       ],
       [
         53,
         95.482,
         96.98,
-        1277,
+        1402,
         "Whoa, he waves!"
       ],
       [
         54,
         97.181,
         97.774,
-        1133,
+        1421,
         "Hey, Pim,"
       ],
       [
         54,
         97.774,
         98.326,
-        1133,
+        1421,
         "cheer up."
       ],
       [
         54,
         98.515,
         99.267,
-        1133,
+        1421,
         "Your hand looks tough."
       ],
       [
         55,
         99.267,
         99.513,
-        1133,
+        1421,
         "Your hand looks tough."
       ],
       [
         55,
         99.662,
         99.989,
-        1133,
+        1421,
         "Think about"
       ],
       [
         55,
         99.989,
         100.98,
-        1133,
+        1421,
         "the queen's giant."
       ],
       [
@@ -4833,77 +4842,77 @@
         57,
         103.792,
         104.757,
-        1382,
+        1421,
         "Otto was taller,"
       ],
       [
         57,
         104.86,
         105.351,
-        1382,
+        1421,
         "braver."
       ],
       [
         58,
         105.568,
         106.326,
-        1277,
+        1478,
         "When I got stuck,"
       ],
       [
         58,
         106.463,
         107.264,
-        1277,
+        1478,
         "he pulled me out."
       ],
       [
         59,
         107.473,
         108.291,
-        1133,
+        1402,
         "I'm right behind you."
       ],
       [
         60,
         108.621,
         109.172,
-        1382,
+        1440,
         "Every week,"
       ],
       [
         60,
         109.172,
         109.775,
-        1382,
+        1440,
         "he brought Nell"
       ],
       [
         60,
         109.775,
         110.533,
-        1382,
+        1440,
         "and me a pie,"
       ],
       [
         60,
         110.659,
         110.733,
-        1382,
+        1440,
         "but this time,"
       ],
       [
         61,
         110.733,
         111.348,
-        1382,
+        1440,
         "but this time,"
       ],
       [
         61,
         111.537,
         112.458,
-        1382,
+        1440,
         "Lefty patted it."
       ],
       [
@@ -4952,91 +4961,91 @@
         65,
         118.536,
         119.251,
-        749,
+        215,
         "At fifteen,"
       ],
       [
         65,
         119.422,
         120.481,
-        749,
+        215,
         "Nell, Otto, and I"
       ],
       [
         65,
         120.481,
         120.747,
-        749,
+        215,
         "went to"
       ],
       [
         65,
         120.747,
         121.133,
-        749,
+        215,
         "the Giants' Parade"
       ],
       [
         66,
         121.133,
         121.599,
-        1133,
+        1459,
         "the Giants' Parade"
       ],
       [
         66,
         121.599,
         122.22,
-        1133,
+        1459,
         "at the harbor."
       ],
       [
         67,
         122.4,
         122.892,
-        1277,
+        1440,
         "That night,"
       ],
       [
         67,
         123.072,
         123.434,
-        1277,
+        1440,
         "I was going"
       ],
       [
         67,
         123.434,
         124.217,
-        1277,
+        1440,
         "to ask the queen"
       ],
       [
         67,
         124.217,
         124.871,
-        1277,
+        1440,
         "for a job."
       ],
       [
         68,
         125.067,
         126.045,
-        1382,
+        1440,
         "I practiced bowing"
       ],
       [
         68,
         126.045,
         126.614,
-        1382,
+        1440,
         "to Lefty."
       ],
       [
         68,
         126.725,
         127.75,
-        1382,
+        1440,
         "He patted me flat."
       ],
       [
@@ -5372,46 +5381,53 @@
         83,
         163.533,
         164.231,
-        1008,
+        1459,
         "My best friend"
       ],
       [
         83,
         164.231,
         164.954,
-        1008,
+        1459,
         "held the rope,"
       ],
       [
         83,
         164.954,
-        166.133,
-        1008,
+        165.5333,
+        1459,
         "smiling at the queen."
       ],
       [
         84,
+        165.5333,
+        166.133,
+        1459,
+        "smiling at the queen."
+      ],
+      [
+        85,
         166.31,
         166.714,
         1277,
         "And under"
       ],
       [
-        84,
+        85,
         166.714,
         167.283,
         1277,
         "all of us,"
       ],
       [
-        84,
+        85,
         167.428,
         168.513,
         1277,
         "the mountain sat up,"
       ],
       [
-        84,
+        85,
         168.659,
         169.7,
         1277,
@@ -5428,7 +5444,7 @@
       "fps": "30/1",
       "picture_frames": 5121,
       "duration_s": 170.7,
-      "bytes": 24930578,
+      "bytes": 24878405,
       "exact_frame_zero_png": true,
       "integrated_lufs": -14.06,
       "true_peak_dbtp": -2.12,
@@ -5524,7 +5540,7 @@
       "fps": "30/1",
       "picture_frames": 5121,
       "duration_s": 170.7,
-      "bytes": 24922596,
+      "bytes": 24871022,
       "exact_frame_zero_png": true,
       "integrated_lufs": -14.06,
       "true_peak_dbtp": -2.12,
@@ -5614,14 +5630,14 @@
     }
   },
   "sha256": {
-    "clean.mp4": "0b9c9c37909ea1495b77497fa0a6436d69ac2af7afb7b014f4fc7386f2b0097f",
-    "notext.mp4": "4a492baa3b2946d060d17c217be28589744b4ab197aa1c46cd23c6afd48c94ba",
+    "clean.mp4": "4b9bd948920fa585a2bc71771f3050910b4b56a302f07dffc0e931e6ca847c79",
+    "notext.mp4": "6c9c7a3f79c540015e77456a56bf75e79b43114f07ecd880463b5349d4236a88",
     "cover.png": "a970a0b26136074cd177e4fee57dae1044a2cd8647094153a0f75c5b788faef9"
   },
   "picture_verification": {
-    "setups": 84,
-    "average_shot_seconds": 2.02,
-    "day_shot_mean_luma": 122.05,
+    "setups": 85,
+    "average_shot_seconds": 1.996,
+    "day_shot_mean_luma": 121.75,
     "all_shot_luma": [
       {
         "shot": 1,
@@ -5731,7 +5747,7 @@
       {
         "shot": 22,
         "name": "firstknock",
-        "luma": 126.8
+        "luma": 126.38
       },
       {
         "shot": 23,
@@ -5881,22 +5897,22 @@
       {
         "shot": 52,
         "name": "sunrise",
-        "luma": 122.88
+        "luma": 122.74
       },
       {
         "shot": 53,
         "name": "greet",
-        "luma": 122.27
+        "luma": 122.21
       },
       {
         "shot": 54,
         "name": "comfort",
-        "luma": 122.97
+        "luma": 122.36
       },
       {
         "shot": 55,
         "name": "point",
-        "luma": 123.02
+        "luma": 122.29
       },
       {
         "shot": 56,
@@ -5906,27 +5922,27 @@
       {
         "shot": 57,
         "name": "leap",
-        "luma": 123.16
+        "luma": 122.93
       },
       {
         "shot": 58,
         "name": "haul",
-        "luma": 123.36
+        "luma": 122.36
       },
       {
         "shot": 59,
         "name": "wink",
-        "luma": 122.94
+        "luma": 122.17
       },
       {
         "shot": 60,
         "name": "pie",
-        "luma": 122.17
+        "luma": 122.32
       },
       {
         "shot": 61,
         "name": "splat",
-        "luma": 122.15
+        "luma": 122.4
       },
       {
         "shot": 62,
@@ -5946,22 +5962,22 @@
       {
         "shot": 65,
         "name": "parade",
-        "luma": 115.32
+        "luma": 113.68
       },
       {
         "shot": 66,
         "name": "drums",
-        "luma": 113.8
+        "luma": 115.07
       },
       {
         "shot": 67,
         "name": "rehearse",
-        "luma": 113.5
+        "luma": 114.84
       },
       {
         "shot": 68,
         "name": "bow",
-        "luma": 113.87
+        "luma": 114.72
       },
       {
         "shot": 69,
@@ -6036,10 +6052,15 @@
       {
         "shot": 83,
         "name": "betray",
-        "luma": 118.4
+        "luma": 126.71
       },
       {
         "shot": 84,
+        "name": "queen_nod",
+        "luma": 93.84
+      },
+      {
+        "shot": 85,
         "name": "hobb",
         "luma": 123.17
       }
@@ -6224,5 +6245,76 @@
         "mean_rgb_error": 2.058
       }
     ]
+  },
+  "revision": {
+    "town_square_head_framing": {
+      "sampled_poses": 120,
+      "in_frame_heads": 360,
+      "overlapping_pairs": 0
+    },
+    "reviewed_commit": "e51dfeb5334cbc979f474f2e4e3133aeb8a8fc8a",
+    "original_shots_rephotographed": 15,
+    "replacement_frames": 917,
+    "untouched_frames": 4204,
+    "changed_frame_ranges_start_inclusive_end_exclusive": [
+      [
+        1288,
+        1327
+      ],
+      [
+        2789,
+        3035
+      ],
+      [
+        3113,
+        3380
+      ],
+      [
+        3555,
+        3837
+      ],
+      [
+        4906,
+        4989
+      ]
+    ],
+    "queen_reverse_frame": 4966,
+    "cover_identical": true,
+    "picture_and_encoded_audio": {
+      "notext": {
+        "identical_picture_frames": 4204,
+        "replacement_frames": 917,
+        "original_audio": "3d1e6084645c6336f2b0ea701e7a1cf72d3f3e9372f096c8786f2ef2919f71a4",
+        "new_audio": "3d1e6084645c6336f2b0ea701e7a1cf72d3f3e9372f096c8786f2ef2919f71a4"
+      },
+      "clean": {
+        "identical_picture_frames": 4204,
+        "replacement_frames": 917,
+        "original_audio": "3d1e6084645c6336f2b0ea701e7a1cf72d3f3e9372f096c8786f2ef2919f71a4",
+        "new_audio": "3d1e6084645c6336f2b0ea701e7a1cf72d3f3e9372f096c8786f2ef2919f71a4"
+      }
+    },
+    "timed_and_decoded_audio": {
+      "notext": {
+        "identical_timed_packets": 8003,
+        "decoded_pcm_s32le_sha256": "e9a8f585c116812e36277e166545febe44077706b5c9c3dda050d27dc3c5bbce"
+      },
+      "clean": {
+        "identical_timed_packets": 8003,
+        "decoded_pcm_s32le_sha256": "e9a8f585c116812e36277e166545febe44077706b5c9c3dda050d27dc3c5bbce"
+      }
+    },
+    "photography_conform": {
+      "notext": {
+        "sampled_frames": 107,
+        "maximum_mean_rgb_error": 2.971,
+        "worst_frame": 2862
+      },
+      "clean": {
+        "sampled_frames": 107,
+        "maximum_mean_rgb_error": 3.048,
+        "worst_frame": 2862
+      }
+    }
   }
 }
