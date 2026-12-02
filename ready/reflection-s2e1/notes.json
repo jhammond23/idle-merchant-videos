@@ -1,0 +1,261 @@
+{
+  "title": "MY REFLECTION CAUGHT AN AVALANCHE.",
+  "series": "Reflection",
+  "season": 2,
+  "episode": 1,
+  "setting": "The snow mirror",
+  "length_seconds": 137.2,
+  "summary": "A boy and his crowned reflection enter the king’s snow mirror to rescue his mother’s reflection and five others, only to discover why the king let them in.",
+  "frame_0": "Inside the gold-framed snow mirror, Mom's blue reflection presses her palms against the frost. Her son looks up from the hall with his crowned reflection behind him.",
+  "package_differences": [
+    "Jake’s progress review replaced the abandoned boot and rope with snowy footprints leading to the glass and stopping.",
+    "Jake requested plain, unlettered gold plates on the forest and sea mirrors. The snow and desert plates read MOM and TIANNA."
+  ],
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "picture_frames": 4116,
+  "black_hold": {
+    "start_seconds": 136.2,
+    "frames": 30,
+    "duration_seconds": 1
+  },
+  "shot_setups": 80,
+  "source_package_commit": "e8bae9afbd296bc4e03bef7cc893e59e6b9306b7",
+  "files": {
+    "notext.mp4": "Picture, original narration and recorded effects. Includes in-world plaques and the Season 1 rarity graphic.",
+    "clean.mp4": "Same edit and soundtrack, with Cinema Saga captions.",
+    "cover.png": "First decoded frame of notext.mp4."
+  },
+  "title_placement": {
+    "first_seconds": 3,
+    "reserved_vertical_fraction": [
+      0.09,
+      0.2
+    ]
+  },
+  "names": {
+    "chest_badges": [
+      "shrihanorojas",
+      "exotic",
+      "Ben Dodson",
+      "Aarush",
+      "LJ"
+    ],
+    "desert_mirror_plaque": "TIANNA"
+  },
+  "sound": {
+    "music": false,
+    "narration": "voice-final.mp3",
+    "narration_sha256": "2d2a56a6eff9f95774255c9a6db314f1075ae0a35203307659702a95505fee29",
+    "narration_speed": 1,
+    "sample_rate_hz": 48000,
+    "audio_packet_sha256": "c7b1c0dfbed391dc1ad6edba77ef480327c35e1c8be0f0e649a4c07ac2c256ba",
+    "mix_checks": {
+      "notext": {
+        "integrated_lufs": -14.03,
+        "true_peak_dbtp": -2.89,
+        "maximum_measured_narration_lag_ms": 0.0,
+        "voice_checkpoints": 16
+      },
+      "clean": {
+        "integrated_lufs": -14.03,
+        "true_peak_dbtp": -2.89,
+        "maximum_measured_narration_lag_ms": 0.0,
+        "voice_checkpoints": 16
+      }
+    },
+    "checked_spoken_lines": 69,
+    "audio_review_method": "Decoded true peak and integrated loudness, per-line comparison with the supplied narration, and matching AAC packet streams across both films.",
+    "lowest_line_voice_to_residual_db": 18.78,
+    "effects_bank": "scripts-inbox/sfx-bank",
+    "recorded_sound_cues": 226,
+    "additional_field_recordings": [
+      {
+        "file": "bag.mp3",
+        "author": "HECKFRICKER",
+        "source": "https://freesound.org/people/HECKFRICKER/sounds/753317/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "china.mp3",
+        "author": "LanooskiProductions",
+        "source": "https://freesound.org/people/LanooskiProductions/sounds/394794/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "strike.mp3",
+        "author": "deleted_user_3656686",
+        "source": "https://freesound.org/people/deleted_user_3656686/sounds/418194/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "ice.mp3",
+        "author": "Vrymaa",
+        "source": "https://freesound.org/people/Vrymaa/sounds/737896/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "crust.mp3",
+        "author": "SoundsLikeYukon",
+        "source": "https://freesound.org/people/SoundsLikeYukon/sounds/732880/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "room.mp3",
+        "author": "composingatnight",
+        "source": "https://freesound.org/people/composingatnight/sounds/697579/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "rumble.mp3",
+        "author": "AlBundyX",
+        "source": "https://freesound.org/people/AlBundyX/sounds/549014/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "water.mp3",
+        "author": "qubodup",
+        "source": "https://freesound.org/people/qubodup/sounds/792932/",
+        "license": "CC0 1.0",
+        "recording": "Slow Single Water Drop Splash, recorded with a Shure SM7B."
+      }
+    ]
+  },
+  "kling": {
+    "source_commit": "c331ef0",
+    "inputs": [
+      {
+        "file": "avalanche.mp4",
+        "sha": "2e48cc4adba34b69bc952c7531975fc641b34112",
+        "bytes": 6297119
+      },
+      {
+        "file": "hook.mp4",
+        "sha": "e5d17f5098ec65ff4a99e760d328e8302fb0065f",
+        "bytes": 11280081
+      },
+      {
+        "file": "shatter.mp4",
+        "sha": "4c785e745eeec54a7eebf57143b6ef0d3a101bde",
+        "bytes": 12161596
+      }
+    ],
+    "source_fps": 24,
+    "output_fps": 30,
+    "selected_frames": 227,
+    "ranges_end_exclusive": [
+      {
+        "clip": "hook.mp4",
+        "source_seconds": [
+          0.0,
+          2.5
+        ],
+        "timeline_frames": [
+          0,
+          45
+        ],
+        "timeline_seconds": [
+          0.0,
+          1.5
+        ]
+      },
+      {
+        "clip": "avalanche.mp4",
+        "source_seconds": [
+          1.0,
+          4.4
+        ],
+        "timeline_frames": [
+          1929,
+          2031
+        ],
+        "timeline_seconds": [
+          64.3,
+          67.7
+        ]
+      },
+      {
+        "clip": "shatter.mp4",
+        "source_seconds": [
+          0.0,
+          1.5
+        ],
+        "timeline_frames": [
+          3609,
+          3638
+        ],
+        "timeline_seconds": [
+          120.3,
+          121.2667
+        ]
+      },
+      {
+        "clip": "shatter.mp4",
+        "source_seconds": [
+          1.5,
+          1.75
+        ],
+        "timeline_frames": [
+          3638,
+          3643
+        ],
+        "timeline_seconds": [
+          121.2667,
+          121.4333
+        ]
+      },
+      {
+        "clip": "shatter.mp4",
+        "source_seconds": [
+          1.9166666667,
+          2.4166666667
+        ],
+        "timeline_frames": [
+          3643,
+          3651
+        ],
+        "timeline_seconds": [
+          121.4333,
+          121.7
+        ]
+      },
+      {
+        "clip": "shatter.mp4",
+        "source_seconds": [
+          2.4166666667,
+          5.0
+        ],
+        "timeline_frames": [
+          3651,
+          3689
+        ],
+        "timeline_seconds": [
+          121.7,
+          122.9667
+        ]
+      }
+    ],
+    "lowest_conformed_to_encoded_rgb_correlation": 0.9944,
+    "shatter_edit": "Cut around four blurred source frames during the pull. The staff cracks the glass, then original animated splinters burst and enter the desert, forest and sea."
+  },
+  "picture_checks": {
+    "frame_zero_luma_0_255": 124.79,
+    "story_mean_luma_0_255": 127.2,
+    "clean_caption_phrases": 188,
+    "source_words": 463,
+    "first_black_frame": 4086,
+    "cover_matches_notext_frame_0": true
+  },
+  "file_sizes_bytes": {
+    "notext.mp4": 24404680,
+    "clean.mp4": 24393897
+  },
+  "sha256": {
+    "notext.mp4": "851d18f154d4cd0363ff2e2a7a8762b58805e78a2ee8d9687ef44cac60c181e0",
+    "clean.mp4": "1cf2f4b774aec7001f709dd806177b06f1fe8a9cfae2d3ad08e2168aab588b17",
+    "cover.png": "f8105b4245d7424c4cb76f21d2f19d375aa700fb85faf7cf76f40dfd23735658"
+  }
+}
