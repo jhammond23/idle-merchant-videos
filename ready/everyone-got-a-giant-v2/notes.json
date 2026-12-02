@@ -1,0 +1,6228 @@
+{
+  "title": "EVERYONE GOT A GIANT. I GOT A HAND. (Part 1)",
+  "version": 2,
+  "length_seconds": 170.7,
+  "narration_seconds": 169.7,
+  "final_picture_hold_seconds": 1.0,
+  "summary": "On knocking day, Pim receives a loyal stone hand. When a shipwreck giant takes Nell, the knot on Lefty’s wrist reveals who betrayed him.",
+  "frame_0": "Pim in red and the rising Lefty on the sunlit snow, with Nell’s moss giant, Otto’s stone giant and crowned Old Tor standing on the ridge.",
+  "package_differences": [],
+  "locked_sources": {
+    "commit": "de9e86ef7fbbe5aa3806a38f80c2e1a8c043d311",
+    "files": {
+      "voice-final.mp3": {
+        "git_blob": "730375e0e33746e3f81ba1beb082834dc978c607",
+        "sha256": "012a600ceea4b3b3f6f1ed69b7f5fd0c937bcda3963b12239a88fa11cde023f0"
+      },
+      "word-timings.json": {
+        "git_blob": "a5797a3858334d5dfe94dcd040165ab98a5de3e5",
+        "sha256": "4429c7345e579644837e1b625aee841e66f16387c738774279c37137868f6bfe"
+      },
+      "lines.srt": {
+        "git_blob": "7a4f1c200e8a8289a8d7cc30369356eada1fdf11",
+        "sha256": "eb659e707c1b0efcb483e3a7a9e271f803f62290decc11ce411235e908e10952"
+      },
+      "script.txt": {
+        "git_blob": "371c285fcc2c4a00c6272b6d6bb8779d74f9da1d",
+        "sha256": "f62389827f76e6b57eacec060a00c76d679ada74a7853a19327c7117bda5f68a"
+      }
+    }
+  },
+  "cast": {
+    "Pim": "Remy / Storybook, with the red shirt specified in the hook correction",
+    "Nell": "Tara / Anime Shine",
+    "Otto": "Gus / Sunny, purple shirt, knotted shoulder coil",
+    "Dad": "Master Smith body and apron, bare Sky Knight rounded head, camera-facing Storybook brows, eyes and smile",
+    "Queen Maren": "Cast v2 Queen / Anime Shine, red and gold",
+    "community": "Pip and colored Sky Knight cast",
+    "infants": "Pim has the Storybook face and sleeps in the glove thumb. A second baby uses the Sky Knight girl head and sleeping Anime Shine features in the wooden cradle."
+  },
+  "giants": "Six original approved native model collections, unchanged.",
+  "shots": [
+    {
+      "id": 1,
+      "location": "pass",
+      "shot": "hook",
+      "start": 0.0,
+      "end": 2.9,
+      "action": "Everyone gets a whole giant",
+      "picture_source": "Claude / Kling"
+    },
+    {
+      "id": 2,
+      "location": "pass",
+      "shot": "count",
+      "start": 2.9,
+      "end": 4.5667,
+      "action": "Lefty counts its five fingers",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 3,
+      "location": "pass",
+      "shot": "deadpan",
+      "start": 4.5667,
+      "end": 6.9,
+      "action": "Pim takes a snowy pat",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 4,
+      "location": "pass",
+      "shot": "rewind",
+      "start": 6.9,
+      "end": 8.2667,
+      "action": "Tilt from the hand to the wind",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 5,
+      "location": "forest",
+      "shot": "footprint",
+      "start": 8.2667,
+      "end": 10.9667,
+      "action": "The wagon tilts in a giant footprint",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 6,
+      "location": "forest",
+      "shot": "descend",
+      "start": 10.9667,
+      "end": 12.6667,
+      "action": "Dad climbs into the print",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 7,
+      "location": "forest",
+      "shot": "cuff",
+      "start": 12.6667,
+      "end": 14.4,
+      "action": "Two surprises in the cuff",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 8,
+      "location": "forest",
+      "shot": "lift",
+      "start": 14.4,
+      "end": 15.9333,
+      "action": "Dad hugs the glove first",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 9,
+      "location": "boot",
+      "shot": "cradle",
+      "start": 15.9333,
+      "end": 17.3667,
+      "action": "Another baby sleeps under a rose quilt in a rocking wooden cradle",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 10,
+      "location": "boot",
+      "shot": "thumb",
+      "start": 17.3667,
+      "end": 19.1,
+      "action": "Baby Pim sleeps inside the upturned thumb of the leather glove",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 11,
+      "location": "boot",
+      "shot": "measure",
+      "start": 19.1,
+      "end": 22.1667,
+      "action": "Dad marks the door and Pim stands on tiptoe",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 12,
+      "location": "village",
+      "shot": "home",
+      "start": 22.1667,
+      "end": 24.7,
+      "action": "Crane over the boot house",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 13,
+      "location": "boot",
+      "shot": "polish",
+      "start": 24.7,
+      "end": 27.0667,
+      "action": "Dad oils the glove",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 14,
+      "location": "boot",
+      "shot": "empty",
+      "start": 27.0667,
+      "end": 28.3,
+      "action": "The camera leaves the hanging glove and settles on the empty bronze hook beside it",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 15,
+      "location": "summit",
+      "shot": "window",
+      "start": 28.3,
+      "end": 30.4667,
+      "action": "Dad watches the sleeping mountain through his window",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 16,
+      "location": "court",
+      "shot": "royalwide",
+      "start": 30.4667,
+      "end": 32.3,
+      "action": "The queen holds court beside Old Tor",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 17,
+      "location": "court",
+      "shot": "crown",
+      "start": 32.3,
+      "end": 34.0667,
+      "action": "Tilt from bare feet to the crown",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 18,
+      "location": "court",
+      "shot": "goat",
+      "start": 34.0667,
+      "end": 36.2,
+      "action": "A goat and the goat-sized knight",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 19,
+      "location": "court",
+      "shot": "march",
+      "start": 36.2,
+      "end": 39.1,
+      "action": "Pim imitates the queen",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 20,
+      "location": "court",
+      "shot": "cobbler",
+      "start": 39.1,
+      "end": 40.6667,
+      "action": "Dad watches the bare feet pass",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 21,
+      "location": "pass",
+      "shot": "festival",
+      "start": 40.6667,
+      "end": 42.9333,
+      "action": "Establish the banners and the line",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 22,
+      "location": "pass",
+      "shot": "firstknock",
+      "start": 42.9333,
+      "end": 44.2333,
+      "action": "A child kneels and knocks",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 23,
+      "location": "pass",
+      "shot": "firstgiant",
+      "start": 44.2333,
+      "end": 46.3667,
+      "action": "Earth breaks as a giant rises",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 24,
+      "location": "court",
+      "shot": "guard",
+      "start": 46.3667,
+      "end": 48.4333,
+      "action": "Tor salutes the queen",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 25,
+      "location": "square",
+      "shot": "shelf",
+      "start": 48.4333,
+      "end": 50.7,
+      "action": "A short giant passes down a jar",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 26,
+      "location": "pass",
+      "shot": "nine",
+      "start": 50.7,
+      "end": 52.9667,
+      "action": "Dolly to the ninth child",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 27,
+      "location": "pass",
+      "shot": "birds",
+      "start": 52.9667,
+      "end": 54.5333,
+      "action": "Nell calls up her moss giant",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 28,
+      "location": "pass",
+      "shot": "wait",
+      "start": 54.5333,
+      "end": 56.5,
+      "action": "Nell waits and reaches out to Pim",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 29,
+      "location": "pass",
+      "shot": "otto",
+      "start": 56.5,
+      "end": 57.7,
+      "action": "Otto plants his fist beside the knotted rope",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 30,
+      "location": "pass",
+      "shot": "snowy",
+      "start": 57.7,
+      "end": 59.5333,
+      "action": "His snowy stone giant stands",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 31,
+      "location": "pass",
+      "shot": "whipone",
+      "start": 59.5333,
+      "end": 60.1,
+      "action": "The first ranks rise",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 32,
+      "location": "pass",
+      "shot": "whiptwo",
+      "start": 60.1,
+      "end": 60.6667,
+      "action": "Giants fill the pass",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 33,
+      "location": "pass",
+      "shot": "whipthree",
+      "start": 60.6667,
+      "end": 61.4333,
+      "action": "Eight answered knocks",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 34,
+      "location": "pass",
+      "shot": "mine",
+      "start": 61.4333,
+      "end": 62.7,
+      "action": "The line turns toward Pim",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 35,
+      "location": "pass",
+      "shot": "crack",
+      "start": 62.7,
+      "end": 64.3,
+      "action": "Pim knocks and cracks race outward",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 36,
+      "location": "pass",
+      "shot": "erupt",
+      "start": 64.3,
+      "end": 67.2667,
+      "action": "Five carved fingers breach the snow",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 37,
+      "location": "pass",
+      "shot": "nobody",
+      "start": 67.2667,
+      "end": 68.6667,
+      "action": "The camera cranes over the empty wrist",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 38,
+      "location": "pass",
+      "shot": "hush",
+      "start": 68.6667,
+      "end": 69.7333,
+      "action": "A cough in the silent crowd",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 39,
+      "location": "pass",
+      "shot": "wave",
+      "start": 69.7333,
+      "end": 71.9,
+      "action": "Lefty waves while Pim hides his face",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 40,
+      "location": "pass",
+      "shot": "dream",
+      "start": 71.9,
+      "end": 74.0,
+      "action": "Pim looks toward the royal giant",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 41,
+      "location": "pass",
+      "shot": "wrist",
+      "start": 74.0,
+      "end": 75.3667,
+      "action": "A small silhouette by the wrist",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 42,
+      "location": "village",
+      "shot": "nightboot",
+      "start": 75.3667,
+      "end": 76.4667,
+      "action": "One warm window on the snowy street",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 43,
+      "location": "boot",
+      "shot": "alone",
+      "start": 76.4667,
+      "end": 77.6,
+      "action": "Pim hugs his knees",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 44,
+      "location": "boot",
+      "shot": "candle",
+      "start": 77.6,
+      "end": 79.3667,
+      "action": "A tear and the candle gutters",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 45,
+      "location": "boot",
+      "shot": "ceiling",
+      "start": 79.3667,
+      "end": 80.9,
+      "action": "The ceiling knocks back",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 46,
+      "location": "roof",
+      "shot": "hatch",
+      "start": 80.9,
+      "end": 83.9333,
+      "action": "Pim climbs out to find a shivering hand",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 47,
+      "location": "roof",
+      "shot": "tracks",
+      "start": 83.9333,
+      "end": 85.9667,
+      "action": "Fingertip tracks lead home",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 48,
+      "location": "roof",
+      "shot": "shelter",
+      "start": 85.9667,
+      "end": 88.2,
+      "action": "Lefty curls around Pim",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 49,
+      "location": "roof",
+      "shot": "touch",
+      "start": 88.2,
+      "end": 89.3333,
+      "action": "Pim touches a fingertip",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 50,
+      "location": "roof",
+      "shot": "snowpat",
+      "start": 89.3333,
+      "end": 91.6667,
+      "action": "Lefty pats him into the snow",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 51,
+      "location": "roof",
+      "shot": "name",
+      "start": 91.6667,
+      "end": 92.9667,
+      "action": "Pim names his new friend",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 52,
+      "location": "square",
+      "shot": "sunrise",
+      "start": 92.9667,
+      "end": 95.4667,
+      "action": "The three friends gather at sunrise",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 53,
+      "location": "square",
+      "shot": "greet",
+      "start": 95.4667,
+      "end": 97.1667,
+      "action": "Nell waves and Lefty answers",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 54,
+      "location": "square",
+      "shot": "comfort",
+      "start": 97.1667,
+      "end": 99.2667,
+      "action": "Otto puts an arm around Pim",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 55,
+      "location": "square",
+      "shot": "point",
+      "start": 99.2667,
+      "end": 101.1667,
+      "action": "Otto points toward the castle",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 56,
+      "location": "court",
+      "shot": "eagle",
+      "start": 101.1667,
+      "end": 103.7667,
+      "action": "The eagle stirs in Old Tor’s shoulder nest",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 57,
+      "location": "square",
+      "shot": "leap",
+      "start": 103.7667,
+      "end": 105.5667,
+      "action": "Otto vaults onto a stone shoulder",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 58,
+      "location": "square",
+      "shot": "haul",
+      "start": 105.5667,
+      "end": 107.4667,
+      "action": "Otto pulls Pim clear with the knotted rope",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 59,
+      "location": "square",
+      "shot": "wink",
+      "start": 107.4667,
+      "end": 108.6,
+      "action": "Otto winks with his hand on Pim",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 60,
+      "location": "square",
+      "shot": "pie",
+      "start": 108.6,
+      "end": 110.7333,
+      "action": "Nell claps as Otto presents the pie",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 61,
+      "location": "square",
+      "shot": "splat",
+      "start": 110.7333,
+      "end": 112.6667,
+      "action": "Lefty flattens the pie and the friends laugh",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 62,
+      "location": "ridge",
+      "shot": "mountain",
+      "start": 112.6667,
+      "end": 115.5,
+      "action": "Lefty points to a mountain",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 63,
+      "location": "ridge",
+      "shot": "hike",
+      "start": 115.5,
+      "end": 116.6667,
+      "action": "Three children climb after him",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 64,
+      "location": "ridge",
+      "shot": "snore",
+      "start": 116.6667,
+      "end": 118.5,
+      "action": "A warm gust sends them tiptoeing back",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 65,
+      "location": "docks",
+      "shot": "parade",
+      "start": 118.5,
+      "end": 121.1333,
+      "action": "Lanterns above the harbor parade",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 66,
+      "location": "docks",
+      "shot": "drums",
+      "start": 121.1333,
+      "end": 122.4,
+      "action": "A drumroll passes through the marching giants",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 67,
+      "location": "docks",
+      "shot": "rehearse",
+      "start": 122.4,
+      "end": 125.0667,
+      "action": "Pim rehearses for the queen on the balcony",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 68,
+      "location": "docks",
+      "shot": "bow",
+      "start": 125.0667,
+      "end": 127.9,
+      "action": "Pim bows to Lefty and gets patted flat",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 69,
+      "location": "water",
+      "shot": "sea",
+      "start": 127.9,
+      "end": 132.4,
+      "action": "The water rises into the Wreck Giant",
+      "picture_source": "Claude / Kling"
+    },
+    {
+      "id": 70,
+      "location": "water",
+      "shot": "scoop",
+      "start": 132.4,
+      "end": 134.4333,
+      "action": "A mast hand sweeps its net around the pier",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 71,
+      "location": "cliff",
+      "shot": "captive",
+      "start": 134.4333,
+      "end": 137.0667,
+      "action": "Nell reaches out as the Wreck Giant climbs",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 72,
+      "location": "ridge",
+      "shot": "sleeve",
+      "start": 137.0667,
+      "end": 140.0333,
+      "action": "Otto grabs Pim by the sleeve",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 73,
+      "location": "ridge",
+      "shot": "ride",
+      "start": 140.0333,
+      "end": 141.9333,
+      "action": "Lefty gallops uphill with both riders",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 74,
+      "location": "cliff",
+      "shot": "grapple",
+      "start": 141.9333,
+      "end": 144.8333,
+      "action": "The queen commands while the giants wrestle",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 75,
+      "location": "cliff",
+      "shot": "call",
+      "start": 144.8333,
+      "end": 146.2,
+      "action": "Pim calls to Nell",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 76,
+      "location": "cliff",
+      "shot": "hang",
+      "start": 146.2,
+      "end": 149.4667,
+      "action": "The net hangs over the drop",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 77,
+      "location": "cliff",
+      "shot": "bargain",
+      "start": 149.4667,
+      "end": 152.1667,
+      "action": "The Wreck Giant stares at Lefty",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 78,
+      "location": "cliff",
+      "shot": "crossing",
+      "start": 152.1667,
+      "end": 155.5667,
+      "action": "Pim crawls along the stone finger",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 79,
+      "location": "cliff",
+      "shot": "reach",
+      "start": 155.5667,
+      "end": 156.9,
+      "action": "Nell and Pim reach for one another",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 80,
+      "location": "cliff",
+      "shot": "taut",
+      "start": 156.9,
+      "end": 160.3,
+      "action": "A rope snaps tight and Lefty slides",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 81,
+      "location": "cliff",
+      "shot": "knot",
+      "start": 160.3,
+      "end": 162.5,
+      "action": "Pim sees Otto’s stopper knot on the wrist",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 82,
+      "location": "cliff",
+      "shot": "turn",
+      "start": 162.5,
+      "end": 163.5333,
+      "action": "Pim turns back toward his friend",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 83,
+      "location": "cliff",
+      "shot": "betray",
+      "start": 163.5333,
+      "end": 166.3,
+      "action": "Otto smiles at the queen and she nods",
+      "picture_source": "Native Blender animation"
+    },
+    {
+      "id": 84,
+      "location": "summit",
+      "shot": "hobb",
+      "start": 166.3,
+      "end": 169.7,
+      "action": "Mount Hobb sits up missing his hand",
+      "picture_source": "Claude / Kling"
+    }
+  ],
+  "kling": {
+    "hook": {
+      "source": {
+        "file": "received-hook-334dea1e3.mp4",
+        "git": "334dea1e3f207782815ee3c49c41e53fd282aee1",
+        "commit": "a64dfbac707c3ad61a566512503274e2e2a16e1c",
+        "path": "everyone-got-a-giant/kling/hook.mp4",
+        "sha256": "61f0021c50eab11c92a97d94cac8331cbd6bee80f8388e8aae505c6979529f3a"
+      },
+      "start": 0.0,
+      "end": 2.9,
+      "cut_frames": 87,
+      "timeline": [
+        0.0,
+        2.9
+      ],
+      "source_dimensions": [
+        1080,
+        1920
+      ],
+      "source_cadence": "24/1",
+      "review": "Source motion and anatomy inspected before selecting this interval"
+    },
+    "sea": {
+      "source": {
+        "file": "received-sea-d6dfaac04.mp4",
+        "git": "d6dfaac044335a16a547929ece8917e97c89bce7",
+        "commit": "b8e397ac7223795eb89eed2526295456bb9566de",
+        "path": "everyone-got-a-giant/kling/sea.mp4",
+        "sha256": "3e7f12f5951934a2e01f5eaf66726df1fabf0c58873c78b2cf8614a96178ae9d"
+      },
+      "start": 0.0,
+      "end": 4.5,
+      "cut_frames": 135,
+      "timeline": [
+        127.9,
+        132.4
+      ],
+      "source_dimensions": [
+        1080,
+        1920
+      ],
+      "source_cadence": "24/1",
+      "review": "Source motion and anatomy inspected before selecting this interval"
+    },
+    "hobb": {
+      "source": {
+        "file": "received-hobb-bfc119a66.mp4",
+        "git": "bfc119a660350035c6128ba3ad55bf1b50f654b3",
+        "commit": "b8e397ac7223795eb89eed2526295456bb9566de",
+        "path": "everyone-got-a-giant/kling/hobb.mp4",
+        "sha256": "60a63fbe4dbb6283075e34c76a0ebda517ece51c7ec4b20b53f6a0c897b4be54"
+      },
+      "start": 1.63333333333333,
+      "end": 5.03333333333333,
+      "cut_frames": 102,
+      "timeline": [
+        166.3,
+        169.7
+      ],
+      "source_dimensions": [
+        1080,
+        1920
+      ],
+      "source_cadence": "24/1",
+      "review": "Source motion and anatomy inspected before selecting this interval"
+    }
+  },
+  "sound": {
+    "music": false,
+    "measured": {
+      "input_i": "-14.06",
+      "input_tp": "-2.12",
+      "input_lra": "2.80",
+      "input_thresh": "-24.21",
+      "output_i": "-13.80",
+      "output_tp": "-2.00",
+      "output_lra": "2.60",
+      "output_thresh": "-23.93",
+      "normalization_type": "dynamic",
+      "target_offset": "-0.20"
+    },
+    "location_beds": [
+      [
+        0,
+        8.4,
+        "air",
+        -34
+      ],
+      [
+        0,
+        6.75,
+        "rally",
+        -39
+      ],
+      [
+        8.18,
+        15.99,
+        "falling-snow",
+        -39
+      ],
+      [
+        8.3,
+        15.98,
+        "brush",
+        -37
+      ],
+      [
+        15.83,
+        22.26,
+        "hearth",
+        -32
+      ],
+      [
+        22.08,
+        24.82,
+        "alps",
+        -37
+      ],
+      [
+        24.55,
+        30.51,
+        "hearth",
+        -33
+      ],
+      [
+        30.36,
+        40.78,
+        "rally",
+        -35
+      ],
+      [
+        40.53,
+        67.28,
+        "air",
+        -35
+      ],
+      [
+        40.58,
+        61.41,
+        "market",
+        -38
+      ],
+      [
+        61.42,
+        69.42,
+        "air",
+        -40
+      ],
+      [
+        69.44,
+        75.43,
+        "rally",
+        -40
+      ],
+      [
+        75.31,
+        80.83,
+        "hearth",
+        -35
+      ],
+      [
+        80.75,
+        93.01,
+        "air",
+        -34
+      ],
+      [
+        92.86,
+        112.75,
+        "market",
+        -34
+      ],
+      [
+        112.58,
+        118.61,
+        "alps",
+        -34
+      ],
+      [
+        118.4,
+        134.64,
+        "marina",
+        -32
+      ],
+      [
+        118.5,
+        127.91,
+        "rally",
+        -34
+      ],
+      [
+        127.89,
+        134.57,
+        "gale",
+        -36
+      ],
+      [
+        134.33,
+        170.7,
+        "alps",
+        -35
+      ],
+      [
+        146.1,
+        152.18,
+        "air",
+        -38
+      ],
+      [
+        166.32,
+        170.7,
+        "falling-snow",
+        -34
+      ]
+    ],
+    "action_cues": [
+      {
+        "time": 0.18,
+        "sound": "fs_giant-stomp-forest-1",
+        "offset": "a",
+        "duration": 0.91,
+        "speed": 0.8,
+        "level": -24.0,
+        "pan": [
+          -0.24,
+          -0.17759999999999998
+        ],
+        "source_in_s": 0.0128,
+        "rendered_seconds": 0.91
+      },
+      {
+        "time": 0.96,
+        "sound": "fs_boulder-hit-rock-pile-1",
+        "offset": "a",
+        "duration": 0.82,
+        "speed": 0.97,
+        "level": -28.0,
+        "pan": [
+          0.19,
+          0.1406
+        ],
+        "source_in_s": 0.0215,
+        "rendered_seconds": 0.82
+      },
+      {
+        "time": 1.68,
+        "sound": "fs_wind-gust-trees-2",
+        "offset": 2.14,
+        "duration": 0.65,
+        "speed": 1.2,
+        "level": -31.0,
+        "pan": [
+          -0.21,
+          -0.15539999999999998
+        ],
+        "source_in_s": 2.14,
+        "rendered_seconds": 0.65
+      },
+      {
+        "time": 2.53,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.66,
+        "speed": 1.13,
+        "level": -26.0,
+        "pan": [
+          -0.18,
+          -0.13319999999999999
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.66
+      },
+      {
+        "time": 3.02,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.14,
+        "speed": 1.19,
+        "level": -26.0,
+        "pan": [
+          -0.34,
+          -0.2516
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.14
+      },
+      {
+        "time": 3.29,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.14,
+        "speed": 1.14,
+        "level": -27.0,
+        "pan": [
+          -0.23,
+          -0.17020000000000002
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.14
+      },
+      {
+        "time": 3.56,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.14,
+        "speed": 1.09,
+        "level": -27.0,
+        "pan": [
+          -0.12,
+          -0.08879999999999999
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.14
+      },
+      {
+        "time": 3.83,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.14,
+        "speed": 0.99,
+        "level": -27.0,
+        "pan": [
+          -0.05,
+          -0.037
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.14
+      },
+      {
+        "time": 4.1,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.19,
+        "speed": 0.9,
+        "level": -25.0,
+        "pan": [
+          0.03,
+          0.022199999999999998
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.19
+      },
+      {
+        "time": 5.52,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.34,
+        "speed": 0.92,
+        "level": -27.0,
+        "pan": [
+          -0.14,
+          -0.10360000000000001
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.34
+      },
+      {
+        "time": 5.8,
+        "sound": "fs_boulder-hit-cave-stone-2",
+        "offset": "a",
+        "duration": 0.28,
+        "speed": 1.12,
+        "level": -22.0,
+        "pan": [
+          -0.03,
+          -0.022199999999999998
+        ],
+        "source_in_s": 0.3063,
+        "rendered_seconds": 0.28
+      },
+      {
+        "time": 5.87,
+        "sound": "falling-snow",
+        "offset": 15.69,
+        "duration": 0.46,
+        "speed": 1.22,
+        "level": -28.0,
+        "pan": [
+          0.08,
+          0.0592
+        ],
+        "source_in_s": 15.69,
+        "rendered_seconds": 0.46
+      },
+      {
+        "time": 7.24,
+        "sound": "fs_wind-gust-heavy-1",
+        "offset": 8.03,
+        "duration": 0.84,
+        "speed": 1.12,
+        "level": -25.0,
+        "pan": [
+          -0.03,
+          -0.022199999999999998
+        ],
+        "source_in_s": 8.03,
+        "rendered_seconds": 0.84
+      },
+      {
+        "time": 8.42,
+        "sound": "kn_creak1",
+        "offset": "a",
+        "duration": 0.42,
+        "speed": 0.82,
+        "level": -25.0,
+        "pan": [
+          -0.24,
+          -0.17759999999999998
+        ],
+        "source_in_s": 0.1605,
+        "rendered_seconds": 0.42
+      },
+      {
+        "time": 9.37,
+        "sound": "kn_bookClose",
+        "offset": "a",
+        "duration": 0.27,
+        "speed": 0.78,
+        "level": -28.0,
+        "pan": [
+          0.11,
+          0.0814
+        ],
+        "source_in_s": 0.0679,
+        "rendered_seconds": 0.2085
+      },
+      {
+        "time": 10.22,
+        "sound": "fs_boulder-hit-rock-pile-1",
+        "offset": "a",
+        "duration": 0.54,
+        "speed": 1.14,
+        "level": -28.0,
+        "pan": [
+          -0.14,
+          -0.10360000000000001
+        ],
+        "source_in_s": 0.0215,
+        "rendered_seconds": 0.54
+      },
+      {
+        "time": 11.16,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.24,
+        "speed": 0.95,
+        "level": -28.0,
+        "pan": [
+          -0.18,
+          -0.13319999999999999
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.24
+      },
+      {
+        "time": 11.75,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.27,
+        "speed": 0.85,
+        "level": -28.0,
+        "pan": [
+          -0.04,
+          -0.0296
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.27
+      },
+      {
+        "time": 12.58,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.38,
+        "speed": 0.92,
+        "level": -28.0,
+        "pan": [
+          0.17,
+          0.1258
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.38
+      },
+      {
+        "time": 13.26,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.33,
+        "speed": 1.12,
+        "level": -27.0,
+        "pan": [
+          0.03,
+          0.022199999999999998
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.202
+      },
+      {
+        "time": 14.38,
+        "sound": "kn_creak1",
+        "offset": "a",
+        "duration": 0.41,
+        "speed": 0.89,
+        "level": -25.0,
+        "pan": [
+          -0.27,
+          -0.1998
+        ],
+        "source_in_s": 0.1605,
+        "rendered_seconds": 0.41
+      },
+      {
+        "time": 14.95,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.44,
+        "speed": 0.88,
+        "level": -23.0,
+        "pan": [
+          -0.06,
+          -0.044399999999999995
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.257
+      },
+      {
+        "time": 15.44,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.35,
+        "speed": 1.11,
+        "level": -28.0,
+        "pan": [
+          -0.13,
+          -0.09620000000000001
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.3171
+      },
+      {
+        "time": 16.16,
+        "sound": "kn_creak1",
+        "offset": "a",
+        "duration": 0.42,
+        "speed": 1.01,
+        "level": -31.0,
+        "pan": [
+          0.11,
+          0.0814
+        ],
+        "source_in_s": 0.1605,
+        "rendered_seconds": 0.42
+      },
+      {
+        "time": 16.82,
+        "sound": "kn_creak1",
+        "offset": "a",
+        "duration": 0.35,
+        "speed": 1.06,
+        "level": -32.0,
+        "pan": [
+          0.08,
+          0.0592
+        ],
+        "source_in_s": 0.1605,
+        "rendered_seconds": 0.35
+      },
+      {
+        "time": 17.52,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.41,
+        "speed": 0.94,
+        "level": -29.0,
+        "pan": [
+          -0.17,
+          -0.1258
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.2406
+      },
+      {
+        "time": 18.21,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.48,
+        "speed": 1.03,
+        "level": -27.0,
+        "pan": [
+          0.17,
+          0.1258
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.3417
+      },
+      {
+        "time": 19.64,
+        "sound": "kn_bookPlace2",
+        "offset": "a",
+        "duration": 0.18,
+        "speed": 1.12,
+        "level": -28.0,
+        "pan": [
+          -0.06,
+          -0.044399999999999995
+        ],
+        "source_in_s": 0.0329,
+        "rendered_seconds": 0.18
+      },
+      {
+        "time": 20.33,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.24,
+        "speed": 1.21,
+        "level": -30.0,
+        "pan": [
+          -0.21,
+          -0.15539999999999998
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.2156
+      },
+      {
+        "time": 21.15,
+        "sound": "kn_bookPlace2",
+        "offset": "a",
+        "duration": 0.21,
+        "speed": 0.99,
+        "level": -27.0,
+        "pan": [
+          -0.12,
+          -0.08879999999999999
+        ],
+        "source_in_s": 0.0329,
+        "rendered_seconds": 0.21
+      },
+      {
+        "time": 22.71,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.49,
+        "speed": 0.83,
+        "level": -27.0,
+        "pan": [
+          0.08,
+          0.0592
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.2725
+      },
+      {
+        "time": 23.6,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.23,
+        "speed": 1.07,
+        "level": -28.0,
+        "pan": [
+          0.13,
+          0.09620000000000001
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.23
+      },
+      {
+        "time": 24.11,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.28,
+        "speed": 0.9,
+        "level": -28.0,
+        "pan": [
+          -0.15,
+          -0.111
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.28
+      },
+      {
+        "time": 24.89,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.44,
+        "speed": 0.79,
+        "level": -26.0,
+        "pan": [
+          -0.14,
+          -0.10360000000000001
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.2863
+      },
+      {
+        "time": 25.48,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.36,
+        "speed": 0.98,
+        "level": -28.0,
+        "pan": [
+          -0.04,
+          -0.0296
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.2308
+      },
+      {
+        "time": 26.14,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.43,
+        "speed": 1.12,
+        "level": -28.0,
+        "pan": [
+          0.01,
+          0.0074
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.202
+      },
+      {
+        "time": 27.31,
+        "sound": "kn_metalLatch",
+        "offset": "a",
+        "duration": 0.22,
+        "speed": 0.69,
+        "level": -29.0,
+        "pan": [
+          0.19,
+          0.1406
+        ],
+        "source_in_s": 0.0395,
+        "rendered_seconds": 0.22
+      },
+      {
+        "time": 28.67,
+        "sound": "fs_wind-gust-trees-2",
+        "offset": 2.14,
+        "duration": 0.76,
+        "speed": 0.79,
+        "level": -33.0,
+        "pan": [
+          -0.09,
+          -0.06659999999999999
+        ],
+        "source_in_s": 2.14,
+        "rendered_seconds": 0.76
+      },
+      {
+        "time": 30.73,
+        "sound": "kn_metalLatch",
+        "offset": "a",
+        "duration": 0.29,
+        "speed": 0.85,
+        "level": -27.0,
+        "pan": [
+          0.24,
+          0.17759999999999998
+        ],
+        "source_in_s": 0.0395,
+        "rendered_seconds": 0.2609
+      },
+      {
+        "time": 31.72,
+        "sound": "fs_giant-stomp-forest-1",
+        "offset": "a",
+        "duration": 0.54,
+        "speed": 0.75,
+        "level": -25.0,
+        "pan": [
+          -0.18,
+          -0.13319999999999999
+        ],
+        "source_in_s": 0.0128,
+        "rendered_seconds": 0.54
+      },
+      {
+        "time": 32.73,
+        "sound": "fs_wing-flaps-large-bird-1",
+        "offset": 5.39,
+        "duration": 0.9,
+        "speed": 0.91,
+        "level": -25.0,
+        "pan": [
+          -0.3,
+          -0.222
+        ],
+        "source_in_s": 5.39,
+        "rendered_seconds": 0.9
+      },
+      {
+        "time": 33.51,
+        "sound": "fs_wing-flaps-close-bird-2",
+        "offset": 4.67,
+        "duration": 0.58,
+        "speed": 0.92,
+        "level": -29.0,
+        "pan": [
+          0.19,
+          0.1406
+        ],
+        "source_in_s": 4.67,
+        "rendered_seconds": 0.58
+      },
+      {
+        "time": 34.76,
+        "sound": "goat",
+        "offset": 18.21666666666667,
+        "duration": 0.8,
+        "speed": 1.08,
+        "level": -25.0,
+        "pan": [
+          0.12,
+          0.08879999999999999
+        ],
+        "source_in_s": 18.2167,
+        "rendered_seconds": 0.8
+      },
+      {
+        "time": 36.59,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.22,
+        "speed": 0.99,
+        "level": -28.0,
+        "pan": [
+          -0.21,
+          -0.15539999999999998
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.22
+      },
+      {
+        "time": 37.1,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.2,
+        "speed": 1.05,
+        "level": -28.0,
+        "pan": [
+          -0.13,
+          -0.09620000000000001
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.2
+      },
+      {
+        "time": 37.63,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.24,
+        "speed": 1.08,
+        "level": -27.0,
+        "pan": [
+          -0.02,
+          -0.0148
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.24
+      },
+      {
+        "time": 38.21,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.24,
+        "speed": 0.96,
+        "level": -27.0,
+        "pan": [
+          0.02,
+          0.0148
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.24
+      },
+      {
+        "time": 39.36,
+        "sound": "fs_giant-stomp-forest-1",
+        "offset": "a",
+        "duration": 0.74,
+        "speed": 0.76,
+        "level": -22.0,
+        "pan": [
+          0.18,
+          0.13319999999999999
+        ],
+        "source_in_s": 0.0128,
+        "rendered_seconds": 0.74
+      },
+      {
+        "time": 40.06,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.27,
+        "speed": 1.03,
+        "level": -28.0,
+        "pan": [
+          0.05,
+          0.037
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.2532
+      },
+      {
+        "time": 41.62,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.45,
+        "speed": 1.18,
+        "level": -29.0,
+        "pan": [
+          -0.28,
+          -0.20720000000000002
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.2983
+      },
+      {
+        "time": 43.06,
+        "sound": "kn_bookPlace2",
+        "offset": "a",
+        "duration": 0.19,
+        "speed": 1.1,
+        "level": -22.0,
+        "pan": [
+          -0.23,
+          -0.17020000000000002
+        ],
+        "source_in_s": 0.0329,
+        "rendered_seconds": 0.19
+      },
+      {
+        "time": 43.47,
+        "sound": "kn_bookPlace2",
+        "offset": "a",
+        "duration": 0.18,
+        "speed": 0.98,
+        "level": -22.0,
+        "pan": [
+          -0.18,
+          -0.13319999999999999
+        ],
+        "source_in_s": 0.0329,
+        "rendered_seconds": 0.18
+      },
+      {
+        "time": 43.89,
+        "sound": "kn_bookPlace2",
+        "offset": "a",
+        "duration": 0.22,
+        "speed": 0.87,
+        "level": -21.0,
+        "pan": [
+          -0.13,
+          -0.09620000000000001
+        ],
+        "source_in_s": 0.0329,
+        "rendered_seconds": 0.22
+      },
+      {
+        "time": 44.34,
+        "sound": "fs_rock-crack-fracture-1",
+        "offset": "a",
+        "duration": 0.82,
+        "speed": 0.88,
+        "level": -21.0,
+        "pan": [
+          -0.2,
+          -0.148
+        ],
+        "source_in_s": 0.0026,
+        "rendered_seconds": 0.82
+      },
+      {
+        "time": 44.72,
+        "sound": "fs_boulder-hit-rock-pile-1",
+        "offset": "a",
+        "duration": 0.96,
+        "speed": 0.75,
+        "level": -23.0,
+        "pan": [
+          -0.24,
+          -0.17759999999999998
+        ],
+        "source_in_s": 0.0215,
+        "rendered_seconds": 0.96
+      },
+      {
+        "time": 45.29,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.91,
+        "speed": 1.14,
+        "level": -25.0,
+        "pan": [
+          -0.17,
+          -0.1258
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.91
+      },
+      {
+        "time": 46.68,
+        "sound": "kn_metalLatch",
+        "offset": "a",
+        "duration": 0.29,
+        "speed": 0.78,
+        "level": -27.0,
+        "pan": [
+          0.22,
+          0.1628
+        ],
+        "source_in_s": 0.0395,
+        "rendered_seconds": 0.2843
+      },
+      {
+        "time": 47.08,
+        "sound": "fs_wing-flaps-large-bird-1",
+        "offset": 5.39,
+        "duration": 0.66,
+        "speed": 1.07,
+        "level": -28.0,
+        "pan": [
+          0.15,
+          0.111
+        ],
+        "source_in_s": 5.39,
+        "rendered_seconds": 0.66
+      },
+      {
+        "time": 48.73,
+        "sound": "kn_creak1",
+        "offset": "a",
+        "duration": 0.3,
+        "speed": 1.19,
+        "level": -27.0,
+        "pan": [
+          0.26,
+          0.19240000000000002
+        ],
+        "source_in_s": 0.1605,
+        "rendered_seconds": 0.3
+      },
+      {
+        "time": 49.51,
+        "sound": "kn_bookPlace2",
+        "offset": "a",
+        "duration": 0.2,
+        "speed": 1.17,
+        "level": -26.0,
+        "pan": [
+          0.19,
+          0.1406
+        ],
+        "source_in_s": 0.0329,
+        "rendered_seconds": 0.2
+      },
+      {
+        "time": 50.12,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.26,
+        "speed": 0.95,
+        "level": -29.0,
+        "pan": [
+          0.04,
+          0.0296
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.26
+      },
+      {
+        "time": 51.41,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.18,
+        "speed": 1.1,
+        "level": -29.0,
+        "pan": [
+          -0.18,
+          -0.13319999999999999
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.18
+      },
+      {
+        "time": 52.99,
+        "sound": "kn_bookPlace2",
+        "offset": "a",
+        "duration": 0.2,
+        "speed": 1.2,
+        "level": -24.0,
+        "pan": [
+          -0.25,
+          -0.185
+        ],
+        "source_in_s": 0.0329,
+        "rendered_seconds": 0.2
+      },
+      {
+        "time": 53.23,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.96,
+        "speed": 1.04,
+        "level": -23.0,
+        "pan": [
+          -0.24,
+          -0.17759999999999998
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.96
+      },
+      {
+        "time": 53.56,
+        "sound": "fs_wing-flaps-close-bird-2",
+        "offset": 4.67,
+        "duration": 0.62,
+        "speed": 1.19,
+        "level": -24.0,
+        "pan": [
+          -0.19,
+          -0.1406
+        ],
+        "source_in_s": 4.67,
+        "rendered_seconds": 0.62
+      },
+      {
+        "time": 54.03,
+        "sound": "fs_wing-flaps-close-bird-2",
+        "offset": 4.67,
+        "duration": 0.44,
+        "speed": 1.23,
+        "level": -28.0,
+        "pan": [
+          0.13,
+          0.09620000000000001
+        ],
+        "source_in_s": 4.67,
+        "rendered_seconds": 0.44
+      },
+      {
+        "time": 55.33,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.36,
+        "speed": 1.04,
+        "level": -30.0,
+        "pan": [
+          -0.05,
+          -0.037
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.3384
+      },
+      {
+        "time": 56.82,
+        "sound": "kn_clothBelt2",
+        "offset": "a",
+        "duration": 0.21,
+        "speed": 1.06,
+        "level": -28.0,
+        "pan": [
+          0.13,
+          0.09620000000000001
+        ],
+        "source_in_s": 0.0633,
+        "rendered_seconds": 0.21
+      },
+      {
+        "time": 57.2,
+        "sound": "fs_boulder-hit-cave-stone-2",
+        "offset": "a",
+        "duration": 0.43,
+        "speed": 1.04,
+        "level": -23.0,
+        "pan": [
+          0.12,
+          0.08879999999999999
+        ],
+        "source_in_s": 0.3063,
+        "rendered_seconds": 0.43
+      },
+      {
+        "time": 57.73,
+        "sound": "fs_rock-crack-fracture-1",
+        "offset": "a",
+        "duration": 0.83,
+        "speed": 0.78,
+        "level": -21.0,
+        "pan": [
+          0.19,
+          0.1406
+        ],
+        "source_in_s": 0.0026,
+        "rendered_seconds": 0.83
+      },
+      {
+        "time": 58.02,
+        "sound": "falling-snow",
+        "offset": 15.69,
+        "duration": 0.86,
+        "speed": 0.74,
+        "level": -25.0,
+        "pan": [
+          0.15,
+          0.111
+        ],
+        "source_in_s": 15.69,
+        "rendered_seconds": 0.86
+      },
+      {
+        "time": 58.44,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.89,
+        "speed": 0.9,
+        "level": -26.0,
+        "pan": [
+          0.06,
+          0.044399999999999995
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.89
+      },
+      {
+        "time": 59.57,
+        "sound": "fs_giant-stomp-forest-1",
+        "offset": "a",
+        "duration": 0.35,
+        "speed": 0.78,
+        "level": -23.0,
+        "pan": [
+          -0.3,
+          -0.222
+        ],
+        "source_in_s": 0.0128,
+        "rendered_seconds": 0.35
+      },
+      {
+        "time": 59.81,
+        "sound": "fs_boulder-hit-cave-stone-2",
+        "offset": "a",
+        "duration": 0.24,
+        "speed": 0.97,
+        "level": -25.0,
+        "pan": [
+          -0.17,
+          -0.1258
+        ],
+        "source_in_s": 0.3063,
+        "rendered_seconds": 0.24
+      },
+      {
+        "time": 60.08,
+        "sound": "fs_giant-stomp-forest-1",
+        "offset": "a",
+        "duration": 0.36,
+        "speed": 1.02,
+        "level": -23.0,
+        "pan": [
+          0.08,
+          0.0592
+        ],
+        "source_in_s": 0.0128,
+        "rendered_seconds": 0.36
+      },
+      {
+        "time": 60.31,
+        "sound": "fs_boulder-hit-cave-stone-2",
+        "offset": "a",
+        "duration": 0.26,
+        "speed": 1.17,
+        "level": -25.0,
+        "pan": [
+          0.17,
+          0.1258
+        ],
+        "source_in_s": 0.3063,
+        "rendered_seconds": 0.26
+      },
+      {
+        "time": 60.53,
+        "sound": "fs_giant-stomp-forest-1",
+        "offset": "a",
+        "duration": 0.32,
+        "speed": 0.83,
+        "level": -23.0,
+        "pan": [
+          -0.2,
+          -0.148
+        ],
+        "source_in_s": 0.0128,
+        "rendered_seconds": 0.32
+      },
+      {
+        "time": 60.78,
+        "sound": "fs_boulder-hit-rock-pile-1",
+        "offset": "a",
+        "duration": 0.34,
+        "speed": 1.08,
+        "level": -24.0,
+        "pan": [
+          0.04,
+          0.0296
+        ],
+        "source_in_s": 0.0215,
+        "rendered_seconds": 0.34
+      },
+      {
+        "time": 60.99,
+        "sound": "fs_boulder-hit-cave-stone-2",
+        "offset": "a",
+        "duration": 0.26,
+        "speed": 0.92,
+        "level": -24.0,
+        "pan": [
+          0.22,
+          0.1628
+        ],
+        "source_in_s": 0.3063,
+        "rendered_seconds": 0.26
+      },
+      {
+        "time": 61.22,
+        "sound": "fs_giant-stomp-forest-1",
+        "offset": "a",
+        "duration": 0.29,
+        "speed": 1.13,
+        "level": -24.0,
+        "pan": [
+          0.3,
+          0.222
+        ],
+        "source_in_s": 0.0128,
+        "rendered_seconds": 0.29
+      },
+      {
+        "time": 61.71,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.2,
+        "speed": 1.12,
+        "level": -30.0,
+        "pan": [
+          -0.05,
+          -0.037
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.2
+      },
+      {
+        "time": 62.84,
+        "sound": "kn_bookPlace2",
+        "offset": "a",
+        "duration": 0.22,
+        "speed": 0.98,
+        "level": -23.0,
+        "pan": [
+          -0.05,
+          -0.037
+        ],
+        "source_in_s": 0.0329,
+        "rendered_seconds": 0.22
+      },
+      {
+        "time": 63.1,
+        "sound": "fs_rock-crack-fracture-1",
+        "offset": "a",
+        "duration": 0.91,
+        "speed": 0.83,
+        "level": -20.0,
+        "pan": [
+          -0.07,
+          -0.051800000000000006
+        ],
+        "source_in_s": 0.0026,
+        "rendered_seconds": 0.91
+      },
+      {
+        "time": 63.72,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 1.12,
+        "speed": 0.74,
+        "level": -22.0,
+        "pan": [
+          -0.11,
+          -0.0814
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 1.12
+      },
+      {
+        "time": 64.53,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 1.11,
+        "speed": 0.87,
+        "level": -23.0,
+        "pan": [
+          -0.13,
+          -0.09620000000000001
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 1.11
+      },
+      {
+        "time": 65.25,
+        "sound": "fs_boulder-hit-rock-pile-1",
+        "offset": "a",
+        "duration": 1.0,
+        "speed": 0.9,
+        "level": -24.0,
+        "pan": [
+          0.1,
+          0.074
+        ],
+        "source_in_s": 0.0215,
+        "rendered_seconds": 1.0
+      },
+      {
+        "time": 66.33,
+        "sound": "falling-snow",
+        "offset": 15.69,
+        "duration": 0.73,
+        "speed": 1.02,
+        "level": -28.0,
+        "pan": [
+          0.09,
+          0.06659999999999999
+        ],
+        "source_in_s": 15.69,
+        "rendered_seconds": 0.73
+      },
+      {
+        "time": 69.45,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.29,
+        "speed": 0.86,
+        "level": -32.0,
+        "pan": [
+          0.16,
+          0.1184
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.29
+      },
+      {
+        "time": 70.08,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.45,
+        "speed": 1.24,
+        "level": -28.0,
+        "pan": [
+          -0.24,
+          -0.17759999999999998
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.45
+      },
+      {
+        "time": 70.8,
+        "sound": "fs_crowd-laugh-playground-2",
+        "offset": "a",
+        "duration": 0.61,
+        "speed": 0.98,
+        "level": -30.0,
+        "pan": [
+          0.18,
+          0.13319999999999999
+        ],
+        "source_in_s": 0.082,
+        "rendered_seconds": 0.61
+      },
+      {
+        "time": 73.64,
+        "sound": "fs_wind-gust-trees-2",
+        "offset": 2.14,
+        "duration": 0.48,
+        "speed": 0.85,
+        "level": -33.0,
+        "pan": [
+          0.18,
+          0.13319999999999999
+        ],
+        "source_in_s": 2.14,
+        "rendered_seconds": 0.48
+      },
+      {
+        "time": 76.5,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.35,
+        "speed": 0.83,
+        "level": -32.0,
+        "pan": [
+          -0.1,
+          -0.074
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.35
+      },
+      {
+        "time": 78.55,
+        "sound": "fs_wind-gust-heavy-1",
+        "offset": 8.03,
+        "duration": 0.28,
+        "speed": 1.27,
+        "level": -31.0,
+        "pan": [
+          -0.16,
+          -0.1184
+        ],
+        "source_in_s": 8.03,
+        "rendered_seconds": 0.28
+      },
+      {
+        "time": 79.51,
+        "sound": "kn_bookClose",
+        "offset": "a",
+        "duration": 0.18,
+        "speed": 0.64,
+        "level": -22.0,
+        "pan": [
+          0.04,
+          0.0296
+        ],
+        "source_in_s": 0.0679,
+        "rendered_seconds": 0.18
+      },
+      {
+        "time": 79.91,
+        "sound": "kn_bookClose",
+        "offset": "a",
+        "duration": 0.19,
+        "speed": 0.72,
+        "level": -22.0,
+        "pan": [
+          -0.08,
+          -0.0592
+        ],
+        "source_in_s": 0.0679,
+        "rendered_seconds": 0.19
+      },
+      {
+        "time": 80.3,
+        "sound": "kn_bookClose",
+        "offset": "a",
+        "duration": 0.2,
+        "speed": 0.7,
+        "level": -21.0,
+        "pan": [
+          -0.11,
+          -0.0814
+        ],
+        "source_in_s": 0.0679,
+        "rendered_seconds": 0.2
+      },
+      {
+        "time": 81.14,
+        "sound": "fs_chest-open-antique-trunk-1",
+        "offset": "a",
+        "duration": 0.71,
+        "speed": 0.94,
+        "level": -25.0,
+        "pan": [
+          -0.15,
+          -0.111
+        ],
+        "source_in_s": 0.436,
+        "rendered_seconds": 0.71
+      },
+      {
+        "time": 82.14,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.58,
+        "speed": 1.2,
+        "level": -28.0,
+        "pan": [
+          0.02,
+          0.0148
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.58
+      },
+      {
+        "time": 83.97,
+        "sound": "falling-snow",
+        "offset": 15.69,
+        "duration": 0.6,
+        "speed": 1.16,
+        "level": -29.0,
+        "pan": [
+          0.13,
+          0.09620000000000001
+        ],
+        "source_in_s": 15.69,
+        "rendered_seconds": 0.6
+      },
+      {
+        "time": 84.68,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.21,
+        "speed": 1.2,
+        "level": -29.0,
+        "pan": [
+          -0.26,
+          -0.19240000000000002
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.21
+      },
+      {
+        "time": 85.13,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.21,
+        "speed": 1.11,
+        "level": -30.0,
+        "pan": [
+          -0.19,
+          -0.1406
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.21
+      },
+      {
+        "time": 86.49,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.92,
+        "speed": 0.82,
+        "level": -27.0,
+        "pan": [
+          -0.14,
+          -0.10360000000000001
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.92
+      },
+      {
+        "time": 87.37,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.42,
+        "speed": 0.88,
+        "level": -30.0,
+        "pan": [
+          0.0,
+          0.0
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.4
+      },
+      {
+        "time": 88.74,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.37,
+        "speed": 1.1,
+        "level": -27.0,
+        "pan": [
+          -0.05,
+          -0.037
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.2056
+      },
+      {
+        "time": 89.88,
+        "sound": "fs_boulder-hit-cave-stone-2",
+        "offset": "a",
+        "duration": 0.37,
+        "speed": 1.12,
+        "level": -21.0,
+        "pan": [
+          0.03,
+          0.022199999999999998
+        ],
+        "source_in_s": 0.3063,
+        "rendered_seconds": 0.37
+      },
+      {
+        "time": 89.95,
+        "sound": "falling-snow",
+        "offset": 15.69,
+        "duration": 0.4,
+        "speed": 1.27,
+        "level": -24.0,
+        "pan": [
+          0.18,
+          0.13319999999999999
+        ],
+        "source_in_s": 15.69,
+        "rendered_seconds": 0.4
+      },
+      {
+        "time": 91.72,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.31,
+        "speed": 1.15,
+        "level": -28.0,
+        "pan": [
+          -0.12,
+          -0.08879999999999999
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.31
+      },
+      {
+        "time": 92.21,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.42,
+        "speed": 1.19,
+        "level": -29.0,
+        "pan": [
+          0.05,
+          0.037
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.42
+      },
+      {
+        "time": 93.7,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.24,
+        "speed": 1.08,
+        "level": -29.0,
+        "pan": [
+          0.04,
+          0.0296
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.24
+      },
+      {
+        "time": 94.26,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.38,
+        "speed": 0.96,
+        "level": -27.0,
+        "pan": [
+          -0.15,
+          -0.111
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.38
+      },
+      {
+        "time": 95.67,
+        "sound": "fs_crowd-gasp-small-hall-1",
+        "offset": 0.62,
+        "duration": 0.4,
+        "speed": 1.07,
+        "level": -29.0,
+        "pan": [
+          -0.22,
+          -0.1628
+        ],
+        "source_in_s": 0.62,
+        "rendered_seconds": 0.4
+      },
+      {
+        "time": 96.21,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.47,
+        "speed": 1.23,
+        "level": -29.0,
+        "pan": [
+          -0.12,
+          -0.08879999999999999
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.47
+      },
+      {
+        "time": 97.83,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.35,
+        "speed": 0.93,
+        "level": -28.0,
+        "pan": [
+          0.18,
+          0.13319999999999999
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.35
+      },
+      {
+        "time": 100.2,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.34,
+        "speed": 1.04,
+        "level": -30.0,
+        "pan": [
+          0.14,
+          0.10360000000000001
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.3384
+      },
+      {
+        "time": 101.64,
+        "sound": "fs_wing-flaps-large-bird-1",
+        "offset": 5.39,
+        "duration": 0.75,
+        "speed": 0.87,
+        "level": -25.0,
+        "pan": [
+          0.12,
+          0.08879999999999999
+        ],
+        "source_in_s": 5.39,
+        "rendered_seconds": 0.75
+      },
+      {
+        "time": 102.84,
+        "sound": "fs_wing-flaps-close-bird-2",
+        "offset": 4.67,
+        "duration": 0.49,
+        "speed": 1.13,
+        "level": -29.0,
+        "pan": [
+          -0.27,
+          -0.1998
+        ],
+        "source_in_s": 4.67,
+        "rendered_seconds": 0.49
+      },
+      {
+        "time": 104.14,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.29,
+        "speed": 0.9,
+        "level": -27.0,
+        "pan": [
+          0.16,
+          0.1184
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.2898
+      },
+      {
+        "time": 104.98,
+        "sound": "fs_boulder-hit-rock-pile-1",
+        "offset": "a",
+        "duration": 0.47,
+        "speed": 0.99,
+        "level": -24.0,
+        "pan": [
+          0.23,
+          0.17020000000000002
+        ],
+        "source_in_s": 0.0215,
+        "rendered_seconds": 0.47
+      },
+      {
+        "time": 105.62,
+        "sound": "fs_bow-release-string-1",
+        "offset": "a",
+        "duration": 0.22,
+        "speed": 1.02,
+        "level": -26.0,
+        "pan": [
+          -0.01,
+          -0.0074
+        ],
+        "source_in_s": 0.3197,
+        "rendered_seconds": 0.22
+      },
+      {
+        "time": 106.54,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.43,
+        "speed": 0.83,
+        "level": -25.0,
+        "pan": [
+          0.1,
+          0.074
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.2725
+      },
+      {
+        "time": 107.11,
+        "sound": "falling-snow",
+        "offset": 15.69,
+        "duration": 0.39,
+        "speed": 1.18,
+        "level": -27.0,
+        "pan": [
+          -0.06,
+          -0.044399999999999995
+        ],
+        "source_in_s": 15.69,
+        "rendered_seconds": 0.39
+      },
+      {
+        "time": 107.63,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.32,
+        "speed": 1.09,
+        "level": -29.0,
+        "pan": [
+          0.16,
+          0.1184
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.32
+      },
+      {
+        "time": 109.03,
+        "sound": "kn_bookPlace2",
+        "offset": "a",
+        "duration": 0.23,
+        "speed": 1.06,
+        "level": -27.0,
+        "pan": [
+          -0.1,
+          -0.074
+        ],
+        "source_in_s": 0.0329,
+        "rendered_seconds": 0.23
+      },
+      {
+        "time": 109.55,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.29,
+        "speed": 1.1,
+        "level": -29.0,
+        "pan": [
+          -0.2,
+          -0.148
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.29
+      },
+      {
+        "time": 111.25,
+        "sound": "fs_boulder-hit-cave-stone-2",
+        "offset": "a",
+        "duration": 0.35,
+        "speed": 1.23,
+        "level": -22.0,
+        "pan": [
+          -0.11,
+          -0.0814
+        ],
+        "source_in_s": 0.3063,
+        "rendered_seconds": 0.35
+      },
+      {
+        "time": 111.29,
+        "sound": "water-splash",
+        "offset": "a",
+        "duration": 0.42,
+        "speed": 1.48,
+        "level": -23.0,
+        "pan": [
+          0.09,
+          0.06659999999999999
+        ],
+        "source_in_s": 0.0274,
+        "rendered_seconds": 0.42
+      },
+      {
+        "time": 111.68,
+        "sound": "fs_crowd-laugh-outdoor-kids-1",
+        "offset": "a",
+        "duration": 0.74,
+        "speed": 0.99,
+        "level": -25.0,
+        "pan": [
+          0.11,
+          0.0814
+        ],
+        "source_in_s": 0.3462,
+        "rendered_seconds": 0.74
+      },
+      {
+        "time": 113.02,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.61,
+        "speed": 0.81,
+        "level": -27.0,
+        "pan": [
+          -0.18,
+          -0.13319999999999999
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.61
+      },
+      {
+        "time": 115.5,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.22,
+        "speed": 1.16,
+        "level": -27.0,
+        "pan": [
+          -0.12,
+          -0.08879999999999999
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.22
+      },
+      {
+        "time": 115.88,
+        "sound": "kn_footstep05",
+        "offset": "a",
+        "duration": 0.26,
+        "speed": 0.95,
+        "level": -27.0,
+        "pan": [
+          0.15,
+          0.111
+        ],
+        "source_in_s": 0.0149,
+        "rendered_seconds": 0.26
+      },
+      {
+        "time": 116.72,
+        "sound": "snore",
+        "offset": 1.33,
+        "duration": 1.42,
+        "speed": 0.74,
+        "level": -23.0,
+        "pan": [
+          0.02,
+          0.0148
+        ],
+        "source_in_s": 1.33,
+        "rendered_seconds": 1.42
+      },
+      {
+        "time": 117.1,
+        "sound": "fs_wind-gust-heavy-1",
+        "offset": 8.03,
+        "duration": 0.86,
+        "speed": 0.88,
+        "level": -27.0,
+        "pan": [
+          -0.19,
+          -0.1406
+        ],
+        "source_in_s": 8.03,
+        "rendered_seconds": 0.86
+      },
+      {
+        "time": 118.79,
+        "sound": "snare",
+        "offset": 0.23,
+        "duration": 0.87,
+        "speed": 0.9,
+        "level": -27.0,
+        "pan": [
+          -0.17,
+          -0.1258
+        ],
+        "source_in_s": 0.23,
+        "rendered_seconds": 0.87
+      },
+      {
+        "time": 120.25,
+        "sound": "snare",
+        "offset": 0.23,
+        "duration": 1.49,
+        "speed": 1.04,
+        "level": -24.0,
+        "pan": [
+          -0.04,
+          -0.0296
+        ],
+        "source_in_s": 0.23,
+        "rendered_seconds": 1.49
+      },
+      {
+        "time": 121.9,
+        "sound": "snare",
+        "offset": 0.23,
+        "duration": 0.76,
+        "speed": 0.94,
+        "level": -23.0,
+        "pan": [
+          -0.2,
+          -0.148
+        ],
+        "source_in_s": 0.23,
+        "rendered_seconds": 0.76
+      },
+      {
+        "time": 123.04,
+        "sound": "kn_metalLatch",
+        "offset": "a",
+        "duration": 0.25,
+        "speed": 0.94,
+        "level": -30.0,
+        "pan": [
+          0.12,
+          0.08879999999999999
+        ],
+        "source_in_s": 0.0395,
+        "rendered_seconds": 0.2359
+      },
+      {
+        "time": 125.38,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.37,
+        "speed": 0.83,
+        "level": -28.0,
+        "pan": [
+          -0.2,
+          -0.148
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.37
+      },
+      {
+        "time": 126.7,
+        "sound": "fs_boulder-hit-cave-stone-2",
+        "offset": "a",
+        "duration": 0.39,
+        "speed": 1.18,
+        "level": -21.0,
+        "pan": [
+          0.02,
+          0.0148
+        ],
+        "source_in_s": 0.3063,
+        "rendered_seconds": 0.39
+      },
+      {
+        "time": 126.76,
+        "sound": "falling-snow",
+        "offset": 15.69,
+        "duration": 0.48,
+        "speed": 1.17,
+        "level": -25.0,
+        "pan": [
+          0.11,
+          0.0814
+        ],
+        "source_in_s": 15.69,
+        "rendered_seconds": 0.48
+      },
+      {
+        "time": 127.25,
+        "sound": "snare",
+        "offset": 0.23,
+        "duration": 0.64,
+        "speed": 1.03,
+        "level": -23.0,
+        "pan": [
+          -0.21,
+          -0.15539999999999998
+        ],
+        "source_in_s": 0.23,
+        "rendered_seconds": 0.64
+      },
+      {
+        "time": 128.1,
+        "sound": "water-splash",
+        "offset": "a",
+        "duration": 1.44,
+        "speed": 0.65,
+        "level": -23.0,
+        "pan": [
+          -0.23,
+          -0.17020000000000002
+        ],
+        "source_in_s": 0.0274,
+        "rendered_seconds": 1.44
+      },
+      {
+        "time": 128.91,
+        "sound": "fs_boulder-hit-rock-pile-1",
+        "offset": "a",
+        "duration": 0.93,
+        "speed": 0.65,
+        "level": -25.0,
+        "pan": [
+          0.12,
+          0.08879999999999999
+        ],
+        "source_in_s": 0.0215,
+        "rendered_seconds": 0.93
+      },
+      {
+        "time": 129.68,
+        "sound": "water-splash",
+        "offset": "a",
+        "duration": 1.62,
+        "speed": 0.81,
+        "level": -21.0,
+        "pan": [
+          0.06,
+          0.044399999999999995
+        ],
+        "source_in_s": 0.0274,
+        "rendered_seconds": 1.62
+      },
+      {
+        "time": 130.13,
+        "sound": "kn_creak1",
+        "offset": "a",
+        "duration": 0.68,
+        "speed": 0.61,
+        "level": -25.0,
+        "pan": [
+          -0.13,
+          -0.09620000000000001
+        ],
+        "source_in_s": 0.1605,
+        "rendered_seconds": 0.68
+      },
+      {
+        "time": 130.7,
+        "sound": "rain",
+        "offset": 7.8,
+        "duration": 1.73,
+        "speed": 0.81,
+        "level": -29.0,
+        "pan": [
+          0.17,
+          0.1258
+        ],
+        "source_in_s": 7.8,
+        "rendered_seconds": 1.73
+      },
+      {
+        "time": 131.69,
+        "sound": "kn_bookClose",
+        "offset": "a",
+        "duration": 0.45,
+        "speed": 0.65,
+        "level": -24.0,
+        "pan": [
+          0.08,
+          0.0592
+        ],
+        "source_in_s": 0.0679,
+        "rendered_seconds": 0.2502
+      },
+      {
+        "time": 132.57,
+        "sound": "fs_bow-release-string-1",
+        "offset": "a",
+        "duration": 0.26,
+        "speed": 0.89,
+        "level": -26.0,
+        "pan": [
+          -0.11,
+          -0.0814
+        ],
+        "source_in_s": 0.3197,
+        "rendered_seconds": 0.26
+      },
+      {
+        "time": 133.16,
+        "sound": "kn_creak1",
+        "offset": "a",
+        "duration": 0.55,
+        "speed": 0.78,
+        "level": -25.0,
+        "pan": [
+          0.19,
+          0.1406
+        ],
+        "source_in_s": 0.1605,
+        "rendered_seconds": 0.55
+      },
+      {
+        "time": 133.74,
+        "sound": "fs_crowd-gasp-small-hall-1",
+        "offset": 0.62,
+        "duration": 0.63,
+        "speed": 0.97,
+        "level": -26.0,
+        "pan": [
+          -0.06,
+          -0.044399999999999995
+        ],
+        "source_in_s": 0.62,
+        "rendered_seconds": 0.63
+      },
+      {
+        "time": 134.75,
+        "sound": "fs_giant-stomp-forest-1",
+        "offset": "a",
+        "duration": 0.81,
+        "speed": 0.77,
+        "level": -24.0,
+        "pan": [
+          0.14,
+          0.10360000000000001
+        ],
+        "source_in_s": 0.0128,
+        "rendered_seconds": 0.81
+      },
+      {
+        "time": 135.62,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.75,
+        "speed": 0.86,
+        "level": -25.0,
+        "pan": [
+          0.17,
+          0.1258
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.75
+      },
+      {
+        "time": 136.34,
+        "sound": "fs_boulder-hit-rock-pile-1",
+        "offset": "a",
+        "duration": 0.7,
+        "speed": 0.79,
+        "level": -23.0,
+        "pan": [
+          0.08,
+          0.0592
+        ],
+        "source_in_s": 0.0215,
+        "rendered_seconds": 0.7
+      },
+      {
+        "time": 137.13,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.27,
+        "speed": 0.95,
+        "level": -26.0,
+        "pan": [
+          -0.19,
+          -0.1406
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.27
+      },
+      {
+        "time": 137.44,
+        "sound": "kn_clothBelt2",
+        "offset": "a",
+        "duration": 0.22,
+        "speed": 1.01,
+        "level": -28.0,
+        "pan": [
+          0.04,
+          0.0296
+        ],
+        "source_in_s": 0.0633,
+        "rendered_seconds": 0.22
+      },
+      {
+        "time": 139.36,
+        "sound": "fs_giant-stomp-heavy-run-2",
+        "offset": "a",
+        "duration": 0.68,
+        "speed": 1.1,
+        "level": -25.0,
+        "pan": [
+          0.06,
+          0.044399999999999995
+        ],
+        "source_in_s": 0.266,
+        "rendered_seconds": 0.68
+      },
+      {
+        "time": 140.23,
+        "sound": "fs_giant-stomp-heavy-run-2",
+        "offset": "a",
+        "duration": 0.74,
+        "speed": 0.98,
+        "level": -23.0,
+        "pan": [
+          -0.16,
+          -0.1184
+        ],
+        "source_in_s": 0.266,
+        "rendered_seconds": 0.74
+      },
+      {
+        "time": 141.21,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.71,
+        "speed": 1.14,
+        "level": -25.0,
+        "pan": [
+          0.25,
+          0.185
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.71
+      },
+      {
+        "time": 142.02,
+        "sound": "fs_boulder-hit-cave-stone-2",
+        "offset": "a",
+        "duration": 0.64,
+        "speed": 0.72,
+        "level": -21.0,
+        "pan": [
+          -0.18,
+          -0.13319999999999999
+        ],
+        "source_in_s": 0.3063,
+        "rendered_seconds": 0.64
+      },
+      {
+        "time": 142.6,
+        "sound": "kn_metalLatch",
+        "offset": "a",
+        "duration": 0.27,
+        "speed": 0.77,
+        "level": -25.0,
+        "pan": [
+          -0.09,
+          -0.06659999999999999
+        ],
+        "source_in_s": 0.0395,
+        "rendered_seconds": 0.27
+      },
+      {
+        "time": 143.28,
+        "sound": "kn_creak1",
+        "offset": "a",
+        "duration": 0.66,
+        "speed": 0.69,
+        "level": -24.0,
+        "pan": [
+          0.11,
+          0.0814
+        ],
+        "source_in_s": 0.1605,
+        "rendered_seconds": 0.66
+      },
+      {
+        "time": 144.15,
+        "sound": "fs_boulder-hit-rock-pile-1",
+        "offset": "a",
+        "duration": 0.63,
+        "speed": 0.76,
+        "level": -23.0,
+        "pan": [
+          0.2,
+          0.148
+        ],
+        "source_in_s": 0.0215,
+        "rendered_seconds": 0.63
+      },
+      {
+        "time": 145.01,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.19,
+        "speed": 1.12,
+        "level": -30.0,
+        "pan": [
+          -0.07,
+          -0.051800000000000006
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.19
+      },
+      {
+        "time": 146.35,
+        "sound": "fs_bow-release-string-1",
+        "offset": "a",
+        "duration": 0.34,
+        "speed": 0.76,
+        "level": -26.0,
+        "pan": [
+          0.16,
+          0.1184
+        ],
+        "source_in_s": 0.3197,
+        "rendered_seconds": 0.34
+      },
+      {
+        "time": 147.23,
+        "sound": "kn_creak1",
+        "offset": "a",
+        "duration": 0.52,
+        "speed": 0.79,
+        "level": -25.0,
+        "pan": [
+          0.11,
+          0.0814
+        ],
+        "source_in_s": 0.1605,
+        "rendered_seconds": 0.52
+      },
+      {
+        "time": 148.33,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.37,
+        "speed": 0.82,
+        "level": -27.0,
+        "pan": [
+          -0.06,
+          -0.044399999999999995
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.2759
+      },
+      {
+        "time": 150.09,
+        "sound": "kn_bookClose",
+        "offset": "a",
+        "duration": 0.36,
+        "speed": 0.64,
+        "level": -25.0,
+        "pan": [
+          0.25,
+          0.185
+        ],
+        "source_in_s": 0.0679,
+        "rendered_seconds": 0.2541
+      },
+      {
+        "time": 151.24,
+        "sound": "fs_boulder-hit-cave-stone-2",
+        "offset": "a",
+        "duration": 0.61,
+        "speed": 0.83,
+        "level": -25.0,
+        "pan": [
+          -0.24,
+          -0.17759999999999998
+        ],
+        "source_in_s": 0.3063,
+        "rendered_seconds": 0.61
+      },
+      {
+        "time": 152.43,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 0.57,
+        "speed": 0.89,
+        "level": -26.0,
+        "pan": [
+          -0.12,
+          -0.08879999999999999
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 0.57
+      },
+      {
+        "time": 153.39,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.42,
+        "speed": 0.89,
+        "level": -28.0,
+        "pan": [
+          -0.19,
+          -0.1406
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.3955
+      },
+      {
+        "time": 154.64,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.36,
+        "speed": 1.13,
+        "level": -28.0,
+        "pan": [
+          0.16,
+          0.1184
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.36
+      },
+      {
+        "time": 155.74,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.39,
+        "speed": 0.87,
+        "level": -29.0,
+        "pan": [
+          -0.02,
+          -0.0148
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.39
+      },
+      {
+        "time": 157.03,
+        "sound": "fs_bow-release-string-1",
+        "offset": "a",
+        "duration": 0.41,
+        "speed": 0.8,
+        "level": -19.0,
+        "pan": [
+          0.08,
+          0.0592
+        ],
+        "source_in_s": 0.3197,
+        "rendered_seconds": 0.41
+      },
+      {
+        "time": 157.11,
+        "sound": "kn_clothBelt2",
+        "offset": "a",
+        "duration": 0.31,
+        "speed": 0.81,
+        "level": -22.0,
+        "pan": [
+          -0.05,
+          -0.037
+        ],
+        "source_in_s": 0.0633,
+        "rendered_seconds": 0.31
+      },
+      {
+        "time": 157.47,
+        "sound": "fs_stone-grind-dragged-slab-1",
+        "offset": 16.31,
+        "duration": 1.52,
+        "speed": 0.74,
+        "level": -21.0,
+        "pan": [
+          -0.19,
+          -0.1406
+        ],
+        "source_in_s": 16.31,
+        "rendered_seconds": 1.52
+      },
+      {
+        "time": 158.23,
+        "sound": "falling-snow",
+        "offset": 15.69,
+        "duration": 0.76,
+        "speed": 0.87,
+        "level": -24.0,
+        "pan": [
+          -0.18,
+          -0.13319999999999999
+        ],
+        "source_in_s": 15.69,
+        "rendered_seconds": 0.76
+      },
+      {
+        "time": 159.2,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 0.72,
+        "speed": 1.08,
+        "level": -26.0,
+        "pan": [
+          0.2,
+          0.148
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 0.72
+      },
+      {
+        "time": 160.51,
+        "sound": "kn_handleSmallLeather2",
+        "offset": "a",
+        "duration": 0.43,
+        "speed": 0.89,
+        "level": -27.0,
+        "pan": [
+          -0.02,
+          -0.0148
+        ],
+        "source_in_s": 0.0813,
+        "rendered_seconds": 0.2542
+      },
+      {
+        "time": 161.32,
+        "sound": "kn_clothBelt2",
+        "offset": "a",
+        "duration": 0.28,
+        "speed": 0.93,
+        "level": -28.0,
+        "pan": [
+          0.13,
+          0.09620000000000001
+        ],
+        "source_in_s": 0.0633,
+        "rendered_seconds": 0.28
+      },
+      {
+        "time": 163.62,
+        "sound": "kn_cloth2",
+        "offset": "a",
+        "duration": 0.28,
+        "speed": 1.05,
+        "level": -29.0,
+        "pan": [
+          -0.17,
+          -0.1258
+        ],
+        "source_in_s": 0.0631,
+        "rendered_seconds": 0.28
+      },
+      {
+        "time": 164.95,
+        "sound": "kn_metalLatch",
+        "offset": "a",
+        "duration": 0.17,
+        "speed": 0.78,
+        "level": -32.0,
+        "pan": [
+          0.17,
+          0.1258
+        ],
+        "source_in_s": 0.0395,
+        "rendered_seconds": 0.17
+      },
+      {
+        "time": 166.44,
+        "sound": "fs_rock-crack-fracture-1",
+        "offset": "a",
+        "duration": 0.96,
+        "speed": 0.67,
+        "level": -21.0,
+        "pan": [
+          -0.21,
+          -0.15539999999999998
+        ],
+        "source_in_s": 0.0026,
+        "rendered_seconds": 0.96
+      },
+      {
+        "time": 166.88,
+        "sound": "fs_stone-grind-heavy-door-2",
+        "offset": 2.21,
+        "duration": 1.53,
+        "speed": 0.69,
+        "level": -22.0,
+        "pan": [
+          0.12,
+          0.08879999999999999
+        ],
+        "source_in_s": 2.21,
+        "rendered_seconds": 1.53
+      },
+      {
+        "time": 167.31,
+        "sound": "falling-snow",
+        "offset": 15.69,
+        "duration": 1.43,
+        "speed": 0.69,
+        "level": -23.0,
+        "pan": [
+          -0.19,
+          -0.1406
+        ],
+        "source_in_s": 15.69,
+        "rendered_seconds": 1.43
+      },
+      {
+        "time": 167.87,
+        "sound": "fs_boulder-hit-rock-pile-1",
+        "offset": "a",
+        "duration": 1.47,
+        "speed": 0.72,
+        "level": -24.0,
+        "pan": [
+          0.13,
+          0.09620000000000001
+        ],
+        "source_in_s": 0.0215,
+        "rendered_seconds": 1.47
+      },
+      {
+        "time": 168.52,
+        "sound": "fs_rock-crack-falling-rock-2",
+        "offset": 4.21,
+        "duration": 1.12,
+        "speed": 0.78,
+        "level": -25.0,
+        "pan": [
+          0.24,
+          0.17759999999999998
+        ],
+        "source_in_s": 4.21,
+        "rendered_seconds": 1.12
+      },
+      {
+        "time": 169.18,
+        "sound": "fs_wind-gust-heavy-1",
+        "offset": 8.03,
+        "duration": 1.28,
+        "speed": 0.82,
+        "level": -27.0,
+        "pan": [
+          -0.2,
+          -0.148
+        ],
+        "source_in_s": 8.03,
+        "rendered_seconds": 1.28
+      }
+    ],
+    "sources": {
+      "falling-snow": {
+        "author": "xkeril",
+        "url": "https://freesound.org/people/xkeril/sounds/673266/",
+        "preview": "https://cdn.freesound.org/previews/673/673266_13504080-hq.mp3",
+        "license": "CC0 1.0"
+      },
+      "fs_boulder-hit-cave-stone-2": {
+        "title": "boulder-hit-cave-stone-2.wav",
+        "src": "Freesound via GPT download 11-30: [ROCK_IMPACT_GALETS_OUTDOORS_260128 48](https://freesound.org/people/kevinklang/sounds/843547/) by kevinklang",
+        "license": "CC0-1.0"
+      },
+      "fs_boulder-hit-rock-pile-1": {
+        "title": "boulder-hit-rock-pile-1.wav",
+        "src": "Freesound via GPT download 11-30: [Foley_Rocks_Stones_Impacts_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/567701/) by Nox_Sound",
+        "license": "CC0-1.0"
+      },
+      "fs_bow-release-string-1": {
+        "title": "bow-release-string-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Bow Release (Bow and Arrow) 4](https://freesound.org/people/Ali_6868/sounds/384917/) by Ali_6868",
+        "license": "CC0-1.0"
+      },
+      "fs_chest-open-antique-trunk-1": {
+        "title": "chest-open-antique-trunk-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Opening Antique Trunk - Latches and Opening.wav](https://freesound.org/people/OverlookHotelRecords/sounds/271378/) by OverlookHotelRecords",
+        "license": "CC0-1.0"
+      },
+      "fs_cliff-wind-pyrenees-loop-1": {
+        "title": "cliff-wind-pyrenees-loop-1.wav",
+        "src": "Freesound via GPT download 11-30: [Tramontane Wind on Top of the Canigou Mountain (French Pyrenees)](https://freesound.org/people/davidlagarde/sounds/759918/) by davidlagarde",
+        "license": "CC0-1.0"
+      },
+      "fs_cliff-wind-swiss-alps-loop-2": {
+        "title": "cliff-wind-swiss-alps-loop-2.wav",
+        "src": "Freesound via GPT download 11-30: [mountain wind heavy strong gusts Swiss Alps.flac](https://freesound.org/people/kyles/sounds/454092/) by kyles",
+        "license": "CC0-1.0"
+      },
+      "fs_crowd-gasp-small-hall-1": {
+        "title": "crowd-gasp-small-hall-1.mp3",
+        "src": "Freesound via GPT download 11-30: [small crowd gasp shock surprise](https://freesound.org/people/HowardV/sounds/264376/) by HowardV",
+        "license": "CC0-1.0"
+      },
+      "fs_crowd-laugh-outdoor-kids-1": {
+        "title": "crowd-laugh-outdoor-kids-1.mp3",
+        "src": "Freesound via GPT download 11-30: [S10-33 Large group of kids talk and laugh outside.wav](https://freesound.org/people/craigsmith/sounds/675110/) by craigsmith",
+        "license": "CC0-1.0"
+      },
+      "fs_crowd-laugh-playground-2": {
+        "title": "crowd-laugh-playground-2.mp3",
+        "src": "Freesound via GPT download 11-30: [kids playing on the street.mp3](https://freesound.org/people/trashbagins/sounds/530367/) by trashbagins",
+        "license": "CC0-1.0"
+      },
+      "fs_giant-stomp-forest-1": {
+        "title": "giant-stomp-forest-1.wav",
+        "src": "Freesound via GPT download 11-30: [HeavyFootStompsInForest4.wav](https://freesound.org/people/GaryBran/sounds/75266/) by GaryBran",
+        "license": "CC0-1.0"
+      },
+      "fs_giant-stomp-heavy-run-2": {
+        "title": "giant-stomp-heavy-run-2.wav",
+        "src": "Freesound via GPT download 11-30: [Stomp run](https://freesound.org/people/katarina.bubalo/sounds/737595/) by katarina.bubalo",
+        "license": "CC0-1.0"
+      },
+      "fs_rock-crack-falling-rock-2": {
+        "title": "rock-crack-falling-rock-2.mp3",
+        "src": "Freesound via GPT download 11-30: [rock falls with cracking.mp3](https://freesound.org/people/SoundCollectah/sounds/157804/) by SoundCollectah",
+        "license": "CC0-1.0"
+      },
+      "fs_rock-crack-fracture-1": {
+        "title": "rock-crack-fracture-1.mp3",
+        "src": "Freesound via GPT download 11-30: [RockCrack03](https://freesound.org/people/falcospizaetus/sounds/489905/) by falcospizaetus",
+        "license": "CC0-1.0"
+      },
+      "fs_stone-grind-dragged-slab-1": {
+        "title": "stone-grind-dragged-slab-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy Stone Scraping, Being Dragged](https://freesound.org/people/CheatinSloth/sounds/738784/) by CheatinSloth",
+        "license": "CC0-1.0"
+      },
+      "fs_stone-grind-heavy-door-2": {
+        "title": "stone-grind-heavy-door-2.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy stone door opens 2](https://freesound.org/people/PostProdDog/sounds/578491/) by PostProdDog",
+        "license": "CC0-1.0"
+      },
+      "fs_town-square-quiet-chatter-loop-2": {
+        "title": "town-square-quiet-chatter-loop-2.wav",
+        "src": "Freesound via GPT download 11-30: [Village Square, Kardamyli, Ciccadas and distant chat.aif](https://freesound.org/people/surrey_film/sounds/162238/) by surrey_film",
+        "license": "CC0-1.0"
+      },
+      "fs_town-square-swallows-market-loop-1": {
+        "title": "town-square-swallows-market-loop-1.wav",
+        "src": "Freesound via GPT download 11-30: [Village square voices birds](https://freesound.org/people/Martin.Sadoux/sounds/422585/) by Martin.Sadoux and [S13-06 Crowd walla at outdoor farmers’ market.wav](https://freesound.org/people/craigsmith/sounds/675026/) by craigsmith",
+        "license": "CC0-1.0"
+      },
+      "fs_wind-gust-heavy-1": {
+        "title": "wind-gust-heavy-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy gusts of wind](https://freesound.org/people/SamsterBirdies/sounds/565140/) by SamsterBirdies",
+        "license": "CC0-1.0"
+      },
+      "fs_wind-gust-trees-2": {
+        "title": "wind-gust-trees-2.wav",
+        "src": "Freesound via GPT download 11-30: [medium heavy wind gusts 1](https://freesound.org/people/Yoyodaman234/sounds/331222/) by Yoyodaman234",
+        "license": "CC0-1.0"
+      },
+      "fs_wing-flaps-close-bird-2": {
+        "title": "wing-flaps-close-bird-2.mp3",
+        "src": "Freesound via GPT download 11-30: [bird wings flapping.wav](https://freesound.org/people/21100495/sounds/655322/) by 21100495",
+        "license": "CC0-1.0"
+      },
+      "fs_wing-flaps-large-bird-1": {
+        "title": "wing-flaps-large-bird-1.mp3",
+        "src": "Freesound via GPT download 11-30: [1. Wings Flapping](https://freesound.org/people/Lsoundaccount/sounds/753219/) by Lsoundaccount",
+        "license": "CC0-1.0"
+      },
+      "goat": {
+        "author": "aisselles",
+        "url": "https://freesound.org/people/aisselles/sounds/722658/",
+        "preview": "https://cdn.freesound.org/previews/722/722658_3200333-hq.mp3",
+        "license": "CC0 1.0"
+      },
+      "hearth": {
+        "author": "NomadApe",
+        "url": "https://freesound.org/people/NomadApe/sounds/444920/",
+        "preview": "https://cdn.freesound.org/previews/444/444920_8439257-hq.mp3",
+        "license": "CC0 1.0"
+      },
+      "kn_bookClose": {
+        "title": "bookClose",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_bookPlace2": {
+        "title": "bookPlace2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_cloth2": {
+        "title": "cloth2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_clothBelt2": {
+        "title": "clothBelt2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_creak1": {
+        "title": "creak1",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_footstep05": {
+        "title": "footstep05",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_handleSmallLeather2": {
+        "title": "handleSmallLeather2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_metalLatch": {
+        "title": "metalLatch",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "marina": {
+        "author": "clif_creates",
+        "url": "https://freesound.org/people/clif_creates/sounds/254125/",
+        "preview": "https://cdn.freesound.org/previews/254/254125_3530854-hq.mp3",
+        "license": "CC0 1.0"
+      },
+      "rain": {
+        "license": "CC0 1.0",
+        "url": "https://freesound.org/people/soundrecorder7/sounds/167034/"
+      },
+      "snare": {
+        "author": "annannienann",
+        "url": "https://freesound.org/people/annannienann/sounds/13213/",
+        "preview": "https://cdn.freesound.org/previews/13/13213_13439-hq.mp3",
+        "license": "CC0 1.0"
+      },
+      "snore": {
+        "author": "dmsoler",
+        "url": "https://freesound.org/people/dmsoler/sounds/739758/",
+        "preview": "https://cdn.freesound.org/previews/739/739758_16046229-hq.mp3",
+        "license": "CC0 1.0"
+      },
+      "water-splash": {
+        "license": "CC0 1.0",
+        "url": "https://freesound.org/people/yurkobb/sounds/280219/"
+      }
+    }
+  },
+  "captions": {
+    "style": "Cinema Saga",
+    "placement": "Centered, adjusted from projected cast head bounds",
+    "phrase_intervals": [
+      [
+        1,
+        0.0,
+        0.81,
+        864,
+        "In my kingdom,"
+      ],
+      [
+        1,
+        0.99,
+        1.764,
+        864,
+        "every kid gets"
+      ],
+      [
+        1,
+        1.764,
+        2.9,
+        864,
+        "a whole giant."
+      ],
+      [
+        2,
+        2.9,
+        2.978,
+        749,
+        "a whole giant."
+      ],
+      [
+        2,
+        3.131,
+        3.51,
+        749,
+        "But I got"
+      ],
+      [
+        2,
+        3.51,
+        4.405,
+        749,
+        "five fingers."
+      ],
+      [
+        3,
+        4.575,
+        5.41,
+        864,
+        "You heard that right."
+      ],
+      [
+        3,
+        5.523,
+        6.617,
+        864,
+        "Just fingers."
+      ],
+      [
+        3,
+        6.87,
+        6.9,
+        864,
+        "So let me start"
+      ],
+      [
+        4,
+        6.9,
+        7.438,
+        864,
+        "So let me start"
+      ],
+      [
+        4,
+        7.438,
+        8.084,
+        864,
+        "from the beginning."
+      ],
+      [
+        5,
+        8.325,
+        8.876,
+        1277,
+        "One morning,"
+      ],
+      [
+        5,
+        9.031,
+        9.994,
+        1277,
+        "our wagon got stuck"
+      ],
+      [
+        5,
+        9.994,
+        10.967,
+        1277,
+        "in a giant's footprint,"
+      ],
+      [
+        6,
+        10.967,
+        11.105,
+        864,
+        "in a giant's footprint,"
+      ],
+      [
+        6,
+        11.285,
+        11.896,
+        1382,
+        "and Dad got"
+      ],
+      [
+        6,
+        11.896,
+        12.667,
+        1382,
+        "two surprises,"
+      ],
+      [
+        7,
+        12.667,
+        12.826,
+        1382,
+        "two surprises,"
+      ],
+      [
+        7,
+        13.015,
+        13.601,
+        1382,
+        "a glove"
+      ],
+      [
+        7,
+        13.738,
+        14.272,
+        1382,
+        "and me."
+      ],
+      [
+        8,
+        14.435,
+        15.055,
+        1008,
+        "He picked the glove"
+      ],
+      [
+        8,
+        15.055,
+        15.666,
+        1382,
+        "up first."
+      ],
+      [
+        8,
+        15.878,
+        15.933,
+        1008,
+        "Other babies slept"
+      ],
+      [
+        9,
+        15.933,
+        16.67,
+        1277,
+        "Other babies slept"
+      ],
+      [
+        9,
+        16.67,
+        17.238,
+        1277,
+        "in a cradle."
+      ],
+      [
+        10,
+        17.429,
+        17.783,
+        1382,
+        "Me?"
+      ],
+      [
+        10,
+        17.964,
+        18.326,
+        1382,
+        "I slept"
+      ],
+      [
+        10,
+        18.326,
+        18.946,
+        1382,
+        "in a thumb."
+      ],
+      [
+        11,
+        19.148,
+        20.155,
+        1277,
+        "They named me Pim,"
+      ],
+      [
+        11,
+        20.275,
+        21.076,
+        1277,
+        "because it's short,"
+      ],
+      [
+        11,
+        21.231,
+        21.989,
+        1277,
+        "and so am I."
+      ],
+      [
+        12,
+        22.221,
+        22.841,
+        749,
+        "We made boots"
+      ],
+      [
+        12,
+        22.841,
+        23.547,
+        749,
+        "for giants"
+      ],
+      [
+        12,
+        23.632,
+        24.459,
+        749,
+        "and lived in one."
+      ],
+      [
+        12,
+        24.68,
+        24.7,
+        749,
+        "Every night,"
+      ],
+      [
+        13,
+        24.7,
+        25.206,
+        1008,
+        "Every night,"
+      ],
+      [
+        13,
+        25.369,
+        26.049,
+        1008,
+        "Dad oiled"
+      ],
+      [
+        13,
+        26.049,
+        26.927,
+        1008,
+        "that one glove."
+      ],
+      [
+        14,
+        27.096,
+        28.035,
+        1382,
+        "It had no pair."
+      ],
+      [
+        14,
+        28.264,
+        28.3,
+        1382,
+        "Then he stared"
+      ],
+      [
+        15,
+        28.3,
+        28.857,
+        749,
+        "Then he stared"
+      ],
+      [
+        15,
+        28.857,
+        29.425,
+        749,
+        "at the mountain"
+      ],
+      [
+        15,
+        29.425,
+        30.261,
+        749,
+        "behind the castle."
+      ],
+      [
+        16,
+        30.512,
+        30.908,
+        1008,
+        "I grew up"
+      ],
+      [
+        16,
+        30.908,
+        31.674,
+        1008,
+        "on stories about"
+      ],
+      [
+        16,
+        31.674,
+        32.181,
+        1008,
+        "the queen"
+      ],
+      [
+        16,
+        32.181,
+        32.3,
+        1008,
+        "and her giant,"
+      ],
+      [
+        17,
+        32.3,
+        32.965,
+        864,
+        "and her giant,"
+      ],
+      [
+        17,
+        33.085,
+        33.869,
+        864,
+        "Old Tor."
+      ],
+      [
+        18,
+        34.081,
+        34.606,
+        1008,
+        "He started out"
+      ],
+      [
+        18,
+        34.606,
+        36.001,
+        1008,
+        "goat-sized, like me."
+      ],
+      [
+        18,
+        36.156,
+        36.2,
+        1008,
+        "I wanted to be"
+      ],
+      [
+        19,
+        36.2,
+        36.647,
+        749,
+        "I wanted to be"
+      ],
+      [
+        19,
+        36.647,
+        37.491,
+        749,
+        "just like her,"
+      ],
+      [
+        19,
+        37.619,
+        38.239,
+        749,
+        "with a giant"
+      ],
+      [
+        19,
+        38.239,
+        38.868,
+        749,
+        "that tall."
+      ],
+      [
+        19,
+        39.063,
+        39.1,
+        749,
+        "Dad never made"
+      ],
+      [
+        20,
+        39.1,
+        39.794,
+        1277,
+        "Dad never made"
+      ],
+      [
+        20,
+        39.794,
+        40.518,
+        1277,
+        "boots for him."
+      ],
+      [
+        21,
+        40.738,
+        41.427,
+        749,
+        "In this kingdom,"
+      ],
+      [
+        21,
+        41.607,
+        42.011,
+        749,
+        "the day you"
+      ],
+      [
+        21,
+        42.011,
+        42.691,
+        749,
+        "turn twelve"
+      ],
+      [
+        21,
+        42.691,
+        42.933,
+        864,
+        "decides everything."
+      ],
+      [
+        22,
+        42.933,
+        43.716,
+        1382,
+        "decides everything."
+      ],
+      [
+        22,
+        43.899,
+        44.233,
+        1382,
+        "You knock"
+      ],
+      [
+        23,
+        44.233,
+        44.269,
+        864,
+        "You knock"
+      ],
+      [
+        23,
+        44.269,
+        44.889,
+        864,
+        "on the ground,"
+      ],
+      [
+        23,
+        45.009,
+        45.629,
+        864,
+        "and a giant"
+      ],
+      [
+        23,
+        45.629,
+        46.232,
+        864,
+        "stands up."
+      ],
+      [
+        24,
+        46.421,
+        47.179,
+        1008,
+        "Get a tall one,"
+      ],
+      [
+        24,
+        47.359,
+        48.246,
+        1008,
+        "you guard the queen."
+      ],
+      [
+        24,
+        48.376,
+        48.433,
+        1008,
+        "Get a short one,"
+      ],
+      [
+        25,
+        48.433,
+        49.117,
+        864,
+        "Get a short one,"
+      ],
+      [
+        25,
+        49.297,
+        50.485,
+        864,
+        "you reach high shelves."
+      ],
+      [
+        26,
+        50.725,
+        51.31,
+        1133,
+        "That year,"
+      ],
+      [
+        26,
+        51.473,
+        52.024,
+        1133,
+        "nine of us"
+      ],
+      [
+        26,
+        52.024,
+        52.782,
+        1133,
+        "turned twelve."
+      ],
+      [
+        27,
+        52.982,
+        53.499,
+        864,
+        "Nell got"
+      ],
+      [
+        27,
+        53.499,
+        54.351,
+        864,
+        "a moss giant."
+      ],
+      [
+        27,
+        54.486,
+        54.533,
+        864,
+        "She's the only kid"
+      ],
+      [
+        28,
+        54.533,
+        55.261,
+        1133,
+        "She's the only kid"
+      ],
+      [
+        28,
+        55.261,
+        55.949,
+        1133,
+        "who ever waits"
+      ],
+      [
+        28,
+        55.949,
+        56.371,
+        1133,
+        "for me."
+      ],
+      [
+        29,
+        56.527,
+        57.7,
+        1450,
+        "Otto, my best friend,"
+      ],
+      [
+        30,
+        57.7,
+        57.716,
+        1450,
+        "Otto, my best friend,"
+      ],
+      [
+        30,
+        57.844,
+        58.472,
+        1450,
+        "got a snowy"
+      ],
+      [
+        30,
+        58.472,
+        59.342,
+        1450,
+        "stone giant."
+      ],
+      [
+        31,
+        59.533,
+        60.1,
+        864,
+        "Eight knocks,"
+      ],
+      [
+        32,
+        60.1,
+        60.214,
+        864,
+        "Eight knocks,"
+      ],
+      [
+        32,
+        60.368,
+        60.667,
+        864,
+        "eight giants."
+      ],
+      [
+        33,
+        60.667,
+        61.143,
+        864,
+        "eight giants."
+      ],
+      [
+        33,
+        61.386,
+        61.433,
+        864,
+        "Then came mine."
+      ],
+      [
+        34,
+        61.433,
+        62.488,
+        864,
+        "Then came mine."
+      ],
+      [
+        34,
+        62.679,
+        62.7,
+        864,
+        "The ground cracked"
+      ],
+      [
+        35,
+        62.7,
+        63.539,
+        653,
+        "The ground cracked"
+      ],
+      [
+        35,
+        63.539,
+        64.211,
+        1382,
+        "right under me."
+      ],
+      [
+        36,
+        64.35,
+        65.512,
+        1277,
+        "Five stone fingers"
+      ],
+      [
+        36,
+        65.512,
+        66.045,
+        749,
+        "came up,"
+      ],
+      [
+        36,
+        66.045,
+        67.062,
+        749,
+        "tall as trees."
+      ],
+      [
+        37,
+        67.267,
+        68.61,
+        653,
+        "Then nothing else did."
+      ],
+      [
+        38,
+        68.804,
+        69.596,
+        1133,
+        "Nobody clapped."
+      ],
+      [
+        39,
+        69.745,
+        70.684,
+        1277,
+        "The hand waved,"
+      ],
+      [
+        39,
+        70.83,
+        71.708,
+        1277,
+        "and that was worse."
+      ],
+      [
+        40,
+        71.906,
+        72.491,
+        864,
+        "My dream"
+      ],
+      [
+        40,
+        72.491,
+        73.154,
+        864,
+        "of a giant"
+      ],
+      [
+        40,
+        73.154,
+        73.86,
+        864,
+        "like Tor."
+      ],
+      [
+        41,
+        74.037,
+        74.476,
+        1133,
+        "It ended"
+      ],
+      [
+        41,
+        74.476,
+        75.165,
+        1133,
+        "at the wrist."
+      ],
+      [
+        42,
+        75.375,
+        75.883,
+        1008,
+        "That night,"
+      ],
+      [
+        42,
+        76.055,
+        76.467,
+        1008,
+        "I sat alone"
+      ],
+      [
+        43,
+        76.467,
+        76.76,
+        1008,
+        "I sat alone"
+      ],
+      [
+        43,
+        76.76,
+        77.355,
+        1008,
+        "in our boot."
+      ],
+      [
+        43,
+        77.527,
+        77.6,
+        1008,
+        "I cried until"
+      ],
+      [
+        44,
+        77.6,
+        78.284,
+        1277,
+        "I cried until"
+      ],
+      [
+        44,
+        78.284,
+        79.188,
+        1277,
+        "the candle went out."
+      ],
+      [
+        45,
+        79.388,
+        80.72,
+        1133,
+        "Then, something knocked."
+      ],
+      [
+        45,
+        80.883,
+        80.9,
+        1277,
+        "The hand, alone,"
+      ],
+      [
+        46,
+        80.9,
+        82.191,
+        1277,
+        "The hand, alone,"
+      ],
+      [
+        46,
+        82.346,
+        82.931,
+        1277,
+        "shivering on"
+      ],
+      [
+        46,
+        82.931,
+        83.826,
+        1277,
+        "our snowy roof."
+      ],
+      [
+        47,
+        84.042,
+        84.575,
+        1133,
+        "It had walked"
+      ],
+      [
+        47,
+        84.575,
+        85.1,
+        1133,
+        "all night"
+      ],
+      [
+        47,
+        85.1,
+        85.815,
+        1133,
+        "to find me."
+      ],
+      [
+        48,
+        85.967,
+        86.843,
+        1008,
+        "It curled around me"
+      ],
+      [
+        48,
+        86.843,
+        87.325,
+        1008,
+        "like I was"
+      ],
+      [
+        48,
+        87.325,
+        88.014,
+        1008,
+        "its giant."
+      ],
+      [
+        49,
+        88.202,
+        89.313,
+        1133,
+        "I patted one finger,"
+      ],
+      [
+        50,
+        89.485,
+        90.027,
+        1382,
+        "and he patted"
+      ],
+      [
+        50,
+        90.027,
+        90.544,
+        1382,
+        "me back,"
+      ],
+      [
+        50,
+        90.68,
+        91.463,
+        1382,
+        "into the snow."
+      ],
+      [
+        51,
+        91.67,
+        92.746,
+        1133,
+        "I named him Lefty."
+      ],
+      [
+        51,
+        92.95,
+        92.967,
+        1133,
+        "At sunrise,"
+      ],
+      [
+        52,
+        92.967,
+        93.673,
+        864,
+        "At sunrise,"
+      ],
+      [
+        52,
+        93.819,
+        94.284,
+        864,
+        "I showed him"
+      ],
+      [
+        52,
+        94.284,
+        95.274,
+        864,
+        "to Nell and Otto."
+      ],
+      [
+        53,
+        95.482,
+        96.98,
+        1277,
+        "Whoa, he waves!"
+      ],
+      [
+        54,
+        97.181,
+        97.774,
+        1133,
+        "Hey, Pim,"
+      ],
+      [
+        54,
+        97.774,
+        98.326,
+        1133,
+        "cheer up."
+      ],
+      [
+        54,
+        98.515,
+        99.267,
+        1133,
+        "Your hand looks tough."
+      ],
+      [
+        55,
+        99.267,
+        99.513,
+        1133,
+        "Your hand looks tough."
+      ],
+      [
+        55,
+        99.662,
+        99.989,
+        1133,
+        "Think about"
+      ],
+      [
+        55,
+        99.989,
+        100.98,
+        1133,
+        "the queen's giant."
+      ],
+      [
+        56,
+        101.167,
+        102.132,
+        1008,
+        "He was goat-sized,"
+      ],
+      [
+        56,
+        102.132,
+        102.89,
+        1008,
+        "and now eagles"
+      ],
+      [
+        56,
+        102.89,
+        103.51,
+        1008,
+        "nest on him."
+      ],
+      [
+        57,
+        103.792,
+        104.757,
+        1382,
+        "Otto was taller,"
+      ],
+      [
+        57,
+        104.86,
+        105.351,
+        1382,
+        "braver."
+      ],
+      [
+        58,
+        105.568,
+        106.326,
+        1277,
+        "When I got stuck,"
+      ],
+      [
+        58,
+        106.463,
+        107.264,
+        1277,
+        "he pulled me out."
+      ],
+      [
+        59,
+        107.473,
+        108.291,
+        1133,
+        "I'm right behind you."
+      ],
+      [
+        60,
+        108.621,
+        109.172,
+        1382,
+        "Every week,"
+      ],
+      [
+        60,
+        109.172,
+        109.775,
+        1382,
+        "he brought Nell"
+      ],
+      [
+        60,
+        109.775,
+        110.533,
+        1382,
+        "and me a pie,"
+      ],
+      [
+        60,
+        110.659,
+        110.733,
+        1382,
+        "but this time,"
+      ],
+      [
+        61,
+        110.733,
+        111.348,
+        1382,
+        "but this time,"
+      ],
+      [
+        61,
+        111.537,
+        112.458,
+        1382,
+        "Lefty patted it."
+      ],
+      [
+        62,
+        112.699,
+        113.422,
+        1008,
+        "At fourteen,"
+      ],
+      [
+        62,
+        113.611,
+        114.618,
+        1008,
+        "Lefty started pointing"
+      ],
+      [
+        62,
+        114.618,
+        115.393,
+        1008,
+        "at one mountain."
+      ],
+      [
+        63,
+        115.556,
+        116.563,
+        1277,
+        "We climbed it together."
+      ],
+      [
+        64,
+        116.71,
+        117.528,
+        1133,
+        "It was snoring,"
+      ],
+      [
+        64,
+        117.639,
+        118.311,
+        1133,
+        "so we left."
+      ],
+      [
+        65,
+        118.536,
+        119.251,
+        749,
+        "At fifteen,"
+      ],
+      [
+        65,
+        119.422,
+        120.481,
+        749,
+        "Nell, Otto, and I"
+      ],
+      [
+        65,
+        120.481,
+        120.747,
+        749,
+        "went to"
+      ],
+      [
+        65,
+        120.747,
+        121.133,
+        749,
+        "the Giants' Parade"
+      ],
+      [
+        66,
+        121.133,
+        121.599,
+        1133,
+        "the Giants' Parade"
+      ],
+      [
+        66,
+        121.599,
+        122.22,
+        1133,
+        "at the harbor."
+      ],
+      [
+        67,
+        122.4,
+        122.892,
+        1277,
+        "That night,"
+      ],
+      [
+        67,
+        123.072,
+        123.434,
+        1277,
+        "I was going"
+      ],
+      [
+        67,
+        123.434,
+        124.217,
+        1277,
+        "to ask the queen"
+      ],
+      [
+        67,
+        124.217,
+        124.871,
+        1277,
+        "for a job."
+      ],
+      [
+        68,
+        125.067,
+        126.045,
+        1382,
+        "I practiced bowing"
+      ],
+      [
+        68,
+        126.045,
+        126.614,
+        1382,
+        "to Lefty."
+      ],
+      [
+        68,
+        126.725,
+        127.75,
+        1382,
+        "He patted me flat."
+      ],
+      [
+        69,
+        127.924,
+        129.026,
+        1133,
+        "Then, halfway through"
+      ],
+      [
+        69,
+        129.026,
+        129.594,
+        1133,
+        "the drums,"
+      ],
+      [
+        69,
+        129.731,
+        130.678,
+        1133,
+        "the sea stood up."
+      ],
+      [
+        69,
+        130.884,
+        131.461,
+        1133,
+        "A giant"
+      ],
+      [
+        69,
+        131.461,
+        132.4,
+        1133,
+        "made of shipwrecks."
+      ],
+      [
+        70,
+        132.575,
+        133.212,
+        653,
+        "He scooped up"
+      ],
+      [
+        70,
+        133.212,
+        134.219,
+        653,
+        "everyone nearby."
+      ],
+      [
+        71,
+        134.443,
+        134.796,
+        864,
+        "One of them"
+      ],
+      [
+        71,
+        134.796,
+        135.321,
+        864,
+        "was Nell,"
+      ],
+      [
+        71,
+        135.459,
+        136.044,
+        864,
+        "and he climbed"
+      ],
+      [
+        71,
+        136.044,
+        136.862,
+        864,
+        "up Mount Hobb."
+      ],
+      [
+        72,
+        137.1,
+        138.254,
+        1133,
+        "Otto grabbed my sleeve."
+      ],
+      [
+        72,
+        138.4,
+        138.917,
+        1133,
+        "Come on,"
+      ],
+      [
+        72,
+        138.985,
+        139.304,
+        1133,
+        "we have to"
+      ],
+      [
+        72,
+        139.304,
+        139.872,
+        1133,
+        "get Nell."
+      ],
+      [
+        73,
+        140.091,
+        140.694,
+        1277,
+        "We ran."
+      ],
+      [
+        73,
+        140.9,
+        141.855,
+        1277,
+        "Lefty galloped."
+      ],
+      [
+        73,
+        141.855,
+        141.933,
+        1277,
+        "At the top,"
+      ],
+      [
+        74,
+        141.933,
+        142.45,
+        864,
+        "At the top,"
+      ],
+      [
+        74,
+        142.63,
+        143.189,
+        864,
+        "the queen and"
+      ],
+      [
+        74,
+        143.189,
+        143.783,
+        864,
+        "Old Tor"
+      ],
+      [
+        74,
+        143.783,
+        144.627,
+        864,
+        "were wrestling him."
+      ],
+      [
+        75,
+        144.84,
+        145.977,
+        1133,
+        "Nell, hold on!"
+      ],
+      [
+        76,
+        146.234,
+        147.087,
+        1133,
+        "Over the cliff edge,"
+      ],
+      [
+        76,
+        147.258,
+        147.964,
+        1133,
+        "everyone hung"
+      ],
+      [
+        76,
+        147.964,
+        148.653,
+        1133,
+        "in a fishing net"
+      ],
+      [
+        76,
+        148.653,
+        149.367,
+        1133,
+        "from his finger."
+      ],
+      [
+        77,
+        149.541,
+        149.954,
+        864,
+        "He was going"
+      ],
+      [
+        77,
+        149.954,
+        150.574,
+        864,
+        "to let go,"
+      ],
+      [
+        77,
+        150.755,
+        151.375,
+        864,
+        "unless he got"
+      ],
+      [
+        77,
+        151.375,
+        152.081,
+        864,
+        "what he wanted."
+      ],
+      [
+        78,
+        152.233,
+        152.938,
+        653,
+        "While Old Tor"
+      ],
+      [
+        78,
+        152.938,
+        153.653,
+        653,
+        "kept him busy,"
+      ],
+      [
+        78,
+        153.825,
+        154.487,
+        653,
+        "I climbed out"
+      ],
+      [
+        78,
+        154.487,
+        155.564,
+        653,
+        "along Lefty's finger."
+      ],
+      [
+        79,
+        155.719,
+        156.21,
+        1382,
+        "I reached"
+      ],
+      [
+        79,
+        156.21,
+        156.718,
+        1382,
+        "for the net."
+      ],
+      [
+        79,
+        156.855,
+        156.9,
+        1382,
+        "Then, I felt"
+      ],
+      [
+        80,
+        156.9,
+        157.656,
+        1277,
+        "Then, I felt"
+      ],
+      [
+        80,
+        157.656,
+        158.56,
+        1277,
+        "a rope go tight,"
+      ],
+      [
+        80,
+        158.697,
+        159.17,
+        1277,
+        "and Lefty"
+      ],
+      [
+        80,
+        159.17,
+        160.118,
+        1277,
+        "slid backwards."
+      ],
+      [
+        80,
+        160.258,
+        160.3,
+        1277,
+        "Somebody had tied him."
+      ],
+      [
+        81,
+        160.3,
+        161.386,
+        1382,
+        "Somebody had tied him."
+      ],
+      [
+        81,
+        161.557,
+        162.495,
+        1382,
+        "I knew that knot."
+      ],
+      [
+        82,
+        162.668,
+        163.323,
+        1450,
+        "I looked back."
+      ],
+      [
+        82,
+        163.491,
+        163.533,
+        1450,
+        "My best friend"
+      ],
+      [
+        83,
+        163.533,
+        164.231,
+        1008,
+        "My best friend"
+      ],
+      [
+        83,
+        164.231,
+        164.954,
+        1008,
+        "held the rope,"
+      ],
+      [
+        83,
+        164.954,
+        166.133,
+        1008,
+        "smiling at the queen."
+      ],
+      [
+        84,
+        166.31,
+        166.714,
+        1277,
+        "And under"
+      ],
+      [
+        84,
+        166.714,
+        167.283,
+        1277,
+        "all of us,"
+      ],
+      [
+        84,
+        167.428,
+        168.513,
+        1277,
+        "the mountain sat up,"
+      ],
+      [
+        84,
+        168.659,
+        169.7,
+        1277,
+        "missing a hand."
+      ]
+    ]
+  },
+  "master_verification": {
+    "notext": {
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "fps": "30/1",
+      "picture_frames": 5121,
+      "duration_s": 170.7,
+      "bytes": 24930578,
+      "exact_frame_zero_png": true,
+      "integrated_lufs": -14.06,
+      "true_peak_dbtp": -2.12,
+      "voice_samples": [
+        {
+          "time_s": 0.1,
+          "lag_ms": 0.0,
+          "correlation": 0.9991
+        },
+        {
+          "time_s": 11.356,
+          "lag_ms": 0.0,
+          "correlation": 0.9979
+        },
+        {
+          "time_s": 22.212,
+          "lag_ms": 0.0,
+          "correlation": 0.9985
+        },
+        {
+          "time_s": 34.268,
+          "lag_ms": 0.0,
+          "correlation": 0.9989
+        },
+        {
+          "time_s": 44.924,
+          "lag_ms": 0.0,
+          "correlation": 0.9861
+        },
+        {
+          "time_s": 56.58,
+          "lag_ms": 0.0,
+          "correlation": 0.9978
+        },
+        {
+          "time_s": 67.836,
+          "lag_ms": 0.0,
+          "correlation": 0.999
+        },
+        {
+          "time_s": 78.492,
+          "lag_ms": 0.0,
+          "correlation": 0.997
+        },
+        {
+          "time_s": 89.748,
+          "lag_ms": 0.0,
+          "correlation": 0.9891
+        },
+        {
+          "time_s": 101.804,
+          "lag_ms": 0.0,
+          "correlation": 0.9968
+        },
+        {
+          "time_s": 112.66,
+          "lag_ms": 0.0,
+          "correlation": 0.9935
+        },
+        {
+          "time_s": 123.916,
+          "lag_ms": 0.0,
+          "correlation": 0.996
+        },
+        {
+          "time_s": 135.572,
+          "lag_ms": 0.0,
+          "correlation": 0.9872
+        },
+        {
+          "time_s": 146.228,
+          "lag_ms": 0.0,
+          "correlation": 0.998
+        },
+        {
+          "time_s": 157.484,
+          "lag_ms": 0.0,
+          "correlation": 0.9963
+        },
+        {
+          "time_s": 168.74,
+          "lag_ms": 0.0,
+          "correlation": 0.9966
+        }
+      ],
+      "issues": []
+    },
+    "clean": {
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "fps": "30/1",
+      "picture_frames": 5121,
+      "duration_s": 170.7,
+      "bytes": 24922596,
+      "exact_frame_zero_png": true,
+      "integrated_lufs": -14.06,
+      "true_peak_dbtp": -2.12,
+      "voice_samples": [
+        {
+          "time_s": 0.1,
+          "lag_ms": 0.0,
+          "correlation": 0.9991
+        },
+        {
+          "time_s": 11.356,
+          "lag_ms": 0.0,
+          "correlation": 0.9979
+        },
+        {
+          "time_s": 22.212,
+          "lag_ms": 0.0,
+          "correlation": 0.9985
+        },
+        {
+          "time_s": 34.268,
+          "lag_ms": 0.0,
+          "correlation": 0.9989
+        },
+        {
+          "time_s": 44.924,
+          "lag_ms": 0.0,
+          "correlation": 0.9861
+        },
+        {
+          "time_s": 56.58,
+          "lag_ms": 0.0,
+          "correlation": 0.9978
+        },
+        {
+          "time_s": 67.836,
+          "lag_ms": 0.0,
+          "correlation": 0.999
+        },
+        {
+          "time_s": 78.492,
+          "lag_ms": 0.0,
+          "correlation": 0.997
+        },
+        {
+          "time_s": 89.748,
+          "lag_ms": 0.0,
+          "correlation": 0.9891
+        },
+        {
+          "time_s": 101.804,
+          "lag_ms": 0.0,
+          "correlation": 0.9968
+        },
+        {
+          "time_s": 112.66,
+          "lag_ms": 0.0,
+          "correlation": 0.9935
+        },
+        {
+          "time_s": 123.916,
+          "lag_ms": 0.0,
+          "correlation": 0.996
+        },
+        {
+          "time_s": 135.572,
+          "lag_ms": 0.0,
+          "correlation": 0.9872
+        },
+        {
+          "time_s": 146.228,
+          "lag_ms": 0.0,
+          "correlation": 0.998
+        },
+        {
+          "time_s": 157.484,
+          "lag_ms": 0.0,
+          "correlation": 0.9963
+        },
+        {
+          "time_s": 168.74,
+          "lag_ms": 0.0,
+          "correlation": 0.9966
+        }
+      ],
+      "issues": []
+    }
+  },
+  "sha256": {
+    "clean.mp4": "0b9c9c37909ea1495b77497fa0a6436d69ac2af7afb7b014f4fc7386f2b0097f",
+    "notext.mp4": "4a492baa3b2946d060d17c217be28589744b4ab197aa1c46cd23c6afd48c94ba",
+    "cover.png": "a970a0b26136074cd177e4fee57dae1044a2cd8647094153a0f75c5b788faef9"
+  },
+  "picture_verification": {
+    "setups": 84,
+    "average_shot_seconds": 2.02,
+    "day_shot_mean_luma": 122.05,
+    "all_shot_luma": [
+      {
+        "shot": 1,
+        "name": "hook",
+        "luma": 124.72
+      },
+      {
+        "shot": 2,
+        "name": "count",
+        "luma": 125.77
+      },
+      {
+        "shot": 3,
+        "name": "deadpan",
+        "luma": 126.92
+      },
+      {
+        "shot": 4,
+        "name": "rewind",
+        "luma": 124.44
+      },
+      {
+        "shot": 5,
+        "name": "footprint",
+        "luma": 117.54
+      },
+      {
+        "shot": 6,
+        "name": "descend",
+        "luma": 117.16
+      },
+      {
+        "shot": 7,
+        "name": "cuff",
+        "luma": 117.14
+      },
+      {
+        "shot": 8,
+        "name": "lift",
+        "luma": 118.13
+      },
+      {
+        "shot": 9,
+        "name": "cradle",
+        "luma": 116.17
+      },
+      {
+        "shot": 10,
+        "name": "thumb",
+        "luma": 113.54
+      },
+      {
+        "shot": 11,
+        "name": "measure",
+        "luma": 113.47
+      },
+      {
+        "shot": 12,
+        "name": "home",
+        "luma": 122.1
+      },
+      {
+        "shot": 13,
+        "name": "polish",
+        "luma": 112.88
+      },
+      {
+        "shot": 14,
+        "name": "empty",
+        "luma": 103.62
+      },
+      {
+        "shot": 15,
+        "name": "window",
+        "luma": 118.43
+      },
+      {
+        "shot": 16,
+        "name": "royalwide",
+        "luma": 122.58
+      },
+      {
+        "shot": 17,
+        "name": "crown",
+        "luma": 123.75
+      },
+      {
+        "shot": 18,
+        "name": "goat",
+        "luma": 124.39
+      },
+      {
+        "shot": 19,
+        "name": "march",
+        "luma": 123.11
+      },
+      {
+        "shot": 20,
+        "name": "cobbler",
+        "luma": 122.11
+      },
+      {
+        "shot": 21,
+        "name": "festival",
+        "luma": 127.1
+      },
+      {
+        "shot": 22,
+        "name": "firstknock",
+        "luma": 126.8
+      },
+      {
+        "shot": 23,
+        "name": "firstgiant",
+        "luma": 126.76
+      },
+      {
+        "shot": 24,
+        "name": "guard",
+        "luma": 123.96
+      },
+      {
+        "shot": 25,
+        "name": "shelf",
+        "luma": 122.34
+      },
+      {
+        "shot": 26,
+        "name": "nine",
+        "luma": 127.13
+      },
+      {
+        "shot": 27,
+        "name": "birds",
+        "luma": 127.17
+      },
+      {
+        "shot": 28,
+        "name": "wait",
+        "luma": 126.6
+      },
+      {
+        "shot": 29,
+        "name": "otto",
+        "luma": 125.42
+      },
+      {
+        "shot": 30,
+        "name": "snowy",
+        "luma": 125.98
+      },
+      {
+        "shot": 31,
+        "name": "whipone",
+        "luma": 126.37
+      },
+      {
+        "shot": 32,
+        "name": "whiptwo",
+        "luma": 126.08
+      },
+      {
+        "shot": 33,
+        "name": "whipthree",
+        "luma": 126.96
+      },
+      {
+        "shot": 34,
+        "name": "mine",
+        "luma": 126.64
+      },
+      {
+        "shot": 35,
+        "name": "crack",
+        "luma": 126.6
+      },
+      {
+        "shot": 36,
+        "name": "erupt",
+        "luma": 126.97
+      },
+      {
+        "shot": 37,
+        "name": "nobody",
+        "luma": 125.68
+      },
+      {
+        "shot": 38,
+        "name": "hush",
+        "luma": 126.42
+      },
+      {
+        "shot": 39,
+        "name": "wave",
+        "luma": 126.68
+      },
+      {
+        "shot": 40,
+        "name": "dream",
+        "luma": 126.49
+      },
+      {
+        "shot": 41,
+        "name": "wrist",
+        "luma": 126.81
+      },
+      {
+        "shot": 42,
+        "name": "nightboot",
+        "luma": 99.86
+      },
+      {
+        "shot": 43,
+        "name": "alone",
+        "luma": 95.16
+      },
+      {
+        "shot": 44,
+        "name": "candle",
+        "luma": 89.43
+      },
+      {
+        "shot": 45,
+        "name": "ceiling",
+        "luma": 74.13
+      },
+      {
+        "shot": 46,
+        "name": "hatch",
+        "luma": 98.73
+      },
+      {
+        "shot": 47,
+        "name": "tracks",
+        "luma": 99.73
+      },
+      {
+        "shot": 48,
+        "name": "shelter",
+        "luma": 98.73
+      },
+      {
+        "shot": 49,
+        "name": "touch",
+        "luma": 97.77
+      },
+      {
+        "shot": 50,
+        "name": "snowpat",
+        "luma": 98.36
+      },
+      {
+        "shot": 51,
+        "name": "name",
+        "luma": 98.06
+      },
+      {
+        "shot": 52,
+        "name": "sunrise",
+        "luma": 122.88
+      },
+      {
+        "shot": 53,
+        "name": "greet",
+        "luma": 122.27
+      },
+      {
+        "shot": 54,
+        "name": "comfort",
+        "luma": 122.97
+      },
+      {
+        "shot": 55,
+        "name": "point",
+        "luma": 123.02
+      },
+      {
+        "shot": 56,
+        "name": "eagle",
+        "luma": 123.76
+      },
+      {
+        "shot": 57,
+        "name": "leap",
+        "luma": 123.16
+      },
+      {
+        "shot": 58,
+        "name": "haul",
+        "luma": 123.36
+      },
+      {
+        "shot": 59,
+        "name": "wink",
+        "luma": 122.94
+      },
+      {
+        "shot": 60,
+        "name": "pie",
+        "luma": 122.17
+      },
+      {
+        "shot": 61,
+        "name": "splat",
+        "luma": 122.15
+      },
+      {
+        "shot": 62,
+        "name": "mountain",
+        "luma": 122.51
+      },
+      {
+        "shot": 63,
+        "name": "hike",
+        "luma": 121.71
+      },
+      {
+        "shot": 64,
+        "name": "snore",
+        "luma": 121.26
+      },
+      {
+        "shot": 65,
+        "name": "parade",
+        "luma": 115.32
+      },
+      {
+        "shot": 66,
+        "name": "drums",
+        "luma": 113.8
+      },
+      {
+        "shot": 67,
+        "name": "rehearse",
+        "luma": 113.5
+      },
+      {
+        "shot": 68,
+        "name": "bow",
+        "luma": 113.87
+      },
+      {
+        "shot": 69,
+        "name": "sea",
+        "luma": 116.05
+      },
+      {
+        "shot": 70,
+        "name": "scoop",
+        "luma": 115.36
+      },
+      {
+        "shot": 71,
+        "name": "captive",
+        "luma": 117.78
+      },
+      {
+        "shot": 72,
+        "name": "sleeve",
+        "luma": 122.45
+      },
+      {
+        "shot": 73,
+        "name": "ride",
+        "luma": 123.15
+      },
+      {
+        "shot": 74,
+        "name": "grapple",
+        "luma": 118.13
+      },
+      {
+        "shot": 75,
+        "name": "call",
+        "luma": 118.42
+      },
+      {
+        "shot": 76,
+        "name": "hang",
+        "luma": 115.95
+      },
+      {
+        "shot": 77,
+        "name": "bargain",
+        "luma": 117.63
+      },
+      {
+        "shot": 78,
+        "name": "crossing",
+        "luma": 116.93
+      },
+      {
+        "shot": 79,
+        "name": "reach",
+        "luma": 115.13
+      },
+      {
+        "shot": 80,
+        "name": "taut",
+        "luma": 118.29
+      },
+      {
+        "shot": 81,
+        "name": "knot",
+        "luma": 118.38
+      },
+      {
+        "shot": 82,
+        "name": "turn",
+        "luma": 116.64
+      },
+      {
+        "shot": 83,
+        "name": "betray",
+        "luma": 118.4
+      },
+      {
+        "shot": 84,
+        "name": "hobb",
+        "luma": 123.17
+      }
+    ],
+    "near_black_or_missing_texture": [],
+    "unexpected_freezes": [],
+    "end_hold_mean_pixel_delta": 0.005,
+    "title_band": "Opening 9–20 percent reserved for the title",
+    "caption_phrases": 199,
+    "aligned_words": 577,
+    "narration_alignment": [
+      {
+        "time_s": 0.1,
+        "lag_ms": 0.0,
+        "correlation": 0.9991
+      },
+      {
+        "time_s": 11.356,
+        "lag_ms": 0.0,
+        "correlation": 0.9979
+      },
+      {
+        "time_s": 22.212,
+        "lag_ms": 0.0,
+        "correlation": 0.9985
+      },
+      {
+        "time_s": 34.268,
+        "lag_ms": 0.0,
+        "correlation": 0.9989
+      },
+      {
+        "time_s": 44.924,
+        "lag_ms": 0.0,
+        "correlation": 0.9861
+      },
+      {
+        "time_s": 56.58,
+        "lag_ms": 0.0,
+        "correlation": 0.9978
+      },
+      {
+        "time_s": 67.836,
+        "lag_ms": 0.0,
+        "correlation": 0.999
+      },
+      {
+        "time_s": 78.492,
+        "lag_ms": 0.0,
+        "correlation": 0.997
+      },
+      {
+        "time_s": 89.748,
+        "lag_ms": 0.0,
+        "correlation": 0.9891
+      },
+      {
+        "time_s": 101.804,
+        "lag_ms": 0.0,
+        "correlation": 0.9968
+      },
+      {
+        "time_s": 112.66,
+        "lag_ms": 0.0,
+        "correlation": 0.9935
+      },
+      {
+        "time_s": 123.916,
+        "lag_ms": 0.0,
+        "correlation": 0.996
+      },
+      {
+        "time_s": 135.572,
+        "lag_ms": 0.0,
+        "correlation": 0.9872
+      },
+      {
+        "time_s": 146.228,
+        "lag_ms": 0.0,
+        "correlation": 0.998
+      },
+      {
+        "time_s": 157.484,
+        "lag_ms": 0.0,
+        "correlation": 0.9963
+      },
+      {
+        "time_s": 168.74,
+        "lag_ms": 0.0,
+        "correlation": 0.9966
+      }
+    ],
+    "approved_clip_checks": [
+      {
+        "clip": "hook",
+        "frame": 0,
+        "mean_rgb_error": 1.009
+      },
+      {
+        "clip": "hook",
+        "frame": 1,
+        "mean_rgb_error": 1.164
+      },
+      {
+        "clip": "hook",
+        "frame": 43,
+        "mean_rgb_error": 1.627
+      },
+      {
+        "clip": "hook",
+        "frame": 85,
+        "mean_rgb_error": 1.785
+      },
+      {
+        "clip": "hook",
+        "frame": 86,
+        "mean_rgb_error": 1.842
+      },
+      {
+        "clip": "sea",
+        "frame": 3837,
+        "mean_rgb_error": 1.186
+      },
+      {
+        "clip": "sea",
+        "frame": 3838,
+        "mean_rgb_error": 1.331
+      },
+      {
+        "clip": "sea",
+        "frame": 3904,
+        "mean_rgb_error": 1.683
+      },
+      {
+        "clip": "sea",
+        "frame": 3970,
+        "mean_rgb_error": 1.789
+      },
+      {
+        "clip": "sea",
+        "frame": 3971,
+        "mean_rgb_error": 1.792
+      },
+      {
+        "clip": "hobb",
+        "frame": 4989,
+        "mean_rgb_error": 1.239
+      },
+      {
+        "clip": "hobb",
+        "frame": 4990,
+        "mean_rgb_error": 1.341
+      },
+      {
+        "clip": "hobb",
+        "frame": 5040,
+        "mean_rgb_error": 1.969
+      },
+      {
+        "clip": "hobb",
+        "frame": 5089,
+        "mean_rgb_error": 2.27
+      },
+      {
+        "clip": "hobb",
+        "frame": 5090,
+        "mean_rgb_error": 2.107
+      },
+      {
+        "clip": "hold",
+        "frame": 5091,
+        "mean_rgb_error": 2.104
+      },
+      {
+        "clip": "hold",
+        "frame": 5105,
+        "mean_rgb_error": 2.062
+      },
+      {
+        "clip": "hold",
+        "frame": 5120,
+        "mean_rgb_error": 2.058
+      }
+    ]
+  }
+}
