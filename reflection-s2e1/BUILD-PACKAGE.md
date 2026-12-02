@@ -27,15 +27,25 @@
 | **The king** | Season 1 `KING` | Red robe (150,22,34), beard, `face_bold`, plus a gold crown and a long STAFF. Cold and smug. |
 | **Mom (new, authorised by Claude)** | Built with the Season 1 `person()` | `person('mom', shirt=(70,140,110) green dress, pants=(60,70,60), hair='hero_low_bun', face='face_sweet', skin=(238,196,156), beard=None)`, adult scale 1.0, with a warm cream apron. While fading, her fingertips are see-through glass (7 solid fingers, 3 faded); after the rescue her hands are solid. |
 | **Mom's reflection** | Like `TWIN` | Water-blue version of Mom, the same glassy look. |
-| **The 5 trapped reflections** | Season 1 water crowd (`wtw0`..`wtw4`) | Five different hairs and faces, water blues. Each wears a big gold-framed NAME BADGE on its chest (names below). |
+| **The 5 trapped reflections** | Season 1 water crowd (`wtw0`..`wtw4`) | Five different hairs and faces, water blues. Each wears a big gold-framed NAME BADGE on its chest: shrihanorojas, exotic, Ben Dodson, Aarush, LJ. |
 | **Townsfolk** | Season 1 crowd (`cw*`) | Each walks with their own water reflection beside them. The 6.8-8.5 s villager has none and is fading. |
 | **The frost guard (new creature)** | New model | An ice knight AS BIG AS A HOUSE: armour of packed snow and blue ice, glowing blue eyes, an icicle beard and a big ice shield. Funny when sulking on the mountain. |
 
-## THE NAME TAGS (Jake's fans: names must be READABLE on a phone)
-- Five names come from Jake. Until they arrive, use the placeholders `NAME 1`..`NAME 5`, and build the badges so the text is easy to swap.
-- Badge: a gold-framed plaque on the chest, white or cream plate, big dark bold text (at least 6% of frame height in the close shots), short names centred.
+## THE NAME TAGS (Jake's fans; names must be READABLE on a phone)
+- Five chest badges, spelled EXACTLY like this (case included), one per trapped reflection:
+  1. `shrihanorojas`
+  2. `exotic`
+  3. `Ben Dodson`
+  4. `Aarush`
+  5. `LJ`
+- **6th name: `Tianna`.** Put it on the gold NAME PLAQUE under the DESERT mirror in the mirror room. The king labels what he steals, so every mirror has a plaque with the name of the reflection trapped inside. The desert one reads TIANNA, the next rescue. Make it readable:
+  - in the 20.4-24.3 s desert push-in;
+  - in one mirror-room wide;
+  - in the shatter shot as a shard flies into it.
+- Badge design: a gold-framed plaque on the chest, cream plate, big dark bold text (at least 6% of frame height in the close shots), centred.
+- Mirror plaques use the same style.
 - **The names are never spoken.**
-- Shots: 78.5-84.2 s on the frozen lake (one clean badge per shot, or a slow pan with each badge large), and 97.5-100.4 s as they run out.
+- Badge shots: 78.5-84.2 s on the frozen lake (one clean badge per shot, or a slow pan with each badge large) and 97.5-100.4 s as they run out.
 
 ## SETS
 - **The king's mirror room (new):** a huge throne hall (start from `../backlot/throne_hall/`) lined with giant gold-framed mirrors.
