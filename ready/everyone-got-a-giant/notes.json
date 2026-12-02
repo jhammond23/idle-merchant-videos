@@ -1,0 +1,420 @@
+{
+  "title": "EVERYONE GOT A GIANT. I GOT A HAND. (Part 1)",
+  "length_seconds": 169.7,
+  "summary": "Pim gets a five-fingered giant. When Nell is taken, he rides Lefty to the cliff and discovers who tied the rope.",
+  "frame_0": "Pim stands on the snowy mountain pass in front of the knocking-day kids, with Nell’s moss giant and Otto’s stone giant towering behind them.",
+  "package_differences": [
+    "Nell wears Cast v2 | Girl hero | Basic (red knit), as requested by Jake."
+  ],
+  "camera": "169 authored setups timed to the supplied shot list.",
+  "frames": 5091,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "cover_source": "First decoded frame of notext.mp4.",
+  "sha256": {
+    "clean.mp4": "c37d6eee9125ccfc60c7b9c5324d47605c0dd7263410855864c9be97fde126db",
+    "notext.mp4": "eb7d85529f541f89370ef49bb6d104db0ad1a5632687713b66a55c737cb763e1",
+    "cover.png": "5a086b5a3b10a537af9bf04ac43ccf33c409e000b0cdee0bb1a8101801e59234"
+  },
+  "input_sha256": {
+    "voice-final.mp3": "012a600ceea4b3b3f6f1ed69b7f5fd0c937bcda3963b12239a88fa11cde023f0",
+    "word-timings.json": "4429c7345e579644837e1b625aee841e66f16387c738774279c37137868f6bfe",
+    "lines.srt": "74465c43ddf73985d765802656ea0b89f4c71031f7f49a517cb567642e4c4204",
+    "script.txt": "041ea2f09ed2df251f378b6a3989046539476c9507d0836ed97fb3d22fdd2cec"
+  },
+  "model_sha256": {
+    "lefty": "c53955cf3899cc832245d86faf0035acb94fab8ea7a40df00eaf26aca9da01b6",
+    "mount-hobb": "e1b7ba9ebb20bc0aecebbfddf52db89d5d6d0ee76f4c182b61df8aa872e9a11a",
+    "nells-giant": "b1ff4bf853b06c5eb552b1e3e0ec87e90922274651e1e8b0ac9347013b69be1e",
+    "old-tor": "d7aea138150501337547f68c5eb6b29f9288655effc5a12b4169ee167ff10fcc",
+    "ottos-giant": "33d2d8df6225f530c05117903c8d2f445d83cddbb6c487e2718ffcf1b9d1b141",
+    "wreck-giant": "5bc4982a03b1765fd406e02d5aeaebd66eaf31ecf2b4461b86c94cb0aaee9623"
+  },
+  "audio": {
+    "contacts": 133,
+    "location_beds": 18,
+    "music": false,
+    "recordings": {
+      "fs_boulder-hit-cave-stone-2": {
+        "title": "boulder-hit-cave-stone-2.wav",
+        "src": "Freesound via GPT download 11-30: [ROCK_IMPACT_GALETS_OUTDOORS_260128 48](https://freesound.org/people/kevinklang/sounds/843547/) by kevinklang",
+        "license": "CC0-1.0"
+      },
+      "fs_boulder-hit-rock-pile-1": {
+        "title": "boulder-hit-rock-pile-1.wav",
+        "src": "Freesound via GPT download 11-30: [Foley_Rocks_Stones_Impacts_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/567701/) by Nox_Sound",
+        "license": "CC0-1.0"
+      },
+      "fs_bow-release-string-1": {
+        "title": "bow-release-string-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Bow Release (Bow and Arrow) 4](https://freesound.org/people/Ali_6868/sounds/384917/) by Ali_6868",
+        "license": "CC0-1.0"
+      },
+      "fs_chest-open-antique-trunk-1": {
+        "title": "chest-open-antique-trunk-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Opening Antique Trunk - Latches and Opening.wav](https://freesound.org/people/OverlookHotelRecords/sounds/271378/) by OverlookHotelRecords",
+        "license": "CC0-1.0"
+      },
+      "fs_cliff-wind-pyrenees-loop-1": {
+        "title": "cliff-wind-pyrenees-loop-1.wav",
+        "src": "Freesound via GPT download 11-30: [Tramontane Wind on Top of the Canigou Mountain (French Pyrenees)](https://freesound.org/people/davidlagarde/sounds/759918/) by davidlagarde",
+        "license": "CC0-1.0"
+      },
+      "fs_cliff-wind-swiss-alps-loop-2": {
+        "title": "cliff-wind-swiss-alps-loop-2.wav",
+        "src": "Freesound via GPT download 11-30: [mountain wind heavy strong gusts Swiss Alps.flac](https://freesound.org/people/kyles/sounds/454092/) by kyles",
+        "license": "CC0-1.0"
+      },
+      "fs_crowd-gasp-small-hall-1": {
+        "title": "crowd-gasp-small-hall-1.mp3",
+        "src": "Freesound via GPT download 11-30: [small crowd gasp shock surprise](https://freesound.org/people/HowardV/sounds/264376/) by HowardV",
+        "license": "CC0-1.0"
+      },
+      "fs_giant-stomp-forest-1": {
+        "title": "giant-stomp-forest-1.wav",
+        "src": "Freesound via GPT download 11-30: [HeavyFootStompsInForest4.wav](https://freesound.org/people/GaryBran/sounds/75266/) by GaryBran",
+        "license": "CC0-1.0"
+      },
+      "fs_giant-stomp-heavy-run-2": {
+        "title": "giant-stomp-heavy-run-2.wav",
+        "src": "Freesound via GPT download 11-30: [Stomp run](https://freesound.org/people/katarina.bubalo/sounds/737595/) by katarina.bubalo",
+        "license": "CC0-1.0"
+      },
+      "fs_magic-hum-resonant-bass-1": {
+        "title": "magic-hum-resonant-bass-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Water Heater Resonant Bass.wav](https://freesound.org/people/theoddcastdark/sounds/634435/) by theoddcastdark",
+        "license": "CC0-1.0"
+      },
+      "fs_rock-crack-falling-rock-2": {
+        "title": "rock-crack-falling-rock-2.mp3",
+        "src": "Freesound via GPT download 11-30: [rock falls with cracking.mp3](https://freesound.org/people/SoundCollectah/sounds/157804/) by SoundCollectah",
+        "license": "CC0-1.0"
+      },
+      "fs_rock-crack-fracture-1": {
+        "title": "rock-crack-fracture-1.mp3",
+        "src": "Freesound via GPT download 11-30: [RockCrack03](https://freesound.org/people/falcospizaetus/sounds/489905/) by falcospizaetus",
+        "license": "CC0-1.0"
+      },
+      "fs_stone-grind-dragged-slab-1": {
+        "title": "stone-grind-dragged-slab-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy Stone Scraping, Being Dragged](https://freesound.org/people/CheatinSloth/sounds/738784/) by CheatinSloth",
+        "license": "CC0-1.0"
+      },
+      "fs_stone-grind-heavy-door-2": {
+        "title": "stone-grind-heavy-door-2.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy stone door opens 2](https://freesound.org/people/PostProdDog/sounds/578491/) by PostProdDog",
+        "license": "CC0-1.0"
+      },
+      "fs_town-square-quiet-chatter-loop-2": {
+        "title": "town-square-quiet-chatter-loop-2.wav",
+        "src": "Freesound via GPT download 11-30: [Village Square, Kardamyli, Ciccadas and distant chat.aif](https://freesound.org/people/surrey_film/sounds/162238/) by surrey_film",
+        "license": "CC0-1.0"
+      },
+      "fs_town-square-swallows-market-loop-1": {
+        "title": "town-square-swallows-market-loop-1.wav",
+        "src": "Freesound via GPT download 11-30: [Village square voices birds](https://freesound.org/people/Martin.Sadoux/sounds/422585/) by Martin.Sadoux and [S13-06 Crowd walla at outdoor farmers’ market.wav](https://freesound.org/people/craigsmith/sounds/675026/) by craigsmith",
+        "license": "CC0-1.0"
+      },
+      "fs_wind-gust-heavy-1": {
+        "title": "wind-gust-heavy-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy gusts of wind](https://freesound.org/people/SamsterBirdies/sounds/565140/) by SamsterBirdies",
+        "license": "CC0-1.0"
+      },
+      "fs_wind-gust-trees-2": {
+        "title": "wind-gust-trees-2.wav",
+        "src": "Freesound via GPT download 11-30: [medium heavy wind gusts 1](https://freesound.org/people/Yoyodaman234/sounds/331222/) by Yoyodaman234",
+        "license": "CC0-1.0"
+      },
+      "fs_wing-flaps-close-bird-2": {
+        "title": "wing-flaps-close-bird-2.mp3",
+        "src": "Freesound via GPT download 11-30: [bird wings flapping.wav](https://freesound.org/people/21100495/sounds/655322/) by 21100495",
+        "license": "CC0-1.0"
+      },
+      "fs_wing-flaps-large-bird-1": {
+        "title": "wing-flaps-large-bird-1.mp3",
+        "src": "Freesound via GPT download 11-30: [1. Wings Flapping](https://freesound.org/people/Lsoundaccount/sounds/753219/) by Lsoundaccount",
+        "license": "CC0-1.0"
+      },
+      "kn_beltHandle2": {
+        "title": "beltHandle2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_bookClose": {
+        "title": "bookClose",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_bookPlace2": {
+        "title": "bookPlace2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_cloth2": {
+        "title": "cloth2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_creak1": {
+        "title": "creak1",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_dropLeather": {
+        "title": "dropLeather",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_footstep05": {
+        "title": "footstep05",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_handleSmallLeather": {
+        "title": "handleSmallLeather",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "kn_metalLatch": {
+        "title": "metalLatch",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      "rain": {
+        "url": "https://freesound.org/people/soundrecorder7/sounds/167034/",
+        "license": "CC0-1.0"
+      },
+      "sk_snare-drumroll": {
+        "title": "Snare Drumroll",
+        "src": "soundza/soundkit (GitHub)",
+        "license": "CC0-1.0"
+      },
+      "water-splash": {
+        "url": "https://freesound.org/people/yurkobb/sounds/280219/",
+        "license": "CC0-1.0"
+      }
+    },
+    "aac_packet_payload_sha256": "bc70bebb9bd4f21e84089ae529feaa89aafd0bb512a705f7b55252d7721cf75b"
+  },
+  "quality": {
+    "notext.mp4": {
+      "bytes": 24839608,
+      "duration_s": 169.7,
+      "picture_frames": 5091,
+      "integrated_lufs": -14.05,
+      "true_peak_dbtp": -1.92,
+      "voice_samples": [
+        {
+          "time_s": 0.1,
+          "lag_ms": 0.0,
+          "correlation": 0.9989
+        },
+        {
+          "time_s": 11.356,
+          "lag_ms": 0.0,
+          "correlation": 0.9977
+        },
+        {
+          "time_s": 22.212,
+          "lag_ms": 0.0,
+          "correlation": 0.9961
+        },
+        {
+          "time_s": 34.268,
+          "lag_ms": 0.0,
+          "correlation": 0.9978
+        },
+        {
+          "time_s": 44.924,
+          "lag_ms": 0.0,
+          "correlation": 0.9681
+        },
+        {
+          "time_s": 56.58,
+          "lag_ms": 0.0,
+          "correlation": 0.9897
+        },
+        {
+          "time_s": 67.836,
+          "lag_ms": 0.0,
+          "correlation": 0.9985
+        },
+        {
+          "time_s": 78.492,
+          "lag_ms": 0.0,
+          "correlation": 0.9982
+        },
+        {
+          "time_s": 89.748,
+          "lag_ms": 0.0,
+          "correlation": 0.9899
+        },
+        {
+          "time_s": 101.804,
+          "lag_ms": 0.0,
+          "correlation": 0.9984
+        },
+        {
+          "time_s": 112.66,
+          "lag_ms": 0.0,
+          "correlation": 0.9926
+        },
+        {
+          "time_s": 123.916,
+          "lag_ms": 0.0,
+          "correlation": 0.9956
+        },
+        {
+          "time_s": 135.572,
+          "lag_ms": 0.0,
+          "correlation": 0.9877
+        },
+        {
+          "time_s": 146.228,
+          "lag_ms": 0.0,
+          "correlation": 0.9979
+        },
+        {
+          "time_s": 157.484,
+          "lag_ms": 0.0,
+          "correlation": 0.9974
+        },
+        {
+          "time_s": 168.74,
+          "lag_ms": 0.0,
+          "correlation": 0.9975
+        }
+      ],
+      "day_mean": 119.11,
+      "night_mean": 92.81,
+      "near_black_frames": 0,
+      "encoded_source_mae": 2.454,
+      "max_magenta_fraction": 0.0,
+      "day_shot_mean_range": [
+        110.9,
+        129.6
+      ],
+      "freeze_or_flash_candidates": 0
+    },
+    "clean.mp4": {
+      "bytes": 24826779,
+      "duration_s": 169.7,
+      "picture_frames": 5091,
+      "integrated_lufs": -14.05,
+      "true_peak_dbtp": -1.92,
+      "voice_samples": [
+        {
+          "time_s": 0.1,
+          "lag_ms": 0.0,
+          "correlation": 0.9989
+        },
+        {
+          "time_s": 11.356,
+          "lag_ms": 0.0,
+          "correlation": 0.9977
+        },
+        {
+          "time_s": 22.212,
+          "lag_ms": 0.0,
+          "correlation": 0.9961
+        },
+        {
+          "time_s": 34.268,
+          "lag_ms": 0.0,
+          "correlation": 0.9978
+        },
+        {
+          "time_s": 44.924,
+          "lag_ms": 0.0,
+          "correlation": 0.9681
+        },
+        {
+          "time_s": 56.58,
+          "lag_ms": 0.0,
+          "correlation": 0.9897
+        },
+        {
+          "time_s": 67.836,
+          "lag_ms": 0.0,
+          "correlation": 0.9985
+        },
+        {
+          "time_s": 78.492,
+          "lag_ms": 0.0,
+          "correlation": 0.9982
+        },
+        {
+          "time_s": 89.748,
+          "lag_ms": 0.0,
+          "correlation": 0.9899
+        },
+        {
+          "time_s": 101.804,
+          "lag_ms": 0.0,
+          "correlation": 0.9984
+        },
+        {
+          "time_s": 112.66,
+          "lag_ms": 0.0,
+          "correlation": 0.9926
+        },
+        {
+          "time_s": 123.916,
+          "lag_ms": 0.0,
+          "correlation": 0.9956
+        },
+        {
+          "time_s": 135.572,
+          "lag_ms": 0.0,
+          "correlation": 0.9877
+        },
+        {
+          "time_s": 146.228,
+          "lag_ms": 0.0,
+          "correlation": 0.9979
+        },
+        {
+          "time_s": 157.484,
+          "lag_ms": 0.0,
+          "correlation": 0.9974
+        },
+        {
+          "time_s": 168.74,
+          "lag_ms": 0.0,
+          "correlation": 0.9975
+        }
+      ],
+      "day_mean": 118.88,
+      "night_mean": 92.76,
+      "near_black_frames": 0,
+      "encoded_source_mae": 2.224,
+      "max_magenta_fraction": 0.0,
+      "day_shot_mean_range": [
+        110.7,
+        129.3
+      ],
+      "freeze_or_flash_candidates": 0
+    }
+  },
+  "captions": {
+    "phrases": 199,
+    "locked_word_entries": 577,
+    "typeface": "Montserrat ExtraBold",
+    "delivery": "clean.mp4"
+  },
+  "picture_exposures": {
+    "blender": 3701,
+    "motion_compensated_inbetweens": 1390,
+    "cut_boundaries": "native",
+    "withheld_anchor_tests": 394,
+    "withheld_anchor_tests_passed": 215,
+    "calibration": "Each failed withheld test sent its surrounding intervals back to Blender. Native contact frames and dialogue mouth changes were retained."
+  },
+  "concept_commit": "d8314cf5e1dfe5ba2272e585b33e1ead58b25efd",
+  "turnaround_commit": "3553cc526fd4326e30cffb4c2cdfbbe46e072e07",
+  "motion_review": [
+    "The camera follows the rising snow giant during Otto’s reveal at 57.3 seconds.",
+    "Lefty lifts his palm off the flattened pie at 111.7 seconds. Both movements were checked against the photographed sequence."
+  ]
+}
