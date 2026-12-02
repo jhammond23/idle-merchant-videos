@@ -1,0 +1,411 @@
+{
+  "title": "MY REFLECTION CAUGHT AN AVALANCHE.",
+  "series": "Reflection",
+  "season": 2,
+  "episode": 1,
+  "version": "B",
+  "length_seconds": 137.2,
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "picture_frames": 4116,
+  "summary": "A boy and his crowned reflection enter the kingâ€™s snow mirror to rescue his motherâ€™s reflection and five others, only to discover why the king let them in.",
+  "frame_0": "At sunrise a small boy on the lake shore looks up at his crowned blue reflection breaking the surface. The clock tower and town stand behind the water.",
+  "package_differences": [],
+  "inputs": {
+    "script_package_commit": "6965a792cd18009674c32792896e0ec5882a6edf",
+    "files_sha256": {
+      "BUILD-PACKAGE-B.md": "0a7480ae29d4767832c36201e47195d0609bdd2c1e038783690a71290f46821a",
+      "lines-B.srt": "8f480053c08d6584d39f52384dbaf514dd8a3432e7ddb95162d564e2a4405624",
+      "script-B.txt": "d9dcafb9d35c081c55cd3201f2da1930de59609ba7357c1774c6185f26ae1b61",
+      "voice-final-B.mp3": "9a0e6810e6da5ecae832257bf926cdd35f7578eeba264e489c0216b94e71c8d5",
+      "word-timings-B.json": "9880a4be19dd1c26584f331531339b9e61c573d603c4e91b5c6d3f5311600ac7"
+    }
+  },
+  "source_frame_commit": "2eac358a4051b355463168b36b5aa833f710c7c8",
+  "progress_proof_commit": "6fffb9eb08d9a771578f2fc3f7c90ba7a3afa495",
+  "kling": {
+    "commit": "01949dc8c3ae5d99614d88575e4ef883f21e52cc",
+    "files": {
+      "hook-B.mp4": "e28b85dc27a1a741a6a82546be5f379e8537c64b"
+    },
+    "source": "hook-B.mp4",
+    "spans": [
+      {
+        "setup": "hook",
+        "source_in": 0.0,
+        "source_out": 2.6,
+        "timeline_frames": [
+          0,
+          66
+        ]
+      }
+    ]
+  },
+  "audio": {
+    "narrator": "locked voice-final-B.mp3",
+    "retimed": false,
+    "music": false,
+    "elements": "Locked narration, field-recorded lakeshore and village ambience, wet footsteps, water contact, cloth, staff and metallic tag sounds. Original A audio packets resume before the picture join.",
+    "foley_sources": [
+      {
+        "file": "bag.mp3",
+        "author": "HECKFRICKER",
+        "source": "https://freesound.org/people/HECKFRICKER/sounds/753317/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "china.mp3",
+        "author": "LanooskiProductions",
+        "source": "https://freesound.org/people/LanooskiProductions/sounds/394794/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "strike.mp3",
+        "author": "deleted_user_3656686",
+        "source": "https://freesound.org/people/deleted_user_3656686/sounds/418194/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "ice.mp3",
+        "author": "Vrymaa",
+        "source": "https://freesound.org/people/Vrymaa/sounds/737896/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "crust.mp3",
+        "author": "SoundsLikeYukon",
+        "source": "https://freesound.org/people/SoundsLikeYukon/sounds/732880/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "room.mp3",
+        "author": "composingatnight",
+        "source": "https://freesound.org/people/composingatnight/sounds/697579/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "rumble.mp3",
+        "author": "AlBundyX",
+        "source": "https://freesound.org/people/AlBundyX/sounds/549014/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "water.mp3",
+        "author": "qubodup",
+        "source": "https://freesound.org/people/qubodup/sounds/792932/",
+        "license": "CC0 1.0",
+        "recording": "Slow Single Water Drop Splash, recorded with a Shure SM7B."
+      }
+    ]
+  },
+  "editions": {
+    "notext.mp4": "Uncaptioned master with diegetic rarity tags and plaques.",
+    "clean.mp4": "Cinema Saga captions.",
+    "cover.png": "First decoded frame of notext.mp4."
+  },
+  "opening_captions": {
+    "phrases": 55,
+    "locked_words_in_full_script": 468
+  },
+  "title_placement": {
+    "first_seconds": 3,
+    "reserved_vertical_fraction": [
+      0.09,
+      0.2
+    ]
+  },
+  "camera": "Season 1 opening in directed shots, full-body scale reveal beside the visible clock face, followed by the approved A shot sequence.",
+  "opening_picture": [
+    {
+      "name": "hook",
+      "first_frame": 0,
+      "end_frame_exclusive": 66
+    },
+    {
+      "name": "protect",
+      "first_frame": 66,
+      "end_frame_exclusive": 141
+    },
+    {
+      "name": "number",
+      "first_frame": 141,
+      "end_frame_exclusive": 210
+    },
+    {
+      "name": "pairs",
+      "first_frame": 210,
+      "end_frame_exclusive": 299
+    },
+    {
+      "name": "reveal",
+      "first_frame": 299,
+      "end_frame_exclusive": 360
+    },
+    {
+      "name": "crown",
+      "first_frame": 360,
+      "end_frame_exclusive": 403
+    },
+    {
+      "name": "rare",
+      "first_frame": 403,
+      "end_frame_exclusive": 456
+    },
+    {
+      "name": "night",
+      "first_frame": 456,
+      "end_frame_exclusive": 541
+    },
+    {
+      "name": "glass_mom",
+      "first_frame": 541,
+      "end_frame_exclusive": 586,
+      "A_range_frames": [
+        0,
+        45
+      ]
+    },
+    {
+      "name": "king_locks",
+      "first_frame": 586,
+      "end_frame_exclusive": 608,
+      "A_range_frames": [
+        52,
+        74
+      ]
+    },
+    {
+      "name": "momfade",
+      "first_frame": 608,
+      "end_frame_exclusive": 671
+    },
+    {
+      "name": "fingertips",
+      "first_frame": 671,
+      "end_frame_exclusive": 703,
+      "A_range_frames": [
+        264,
+        290
+      ]
+    },
+    {
+      "name": "seven",
+      "first_frame": 703,
+      "end_frame_exclusive": 775,
+      "A_range_frames": [
+        298,
+        361
+      ]
+    },
+    {
+      "name": "gallery",
+      "first_frame": 775,
+      "end_frame_exclusive": 836,
+      "A_range_frames": [
+        540,
+        603
+      ]
+    },
+    {
+      "name": "prints",
+      "first_frame": 836,
+      "end_frame_exclusive": 898,
+      "A_range_frames": [
+        735,
+        786
+      ]
+    },
+    {
+      "name": "point",
+      "first_frame": 898,
+      "end_frame_exclusive": 937,
+      "A_range_frames": [
+        795,
+        844
+      ]
+    },
+    {
+      "name": "go",
+      "first_frame": 937,
+      "end_frame_exclusive": 982,
+      "A_range_frames": [
+        844,
+        878
+      ]
+    },
+    {
+      "name": "empty",
+      "first_frame": 982,
+      "end_frame_exclusive": 1032,
+      "A_range_frames": [
+        885,
+        933
+      ]
+    },
+    {
+      "name": "worry",
+      "first_frame": 1032,
+      "end_frame_exclusive": 1070,
+      "A_range_frames": [
+        933,
+        964
+      ]
+    },
+    {
+      "name": "step",
+      "first_frame": 1070,
+      "end_frame_exclusive": 1153,
+      "A_range_frames": [
+        1089,
+        1156
+      ]
+    },
+    {
+      "name": "grin",
+      "first_frame": 1153,
+      "end_frame_exclusive": 1189,
+      "A_range_frames": [
+        1159,
+        1196
+      ]
+    },
+    {
+      "name": "hop",
+      "first_frame": 1189,
+      "end_frame_exclusive": 1219,
+      "A_range_frames": [
+        1196,
+        1219
+      ]
+    }
+  ],
+  "locked_tail": {
+    "A_commit": "7a3d930dd54d62ec265f3ff001edb6a536c03d37",
+    "first_frame_zero_based": 1219,
+    "through_frame_inclusive": 4115,
+    "original_AAC_packets_from_index": 1904,
+    "method": "Preserved A AVC packets with their original GOP preroll using an MP4 edit list. Matched every decoded YUV frame to its corresponding A edition. Preserved A AAC packets and packet timestamps."
+  },
+  "black_hold": {
+    "first_frame": 4086,
+    "frames": 30
+  },
+  "verification": {
+    "picture": {
+      "first_identical_frame": 1219,
+      "frames_checked_to_end": 2897,
+      "presented_frames": 4116,
+      "first_black_frame": 4086,
+      "frame_hash_algorithm": "MD5 of decoded 1080x1920 YUV420p planes",
+      "mismatches": 0
+    },
+    "audio": {
+      "AAC_packets_identical_to_A": 4529,
+      "first_original_AAC_packet": 1904,
+      "original_packet_PTS_and_durations_verified": true,
+      "sample_rate": 48000,
+      "verified_all_lines": 67,
+      "integrated_LUFS": -14.1,
+      "true_peak_dBTP": -2.89
+    },
+    "frame_zero_luma_0_255": 124.439
+  },
+  "file_sizes_bytes": {
+    "notext.mp4": 24641488,
+    "clean.mp4": 24570884,
+    "cover.png": 834606
+  },
+  "sha256": {
+    "notext.mp4": "1b199efe66754f8a38703634e13f37bf523e8ee367a909f5279045c1d14e68df",
+    "clean.mp4": "91cdf9c2777c95db17bd82334c356609ad962df1a684de299e2e17de7bb7d1d3",
+    "cover.png": "034ea0f74f3aba13244cd0dec76d226d05e0f1ff2657da7892e94302483c8e78"
+  },
+  "editorial_review": {
+    "hook_selection": "Jake selected source 0.0–2.6 s for the 66-frame opening. The native full-body reveal starts at frame 299.",
+    "shore_row": "Reframed down the bank after Jake’s proof review. All six figures and all three pointers fit the portrait frame.",
+    "shore_measurements": {
+      "frames": 89,
+      "actors": 6,
+      "tags": 3,
+      "bottom_grass_fraction_range": [
+        0.1455,
+        0.1605
+      ],
+      "final_tag_width_fraction": [
+        0.2508,
+        0.1919,
+        0.1673
+      ]
+    },
+    "audio_check": "Digital level, downmix, line alignment and original AAC payloads checked. Speaker monitoring unavailable.",
+    "kling_comparison": {
+      "clean": {
+        "tested_hook_frames": 66,
+        "minimum_returned_source_correlation": 0.999079,
+        "tested_native_reveal_frames": 61,
+        "minimum_native_reveal_correlation": 0.999503
+      },
+      "notext": {
+        "tested_hook_frames": 66,
+        "minimum_returned_source_correlation": 0.999071,
+        "tested_native_reveal_frames": 61,
+        "minimum_native_reveal_correlation": 0.999522
+      }
+    },
+    "player_checks": {
+      "clean": {
+        "consumer_player": "Microsoft Edge",
+        "running_join_frames_matched": 29,
+        "random_access_matches_to_A": 8,
+        "normal_speed_phone_review": {
+          "presented_frames": 4116,
+          "wall_seconds": 136.69,
+          "phone_resolution": [
+            300,
+            534
+          ],
+          "suspect_single_frames": [],
+          "story_mean_luma": 126.217,
+          "opening_luma": 122.982
+        },
+        "presentation_clock": {
+          "fps": 30,
+          "presentation_start": 0,
+          "presented_frames": 4116,
+          "discard_flagged_packets": 51,
+          "MP4_presentation_seconds": 137.2,
+          "all_presentation_timestamps_exact": true,
+          "decoded_and_presented_packet_clocks_match": true
+        }
+      },
+      "notext": {
+        "consumer_player": "Microsoft Edge",
+        "running_join_frames_matched": 29,
+        "random_access_matches_to_A": 8,
+        "normal_speed_phone_review": {
+          "presented_frames": 4116,
+          "wall_seconds": 136.7,
+          "phone_resolution": [
+            300,
+            534
+          ],
+          "suspect_single_frames": [],
+          "story_mean_luma": 126.676,
+          "opening_luma": 123.643
+        },
+        "presentation_clock": {
+          "fps": 30,
+          "presentation_start": 0,
+          "presented_frames": 4116,
+          "discard_flagged_packets": 51,
+          "MP4_presentation_seconds": 137.2,
+          "all_presentation_timestamps_exact": true,
+          "decoded_and_presented_packet_clocks_match": true
+        }
+      }
+    }
+  }
+}
