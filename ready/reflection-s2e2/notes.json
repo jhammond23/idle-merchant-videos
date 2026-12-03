@@ -3,14 +3,14 @@
   "series": "Reflection",
   "season": 2,
   "episode": 2,
-  "frame_0": "At sunrise the crowned lake reflection rises beside the clock tower. The boy watches from the shore.",
+  "frame_0": "A high sunrise view contains the whole town lake and its clock tower. The camera dives to the reflection surfacing.",
   "package_differences": [
-    "The lake rise switches to the existing wider E1-B take after the first 22 frames. The E1 shove is framed wider to keep the arm inside the picture.",
+    "The new 15-frame lake approach lands on the original Kling start at 0.50 s before playing the 22-frame Kling rise. The wider E1 lake footage resumes at frame 37.",
     "The closing Kling snow-globe shot uses a tracked wide plate from the approved giant scene to preserve both hands.",
     "The first 0.75 s of the forest take are used before cutting to original forest animation. The far elbow approaches the edge earlier than the raised hand."
   ],
   "setting": "The desert mirror",
-  "summary": "A boy and Tianna recover his reflection’s head from a crowned sand giant. In the next mirror, the king leads the missing body through a forest.",
+  "summary": "A boy and Tianna recover his reflectionâ€™s head from a crowned sand giant. In the next mirror, the king leads the missing body through a forest.",
   "size": [
     1080,
     1920
@@ -22,16 +22,16 @@
   "final_image_hold_seconds": 1.0,
   "files": {
     "clean.mp4": {
-      "bytes": 24205075,
-      "sha256": "4502aa7d5b432ef1c0647a5223380994f47fdf87ecf5b85f8282e42a8354686e"
+      "bytes": 24302633,
+      "sha256": "9ae716f2b13c722a7945ae4e1c7028ef6f7d6a6ed84e834427838210f63e7498"
     },
     "notext.mp4": {
-      "bytes": 24217581,
-      "sha256": "b4a6746741e9bf45e794f2f60f02c974e9c3f63255f3ba0e09dbc018f9f5a200"
+      "bytes": 24313651,
+      "sha256": "43bf16f265577509e3c963b7d0786dee437be443dac00117838e035fb4fd51f1"
     },
     "cover.png": {
-      "bytes": 777221,
-      "sha256": "9850292717fdedcb504c5c3daf8547cb58992dbea7076528604ca4272fa9bfb4"
+      "bytes": 490376,
+      "sha256": "43704f33f6cf0882cd4d1b19d5cb276c748b2d9cf63dda382d873ebeceae2573"
     }
   },
   "inputs": {
@@ -76,18 +76,29 @@
   "progress_proof_commit": "aad9f46bc5318ba1254ead8d291529af7456986d",
   "initial_progress_review_commit": "c5e9b480329be5d60ea058fb66abb7b4ca4e952e",
   "opening": {
-    "first_frame": "The crowned lake reflection surfaces at sunrise with the boy on the shore and the clock tower beyond.",
-    "cover": "Exact first decoded frame of notext.mp4.",
-    "cover_decoded_rgb_sha256": "23752314d878d09fd84262c99783cb79f163de6a64ec8930978d5b584a99e226",
+    "first_frame": "A high sunrise view contains the whole town lake and its clock tower. The camera dives to the reflection surfacing.",
+    "cover": "First decoded frame of this edition’s notext.mp4.",
+    "cover_decoded_rgb_sha256": "7c16423066ca9e09a44ea4d9eb883e6794885e1f125545e803f3fbca12d6722b",
     "reserved_title_band_percent": [
       9,
       20
     ],
     "opening_seconds_reserved": 3,
     "caption_ink_pixels_in_title_band": 0,
-    "recap": "The posted E1-B Kling rise opens the film for 22 frames. The existing wider E1-B take continues the rise with both extended arms visible. The birthday, tower, rarity, staff strike and shard burst use the posted Episode 1-B textless picture. The E1 shove performance was rephotographed wider for its 20 frames.",
+    "recap": "Frames 0–14 fly down to the lake. Frame 15 lands on original Kling frame zero. Its complete 22-frame selection runs through frame 36. The original wider lake performance resumes at frame 37.",
     "posted_source_commit": "df18f03",
-    "wide_rise_commit": "12e9c39394ad1ed3768e26463484cc2e86835eda"
+    "wide_rise_commit": "12e9c39394ad1ed3768e26463484cc2e86835eda",
+    "opening_version": "Rule hook",
+    "flight": {
+      "first_frame": 0,
+      "landing_frame": 15,
+      "landing_seconds": 0.5,
+      "shutter_frames": 0.95,
+      "score": "No added intro sting or crash-zoom sound."
+    },
+    "audit_parent": "8b967a537a13d4c39bdc9e802a2a394bc1f65c38",
+    "film_time_offset_seconds": 0.0,
+    "picture_bridge": "The 29 original wider-lake frames from 37 to 65 share the new first group of pictures and are re-encoded. From frame 66 all decoded frames are exact matches to the round-one parent."
   },
   "kling": {
     "branch": "scripts-inbox",
@@ -239,7 +250,7 @@
       {
         "file": "fs_town-square-swallows-market-loop-1.flac",
         "title": "town-square-swallows-market-loop-1.wav",
-        "src": "Freesound via GPT download 11-30: [Village square voices birds](https://freesound.org/people/Martin.Sadoux/sounds/422585/) by Martin.Sadoux and [S13-06 Crowd walla at outdoor farmers’ market.wav](https://freesound.org/people/craigsmith/sounds/675026/) by craigsmith",
+        "src": "Freesound via GPT download 11-30: [Village square voices birds](https://freesound.org/people/Martin.Sadoux/sounds/422585/) by Martin.Sadoux and [S13-06 Crowd walla at outdoor farmersâ€™ market.wav](https://freesound.org/people/craigsmith/sounds/675026/) by craigsmith",
         "license": "CC0-1.0"
       },
       {
@@ -2392,59 +2403,38 @@
   "qc": {
     "editions": {
       "clean": {
+        "frames": 4056,
+        "duration_seconds": 135.2,
+        "suffix_starts_frame": 66,
+        "bit_exact_decoded_suffix_frames": 3990,
+        "source_audio_packets_identical": true,
+        "all_story_pcm_samples_identical": true,
         "integrated_lufs": -14.03,
         "true_peak_dbtp": -3.57,
-        "encoded_frames": 4056,
-        "decoded_audio_sync_windows": 35,
-        "maximum_dialogue_offset_ms": 0.0,
-        "cadence": {
-          "first_pts": 0,
-          "last_pts": 2076160,
-          "time_base": "1/15360",
-          "constant_step": 512
-        },
-        "hold": {
-          "frames_from_last_performance_frame": 31,
-          "largest_frame_mean_rgb_delta": 0.0076
-        },
-        "audio_packet_sha256": "7d1c4ffeb0422974e578686d7619319279e34452b517ebc1115a80cf184a6ff9",
-        "decoded_pcm_sha256": "SHA256=c1310042afd153cec7e5ae11ad0586dc646e24a6e3e02680a5704f01eaf88d1d",
-        "audio_packet_count": 6339,
-        "same_audio_packets_and_pts": true,
-        "protected_crown_frame_match": true,
-        "untouched_badge_min_phone_psnr_db": 49.79,
-        "outside_revision_unexpected_frame_changes": 0,
-        "largest_dark_fraction_in_revised_shots": 0.06389
+        "bytes": 24302633,
+        "sha256": "9ae716f2b13c722a7945ae4e1c7028ef6f7d6a6ed84e834427838210f63e7498",
+        "first_frame_hash": "226a64b036a6956e847d1cf3c4e98dec",
+        "lake_bridge_mean_phone_psnr_db": 39.51
       },
       "notext": {
+        "frames": 4056,
+        "duration_seconds": 135.2,
+        "suffix_starts_frame": 66,
+        "bit_exact_decoded_suffix_frames": 3990,
+        "source_audio_packets_identical": true,
+        "all_story_pcm_samples_identical": true,
         "integrated_lufs": -14.03,
         "true_peak_dbtp": -3.57,
-        "encoded_frames": 4056,
-        "decoded_audio_sync_windows": 35,
-        "maximum_dialogue_offset_ms": 0.0,
-        "cadence": {
-          "first_pts": 0,
-          "last_pts": 2076160,
-          "time_base": "1/15360",
-          "constant_step": 512
-        },
-        "hold": {
-          "frames_from_last_performance_frame": 31,
-          "largest_frame_mean_rgb_delta": 0.0052
-        },
-        "audio_packet_sha256": "7d1c4ffeb0422974e578686d7619319279e34452b517ebc1115a80cf184a6ff9",
-        "decoded_pcm_sha256": "SHA256=c1310042afd153cec7e5ae11ad0586dc646e24a6e3e02680a5704f01eaf88d1d",
-        "audio_packet_count": 6339,
-        "same_audio_packets_and_pts": true,
-        "protected_crown_frame_match": true,
-        "untouched_badge_min_phone_psnr_db": 49.66,
-        "outside_revision_unexpected_frame_changes": 0,
-        "largest_dark_fraction_in_revised_shots": 0.06243
+        "bytes": 24313651,
+        "sha256": "43bf16f265577509e3c963b7d0786dee437be443dac00117838e035fb4fd51f1",
+        "first_frame_hash": "1c0690659010ff192c31c3a99d035f95",
+        "lake_bridge_mean_phone_psnr_db": 42.37
       }
     },
     "camera_setups": 78,
     "additional_source_joins_inside_setups": [
-      22,
+      15,
+      37,
       1436,
       1489,
       1513,
@@ -2479,9 +2469,11 @@
       "From behind, the king leads the still-hand-in-hand body away down the forest path and hold on their backs."
     ],
     "phone_review": "The two final MP4s were decoded end to end. Phone-size review covered every camera setup, the revised actions and their edits. The picture, audio and timestamps were compared with the audited release.",
-    "luma_measure": "Full-range BT.601-weighted mean RGB from downscaled decoded pictures on a 0–255 scale.",
+    "luma_measure": "Full-range BT.601-weighted mean RGB from downscaled decoded pictures on a 0â€“255 scale.",
     "decoded_picture_frames_checked_per_edition": 4056,
-    "caption_pickups": "The short carve captions sit below the sticker and above both riders. Catch captions clear the lower teeth."
+    "caption_pickups": "The short carve captions sit below the sticker and above both riders. Catch captions clear the lower teeth.",
+    "prefix_review": "Physical camera trajectory and landing were reviewed at phone size through the first three seconds. The 9–20 percent band carries no caption glyphs.",
+    "first_three_seconds_band_max_mean_rgb_delta": 1.1862433862433863
   },
   "shots": [
     {
@@ -2490,7 +2482,7 @@
       "out_frame_exclusive": 66,
       "start_seconds": 0.0,
       "end_seconds": 2.2,
-      "action": "The giant breaks the lake beside the clock tower",
+      "action": "Frames 0–14 fly down to the lake. Frame 15 lands on original Kling frame zero. Its complete 22-frame selection runs through frame 36. The original wider lake performance resumes at frame 37.",
       "grade_gamma": 1.0,
       "decoded_luma_min": 124.53,
       "decoded_luma_max": 128.26
@@ -3967,5 +3959,6 @@
       "walk-kling": 1.221474,
       "walk-native": 0.862441
     }
-  }
+  },
+  "share_cue_seconds": 49.0
 }
