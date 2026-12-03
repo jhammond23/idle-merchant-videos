@@ -1,0 +1,180 @@
+{
+  "title": "I Copy Any Skill With One Handshake",
+  "version": "Handshake V2",
+  "length_seconds": 54.833333,
+  "summary": "A farm kid wins a tournament by shaking hands, until a kneeling champion shows him what the borrowed power really costs.",
+  "frame_0": "A sunlit castle and its tournament arena seen from high above the village. The crowd and duelists are tiny in the ring.",
+  "cover": "cover.png — first decoded frame of notext.mp4",
+  "package_differences": [
+    "Jake approved a half-second crash zoom from the arena aerial into the first Kling handshake. The first three seconds carry the original voice alone.",
+    "The ten-men beat uses three low, close angles. Jake removed the handle for all editions."
+  ],
+  "picture": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "story_frames": 1645,
+    "camera": "Cinema Saga multi-shot direction with the approved Sky Knight cast and sets",
+    "editorial_shots": 62,
+    "native_blender_frames": 1439,
+    "kling_source_fps": 24,
+    "source_commit": "bd20ff4",
+    "phase_a_commit": "a21d8a2",
+    "kling_commit": "162c21c",
+    "proof_commit": "d1a2aef",
+    "kling": [
+      {
+        "clip": "hook.mp4",
+        "source_in_s": 0,
+        "source_out_s": 2.8,
+        "edit_frames": [
+          15,
+          98
+        ]
+      },
+      {
+        "clip": "yield.mp4",
+        "source_in_s": 0.32,
+        "source_out_s": 1.8867,
+        "edit_frames": [
+          1159,
+          1205
+        ]
+      },
+      {
+        "clip": "gold.mp4",
+        "source_in_s": 0,
+        "source_out_s": 2.5,
+        "edit_frames": [
+          1488,
+          1562
+        ]
+      }
+    ],
+    "arena_wide_to_face_frames": [
+      978,
+      997
+    ],
+    "kneel_and_bow_frames": [
+      1206,
+      1262
+    ],
+    "grey_hand_payoff_frames": [
+      1563,
+      1617
+    ],
+    "ending": "Smug smile and luminous hand through frame 1644. Hard cut on the clipped h—.",
+    "opening": {
+      "approach_frames": [
+        0,
+        14
+      ],
+      "first_kling_frame": 15,
+      "landing_seconds": 0.5,
+      "title_band_percent": [
+        9,
+        20
+      ]
+    },
+    "practice_fight": {
+      "cut_frames": [
+        282,
+        297,
+        313
+      ],
+      "opponents": 10,
+      "action": "The boy pivots through ten practice partners as their wooden weapons fly and the ground kicks up dust."
+    },
+    "watermark": false,
+    "handle": null
+  },
+  "audio": {
+    "source": "handshake/handshake-voice-final.mp3",
+    "source_git_blob": "fe11a9a12af2c118bd63dd588b79257363e92a4b",
+    "source_seconds": 54.822,
+    "speed": 1.0,
+    "recorded_effect_sources": [
+      "sfx-bank/files",
+      "Freesound CC0 recordings in sfx-bank/SOURCES-freesound-1130.md"
+    ],
+    "hush_seconds": [
+      42.1,
+      44.7
+    ],
+    "music": false,
+    "master_lufs": -14.04,
+    "opening_foley_peak_first_3s": 0
+  },
+  "editions": {
+    "clean.mp4": "Cinema Saga captions; title band reserved for posting.",
+    "notext.mp4": "Uncaptioned story with the same sound mix.",
+    "sponsor.mp4": {
+      "story_picture": "Bitstream-identical to clean.mp4 through frame 1644.",
+      "ending_seconds": 3.8,
+      "voice_source_seconds": [
+        5.25,
+        8.32
+      ],
+      "end_card_edit_seconds": 56.3,
+      "hold_after_voice_seconds": 0.73,
+      "corner_logo": false
+    }
+  },
+  "verification": {
+    "picture": "Per-frame decode and timestamp scan, plus visual inspection of the encoded shots at phone size.",
+    "sound": "Decoded voice correlation, integrated loudness, peak level, the arena hush and sponsor voice landmarks.",
+    "sponsor_story": "Every encoded story video packet matches the clean edition.",
+    "first_kling_frame": {
+      "edit_frame": 15,
+      "source_frame": 0,
+      "encoded_luma_correlation": 0.999856,
+      "encoded_mean_absolute_rgb_error_8bit": 1.4859,
+      "sample_size": [
+        270,
+        480
+      ]
+    },
+    "three_fight_angles_printed": true
+  },
+  "technical": {
+    "clean": {
+      "video_seconds": 54.833333,
+      "audio_seconds": 54.822,
+      "frames": 1645,
+      "bytes": 23627485,
+      "integrated_lufs": -14.04,
+      "true_peak_dbtp": -3.32,
+      "story_luma_mean": 125.06,
+      "story_luma_range": [
+        110.26,
+        133.03
+      ]
+    },
+    "notext": {
+      "video_seconds": 54.833333,
+      "audio_seconds": 54.822,
+      "frames": 1645,
+      "bytes": 23615162,
+      "integrated_lufs": -14.04,
+      "true_peak_dbtp": -3.32,
+      "story_luma_mean": 125.02,
+      "story_luma_range": [
+        107.94,
+        133.04
+      ]
+    },
+    "sponsor": {
+      "video_seconds": 58.633333,
+      "audio_seconds": 58.633,
+      "frames": 1759,
+      "bytes": 24932970,
+      "integrated_lufs": -14.11,
+      "true_peak_dbtp": -3.32,
+      "story_luma_mean": 125.06,
+      "story_luma_range": [
+        110.26,
+        133.03
+      ]
+    }
+  }
+}
