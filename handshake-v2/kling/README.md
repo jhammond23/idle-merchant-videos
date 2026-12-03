@@ -1,0 +1,5 @@
+Handshake v2 Kling clips (Kling v3 turbo, 5.04 s, 1080x1920, 24 fps, no watermark). Conform to 30 fps. Made from your proofs/handshake-v2/kling/ source frames.
+
+- hook.mp4: 0-1.96 s wide handshake in the arena (kid + Iron Champion, gold rings starting on the kid's hand, crowd behind); at 1.96 s Kling makes its own cut to a close-up of the kid's glowing hand gripping the gauntlet, kid's face at left, gold sparks. All usable. Slot: the hook, 0 to about 3 s (frame 0 = the wide handshake).
+- yield.mp4: the sword falls and lands FLAT in the sand at about 2.0 s with only a small puff of dust; the champion stays standing and does not bow. Use only about 0.3-2.2 s (the sword falling), then cut to YOUR render of the champion dropping to one knee and the big sand/dust burst.
+- gold.mp4: 0-1.83 s wide: the kid raises his blazing hand, grey champion behind; at 1.83 s Kling cuts to a close-up of the hand with spinning gold rings, the kid's glowing eyes and the grey champion behind. All usable. Slot about 49.6-51.9 s (the share frame).
