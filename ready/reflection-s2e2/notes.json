@@ -21,13 +21,13 @@
   "narration_slot_seconds": 134.2,
   "final_image_hold_seconds": 1.0,
   "files": {
-    "notext.mp4": {
-      "bytes": 24353613,
-      "sha256": "16d71acabae38cb6b0b42a6c04aef415c32051470055deb6c6e29ed2df9c1a60"
-    },
     "clean.mp4": {
-      "bytes": 24337358,
-      "sha256": "38ba4db8a6e01c01f07d53d5c599710565f42432a33d9e95f1bd9b8d485bf92d"
+      "bytes": 24205075,
+      "sha256": "4502aa7d5b432ef1c0647a5223380994f47fdf87ecf5b85f8282e42a8354686e"
+    },
+    "notext.mp4": {
+      "bytes": 24217581,
+      "sha256": "b4a6746741e9bf45e794f2f60f02c974e9c3f63255f3ba0e09dbc018f9f5a200"
     },
     "cover.png": {
       "bytes": 777221,
@@ -96,7 +96,8 @@
     "files": {
       "body.mp4": "f02cde07b81f0705175e31d2deacc2104a09a482",
       "giant.mp4": "031032f2dbf7ce795da5302913874bba9e1bd436",
-      "head.mp4": "5e8c9eaa4603a84e7fcad4f9269384012955feb7"
+      "head.mp4": "5e8c9eaa4603a84e7fcad4f9269384012955feb7",
+      "surf.mp4": "d826c4648a2a2c275af62332aa78df37cd8866b3"
     },
     "ranges": [
       {
@@ -130,11 +131,30 @@
         "end": 3557,
         "take_first": 0,
         "take_end": 18
+      },
+      {
+        "file": "surf.mp4",
+        "role": "surf",
+        "first": 1436,
+        "end": 1489,
+        "take_first": 36,
+        "take_end": 78.4
       }
     ],
-    "forest_take": "The first 18 source frames keep the far elbow and the king inside the portrait. Native forest coverage follows.",
+    "forest_take": "The central supplied picture is registered inside a wider plate rendered from its source forest camera. Native full-body coverage follows frame 3556.",
     "snow_globe": "The closing ring and child are from the delivered Kling picture. Its optical push is matched to a moving wide plate from the approved scene so both sand fists remain visible.",
-    "range_units": "first/end are output frames at 30 fps. take_first/take_end are supplied source frames at 24 fps. All ends are exclusive."
+    "range_units": "first/end are output frames at 30 fps. take_first/take_end are supplied source frames at 24 fps. All ends are exclusive.",
+    "surf_return_commit": "162c21ca4a9d997471e4c0635f10c2a12021f954",
+    "surf": {
+      "commit": "162c21c",
+      "git_blob": "d826c4648a2a2c275af62332aa78df37cd8866b3",
+      "source_start_seconds": 1.5,
+      "source_end_seconds": 3.2666666666666666,
+      "first_frame": 1436,
+      "end_frame_exclusive": 1489,
+      "vertical_reframe_pixels": 319,
+      "conform": "24 to 30 fps motion-compensated"
+    }
   },
   "audio": {
     "voice": "voice-final.mp3",
@@ -2377,7 +2397,6 @@
         "encoded_frames": 4056,
         "decoded_audio_sync_windows": 35,
         "maximum_dialogue_offset_ms": 0.0,
-        "dark_surface_candidates": 0,
         "cadence": {
           "first_pts": 0,
           "last_pts": 2076160,
@@ -2386,12 +2405,16 @@
         },
         "hold": {
           "frames_from_last_performance_frame": 31,
-          "largest_frame_mean_rgb_delta": 0.0779,
-          "largest_pixel_channel_delta": 17
+          "largest_frame_mean_rgb_delta": 0.0076
         },
-        "audio_packet_sha256": "101fec3222cea2404b172acc313a282bcba60d91def4f60a86609b86da8b9822",
-        "lowest_mean_phone_vmaf_shot": "hide",
-        "lowest_mean_phone_vmaf": 91.13
+        "audio_packet_sha256": "7d1c4ffeb0422974e578686d7619319279e34452b517ebc1115a80cf184a6ff9",
+        "decoded_pcm_sha256": "SHA256=c1310042afd153cec7e5ae11ad0586dc646e24a6e3e02680a5704f01eaf88d1d",
+        "audio_packet_count": 6339,
+        "same_audio_packets_and_pts": true,
+        "protected_crown_frame_match": true,
+        "untouched_badge_min_phone_psnr_db": 49.79,
+        "outside_revision_unexpected_frame_changes": 0,
+        "largest_dark_fraction_in_revised_shots": 0.06389
       },
       "notext": {
         "integrated_lufs": -14.03,
@@ -2399,7 +2422,6 @@
         "encoded_frames": 4056,
         "decoded_audio_sync_windows": 35,
         "maximum_dialogue_offset_ms": 0.0,
-        "dark_surface_candidates": 0,
         "cadence": {
           "first_pts": 0,
           "last_pts": 2076160,
@@ -2408,32 +2430,58 @@
         },
         "hold": {
           "frames_from_last_performance_frame": 31,
-          "largest_frame_mean_rgb_delta": 0.095,
-          "largest_pixel_channel_delta": 30
+          "largest_frame_mean_rgb_delta": 0.0052
         },
-        "audio_packet_sha256": "101fec3222cea2404b172acc313a282bcba60d91def4f60a86609b86da8b9822",
-        "lowest_mean_phone_vmaf_shot": "hide",
-        "lowest_mean_phone_vmaf": 89.63
+        "audio_packet_sha256": "7d1c4ffeb0422974e578686d7619319279e34452b517ebc1115a80cf184a6ff9",
+        "decoded_pcm_sha256": "SHA256=c1310042afd153cec7e5ae11ad0586dc646e24a6e3e02680a5704f01eaf88d1d",
+        "audio_packet_count": 6339,
+        "same_audio_packets_and_pts": true,
+        "protected_crown_frame_match": true,
+        "untouched_badge_min_phone_psnr_db": 49.66,
+        "outside_revision_unexpected_frame_changes": 0,
+        "largest_dark_fraction_in_revised_shots": 0.06243
       }
     },
     "camera_setups": 78,
     "additional_source_joins_inside_setups": [
       22,
+      1436,
+      1489,
+      1513,
       2708,
+      3180,
       3557
     ],
     "inherited_staff_impact_cut_frame": 232,
-    "native_shot_frames_checked": 3741,
     "final_image_hold_source": "The final performed frame is submitted 30 more times.",
     "review_pickups": [
       "At 18.57 s the glass index has its own full-frame moving close-up. The ground is visible through the glass.",
       "From 21.13 s the foreground and far dunes carry 4,800 twinkling facets divided into 12 independent lighting phases.",
       "At 25.77 s the child wraps both bent arms around a beach-ball-sized mirage. His eyes close and wet droplets scatter on popped at 28.08 s.",
       "Tianna pops three distinct mirages by gesture. An advancing copper cloud bank veils the mesas behind the actors during the sandstorm.",
-      "The reflection closes its eyes when the boy squeezes its nose. The rolling head sheds sand as the two passengers ride home."
+      "The reflection closes its eyes when the boy squeezes its nose. The rolling head sheds sand as the two passengers ride home.",
+      "At eye level in the gallery the boy studies his hand as he resolves to find each piece.",
+      "Tianna sits on a sculpted dune crest. The boy approaches from below.",
+      "Her feet brace on the crest and she pushes up from the seated pose.",
+      "The lip rises and curls as the camera sweeps low toward the banking shield. The returned carve starts at frame 1436.",
+      "The kids carve inside the breaking dune under clear sticker sky. A brief wide from frame 1489 shows the breaking lip and bronze-shield wake.",
+      "The wide gives way at frame 1513 to a low front-on chase. Both kids counterbalance as their planted feet travel with the shield.",
+      "The nervous cactus stands out in front of the kids and sees the danger.",
+      "The cactus shuffles around both kids, ducks behind them and folds the two arms over its flower.",
+      "A close shot shows the fist caught between the upper and lower teeth. The sand giant opens his mouth in surprise in the reaction at frame 3180.",
+      "The giant drops one knee into the sand, throws up a fan of grains and bows his head toward the boy on the crowned reflection.",
+      "A wider view through the forest mirror shows the crownless headless body raising a hand with the king beside it.",
+      "From a wider angle the headless body stumbles into the tree with its raised hand inside the shot.",
+      "The headless body feels its way through the trees with the whole figure in frame.",
+      "A wider view shows the body searching among the trunks.",
+      "The headless body reaches for its absent crown. The king keeps hold of the other hand.",
+      "The king closes his hand and thumb around the blue finger. The grip reads in profile alongside his face.",
+      "From behind, the king leads the still-hand-in-hand body away down the forest path and hold on their backs."
     ],
-    "phone_review": "Decoded 360 by 640 frames from all 78 setups and five sampled poses per setup were reviewed for acting, framing, effects and caption placement. The full movie was decoded frame by frame. Audio checks used dialogue waveform comparisons, local speech recognition, per-line mono measurements and integrated loudness.",
-    "luma_measure": "Full-range BT.601-weighted mean RGB from downscaled decoded pictures on a 0–255 scale."
+    "phone_review": "The two final MP4s were decoded end to end. Phone-size review covered every camera setup, the revised actions and their edits. The picture, audio and timestamps were compared with the audited release.",
+    "luma_measure": "Full-range BT.601-weighted mean RGB from downscaled decoded pictures on a 0–255 scale.",
+    "decoded_picture_frames_checked_per_edition": 4056,
+    "caption_pickups": "The short carve captions sit below the sticker and above both riders. Catch captions clear the lower teeth."
   },
   "shots": [
     {
@@ -2455,8 +2503,8 @@
       "end_seconds": 4.5,
       "action": "A child's reflection surfaces beside him",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 124.22,
-      "decoded_luma_max": 127.07
+      "decoded_luma_min": 124.23,
+      "decoded_luma_max": 127.08
     },
     {
       "id": "tower",
@@ -2477,7 +2525,7 @@
       "end_seconds": 6.467,
       "action": "Gold rarity mark above the full standing reflection",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 124.01,
+      "decoded_luma_min": 123.99,
       "decoded_luma_max": 125.09
     },
     {
@@ -2488,8 +2536,8 @@
       "end_seconds": 7.133,
       "action": "The king pushes the giant into the snow mirror",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 110.73,
-      "decoded_luma_max": 113.76
+      "decoded_luma_min": 110.7,
+      "decoded_luma_max": 113.74
     },
     {
       "id": "staff",
@@ -2499,8 +2547,8 @@
       "end_seconds": 8.033,
       "action": "The staff hits silver and the glass cracks",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 124.54,
-      "decoded_luma_max": 142.28
+      "decoded_luma_min": 124.53,
+      "decoded_luma_max": 142.26
     },
     {
       "id": "burst",
@@ -2510,8 +2558,8 @@
       "end_seconds": 9.5,
       "action": "Glass explodes and pours into the other mirrors",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 113.73,
-      "decoded_luma_max": 116.26
+      "decoded_luma_min": 113.71,
+      "decoded_luma_max": 116.24
     },
     {
       "id": "resolve",
@@ -2521,8 +2569,8 @@
       "end_seconds": 10.933,
       "action": "The boy faces the mirrored hall alone",
       "grade_gamma": 0.8775,
-      "decoded_luma_min": 105.65,
-      "decoded_luma_max": 109.16
+      "decoded_luma_min": 105.62,
+      "decoded_luma_max": 109.13
     },
     {
       "id": "fist",
@@ -2530,11 +2578,11 @@
       "out_frame_exclusive": 371,
       "start_seconds": 10.933,
       "end_seconds": 12.367,
-      "action": "His left fist uncurls and one finger catches the light",
-      "grade_gamma": 0.767,
-      "decoded_luma_min": 106.74,
-      "decoded_luma_max": 108.08,
-      "framing": "Single full-frame moving shot of the boy and his hands."
+      "action": "At eye level in the gallery the boy studies his hand as he resolves to find each piece.",
+      "grade_gamma": 0.7746749877929687,
+      "decoded_luma_min": 106.56,
+      "decoded_luma_max": 107.93,
+      "framing": "Single moving eye-level gallery shot."
     },
     {
       "id": "plaque",
@@ -2544,8 +2592,8 @@
       "end_seconds": 14.633,
       "action": "TIANNA is legible under the desert mirror",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 112.98,
-      "decoded_luma_max": 120.82
+      "decoded_luma_min": 112.96,
+      "decoded_luma_max": 120.8
     },
     {
       "id": "threshold",
@@ -2555,8 +2603,8 @@
       "end_seconds": 17.133,
       "action": "Travel up through the desert glass",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 131.65,
-      "decoded_luma_max": 139.11
+      "decoded_luma_min": 131.62,
+      "decoded_luma_max": 139.1
     },
     {
       "id": "cross",
@@ -2566,8 +2614,8 @@
       "end_seconds": 18.567,
       "action": "The boy crosses the rippling threshold",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 104.05,
-      "decoded_luma_max": 113.21
+      "decoded_luma_min": 104.02,
+      "decoded_luma_max": 113.19
     },
     {
       "id": "nine",
@@ -2577,8 +2625,8 @@
       "end_seconds": 19.733,
       "action": "The glass finger catches desert sunlight, boy alone",
       "grade_gamma": 1.4655,
-      "decoded_luma_min": 141.76,
-      "decoded_luma_max": 143.28,
+      "decoded_luma_min": 141.77,
+      "decoded_luma_max": 143.27,
       "framing": "Single full-frame moving detail of his glass finger."
     },
     {
@@ -2612,7 +2660,7 @@
       "action": "Skimming the dune, glints all the way to the mesas",
       "grade_gamma": 1.0,
       "decoded_luma_min": 140.54,
-      "decoded_luma_max": 142.07
+      "decoded_luma_max": 142.08
     },
     {
       "id": "rush",
@@ -2623,7 +2671,7 @@
       "action": "The kid runs downhill toward a hovering light",
       "grade_gamma": 1.0,
       "decoded_luma_min": 129.25,
-      "decoded_luma_max": 135.86
+      "decoded_luma_max": 135.85
     },
     {
       "id": "embrace",
@@ -2644,8 +2692,8 @@
       "end_seconds": 28.6,
       "action": "The first bubble bursts in his embrace",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 123.19,
-      "decoded_luma_max": 129.55
+      "decoded_luma_min": 123.18,
+      "decoded_luma_max": 129.54
     },
     {
       "id": "second",
@@ -2675,10 +2723,10 @@
       "out_frame_exclusive": 1051,
       "start_seconds": 32.667,
       "end_seconds": 35.033,
-      "action": "A water girl sits on the dune with her round bronze shield",
+      "action": "Tianna sits on a sculpted dune crest. The boy approaches from below.",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 138.0,
-      "decoded_luma_max": 145.37
+      "decoded_luma_min": 139.88,
+      "decoded_luma_max": 140.87
     },
     {
       "id": "eyes",
@@ -2686,10 +2734,10 @@
       "out_frame_exclusive": 1086,
       "start_seconds": 35.033,
       "end_seconds": 36.2,
-      "action": "She looks him over and turns the plaque into the light",
-      "grade_gamma": 1.0,
-      "decoded_luma_min": 139.97,
-      "decoded_luma_max": 140.86
+      "action": "Her feet brace on the crest and she pushes up from the seated pose.",
+      "grade_gamma": 1.0168136596679687,
+      "decoded_luma_min": 139.83,
+      "decoded_luma_max": 142.92
     },
     {
       "id": "badge",
@@ -2699,8 +2747,8 @@
       "end_seconds": 38.0,
       "action": "Whole Tianna with the name tag clear",
       "grade_gamma": 1.0837,
-      "decoded_luma_min": 142.69,
-      "decoded_luma_max": 143.0
+      "decoded_luma_min": 142.8,
+      "decoded_luma_max": 143.1
     },
     {
       "id": "read",
@@ -2710,8 +2758,8 @@
       "end_seconds": 39.433,
       "action": "Hold Tianna's name for the question",
       "grade_gamma": 1.0837,
-      "decoded_luma_min": 142.74,
-      "decoded_luma_max": 143.24
+      "decoded_luma_min": 142.92,
+      "decoded_luma_max": 143.33
     },
     {
       "id": "rule",
@@ -2732,7 +2780,7 @@
       "end_seconds": 43.667,
       "action": "A wave of her wrist pops three mirages",
       "grade_gamma": 1.0938,
-      "decoded_luma_min": 142.07,
+      "decoded_luma_min": 142.06,
       "decoded_luma_max": 143.23
     },
     {
@@ -2743,7 +2791,7 @@
       "end_seconds": 45.033,
       "action": "Her hand cups a pool of warm blue light",
       "grade_gamma": 1.1165,
-      "decoded_luma_min": 141.94,
+      "decoded_luma_min": 141.93,
       "decoded_luma_max": 143.17
     },
     {
@@ -2755,7 +2803,7 @@
       "action": "She points out the largest dune beyond them",
       "grade_gamma": 1.0619,
       "decoded_luma_min": 137.97,
-      "decoded_luma_max": 145.03
+      "decoded_luma_max": 145.02
     },
     {
       "id": "wave",
@@ -2763,10 +2811,17 @@
       "out_frame_exclusive": 1466,
       "start_seconds": 46.7,
       "end_seconds": 48.867,
-      "action": "The entire dune rolls its lip toward them",
+      "action": "The lip rises and curls as the camera sweeps low toward the banking shield. The returned carve starts at frame 1436.",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 131.56,
-      "decoded_luma_max": 139.16
+      "decoded_luma_min": 119.96,
+      "decoded_luma_max": 136.93,
+      "returned_take_ranges": [
+        {
+          "file": "surf.mp4",
+          "first": 1436,
+          "end": 1466
+        }
+      ]
     },
     {
       "id": "board",
@@ -2774,10 +2829,17 @@
       "out_frame_exclusive": 1512,
       "start_seconds": 48.867,
       "end_seconds": 50.4,
-      "action": "Both kids drop their weight onto the bronze shield",
+      "action": "The kids carve inside the breaking dune under clear sticker sky. A brief wide from frame 1489 shows the breaking lip and bronze-shield wake.",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 117.01,
-      "decoded_luma_max": 118.74
+      "decoded_luma_min": 122.77,
+      "decoded_luma_max": 135.88,
+      "returned_take_ranges": [
+        {
+          "file": "surf.mp4",
+          "first": 1466,
+          "end": 1489
+        }
+      ]
     },
     {
       "id": "sled",
@@ -2785,10 +2847,10 @@
       "out_frame_exclusive": 1569,
       "start_seconds": 50.4,
       "end_seconds": 52.3,
-      "action": "They bank past the pitching curl, trailing sand",
+      "action": "The wide gives way at frame 1513 to a low front-on chase. Both kids counterbalance as their planted feet travel with the shield.",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 119.42,
-      "decoded_luma_max": 122.4
+      "decoded_luma_min": 118.33,
+      "decoded_luma_max": 133.03
     },
     {
       "id": "sneeze",
@@ -2799,7 +2861,7 @@
       "action": "An orange wall overtakes the sky",
       "grade_gamma": 1.0585,
       "decoded_luma_min": 141.98,
-      "decoded_luma_max": 143.46
+      "decoded_luma_max": 143.45
     },
     {
       "id": "hitstorm",
@@ -2809,7 +2871,7 @@
       "end_seconds": 55.533,
       "action": "The wind hits their shield and they brace",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 130.28,
+      "decoded_luma_min": 130.27,
       "decoded_luma_max": 135.89
     },
     {
@@ -2818,10 +2880,10 @@
       "out_frame_exclusive": 1706,
       "start_seconds": 55.533,
       "end_seconds": 56.867,
-      "action": "They run in behind the cactus",
+      "action": "The nervous cactus stands out in front of the kids and sees the danger.",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 131.92,
-      "decoded_luma_max": 141.56
+      "decoded_luma_min": 135.35,
+      "decoded_luma_max": 136.69
     },
     {
       "id": "shuffle",
@@ -2829,10 +2891,10 @@
       "out_frame_exclusive": 1755,
       "start_seconds": 56.867,
       "end_seconds": 58.5,
-      "action": "It shuffles out and hides behind them instead",
+      "action": "The cactus shuffles around both kids, ducks behind them and folds the two arms over its flower.",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 135.21,
-      "decoded_luma_max": 138.09
+      "decoded_luma_min": 135.04,
+      "decoded_luma_max": 144.3
     },
     {
       "id": "sandcastle",
@@ -2843,7 +2905,7 @@
       "action": "The boy shakes off a coating of sand, Tianna laughs",
       "grade_gamma": 1.0183,
       "decoded_luma_min": 142.03,
-      "decoded_luma_max": 143.42
+      "decoded_luma_max": 143.43
     },
     {
       "id": "home",
@@ -2853,7 +2915,7 @@
       "end_seconds": 62.233,
       "action": "The boy looks up at the distant mirror in the sky",
       "grade_gamma": 1.0888,
-      "decoded_luma_min": 140.9,
+      "decoded_luma_min": 140.89,
       "decoded_luma_max": 142.15
     },
     {
@@ -2865,7 +2927,7 @@
       "action": "A backward step stops halfway",
       "grade_gamma": 1.0927,
       "decoded_luma_min": 140.81,
-      "decoded_luma_max": 142.37
+      "decoded_luma_max": 142.36
     },
     {
       "id": "quake",
@@ -2875,7 +2937,7 @@
       "end_seconds": 64.667,
       "action": "Concentric ripples shudder under their shoes",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 132.37,
+      "decoded_luma_min": 132.36,
       "decoded_luma_max": 136.27
     },
     {
@@ -2929,8 +2991,8 @@
       "end_seconds": 71.233,
       "action": "Blue light crosses the boy's eyes as he recognizes it",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 132.47,
-      "decoded_luma_max": 135.79
+      "decoded_luma_min": 132.45,
+      "decoded_luma_max": 135.78
     },
     {
       "id": "warning",
@@ -2962,8 +3024,8 @@
       "end_seconds": 76.5,
       "action": "The boy's knees shake and his weight goes back",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 135.49,
-      "decoded_luma_max": 138.74
+      "decoded_luma_min": 135.48,
+      "decoded_luma_max": 138.73
     },
     {
       "id": "friend",
@@ -2985,7 +3047,7 @@
       "action": "Fingers clamp on a sandy ankle",
       "grade_gamma": 1.0626,
       "decoded_luma_min": 141.62,
-      "decoded_luma_max": 143.82
+      "decoded_luma_max": 143.81
     },
     {
       "id": "climb",
@@ -3018,7 +3080,7 @@
       "action": "The free hand sweeps past, the boy clings",
       "grade_gamma": 1.0,
       "decoded_luma_min": 137.56,
-      "decoded_luma_max": 140.84
+      "decoded_luma_max": 140.85
     },
     {
       "id": "touch",
@@ -3028,7 +3090,7 @@
       "end_seconds": 85.5,
       "action": "He reaches the blue shard on the giant's head",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 139.68,
+      "decoded_luma_min": 139.69,
       "decoded_luma_max": 142.62
     },
     {
@@ -3039,8 +3101,8 @@
       "end_seconds": 87.0,
       "action": "Warm light travels over his transparent fingertip and sleeve",
       "grade_gamma": 1.4799,
-      "decoded_luma_min": 134.68,
-      "decoded_luma_max": 151.32,
+      "decoded_luma_min": 134.69,
+      "decoded_luma_max": 151.31,
       "framing": "Single full-frame moving detail of his glass finger."
     },
     {
@@ -3051,8 +3113,8 @@
       "end_seconds": 89.133,
       "action": "The rising glass pieces spiral around the child",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 124.81,
-      "decoded_luma_max": 126.06,
+      "decoded_luma_min": 124.8,
+      "decoded_luma_max": 126.05,
       "returned_take_ranges": [
         {
           "file": "head.mp4",
@@ -3073,7 +3135,7 @@
       "action": "The snow-globe ring draws in to a bright click",
       "grade_gamma": 1.0,
       "decoded_luma_min": 126.32,
-      "decoded_luma_max": 143.15,
+      "decoded_luma_max": 143.16,
       "returned_take_ranges": [
         {
           "file": "head.mp4",
@@ -3094,7 +3156,7 @@
       "action": "The reflection is a head, whole and suspended",
       "grade_gamma": 1.0253,
       "decoded_luma_min": 140.25,
-      "decoded_luma_max": 143.66
+      "decoded_luma_max": 143.67
     },
     {
       "id": "land",
@@ -3115,8 +3177,8 @@
       "end_seconds": 96.7,
       "action": "Its gold crown catches the sun at a crooked angle",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 131.78,
-      "decoded_luma_max": 136.51
+      "decoded_luma_min": 131.79,
+      "decoded_luma_max": 136.52
     },
     {
       "id": "wobble",
@@ -3126,8 +3188,8 @@
       "end_seconds": 98.6,
       "action": "The head wobbles, trying to straighten its own crown",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 136.01,
-      "decoded_luma_max": 142.18
+      "decoded_luma_min": 136.0,
+      "decoded_luma_max": 142.19
     },
     {
       "id": "fix",
@@ -3138,7 +3200,7 @@
       "action": "Two hands level the crooked gold rim, the twin winks",
       "grade_gamma": 1.0,
       "decoded_luma_min": 131.02,
-      "decoded_luma_max": 132.26
+      "decoded_luma_max": 132.25
     },
     {
       "id": "nose",
@@ -3168,10 +3230,10 @@
       "out_frame_exclusive": 3196,
       "start_seconds": 104.433,
       "end_seconds": 106.533,
-      "action": "The reflection catches the fist between its teeth",
-      "grade_gamma": 1.0722,
-      "decoded_luma_min": 142.31,
-      "decoded_luma_max": 142.79
+      "action": "A close shot shows the fist caught between the upper and lower teeth. The sand giant opens his mouth in surprise in the reaction at frame 3180.",
+      "grade_gamma": 1.0793777465820313,
+      "decoded_luma_min": 139.4,
+      "decoded_luma_max": 144.19
     },
     {
       "id": "respect",
@@ -3181,8 +3243,8 @@
       "end_seconds": 109.433,
       "action": "The sandy fist retreats, the giant looks to the gold crown",
       "grade_gamma": 1.0037,
-      "decoded_luma_min": 140.4,
-      "decoded_luma_max": 145.8
+      "decoded_luma_min": 140.39,
+      "decoded_luma_max": 145.81
     },
     {
       "id": "kneel",
@@ -3190,10 +3252,10 @@
       "out_frame_exclusive": 3334,
       "start_seconds": 109.433,
       "end_seconds": 111.133,
-      "action": "The giant drops to one knee with his hand over his heart",
-      "grade_gamma": 1.0,
-      "decoded_luma_min": 140.8,
-      "decoded_luma_max": 143.62
+      "action": "The giant drops one knee into the sand, throws up a fan of grains and bows his head toward the boy on the crowned reflection.",
+      "grade_gamma": 1.0718399047851563,
+      "decoded_luma_min": 138.16,
+      "decoded_luma_max": 144.08
     },
     {
       "id": "ride",
@@ -3203,8 +3265,8 @@
       "end_seconds": 112.833,
       "action": "Tianna rides the crown, the boy rides the nose",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 131.6,
-      "decoded_luma_max": 138.67
+      "decoded_luma_min": 131.59,
+      "decoded_luma_max": 138.66
     },
     {
       "id": "return",
@@ -3214,8 +3276,8 @@
       "end_seconds": 114.2,
       "action": "They roll through the desert mirror into the hall",
       "grade_gamma": 0.8809,
-      "decoded_luma_min": 104.33,
-      "decoded_luma_max": 110.86
+      "decoded_luma_min": 104.32,
+      "decoded_luma_max": 110.84
     },
     {
       "id": "quiet",
@@ -3225,8 +3287,8 @@
       "end_seconds": 115.933,
       "action": "The reflection stops and its expression goes quiet",
       "grade_gamma": 0.7373,
-      "decoded_luma_min": 105.74,
-      "decoded_luma_max": 109.02
+      "decoded_luma_min": 105.73,
+      "decoded_luma_max": 109.01
     },
     {
       "id": "forestglass",
@@ -3236,8 +3298,8 @@
       "end_seconds": 117.8,
       "action": "Follow its gaze to the forest mirror",
       "grade_gamma": 0.5936,
-      "decoded_luma_min": 102.45,
-      "decoded_luma_max": 111.79
+      "decoded_luma_min": 102.44,
+      "decoded_luma_max": 111.78
     },
     {
       "id": "walk",
@@ -3245,10 +3307,10 @@
       "out_frame_exclusive": 3603,
       "start_seconds": 117.8,
       "end_seconds": 120.1,
-      "action": "Inside the glass, the headless body walks among the oaks",
+      "action": "A wider view through the forest mirror shows the crownless headless body raising a hand with the king beside it.",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 97.84,
-      "decoded_luma_max": 127.35,
+      "decoded_luma_min": 116.39,
+      "decoded_luma_max": 119.31,
       "returned_take_ranges": [
         {
           "file": "body.mp4",
@@ -3266,10 +3328,10 @@
       "out_frame_exclusive": 3664,
       "start_seconds": 120.1,
       "end_seconds": 122.133,
-      "action": "Its shoulder bumps a trunk, leaves and birds scatter",
-      "grade_gamma": 0.9626,
-      "decoded_luma_min": 103.0,
-      "decoded_luma_max": 110.43
+      "action": "From a wider angle the headless body stumbles into the tree with its raised hand inside the shot.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 106.37,
+      "decoded_luma_max": 111.43
     },
     {
       "id": "blind",
@@ -3277,10 +3339,10 @@
       "out_frame_exclusive": 3725,
       "start_seconds": 122.133,
       "end_seconds": 124.167,
-      "action": "It feels its way around the next tree",
-      "grade_gamma": 0.8092,
-      "decoded_luma_min": 103.79,
-      "decoded_luma_max": 110.72
+      "action": "The headless body feels its way through the trees with the whole figure in frame.",
+      "grade_gamma": 0.8990493774414061,
+      "decoded_luma_min": 106.31,
+      "decoded_luma_max": 108.67
     },
     {
       "id": "searching",
@@ -3288,10 +3350,10 @@
       "out_frame_exclusive": 3783,
       "start_seconds": 124.167,
       "end_seconds": 126.1,
-      "action": "Its free palm searches above the empty collar",
-      "grade_gamma": 0.8319,
-      "decoded_luma_min": 105.5,
-      "decoded_luma_max": 109.3
+      "action": "A wider view shows the body searching among the trunks.",
+      "grade_gamma": 0.8490676879882812,
+      "decoded_luma_min": 105.03,
+      "decoded_luma_max": 109.64
     },
     {
       "id": "pat",
@@ -3299,10 +3361,10 @@
       "out_frame_exclusive": 3853,
       "start_seconds": 126.1,
       "end_seconds": 128.433,
-      "action": "It pats the place where the crown would be",
-      "grade_gamma": 0.9689,
-      "decoded_luma_min": 100.32,
-      "decoded_luma_max": 115.61
+      "action": "The headless body reaches for its absent crown. The king keeps hold of the other hand.",
+      "grade_gamma": 0.9769790649414062,
+      "decoded_luma_min": 105.97,
+      "decoded_luma_max": 108.21
     },
     {
       "id": "escort",
@@ -3310,10 +3372,10 @@
       "out_frame_exclusive": 3914,
       "start_seconds": 128.433,
       "end_seconds": 130.467,
-      "action": "The king is holding the other hand by a finger",
-      "grade_gamma": 0.922,
-      "decoded_luma_min": 105.79,
-      "decoded_luma_max": 109.08
+      "action": "The king closes his hand and thumb around the blue finger. The grip reads in profile alongside his face.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 110.5,
+      "decoded_luma_max": 118.72
     },
     {
       "id": "goodboy",
@@ -3323,8 +3385,8 @@
       "end_seconds": 133.133,
       "action": "The king looks back and tugs, saying Good boy",
       "grade_gamma": 1.0,
-      "decoded_luma_min": 115.8,
-      "decoded_luma_max": 116.64
+      "decoded_luma_min": 115.77,
+      "decoded_luma_max": 116.6
     },
     {
       "id": "follow",
@@ -3332,10 +3394,10 @@
       "out_frame_exclusive": 4026,
       "start_seconds": 133.133,
       "end_seconds": 134.2,
-      "action": "Both walk deeper into the trees, then hold the last image",
-      "grade_gamma": 0.948,
-      "decoded_luma_min": 107.02,
-      "decoded_luma_max": 107.77
+      "action": "From behind, the king leads the still-hand-in-hand body away down the forest path and hold on their backs.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 108.67,
+      "decoded_luma_max": 114.28
     }
   ],
   "line_check": [
@@ -3867,5 +3929,43 @@
         "follow"
       ]
     }
-  ]
+  ],
+  "revision": {
+    "round": 1,
+    "reviewed_commit": "44ab86930ac4d601f850a379c989768b0712feff",
+    "requests": 9,
+    "surf_source_commit": "9eff473108ef861b5d08c94332bced2432277e8b",
+    "filmed_actions": {
+      "fist": "At eye level in the gallery the boy studies his hand as he resolves to find each piece.",
+      "guide": "Tianna sits on a sculpted dune crest. The boy approaches from below.",
+      "eyes": "Her feet brace on the crest and she pushes up from the seated pose.",
+      "wave": "The lip rises and curls as the camera sweeps low toward the banking shield. The returned carve starts at frame 1436.",
+      "board": "The kids carve inside the breaking dune under clear sticker sky. A brief wide from frame 1489 shows the breaking lip and bronze-shield wake.",
+      "sled": "The wide gives way at frame 1513 to a low front-on chase. Both kids counterbalance as their planted feet travel with the shield.",
+      "hide": "The nervous cactus stands out in front of the kids and sees the danger.",
+      "shuffle": "The cactus shuffles around both kids, ducks behind them and folds the two arms over its flower.",
+      "chomp": "A close shot shows the fist caught between the upper and lower teeth. The sand giant opens his mouth in surprise in the reaction at frame 3180.",
+      "kneel": "The giant drops one knee into the sand, throws up a fan of grains and bows his head toward the boy on the crowned reflection.",
+      "walk": "A wider view through the forest mirror shows the crownless headless body raising a hand with the king beside it.",
+      "bump": "From a wider angle the headless body stumbles into the tree with its raised hand inside the shot.",
+      "blind": "The headless body feels its way through the trees with the whole figure in frame.",
+      "searching": "A wider view shows the body searching among the trunks.",
+      "pat": "The headless body reaches for its absent crown. The king keeps hold of the other hand.",
+      "escort": "The king closes his hand and thumb around the blue finger. The grip reads in profile alongside his face.",
+      "follow": "From behind, the king leads the still-hand-in-hand body away down the forest path and hold on their backs."
+    },
+    "surf_cuts_frames": [
+      1401,
+      1436,
+      1489,
+      1513
+    ],
+    "sticker_sky": "The returned carve crosses 49 seconds. Its portrait gate includes 319 pixels of additional sky.",
+    "locked_voice": "Both editions preserve every AAC packet, its presentation time, and the decoded PCM of the reviewed film.",
+    "unchanged_picture": "Outside the requested actions the original decoded pictures match exactly, except for 97 frames of the original badge footage, which share a group of pictures with the new crest scene. These 97 source frames were encoded again.",
+    "forest_grade_gamma": {
+      "walk-kling": 1.221474,
+      "walk-native": 0.862441
+    }
+  }
 }
