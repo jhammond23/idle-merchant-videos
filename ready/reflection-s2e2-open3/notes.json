@@ -1,0 +1,4037 @@
+{
+  "title": "THE SAND GIANT KNELT TO ME.",
+  "series": "Reflection",
+  "season": 2,
+  "episode": 2,
+  "frame_0": "A wide view of a warm desert valley rushes into the towering sand giant and the child beneath him.",
+  "package_differences": [
+    "The lake rise switches to the existing wider E1-B take after the first 22 frames. The E1 shove is framed wider to keep the arm inside the picture.",
+    "The closing Kling snow-globe shot uses a tracked wide plate from the approved giant scene to preserve both hands.",
+    "The first 0.75 s of the forest take are used before cutting to original forest animation. The far elbow approaches the edge earlier than the raised hand."
+  ],
+  "setting": "The desert mirror",
+  "summary": "A boy and Tianna recover his reflectionâ€™s head from a crowned sand giant. In the next mirror, the king leads the missing body through a forest.",
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "length_seconds": 141.066667,
+  "picture_frames": 4232,
+  "narration_slot_seconds": 140.066667,
+  "final_image_hold_seconds": 1.0,
+  "files": {
+    "clean.mp4": {
+      "bytes": 24948185,
+      "sha256": "435a4a0d413bb613cca2baf848199f29f652aff54bfc89bcf7959a1e225e3e6d"
+    },
+    "notext.mp4": {
+      "bytes": 24966250,
+      "sha256": "2a16da8fd8f1f06ad47cfaab062afbcddb088446dc5e10643323b4d563fbaf6c"
+    },
+    "cover.png": {
+      "bytes": 243864,
+      "sha256": "0b8122fe69682bd187be3b70a45d9712f859f271341deddc819d1b2a3575b2c0"
+    }
+  },
+  "inputs": {
+    "branch": "scripts-inbox",
+    "commit": "29648b6",
+    "files": {
+      "BUILD-PACKAGE.md": {
+        "sha256": "216be50d0d1e6845adaa701bbf7e2b40ede39ad99c37a05450c205f3db0c2770",
+        "git_blob": "59cbab98560de2e72b21ebd00032f0750d1da78d",
+        "bytes": 8670
+      },
+      "SHOT-IDEAS.md": {
+        "sha256": "683b97d8182d417680fc938084de5e975e6817863fa87493d068281f3b669cf4",
+        "git_blob": "a70870eaa114c941a9772021574ea95f4ef4da6d",
+        "bytes": 7959
+      },
+      "lines.srt": {
+        "sha256": "78d1e887160f5ad2970d734495440b93e08f59c51f8b0a9a5e4242c79196d07c",
+        "git_blob": "039e9eff482eb117bbe70bbb2a6c1dde9b992f93",
+        "bytes": 4189
+      },
+      "script.txt": {
+        "sha256": "2463e619950e1981f143cf18de5288b707ceee66604e799212ad1a305135d09b",
+        "git_blob": "c015c73f4d19e6b39fd5adc1fc534d4f7aa9a24d",
+        "bytes": 2328
+      },
+      "voice-final.mp3": {
+        "sha256": "a00b9316ede06a13d8dad47af8d43370265080d4f01f86b0ec5ef576c9146a51",
+        "git_blob": "f35846114815475e7241be7bcb45f4790e6c9f34",
+        "bytes": 3221037
+      },
+      "word-timings.json": {
+        "sha256": "8c841c8c7331910f5c528908fa157301d38249c586d528af844ef3fdcc99abfd",
+        "git_blob": "d45bc066a57399bdde69515c3b79ff1150f40892",
+        "bytes": 15445
+      }
+    },
+    "original_voice_seconds": 134.148313
+  },
+  "approval_stills_commit": "c6d35c2e61d256a6a595e30c84261b54be59d09d",
+  "source_frame_commit": "cf1351b5b4e59168491f4653b2b4333426309e44",
+  "progress_proof_commit": "aad9f46bc5318ba1254ead8d291529af7456986d",
+  "initial_progress_review_commit": "c5e9b480329be5d60ea058fb66abb7b4ca4e952e",
+  "opening": {
+    "first_frame": "A wide view of a warm desert valley rushes into the towering sand giant and the child beneath him.",
+    "cover": "First decoded frame of this edition’s notext.mp4.",
+    "cover_decoded_rgb_sha256": "e84c4af7a274abad76a09ce8c80674035a6bf6673123dfc6c4f0c5b993c7482b",
+    "reserved_title_band_percent": [
+      9,
+      20
+    ],
+    "opening_seconds_reserved": 3,
+    "caption_ink_pixels_in_title_band": 0,
+    "recap": "After the cold open, the complete corrected rule-hook film from the audited round-one commit plays from its original frame zero.",
+    "posted_source_commit": "df18f03",
+    "wide_rise_commit": "12e9c39394ad1ed3768e26463484cc2e86835eda",
+    "opening_version": "Mid-action",
+    "flight": {
+      "first_frame": 0,
+      "landing_frame": 15,
+      "landing_seconds": 0.5,
+      "shutter_frames": 0.95,
+      "score": "No added intro sting or crash-zoom sound."
+    },
+    "audit_parent": "8b967a537a13d4c39bdc9e802a2a394bc1f65c38",
+    "film_time_offset_seconds": 5.866666666666666,
+    "cold_open_voice": [
+      {
+        "at": 0.025,
+        "source_file": "voice-final.mp3",
+        "source_start": 64.66,
+        "source_end": 68.126,
+        "speed": 1
+      },
+      {
+        "at": 3.6,
+        "source_file": "voice-final.mp3",
+        "source_start": 76.488,
+        "source_end": 78.486,
+        "speed": 1
+      }
+    ],
+    "return_to_lake": 5.866666666666666,
+    "word_time_source": "Pinned original word-timings.json. Only the copied opening lines have new presentation times.",
+    "transition": "Direct cut to the town lake."
+  },
+  "kling": {
+    "branch": "scripts-inbox",
+    "commit": "6af1984126838b76d89072423e62a7953dff1aba",
+    "source_directory": "reflection-s2e2/kling/",
+    "files": {
+      "body.mp4": "f02cde07b81f0705175e31d2deacc2104a09a482",
+      "giant.mp4": "031032f2dbf7ce795da5302913874bba9e1bd436",
+      "head.mp4": "5e8c9eaa4603a84e7fcad4f9269384012955feb7",
+      "surf.mp4": "d826c4648a2a2c275af62332aa78df37cd8866b3"
+    },
+    "ranges": [
+      {
+        "file": "giant.mp4",
+        "role": "giant",
+        "first": 2116,
+        "end": 2175,
+        "take_first": 7,
+        "take_end": 56
+      },
+      {
+        "file": "head.mp4",
+        "role": "head",
+        "first": 2786,
+        "end": 2850,
+        "take_first": 0,
+        "take_end": 41
+      },
+      {
+        "file": "head.mp4",
+        "role": "head",
+        "first": 2850,
+        "end": 2884,
+        "take_first": 72,
+        "take_end": 112
+      },
+      {
+        "file": "body.mp4",
+        "role": "body",
+        "first": 3710,
+        "end": 3733,
+        "take_first": 0,
+        "take_end": 18
+      },
+      {
+        "file": "surf.mp4",
+        "role": "surf",
+        "first": 1612,
+        "end": 1665,
+        "take_first": 36,
+        "take_end": 78.4
+      },
+      {
+        "file": "giant.mp4",
+        "role": "opening giant",
+        "first": 15,
+        "end": 74,
+        "take_first": 7,
+        "take_end": 56
+      }
+    ],
+    "forest_take": "The central supplied picture is registered inside a wider plate rendered from its source forest camera. Native full-body coverage follows frame 3556.",
+    "snow_globe": "The closing ring and child are from the delivered Kling picture. Its optical push is matched to a moving wide plate from the approved scene so both sand fists remain visible.",
+    "range_units": "first/end are output frames at 30 fps. take_first/take_end are supplied source frames at 24 fps. All ends are exclusive.",
+    "surf_return_commit": "162c21ca4a9d997471e4c0635f10c2a12021f954",
+    "surf": {
+      "commit": "162c21c",
+      "git_blob": "d826c4648a2a2c275af62332aa78df37cd8866b3",
+      "source_start_seconds": 1.5,
+      "source_end_seconds": 3.2666666666666666,
+      "first_frame": 1612,
+      "end_frame_exclusive": 1665,
+      "vertical_reframe_pixels": 319,
+      "conform": "24 to 30 fps motion-compensated"
+    }
+  },
+  "audio": {
+    "voice": "voice-final.mp3",
+    "retimed": false,
+    "music": false,
+    "cues": 240,
+    "ambiences": [
+      "lake and village",
+      "castle hall",
+      "desert wind and rolling sand",
+      "forest"
+    ],
+    "credits": [
+      {
+        "name": "bite",
+        "author": "wadaltmon",
+        "description": "Bite of an apple; Blue Snowball microphone",
+        "source": "https://freesound.org/people/wadaltmon/sounds/275015/",
+        "license": "CC0 1.0",
+        "file": "bite.mp3"
+      },
+      {
+        "file": "china.mp3",
+        "author": "LanooskiProductions",
+        "source": "https://freesound.org/people/LanooskiProductions/sounds/394794/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "fs_arrow-whoosh-five-passes-3.mp3",
+        "title": "arrow-whoosh-five-passes-3.mp3",
+        "src": "Freesound via GPT download 11-30: [S27-05 Five arrows whoosh by.wav](https://freesound.org/people/craigsmith/sounds/675821/) by craigsmith",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_boulder-hit-rock-pile-1.flac",
+        "title": "boulder-hit-rock-pile-1.wav",
+        "src": "Freesound via GPT download 11-30: [Foley_Rocks_Stones_Impacts_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/567701/) by Nox_Sound",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_cliff-wind-pyrenees-loop-1.flac",
+        "title": "cliff-wind-pyrenees-loop-1.wav",
+        "src": "Freesound via GPT download 11-30: [Tramontane Wind on Top of the Canigou Mountain (French Pyrenees)](https://freesound.org/people/davidlagarde/sounds/759918/) by davidlagarde",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_cliff-wind-swiss-alps-loop-2.flac",
+        "title": "cliff-wind-swiss-alps-loop-2.wav",
+        "src": "Freesound via GPT download 11-30: [mountain wind heavy strong gusts Swiss Alps.flac](https://freesound.org/people/kyles/sounds/454092/) by kyles",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_giant-stomp-forest-1.flac",
+        "title": "giant-stomp-forest-1.wav",
+        "src": "Freesound via GPT download 11-30: [HeavyFootStompsInForest4.wav](https://freesound.org/people/GaryBran/sounds/75266/) by GaryBran",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_giant-stomp-heavy-run-2.flac",
+        "title": "giant-stomp-heavy-run-2.wav",
+        "src": "Freesound via GPT download 11-30: [Stomp run](https://freesound.org/people/katarina.bubalo/sounds/737595/) by katarina.bubalo",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_magic-sparkle-chime-bar-2.flac",
+        "title": "magic-sparkle-chime-bar-2.wav",
+        "src": "Freesound via GPT download 11-30: [chimes bar](https://freesound.org/people/urupin/sounds/122056/) by urupin",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "title": "magic-sparkle-wind-chimes-1.wav",
+        "src": "Freesound via GPT download 11-30: [chimes](https://freesound.org/people/opalmirage/sounds/666751/) by opalmirage",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_stone-grind-dragged-slab-1.mp3",
+        "title": "stone-grind-dragged-slab-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy Stone Scraping, Being Dragged](https://freesound.org/people/CheatinSloth/sounds/738784/) by CheatinSloth",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_town-square-swallows-market-loop-1.flac",
+        "title": "town-square-swallows-market-loop-1.wav",
+        "src": "Freesound via GPT download 11-30: [Village square voices birds](https://freesound.org/people/Martin.Sadoux/sounds/422585/) by Martin.Sadoux and [S13-06 Crowd walla at outdoor farmersâ€™ market.wav](https://freesound.org/people/craigsmith/sounds/675026/) by craigsmith",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_wind-gust-heavy-1.mp3",
+        "title": "wind-gust-heavy-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy gusts of wind](https://freesound.org/people/SamsterBirdies/sounds/565140/) by SamsterBirdies",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_wind-gust-trees-2.flac",
+        "title": "wind-gust-trees-2.wav",
+        "src": "Freesound via GPT download 11-30: [medium heavy wind gusts 1](https://freesound.org/people/Yoyodaman234/sounds/331222/) by Yoyodaman234",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "fs_wing-flaps-close-bird-2.mp3",
+        "title": "wing-flaps-close-bird-2.mp3",
+        "src": "Freesound via GPT download 11-30: [bird wings flapping.wav](https://freesound.org/people/21100495/sounds/655322/) by 21100495",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "ice.mp3",
+        "author": "Vrymaa",
+        "source": "https://freesound.org/people/Vrymaa/sounds/737896/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "kn_cloth1.wav",
+        "title": "cloth1",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_cloth3.wav",
+        "title": "cloth3",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_creak2.wav",
+        "title": "creak2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_dropLeather.wav",
+        "title": "dropLeather",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_footstep00.wav",
+        "title": "footstep00",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_footstep01.wav",
+        "title": "footstep01",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_footstep02.wav",
+        "title": "footstep02",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_footstep03.wav",
+        "title": "footstep03",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_footstep04.wav",
+        "title": "footstep04",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_footstep05.wav",
+        "title": "footstep05",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_footstep06.wav",
+        "title": "footstep06",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_footstep07.wav",
+        "title": "footstep07",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_footstep08.wav",
+        "title": "footstep08",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_footstep09.wav",
+        "title": "footstep09",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_handleSmallLeather.wav",
+        "title": "handleSmallLeather",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_metalClick.wav",
+        "title": "metalClick",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "file": "kn_metalPot2.wav",
+        "title": "metalPot2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0"
+      },
+      {
+        "name": "laugh",
+        "author": "squashy555",
+        "description": "A natural laugh recorded with a Tascam DR-07 MkII",
+        "source": "https://freesound.org/people/squashy555/sounds/240324/",
+        "license": "CC0 1.0",
+        "file": "laugh.mp3"
+      },
+      {
+        "name": "pop",
+        "author": "FngerSounds",
+        "description": "Finger popping against the mouth; TASCAM DR-05",
+        "source": "https://freesound.org/people/FngerSounds/sounds/249678/",
+        "license": "CC0 1.0",
+        "file": "pop.mp3"
+      },
+      {
+        "file": "room.mp3",
+        "author": "composingatnight",
+        "source": "https://freesound.org/people/composingatnight/sounds/697579/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "rumble.mp3",
+        "author": "AlBundyX",
+        "source": "https://freesound.org/people/AlBundyX/sounds/549014/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "sand",
+        "author": "mariethompson",
+        "description": "Sand scrabbled and poured on a hard surface",
+        "source": "https://freesound.org/people/mariethompson/sounds/516923/",
+        "license": "CC0 1.0",
+        "file": "sand.mp3"
+      },
+      {
+        "name": "squeak",
+        "author": "Aiyumi",
+        "description": "Small rubber squeak toy squeezed by hand; Zoom H4n",
+        "source": "https://freesound.org/people/Aiyumi/sounds/245081/",
+        "license": "CC0 1.0",
+        "file": "squeak.mp3"
+      },
+      {
+        "file": "strike.mp3",
+        "author": "deleted_user_3656686",
+        "source": "https://freesound.org/people/deleted_user_3656686/sounds/418194/",
+        "license": "CC0 1.0"
+      },
+      {
+        "file": "water.mp3",
+        "author": "qubodup",
+        "source": "https://freesound.org/people/qubodup/sounds/792932/",
+        "license": "CC0 1.0",
+        "recording": "Slow Single Water Drop Splash, recorded with a Shure SM7B."
+      }
+    ],
+    "recorded_effect_cues": [
+      {
+        "at": 5.866667,
+        "duration": 6.5,
+        "file": "fs_town-square-swallows-market-loop-1.flac",
+        "take_in": 1.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 5.866667,
+        "duration": 4.48,
+        "file": "water.mp3",
+        "take_in": 0.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 5.896667,
+        "duration": 0.334,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.94,
+        "bed": false
+      },
+      {
+        "at": 6.566667,
+        "duration": 0.314,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.999,
+        "bed": false
+      },
+      {
+        "at": 7.516667,
+        "duration": 0.307,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 1.022,
+        "bed": false
+      },
+      {
+        "at": 8.346667,
+        "duration": 0.316,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.994,
+        "bed": false
+      },
+      {
+        "at": 9.116667,
+        "duration": 0.337,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.932,
+        "bed": false
+      },
+      {
+        "at": 10.466667,
+        "duration": 0.359,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.875,
+        "bed": false
+      },
+      {
+        "at": 11.406667,
+        "duration": 0.67,
+        "file": "fs_magic-sparkle-chime-bar-2.flac",
+        "take_in": 0.029,
+        "playback": 0.859,
+        "bed": false
+      },
+      {
+        "at": 12.156667,
+        "duration": 11.61,
+        "file": "room.mp3",
+        "take_in": 0.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 12.346667,
+        "duration": 0.39,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.893,
+        "bed": false
+      },
+      {
+        "at": 12.656667,
+        "duration": 0.39,
+        "file": "fs_boulder-hit-rock-pile-1.flac",
+        "take_in": 0.018,
+        "playback": 0.956,
+        "bed": false
+      },
+      {
+        "at": 13.126667,
+        "duration": 0.42,
+        "file": "fs_arrow-whoosh-five-passes-3.mp3",
+        "take_in": 0.359,
+        "playback": 1.009,
+        "bed": false
+      },
+      {
+        "at": 13.646667,
+        "duration": 0.43,
+        "file": "strike.mp3",
+        "take_in": 0.0,
+        "playback": 1.02,
+        "bed": false
+      },
+      {
+        "at": 13.736667,
+        "duration": 0.64,
+        "file": "ice.mp3",
+        "take_in": 0.925,
+        "playback": 0.98,
+        "bed": false
+      },
+      {
+        "at": 13.916667,
+        "duration": 0.73,
+        "file": "china.mp3",
+        "take_in": 0.538,
+        "playback": 0.916,
+        "bed": false
+      },
+      {
+        "at": 14.346667,
+        "duration": 0.92,
+        "file": "china.mp3",
+        "take_in": 0.538,
+        "playback": 0.867,
+        "bed": false
+      },
+      {
+        "at": 14.946667,
+        "duration": 0.55,
+        "file": "ice.mp3",
+        "take_in": 0.925,
+        "playback": 0.863,
+        "bed": false
+      },
+      {
+        "at": 15.456667,
+        "duration": 0.23,
+        "file": "kn_footstep00.wav",
+        "take_in": 0.023,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 15.506667,
+        "duration": 0.474,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.907,
+        "bed": false
+      },
+      {
+        "at": 15.866667,
+        "duration": 0.23,
+        "file": "kn_footstep01.wav",
+        "take_in": 0.032,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 16.276667,
+        "duration": 0.23,
+        "file": "kn_footstep02.wav",
+        "take_in": 0.012,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 16.806667,
+        "duration": 0.277,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 0.971,
+        "bed": false
+      },
+      {
+        "at": 17.276667,
+        "duration": 0.37,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 1.017,
+        "bed": false
+      },
+      {
+        "at": 18.076667,
+        "duration": 0.31,
+        "file": "ice.mp3",
+        "take_in": 0.925,
+        "playback": 1.014,
+        "bed": false
+      },
+      {
+        "at": 19.276667,
+        "duration": 0.61,
+        "file": "fs_wind-gust-heavy-1.mp3",
+        "take_in": 0.03,
+        "playback": 0.966,
+        "bed": false
+      },
+      {
+        "at": 20.626667,
+        "duration": 0.98,
+        "file": "fs_cliff-wind-pyrenees-loop-1.flac",
+        "take_in": 1.757,
+        "playback": 0.901,
+        "bed": false
+      },
+      {
+        "at": 22.116667,
+        "duration": 0.65,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.069,
+        "playback": 0.861,
+        "bed": false
+      },
+      {
+        "at": 22.776667,
+        "duration": 37.06,
+        "file": "fs_cliff-wind-pyrenees-loop-1.flac",
+        "take_in": 2.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 23.236667,
+        "duration": 0.33,
+        "file": "kn_footstep04.wav",
+        "take_in": 0.025,
+        "playback": 0.87,
+        "bed": false
+      },
+      {
+        "at": 23.356667,
+        "duration": 0.23,
+        "file": "kn_footstep01.wav",
+        "take_in": 0.032,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 23.756667,
+        "duration": 0.341,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.922,
+        "bed": false
+      },
+      {
+        "at": 23.796667,
+        "duration": 0.23,
+        "file": "kn_footstep02.wav",
+        "take_in": 0.012,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 24.216667,
+        "duration": 0.53,
+        "file": "ice.mp3",
+        "take_in": 0.925,
+        "playback": 0.986,
+        "bed": false
+      },
+      {
+        "at": 24.676667,
+        "duration": 0.37,
+        "file": "kn_cloth1.wav",
+        "take_in": 0.091,
+        "playback": 1.021,
+        "bed": false
+      },
+      {
+        "at": 25.556667,
+        "duration": 0.71,
+        "file": "sand.mp3",
+        "take_in": 24.58,
+        "playback": 1.006,
+        "bed": false
+      },
+      {
+        "at": 27.006667,
+        "duration": 10.1,
+        "file": "fs_cliff-wind-swiss-alps-loop-2.flac",
+        "take_in": 2.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 27.226667,
+        "duration": 0.61,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.069,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 28.586667,
+        "duration": 0.66,
+        "file": "fs_magic-sparkle-chime-bar-2.flac",
+        "take_in": 0.029,
+        "playback": 0.888,
+        "bed": false
+      },
+      {
+        "at": 29.556667,
+        "duration": 0.49,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.069,
+        "playback": 0.858,
+        "bed": false
+      },
+      {
+        "at": 30.606667,
+        "duration": 0.31,
+        "file": "sand.mp3",
+        "take_in": 35.5,
+        "playback": 0.879,
+        "bed": false
+      },
+      {
+        "at": 30.656667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 5.0,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 30.891667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 5.72,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 31.046667,
+        "duration": 0.3,
+        "file": "sand.mp3",
+        "take_in": 38.23,
+        "playback": 0.938,
+        "bed": false
+      },
+      {
+        "at": 31.126667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 6.44,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 31.361667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 7.16,
+        "playback": 1.05,
+        "bed": false
+      },
+      {
+        "at": 31.476667,
+        "duration": 0.28,
+        "file": "sand.mp3",
+        "take_in": 40.96,
+        "playback": 0.998,
+        "bed": false
+      },
+      {
+        "at": 31.836667,
+        "duration": 0.42,
+        "file": "fs_arrow-whoosh-five-passes-3.mp3",
+        "take_in": 0.359,
+        "playback": 1.022,
+        "bed": false
+      },
+      {
+        "at": 32.166667,
+        "duration": 0.4,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.995,
+        "bed": false
+      },
+      {
+        "at": 32.416667,
+        "duration": 0.36,
+        "file": "sand.mp3",
+        "take_in": 49.15,
+        "playback": 0.934,
+        "bed": false
+      },
+      {
+        "at": 32.936667,
+        "duration": 0.307,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 0.877,
+        "bed": false
+      },
+      {
+        "at": 33.946667,
+        "duration": 0.27,
+        "file": "pop.mp3",
+        "take_in": 0.033,
+        "playback": 0.859,
+        "bed": false
+      },
+      {
+        "at": 34.006667,
+        "duration": 0.29,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.891,
+        "bed": false
+      },
+      {
+        "at": 34.056667,
+        "duration": 0.25,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.069,
+        "playback": 0.954,
+        "bed": false
+      },
+      {
+        "at": 34.536667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 5.0,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 34.566667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 13.8,
+        "playback": 1.008,
+        "bed": false
+      },
+      {
+        "at": 34.826667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 5.72,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 35.116667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 6.44,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 35.216667,
+        "duration": 0.34,
+        "file": "sand.mp3",
+        "take_in": 16.53,
+        "playback": 1.02,
+        "bed": false
+      },
+      {
+        "at": 35.406667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 7.16,
+        "playback": 1.05,
+        "bed": false
+      },
+      {
+        "at": 35.956667,
+        "duration": 0.21,
+        "file": "pop.mp3",
+        "take_in": 0.033,
+        "playback": 0.982,
+        "bed": false
+      },
+      {
+        "at": 36.026667,
+        "duration": 0.29,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.918,
+        "bed": false
+      },
+      {
+        "at": 36.566667,
+        "duration": 0.32,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.868,
+        "bed": false
+      },
+      {
+        "at": 37.026667,
+        "duration": 0.27,
+        "file": "sand.mp3",
+        "take_in": 27.45,
+        "playback": 0.862,
+        "bed": false
+      },
+      {
+        "at": 38.146667,
+        "duration": 0.28,
+        "file": "sand.mp3",
+        "take_in": 30.18,
+        "playback": 0.905,
+        "bed": false
+      },
+      {
+        "at": 38.856667,
+        "duration": 0.324,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.97,
+        "bed": false
+      },
+      {
+        "at": 40.316667,
+        "duration": 0.32,
+        "file": "kn_metalPot2.wav",
+        "take_in": 0.11,
+        "playback": 1.016,
+        "bed": false
+      },
+      {
+        "at": 41.346667,
+        "duration": 0.265,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 1.015,
+        "bed": false
+      },
+      {
+        "at": 42.186667,
+        "duration": 0.31,
+        "file": "kn_metalClick.wav",
+        "take_in": 0.083,
+        "playback": 0.967,
+        "bed": false
+      },
+      {
+        "at": 44.056667,
+        "duration": 0.32,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.903,
+        "bed": false
+      },
+      {
+        "at": 45.506667,
+        "duration": 0.24,
+        "file": "kn_cloth1.wav",
+        "take_in": 0.091,
+        "playback": 0.861,
+        "bed": false
+      },
+      {
+        "at": 46.646667,
+        "duration": 0.4,
+        "file": "fs_arrow-whoosh-five-passes-3.mp3",
+        "take_in": 0.359,
+        "playback": 0.869,
+        "bed": false
+      },
+      {
+        "at": 47.506667,
+        "duration": 0.19,
+        "file": "pop.mp3",
+        "take_in": 0.033,
+        "playback": 0.92,
+        "bed": false
+      },
+      {
+        "at": 48.066667,
+        "duration": 0.2,
+        "file": "pop.mp3",
+        "take_in": 0.033,
+        "playback": 0.984,
+        "bed": false
+      },
+      {
+        "at": 48.606667,
+        "duration": 0.23,
+        "file": "pop.mp3",
+        "take_in": 0.033,
+        "playback": 1.02,
+        "bed": false
+      },
+      {
+        "at": 49.776667,
+        "duration": 0.312,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 1.007,
+        "bed": false
+      },
+      {
+        "at": 50.526667,
+        "duration": 0.57,
+        "file": "fs_magic-sparkle-chime-bar-2.flac",
+        "take_in": 0.029,
+        "playback": 0.952,
+        "bed": false
+      },
+      {
+        "at": 51.326667,
+        "duration": 0.36,
+        "file": "kn_cloth1.wav",
+        "take_in": 0.091,
+        "playback": 0.889,
+        "bed": false
+      },
+      {
+        "at": 52.646667,
+        "duration": 1.76,
+        "file": "rumble.mp3",
+        "take_in": 0.498,
+        "playback": 0.858,
+        "bed": false
+      },
+      {
+        "at": 52.876667,
+        "duration": 8.66,
+        "file": "sand.mp3",
+        "take_in": 12.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 53.026667,
+        "duration": 1.53,
+        "file": "fs_wind-gust-heavy-1.mp3",
+        "take_in": 0.03,
+        "playback": 0.878,
+        "bed": false
+      },
+      {
+        "at": 54.016667,
+        "duration": 1.57,
+        "file": "sand.mp3",
+        "take_in": 24.86,
+        "playback": 0.936,
+        "bed": false
+      },
+      {
+        "at": 54.816667,
+        "duration": 0.38,
+        "file": "kn_metalPot2.wav",
+        "take_in": 0.11,
+        "playback": 0.997,
+        "bed": false
+      },
+      {
+        "at": 55.086667,
+        "duration": 0.357,
+        "file": "kn_dropLeather.wav",
+        "take_in": 0.05,
+        "playback": 1.022,
+        "bed": false
+      },
+      {
+        "at": 55.286667,
+        "duration": 1.21,
+        "file": "sand.mp3",
+        "take_in": 33.05,
+        "playback": 0.996,
+        "bed": false
+      },
+      {
+        "at": 56.346667,
+        "duration": 0.88,
+        "file": "fs_arrow-whoosh-five-passes-3.mp3",
+        "take_in": 0.359,
+        "playback": 0.936,
+        "bed": false
+      },
+      {
+        "at": 56.976667,
+        "duration": 1.1,
+        "file": "sand.mp3",
+        "take_in": 38.51,
+        "playback": 0.878,
+        "bed": false
+      },
+      {
+        "at": 57.806667,
+        "duration": 6.79,
+        "file": "fs_wind-gust-heavy-1.mp3",
+        "take_in": 0.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 58.186667,
+        "duration": 1.31,
+        "file": "rumble.mp3",
+        "take_in": 0.498,
+        "playback": 0.858,
+        "bed": false
+      },
+      {
+        "at": 58.716667,
+        "duration": 1.57,
+        "file": "fs_wind-gust-heavy-1.mp3",
+        "take_in": 0.03,
+        "playback": 0.89,
+        "bed": false
+      },
+      {
+        "at": 59.906667,
+        "duration": 0.92,
+        "file": "sand.mp3",
+        "take_in": 46.7,
+        "playback": 0.952,
+        "bed": false
+      },
+      {
+        "at": 60.256667,
+        "duration": 4.98,
+        "file": "sand.mp3",
+        "take_in": 33.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 60.436667,
+        "duration": 1.1,
+        "file": "fs_wind-gust-heavy-1.mp3",
+        "take_in": 0.03,
+        "playback": 1.007,
+        "bed": false
+      },
+      {
+        "at": 61.206667,
+        "duration": 0.39,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 1.02,
+        "bed": false
+      },
+      {
+        "at": 61.396667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 5.0,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 61.656667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 5.72,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 61.686667,
+        "duration": 0.43,
+        "file": "sand.mp3",
+        "take_in": 5.89,
+        "playback": 0.984,
+        "bed": false
+      },
+      {
+        "at": 61.916667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 6.44,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 62.196667,
+        "duration": 0.32,
+        "file": "sand.mp3",
+        "take_in": 8.62,
+        "playback": 0.92,
+        "bed": false
+      },
+      {
+        "at": 62.816667,
+        "duration": 0.26,
+        "file": "sand.mp3",
+        "take_in": 11.35,
+        "playback": 0.868,
+        "bed": false
+      },
+      {
+        "at": 63.046667,
+        "duration": 0.24,
+        "file": "sand.mp3",
+        "take_in": 14.08,
+        "playback": 0.862,
+        "bed": false
+      },
+      {
+        "at": 63.306667,
+        "duration": 0.24,
+        "file": "sand.mp3",
+        "take_in": 16.81,
+        "playback": 0.903,
+        "bed": false
+      },
+      {
+        "at": 63.586667,
+        "duration": 0.29,
+        "file": "sand.mp3",
+        "take_in": 19.54,
+        "playback": 0.968,
+        "bed": false
+      },
+      {
+        "at": 63.906667,
+        "duration": 55.87,
+        "file": "fs_cliff-wind-pyrenees-loop-1.flac",
+        "take_in": 5.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 64.136667,
+        "duration": 0.73,
+        "file": "fs_wind-gust-heavy-1.mp3",
+        "take_in": 0.03,
+        "playback": 1.015,
+        "bed": false
+      },
+      {
+        "at": 64.566667,
+        "duration": 0.65,
+        "file": "sand.mp3",
+        "take_in": 25.0,
+        "playback": 1.016,
+        "bed": false
+      },
+      {
+        "at": 65.166667,
+        "duration": 0.43,
+        "file": "sand.mp3",
+        "take_in": 27.73,
+        "playback": 0.969,
+        "bed": false
+      },
+      {
+        "at": 65.746667,
+        "duration": 0.42,
+        "file": "sand.mp3",
+        "take_in": 30.46,
+        "playback": 0.905,
+        "bed": false
+      },
+      {
+        "at": 65.876667,
+        "duration": 0.79,
+        "file": "laugh.mp3",
+        "take_in": 0.27,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 66.796667,
+        "duration": 0.4,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.862,
+        "bed": false
+      },
+      {
+        "at": 67.526667,
+        "duration": 0.33,
+        "file": "sand.mp3",
+        "take_in": 35.92,
+        "playback": 0.868,
+        "bed": false
+      },
+      {
+        "at": 68.256667,
+        "duration": 0.35,
+        "file": "sand.mp3",
+        "take_in": 38.65,
+        "playback": 0.919,
+        "bed": false
+      },
+      {
+        "at": 68.676667,
+        "duration": 0.26,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 0.983,
+        "bed": false
+      },
+      {
+        "at": 69.206667,
+        "duration": 1.38,
+        "file": "rumble.mp3",
+        "take_in": 0.498,
+        "playback": 1.02,
+        "bed": false
+      },
+      {
+        "at": 69.856667,
+        "duration": 11.7,
+        "file": "sand.mp3",
+        "take_in": 11.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 69.896667,
+        "duration": 0.78,
+        "file": "fs_boulder-hit-rock-pile-1.flac",
+        "take_in": 0.018,
+        "playback": 1.008,
+        "bed": false
+      },
+      {
+        "at": 70.556667,
+        "duration": 1.41,
+        "file": "fs_stone-grind-dragged-slab-1.mp3",
+        "take_in": 0.279,
+        "playback": 0.954,
+        "bed": false
+      },
+      {
+        "at": 71.056667,
+        "duration": 2.0,
+        "file": "rumble.mp3",
+        "take_in": 0.498,
+        "playback": 0.891,
+        "bed": false
+      },
+      {
+        "at": 71.746667,
+        "duration": 1.62,
+        "file": "sand.mp3",
+        "take_in": 6.03,
+        "playback": 0.859,
+        "bed": false
+      },
+      {
+        "at": 72.576667,
+        "duration": 0.62,
+        "file": "fs_giant-stomp-heavy-run-2.flac",
+        "take_in": 0.29,
+        "playback": 0.877,
+        "bed": false
+      },
+      {
+        "at": 73.026667,
+        "duration": 1.15,
+        "file": "sand.mp3",
+        "take_in": 11.49,
+        "playback": 0.934,
+        "bed": false
+      },
+      {
+        "at": 74.296667,
+        "duration": 1.01,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.069,
+        "playback": 0.995,
+        "bed": false
+      },
+      {
+        "at": 75.426667,
+        "duration": 0.68,
+        "file": "fs_magic-sparkle-chime-bar-2.flac",
+        "take_in": 0.029,
+        "playback": 1.022,
+        "bed": false
+      },
+      {
+        "at": 75.986667,
+        "duration": 0.35,
+        "file": "kn_cloth1.wav",
+        "take_in": 0.091,
+        "playback": 0.998,
+        "bed": false
+      },
+      {
+        "at": 77.266667,
+        "duration": 1.06,
+        "file": "sand.mp3",
+        "take_in": 22.41,
+        "playback": 0.938,
+        "bed": false
+      },
+      {
+        "at": 77.926667,
+        "duration": 0.98,
+        "file": "rumble.mp3",
+        "take_in": 0.498,
+        "playback": 0.879,
+        "bed": false
+      },
+      {
+        "at": 79.386667,
+        "duration": 0.88,
+        "file": "sand.mp3",
+        "take_in": 27.87,
+        "playback": 0.858,
+        "bed": false
+      },
+      {
+        "at": 80.316667,
+        "duration": 0.87,
+        "file": "sand.mp3",
+        "take_in": 30.6,
+        "playback": 0.888,
+        "bed": false
+      },
+      {
+        "at": 81.426667,
+        "duration": 0.27,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.951,
+        "bed": false
+      },
+      {
+        "at": 81.776667,
+        "duration": 0.27,
+        "file": "sand.mp3",
+        "take_in": 36.06,
+        "playback": 1.006,
+        "bed": false
+      },
+      {
+        "at": 82.536667,
+        "duration": 0.71,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.069,
+        "playback": 1.021,
+        "bed": false
+      },
+      {
+        "at": 83.426667,
+        "duration": 0.35,
+        "file": "kn_metalClick.wav",
+        "take_in": 0.083,
+        "playback": 0.985,
+        "bed": false
+      },
+      {
+        "at": 84.636667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 5.0,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 84.646667,
+        "duration": 0.39,
+        "file": "sand.mp3",
+        "take_in": 44.25,
+        "playback": 0.922,
+        "bed": false
+      },
+      {
+        "at": 85.166667,
+        "duration": 0.309,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 0.869,
+        "bed": false
+      },
+      {
+        "at": 85.316667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 5.72,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 86.096667,
+        "duration": 0.43,
+        "file": "sand.mp3",
+        "take_in": 49.71,
+        "playback": 0.861,
+        "bed": false
+      },
+      {
+        "at": 86.606667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 5.0,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 86.626667,
+        "duration": 0.33,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.902,
+        "bed": false
+      },
+      {
+        "at": 86.916667,
+        "duration": 0.53,
+        "file": "sand.mp3",
+        "take_in": 6.17,
+        "playback": 0.966,
+        "bed": false
+      },
+      {
+        "at": 87.056667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 5.72,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 87.326667,
+        "duration": 0.265,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 1.014,
+        "bed": false
+      },
+      {
+        "at": 87.506667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 6.44,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 87.746667,
+        "duration": 0.45,
+        "file": "sand.mp3",
+        "take_in": 11.63,
+        "playback": 1.016,
+        "bed": false
+      },
+      {
+        "at": 87.956667,
+        "duration": 0.23,
+        "file": "sand.mp3",
+        "take_in": 7.16,
+        "playback": 1.05,
+        "bed": false
+      },
+      {
+        "at": 88.656667,
+        "duration": 0.55,
+        "file": "fs_arrow-whoosh-five-passes-3.mp3",
+        "take_in": 0.359,
+        "playback": 0.971,
+        "bed": false
+      },
+      {
+        "at": 89.036667,
+        "duration": 0.39,
+        "file": "sand.mp3",
+        "take_in": 17.09,
+        "playback": 0.906,
+        "bed": false
+      },
+      {
+        "at": 89.606667,
+        "duration": 0.35,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.863,
+        "bed": false
+      },
+      {
+        "at": 90.096667,
+        "duration": 0.22,
+        "file": "sand.mp3",
+        "take_in": 22.55,
+        "playback": 0.867,
+        "bed": false
+      },
+      {
+        "at": 90.816667,
+        "duration": 0.32,
+        "file": "kn_metalClick.wav",
+        "take_in": 0.083,
+        "playback": 0.917,
+        "bed": false
+      },
+      {
+        "at": 91.476667,
+        "duration": 0.53,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.069,
+        "playback": 0.981,
+        "bed": false
+      },
+      {
+        "at": 92.126667,
+        "duration": 0.59,
+        "file": "fs_magic-sparkle-chime-bar-2.flac",
+        "take_in": 0.029,
+        "playback": 1.02,
+        "bed": false
+      },
+      {
+        "at": 92.216667,
+        "duration": 5.07,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.5,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 92.876667,
+        "duration": 0.82,
+        "file": "china.mp3",
+        "take_in": 0.538,
+        "playback": 1.009,
+        "bed": false
+      },
+      {
+        "at": 93.286667,
+        "duration": 0.8,
+        "file": "fs_arrow-whoosh-five-passes-3.mp3",
+        "take_in": 0.359,
+        "playback": 0.955,
+        "bed": false
+      },
+      {
+        "at": 94.006667,
+        "duration": 1.08,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.069,
+        "playback": 0.892,
+        "bed": false
+      },
+      {
+        "at": 95.086667,
+        "duration": 1.03,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.069,
+        "playback": 0.859,
+        "bed": false
+      },
+      {
+        "at": 95.676667,
+        "duration": 0.62,
+        "file": "fs_arrow-whoosh-five-passes-3.mp3",
+        "take_in": 0.359,
+        "playback": 0.876,
+        "bed": false
+      },
+      {
+        "at": 96.146667,
+        "duration": 0.32,
+        "file": "kn_metalClick.wav",
+        "take_in": 0.083,
+        "playback": 0.933,
+        "bed": false
+      },
+      {
+        "at": 96.506667,
+        "duration": 0.45,
+        "file": "china.mp3",
+        "take_in": 0.538,
+        "playback": 0.994,
+        "bed": false
+      },
+      {
+        "at": 97.286667,
+        "duration": 0.59,
+        "file": "fs_magic-sparkle-chime-bar-2.flac",
+        "take_in": 0.029,
+        "playback": 1.022,
+        "bed": false
+      },
+      {
+        "at": 98.006667,
+        "duration": 0.52,
+        "file": "fs_arrow-whoosh-five-passes-3.mp3",
+        "take_in": 0.359,
+        "playback": 0.999,
+        "bed": false
+      },
+      {
+        "at": 99.346667,
+        "duration": 0.7,
+        "file": "fs_boulder-hit-rock-pile-1.flac",
+        "take_in": 0.018,
+        "playback": 0.939,
+        "bed": false
+      },
+      {
+        "at": 99.726667,
+        "duration": 0.73,
+        "file": "sand.mp3",
+        "take_in": 11.77,
+        "playback": 0.88,
+        "bed": false
+      },
+      {
+        "at": 100.176667,
+        "duration": 0.51,
+        "file": "sand.mp3",
+        "take_in": 14.5,
+        "playback": 0.858,
+        "bed": false
+      },
+      {
+        "at": 101.036667,
+        "duration": 0.36,
+        "file": "kn_metalClick.wav",
+        "take_in": 0.083,
+        "playback": 0.887,
+        "bed": false
+      },
+      {
+        "at": 102.726667,
+        "duration": 0.31,
+        "file": "kn_metalPot2.wav",
+        "take_in": 0.11,
+        "playback": 0.949,
+        "bed": false
+      },
+      {
+        "at": 103.216667,
+        "duration": 0.35,
+        "file": "kn_metalPot2.wav",
+        "take_in": 0.11,
+        "playback": 1.005,
+        "bed": false
+      },
+      {
+        "at": 104.586667,
+        "duration": 0.264,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 1.021,
+        "bed": false
+      },
+      {
+        "at": 105.136667,
+        "duration": 0.367,
+        "file": "kn_metalClick.wav",
+        "take_in": 0.083,
+        "playback": 0.987,
+        "bed": false
+      },
+      {
+        "at": 105.836667,
+        "duration": 0.34,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.923,
+        "bed": false
+      },
+      {
+        "at": 106.296667,
+        "duration": 0.52,
+        "file": "squeak.mp3",
+        "take_in": 1.679,
+        "playback": 0.87,
+        "bed": false
+      },
+      {
+        "at": 107.226667,
+        "duration": 0.313,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 0.861,
+        "bed": false
+      },
+      {
+        "at": 108.486667,
+        "duration": 0.63,
+        "file": "fs_stone-grind-dragged-slab-1.mp3",
+        "take_in": 0.279,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 109.166667,
+        "duration": 0.53,
+        "file": "fs_arrow-whoosh-five-passes-3.mp3",
+        "take_in": 0.359,
+        "playback": 0.964,
+        "bed": false
+      },
+      {
+        "at": 110.886667,
+        "duration": 0.48,
+        "file": "bite.mp3",
+        "take_in": 0.14,
+        "playback": 1.014,
+        "bed": false
+      },
+      {
+        "at": 110.946667,
+        "duration": 0.38,
+        "file": "sand.mp3",
+        "take_in": 47.26,
+        "playback": 1.017,
+        "bed": false
+      },
+      {
+        "at": 111.786667,
+        "duration": 0.22,
+        "file": "bite.mp3",
+        "take_in": 0.14,
+        "playback": 0.973,
+        "bed": false
+      },
+      {
+        "at": 112.586667,
+        "duration": 0.63,
+        "file": "sand.mp3",
+        "take_in": 3.72,
+        "playback": 0.908,
+        "bed": false
+      },
+      {
+        "at": 113.386667,
+        "duration": 0.37,
+        "file": "kn_metalClick.wav",
+        "take_in": 0.083,
+        "playback": 0.863,
+        "bed": false
+      },
+      {
+        "at": 114.276667,
+        "duration": 0.5,
+        "file": "sand.mp3",
+        "take_in": 9.18,
+        "playback": 0.866,
+        "bed": false
+      },
+      {
+        "at": 115.236667,
+        "duration": 2.13,
+        "file": "sand.mp3",
+        "take_in": 18.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 115.606667,
+        "duration": 0.55,
+        "file": "fs_stone-grind-dragged-slab-1.mp3",
+        "take_in": 0.279,
+        "playback": 0.915,
+        "bed": false
+      },
+      {
+        "at": 116.056667,
+        "duration": 0.76,
+        "file": "fs_boulder-hit-rock-pile-1.flac",
+        "take_in": 0.018,
+        "playback": 0.979,
+        "bed": false
+      },
+      {
+        "at": 116.096667,
+        "duration": 0.72,
+        "file": "sand.mp3",
+        "take_in": 17.37,
+        "playback": 1.019,
+        "bed": false
+      },
+      {
+        "at": 117.036667,
+        "duration": 0.86,
+        "file": "fs_stone-grind-dragged-slab-1.mp3",
+        "take_in": 0.279,
+        "playback": 1.01,
+        "bed": false
+      },
+      {
+        "at": 117.626667,
+        "duration": 1.02,
+        "file": "sand.mp3",
+        "take_in": 22.83,
+        "playback": 0.957,
+        "bed": false
+      },
+      {
+        "at": 118.586667,
+        "duration": 5.47,
+        "file": "room.mp3",
+        "take_in": 0.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 118.626667,
+        "duration": 0.351,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.894,
+        "bed": false
+      },
+      {
+        "at": 119.066667,
+        "duration": 0.366,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.859,
+        "bed": false
+      },
+      {
+        "at": 119.566667,
+        "duration": 0.44,
+        "file": "kn_metalPot2.wav",
+        "take_in": 0.11,
+        "playback": 0.875,
+        "bed": false
+      },
+      {
+        "at": 120.186667,
+        "duration": 0.74,
+        "file": "fs_stone-grind-dragged-slab-1.mp3",
+        "take_in": 0.279,
+        "playback": 0.931,
+        "bed": false
+      },
+      {
+        "at": 121.176667,
+        "duration": 0.271,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 0.993,
+        "bed": false
+      },
+      {
+        "at": 121.996667,
+        "duration": 0.64,
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "take_in": 0.069,
+        "playback": 1.022,
+        "bed": false
+      },
+      {
+        "at": 123.206667,
+        "duration": 17.86,
+        "file": "fs_wind-gust-trees-2.flac",
+        "take_in": 0.0,
+        "playback": 1,
+        "bed": true
+      },
+      {
+        "at": 123.786667,
+        "duration": 0.66,
+        "file": "fs_giant-stomp-forest-1.flac",
+        "take_in": 0.039,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 123.796667,
+        "duration": 0.23,
+        "file": "kn_footstep07.wav",
+        "take_in": 0.022,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 124.266667,
+        "duration": 0.23,
+        "file": "kn_footstep08.wav",
+        "take_in": 0.005,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 124.676667,
+        "duration": 0.6,
+        "file": "fs_giant-stomp-forest-1.flac",
+        "take_in": 0.039,
+        "playback": 0.941,
+        "bed": false
+      },
+      {
+        "at": 124.736667,
+        "duration": 0.202,
+        "file": "kn_footstep09.wav",
+        "take_in": 0.013,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 125.206667,
+        "duration": 0.215,
+        "file": "kn_footstep00.wav",
+        "take_in": 0.023,
+        "playback": 1.05,
+        "bed": false
+      },
+      {
+        "at": 125.506667,
+        "duration": 0.62,
+        "file": "fs_giant-stomp-forest-1.flac",
+        "take_in": 0.039,
+        "playback": 0.881,
+        "bed": false
+      },
+      {
+        "at": 125.676667,
+        "duration": 0.23,
+        "file": "kn_footstep01.wav",
+        "take_in": 0.032,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 126.146667,
+        "duration": 0.23,
+        "file": "kn_footstep02.wav",
+        "take_in": 0.012,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 126.256667,
+        "duration": 0.43,
+        "file": "kn_creak2.wav",
+        "take_in": 0.025,
+        "playback": 0.858,
+        "bed": false
+      },
+      {
+        "at": 126.616667,
+        "duration": 0.23,
+        "file": "kn_footstep03.wav",
+        "take_in": 0.013,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 126.706667,
+        "duration": 0.48,
+        "file": "fs_boulder-hit-rock-pile-1.flac",
+        "take_in": 0.018,
+        "playback": 0.886,
+        "bed": false
+      },
+      {
+        "at": 126.776667,
+        "duration": 0.8,
+        "file": "fs_wing-flaps-close-bird-2.mp3",
+        "take_in": 0.173,
+        "playback": 0.947,
+        "bed": false
+      },
+      {
+        "at": 127.086667,
+        "duration": 0.23,
+        "file": "kn_footstep04.wav",
+        "take_in": 0.025,
+        "playback": 1.05,
+        "bed": false
+      },
+      {
+        "at": 127.506667,
+        "duration": 0.72,
+        "file": "fs_wind-gust-trees-2.flac",
+        "take_in": 0.175,
+        "playback": 1.004,
+        "bed": false
+      },
+      {
+        "at": 127.556667,
+        "duration": 0.23,
+        "file": "kn_footstep05.wav",
+        "take_in": 0.011,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 128.176667,
+        "duration": 0.63,
+        "file": "fs_giant-stomp-forest-1.flac",
+        "take_in": 0.039,
+        "playback": 1.021,
+        "bed": false
+      },
+      {
+        "at": 128.886667,
+        "duration": 0.37,
+        "file": "kn_creak2.wav",
+        "take_in": 0.025,
+        "playback": 0.988,
+        "bed": false
+      },
+      {
+        "at": 129.436667,
+        "duration": 0.59,
+        "file": "fs_giant-stomp-forest-1.flac",
+        "take_in": 0.039,
+        "playback": 0.925,
+        "bed": false
+      },
+      {
+        "at": 130.176667,
+        "duration": 0.36,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.871,
+        "bed": false
+      },
+      {
+        "at": 130.946667,
+        "duration": 0.42,
+        "file": "kn_cloth1.wav",
+        "take_in": 0.091,
+        "playback": 0.86,
+        "bed": false
+      },
+      {
+        "at": 132.246667,
+        "duration": 0.35,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 0.899,
+        "bed": false
+      },
+      {
+        "at": 132.646667,
+        "duration": 0.279,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 0.963,
+        "bed": false
+      },
+      {
+        "at": 133.036667,
+        "duration": 0.31,
+        "file": "water.mp3",
+        "take_in": 0.018,
+        "playback": 1.013,
+        "bed": false
+      },
+      {
+        "at": 133.466667,
+        "duration": 0.264,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 1.018,
+        "bed": false
+      },
+      {
+        "at": 134.426667,
+        "duration": 0.23,
+        "file": "kn_footstep08.wav",
+        "take_in": 0.005,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 134.446667,
+        "duration": 0.36,
+        "file": "kn_dropLeather.wav",
+        "take_in": 0.05,
+        "playback": 0.974,
+        "bed": false
+      },
+      {
+        "at": 134.876667,
+        "duration": 0.213,
+        "file": "kn_footstep09.wav",
+        "take_in": 0.013,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 135.046667,
+        "duration": 0.54,
+        "file": "fs_giant-stomp-forest-1.flac",
+        "take_in": 0.039,
+        "playback": 0.91,
+        "bed": false
+      },
+      {
+        "at": 135.326667,
+        "duration": 0.225,
+        "file": "kn_footstep00.wav",
+        "take_in": 0.023,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 135.776667,
+        "duration": 0.23,
+        "file": "kn_footstep01.wav",
+        "take_in": 0.032,
+        "playback": 1.05,
+        "bed": false
+      },
+      {
+        "at": 136.226667,
+        "duration": 0.23,
+        "file": "kn_footstep02.wav",
+        "take_in": 0.012,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 136.376667,
+        "duration": 0.33,
+        "file": "kn_cloth1.wav",
+        "take_in": 0.091,
+        "playback": 0.864,
+        "bed": false
+      },
+      {
+        "at": 136.676667,
+        "duration": 0.23,
+        "file": "kn_footstep03.wav",
+        "take_in": 0.013,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 137.126667,
+        "duration": 0.311,
+        "file": "kn_handleSmallLeather.wav",
+        "take_in": 0.069,
+        "playback": 0.865,
+        "bed": false
+      },
+      {
+        "at": 137.126667,
+        "duration": 0.23,
+        "file": "kn_footstep04.wav",
+        "take_in": 0.025,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 137.576667,
+        "duration": 0.23,
+        "file": "kn_footstep05.wav",
+        "take_in": 0.011,
+        "playback": 1.05,
+        "bed": false
+      },
+      {
+        "at": 138.026667,
+        "duration": 0.23,
+        "file": "kn_footstep06.wav",
+        "take_in": 0.0,
+        "playback": 0.9,
+        "bed": false
+      },
+      {
+        "at": 138.476667,
+        "duration": 0.23,
+        "file": "kn_footstep07.wav",
+        "take_in": 0.022,
+        "playback": 0.95,
+        "bed": false
+      },
+      {
+        "at": 138.526667,
+        "duration": 0.32,
+        "file": "kn_cloth3.wav",
+        "take_in": 0.047,
+        "playback": 0.913,
+        "bed": false
+      },
+      {
+        "at": 138.926667,
+        "duration": 0.23,
+        "file": "kn_footstep08.wav",
+        "take_in": 0.005,
+        "playback": 1.0,
+        "bed": false
+      },
+      {
+        "at": 139.086667,
+        "duration": 0.59,
+        "file": "fs_giant-stomp-forest-1.flac",
+        "take_in": 0.039,
+        "playback": 0.978,
+        "bed": false
+      },
+      {
+        "at": 139.376667,
+        "duration": 0.193,
+        "file": "kn_footstep09.wav",
+        "take_in": 0.013,
+        "playback": 1.05,
+        "bed": false
+      },
+      {
+        "at": 139.666667,
+        "duration": 0.51,
+        "file": "fs_giant-stomp-forest-1.flac",
+        "take_in": 0.039,
+        "playback": 1.019,
+        "bed": false
+      },
+      {
+        "at": 139.826667,
+        "duration": 0.23,
+        "file": "kn_footstep00.wav",
+        "take_in": 0.023,
+        "playback": 0.9,
+        "bed": false
+      }
+    ],
+    "independent_speech_check": {
+      "locked_words": 465,
+      "mixed_words": 465,
+      "match_ratio": 0.9957,
+      "differences": [
+        {
+          "kind": "replace",
+          "locked": "i voted",
+          "mixed": "so did",
+          "location": 100
+        }
+      ]
+    },
+    "phone_mono": {
+      "spoken_lines_checked": 55,
+      "lowest_line_median_dialogue_over_residual_db": 16.3,
+      "largest_lower_decile_mono_level_loss_db": -0.18
+    },
+    "intro_source_mix": "The original 48 kHz dry recording is cut on the listed word intervals at normal speed. The added openings carry dry narration through the crash zoom. Original production Foley fades in after the landing.",
+    "intro_recording": "Existing giant and desert Foley after the camera lands."
+  },
+  "captions": {
+    "edition": "clean.mp4",
+    "style": "Cinema Saga. Centered white lettering with red emphasis.",
+    "script_word_count": 481,
+    "phrases": 179,
+    "line_count": 57,
+    "main_story_line_count": 55
+  },
+  "cast": {
+    "kid": "Episode 1 hero_crop, face_bright, burnt-orange shirt and dark trousers. His own left index finger is glass.",
+    "guide": "Tianna, water-blue, with a large round bronze shield.",
+    "badge_text": "Tianna",
+    "minimum_projected_badge_height_percent": 6.55,
+    "actual_encoded_ink": {
+      "name": "Tianna",
+      "sampled_frames": 97,
+      "minimum_ink_height_pixels": 118,
+      "minimum_percent": 6.146,
+      "minimum_luma_contrast_5_95": 177.0
+    },
+    "sand_giant": "Trickling sandstone and amber eyes. The stolen crown is blue reflection glass.",
+    "reflection": "The crowned E1 twin appears as a separate head in the desert. His headless body follows the E1 king inside the forest mirror."
+  },
+  "qc": {
+    "editions": {
+      "clean": {
+        "frames": 4232,
+        "duration_seconds": 141.066667,
+        "suffix_starts_frame": 176,
+        "bit_exact_decoded_suffix_frames": 4056,
+        "source_audio_packets_identical": true,
+        "all_story_pcm_samples_identical": true,
+        "integrated_lufs": -14.0,
+        "true_peak_dbtp": -3.57,
+        "bytes": 24948185,
+        "sha256": "435a4a0d413bb613cca2baf848199f29f652aff54bfc89bcf7959a1e225e3e6d",
+        "first_frame_hash": "d6eb89f59cd81e6d836af5fcb3ecd68b",
+        "lake_bridge_mean_phone_psnr_db": null
+      },
+      "notext": {
+        "frames": 4232,
+        "duration_seconds": 141.066667,
+        "suffix_starts_frame": 176,
+        "bit_exact_decoded_suffix_frames": 4056,
+        "source_audio_packets_identical": true,
+        "all_story_pcm_samples_identical": true,
+        "integrated_lufs": -14.0,
+        "true_peak_dbtp": -3.57,
+        "bytes": 24966250,
+        "sha256": "2a16da8fd8f1f06ad47cfaab062afbcddb088446dc5e10643323b4d563fbaf6c",
+        "first_frame_hash": "30a64d62c37c5c6cb84f3751e38250e6",
+        "lake_bridge_mean_phone_psnr_db": null
+      }
+    },
+    "camera_setups": 82,
+    "additional_source_joins_inside_setups": [
+      198,
+      1612,
+      1665,
+      1689,
+      2884,
+      3356,
+      3733
+    ],
+    "inherited_staff_impact_cut_frame": 232,
+    "final_image_hold_source": "The final performed frame is submitted 30 more times.",
+    "review_pickups": [
+      "At 18.57 s the glass index has its own full-frame moving close-up. The ground is visible through the glass.",
+      "From 21.13 s the foreground and far dunes carry 4,800 twinkling facets divided into 12 independent lighting phases.",
+      "At 25.77 s the child wraps both bent arms around a beach-ball-sized mirage. His eyes close and wet droplets scatter on popped at 28.08 s.",
+      "Tianna pops three distinct mirages by gesture. An advancing copper cloud bank veils the mesas behind the actors during the sandstorm.",
+      "The reflection closes its eyes when the boy squeezes its nose. The rolling head sheds sand as the two passengers ride home.",
+      "At eye level in the gallery the boy studies his hand as he resolves to find each piece.",
+      "Tianna sits on a sculpted dune crest. The boy approaches from below.",
+      "Her feet brace on the crest and she pushes up from the seated pose.",
+      "The lip rises and curls as the camera sweeps low toward the banking shield. The returned carve starts at frame 1436.",
+      "The kids carve inside the breaking dune under clear sticker sky. A brief wide from frame 1489 shows the breaking lip and bronze-shield wake.",
+      "The wide gives way at frame 1513 to a low front-on chase. Both kids counterbalance as their planted feet travel with the shield.",
+      "The nervous cactus stands out in front of the kids and sees the danger.",
+      "The cactus shuffles around both kids, ducks behind them and folds the two arms over its flower.",
+      "A close shot shows the fist caught between the upper and lower teeth. The sand giant opens his mouth in surprise in the reaction at frame 3180.",
+      "The giant drops one knee into the sand, throws up a fan of grains and bows his head toward the boy on the crowned reflection.",
+      "A wider view through the forest mirror shows the crownless headless body raising a hand with the king beside it.",
+      "From a wider angle the headless body stumbles into the tree with its raised hand inside the shot.",
+      "The headless body feels its way through the trees with the whole figure in frame.",
+      "A wider view shows the body searching among the trunks.",
+      "The headless body reaches for its absent crown. The king keeps hold of the other hand.",
+      "The king closes his hand and thumb around the blue finger. The grip reads in profile alongside his face.",
+      "From behind, the king leads the still-hand-in-hand body away down the forest path and hold on their backs."
+    ],
+    "phone_review": "The two final MP4s were decoded end to end. Phone-size review covered every camera setup, the revised actions and their edits. The picture, audio and timestamps were compared with the audited release.",
+    "luma_measure": "Full-range BT.601-weighted mean RGB from downscaled decoded pictures on a 0â€“255 scale.",
+    "decoded_picture_frames_checked_per_edition": 4232,
+    "caption_pickups": "The short carve captions sit below the sticker and above both riders. Catch captions clear the lower teeth.",
+    "prefix_review": "Physical camera trajectory and landing were reviewed at phone size through the first three seconds. The 9–20 percent band carries no caption glyphs.",
+    "first_three_seconds_band_max_mean_rgb_delta": 0.9711111111111111
+  },
+  "shots": [
+    {
+      "id": "cold_flight",
+      "in_frame": 0,
+      "out_frame_exclusive": 15,
+      "start_seconds": 0.0,
+      "end_seconds": 0.5,
+      "action": "Rush through the warm desert valley."
+    },
+    {
+      "id": "cold_giant",
+      "in_frame": 15,
+      "out_frame_exclusive": 74,
+      "start_seconds": 0.5,
+      "end_seconds": 2.466667,
+      "action": "The giant towers over the child in the returned Kling rise."
+    },
+    {
+      "id": "cold_scale",
+      "in_frame": 74,
+      "out_frame_exclusive": 108,
+      "start_seconds": 2.466667,
+      "end_seconds": 3.6,
+      "action": "A wider low view holds both witnesses and the giant."
+    },
+    {
+      "id": "cold_hat",
+      "in_frame": 108,
+      "out_frame_exclusive": 176,
+      "start_seconds": 3.6,
+      "end_seconds": 5.866667,
+      "action": "Look down on the blue reflection pieces in the giant’s crown."
+    },
+    {
+      "id": "lakehook",
+      "in_frame": 176,
+      "out_frame_exclusive": 242,
+      "start_seconds": 5.866667,
+      "end_seconds": 8.066667,
+      "action": "The giant breaks the lake beside the clock tower",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 124.53,
+      "decoded_luma_max": 128.26
+    },
+    {
+      "id": "birthday",
+      "in_frame": 242,
+      "out_frame_exclusive": 311,
+      "start_seconds": 8.066667,
+      "end_seconds": 10.366667,
+      "action": "A child's reflection surfaces beside him",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 124.23,
+      "decoded_luma_max": 127.08
+    },
+    {
+      "id": "tower",
+      "in_frame": 311,
+      "out_frame_exclusive": 336,
+      "start_seconds": 10.366667,
+      "end_seconds": 11.2,
+      "action": "Crown and clock face in the same wide",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 126.35,
+      "decoded_luma_max": 127.28
+    },
+    {
+      "id": "rarity",
+      "in_frame": 336,
+      "out_frame_exclusive": 370,
+      "start_seconds": 11.2,
+      "end_seconds": 12.333333,
+      "action": "Gold rarity mark above the full standing reflection",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 123.99,
+      "decoded_luma_max": 125.09
+    },
+    {
+      "id": "shove",
+      "in_frame": 370,
+      "out_frame_exclusive": 390,
+      "start_seconds": 12.333333,
+      "end_seconds": 13.0,
+      "action": "The king pushes the giant into the snow mirror",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 110.7,
+      "decoded_luma_max": 113.74
+    },
+    {
+      "id": "staff",
+      "in_frame": 390,
+      "out_frame_exclusive": 417,
+      "start_seconds": 13.0,
+      "end_seconds": 13.9,
+      "action": "The staff hits silver and the glass cracks",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 124.53,
+      "decoded_luma_max": 142.26
+    },
+    {
+      "id": "burst",
+      "in_frame": 417,
+      "out_frame_exclusive": 461,
+      "start_seconds": 13.9,
+      "end_seconds": 15.366667,
+      "action": "Glass explodes and pours into the other mirrors",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 113.71,
+      "decoded_luma_max": 116.24
+    },
+    {
+      "id": "resolve",
+      "in_frame": 461,
+      "out_frame_exclusive": 504,
+      "start_seconds": 15.366667,
+      "end_seconds": 16.8,
+      "action": "The boy faces the mirrored hall alone",
+      "grade_gamma": 0.8775,
+      "decoded_luma_min": 105.62,
+      "decoded_luma_max": 109.13
+    },
+    {
+      "id": "fist",
+      "in_frame": 504,
+      "out_frame_exclusive": 547,
+      "start_seconds": 16.8,
+      "end_seconds": 18.233333,
+      "action": "At eye level in the gallery the boy studies his hand as he resolves to find each piece.",
+      "grade_gamma": 0.7746749877929687,
+      "decoded_luma_min": 106.56,
+      "decoded_luma_max": 107.93,
+      "framing": "Single moving eye-level gallery shot."
+    },
+    {
+      "id": "plaque",
+      "in_frame": 547,
+      "out_frame_exclusive": 615,
+      "start_seconds": 18.233333,
+      "end_seconds": 20.5,
+      "action": "TIANNA is legible under the desert mirror",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 112.96,
+      "decoded_luma_max": 120.8
+    },
+    {
+      "id": "threshold",
+      "in_frame": 615,
+      "out_frame_exclusive": 690,
+      "start_seconds": 20.5,
+      "end_seconds": 23.0,
+      "action": "Travel up through the desert glass",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 131.62,
+      "decoded_luma_max": 139.1
+    },
+    {
+      "id": "cross",
+      "in_frame": 690,
+      "out_frame_exclusive": 733,
+      "start_seconds": 23.0,
+      "end_seconds": 24.433333,
+      "action": "The boy crosses the rippling threshold",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 104.02,
+      "decoded_luma_max": 113.19
+    },
+    {
+      "id": "nine",
+      "in_frame": 733,
+      "out_frame_exclusive": 768,
+      "start_seconds": 24.433333,
+      "end_seconds": 25.6,
+      "action": "The glass finger catches desert sunlight, boy alone",
+      "grade_gamma": 1.4655,
+      "decoded_luma_min": 141.77,
+      "decoded_luma_max": 143.27,
+      "framing": "Single full-frame moving detail of his glass finger."
+    },
+    {
+      "id": "alone",
+      "in_frame": 768,
+      "out_frame_exclusive": 810,
+      "start_seconds": 25.6,
+      "end_seconds": 27.0,
+      "action": "Tiny traveller, empty immensity and sun",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 132.69,
+      "decoded_luma_max": 142.16
+    },
+    {
+      "id": "glitter",
+      "in_frame": 810,
+      "out_frame_exclusive": 856,
+      "start_seconds": 27.0,
+      "end_seconds": 28.533333,
+      "action": "Points of false silver along the route",
+      "grade_gamma": 1.0639,
+      "decoded_luma_min": 141.99,
+      "decoded_luma_max": 143.25
+    },
+    {
+      "id": "lowglitter",
+      "in_frame": 856,
+      "out_frame_exclusive": 918,
+      "start_seconds": 28.533333,
+      "end_seconds": 30.6,
+      "action": "Skimming the dune, glints all the way to the mesas",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 140.54,
+      "decoded_luma_max": 142.08
+    },
+    {
+      "id": "rush",
+      "in_frame": 918,
+      "out_frame_exclusive": 949,
+      "start_seconds": 30.6,
+      "end_seconds": 31.633333,
+      "action": "The kid runs downhill toward a hovering light",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 129.25,
+      "decoded_luma_max": 135.85
+    },
+    {
+      "id": "embrace",
+      "in_frame": 949,
+      "out_frame_exclusive": 984,
+      "start_seconds": 31.633333,
+      "end_seconds": 32.8,
+      "action": "His arms close around the bubble",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 119.54,
+      "decoded_luma_max": 121.95
+    },
+    {
+      "id": "pop",
+      "in_frame": 984,
+      "out_frame_exclusive": 1034,
+      "start_seconds": 32.8,
+      "end_seconds": 34.466667,
+      "action": "The first bubble bursts in his embrace",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 123.18,
+      "decoded_luma_max": 129.54
+    },
+    {
+      "id": "second",
+      "in_frame": 1034,
+      "out_frame_exclusive": 1095,
+      "start_seconds": 34.466667,
+      "end_seconds": 36.5,
+      "action": "He turns for the second bubble and flinches at its pop",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 130.64,
+      "decoded_luma_max": 136.14
+    },
+    {
+      "id": "voice",
+      "in_frame": 1095,
+      "out_frame_exclusive": 1156,
+      "start_seconds": 36.5,
+      "end_seconds": 38.533333,
+      "action": "He spins around toward the voice beyond the crest",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 125.77,
+      "decoded_luma_max": 141.86
+    },
+    {
+      "id": "guide",
+      "in_frame": 1156,
+      "out_frame_exclusive": 1227,
+      "start_seconds": 38.533333,
+      "end_seconds": 40.9,
+      "action": "Tianna sits on a sculpted dune crest. The boy approaches from below.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 139.88,
+      "decoded_luma_max": 140.87
+    },
+    {
+      "id": "eyes",
+      "in_frame": 1227,
+      "out_frame_exclusive": 1262,
+      "start_seconds": 40.9,
+      "end_seconds": 42.066667,
+      "action": "Her feet brace on the crest and she pushes up from the seated pose.",
+      "grade_gamma": 1.0168136596679687,
+      "decoded_luma_min": 139.83,
+      "decoded_luma_max": 142.92
+    },
+    {
+      "id": "badge",
+      "in_frame": 1262,
+      "out_frame_exclusive": 1316,
+      "start_seconds": 42.066667,
+      "end_seconds": 43.866667,
+      "action": "Whole Tianna with the name tag clear",
+      "grade_gamma": 1.0837,
+      "decoded_luma_min": 142.8,
+      "decoded_luma_max": 143.1
+    },
+    {
+      "id": "read",
+      "in_frame": 1316,
+      "out_frame_exclusive": 1359,
+      "start_seconds": 43.866667,
+      "end_seconds": 45.3,
+      "action": "Hold Tianna's name for the question",
+      "grade_gamma": 1.0837,
+      "decoded_luma_min": 142.92,
+      "decoded_luma_max": 143.33
+    },
+    {
+      "id": "rule",
+      "in_frame": 1359,
+      "out_frame_exclusive": 1413,
+      "start_seconds": 45.3,
+      "end_seconds": 47.1,
+      "action": "Her hand rises ahead of the reveal",
+      "grade_gamma": 1.081,
+      "decoded_luma_min": 142.29,
+      "decoded_luma_max": 142.85
+    },
+    {
+      "id": "trick",
+      "in_frame": 1413,
+      "out_frame_exclusive": 1486,
+      "start_seconds": 47.1,
+      "end_seconds": 49.533333,
+      "action": "A wave of her wrist pops three mirages",
+      "grade_gamma": 1.0938,
+      "decoded_luma_min": 142.06,
+      "decoded_luma_max": 143.23
+    },
+    {
+      "id": "warm",
+      "in_frame": 1486,
+      "out_frame_exclusive": 1527,
+      "start_seconds": 49.533333,
+      "end_seconds": 50.9,
+      "action": "Her hand cups a pool of warm blue light",
+      "grade_gamma": 1.1165,
+      "decoded_luma_min": 141.93,
+      "decoded_luma_max": 143.17
+    },
+    {
+      "id": "point",
+      "in_frame": 1527,
+      "out_frame_exclusive": 1577,
+      "start_seconds": 50.9,
+      "end_seconds": 52.566667,
+      "action": "She points out the largest dune beyond them",
+      "grade_gamma": 1.0619,
+      "decoded_luma_min": 137.97,
+      "decoded_luma_max": 145.02
+    },
+    {
+      "id": "wave",
+      "in_frame": 1577,
+      "out_frame_exclusive": 1642,
+      "start_seconds": 52.566667,
+      "end_seconds": 54.733333,
+      "action": "The lip rises and curls as the camera sweeps low toward the banking shield. The returned carve starts at frame 1436.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 119.96,
+      "decoded_luma_max": 136.93,
+      "returned_take_ranges": [
+        {
+          "file": "surf.mp4",
+          "first": 1612,
+          "end": 1642
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "in_frame": 1642,
+      "out_frame_exclusive": 1688,
+      "start_seconds": 54.733333,
+      "end_seconds": 56.266667,
+      "action": "The kids carve inside the breaking dune under clear sticker sky. A brief wide from frame 1489 shows the breaking lip and bronze-shield wake.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 122.77,
+      "decoded_luma_max": 135.88,
+      "returned_take_ranges": [
+        {
+          "file": "surf.mp4",
+          "first": 1642,
+          "end": 1665
+        }
+      ]
+    },
+    {
+      "id": "sled",
+      "in_frame": 1688,
+      "out_frame_exclusive": 1745,
+      "start_seconds": 56.266667,
+      "end_seconds": 58.166667,
+      "action": "The wide gives way at frame 1513 to a low front-on chase. Both kids counterbalance as their planted feet travel with the shield.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 118.33,
+      "decoded_luma_max": 133.03
+    },
+    {
+      "id": "sneeze",
+      "in_frame": 1745,
+      "out_frame_exclusive": 1797,
+      "start_seconds": 58.166667,
+      "end_seconds": 59.9,
+      "action": "An orange wall overtakes the sky",
+      "grade_gamma": 1.0585,
+      "decoded_luma_min": 141.98,
+      "decoded_luma_max": 143.45
+    },
+    {
+      "id": "hitstorm",
+      "in_frame": 1797,
+      "out_frame_exclusive": 1842,
+      "start_seconds": 59.9,
+      "end_seconds": 61.4,
+      "action": "The wind hits their shield and they brace",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 130.27,
+      "decoded_luma_max": 135.89
+    },
+    {
+      "id": "hide",
+      "in_frame": 1842,
+      "out_frame_exclusive": 1882,
+      "start_seconds": 61.4,
+      "end_seconds": 62.733333,
+      "action": "The nervous cactus stands out in front of the kids and sees the danger.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 135.35,
+      "decoded_luma_max": 136.69
+    },
+    {
+      "id": "shuffle",
+      "in_frame": 1882,
+      "out_frame_exclusive": 1931,
+      "start_seconds": 62.733333,
+      "end_seconds": 64.366667,
+      "action": "The cactus shuffles around both kids, ducks behind them and folds the two arms over its flower.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 135.04,
+      "decoded_luma_max": 144.3
+    },
+    {
+      "id": "sandcastle",
+      "in_frame": 1931,
+      "out_frame_exclusive": 2002,
+      "start_seconds": 64.366667,
+      "end_seconds": 66.733333,
+      "action": "The boy shakes off a coating of sand, Tianna laughs",
+      "grade_gamma": 1.0183,
+      "decoded_luma_min": 142.03,
+      "decoded_luma_max": 143.43
+    },
+    {
+      "id": "home",
+      "in_frame": 2002,
+      "out_frame_exclusive": 2043,
+      "start_seconds": 66.733333,
+      "end_seconds": 68.1,
+      "action": "The boy looks up at the distant mirror in the sky",
+      "grade_gamma": 1.0888,
+      "decoded_luma_min": 140.89,
+      "decoded_luma_max": 142.15
+    },
+    {
+      "id": "stop",
+      "in_frame": 2043,
+      "out_frame_exclusive": 2075,
+      "start_seconds": 68.1,
+      "end_seconds": 69.166667,
+      "action": "A backward step stops halfway",
+      "grade_gamma": 1.0927,
+      "decoded_luma_min": 140.81,
+      "decoded_luma_max": 142.36
+    },
+    {
+      "id": "quake",
+      "in_frame": 2075,
+      "out_frame_exclusive": 2116,
+      "start_seconds": 69.166667,
+      "end_seconds": 70.533333,
+      "action": "Concentric ripples shudder under their shoes",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 132.36,
+      "decoded_luma_max": 136.27
+    },
+    {
+      "id": "emerge",
+      "in_frame": 2116,
+      "out_frame_exclusive": 2175,
+      "start_seconds": 70.533333,
+      "end_seconds": 72.5,
+      "action": "A crowned sand giant forces the dune upward",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 125.55,
+      "decoded_luma_max": 126.72,
+      "returned_take_ranges": [
+        {
+          "file": "giant.mp4",
+          "role": "giant",
+          "first": 2116,
+          "end": 2175,
+          "take_first": 7,
+          "take_end": 56
+        }
+      ]
+    },
+    {
+      "id": "rising",
+      "in_frame": 2175,
+      "out_frame_exclusive": 2227,
+      "start_seconds": 72.5,
+      "end_seconds": 74.233333,
+      "action": "The sand slides off his shoulders as he rises",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 137.47,
+      "decoded_luma_max": 139.16
+    },
+    {
+      "id": "stolen",
+      "in_frame": 2227,
+      "out_frame_exclusive": 2277,
+      "start_seconds": 74.233333,
+      "end_seconds": 75.9,
+      "action": "His crown is made of pieces of the water reflection",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 131.99,
+      "decoded_luma_max": 132.52
+    },
+    {
+      "id": "recognise",
+      "in_frame": 2277,
+      "out_frame_exclusive": 2313,
+      "start_seconds": 75.9,
+      "end_seconds": 77.1,
+      "action": "Blue light crosses the boy's eyes as he recognizes it",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 132.45,
+      "decoded_luma_max": 135.78
+    },
+    {
+      "id": "warning",
+      "in_frame": 2313,
+      "out_frame_exclusive": 2373,
+      "start_seconds": 77.1,
+      "end_seconds": 79.1,
+      "action": "The giant leans toward the boy, frowning",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 139.28,
+      "decoded_luma_max": 142.16
+    },
+    {
+      "id": "little",
+      "in_frame": 2373,
+      "out_frame_exclusive": 2439,
+      "start_seconds": 79.1,
+      "end_seconds": 81.3,
+      "action": "His mouth moves and fine sand spills from the lip",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 137.84,
+      "decoded_luma_max": 140.37
+    },
+    {
+      "id": "recoil",
+      "in_frame": 2439,
+      "out_frame_exclusive": 2471,
+      "start_seconds": 81.3,
+      "end_seconds": 82.366667,
+      "action": "The boy's knees shake and his weight goes back",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 135.48,
+      "decoded_luma_max": 138.73
+    },
+    {
+      "id": "friend",
+      "in_frame": 2471,
+      "out_frame_exclusive": 2537,
+      "start_seconds": 82.366667,
+      "end_seconds": 84.566667,
+      "action": "He looks from the hat to his glass finger and sets his jaw",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 139.48,
+      "decoded_luma_max": 143.43
+    },
+    {
+      "id": "ankle",
+      "in_frame": 2537,
+      "out_frame_exclusive": 2582,
+      "start_seconds": 84.566667,
+      "end_seconds": 86.066667,
+      "action": "Fingers clamp on a sandy ankle",
+      "grade_gamma": 1.0626,
+      "decoded_luma_min": 141.62,
+      "decoded_luma_max": 143.81
+    },
+    {
+      "id": "climb",
+      "in_frame": 2582,
+      "out_frame_exclusive": 2618,
+      "start_seconds": 86.066667,
+      "end_seconds": 87.266667,
+      "action": "He drives a knee up and pulls past the giant's thigh",
+      "grade_gamma": 1.0399,
+      "decoded_luma_min": 141.55,
+      "decoded_luma_max": 143.42
+    },
+    {
+      "id": "arm",
+      "in_frame": 2618,
+      "out_frame_exclusive": 2656,
+      "start_seconds": 87.266667,
+      "end_seconds": 88.533333,
+      "action": "He pulls himself over a forearm",
+      "grade_gamma": 1.006,
+      "decoded_luma_min": 140.42,
+      "decoded_luma_max": 143.81
+    },
+    {
+      "id": "swat",
+      "in_frame": 2656,
+      "out_frame_exclusive": 2701,
+      "start_seconds": 88.533333,
+      "end_seconds": 90.033333,
+      "action": "The free hand sweeps past, the boy clings",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 137.56,
+      "decoded_luma_max": 140.85
+    },
+    {
+      "id": "touch",
+      "in_frame": 2701,
+      "out_frame_exclusive": 2741,
+      "start_seconds": 90.033333,
+      "end_seconds": 91.366667,
+      "action": "He reaches the blue shard on the giant's head",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 139.69,
+      "decoded_luma_max": 142.62
+    },
+    {
+      "id": "glow",
+      "in_frame": 2741,
+      "out_frame_exclusive": 2786,
+      "start_seconds": 91.366667,
+      "end_seconds": 92.866667,
+      "action": "Warm light travels over his transparent fingertip and sleeve",
+      "grade_gamma": 1.4799,
+      "decoded_luma_min": 134.69,
+      "decoded_luma_max": 151.31,
+      "framing": "Single full-frame moving detail of his glass finger."
+    },
+    {
+      "id": "orbit",
+      "in_frame": 2786,
+      "out_frame_exclusive": 2850,
+      "start_seconds": 92.866667,
+      "end_seconds": 95.0,
+      "action": "The rising glass pieces spiral around the child",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 124.8,
+      "decoded_luma_max": 126.05,
+      "returned_take_ranges": [
+        {
+          "file": "head.mp4",
+          "role": "head",
+          "first": 2786,
+          "end": 2850,
+          "take_first": 0,
+          "take_end": 41
+        }
+      ]
+    },
+    {
+      "id": "converge",
+      "in_frame": 2850,
+      "out_frame_exclusive": 2913,
+      "start_seconds": 95.0,
+      "end_seconds": 97.1,
+      "action": "The snow-globe ring draws in to a bright click",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 126.32,
+      "decoded_luma_max": 143.16,
+      "returned_take_ranges": [
+        {
+          "file": "head.mp4",
+          "role": "head",
+          "first": 2850,
+          "end": 2884,
+          "take_first": 72,
+          "take_end": 112
+        }
+      ]
+    },
+    {
+      "id": "form",
+      "in_frame": 2913,
+      "out_frame_exclusive": 2959,
+      "start_seconds": 97.1,
+      "end_seconds": 98.633333,
+      "action": "The reflection is a head, whole and suspended",
+      "grade_gamma": 1.0253,
+      "decoded_luma_min": 140.25,
+      "decoded_luma_max": 143.67
+    },
+    {
+      "id": "land",
+      "in_frame": 2959,
+      "out_frame_exclusive": 3030,
+      "start_seconds": 98.633333,
+      "end_seconds": 101.0,
+      "action": "House-sized blue head settles into the sand, boy slides on top",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 135.94,
+      "decoded_luma_max": 144.7
+    },
+    {
+      "id": "gold",
+      "in_frame": 3030,
+      "out_frame_exclusive": 3077,
+      "start_seconds": 101.0,
+      "end_seconds": 102.566667,
+      "action": "Its gold crown catches the sun at a crooked angle",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 131.79,
+      "decoded_luma_max": 136.52
+    },
+    {
+      "id": "wobble",
+      "in_frame": 3077,
+      "out_frame_exclusive": 3134,
+      "start_seconds": 102.566667,
+      "end_seconds": 104.466667,
+      "action": "The head wobbles, trying to straighten its own crown",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 136.0,
+      "decoded_luma_max": 142.19
+    },
+    {
+      "id": "fix",
+      "in_frame": 3134,
+      "out_frame_exclusive": 3171,
+      "start_seconds": 104.466667,
+      "end_seconds": 105.7,
+      "action": "Two hands level the crooked gold rim, the twin winks",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 131.02,
+      "decoded_luma_max": 132.25
+    },
+    {
+      "id": "nose",
+      "in_frame": 3171,
+      "out_frame_exclusive": 3252,
+      "start_seconds": 105.7,
+      "end_seconds": 108.4,
+      "action": "The boy leans in and hugs the twin's nose",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 134.44,
+      "decoded_luma_max": 138.11
+    },
+    {
+      "id": "swing",
+      "in_frame": 3252,
+      "out_frame_exclusive": 3309,
+      "start_seconds": 108.4,
+      "end_seconds": 110.3,
+      "action": "The giant winds up and swings his fist",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 139.64,
+      "decoded_luma_max": 144.35
+    },
+    {
+      "id": "chomp",
+      "in_frame": 3309,
+      "out_frame_exclusive": 3372,
+      "start_seconds": 110.3,
+      "end_seconds": 112.4,
+      "action": "A close shot shows the fist caught between the upper and lower teeth. The sand giant opens his mouth in surprise in the reaction at frame 3180.",
+      "grade_gamma": 1.0793777465820313,
+      "decoded_luma_min": 139.4,
+      "decoded_luma_max": 144.19
+    },
+    {
+      "id": "respect",
+      "in_frame": 3372,
+      "out_frame_exclusive": 3459,
+      "start_seconds": 112.4,
+      "end_seconds": 115.3,
+      "action": "The sandy fist retreats, the giant looks to the gold crown",
+      "grade_gamma": 1.0037,
+      "decoded_luma_min": 140.39,
+      "decoded_luma_max": 145.81
+    },
+    {
+      "id": "kneel",
+      "in_frame": 3459,
+      "out_frame_exclusive": 3510,
+      "start_seconds": 115.3,
+      "end_seconds": 117.0,
+      "action": "The giant drops one knee into the sand, throws up a fan of grains and bows his head toward the boy on the crowned reflection.",
+      "grade_gamma": 1.0718399047851563,
+      "decoded_luma_min": 138.16,
+      "decoded_luma_max": 144.08
+    },
+    {
+      "id": "ride",
+      "in_frame": 3510,
+      "out_frame_exclusive": 3561,
+      "start_seconds": 117.0,
+      "end_seconds": 118.7,
+      "action": "Tianna rides the crown, the boy rides the nose",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 131.59,
+      "decoded_luma_max": 138.66
+    },
+    {
+      "id": "return",
+      "in_frame": 3561,
+      "out_frame_exclusive": 3602,
+      "start_seconds": 118.7,
+      "end_seconds": 120.066667,
+      "action": "They roll through the desert mirror into the hall",
+      "grade_gamma": 0.8809,
+      "decoded_luma_min": 104.32,
+      "decoded_luma_max": 110.84
+    },
+    {
+      "id": "quiet",
+      "in_frame": 3602,
+      "out_frame_exclusive": 3654,
+      "start_seconds": 120.066667,
+      "end_seconds": 121.8,
+      "action": "The reflection stops and its expression goes quiet",
+      "grade_gamma": 0.7373,
+      "decoded_luma_min": 105.73,
+      "decoded_luma_max": 109.01
+    },
+    {
+      "id": "forestglass",
+      "in_frame": 3654,
+      "out_frame_exclusive": 3710,
+      "start_seconds": 121.8,
+      "end_seconds": 123.666667,
+      "action": "Follow its gaze to the forest mirror",
+      "grade_gamma": 0.5936,
+      "decoded_luma_min": 102.44,
+      "decoded_luma_max": 111.78
+    },
+    {
+      "id": "walk",
+      "in_frame": 3710,
+      "out_frame_exclusive": 3779,
+      "start_seconds": 123.666667,
+      "end_seconds": 125.966667,
+      "action": "A wider view through the forest mirror shows the crownless headless body raising a hand with the king beside it.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 116.39,
+      "decoded_luma_max": 119.31,
+      "returned_take_ranges": [
+        {
+          "file": "body.mp4",
+          "role": "body",
+          "first": 3710,
+          "end": 3733,
+          "take_first": 0,
+          "take_end": 18
+        }
+      ]
+    },
+    {
+      "id": "bump",
+      "in_frame": 3779,
+      "out_frame_exclusive": 3840,
+      "start_seconds": 125.966667,
+      "end_seconds": 128.0,
+      "action": "From a wider angle the headless body stumbles into the tree with its raised hand inside the shot.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 106.37,
+      "decoded_luma_max": 111.43
+    },
+    {
+      "id": "blind",
+      "in_frame": 3840,
+      "out_frame_exclusive": 3901,
+      "start_seconds": 128.0,
+      "end_seconds": 130.033333,
+      "action": "The headless body feels its way through the trees with the whole figure in frame.",
+      "grade_gamma": 0.8990493774414061,
+      "decoded_luma_min": 106.31,
+      "decoded_luma_max": 108.67
+    },
+    {
+      "id": "searching",
+      "in_frame": 3901,
+      "out_frame_exclusive": 3959,
+      "start_seconds": 130.033333,
+      "end_seconds": 131.966667,
+      "action": "A wider view shows the body searching among the trunks.",
+      "grade_gamma": 0.8490676879882812,
+      "decoded_luma_min": 105.03,
+      "decoded_luma_max": 109.64
+    },
+    {
+      "id": "pat",
+      "in_frame": 3959,
+      "out_frame_exclusive": 4029,
+      "start_seconds": 131.966667,
+      "end_seconds": 134.3,
+      "action": "The headless body reaches for its absent crown. The king keeps hold of the other hand.",
+      "grade_gamma": 0.9769790649414062,
+      "decoded_luma_min": 105.97,
+      "decoded_luma_max": 108.21
+    },
+    {
+      "id": "escort",
+      "in_frame": 4029,
+      "out_frame_exclusive": 4090,
+      "start_seconds": 134.3,
+      "end_seconds": 136.333333,
+      "action": "The king closes his hand and thumb around the blue finger. The grip reads in profile alongside his face.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 110.5,
+      "decoded_luma_max": 118.72
+    },
+    {
+      "id": "goodboy",
+      "in_frame": 4090,
+      "out_frame_exclusive": 4170,
+      "start_seconds": 136.333333,
+      "end_seconds": 139.0,
+      "action": "The king looks back and tugs, saying Good boy",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 115.77,
+      "decoded_luma_max": 116.6
+    },
+    {
+      "id": "follow",
+      "in_frame": 4170,
+      "out_frame_exclusive": 4202,
+      "start_seconds": 139.0,
+      "end_seconds": 140.066667,
+      "action": "From behind, the king leads the still-hand-in-hand body away down the forest path and hold on their backs.",
+      "grade_gamma": 1.0,
+      "decoded_luma_min": 108.67,
+      "decoded_luma_max": 114.28
+    }
+  ],
+  "line_check": [
+    {
+      "line": 1,
+      "start_seconds": 5.866667,
+      "end_seconds": 10.099667,
+      "narration": "In this town, when you turn ten, your reflection climbs out of the lake to protect you.",
+      "shots": [
+        "lakehook",
+        "birthday"
+      ]
+    },
+    {
+      "line": 2,
+      "start_seconds": 10.379667,
+      "end_seconds": 12.056667,
+      "narration": "Mine was taller than the clock tower.",
+      "shots": [
+        "tower",
+        "rarity"
+      ]
+    },
+    {
+      "line": 3,
+      "start_seconds": 12.315667,
+      "end_seconds": 15.147667,
+      "narration": "Yesterday, the king broke him into a thousand pieces.",
+      "shots": [
+        "rarity",
+        "shove",
+        "staff",
+        "burst"
+      ]
+    },
+    {
+      "line": 4,
+      "start_seconds": 15.377667,
+      "end_seconds": 17.871667,
+      "narration": "So I'm getting him back. One piece at a time.",
+      "shots": [
+        "resolve",
+        "fist"
+      ]
+    },
+    {
+      "line": 5,
+      "start_seconds": 18.231667,
+      "end_seconds": 22.996667,
+      "narration": "The first pieces fell into the king's desert mirror. A whole desert, inside the glass.",
+      "shots": [
+        "plaque",
+        "threshold"
+      ]
+    },
+    {
+      "line": 6,
+      "start_seconds": 23.272667,
+      "end_seconds": 24.210667,
+      "narration": "I walked in alone.",
+      "shots": [
+        "cross"
+      ]
+    },
+    {
+      "line": 7,
+      "start_seconds": 24.419667,
+      "end_seconds": 26.762667,
+      "narration": "No giant. No crown. Just me.",
+      "shots": [
+        "nine",
+        "alone"
+      ]
+    },
+    {
+      "line": 8,
+      "start_seconds": 27.000667,
+      "end_seconds": 30.371667,
+      "narration": "The whole desert sparkled, like somebody spilled a jar of glitter.",
+      "shots": [
+        "glitter",
+        "lowglitter"
+      ]
+    },
+    {
+      "line": 9,
+      "start_seconds": 30.581667,
+      "end_seconds": 32.605667,
+      "narration": "I ran to the closest sparkle and hugged it.",
+      "shots": [
+        "lowglitter",
+        "rush",
+        "embrace"
+      ]
+    },
+    {
+      "line": 10,
+      "start_seconds": 32.811667,
+      "end_seconds": 35.180667,
+      "narration": "It was just light. It popped like a soap bubble.",
+      "shots": [
+        "pop",
+        "second"
+      ]
+    },
+    {
+      "line": 11,
+      "start_seconds": 35.349667,
+      "end_seconds": 36.236667,
+      "narration": "So did the next one.",
+      "shots": [
+        "second"
+      ]
+    },
+    {
+      "line": 12,
+      "start_seconds": 36.487667,
+      "end_seconds": 38.268667,
+      "narration": "\"Those aren't his,\" said a voice.",
+      "shots": [
+        "voice"
+      ]
+    },
+    {
+      "line": 13,
+      "start_seconds": 38.529667,
+      "end_seconds": 41.839667,
+      "narration": "A girl's reflection, trapped here by the king, was sitting on a dune.",
+      "shots": [
+        "guide",
+        "eyes"
+      ]
+    },
+    {
+      "line": 14,
+      "start_seconds": 42.075667,
+      "end_seconds": 43.560667,
+      "narration": "She had a name tag on her chest.",
+      "shots": [
+        "badge"
+      ]
+    },
+    {
+      "line": 15,
+      "start_seconds": 43.796667,
+      "end_seconds": 44.959667,
+      "narration": "Read it. Do you know her?",
+      "shots": [
+        "badge",
+        "read"
+      ]
+    },
+    {
+      "line": 16,
+      "start_seconds": 45.309667,
+      "end_seconds": 49.242667,
+      "narration": "\"Rule one,\" she said. \"The sparkles here are fake, like a magic trick.\"",
+      "shots": [
+        "rule",
+        "trick"
+      ]
+    },
+    {
+      "line": 17,
+      "start_seconds": 49.542667,
+      "end_seconds": 52.236667,
+      "narration": "\"His real pieces are warm. And I know who took them.\"",
+      "shots": [
+        "warm",
+        "point"
+      ]
+    },
+    {
+      "line": 18,
+      "start_seconds": 52.555667,
+      "end_seconds": 54.510667,
+      "narration": "A dune rolled toward us like a wave.",
+      "shots": [
+        "wave"
+      ]
+    },
+    {
+      "line": 19,
+      "start_seconds": 54.738667,
+      "end_seconds": 57.970667,
+      "narration": "We surfed down it on her shield, faster than a sled on ice.",
+      "shots": [
+        "board",
+        "sled"
+      ]
+    },
+    {
+      "line": 20,
+      "start_seconds": 58.165667,
+      "end_seconds": 61.145667,
+      "narration": "Then a sandstorm hit us, like the whole desert sneezed.",
+      "shots": [
+        "sneeze",
+        "hitstorm"
+      ]
+    },
+    {
+      "line": 21,
+      "start_seconds": 61.385667,
+      "end_seconds": 64.108667,
+      "narration": "We hid behind a cactus. The cactus hid behind us.",
+      "shots": [
+        "hide",
+        "shuffle"
+      ]
+    },
+    {
+      "line": 22,
+      "start_seconds": 64.359667,
+      "end_seconds": 66.479667,
+      "narration": "When it passed, I looked like a sandcastle.",
+      "shots": [
+        "sandcastle"
+      ]
+    },
+    {
+      "line": 23,
+      "start_seconds": 66.717667,
+      "end_seconds": 67.794667,
+      "narration": "And I wanted to go home.",
+      "shots": [
+        "home"
+      ]
+    },
+    {
+      "line": 24,
+      "start_seconds": 68.058667,
+      "end_seconds": 68.901667,
+      "narration": "I almost did.",
+      "shots": [
+        "home",
+        "stop"
+      ]
+    },
+    {
+      "line": 25,
+      "start_seconds": 69.177667,
+      "end_seconds": 70.315667,
+      "narration": "Then the ground shook.",
+      "shots": [
+        "quake"
+      ]
+    },
+    {
+      "line": 26,
+      "start_seconds": 70.526667,
+      "end_seconds": 73.992667,
+      "narration": "A sand giant stood up out of the dune, as tall as the clock tower.",
+      "shots": [
+        "emerge",
+        "rising"
+      ]
+    },
+    {
+      "line": 27,
+      "start_seconds": 74.232667,
+      "end_seconds": 76.838667,
+      "narration": "On his head was a crown made of my reflection's pieces.",
+      "shots": [
+        "stolen",
+        "recognise"
+      ]
+    },
+    {
+      "line": 28,
+      "start_seconds": 77.109667,
+      "end_seconds": 80.929667,
+      "narration": "\"Go home,\" he rumbled. \"Little boy with no reflection.\"",
+      "shots": [
+        "warning",
+        "little"
+      ]
+    },
+    {
+      "line": 29,
+      "start_seconds": 81.302667,
+      "end_seconds": 82.153667,
+      "narration": "I wanted to run.",
+      "shots": [
+        "recoil"
+      ]
+    },
+    {
+      "line": 30,
+      "start_seconds": 82.354667,
+      "end_seconds": 84.352667,
+      "narration": "But he was wearing my best friend like a hat.",
+      "shots": [
+        "friend"
+      ]
+    },
+    {
+      "line": 31,
+      "start_seconds": 84.574667,
+      "end_seconds": 85.538667,
+      "narration": "You'd climb, right?",
+      "shots": [
+        "ankle"
+      ]
+    },
+    {
+      "line": 32,
+      "start_seconds": 85.717667,
+      "end_seconds": 86.369667,
+      "narration": "So did I.",
+      "shots": [
+        "ankle",
+        "climb"
+      ]
+    },
+    {
+      "line": 33,
+      "start_seconds": 86.586667,
+      "end_seconds": 89.775667,
+      "narration": "Up his leg. Up his arm. He swatted at me like a fly.",
+      "shots": [
+        "climb",
+        "arm",
+        "swat"
+      ]
+    },
+    {
+      "line": 34,
+      "start_seconds": 90.022667,
+      "end_seconds": 91.707667,
+      "narration": "I touched one piece of that crown.",
+      "shots": [
+        "touch",
+        "glow"
+      ]
+    },
+    {
+      "line": 35,
+      "start_seconds": 91.900667,
+      "end_seconds": 92.630667,
+      "narration": "It was warm.",
+      "shots": [
+        "glow"
+      ]
+    },
+    {
+      "line": 36,
+      "start_seconds": 92.863667,
+      "end_seconds": 96.885667,
+      "narration": "Every piece flew up, spun around me like a snow globe, and clicked together.",
+      "shots": [
+        "orbit",
+        "converge"
+      ]
+    },
+    {
+      "line": 37,
+      "start_seconds": 97.100667,
+      "end_seconds": 97.856667,
+      "narration": "Into a head.",
+      "shots": [
+        "form"
+      ]
+    },
+    {
+      "line": 38,
+      "start_seconds": 98.069667,
+      "end_seconds": 102.379667,
+      "narration": "My reflection's head. As big as a house. Still wearing his gold crown.",
+      "shots": [
+        "form",
+        "land",
+        "gold"
+      ]
+    },
+    {
+      "line": 39,
+      "start_seconds": 102.577667,
+      "end_seconds": 104.276667,
+      "narration": "Crooked. He didn't have any hands.",
+      "shots": [
+        "wobble"
+      ]
+    },
+    {
+      "line": 40,
+      "start_seconds": 104.468667,
+      "end_seconds": 105.494667,
+      "narration": "So I fixed it for him.",
+      "shots": [
+        "fix"
+      ]
+    },
+    {
+      "line": 41,
+      "start_seconds": 105.700667,
+      "end_seconds": 108.113667,
+      "narration": "I hugged his nose. Biggest hug of my life.",
+      "shots": [
+        "nose"
+      ]
+    },
+    {
+      "line": 42,
+      "start_seconds": 108.406667,
+      "end_seconds": 110.066667,
+      "narration": "The sand giant swung his fist.",
+      "shots": [
+        "swing"
+      ]
+    },
+    {
+      "line": 43,
+      "start_seconds": 110.283667,
+      "end_seconds": 112.212667,
+      "narration": "My reflection caught it. In his teeth.",
+      "shots": [
+        "chomp"
+      ]
+    },
+    {
+      "line": 44,
+      "start_seconds": 112.417667,
+      "end_seconds": 115.093667,
+      "narration": "Even a sand giant knows a real crown when he sees one.",
+      "shots": [
+        "respect"
+      ]
+    },
+    {
+      "line": 45,
+      "start_seconds": 115.308667,
+      "end_seconds": 116.735667,
+      "narration": "And he knelt. To me.",
+      "shots": [
+        "kneel"
+      ]
+    },
+    {
+      "line": 46,
+      "start_seconds": 116.984667,
+      "end_seconds": 119.795667,
+      "narration": "She rode home in his crown. I rode on his nose.",
+      "shots": [
+        "ride",
+        "return"
+      ]
+    },
+    {
+      "line": 47,
+      "start_seconds": 120.055667,
+      "end_seconds": 121.576667,
+      "narration": "Then my reflection went quiet.",
+      "shots": [
+        "quiet"
+      ]
+    },
+    {
+      "line": 48,
+      "start_seconds": 121.801667,
+      "end_seconds": 123.417667,
+      "narration": "He was staring at the forest mirror.",
+      "shots": [
+        "forestglass"
+      ]
+    },
+    {
+      "line": 49,
+      "start_seconds": 123.651667,
+      "end_seconds": 129.820667,
+      "narration": "Inside, something huge was walking between the trees, bumping into every one, like a kid playing blindfolded.",
+      "shots": [
+        "walk",
+        "bump",
+        "blind"
+      ]
+    },
+    {
+      "line": 50,
+      "start_seconds": 130.045667,
+      "end_seconds": 130.679667,
+      "narration": "His body.",
+      "shots": [
+        "searching"
+      ]
+    },
+    {
+      "line": 51,
+      "start_seconds": 130.818667,
+      "end_seconds": 131.748667,
+      "narration": "Looking for its head.",
+      "shots": [
+        "searching"
+      ]
+    },
+    {
+      "line": 52,
+      "start_seconds": 131.971667,
+      "end_seconds": 134.091667,
+      "narration": "It reached up to fix a crown that wasn't there.",
+      "shots": [
+        "pat"
+      ]
+    },
+    {
+      "line": 53,
+      "start_seconds": 134.302667,
+      "end_seconds": 136.048667,
+      "narration": "And the king was holding its other hand.",
+      "shots": [
+        "escort"
+      ]
+    },
+    {
+      "line": 54,
+      "start_seconds": 136.345667,
+      "end_seconds": 138.785667,
+      "narration": "\"This way,\" said the king. \"Good boy.\"",
+      "shots": [
+        "goodboy"
+      ]
+    },
+    {
+      "line": 55,
+      "start_seconds": 139.010667,
+      "end_seconds": 140.001667,
+      "narration": "And it followed him.",
+      "shots": [
+        "follow"
+      ]
+    }
+  ],
+  "revision": {
+    "round": 1,
+    "reviewed_commit": "44ab86930ac4d601f850a379c989768b0712feff",
+    "requests": 9,
+    "surf_source_commit": "9eff473108ef861b5d08c94332bced2432277e8b",
+    "filmed_actions": {
+      "fist": "At eye level in the gallery the boy studies his hand as he resolves to find each piece.",
+      "guide": "Tianna sits on a sculpted dune crest. The boy approaches from below.",
+      "eyes": "Her feet brace on the crest and she pushes up from the seated pose.",
+      "wave": "The lip rises and curls as the camera sweeps low toward the banking shield. The returned carve starts at frame 1436.",
+      "board": "The kids carve inside the breaking dune under clear sticker sky. A brief wide from frame 1489 shows the breaking lip and bronze-shield wake.",
+      "sled": "The wide gives way at frame 1513 to a low front-on chase. Both kids counterbalance as their planted feet travel with the shield.",
+      "hide": "The nervous cactus stands out in front of the kids and sees the danger.",
+      "shuffle": "The cactus shuffles around both kids, ducks behind them and folds the two arms over its flower.",
+      "chomp": "A close shot shows the fist caught between the upper and lower teeth. The sand giant opens his mouth in surprise in the reaction at frame 3180.",
+      "kneel": "The giant drops one knee into the sand, throws up a fan of grains and bows his head toward the boy on the crowned reflection.",
+      "walk": "A wider view through the forest mirror shows the crownless headless body raising a hand with the king beside it.",
+      "bump": "From a wider angle the headless body stumbles into the tree with its raised hand inside the shot.",
+      "blind": "The headless body feels its way through the trees with the whole figure in frame.",
+      "searching": "A wider view shows the body searching among the trunks.",
+      "pat": "The headless body reaches for its absent crown. The king keeps hold of the other hand.",
+      "escort": "The king closes his hand and thumb around the blue finger. The grip reads in profile alongside his face.",
+      "follow": "From behind, the king leads the still-hand-in-hand body away down the forest path and hold on their backs."
+    },
+    "surf_cuts_frames": [
+      1577,
+      1612,
+      1665,
+      1689
+    ],
+    "sticker_sky": "The returned carve crosses 49 seconds. Its portrait gate includes 319 pixels of additional sky.",
+    "locked_voice": "Both editions preserve every AAC packet, its presentation time, and the decoded PCM of the reviewed film.",
+    "unchanged_picture": "Outside the requested actions the original decoded pictures match exactly, except for 97 frames of the original badge footage, which share a group of pictures with the new crest scene. These 97 source frames were encoded again.",
+    "forest_grade_gamma": {
+      "walk-kling": 1.221474,
+      "walk-native": 0.862441
+    },
+    "historical_timecodes": "Round-one audit comments use the 135.2-second rule cut. Add film_time_offset_seconds for their placement in this edition."
+  },
+  "cold_open_lines": [
+    {
+      "start_seconds": 0.025,
+      "end_seconds": 3.491,
+      "narration": "A sand giant stood up out of the dune, as tall as the clock tower."
+    },
+    {
+      "start_seconds": 3.6,
+      "end_seconds": 5.598,
+      "narration": "But he was wearing my best friend like a hat."
+    }
+  ],
+  "share_cue_seconds": 54.866667
+}
