@@ -24,6 +24,7 @@
 ## STUDIO RULES
 - **Opening = CRASH ZOOM.** Frame 0 is a SUPER-WIDE shot, then a fast push-in (0.4-0.6 s, strong ease-in, heavy motion blur) that lands on the opening framing.
   - Add no SFX here; Claude adds the ding and whoosh.
+- **NO REPEATS (Jake 12-03, from the data):** never show in the opening anything that appears again later, and never put the same shot or camera angle on two cuts in a row. In Episode 2 the opening and the sand-surf scene showed nearly the same thing, and that scene lost 5-10% of viewers. Every cut must show something new.
 - **No watermark or handle anywhere.**
 - **Title band:** keep 9-20% from the top clear for the first 3 s. Claude adds the title "MY REFLECTION DRANK THE WHOLE SEA." and an "EPISODE 4" badge.
 - **Share moments:**
@@ -76,7 +77,7 @@ Make 1080x1920 JPGs with no captions and cinematic light. Push them to `proofs/r
 
 ## KLING (3 hero moments; Claude makes the clips)
 1. Early in Phase B, render three CLEAN 1080x1920 source frames: no text, brightness 120-135, readable faces, everyone whole.
-   - `hook-src.png` (3.52-5.20, a flash-forward right after the crash zoom): the giant drinking the sea, the whirlpool into his mouth.
+   - `hook-src.png` (3.52-5.20, right after the crash zoom, at the TOWN LAKE): a LOW angle from just behind the small kid's shoulder, looking up at the whole crowned giant (already standing in the lake from shot 1): his cheeks puff and he lets out one huge, funny BURP that blows the kid's hair back, with water spraying. It teases the drink without showing it. The drink itself appears ONLY at 56 s.
    - `drink-src.png` (57.89-62.45): the same moment from a lower, bigger angle, with the sea level falling.
    - `windows-src.png` (96.82-100.59): a town street at dusk with red eyes opening in the windows.
 2. Push them to `proofs/reflection-s2e4/kling/` on main and say so in this chat.

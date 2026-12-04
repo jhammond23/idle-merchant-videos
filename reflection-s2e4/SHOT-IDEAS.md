@@ -1,9 +1,11 @@
 # E4 shot ideas (times are in voice-final.mp3)
 
+NO REPEATS: every cut shows something new. No shot or camera angle on two cuts in a row, and nothing from the opening reappears later (E2's repeated sand-surf shot lost 5-10% of viewers).
+
 | Time | Line | Camera / picture |
 |---|---|---|
-| 0.00-3.27 | In this town, your reflection climbs out of the lake... | CRASH ZOOM from super-wide over the town onto the lake; the giant rises behind the small kid. |
-| 3.52-5.20 | Mine just drank the whole sea. | FLASH-FORWARD (Kling hook): the giant gulping a whirlpool of sea. The payoff is promised. |
+| 0.00-3.27 | In this town, your reflection climbs out of the lake... | CRASH ZOOM from super-wide over the town onto the lake, landing on the whole crowned giant standing in the lake behind the small kid (the E2 lake look that got a 13.7% skip rate). |
+| 3.52-5.20 | Mine just drank the whole sea. | (Kling hook) NEW ANGLE: low, from behind the kid's shoulder looking up; the giant's cheeks puff and he lets out one huge BURP that blows the kid's hair back. It teases the drink without showing it; the drink is shown ONLY at 56 s. |
 | 5.55-10.63 | Last episode, the king took Tianna... going in after her. | The mirror room: the sea mirror dripping water; the kid points; the giant cracks his knuckles. |
 | 10.89-14.61 | The problem? The king's reflection lives in there. Bigger than mine. | Push in on the sea mirror; a huge dark shape with red eyes passes behind the glass. |
 | 15.02-17.73 | Dove in like a whale doing a cannonball. | Wide: the giant cannonballs through the mirror, a massive splash and bubbles. |
