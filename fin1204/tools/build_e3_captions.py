@@ -59,10 +59,12 @@ for i,c in enumerate(C):
         s0=int((wt(c,"TALLER")-a)*1000)
         add(0,a,b,"Cap",r"{\pos(540,%d)%s}{\alpha&HFF&}TALLER{\alpha&H00&} THAN"%(Y,POP))
         add(1,a,b,"Cap",r"{\an2\move(540,%d,540,%d,%d,%d)%s\t(%d,%d,\fscy200)}TALLER{\alpha&HFF&} THAN"%(Y+50,Y+95,s0,s0+520,LEAF,s0,s0+520)); continue
-    if txt in ("AND IT WAS BIGGER","THAN MINE."):   # ending signature
-        reflect_line(a,(111.0 if txt=="THAN MINE." else b),c['words'],int(YEND)); continue
+    if txt=="THAN MINE.": b=109.85        # then the villain's laugh plays with no caption
+
     px,py=540,Y
     for (r0,r1,(qx,qy)) in MOVE:
         if a<r1 and b>r0: px,py=qx,qy
     add(0,a,b,"Cap",r"{\pos(%d,%d)%s%s}"%(px,py,POP,fs(c['w']))+colour(c))
+# ending signature on the added narrator line (v6 ending): words creep in, a dim ember reflection follows
+reflect_line(111.10,113.4,[("AND",111.10,0),("IT",111.32,0),("HAD",111.52,0),("TIANNA.",112.37,0)],int(YEND))
 open('/tmp/claude-0/tv/refl2e3/v1/fin/caps.ass','w').write(hdr+"\n".join(ev)+"\n"); print(len(ev),'events')
