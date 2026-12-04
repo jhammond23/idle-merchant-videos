@@ -1,0 +1,1403 @@
+{
+  "title": "MY REFLECTION DRANK THE WHOLE SEA.",
+  "series": "Reflection",
+  "season": 2,
+  "episode": 4,
+  "season_episodes": 6,
+  "setting": "The sea mirror",
+  "summary": "The kid and his crowned reflection descend through the sea mirror to rescue Tianna and fourteen stolen reflections. The giant drinks the sea to defeat a stronger swimmer.",
+  "length_seconds": 101.6,
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "narration_seconds": 100.6,
+  "hold_seconds": 1.0,
+  "shot_count": 54,
+  "camera": "Cinema Saga",
+  "source_commit": "b3e8be19962a5dccbc4f20a58380e0b4dfd7f485",
+  "kling_commit": "83dbe9d39622d73a89b2125341dbbb2939408e23",
+  "voice_source_git_blob": "91f31c49caf8947ad27f8a22409f5a2d962b11df",
+  "narration_playback_rate": 1,
+  "inputs": {
+    "lines.srt": "296a410b4d15f2fab24f60c37827f0b9fd7c61ef",
+    "NAMES.txt": "31079895fc80c358741f378b6044140525715d43",
+    "script.txt": "933a5d0b7bd66c031cffba9004bacfa06de53414",
+    "voice-final.mp3": "91f31c49caf8947ad27f8a22409f5a2d962b11df",
+    "word-timings.json": "fcfdacf34a03c788ada147c3cdca3c393d2106e0"
+  },
+  "clips": {
+    "suction": {
+      "source": "drink.mp4",
+      "source_git_blob": "432a86e3a93c3ab09a344c797c984383744c58b8",
+      "first_native_frame": 15,
+      "last_native_frame": 43,
+      "cut": [
+        1727,
+        1756
+      ],
+      "source_rate": 24,
+      "screen_rate": 30,
+      "speed": 1.25,
+      "crop": "crop=864:1536:113:127",
+      "version": 2,
+      "independent_frame_matches": 29,
+      "largest_mean_difference_8bit": 1.7562094926834106
+    }
+  },
+  "early_proofs_commit": "5107fcd9cdee18885e47b364b1022fef0fbdf595",
+  "progress_preview_commit": "6f896a33d841fe7f8fcd9aad8aecc3e7b3c07f70",
+  "opening": {
+    "landing_frame": 16,
+    "title_band_percent_from_top": [
+      9,
+      20
+    ],
+    "clear_through_seconds": 3,
+    "first_recorded_ambience": 3.525,
+    "first_recorded_effect": 4.15,
+    "verified_against_preview": {
+      "approved_preview_commit": "6f896a33d841fe7f8fcd9aad8aecc3e7b3c07f70",
+      "comparison_frames": 106,
+      "peak_mean_difference_8bit": 1.66831,
+      "reserved_title_frames": 90,
+      "largest_title_band_difference_8bit": [
+        1.31756,
+        1.14945
+      ],
+      "peak_fraction_of_high_contrast_horizontal_edges": 0.0
+    },
+    "revised_opening": {
+      "shots": {
+        "open": {
+          "place": "town lake",
+          "first_frame": 0,
+          "last_frame": 105,
+          "seconds": 3.533,
+          "graded_picture_blob": "212742298d06315e2d95e4ecd625ec8b393ee6b8"
+        },
+        "hook": {
+          "place": "town square",
+          "first_frame": 106,
+          "last_frame": 166,
+          "seconds": 2.033,
+          "graded_picture_blob": "d4622ed118c992f0dfd385d6ecfb025916f66449",
+          "camera_travel_scene_units": 9.735,
+          "peak_camera_speed_units_per_second": 23.65,
+          "peak_angular_speed_degrees_per_second": 46.07,
+          "focal_length_range_mm": [
+            20.15,
+            23.09
+          ],
+          "longest_motionless_camera_run_frames": 0,
+          "hat_lift_above_three_heads": [
+            3.3953,
+            3.3957,
+            3.3958
+          ],
+          "washing_travel_from_four_attachment_points": [
+            2.9267,
+            3.0934,
+            2.927,
+            3.0932
+          ],
+          "peak_swept_back_hair_shape": 0.999
+        },
+        "kidnap": {
+          "place": "royal mirror room",
+          "first_frame": 167,
+          "last_frame": 216,
+          "seconds": 1.667,
+          "graded_picture_blob": "95226f634ce76c22384b16e61e49fb8c6d8ce68b",
+          "camera_travel_scene_units": 4.682,
+          "peak_camera_speed_units_per_second": 7.27,
+          "peak_angular_speed_degrees_per_second": 59.96,
+          "focal_length_range_mm": [
+            28.0,
+            35.2
+          ],
+          "longest_motionless_camera_run_frames": 0
+        },
+        "crossing": {
+          "place": "submerged threshold on the sea side",
+          "first_frame": 217,
+          "last_frame": 266,
+          "seconds": 1.667,
+          "graded_picture_blob": "fa17fce32424a717e4c4e7d69d670d9ff32f8681",
+          "camera_travel_scene_units": 5.257,
+          "peak_camera_speed_units_per_second": 9.37,
+          "peak_angular_speed_degrees_per_second": 75.2,
+          "focal_length_range_mm": [
+            23.06,
+            29.57
+          ],
+          "longest_motionless_camera_run_frames": 0
+        },
+        "resolve": {
+          "place": "castle gatehouse bridge",
+          "first_frame": 267,
+          "last_frame": 326,
+          "seconds": 2.0,
+          "graded_picture_blob": "457ac38b79377fd49108eb65061c41c9ae401d31",
+          "camera_travel_scene_units": 6.701,
+          "peak_camera_speed_units_per_second": 9.25,
+          "peak_angular_speed_degrees_per_second": 67.39,
+          "focal_length_range_mm": [
+            20.13,
+            25.49
+          ],
+          "longest_motionless_camera_run_frames": 0
+        },
+        "shadow": {
+          "place": "royal mirror room",
+          "first_frame": 327,
+          "last_frame": 388,
+          "seconds": 2.067,
+          "graded_picture_blob": "576ead212623f15371d586bfc7f3a4b166d596d8",
+          "camera_travel_scene_units": 2.969,
+          "peak_camera_speed_units_per_second": 4.32,
+          "peak_angular_speed_degrees_per_second": 16.8,
+          "focal_length_range_mm": [
+            16.9,
+            21.0
+          ],
+          "longest_motionless_camera_run_frames": 0
+        },
+        "bigger": {
+          "place": "royal mirror room, reverse on the rescuers",
+          "first_frame": 389,
+          "last_frame": 449,
+          "seconds": 2.033,
+          "graded_picture_blob": "a8b379f059e44efb29bb18ba0c4a118c90e69403",
+          "camera_travel_scene_units": 0.956,
+          "peak_camera_speed_units_per_second": 2.47,
+          "peak_angular_speed_degrees_per_second": 21.49,
+          "focal_length_range_mm": [
+            15.44,
+            20.01
+          ],
+          "longest_motionless_camera_run_frames": 0
+        }
+      },
+      "burp_picture": "Original Blender town-square performance",
+      "supplied_footage_in_final": [
+        "drink.mp4"
+      ],
+      "lake_hook_in_final": false
+    }
+  },
+  "cast": "Original E3 kid, whole crowned giant, Tianna with her badge and shield, red-robed king and garnet-black king’s reflection. Original hall, sea mirror, lake and town assets.",
+  "scale": {
+    "hall_giant": 0.535,
+    "sea_giant": 3.65,
+    "kings_reflection": 5.22,
+    "child": 0.245,
+    "fan_base": 0.235
+  },
+  "palm_landing": {
+    "first_contact_frame": 2367,
+    "settled_max_error": 0.0,
+    "first_clearance": 1.6229,
+    "last_clearance": 0.0,
+    "faces_and_crown_normalized_extents": [
+      0.03999989479780197,
+      0.8298061490058899,
+      0.40151742100715637,
+      0.9600001573562622
+    ],
+    "frames": 119
+  },
+  "kings_pickup": {
+    "supported_frames_tested": 48,
+    "maximum_absolute_boot_gap_world_units": 6.7e-06
+  },
+  "windows": {
+    "houses": 6,
+    "windows": 18,
+    "eyes": 36,
+    "first_open_frame": 2908,
+    "all_open_frame": 2950,
+    "collective_turn_seconds": [
+      98.62,
+      99.27
+    ],
+    "final_push_world_distance": 1.0078,
+    "hold_frames": 30,
+    "visible_window_pairs_during_turn": 18,
+    "smallest_pair_separation_px": 9.77,
+    "encoded_eye_contrast_gain": {
+      "notext": 72.92,
+      "clean": 69.08
+    },
+    "caption_position": "Lower cobblestones, beneath all the windows during the street-wide reveal."
+  },
+  "fan_names_source": "Read directly from NAMES.txt",
+  "fan_names": [
+    "@lebronnnnnnnn23",
+    "@itzzzzz._kowshik",
+    "@thaneeshv_1212",
+    "@flf2009",
+    "@phaxzo",
+    "@ma_riosk",
+    "@t4deas_tur_",
+    "@mannith_98",
+    "@plaatjies.joel",
+    "@its._akshat._._",
+    "@shrihan20148",
+    "@kamerikukutaki2.1",
+    "@ralphdumpppppp",
+    "@chai.nz831"
+  ],
+  "plaque_positions": {
+    "four": {
+      "frames": 94,
+      "minimum_space_to_other_plaque_px": 238,
+      "head_to_plaque_px": null,
+      "maximum_horizontal_center_offset_px": null
+    },
+    "tapper": {
+      "frames": 35,
+      "minimum_space_to_other_plaque_px": null,
+      "head_to_plaque_px": null,
+      "maximum_horizontal_center_offset_px": null
+    },
+    "three": {
+      "frames": 84,
+      "minimum_space_to_other_plaque_px": 338,
+      "head_to_plaque_px": null,
+      "maximum_horizontal_center_offset_px": null
+    },
+    "climb": {
+      "frames": 110,
+      "minimum_space_to_other_plaque_px": 145,
+      "head_to_plaque_px": [
+        5.5,
+        6.5
+      ],
+      "maximum_horizontal_center_offset_px": 44.46
+    },
+    "pile": {
+      "frames": 115,
+      "minimum_space_to_other_plaque_px": 9,
+      "head_to_plaque_px": [
+        5.5,
+        6.5
+      ],
+      "maximum_horizontal_center_offset_px": 22.81
+    }
+  },
+  "names_groups": {
+    "first_drift": [
+      "@lebronnnnnnnn23",
+      "@itzzzzz._kowshik",
+      "@thaneeshv_1212",
+      "@flf2009"
+    ],
+    "knocking_fan": "@thaneeshv_1212",
+    "upward_angle": [
+      "@phaxzo",
+      "@ma_riosk",
+      "@t4deas_tur_"
+    ],
+    "climb_out": [
+      "@mannith_98",
+      "@plaatjies.joel",
+      "@its._akshat._._",
+      "@shrihan20148",
+      "@kamerikukutaki2.1",
+      "@ralphdumpppppp",
+      "@chai.nz831"
+    ],
+    "dog_pile": [
+      "@lebronnnnnnnn23",
+      "@itzzzzz._kowshik",
+      "@thaneeshv_1212",
+      "@flf2009",
+      "@phaxzo",
+      "@ma_riosk",
+      "@t4deas_tur_",
+      "@mannith_98",
+      "@plaatjies.joel",
+      "@its._akshat._._",
+      "@shrihan20148",
+      "@kamerikukutaki2.1",
+      "@ralphdumpppppp",
+      "@chai.nz831"
+    ]
+  },
+  "clean_caption_lines": 49,
+  "caption_words": 342,
+  "caption_phrases": 123,
+  "editions": {
+    "notext.mp4": {
+      "description": "In-scene fan tags without dialogue captions",
+      "bytes": 24390924,
+      "frames": 3048,
+      "git_blob": "cdde5e54d4c812591355824be3f1fbd43965cdda",
+      "lufs": -14.05,
+      "true_peak_dbtp": -1.95,
+      "maximum_voice_offset_ms": 0.0,
+      "dialogue_lines_compared": 49,
+      "maximum_line_lag_ms": 0.0,
+      "minimum_line_correlation": 0.97447,
+      "glyph_readings": 3043
+    },
+    "clean.mp4": {
+      "description": "Cinema Saga captions and in-scene fan tags",
+      "bytes": 24374738,
+      "frames": 3048,
+      "git_blob": "ac3bad31ea307f83dfbdedb240d644a3309bf478",
+      "lufs": -14.05,
+      "true_peak_dbtp": -1.95,
+      "maximum_voice_offset_ms": 0.0,
+      "dialogue_lines_compared": 49,
+      "maximum_line_lag_ms": 0.0,
+      "minimum_line_correlation": 0.97447,
+      "glyph_readings": 3043
+    }
+  },
+  "cover": {
+    "source": "Decoded frame zero of notext.mp4",
+    "git_blob": "6d0218f33b49f1a4492a3fd73f2797ee068754ba"
+  },
+  "audio": {
+    "music": false,
+    "stereo_sample_rate": 48000,
+    "recorded_cues": 121,
+    "distinct_recording_files": 28,
+    "environments": [
+      "Town square market",
+      "Royal mirror room",
+      "Submerged portal",
+      "Open castle bridge",
+      "Underwater",
+      "Drained beach",
+      "Town at dusk"
+    ],
+    "sources": [
+      "burp.mp3",
+      "burst.mp3",
+      "china.mp3",
+      "crickets.mp3",
+      "drain.mp3",
+      "drip.mp3",
+      "fs_arrow-whoosh-five-passes-3.mp3",
+      "fs_boulder-hit-rock-pile-1.flac",
+      "fs_cliff-wind-pyrenees-loop-1.flac",
+      "fs_giant-stomp-forest-1.flac",
+      "fs_town-square-swallows-market-loop-1.flac",
+      "gulp.mp3",
+      "hum.mp3",
+      "hydro.mp3",
+      "ice.mp3",
+      "kn_cloth3.wav",
+      "kn_dropLeather.wav",
+      "kn_metalClick.wav",
+      "knock.mp3",
+      "pop.mp3",
+      "room.mp3",
+      "rumble.mp3",
+      "sand.mp3",
+      "shore.mp3",
+      "straw.mp3",
+      "water-splash.mp3",
+      "water.mp3",
+      "wet.mp3"
+    ],
+    "additional_cc0_credits": [
+      {
+        "name": "drain",
+        "author": "swiftoid",
+        "description": "Bath emptying, stereo recording ending in a gurgle.",
+        "source": "https://freesound.org/people/swiftoid/sounds/184304/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "straw",
+        "author": "BluetoothBoy",
+        "description": "Drinking through a real plastic straw, KORG CM-200 contact microphone.",
+        "source": "https://freesound.org/people/BluetoothBoy/sounds/269339/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "gulp",
+        "author": "rawhiteman7",
+        "description": "Field recording of drinking through a straw.",
+        "source": "https://freesound.org/people/rawhiteman7/sounds/382727/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "hydro",
+        "author": "thaighaudio",
+        "description": "Continuous bubbles released underwater, AT3031 hydrophone.",
+        "source": "https://freesound.org/people/thaighaudio/sounds/349884/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "burst",
+        "author": "thaighaudio",
+        "description": "Short bursts of air blown into water, recorded underwater.",
+        "source": "https://freesound.org/people/thaighaudio/sounds/349883/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "burp",
+        "author": "Sadiquecat",
+        "description": "Performed short burp, Shure SM57 microphone.",
+        "source": "https://freesound.org/people/Sadiquecat/sounds/818891/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "wet",
+        "author": "Sheyvan",
+        "description": "Wet skin contact recorded as Foley.",
+        "source": "https://freesound.org/people/Sheyvan/sounds/521007/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "shore",
+        "author": "felix.blume",
+        "description": "Small waves at Tubkaek Beach, stereo CCM4 field recording.",
+        "source": "https://freesound.org/people/felix.blume/sounds/510722/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "hum",
+        "author": "nicola_ariutti",
+        "description": "Piezo pickup and Zoom H4 recording of electrical hum.",
+        "source": "https://freesound.org/people/nicola_ariutti/sounds/335365/",
+        "license": "CC0 1.0"
+      }
+    ],
+    "review": "Source checksums, waveform alignment, stem-level comparisons and encoded loudness/peak measurements."
+  },
+  "polish": {
+    "started_utc": "2026-12-04T13:34:05.511035+00:00",
+    "phase_b_start_utc": "2026-12-04T10:33:48+00:00",
+    "pre_review_minutes": 180.29,
+    "ended_utc": "2026-12-04T14:54:10.874141+00:00",
+    "reviewed_shots": [
+      "open",
+      "hook",
+      "kidnap",
+      "crossing",
+      "resolve",
+      "shadow",
+      "bigger",
+      "cannon",
+      "splash",
+      "rider",
+      "field",
+      "four",
+      "tapper",
+      "swimfield",
+      "three",
+      "dive",
+      "knock",
+      "holder",
+      "black",
+      "eyes",
+      "parrot",
+      "sink",
+      "rush",
+      "swing",
+      "churn",
+      "hit",
+      "again",
+      "doubt",
+      "idea",
+      "whisper",
+      "mouth",
+      "suction",
+      "drink",
+      "flopfish",
+      "climb",
+      "crawl",
+      "sand",
+      "rug",
+      "pile",
+      "last",
+      "land",
+      "dust",
+      "won",
+      "waddle",
+      "slosh",
+      "spot",
+      "glass",
+      "wriggle",
+      "grab",
+      "headfirst",
+      "follow",
+      "street",
+      "lights",
+      "stare"
+    ],
+    "picture_observations": {
+      "open": "The first frame sees the entire lake beyond the hillside. The crash zoom lands with crown, feet and kid in shot and sky above them.",
+      "hook": "The fountain, dry stone, clotheslines and villagers establish the square immediately. The giant inflates his cheeks. Hats and linen fly separately as the kid recoils into the blast with his hair swept back.",
+      "kidnap": "A fast slanted entry finds the king and Tianna on the red carpet. Her shield and exact badge remain recognizable as they turn toward the glass.",
+      "crossing": "We pick them up underwater at the foot of a staircase. The lit throne room recedes in the portal as the two figures come toward us and the camera swings around them.",
+      "resolve": "One continuous bridge run shows both backs and their alternating footfalls. The child points through the arch as the camera pushes forward.",
+      "shadow": "Shoe-height camera behind the kid. The dark figure crosses the glass and both red eyes brighten together before the reverse.",
+      "bigger": "The boy grins while both fists of his giant come together at chest level. The crown and boots stay in frame.",
+      "cannon": "The doorway recedes under the growing crowned body. The legs tuck for the cannonball and water lifts around the whole figure.",
+      "splash": "From overhead the crown leads the tumble. His face comes into view as the giant rights himself.",
+      "rider": "The forward spires frame the child and leave his face, hands and boots visible inside the bowl.",
+      "field": "The whole blue giant hangs above the reef. The little occupied bubbles and plants establish his underwater scale.",
+      "four": "Four distinct bubbles drift past the camera. Each full plaque travels with its occupant while the group stays in view.",
+      "tapper": "The lone fan fills the bowl, and each tap throws a short arc across the membrane. The single plaque clears both the wrist and the border.",
+      "swimfield": "The tilted swimming pose spans the water column, with several occupied bubbles rebounding along his path.",
+      "three": "The three tagged bubbles are seen from below, with the water surface above and kelp separating the group.",
+      "dive": "The large glowing prison, its small shield bearer and the red-eyed dark giant share the shot.",
+      "knock": "Tianna raises her fist inside the curved membrane. Her badge and bronze shield stay clear as the ripples spread.",
+      "holder": "The black figure fills the low full-body frame. The occupied bubble travels on its real moving palm.",
+      "black": "The high two-shot shows both crowns and both pairs of feet. The smaller blue giant looks up at the taller dark giant.",
+      "eyes": "The red irises flare below their brows and the entire black crown remains inside the picture.",
+      "parrot": "The red-robed king and his dangling boots sit clearly on the near shoulder. The dark giant turns in profile behind him.",
+      "sink": "The full king points from his perch, with his staff, crown and gesturing hand in view.",
+      "rush": "The predator enters horizontally across the blue figure. The tiny fish and long shafts of light keep the scale visible.",
+      "swing": "The reverse isolates the blue giant. The late fist sweeps into the empty wake with fine bubbles trailing it.",
+      "churn": "The elevated view shows the dark swimmer rotating broadside across the sluggish blue giant. Both crowns read against the rays.",
+      "hit": "An oncoming red-eyed face crosses the charge axis. The pressure ripple and recoil land together.",
+      "again": "The following shove tips the small passenger back in the clear bubble. His raised arms remain legible above the crown rim.",
+      "doubt": "All the black crown spires clear the upper edge. The kid and blue giant look worried underneath the looming face.",
+      "idea": "The boy looks up from the crown and raises a hand as the idea lands. His face reads in the round bowl.",
+      "whisper": "The low frame brings the listening face and the boy together. The hand turns toward the giant before his mouth answers.",
+      "mouth": "The giant opens his mouth above level water, with the crown, child and reaching hands legible.",
+      "suction": "The Kling insert follows the spiral into the mouth, holding the face and wide body through the first gulp.",
+      "drink": "The wide holds through the falling water. Curved foam, the tiny boat and the strand of water at his mouth carry the eye until his feet and the wet bed emerge.",
+      "flopfish": "The round-bellied giant towers over the newly dry ground while the foreground fish kick onto their sides.",
+      "climb": "All seven different fans rise out of their shells. The tags follow their own heads and leave their boots and faces visible.",
+      "crawl": "The red-eyed figure lies against the sand, kicks and twists, with contact shadows beneath the moving body.",
+      "sand": "Three striped fish flop close to the lens while the stranded figure kicks along the horizon.",
+      "rug": "The higher side shows his arms and feet flopping outward. Small fans close in around him.",
+      "pile": "All fourteen plaques track directly above the little figures on the chest, shoulders and boots. The dark face remains visible above the group.",
+      "last": "Tianna appears alone inside the final bubble. The membrane breaks into beads and she descends toward the waiting hand.",
+      "land": "Tianna lands and settles on the broad palm in front of the reacting face. The hand dips underneath her, with all the fingers readable.",
+      "dust": "The tighter full-body portrait lets the brushing arm, badge, shield, face and planted boots read as one performance.",
+      "won": "The boy raises his fist in the crown, framed clear of the spike beside him.",
+      "waddle": "The whole giant carries Tianna above the full belly. His feet alternate contact as he starts walking.",
+      "slosh": "The side framing keeps the belly silhouette visible as the free hand reaches the crown. The feet settle through each step.",
+      "spot": "The prone dark face tips toward the arch while the small fans hold their positions.",
+      "glass": "The freestanding glass shows the dark street. The prone figure and the full doorway share a wide composition.",
+      "wriggle": "The villain twists free. The fans spring off their contact points and settle in the sand.",
+      "grab": "The camera follows the little red-robed king from sand onto the dark palm. Both boots remain against the tilted surface through the lift.",
+      "headfirst": "The black giant carries him through the mirror. The last foot clears the frame of the portal and leaves a visible circular wake.",
+      "follow": "The blue giant follows with the rescued party. The body passes the glass plane cleanly and a second ripple spreads.",
+      "street": "The boy looks up from the dusk street. The nearest cottage panes are dark and the clock tower gives the exterior its bearings.",
+      "lights": "The high street view reveals the opening pairs down all three rows of cottages. The lower eyes read inside the dark panes during their collective turn.",
+      "stare": "The last push carries the near upper pair into close portrait. The pupils settle on the viewer, and the final second holds."
+    },
+    "transition_observations": {
+      "open to hook": "The level lake horizon gives way to a low canted view across dry flagstones and villagers.",
+      "hook to kidnap": "Airborne washing and the crowded square cut to Tianna and the king on the hall runner.",
+      "kidnap to crossing": "The last frame looks out at blue glass behind the captives. The next looks back through it at the dry throne room from the seabed.",
+      "crossing to resolve": "The king and shield coming toward camera give way to the backs of two rescuers running along the dry bridge.",
+      "resolve to shadow": "High gatehouse stone and open sky give way to the royal interior and a shoe-height eyeline into the mirror.",
+      "shadow to bigger": "The great dark shape beyond the glass cuts to the faces of the boy and blue giant on the opposite axis.",
+      "bigger to cannon": "Their dry, front-facing two-shot opens into deep blue water with the distant portal beside the growing cannonball.",
+      "cannon to splash": "The rising three-quarter cannonball cuts directly overhead onto its crown and splash.",
+      "splash to rider": "The foaming overhead tumble cuts inside the gold crown to one small seated passenger.",
+      "rider to field": "The portrait between the spires cuts wide to the standing giant amid tiny occupied bubbles.",
+      "field to four": "The giant clears the frame and four separately tagged bubbles take over the vertical composition.",
+      "four to tapper": "Four separate occupancies give way to one tapping fan close enough to see the hand and bubble surface.",
+      "tapper to swimfield": "The isolated fan gives way to a diagonal swimming giant among many much smaller bubbles.",
+      "swimfield to three": "The swimmer exits the composition and three tags rise into view above foreground kelp.",
+      "three to dive": "The triangular cluster cuts down to the dark crowned captor and his single large prison.",
+      "dive to knock": "The custodian and lifted globe cut closer on Tianna, shield and name badge inside the glass.",
+      "knock to holder": "Tianna filling the globe gives way to the full dark figure holding her above the seabed.",
+      "holder to black": "The low single cuts high and oblique with both giants in the frame, showing the height difference.",
+      "black to eyes": "The scale two-shot cuts straight in on the dark crown, brows and red eyes.",
+      "eyes to parrot": "The frontal red-eye portrait changes axis to a three-quarter shoulder portrait with the tiny king beside his cheek.",
+      "parrot to sink": "The shoulder two-shot cuts to the little king with his staff, pointing from his perch.",
+      "sink to rush": "His order cuts wide to the horizontal attacker and upright defender, with open water between them.",
+      "rush to swing": "The passing dark swimmer cuts to a low single on the blue giant swinging into water.",
+      "swing to churn": "The missed stroke cuts steeply down over both bodies and the sandy floor.",
+      "churn to hit": "The overhead view of both giants cuts to the dark swimmer charging straight at the lens.",
+      "hit to again": "The oncoming threat cuts to the impact rocking the boy inside the crown bubble.",
+      "again to doubt": "The boy bracing against his bubble cuts to both crowns, with the dark opponent looming over the golden one.",
+      "doubt to idea": "The worried blue face and two crowns give way to a top-down portrait of the child.",
+      "idea to whisper": "The downward view reverses below the small passenger to the face of the listening giant.",
+      "whisper to mouth": "The listening portrait in deep blue water cuts up into daylight as the giant draws breath over the waves.",
+      "mouth to suction": "The open mouth cuts tighter to the supplied first gulp with a stream between the lips.",
+      "suction to drink": "The upright gulp insert cuts back and low across the water, revealing the spiral, distant horizon and the giant above them.",
+      "drink to flopfish": "The draining horizon cuts to flopping fish at sand level with the round-bellied hero behind them.",
+      "flopfish to climb": "The frontal fish joke gives way to seven freed reflections and seven tags from above.",
+      "climb to crawl": "The standing cluster cuts diagonally across the beach to the dark swimmer grounded in sand.",
+      "crawl to sand": "The slope behind its prone body gives way to a low flat horizon behind the three foreground fish.",
+      "sand to rug": "The failed kick on that horizon cuts straight down on the sprawled figure.",
+      "rug to pile": "The splayed oblique body cuts closer along its head-to-feet axis as fourteen tagged figures converge.",
+      "pile to last": "Fourteen crowded tags give way to one isolated shield-bearing figure dropping from her prison.",
+      "last to land": "The profile of the fall cuts onto a large open palm beneath a surprised face, the crown passenger visible above.",
+      "land to dust": "Tianna settles in front of the giant, then fills the reverse with her badge and bronze shield legible.",
+      "dust to won": "Her palm-level line cuts to the little boy seated between the crown spires.",
+      "won to waddle": "The crown close-up opens to the full round-bellied figure starting to waddle.",
+      "waddle to slosh": "The three-quarter stride switches to a lateral view of the belly leading the gait.",
+      "slosh to spot": "The standing blue figure in profile gives way to the prone dark face looking toward the exit.",
+      "spot to glass": "The red-eyed look cuts wide to the upright mirror and the dusk street it contains.",
+      "glass to wriggle": "The doorway and distant street cut to a higher reverse of the dark figure throwing itself free.",
+      "wriggle to grab": "The twisting body and scattered fans cut to the little king under the approaching hand.",
+      "grab to headfirst": "The king close against the raised palm cuts wide to the entire dark giant diving at the glass.",
+      "headfirst to follow": "The emptying portal and the last refracted wake reverse onto the oncoming blue giant carrying the rescue party.",
+      "follow to street": "The mirror and its pictured street cut to the child standing on real cobblestones at dusk.",
+      "street to lights": "His upward look under an unlit casement cuts high and wide over six cottages, all their windows visible.",
+      "lights to stare": "The illuminated lane cuts into the nearest upper window for the direct look and final hold."
+    },
+    "notext_master": "cdde5e54d4c812591355824be3f1fbd43965cdda",
+    "captioned_master": "ac3bad31ea307f83dfbdedb240d644a3309bf478",
+    "polish_pickups": [
+      "Reframed Tianna’s punchline, kept her badge and shield clear, and synchronized two small showers of sand with the brushing hand.",
+      "Replaced the lake burp with a town-square performance and rebuilt three hats, four pieces of laundry, the kid’s hair, the ground and the wind sound around the action.",
+      "Cut from the dry hall to the flooded threshold, the open castle bridge and the kid’s view in the hall. Retimed the red-eye reveal and its knuckle-crack reaction on the original voice.",
+      "Moved the twelve lower window pairs into the dark panes above their timber crossbars and reprinted the final one-second hold from the settled frame.",
+      "Widened the losing reaction to protect the dark crown spires and gave the boy and the blue giant worried expressions."
+    ],
+    "final_reprojection": {
+      "previous_master": "70d54154ad0cc2c299537bb92705150d93a4b5fd",
+      "distinct_graded_inputs": 7,
+      "matching_graded_takes": 47,
+      "checked_frames": 3048
+    }
+  },
+  "shot_revisions": [
+    {
+      "shot": 1,
+      "id": "open",
+      "in_frame": 0,
+      "out_frame_exclusive": 106,
+      "start_seconds": 0.0,
+      "end_seconds": 3.533,
+      "lines": [
+        1,
+        2
+      ],
+      "picture": "Blender",
+      "revision": "The first frame places the clock tower, town and lake under the camera. A 16-frame crash zoom with five optical samples per moving frame lands on the whole crowned giant and the small kid. The upper title band stays sky."
+    },
+    {
+      "shot": 2,
+      "id": "hook",
+      "in_frame": 106,
+      "out_frame_exclusive": 167,
+      "start_seconds": 3.533,
+      "end_seconds": 5.567,
+      "lines": [
+        2,
+        3
+      ],
+      "picture": "Blender",
+      "revision": "Cut to the dry town square for “Mine just drank the whole sea.” A low whip and snap push catch the giant puffing his cheeks and burping. Three villagers lose their hats, four pieces of washing lift off two lines, and the tips of the kid’s fitted hair blow back. His roots stay anchored. The market wind, cloth and burp follow the blast."
+    },
+    {
+      "shot": 3,
+      "id": "kidnap",
+      "in_frame": 167,
+      "out_frame_exclusive": 217,
+      "start_seconds": 5.567,
+      "end_seconds": 7.233,
+      "lines": [
+        3
+      ],
+      "picture": "Blender",
+      "revision": "Whip into the royal mirror room with the red-robed king and Tianna. The camera pushes in as he takes her toward the glass. Both start on the hall floor. Her shield and her name badge share the frame."
+    },
+    {
+      "shot": 4,
+      "id": "crossing",
+      "in_frame": 217,
+      "out_frame_exclusive": 267,
+      "start_seconds": 7.233,
+      "end_seconds": 8.9,
+      "lines": [
+        3,
+        4
+      ],
+      "picture": "Blender",
+      "revision": "Cut through the mirror to its flooded sea-side threshold. The king pulls Tianna away from the reflected throne room, past underwater steps and into open water. A fast camera swing and push follow them through the bubbles."
+    },
+    {
+      "shot": 5,
+      "id": "resolve",
+      "in_frame": 267,
+      "out_frame_exclusive": 327,
+      "start_seconds": 8.9,
+      "end_seconds": 10.9,
+      "lines": [
+        4,
+        5
+      ],
+      "picture": "Blender",
+      "revision": "One two-second pursuit across the open castle gatehouse bridge covers the rescue decision. The boy runs beside the crowned giant and points through the arch toward the sea mirror as the camera whips in behind them."
+    },
+    {
+      "shot": 6,
+      "id": "shadow",
+      "in_frame": 327,
+      "out_frame_exclusive": 389,
+      "start_seconds": 10.9,
+      "end_seconds": 12.967,
+      "lines": [
+        5
+      ],
+      "picture": "Blender",
+      "revision": "Cut inside the mirror room to the kid’s feet. The low camera whips toward the sea glass and pushes toward the dark E3 figure passing behind it. Two glints track its moving irises."
+    },
+    {
+      "shot": 7,
+      "id": "bigger",
+      "in_frame": 389,
+      "out_frame_exclusive": 450,
+      "start_seconds": 12.967,
+      "end_seconds": 15.0,
+      "lines": [
+        5,
+        6
+      ],
+      "picture": "Blender",
+      "revision": "One reverse snaps onto the giant cracking his knuckles at his chest and the grinning kid. The frame includes their hands, feet and the spires of the giant’s crown."
+    },
+    {
+      "shot": 8,
+      "id": "cannon",
+      "in_frame": 450,
+      "out_frame_exclusive": 496,
+      "start_seconds": 15.0,
+      "end_seconds": 16.533,
+      "lines": [
+        7
+      ],
+      "picture": "Blender",
+      "revision": "The compact hall figure passes through the mirror and returns to the E3 forest scale during the cannonball. The tiny doorway recedes behind his crown and tucked legs."
+    },
+    {
+      "shot": 9,
+      "id": "splash",
+      "in_frame": 496,
+      "out_frame_exclusive": 539,
+      "start_seconds": 16.533,
+      "end_seconds": 17.967,
+      "lines": [
+        7,
+        8
+      ],
+      "picture": "Blender",
+      "revision": "A steep overhead cuts across the rotating giant, expanding wake and spray. The camera clears both eyes and the mouth through the tumble, while the crown and fingertips stay inside the frame."
+    },
+    {
+      "shot": 10,
+      "id": "rider",
+      "in_frame": 539,
+      "out_frame_exclusive": 613,
+      "start_seconds": 17.967,
+      "end_seconds": 20.433,
+      "lines": [
+        8,
+        9
+      ],
+      "picture": "Blender",
+      "revision": "The boy sits between the front spires of the original crown, with his shoes on its rim and an air bubble around him. His wave reads through the glass."
+    },
+    {
+      "shot": 11,
+      "id": "field",
+      "in_frame": 613,
+      "out_frame_exclusive": 655,
+      "start_seconds": 20.433,
+      "end_seconds": 21.833,
+      "lines": [
+        9
+      ],
+      "picture": "Blender",
+      "revision": "Pull back from the passenger to the full-size giant in the underwater canyon. Small occupied bubbles, schools of fish, rooted kelp and distant cliffs establish the depth."
+    },
+    {
+      "shot": 12,
+      "id": "four",
+      "in_frame": 655,
+      "out_frame_exclusive": 749,
+      "start_seconds": 21.833,
+      "end_seconds": 24.967,
+      "lines": [
+        10,
+        11
+      ],
+      "picture": "Blender",
+      "revision": "One slow lateral glide carries the first four named reflections. Each label follows its own moving bubble as its occupant shifts independently."
+    },
+    {
+      "shot": 13,
+      "id": "tapper",
+      "in_frame": 749,
+      "out_frame_exclusive": 784,
+      "start_seconds": 24.967,
+      "end_seconds": 26.133,
+      "lines": [
+        11
+      ],
+      "picture": "Blender",
+      "revision": "A close view isolates one of the first four fans. The reflection knocks twice inside the bubble, with a local ripple at each contact and its original name visible throughout."
+    },
+    {
+      "shot": 14,
+      "id": "swimfield",
+      "in_frame": 784,
+      "out_frame_exclusive": 835,
+      "start_seconds": 26.133,
+      "end_seconds": 27.833,
+      "lines": [
+        11,
+        12
+      ],
+      "picture": "Blender",
+      "revision": "A wide diagonal view follows the whole giant through fourteen occupied bubbles. Five rebound from the passing arms, their occupants respond, and a trail of fine bubbles follows his heel."
+    },
+    {
+      "shot": 15,
+      "id": "three",
+      "in_frame": 835,
+      "out_frame_exclusive": 919,
+      "start_seconds": 27.833,
+      "end_seconds": 30.633,
+      "lines": [
+        12,
+        13
+      ],
+      "picture": "Blender",
+      "revision": "The camera moves down near the bottom and looks up at the three remaining named bubbles. Their arrangement, angle and direction of travel differ from the four-name drift."
+    },
+    {
+      "shot": 16,
+      "id": "dive",
+      "in_frame": 919,
+      "out_frame_exclusive": 975,
+      "start_seconds": 30.633,
+      "end_seconds": 32.5,
+      "lines": [
+        14,
+        15
+      ],
+      "picture": "Blender",
+      "revision": "The descent reveals Tianna inside the largest glowing bubble, held in front of the adversary. Its crown and her prison remain legible together."
+    },
+    {
+      "shot": 17,
+      "id": "knock",
+      "in_frame": 975,
+      "out_frame_exclusive": 1029,
+      "start_seconds": 32.5,
+      "end_seconds": 34.3,
+      "lines": [
+        15,
+        16
+      ],
+      "picture": "Blender",
+      "revision": "Tianna knocks on the inside of the membrane. Broken arcs dissipate from her fist, her badge reads Tianna, and a pearl-colored fill separates her face and shield from the glass."
+    },
+    {
+      "shot": 18,
+      "id": "holder",
+      "in_frame": 1029,
+      "out_frame_exclusive": 1089,
+      "start_seconds": 34.3,
+      "end_seconds": 36.3,
+      "lines": [
+        16
+      ],
+      "picture": "Blender",
+      "revision": "The low wide reveal follows the king’s reflection lifting its real palm and the occupied bubble. His arm, the sphere and the tiny king move together."
+    },
+    {
+      "shot": 19,
+      "id": "black",
+      "in_frame": 1089,
+      "out_frame_exclusive": 1147,
+      "start_seconds": 36.3,
+      "end_seconds": 38.233,
+      "lines": [
+        17
+      ],
+      "picture": "Blender",
+      "revision": "An elevated reverse separates both crowned silhouettes across the same seabed. The blue giant looks up and backs away from the dark figure, which is about 43 percent taller."
+    },
+    {
+      "shot": 20,
+      "id": "eyes",
+      "in_frame": 1147,
+      "out_frame_exclusive": 1204,
+      "start_seconds": 38.233,
+      "end_seconds": 40.133,
+      "lines": [
+        17,
+        18
+      ],
+      "picture": "Blender",
+      "revision": "The black-glass face comes forward. Its red irises rise in intensity with “stoplights,” while the brow and entire six-spired crown stay legible."
+    },
+    {
+      "shot": 21,
+      "id": "parrot",
+      "in_frame": 1204,
+      "out_frame_exclusive": 1269,
+      "start_seconds": 40.133,
+      "end_seconds": 42.3,
+      "lines": [
+        18,
+        19
+      ],
+      "picture": "Blender",
+      "revision": "The king sits on the near shoulder with his boots dangling. Forced perspective puts the little king and the larger glass face in the same shot."
+    },
+    {
+      "shot": 22,
+      "id": "sink",
+      "in_frame": 1269,
+      "out_frame_exclusive": 1323,
+      "start_seconds": 42.3,
+      "end_seconds": 44.1,
+      "lines": [
+        19,
+        20
+      ],
+      "picture": "Blender",
+      "revision": "A lower reverse isolates the red-robed king. He leans into his order, points and mouths “Sink them” on the approved voice."
+    },
+    {
+      "shot": 23,
+      "id": "rush",
+      "in_frame": 1323,
+      "out_frame_exclusive": 1373,
+      "start_seconds": 44.1,
+      "end_seconds": 45.767,
+      "lines": [
+        20,
+        21
+      ],
+      "picture": "Blender",
+      "revision": "The adversary enters broadside in a predatory swimming pose. Its face clears the blue giant’s silhouette before the attack."
+    },
+    {
+      "shot": 24,
+      "id": "swing",
+      "in_frame": 1373,
+      "out_frame_exclusive": 1438,
+      "start_seconds": 45.767,
+      "end_seconds": 47.933,
+      "lines": [
+        21,
+        22
+      ],
+      "picture": "Blender",
+      "revision": "From the passing attacker’s side, the whole blue giant swings at the water it left behind. Bubbles trail his fist through the missed stroke."
+    },
+    {
+      "shot": 25,
+      "id": "churn",
+      "in_frame": 1438,
+      "out_frame_exclusive": 1512,
+      "start_seconds": 47.933,
+      "end_seconds": 50.4,
+      "lines": [
+        22,
+        23
+      ],
+      "picture": "Blender",
+      "revision": "A steep overhead follows the drag of the sea on both bodies. The wake and passing particulate make the effort visible before the first impact."
+    },
+    {
+      "shot": 26,
+      "id": "hit",
+      "in_frame": 1512,
+      "out_frame_exclusive": 1537,
+      "start_seconds": 50.4,
+      "end_seconds": 51.233,
+      "lines": [
+        23
+      ],
+      "picture": "Blender",
+      "revision": "The camera moves onto the impact axis for the first charge. The black-glass face and both red eyes rush straight toward us, a pressure ripple crosses its face, and the shot recoils with the blow."
+    },
+    {
+      "shot": 27,
+      "id": "again",
+      "in_frame": 1537,
+      "out_frame_exclusive": 1566,
+      "start_seconds": 51.233,
+      "end_seconds": 52.2,
+      "lines": [
+        23
+      ],
+      "picture": "Blender",
+      "revision": "The second shove cuts to a crown-level reaction. The boy braces and his air bowl squashes as the giant gives ground."
+    },
+    {
+      "shot": 28,
+      "id": "doubt",
+      "in_frame": 1566,
+      "out_frame_exclusive": 1610,
+      "start_seconds": 52.2,
+      "end_seconds": 53.667,
+      "lines": [
+        24
+      ],
+      "picture": "Blender",
+      "revision": "The camera looks across the occupied crown to the larger opponent. Both sets of crown spires stay inside the frame, and the kid and his giant register fear before the cut to the kid’s idea."
+    },
+    {
+      "shot": 29,
+      "id": "idea",
+      "in_frame": 1610,
+      "out_frame_exclusive": 1651,
+      "start_seconds": 53.667,
+      "end_seconds": 55.033,
+      "lines": [
+        25
+      ],
+      "picture": "Blender",
+      "revision": "The camera looks down into the crown bubble. The boy blinks, looks up and raises his hand as he decides to drain the sea."
+    },
+    {
+      "shot": 30,
+      "id": "whisper",
+      "in_frame": 1651,
+      "out_frame_exclusive": 1690,
+      "start_seconds": 55.033,
+      "end_seconds": 56.333,
+      "lines": [
+        26
+      ],
+      "picture": "Blender",
+      "revision": "From below the crown, the boy cups a hand and turns toward the giant’s ear. The listening giant and the boy share the frame on “Drink.”"
+    },
+    {
+      "shot": 31,
+      "id": "mouth",
+      "in_frame": 1690,
+      "out_frame_exclusive": 1727,
+      "start_seconds": 56.333,
+      "end_seconds": 57.567,
+      "lines": [
+        27
+      ],
+      "picture": "Blender",
+      "revision": "The camera frames the giant taking a breath over the original high-water mark. The boy stays on the crown as the mouth opens."
+    },
+    {
+      "shot": 32,
+      "id": "suction",
+      "in_frame": 1727,
+      "out_frame_exclusive": 1756,
+      "start_seconds": 57.567,
+      "end_seconds": 58.533,
+      "lines": [
+        27,
+        28
+      ],
+      "picture": "Supplied Kling",
+      "revision": "The supplied drink performance provides a short, tighter insert on the first gulp. The edit keeps the original source frames and cuts away to the larger native wide."
+    },
+    {
+      "shot": 33,
+      "id": "drink",
+      "in_frame": 1756,
+      "out_frame_exclusive": 1880,
+      "start_seconds": 58.533,
+      "end_seconds": 62.667,
+      "lines": [
+        28,
+        29,
+        30
+      ],
+      "picture": "Blender",
+      "revision": "A low moving wide follows the falling water from the old waterline to wet sand. One continuous spiral stretches from the horizon into his mouth. Clouds, god rays, spray, moving foam, fish, a bath duck, a pail and tiny empty sailboats give the pull scale. His belly fills through the last gulp."
+    },
+    {
+      "shot": 34,
+      "id": "flopfish",
+      "in_frame": 1880,
+      "out_frame_exclusive": 1926,
+      "start_seconds": 62.667,
+      "end_seconds": 64.2,
+      "lines": [
+        31,
+        32
+      ],
+      "picture": "Blender",
+      "revision": "At sand level, fish land on alternating flanks and kick beside the little prisoners. The full-bellied hero and crown passenger hold the distant scale."
+    },
+    {
+      "shot": 35,
+      "id": "climb",
+      "in_frame": 1926,
+      "out_frame_exclusive": 2036,
+      "start_seconds": 64.2,
+      "end_seconds": 67.867,
+      "lines": [
+        32,
+        33,
+        34
+      ],
+      "picture": "Blender",
+      "revision": "Seven freed fans climb out in a single wide. Their boots settle onto the sand, their shells pop in sequence and each tag stays directly over its own head."
+    },
+    {
+      "shot": 36,
+      "id": "crawl",
+      "in_frame": 2036,
+      "out_frame_exclusive": 2094,
+      "start_seconds": 67.867,
+      "end_seconds": 69.8,
+      "lines": [
+        34,
+        35
+      ],
+      "picture": "Blender",
+      "revision": "Seen diagonally across the wet beach, the stranded adversary tries to paddle. Its actual mesh contacts the sand, and displaced grains follow the stroke."
+    },
+    {
+      "shot": 37,
+      "id": "sand",
+      "in_frame": 2094,
+      "out_frame_exclusive": 2132,
+      "start_seconds": 69.8,
+      "end_seconds": 71.067,
+      "lines": [
+        35,
+        36
+      ],
+      "picture": "Blender",
+      "revision": "A cut down to fish height reveals open, dry horizon behind a failed kick. Three foreground fish flop beside the stranded giant."
+    },
+    {
+      "shot": 38,
+      "id": "rug",
+      "in_frame": 2132,
+      "out_frame_exclusive": 2194,
+      "start_seconds": 71.067,
+      "end_seconds": 73.133,
+      "lines": [
+        36,
+        37
+      ],
+      "picture": "Blender",
+      "revision": "From above the other shoulder, the adversary flops twice and fourteen child-sized fans gather around it."
+    },
+    {
+      "shot": 39,
+      "id": "pile",
+      "in_frame": 2194,
+      "out_frame_exclusive": 2309,
+      "start_seconds": 73.133,
+      "end_seconds": 76.967,
+      "lines": [
+        37,
+        38
+      ],
+      "picture": "Blender",
+      "revision": "Fourteen fans leap onto the shoulders, chest and boots. Landing points come from the surface of the actual posed rig. Fourteen tracked labels sit over their individual heads throughout the shot without leader lines."
+    },
+    {
+      "shot": 40,
+      "id": "last",
+      "in_frame": 2309,
+      "out_frame_exclusive": 2359,
+      "start_seconds": 76.967,
+      "end_seconds": 78.633,
+      "lines": [
+        38,
+        39
+      ],
+      "picture": "Blender",
+      "revision": "The separate side view of Tianna’s last bubble shows her silhouette, the shield, the membrane bursting and her drop toward the waiting hand."
+    },
+    {
+      "shot": 41,
+      "id": "land",
+      "in_frame": 2359,
+      "out_frame_exclusive": 2423,
+      "start_seconds": 78.633,
+      "end_seconds": 80.767,
+      "lines": [
+        39,
+        40
+      ],
+      "picture": "Blender",
+      "revision": "A closer palm-and-face two-shot holds Tianna through touchdown. Her shoes meet the moving palm, the hand dips to absorb her weight, and the giant’s surprised face relaxes."
+    },
+    {
+      "shot": 42,
+      "id": "dust",
+      "in_frame": 2423,
+      "out_frame_exclusive": 2478,
+      "start_seconds": 80.767,
+      "end_seconds": 82.6,
+      "lines": [
+        40
+      ],
+      "picture": "Blender",
+      "revision": "Tianna fills a closer reverse for her punchline. Two small showers of sand follow her brushing arm. Her face, name badge, bronze shield and boots stay together in the frame."
+    },
+    {
+      "shot": 43,
+      "id": "won",
+      "in_frame": 2478,
+      "out_frame_exclusive": 2509,
+      "start_seconds": 82.6,
+      "end_seconds": 83.633,
+      "lines": [
+        41,
+        42
+      ],
+      "picture": "Blender",
+      "revision": "The camera moves up to the kid in the crown for a full fist pump. His eyeline returns to the rescue below."
+    },
+    {
+      "shot": 44,
+      "id": "waddle",
+      "in_frame": 2509,
+      "out_frame_exclusive": 2558,
+      "start_seconds": 83.633,
+      "end_seconds": 85.267,
+      "lines": [
+        42
+      ],
+      "picture": "Blender",
+      "revision": "The whole giant plants alternating feet as he starts to waddle. His full belly keeps the volume gained during the drink, and Tianna stays on his hand."
+    },
+    {
+      "shot": 45,
+      "id": "slosh",
+      "in_frame": 2558,
+      "out_frame_exclusive": 2611,
+      "start_seconds": 85.267,
+      "end_seconds": 87.033,
+      "lines": [
+        42
+      ],
+      "picture": "Blender",
+      "revision": "The side follows the belly as its water swings a beat behind each footfall. The free hand adjusts the gold crown."
+    },
+    {
+      "shot": 46,
+      "id": "spot",
+      "in_frame": 2611,
+      "out_frame_exclusive": 2673,
+      "start_seconds": 87.033,
+      "end_seconds": 89.1,
+      "lines": [
+        43,
+        44
+      ],
+      "picture": "Blender",
+      "revision": "The prone dark reflection turns its eyes toward the way out. Fans remain at their established landing positions around its shoulder."
+    },
+    {
+      "shot": 47,
+      "id": "glass",
+      "in_frame": 2673,
+      "out_frame_exclusive": 2721,
+      "start_seconds": 89.1,
+      "end_seconds": 90.7,
+      "lines": [
+        44,
+        45
+      ],
+      "picture": "Blender",
+      "revision": "The reverse shows what it saw. The freestanding sea mirror contains a view of the actual dusk street with its windows still dark."
+    },
+    {
+      "shot": 48,
+      "id": "wriggle",
+      "in_frame": 2721,
+      "out_frame_exclusive": 2755,
+      "start_seconds": 90.7,
+      "end_seconds": 91.833,
+      "lines": [
+        45
+      ],
+      "picture": "Blender",
+      "revision": "The adversary twists from under its captors. The fourteen fans spring from their contact points and land on the exposed sand."
+    },
+    {
+      "shot": 49,
+      "id": "grab",
+      "in_frame": 2755,
+      "out_frame_exclusive": 2793,
+      "start_seconds": 91.833,
+      "end_seconds": 93.1,
+      "lines": [
+        45
+      ],
+      "picture": "Blender",
+      "revision": "The king goes from standing on the sand to resting on the moving hand. His boots meet the tilted, beveled surface, and a face-level camera and sand-colored bounce keep his eyes visible throughout the lift."
+    },
+    {
+      "shot": 50,
+      "id": "headfirst",
+      "in_frame": 2793,
+      "out_frame_exclusive": 2826,
+      "start_seconds": 93.1,
+      "end_seconds": 94.2,
+      "lines": [
+        45,
+        46
+      ],
+      "picture": "Blender",
+      "revision": "The crowned dark giant dives through the portal with the king pressed against its hand. The king’s boots continue to follow the real hand surface as it tilts. Limbs, hair, crown and carried props disappear at the glass plane, with a visible refracted wake."
+    },
+    {
+      "shot": 51,
+      "id": "follow",
+      "in_frame": 2826,
+      "out_frame_exclusive": 2864,
+      "start_seconds": 94.2,
+      "end_seconds": 95.467,
+      "lines": [
+        46,
+        47
+      ],
+      "picture": "Blender",
+      "revision": "From the opposite side, the rescue party jumps through the same doorway. The second wake spreads as the last body clears the glass."
+    },
+    {
+      "shot": 52,
+      "id": "street",
+      "in_frame": 2864,
+      "out_frame_exclusive": 2905,
+      "start_seconds": 95.467,
+      "end_seconds": 96.833,
+      "lines": [
+        47,
+        48
+      ],
+      "picture": "Blender",
+      "revision": "Back on the dusk street, the boy looks up. The cottage panes are dark while his eyeline sets up the reveal."
+    },
+    {
+      "shot": 53,
+      "id": "lights",
+      "in_frame": 2905,
+      "out_frame_exclusive": 2983,
+      "start_seconds": 96.833,
+      "end_seconds": 99.433,
+      "lines": [
+        48
+      ],
+      "picture": "Blender",
+      "revision": "An elevated Blender camera pushes into the dusk street. The six E3 cottages sit along a rising cobbled lane with their foundations, lanterns and surrounding oaks in place. All eighteen window pairs wake in sequence, and all eighteen are simultaneously visible when their pupils turn toward camera."
+    },
+    {
+      "shot": 54,
+      "id": "stare",
+      "in_frame": 2983,
+      "out_frame_exclusive": 3048,
+      "start_seconds": 99.433,
+      "end_seconds": 101.6,
+      "lines": [
+        49
+      ],
+      "picture": "Blender",
+      "revision": "The push finishes at the nearest upper casement. Both pupils track the camera. The ground-floor eyes sit in the dark panes above the wooden crossbars. The final settled image holds for thirty frames."
+    }
+  ]
+}
