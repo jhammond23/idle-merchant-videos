@@ -1,0 +1,807 @@
+{
+  "title": "THE HEADLESS GIANT KNELT TO ME.",
+  "series": "Reflection",
+  "season": 2,
+  "episode": 3,
+  "season_episodes": 6,
+  "setting": "The forest mirror",
+  "summary": "A boy rides in his giant reflection’s crown to recover its body before the forest mirror closes. The reunited giant discovers an even larger reflection behind the sea glass.",
+  "length_seconds": 111.0,
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "narration_seconds": 110.0,
+  "hold_seconds": 1.0,
+  "frame_0": "The town, lake, and clock tower lie far below the camera at dawn. The camera dives to a crowned blue head surfacing next to the boy on the shore.",
+  "camera": "Cinema Saga cut sequence",
+  "shot_count": 63,
+  "package_differences": [],
+  "opening": {
+    "flight_frames": [
+      0,
+      15
+    ],
+    "landing_frame": 16,
+    "clean_title_band_percent_from_top": [
+      9,
+      20
+    ],
+    "band_through_seconds": 3.0,
+    "first_foley_seconds": 3.5
+  },
+  "inputs": {
+    "scripts_inbox_commit": "65f4746",
+    "phase_a_commit": "fb31731cf5c723dd9e0cf0788249399f73b17d41",
+    "e2_reference": "1a909fb",
+    "files": {
+      "BUILD-PACKAGE.md": {
+        "git_blob": "6a36b84cc144f89f02d9cccf4ab88016457f581c",
+        "sha256": "f31049aced4c09681da895968630eca8bb9065035bd3815d27477698206cf42c"
+      },
+      "lines.srt": {
+        "git_blob": "5a2185c5887200403e341df18e8339ca36c50976",
+        "sha256": "afae9504dbd828960a92a483c8f6053524648f5a1c2d8e906f56302a235c154c"
+      },
+      "script.txt": {
+        "git_blob": "ba2bc9e2f07126e8655548cb78e48b65d069ecc8",
+        "sha256": "eb6e6b7e9114358358fb9ef4b6f800fae88be9995ae68e1d9b473d4824a9a710"
+      },
+      "SHOT-IDEAS.md": {
+        "git_blob": "7734a7d67b0b1cfa1edf77f872f9998cce69f330",
+        "sha256": "bf82ecbf41959b8a55b1b5f92222829dceaa7a65333044de22447e93a232219e"
+      },
+      "voice-final.mp3": {
+        "git_blob": "4a989917bab216584b650d8c681fef4c576cb6a8",
+        "sha256": "686605b4446e1786c3636dc27a2f8a138b68a9965a4fc69d26e23faeadab5fdd"
+      },
+      "word-timings.json": {
+        "git_blob": "0d8d2d0c302258485f7afa6e23edae4a653bdcb3",
+        "sha256": "b0a5cc8d679cc82b85d5f88f494dd76eadeb3895ab2481ce0fda3122bd30f98d"
+      }
+    }
+  },
+  "milestones": {
+    "kling": "a8518edd6a53bbcf9a658e8b85386644e5b6b553",
+    "progress": "b8dec4e3025a6c3faa9d6a258142600f23d75a72"
+  },
+  "kling_return_commit": "e5b88028276609f318bde30252b77f8d8c7e701a",
+  "kling": [
+    {
+      "shot": "surface",
+      "file": "hook.mp4",
+      "sha256": "543ccb9283e545594d9eacb6e230b922399d88edf6a3ad5bbb0e4f2235ebd5e7",
+      "source_in_seconds": 0,
+      "timeline_start_frame": 16,
+      "frames": 27,
+      "gamma": 0.98,
+      "edit": "The camera lands on the intact head surfacing beside the boy. Cut to the shore-side reverse before a second blue cylinder emerges under the jaw in the generated take."
+    },
+    {
+      "shot": "barrel",
+      "file": "bowling.mp4",
+      "sha256": "93a2674db70973ef6e54e1e9e9de214b89689b6a5faf67c9d886634a6e391dc4",
+      "source_in_seconds": 0,
+      "timeline_start_frame": 811,
+      "frames": 42,
+      "gamma": 0.97,
+      "edit": "After the native first impact, follow the banked head between two folding trees. Cut overhead as the trunks fall across the lane. Restore the original Tianna plate under the moving bronze shield.",
+      "corrected_file": "bowling-badge.mp4",
+      "corrected_sha256": "89d956f1041836dda11759cabc817eda2e3e115b2641b712566e58d66474f1a8"
+    },
+    {
+      "shot": "bigger",
+      "file": "reflection.mp4",
+      "sha256": "08bb7fad4d67dd9712ef9238913d0ccc1897272b4ce9be3bfcc26d30165d1b95",
+      "source_in_seconds": 0.3333333333333333,
+      "timeline_start_frame": 3256,
+      "frames": 44,
+      "gamma": 0.98,
+      "edit": "Return from the igniting eyes to both giants in one shot. The black and garnet figure leans down, lifts its knuckles and sends rings through the glass. Hold its final frame for one second."
+    }
+  ],
+  "editions": {
+    "clean.mp4": "Cinema Saga captions, centered white lettering with red key words",
+    "notext.mp4": "Caption-free picture and the same final soundtrack",
+    "cover.png": "Exact first decoded RGB frame from notext.mp4"
+  },
+  "caption_groups": 127,
+  "mix": {
+    "music": false,
+    "recorded_effect_cues": 149,
+    "additional_field_recordings": [
+      {
+        "name": "frog",
+        "author": "Sojan",
+        "description": "Frog croaking in a small pond, recorded with a Tascam DR-05.",
+        "source": "https://freesound.org/people/Sojan/sounds/397568/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "treefall",
+        "author": "ozymandias37",
+        "description": "Lodgepole pine cracking and falling in Fremont Winema Forest, recorded on location.",
+        "source": "https://freesound.org/people/ozymandias37/sounds/867699/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "crickets",
+        "author": "RyanKingArt",
+        "description": "July evening crickets and cicadas recorded in Middle Tennessee.",
+        "source": "https://freesound.org/people/RyanKingArt/sounds/746364/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "birds",
+        "author": "Sandermotions",
+        "description": "Spring dawn, songbirds in a small Friesland forest.",
+        "source": "https://freesound.org/people/Sandermotions/sounds/275989/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "ball",
+        "author": "driftworks",
+        "description": "Real bowling ball rolling down an alley.",
+        "source": "https://freesound.org/people/driftworks/sounds/128969/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "drip",
+        "author": "Lunardrive",
+        "description": "A single falling drop with a short natural tail.",
+        "source": "https://freesound.org/people/Lunardrive/sounds/22438/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "knock",
+        "author": "arseniiv",
+        "description": "Knocking on a glass cupboard door from the opposite side of the recorder.",
+        "source": "https://freesound.org/people/arseniiv/sounds/614846/",
+        "license": "CC0 1.0"
+      },
+      {
+        "name": "lake",
+        "author": "Anya_Media",
+        "description": "Waves lapping against the shore of a Northumberland lake, stereo BP4025 into Zoom F8.",
+        "source": "https://freesound.org/people/Anya_Media/sounds/523392/",
+        "license": "CC0 1.0"
+      }
+    ]
+  },
+  "shots": [
+    {
+      "shot": 1,
+      "start_frame": 0,
+      "end_frame_exclusive": 16,
+      "start_seconds": 0.0,
+      "action": "A high aerial camera dives from the far town lake to the boy and the crown",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 2,
+      "start_frame": 16,
+      "end_frame_exclusive": 43,
+      "start_seconds": 0.533,
+      "action": "Crown runoff and expanding rings surround the house-sized head at the water's edge",
+      "picture_source": "hook.mp4"
+    },
+    {
+      "shot": 3,
+      "start_frame": 43,
+      "end_frame_exclusive": 102,
+      "start_seconds": 1.433,
+      "action": "From the shore the boy watches the head bob among ripples in the lake",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 4,
+      "start_frame": 102,
+      "end_frame_exclusive": 153,
+      "start_seconds": 3.4,
+      "action": "The boy stays at the bank as the head bobs up toward him",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 5,
+      "start_frame": 153,
+      "end_frame_exclusive": 202,
+      "start_seconds": 5.1,
+      "action": "Houses and the clock tower establish the scale of the floating head",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 6,
+      "start_frame": 202,
+      "end_frame_exclusive": 275,
+      "start_seconds": 6.733,
+      "action": "The headless body follows the king, hand in hand",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 7,
+      "start_frame": 275,
+      "end_frame_exclusive": 342,
+      "start_seconds": 9.167,
+      "action": "The kid jumps from the shore into the crown",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 8,
+      "start_frame": 342,
+      "end_frame_exclusive": 402,
+      "start_seconds": 11.4,
+      "action": "Wet tracks lead across the hall floor to the forest mirror",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 9,
+      "start_frame": 402,
+      "end_frame_exclusive": 479,
+      "start_seconds": 13.4,
+      "action": "A low sun and the first silver edges show the deadline in the mirror",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 10,
+      "start_frame": 479,
+      "end_frame_exclusive": 561,
+      "start_seconds": 15.967,
+      "action": "Frost advances across the edge of the forest passage",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 11,
+      "start_frame": 561,
+      "end_frame_exclusive": 636,
+      "start_seconds": 18.7,
+      "action": "The head banks forward under the trees",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 12,
+      "start_frame": 636,
+      "end_frame_exclusive": 710,
+      "start_seconds": 21.2,
+      "action": "The kid takes both ears in the crown as the head rolls",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 13,
+      "start_frame": 710,
+      "end_frame_exclusive": 738,
+      "start_seconds": 23.667,
+      "action": "The camera tracks with the rider as he steers",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 14,
+      "start_frame": 738,
+      "end_frame_exclusive": 784,
+      "start_seconds": 24.6,
+      "action": "Tianna rides on the nose with her bronze shield",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 15,
+      "start_frame": 784,
+      "end_frame_exclusive": 811,
+      "start_seconds": 26.133,
+      "action": "The head barrels down the lane and an oak uproots in its wake",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 16,
+      "start_frame": 811,
+      "end_frame_exclusive": 853,
+      "start_seconds": 27.033,
+      "action": "The riders bank between falling trees as a pair of trunks tips across the lane",
+      "picture_source": "bowling.mp4"
+    },
+    {
+      "shot": 17,
+      "start_frame": 853,
+      "end_frame_exclusive": 900,
+      "start_seconds": 28.433,
+      "action": "Overhead, successive trees tip across the path like bowling pins",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 18,
+      "start_frame": 900,
+      "end_frame_exclusive": 944,
+      "start_seconds": 30.0,
+      "action": "The trail continues in dark flooded footprints",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 19,
+      "start_frame": 944,
+      "end_frame_exclusive": 1001,
+      "start_seconds": 31.467,
+      "action": "A near-vertical camera reveals water filling a single giant footprint",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 20,
+      "start_frame": 1001,
+      "end_frame_exclusive": 1049,
+      "start_seconds": 33.367,
+      "action": "Two frogs on lily pads blink and hop",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 21,
+      "start_frame": 1049,
+      "end_frame_exclusive": 1110,
+      "start_seconds": 34.967,
+      "action": "The camera follows the footprints zigzagging into trunks",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 22,
+      "start_frame": 1110,
+      "end_frame_exclusive": 1166,
+      "start_seconds": 37.0,
+      "action": "The body reaches ahead of its empty collar to feel its way",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 23,
+      "start_frame": 1166,
+      "end_frame_exclusive": 1232,
+      "start_seconds": 38.867,
+      "action": "The carved eyes in the bark open",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 24,
+      "start_frame": 1232,
+      "end_frame_exclusive": 1318,
+      "start_seconds": 41.067,
+      "action": "Several trees turn their grumpy faces toward the path",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 25,
+      "start_frame": 1318,
+      "end_frame_exclusive": 1381,
+      "start_seconds": 43.933,
+      "action": "The sled swerves under a sweeping branch to one side",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 26,
+      "start_frame": 1381,
+      "end_frame_exclusive": 1440,
+      "start_seconds": 46.033,
+      "action": "The rider pulls to the opposite side and the next branch misses",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 27,
+      "start_frame": 1440,
+      "end_frame_exclusive": 1489,
+      "start_seconds": 48.0,
+      "action": "A branch lifts Tianna while her legs kick",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 28,
+      "start_frame": 1489,
+      "end_frame_exclusive": 1541,
+      "start_seconds": 49.633,
+      "action": "The head banks into the trunk to free the passenger",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 29,
+      "start_frame": 1541,
+      "end_frame_exclusive": 1581,
+      "start_seconds": 51.367,
+      "action": "The struck tree sees stars and lets Tianna down",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 30,
+      "start_frame": 1581,
+      "end_frame_exclusive": 1621,
+      "start_seconds": 52.7,
+      "action": "The low sun reaches the canopy",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 31,
+      "start_frame": 1621,
+      "end_frame_exclusive": 1689,
+      "start_seconds": 54.033,
+      "action": "The king and the headless body appear together in the clearing",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 32,
+      "start_frame": 1689,
+      "end_frame_exclusive": 1741,
+      "start_seconds": 56.3,
+      "action": "The camera tracks toward their joined hands",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 33,
+      "start_frame": 1741,
+      "end_frame_exclusive": 1791,
+      "start_seconds": 58.033,
+      "action": "The huge body droops beside its tiny guide",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 34,
+      "start_frame": 1791,
+      "end_frame_exclusive": 1851,
+      "start_seconds": 59.7,
+      "action": "The king delivers his first line",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 35,
+      "start_frame": 1851,
+      "end_frame_exclusive": 1885,
+      "start_seconds": 61.7,
+      "action": "The king claims the body for himself",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 36,
+      "start_frame": 1885,
+      "end_frame_exclusive": 1923,
+      "start_seconds": 62.833,
+      "action": "He gives the order and gestures toward the riders",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 37,
+      "start_frame": 1923,
+      "end_frame_exclusive": 1987,
+      "start_seconds": 64.1,
+      "action": "The body's fist rises above the empty collar",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 38,
+      "start_frame": 1987,
+      "end_frame_exclusive": 2038,
+      "start_seconds": 66.233,
+      "action": "The kid stays in the crown with his arms open",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 39,
+      "start_frame": 2038,
+      "end_frame_exclusive": 2074,
+      "start_seconds": 67.933,
+      "action": "The raised shoulder brings the fist down",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 40,
+      "start_frame": 2074,
+      "end_frame_exclusive": 2147,
+      "start_seconds": 69.133,
+      "action": "The knuckles stop an inch from the water nose",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 41,
+      "start_frame": 2147,
+      "end_frame_exclusive": 2185,
+      "start_seconds": 71.567,
+      "action": "The body holds and the two recognize one another",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 42,
+      "start_frame": 2185,
+      "end_frame_exclusive": 2228,
+      "start_seconds": 72.833,
+      "action": "The king holds out his empty left hand with his staff in his right",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 43,
+      "start_frame": 2228,
+      "end_frame_exclusive": 2266,
+      "start_seconds": 74.267,
+      "action": "The kid reaches up from the crown",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 44,
+      "start_frame": 2266,
+      "end_frame_exclusive": 2329,
+      "start_seconds": 75.533,
+      "action": "The large fingers settle around the smaller hand and leave the king waiting",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 45,
+      "start_frame": 2329,
+      "end_frame_exclusive": 2356,
+      "start_seconds": 77.633,
+      "action": "The kid gives the command to kneel",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 46,
+      "start_frame": 2356,
+      "end_frame_exclusive": 2399,
+      "start_seconds": 78.533,
+      "action": "Both knees flex and lower the body to the forest floor",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 47,
+      "start_frame": 2399,
+      "end_frame_exclusive": 2472,
+      "start_seconds": 79.967,
+      "action": "The head rolls up to the collar and a glassy click sends rings outward",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 48,
+      "start_frame": 2472,
+      "end_frame_exclusive": 2526,
+      "start_seconds": 82.4,
+      "action": "The joined giant rises through the tree line",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 49,
+      "start_frame": 2526,
+      "end_frame_exclusive": 2550,
+      "start_seconds": 84.2,
+      "action": "The forest canopy settles below his shoulders",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 50,
+      "start_frame": 2550,
+      "end_frame_exclusive": 2621,
+      "start_seconds": 85.0,
+      "action": "The giant stretches as nearby trees topple in sequence",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 51,
+      "start_frame": 2621,
+      "end_frame_exclusive": 2684,
+      "start_seconds": 87.367,
+      "action": "Contact at the crown sends concentric ripples through the cloud bank",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 52,
+      "start_frame": 2684,
+      "end_frame_exclusive": 2734,
+      "start_seconds": 89.467,
+      "action": "His hand straightens the crooked crown",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 53,
+      "start_frame": 2734,
+      "end_frame_exclusive": 2766,
+      "start_seconds": 91.133,
+      "action": "The sun sinks below the canopy",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 54,
+      "start_frame": 2766,
+      "end_frame_exclusive": 2815,
+      "start_seconds": 92.2,
+      "action": "The giant carries the kid toward the glowing palace exit",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 55,
+      "start_frame": 2815,
+      "end_frame_exclusive": 2864,
+      "start_seconds": 93.833,
+      "action": "The giant jumps through the forest glass",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 56,
+      "start_frame": 2864,
+      "end_frame_exclusive": 2905,
+      "start_seconds": 95.467,
+      "action": "The remaining green view seals over with silver",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 57,
+      "start_frame": 2905,
+      "end_frame_exclusive": 2954,
+      "start_seconds": 96.833,
+      "action": "The kid turns to look for Tianna",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 58,
+      "start_frame": 2954,
+      "end_frame_exclusive": 3043,
+      "start_seconds": 98.467,
+      "action": "The king emerges with Tianna tucked under his arm, kicking her legs",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 59,
+      "start_frame": 3043,
+      "end_frame_exclusive": 3094,
+      "start_seconds": 101.433,
+      "action": "He runs through the sea mirror with his passenger",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 60,
+      "start_frame": 3094,
+      "end_frame_exclusive": 3138,
+      "start_seconds": 103.133,
+      "action": "The ripples settle and a single drop remains",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 61,
+      "start_frame": 3138,
+      "end_frame_exclusive": 3195,
+      "start_seconds": 104.6,
+      "action": "Knocks from beyond the sea glass catch the watchers' attention",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 62,
+      "start_frame": 3195,
+      "end_frame_exclusive": 3256,
+      "start_seconds": 106.5,
+      "action": "The crowned black and dark-red reflection rises and its eyes light",
+      "picture_source": "Native 3D"
+    },
+    {
+      "shot": 63,
+      "start_frame": 3256,
+      "end_frame_exclusive": 3300,
+      "start_seconds": 108.533,
+      "action": "The smaller blue giant and kid look up at the king's reflection inside the arch",
+      "picture_source": "reflection.mp4"
+    }
+  ],
+  "verified": {
+    "clean": {
+      "path": "clean.mp4",
+      "sha256": "de06a63090778b6ea67de1c19c1c520be436405b79b41d44474e5884fa623d00",
+      "width": 1080,
+      "height": 1920,
+      "frames": 3330,
+      "fps": 30,
+      "seconds": 111.0,
+      "size": 24056538,
+      "integrated_lufs": -14.03,
+      "true_peak_dbtp": -3.12,
+      "brightness": {
+        "min": 78.9,
+        "minimum_frame": 3247,
+        "maximum_frame": 14,
+        "mean": 116.3,
+        "max": 153.69
+      }
+    },
+    "notext": {
+      "path": "notext.mp4",
+      "sha256": "60af6d7d94333b3981e0a22e328695d458dc4ce14826323b1d9975e0a0bb625f",
+      "width": 1080,
+      "height": 1920,
+      "frames": 3330,
+      "fps": 30,
+      "seconds": 111.0,
+      "size": 24065812,
+      "integrated_lufs": -14.03,
+      "true_peak_dbtp": -3.12,
+      "brightness": {
+        "min": 79.22,
+        "minimum_frame": 3255,
+        "maximum_frame": 14,
+        "mean": 117.02,
+        "max": 154.64
+      }
+    }
+  },
+  "editorial_review": {
+    "picture": "Both encoded editions were decoded frame by frame. Editorial review used a chronological phone-size screening, cut-by-cut stills, enlarged contact points and frame-by-frame review of the selected Kling ranges.",
+    "checked_picture_frames_per_edition": 3330,
+    "native_animation_frames": 3300,
+    "finished_shots": 63,
+    "cover_matches_decoded_frame_zero": true,
+    "source_cast": "Episode 2 production models and the approved Episode 3 scene files.",
+    "shot_review": [
+      {
+        "seconds": [
+          0,
+          0.533,
+          3.0
+        ],
+        "observation": "The opening descends from above the distant town and lake. The camera lands on the boy and the crowned head. Sky fills the title band for the first three seconds."
+      },
+      {
+        "seconds": [
+          21.27,
+          26.13,
+          27.03,
+          28.43
+        ],
+        "observation": "The kid steers by the ears and Tianna rides on the nose. The head banks, leaves fly, and the trunks topple across the lane. The original photographed Tianna badge follows the moving chest behind the bronze shield."
+      },
+      {
+        "seconds": [
+          43.93,
+          46.03
+        ],
+        "observation": "Two incorrect first-frame camera angles appeared at the ear pulls in the initial encode. Re-rendered both entrance frames with their shot cameras and checked the preceding and following frames in the final encode."
+      },
+      {
+        "seconds": [
+          72.84,
+          74.25,
+          76.01
+        ],
+        "observation": "A full-body reverse isolates the empty hand from the staff. In the following group shot the giant reaches toward the kid, leaving the king waiting."
+      },
+      {
+        "seconds": [
+          80.23,
+          82.39,
+          88.32,
+          89.34
+        ],
+        "observation": "The head settles onto the kneeling body. The joined giant rises above the trees. The crown meets the clouds and concentric rings spread across the sky."
+      },
+      {
+        "seconds": [
+          95.59,
+          98.48,
+          104.6,
+          106.5,
+          108.53,
+          110.0
+        ],
+        "observation": "The forest glass closes, the king carries Tianna into the other mirror, and the sea surface settles. The crowned black and garnet reflection presses against the glass above both watchers. Closing captions sit over the arch so both smaller figures stay visible."
+      }
+    ],
+    "audio_review": "Audio review used the decoded stereo and mono signals, recorded-effect onsets, loudness, true peak and direct comparison to the supplied recording. Subjective listening was unavailable.",
+    "voice_words_compared": 374,
+    "last_eight_seconds_voice_correlation": 0.99839,
+    "maximum_sampled_voice_offset_ms": 0.0,
+    "audio_and_timing_checks": {
+      "audio_packet_sha256": "fb3dc58a7669996108fe32dbcedce8173ed0ce95245fc7d7f65fb7f2fed1a195",
+      "clean.mp4": {
+        "evenly_timed_frames": 3330,
+        "time_base": "1/15360",
+        "ticks_per_frame": 512,
+        "final_hold_max_mean_delta": 0.0669
+      },
+      "notext.mp4": {
+        "evenly_timed_frames": 3330,
+        "time_base": "1/15360",
+        "ticks_per_frame": 512,
+        "final_hold_max_mean_delta": 0.045
+      },
+      "first_three_seconds_title_band": {
+        "mean_captioned_vs_clean_difference": 0.9309,
+        "p99_difference": 4.0
+      },
+      "first_recorded_effect_seconds": 3.5,
+      "voice_onset_verification": "The locked voice was compared by cross-correlation to both AAC deliveries at thirteen positions from 0.98 to 108.29 seconds."
+    },
+    "opening_graphics": "The first three seconds reserve the 9–20 percent title band. The delivered picture carries no watermark or account handle.",
+    "local_review_date": "2026-12-03"
+  }
+}
