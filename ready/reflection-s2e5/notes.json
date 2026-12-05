@@ -1,0 +1,754 @@
+{
+  "title": "EVERY REFLECTION IN TOWN TURNED ON ME.",
+  "series": "Reflection",
+  "season": 2,
+  "episode": 5,
+  "summary": "The kid’s crowned reflection releases the sea to save the town and turns to mist while shielding him. Warm rain carries a trace of him back.",
+  "frame_0": "Bird’s-eye view of a tiny kid and a crowned blue giant on the night-square paving inside 207 pairs of red eyes. The camera crashes down from above.",
+  "length_seconds": 101.7,
+  "rate_fps": 30,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "frame_count": 3051,
+  "source_commit": "52d8e38cab83e593f8476d635a8158be2bc0b114",
+  "voice_source_git_blob": "e9a6a247af0d862692277a7b9d12037bd0c17b0c",
+  "masters": {
+    "notext.mp4": "Locked narration and Foley. Fourteen story tags appear in shot 26. Claude adds title, captions and music.",
+    "clean.mp4": "Identical picture and audio, with the same in-scene fan tags."
+  },
+  "streams": {
+    "notext.mp4": {
+      "bytes": 24846117,
+      "width": 1080,
+      "height": 1920,
+      "frames": 3051,
+      "duration_s": 101.7,
+      "audio_duration_s": 101.7
+    },
+    "clean.mp4": {
+      "bytes": 24846117,
+      "width": 1080,
+      "height": 1920,
+      "frames": 3051,
+      "duration_s": 101.7,
+      "audio_duration_s": 101.7
+    }
+  },
+  "git_blobs": {
+    "notext.mp4": "feaab49d33ae9416339aae391d4460892f5dfe7e",
+    "clean.mp4": "feaab49d33ae9416339aae391d4460892f5dfe7e"
+  },
+  "picture_source": "New Blender Cycles renders using the established Reflection cast and town assets. No Kling footage.",
+  "package_differences": [
+    "Consecutive square beats use different landmarks around the same square. The final two rainy-street angles move from the amber lamp to the adjacent window, honoring the no-repeat direction while holding the same moment."
+  ],
+  "finishing": {
+    "title_band": "Open through 2.50 seconds. No title burned in.",
+    "caption_lane_y_px": [
+      1200,
+      1450
+    ],
+    "signature_shots": [
+      10,
+      11,
+      19,
+      36,
+      43
+    ],
+    "music": "Open for Claude’s finishing pass.",
+    "cutoff": "Frame 3049 is the last lit picture. The final display frame is black through 101.700 seconds. The supplied voice ends on reflect–."
+  },
+  "verification": {
+    "phone_screenings": [
+      {
+        "pass_name": "master-normal",
+        "phone_size": [
+          360,
+          640
+        ],
+        "frames": 3051,
+        "shots": 43
+      },
+      {
+        "pass_name": "master-muted",
+        "phone_size": [
+          360,
+          640
+        ],
+        "frames": 3051,
+        "shots": 43
+      }
+    ],
+    "elapsed_build_seconds": 17642.3,
+    "started_utc": "2026-12-05T04:46:21.812276+00:00",
+    "review_complete_utc": "2026-12-05T09:40:24.146947+00:00",
+    "waveform": "Decoded AAC compared against the lossless mix and the original voice at 15 story cues. The voice stem remained at 1.0×.",
+    "voice_samples_48k": 4881542,
+    "mix_lufs": -16.58,
+    "mix_true_peak_dbtp": -1.55,
+    "foley_cues": 183,
+    "all_planned_cuts_have_keyframes": true,
+    "black_frame": 3050,
+    "black_frame_max_rgb": 0,
+    "tags": [
+      {
+        "name": "@lebronnnnnnnn23",
+        "start": 1712,
+        "end_inclusive": 1756
+      },
+      {
+        "name": "@itzzzzz._kowshik",
+        "start": 1712,
+        "end_inclusive": 1756
+      },
+      {
+        "name": "@thaneeshv_1212",
+        "start": 1712,
+        "end_inclusive": 1756
+      },
+      {
+        "name": "@flf2009",
+        "start": 1712,
+        "end_inclusive": 1756
+      },
+      {
+        "name": "@phaxzo",
+        "start": 1712,
+        "end_inclusive": 1756
+      },
+      {
+        "name": "@ma_riosk",
+        "start": 1712,
+        "end_inclusive": 1756
+      },
+      {
+        "name": "@t4deas_tur_",
+        "start": 1712,
+        "end_inclusive": 1756
+      },
+      {
+        "name": "@mannith_98",
+        "start": 1772,
+        "end_inclusive": 1816
+      },
+      {
+        "name": "@plaatjies.joel",
+        "start": 1772,
+        "end_inclusive": 1816
+      },
+      {
+        "name": "@its._akshat._._",
+        "start": 1772,
+        "end_inclusive": 1816
+      },
+      {
+        "name": "@shrihan20148",
+        "start": 1772,
+        "end_inclusive": 1816
+      },
+      {
+        "name": "@kamerikukutaki2.1",
+        "start": 1772,
+        "end_inclusive": 1816
+      },
+      {
+        "name": "@ralphdumpppppp",
+        "start": 1772,
+        "end_inclusive": 1816
+      },
+      {
+        "name": "@chai.nz831",
+        "start": 1772,
+        "end_inclusive": 1816
+      }
+    ],
+    "minimum_tag_caption_clearance_px": 196.9,
+    "safe_landings": {
+      "hay": 5,
+      "awning": 5,
+      "fountain": 4
+    },
+    "minimum_landing_face_caption_clearance_px": 33.3,
+    "first_75_frames_title_band": {
+      "frames": 75,
+      "maximum_red_pixels": 0,
+      "maximum_highlight_fraction": 0.000649
+    },
+    "fist": "Only the projected shadow reaches the pair. The off-camera caster clears both heads throughout the shot."
+  },
+  "polish": [
+    "Crouched legs and the rider’s bent boots are fitted to the original crown.",
+    "The heads turn together in the market. Harbor masts and the long avenue distinguish the two light-chain cuts.",
+    "The lower casements sit above the caption lane. In the puddle shot, both red eyes and the reflected crown sit below the caption lane throughout the kid’s jump.",
+    "The open mouth is fixed at the cut. Sea, fish, spindrift and breakup at street level are rendered in the same shot.",
+    "All runners have a stone landing underfoot. The tags follow individual heads with side and caption margins.",
+    "Tianna’s knuckles sit on the actual leather grip behind the bronze shield. The full rim and her face remain visible.",
+    "Three wider high angles keep all fourteen fan faces above the caption lane as they settle onto measured hay, canvas or fountain water.",
+    "The fist remains in silhouette at a distance. The gentle carry uses the kid’s waist and both supporting wrists.",
+    "Soft vapor follows the face silhouette and passes the clock. The crown reflects in the wet paving while the kid does not.",
+    "The warm window catches the original crowned face. The blackout fills the camera aperture on the last frame."
+  ],
+  "shot_plan": [
+    {
+      "shot": 1,
+      "in_frame": 0,
+      "out_frame_exclusive": 72,
+      "planned_seconds": "0.00-2.40",
+      "spoken_beat": "\"In this town, your reflection climbs out of the lake\"",
+      "planned_place": "Town square at night, seen from high above",
+      "photographed_landmark": "Midnight ring plaza",
+      "action": "FRAME 0 = this episode's promise, matching the title: a tiny kid and his giant reflection in the middle of the square, surrounded by a ring of hundreds of glowing red eyes in the dark. NO lake (the lake openings now skip ~30%)",
+      "angle_from_plan": "Bird's-eye, crash-down from very high to rooftop height: thumbnail + instant intrigue",
+      "camera_move": "Crash zoom down, fast",
+      "reason": "The view from above shows the encirclement in one glance. The crash brings the two allies into readable scale."
+    },
+    {
+      "shot": 2,
+      "in_frame": 72,
+      "out_frame_exclusive": 98,
+      "planned_seconds": "2.40-3.26",
+      "spoken_beat": "\"to protect you.\"",
+      "planned_place": "Main street",
+      "photographed_landmark": "Main street tram stones",
+      "action": "Our giant crouches and the kid hops up onto his crown (the series' signature ride), crown glinting in the moonlight",
+      "angle_from_plan": "Low from the cobbles, fast push: protector + rider",
+      "camera_move": "Fast push-in",
+      "reason": "The cobbles put the crown above the kid. The low push shows why his jump reaches a protector."
+    },
+    {
+      "shot": 3,
+      "in_frame": 98,
+      "out_frame_exclusive": 171,
+      "planned_seconds": "3.26-5.71",
+      "spoken_beat": "\"Tonight, every reflection in town turned around\"",
+      "planned_place": "Market street, kids walking home beside their reflections",
+      "photographed_landmark": "Canvas market lane",
+      "action": "Every reflection stops and turns its head in ONE synchronized move",
+      "angle_from_plan": "Over the crowd's backs at crowd level",
+      "camera_move": "Slow push",
+      "reason": "Seeing the walkers from behind lets the synchronized look back register as a single decision."
+    },
+    {
+      "shot": 4,
+      "in_frame": 171,
+      "out_frame_exclusive": 199,
+      "planned_seconds": "5.71-6.63",
+      "spoken_beat": "\"and looked at me.\"",
+      "planned_place": "Stone bridge",
+      "photographed_landmark": "Parapet of the stone bridge",
+      "action": "Crash zoom into one reflection's face as its eyes ignite red; whip to the kid's face (gulp)",
+      "angle_from_plan": "Extreme close-up (faces only) -> reaction close-up",
+      "camera_move": "Crash zoom + whip",
+      "reason": "One igniting face and a whip to the kid connect the threat directly to its target."
+    },
+    {
+      "shot": 5,
+      "in_frame": 199,
+      "out_frame_exclusive": 264,
+      "planned_seconds": "6.63-8.79",
+      "spoken_beat": "\"Every one of them had red eyes.\"",
+      "planned_place": "Rooftops over the whole town",
+      "photographed_landmark": "Chimney ridge",
+      "action": "Pairs of red eyes glowing in every street and window across the town",
+      "angle_from_plan": "Extreme wide, high, slow push over the roofs",
+      "camera_move": "Slow push",
+      "reason": "Roof height reveals how many streets and windows have turned against him."
+    },
+    {
+      "shot": 6,
+      "in_frame": 264,
+      "out_frame_exclusive": 346,
+      "planned_seconds": "8.79-11.54",
+      "spoken_beat": "\"Last episode, my reflection drank the whole sea.\"",
+      "planned_place": "Drained sea floor, sunset (ONE quick picture)",
+      "photographed_landmark": "Drained tidal shelf",
+      "action": "Giant on the sand, belly huge and sloshing, fish flopping",
+      "angle_from_plan": "Fast orbit, low: payoff picture from E4 (new shot, not E4 footage)",
+      "camera_move": "Orbit, fast",
+      "reason": "An orbit around the full belly, stranded fish and dry seabed makes the previous episode legible in one new picture."
+    },
+    {
+      "shot": 7,
+      "in_frame": 346,
+      "out_frame_exclusive": 396,
+      "planned_seconds": "11.54-13.21",
+      "spoken_beat": "\"He still sloshed when he walked.\"",
+      "planned_place": "Town gate road at night",
+      "photographed_landmark": "Portcullis road",
+      "action": "Each step sloshes water out of him like a water balloon; a fish flops out",
+      "angle_from_plan": "Low tracking at his feet (comic scale)",
+      "camera_move": "Tracking",
+      "reason": "The tracking view follows the giant’s weight, the swinging tide and the fish that escapes."
+    },
+    {
+      "shot": 8,
+      "in_frame": 396,
+      "out_frame_exclusive": 472,
+      "planned_seconds": "13.21-15.74",
+      "spoken_beat": "\"Then the king's reflection slid into every window,\"",
+      "planned_place": "Row of houses",
+      "photographed_landmark": "Weaver house row",
+      "action": "Dark red-eyed shape slides window to window like a shadow",
+      "angle_from_plan": "Fast lateral dolly along the windows",
+      "camera_move": "Fast dolly",
+      "reason": "The camera travels along occupied windows so the same presence can pass from house to house."
+    },
+    {
+      "shot": 9,
+      "in_frame": 472,
+      "out_frame_exclusive": 552,
+      "planned_seconds": "15.74-18.41",
+      "spoken_beat": "\"every puddle, every shiny spoon in town.\"",
+      "planned_place": "Cobblestone street, rain puddles",
+      "photographed_landmark": "Rain gutter by the cutlers",
+      "action": "A kid bends over a puddle; red eyes stare back; the kid jumps back",
+      "angle_from_plan": "Ground-level across the puddle (reflection POV)",
+      "camera_move": "Static, then a push",
+      "reason": "Looking across the wet stones puts the watching eyes between the audience and the startled child."
+    },
+    {
+      "shot": 10,
+      "in_frame": 552,
+      "out_frame_exclusive": 647,
+      "planned_seconds": "18.41-21.57",
+      "spoken_beat": "\"And one by one, every kid's reflection got red eyes,\"",
+      "planned_place": "Long harbor stairway down to the docks",
+      "photographed_landmark": "Harbor staircase",
+      "action": "Kids' reflections stand all the way down the stairs; their eyes switch on red one pair after another, top to bottom",
+      "angle_from_plan": "From the bottom of the stairs looking up, long lens (NOT the overhead square from shot 1)",
+      "camera_move": "Slow rotate",
+      "reason": "From the foot of the harbor stairs the red lights can travel from the top landing to the foreground."
+    },
+    {
+      "shot": 11,
+      "in_frame": 647,
+      "out_frame_exclusive": 693,
+      "planned_seconds": "21.57-23.09",
+      "spoken_beat": "\"like streetlights turning on.\"",
+      "planned_place": "Long main street",
+      "photographed_landmark": "Lamplighter avenue",
+      "action": "Pairs of red eyes pop on in sequence toward camera",
+      "angle_from_plan": "Long-lens street perspective",
+      "camera_move": "Static, lights travel",
+      "reason": "The long sightline compresses the avenue into two rows of lights switching on toward the lens."
+    },
+    {
+      "shot": 12,
+      "in_frame": 693,
+      "out_frame_exclusive": 761,
+      "planned_seconds": "23.09-25.35",
+      "spoken_beat": "\"Hundreds of them. All walking toward us.\"",
+      "planned_place": "Main street, wide",
+      "photographed_landmark": "Main street at the customs arch",
+      "action": "Hundreds walk in slow synchronized steps",
+      "angle_from_plan": "Worm's-eye from the cobbles past the kid's boots",
+      "camera_move": "Slow push",
+      "reason": "The kid’s boots and the giant’s leg bracket the oncoming crowd at street level."
+    },
+    {
+      "shot": 13,
+      "in_frame": 761,
+      "out_frame_exclusive": 851,
+      "planned_seconds": "25.35-28.38",
+      "spoken_beat": "\"Okay,\" said Tianna. \"That's a lot of eyes.\"",
+      "planned_place": "Market corner",
+      "photographed_landmark": "Fishmarket corner",
+      "action": "Tianna deadpan, shield on her back",
+      "angle_from_plan": "Low two-shot, Tianna's dry look to camera",
+      "camera_move": "Static",
+      "reason": "The low two-shot keeps Tianna’s dry look, shield and the kid’s reaction together."
+    },
+    {
+      "shot": 14,
+      "in_frame": 851,
+      "out_frame_exclusive": 979,
+      "planned_seconds": "28.38-32.62",
+      "spoken_beat": "\"Every reflection in town is mine now,\" said the king. \"Except one.\"",
+      "planned_place": "Fountain",
+      "photographed_landmark": "Raised fountain basin",
+      "action": "King standing on the fountain; his huge reflection towers behind him",
+      "angle_from_plan": "Dutch tilt, low: villain winning",
+      "camera_move": "Slow push",
+      "reason": "The canted view stacks the king on the bowl beneath his much larger double."
+    },
+    {
+      "shot": 15,
+      "in_frame": 979,
+      "out_frame_exclusive": 1013,
+      "planned_seconds": "32.62-33.77",
+      "spoken_beat": "\"He pointed at mine.\"",
+      "planned_place": "Square, wide",
+      "photographed_landmark": "Royal approach across the court",
+      "action": "King points across the whole square at our giant",
+      "angle_from_plan": "Wide over the king's shoulder (hand beat staged WIDE)",
+      "camera_move": "Static",
+      "reason": "An over-the-shoulder wide keeps the pointing arm and its target in the same picture."
+    },
+    {
+      "shot": 16,
+      "in_frame": 1013,
+      "out_frame_exclusive": 1121,
+      "planned_seconds": "33.77-37.37",
+      "spoken_beat": "\"My reflection stepped in front of me. He was a wall.\"",
+      "planned_place": "Street",
+      "photographed_landmark": "Bakers street entrance",
+      "action": "Giant steps in front, filling the frame; red eyes vanish behind his silhouette",
+      "angle_from_plan": "Low from behind the kid: power + protection",
+      "camera_move": "Rise",
+      "reason": "Rising behind the kid lets the giant move between him and the advancing eyes."
+    },
+    {
+      "shot": 17,
+      "in_frame": 1121,
+      "out_frame_exclusive": 1200,
+      "planned_seconds": "37.37-40.00",
+      "spoken_beat": "\"jumped on him, like ants on a dropped popsicle.\"",
+      "planned_place": "Square",
+      "photographed_landmark": "The weighing yard",
+      "action": "Hundreds swarm and climb him; he staggers",
+      "angle_from_plan": "High wide: the swarm pattern",
+      "camera_move": "Shake-free push",
+      "reason": "Looking down makes the climbers and the separate streams rushing in from the paving visible."
+    },
+    {
+      "shot": 18,
+      "in_frame": 1200,
+      "out_frame_exclusive": 1232,
+      "planned_seconds": "40.00-41.07",
+      "spoken_beat": "\"So I gave the order.\"",
+      "planned_place": "Cart in the square",
+      "photographed_landmark": "Orchard cart platform",
+      "action": "Kid stands up on a cart, fierce",
+      "angle_from_plan": "Low close-up: brave kid",
+      "camera_move": "Push-in",
+      "reason": "The cart gives the small kid enough height to command the crowd."
+    },
+    {
+      "shot": 19,
+      "in_frame": 1232,
+      "out_frame_exclusive": 1278,
+      "planned_seconds": "41.07-42.60",
+      "spoken_beat": "\"Spit it out!\"",
+      "planned_place": "Square",
+      "photographed_landmark": "Swarm beneath the market bell",
+      "action": "Giant's face through the swarm, mouth ALREADY wide open, cheeks bulging with sea (NO mouth morph)",
+      "angle_from_plan": "Snap zoom, slightly low",
+      "camera_move": "Snap zoom",
+      "reason": "A short snap into the already-open expression shows the pressure in his cheeks through the climbers."
+    },
+    {
+      "shot": 20,
+      "in_frame": 1278,
+      "out_frame_exclusive": 1356,
+      "planned_seconds": "42.60-45.21",
+      "spoken_beat": "\"opened his mouth, and the whole sea came back out.\"",
+      "planned_place": "Square -> street",
+      "photographed_landmark": "Fire lane out of the square",
+      "action": "A torrent of sea blasts from his mouth down the street, fish included",
+      "angle_from_plan": "Side wide, slow-mo start -> real speed",
+      "camera_move": "Ramp",
+      "reason": "A wide three-quarter view across the street follows the returning sea from his mouth to the cobbles."
+    },
+    {
+      "shot": 21,
+      "in_frame": 1356,
+      "out_frame_exclusive": 1431,
+      "planned_seconds": "45.21-47.70",
+      "spoken_beat": "\"It blasted down the street and washed them all away,\"",
+      "planned_place": "Sloped street",
+      "photographed_landmark": "Sloping fishmongers lane",
+      "action": "Red-eyed reflections tumble away",
+      "angle_from_plan": "Tracking ON the wave crest",
+      "camera_move": "Fast track",
+      "reason": "Traveling with the crest lets the audience see the fish and marchers tumble as the wave reaches them."
+    },
+    {
+      "shot": 22,
+      "in_frame": 1431,
+      "out_frame_exclusive": 1478,
+      "planned_seconds": "47.70-49.27",
+      "spoken_beat": "\"like marbles down a slide.\"",
+      "planned_place": "Street from above",
+      "photographed_landmark": "Marble run to the sluice",
+      "action": "They roll away like marbles; the street floods",
+      "angle_from_plan": "Bird's-eye",
+      "camera_move": "Static",
+      "reason": "The overhead angle turns their different rolling paths into a readable pattern down the sluice."
+    },
+    {
+      "shot": 23,
+      "in_frame": 1478,
+      "out_frame_exclusive": 1560,
+      "planned_seconds": "49.27-52.00",
+      "spoken_beat": "\"It worked. Almost.\"",
+      "planned_place": "Fountain edge",
+      "photographed_landmark": "South fountain ledge",
+      "action": "Kid and Tianna start to cheer; freeze on \"Almost.\"",
+      "angle_from_plan": "Low two-shot",
+      "camera_move": "Freeze",
+      "reason": "The two actors can cheer in one frame and stop together on Almost."
+    },
+    {
+      "shot": 24,
+      "in_frame": 1560,
+      "out_frame_exclusive": 1650,
+      "planned_seconds": "52.00-54.99",
+      "spoken_beat": "\"he shrank and shrank, until he was barely taller than me.\"",
+      "planned_place": "Under the clock tower",
+      "photographed_landmark": "Clock tower threshold",
+      "action": "Continuous: camera at crown height as he shrinks past the clock face, tilting down until he's level with the kid",
+      "angle_from_plan": "Crown-height -> eye level (now equals)",
+      "camera_move": "One continuous move",
+      "reason": "Following the crown down past the clock face ends with the two faces close to the same height."
+    },
+    {
+      "shot": 25,
+      "in_frame": 1650,
+      "out_frame_exclusive": 1711,
+      "planned_seconds": "54.99-57.03",
+      "spoken_beat": "\"And the king's reflection was still standing.\"",
+      "planned_place": "Flooded street",
+      "photographed_landmark": "Flooded canal crossing",
+      "action": "It rises out of the drained water, huge, red eyes, water streaming off",
+      "angle_from_plan": "Worm's-eye from the wet cobbles: villain towering",
+      "camera_move": "Slow rise",
+      "reason": "At water level the audience sees the black giant emerge as the water drains around his legs."
+    },
+    {
+      "shot": 26,
+      "in_frame": 1711,
+      "out_frame_exclusive": 1819,
+      "planned_seconds": "57.03-60.64",
+      "spoken_beat": "\"Then the fourteen ... came running back for us.\"",
+      "planned_place": "Alley into the square",
+      "photographed_landmark": "Lantern alley",
+      "action": "The 14 freed reflections charge; @name tags shown ONCE, fast (two groups of 7, about 1.5 s each, never on the caption line)",
+      "angle_from_plan": "Tracking chase, low",
+      "camera_move": "Fast track",
+      "reason": "Low tracking across the alley follows the charge while two flights of seven tags stay attached to their runners."
+    },
+    {
+      "shot": 27,
+      "in_frame": 1819,
+      "out_frame_exclusive": 1900,
+      "planned_seconds": "60.64-63.32",
+      "spoken_beat": "\"Tianna ran with them, shield up.\"",
+      "planned_place": "Square",
+      "photographed_landmark": "Eastern shield arcade",
+      "action": "Tianna leads with her shield up",
+      "angle_from_plan": "Low side-on tracking (heroic)",
+      "camera_move": "Track",
+      "reason": "Tracking alongside Tianna shows both her stride and the shield she carries into danger."
+    },
+    {
+      "shot": 28,
+      "in_frame": 1900,
+      "out_frame_exclusive": 1982,
+      "planned_seconds": "63.32-66.06",
+      "spoken_beat": "\"swatted them away, one by one, like flies.\"",
+      "planned_place": "Square",
+      "photographed_landmark": "Haymarket and fountain landing bays",
+      "action": "The king's reflection swats; they fly off into hay carts, an awning, the fountain (kid-safe landings)",
+      "angle_from_plan": "High angle: they look small",
+      "camera_move": "Quick cuts inside the shot",
+      "reason": "High viewpoints show the trajectories and the separate soft landing surfaces before the next beat."
+    },
+    {
+      "shot": 29,
+      "in_frame": 1982,
+      "out_frame_exclusive": 2049,
+      "planned_seconds": "66.06-68.31",
+      "spoken_beat": "\"Then it was just me and my reflection.\"",
+      "planned_place": "Empty square, puddles",
+      "photographed_landmark": "Abandoned carriage stand",
+      "action": "Kid and small reflection side by side; clouds gathering",
+      "angle_from_plan": "Extreme wide, high: alone",
+      "camera_move": "Very slow",
+      "reason": "Space around the two small figures makes their isolation visible."
+    },
+    {
+      "shot": 30,
+      "in_frame": 2049,
+      "out_frame_exclusive": 2128,
+      "planned_seconds": "68.31-70.92",
+      "spoken_beat": "\"The king's reflection raised its fist. At me.\"",
+      "planned_place": "Square",
+      "photographed_landmark": "North gate overlook",
+      "action": "The fist rises against the clouds",
+      "angle_from_plan": "Worm's-eye from behind the kid",
+      "camera_move": "Slow push",
+      "reason": "The view from behind the kid shows the entire threat and the fist rising against the sky."
+    },
+    {
+      "shot": 31,
+      "in_frame": 2128,
+      "out_frame_exclusive": 2234,
+      "planned_seconds": "70.92-74.48",
+      "spoken_beat": "\"I didn't move. I'm small, but I can still be in the way.\"",
+      "planned_place": "Square",
+      "photographed_landmark": "Watchhouse stoop",
+      "action": "Kid's determined face, first drops of drizzle",
+      "angle_from_plan": "Low close-up (small kid shot from low = brave). SHARE MOMENT starts",
+      "camera_move": "Slow push",
+      "reason": "A low, close view gives the small kid the same visual authority as the giant."
+    },
+    {
+      "shot": 32,
+      "in_frame": 2234,
+      "out_frame_exclusive": 2338,
+      "planned_seconds": "74.48-77.93",
+      "spoken_beat": "\"set me behind him, gently, like I was the one made of glass.\"",
+      "planned_place": "Square",
+      "photographed_landmark": "Sheltered flagstone passage",
+      "action": "He lifts the kid and sets him behind him, slow motion",
+      "angle_from_plan": "Low side two-shot",
+      "camera_move": "Slow-mo",
+      "reason": "The low side two-shot keeps the lift, support and gentle release visible together."
+    },
+    {
+      "shot": 33,
+      "in_frame": 2338,
+      "out_frame_exclusive": 2401,
+      "planned_seconds": "77.93-80.02",
+      "spoken_beat": "\"Then he fixed his crown.\"",
+      "planned_place": "Square",
+      "photographed_landmark": "Crownmakers doorway",
+      "action": "He straightens his crooked crown, small smile (running gag). SHARE MOMENT ends",
+      "angle_from_plan": "Front, slightly low, tight",
+      "camera_move": "Static",
+      "reason": "The settled front angle holds the smile and the crooked crown in the same picture."
+    },
+    {
+      "shot": 34,
+      "in_frame": 2401,
+      "out_frame_exclusive": 2446,
+      "planned_seconds": "80.02-81.52",
+      "spoken_beat": "\"The fist came down.\"",
+      "planned_place": "Square",
+      "photographed_landmark": "Chessboard paving",
+      "action": "The fist's shadow covers them; flash at impact (contact never shown)",
+      "angle_from_plan": "Bird's-eye",
+      "camera_move": "Fast push",
+      "reason": "The overhead view lets the shadow cross the paving and cover the pair before the flash."
+    },
+    {
+      "shot": 35,
+      "in_frame": 2446,
+      "out_frame_exclusive": 2483,
+      "planned_seconds": "81.52-82.75",
+      "spoken_beat": "\"He didn't fall.\"",
+      "planned_place": "Square",
+      "photographed_landmark": "Far side of the plaza steps",
+      "action": "He stands firm, slow motion",
+      "angle_from_plan": "Side, level",
+      "camera_move": "Slow-mo",
+      "reason": "A level side view shows the smaller protector holding his ground after the light clears."
+    },
+    {
+      "shot": 36,
+      "in_frame": 2483,
+      "out_frame_exclusive": 2568,
+      "planned_seconds": "82.75-85.59",
+      "spoken_beat": "\"He burst into mist, like breath on a cold window.\"",
+      "planned_place": "Square",
+      "photographed_landmark": "Rain arch at the approach",
+      "action": "He turns to glittering mist from the edges, holding his smile; cut to the kid's face",
+      "angle_from_plan": "TIGHT on him (dusting-style focus), then the kid's reaction close-up",
+      "camera_move": "Hold",
+      "reason": "The close view holds his expression through the mist. A separate close reaction gives the moment to the kid."
+    },
+    {
+      "shot": 37,
+      "in_frame": 2568,
+      "out_frame_exclusive": 2660,
+      "planned_seconds": "85.59-88.68",
+      "spoken_beat": "\"The mist rose past the clock tower and into the clouds.\"",
+      "planned_place": "Clock tower",
+      "photographed_landmark": "Clock spire",
+      "action": "Mist rises past the clock face; the clouds ripple like water (E3 sky seed)",
+      "angle_from_plan": "Crane/tilt up from the street to the clouds",
+      "camera_move": "Slow crane",
+      "reason": "The rising view uses the clock face as a scale reference before following the mist into rippling clouds."
+    },
+    {
+      "shot": 38,
+      "in_frame": 2660,
+      "out_frame_exclusive": 2787,
+      "planned_seconds": "88.68-92.91",
+      "spoken_beat": "\"His crown dropped into the puddle at my feet. Tiny. Gold. Still crooked.\"",
+      "planned_place": "Rainy street",
+      "photographed_landmark": "Tinsmiths puddle",
+      "action": "Kid alone in the street; the tiny crown splashes into the puddle at his feet (WIDE). Then ground level across the puddle: the kid's own reflection is MISSING from the water",
+      "angle_from_plan": "Wide, then ground-level across the puddle",
+      "camera_move": "Static",
+      "reason": "The wide shows the falling crown at his feet. The water-level view shows the crown reflecting beside the missing reflection."
+    },
+    {
+      "shot": 39,
+      "in_frame": 2787,
+      "out_frame_exclusive": 2843,
+      "planned_seconds": "92.91-94.77",
+      "spoken_beat": "\"I picked it up. It was still warm.\"",
+      "planned_place": "Rainy street",
+      "photographed_landmark": "Warming-house stoop",
+      "action": "Kid holds the tiny crown to his chest, steam rising from it (not a hand close-up)",
+      "angle_from_plan": "Low medium",
+      "camera_move": "Slow push",
+      "reason": "A low medium view keeps the little crown at chest height, with the kid’s face above the rising steam."
+    },
+    {
+      "shot": 40,
+      "in_frame": 2843,
+      "out_frame_exclusive": 2921,
+      "planned_seconds": "94.77-97.35",
+      "spoken_beat": "\"The king laughed. So did his reflection.\"",
+      "planned_place": "Fountain",
+      "photographed_landmark": "Royal fountain dais",
+      "action": "The king and his reflection laugh; red eyes in every window behind",
+      "angle_from_plan": "Dutch tilt, low",
+      "camera_move": "Static",
+      "reason": "The tilted fountain view connects the king’s laugh with the answering laugh above him."
+    },
+    {
+      "shot": 41,
+      "in_frame": 2921,
+      "out_frame_exclusive": 2970,
+      "planned_seconds": "97.35-99.01",
+      "spoken_beat": "\"Then it started to rain.\"",
+      "planned_place": "Town from above",
+      "photographed_landmark": "Roofscape above the rain",
+      "action": "Rain starts over the whole town, drops catching gold light",
+      "angle_from_plan": "Extreme wide, high",
+      "camera_move": "Slow",
+      "reason": "The roofs show the warm rain reaching the entire town."
+    },
+    {
+      "shot": 42,
+      "in_frame": 2970,
+      "out_frame_exclusive": 3020,
+      "planned_seconds": "99.01-100.68",
+      "spoken_beat": "\"Every drop felt warm.\"",
+      "planned_place": "Street",
+      "photographed_landmark": "Amber street lantern",
+      "action": "Kid looks up into warm drops, a faint smile; the drops glow faintly like his reflection's water",
+      "angle_from_plan": "Low close-up",
+      "camera_move": "Slow push",
+      "reason": "Looking up with the kid puts the amber drops in the same light as his expression."
+    },
+    {
+      "shot": 43,
+      "in_frame": 3020,
+      "out_frame_exclusive": 3051,
+      "planned_seconds": "100.68-101.70",
+      "spoken_beat": "\"Almost like my reflect—\"",
+      "planned_place": "Same",
+      "photographed_landmark": "Rain in the window return",
+      "action": "HARD CUT TO BLACK mid-word (audio cuts too)",
+      "angle_from_plan": "Same",
+      "camera_move": "",
+      "reason": "The last rainy pane catches a trace of the crowned reflection before the image cuts to black."
+    }
+  ]
+}
