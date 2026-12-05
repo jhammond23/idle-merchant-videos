@@ -1,0 +1,215 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins ExtraBold,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,3,5,40,40,0,1
+Style: Glow,Poppins ExtraBold,190,&H00FFFFFF,&H00FFFFFF,&H00E8B040,&H00000000,0,0,0,0,100,100,4,0,1,10,0,5,20,20,0,1
+Style: Sfx,Luckiest Guy,150,&H00FFD442,&H00FFFFFF,&H00FFFFFF,&H96000000,0,0,0,0,100,100,0,0,1,10,6,5,20,20,0,1
+Style: Shape,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,2,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.57,0:00:03.50,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TO PROTECT YOU.
+Dialogue: 0,0:00:03.50,0:00:05.52,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MINE IS THE WHOLE {\c&H00FFDCA0&}SKY.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:00:05.52,0:00:06.50,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LAST EPISODE,
+Dialogue: 0,0:00:06.50,0:00:07.04,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MY REFLECTION
+Dialogue: 0,0:00:07.04,0:00:07.60,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TOOK A HIT THAT
+Dialogue: 0,0:00:07.60,0:00:08.56,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WAS MEANT FOR ME,
+Dialogue: 0,0:00:08.56,0:00:09.88,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND BURST INTO MIST.
+Dialogue: 0,0:00:09.88,0:00:10.58,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ALL I HAD LEFT
+Dialogue: 0,0:00:10.58,0:00:11.61,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WAS HIS CROWN.
+Dialogue: 0,0:00:11.61,0:00:12.96,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TINY. {\c&H005ACDFF&}GOLD.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:00:12.96,0:00:14.04,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}STILL CROOKED.
+Dialogue: 0,0:00:14.04,0:00:15.29,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE RAIN KEPT FALLING,
+Dialogue: 0,0:00:15.29,0:00:15.90,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H003C96FF&}WARM,{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:00:15.90,0:00:16.73,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE A HUG.
+Dialogue: 0,0:00:16.73,0:00:17.15,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I LOOKED INTO
+Dialogue: 0,0:00:17.15,0:00:18.08,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE PUDDLE AGAIN.
+Dialogue: 0,0:00:18.08,0:00:18.81,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THIS TIME,
+Dialogue: 0,0:00:18.81,0:00:19.91,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)\fs95}SOMETHING LOOKED BACK.
+Dialogue: 0,0:00:19.91,0:00:21.00,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}NOT MY FACE.
+Dialogue: 1,0:00:21.00,0:00:22.58,Glow,,0,0,0,,{\move(540,1320,540,1280,0,1200)\3c&H00FFD090&\blur14\bord16\fs150\fscx80\fscy80\t(0,220,\fscx100\fscy100)\fad(60,200)}THE WHOLE SKY.
+Dialogue: 2,0:00:21.00,0:00:22.58,Glow,,0,0,0,,{\move(540,1320,540,1280,0,1200)\bord0\fs150\fscx80\fscy80\t(0,220,\fscx100\fscy100)\fad(60,200)}THE WHOLE SKY.
+Dialogue: 0,0:00:22.65,0:00:23.75,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I RAISED MY HAND.
+Dialogue: 0,0:00:23.75,0:00:24.26,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE CLOUDS
+Dialogue: 0,0:00:24.26,0:00:25.30,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}RAISED THEIRS.
+Dialogue: 0,0:00:25.30,0:00:26.18,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT WAS HIM.
+Dialogue: 0,0:00:26.18,0:00:27.16,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE WASN'T GONE.
+Dialogue: 0,0:00:27.16,0:00:28.60,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE WAS {\c&H003C96FF&}EVERYWHERE.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:00:28.89,0:00:29.71,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"OKAY,"
+Dialogue: 0,0:00:29.71,0:00:30.55,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SAID TIANNA.
+Dialogue: 0,0:00:30.55,0:00:31.41,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"THAT'S NEW."
+Dialogue: 0,0:00:31.41,0:00:32.07,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN THE KING'S
+Dialogue: 0,0:00:32.07,0:00:33.04,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}REFLECTION STOMPED
+Dialogue: 0,0:00:33.04,0:00:33.90,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}INTO THE SQUARE,
+Dialogue: 0,0:00:33.90,0:00:34.86,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WITH EVERY {\c&H004A5AFF&\3c&H00101060&\blur1}RED-EYED{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:00:34.86,0:00:35.32,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}REFLECTION
+Dialogue: 0,0:00:35.32,0:00:36.55,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IN TOWN BEHIND IT.
+Dialogue: 0,0:00:36.55,0:00:37.29,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"YOUR REFLECTION
+Dialogue: 0,0:00:37.29,0:00:38.17,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IS GONE,"
+Dialogue: 0,0:00:38.17,0:00:38.86,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT SAID.
+Dialogue: 0,0:00:38.86,0:00:39.21,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"HE'S NOT
+Dialogue: 0,0:00:39.21,0:00:40.38,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}GONE," I SAID.
+Dialogue: 0,0:00:40.38,0:00:41.63,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)\t(400,1100,\fscx118\fscy118)}"HE JUST GOT {\c&H005ACDFF&\3c&H00103050&\blur1}BIGGER.{\c&H00FFFFFF&\3c&H00000000&\blur0}"
+Dialogue: 0,0:00:41.48,0:00:42.83,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I HELD UP THE CROWN.
+Dialogue: 0,0:00:42.89,0:00:44.23,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE SKY REACHED DOWN,
+Dialogue: 0,0:00:44.23,0:00:44.86,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE A HAND
+Dialogue: 0,0:00:44.86,0:00:45.90,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MADE OF CLOUDS.
+Dialogue: 0,0:00:45.90,0:00:46.76,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT TOOK THE CROWN,
+Dialogue: 0,0:00:46.76,0:00:47.40,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND THE CROWN
+Dialogue: 0,0:00:47.40,0:00:48.61,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}GREW AND GREW,
+Dialogue: 0,0:00:48.61,0:00:49.17,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}UNTIL IT WAS AS
+Dialogue: 1,0:00:49.17,0:00:50.52,Glow,,0,0,0,,{\pos(540,1300)\3c&H0030B4FF&\blur12\bord16\fs150\fscx70\fscy70\t(0,140,\fscx106\fscy106)\t(140,260,\fscx100\fscy100)\fad(40,180)}BIG AS THE SUN.
+Dialogue: 2,0:00:49.17,0:00:50.52,Glow,,0,0,0,,{\pos(540,1300)\bord0\fs150\c&H00B4F0FF&\bord3\3c&H00103050&\fscx70\fscy70\t(0,140,\fscx106\fscy106)\t(140,260,\fscx100\fscy100)\fad(40,180)}BIG AS THE SUN.
+Dialogue: 0,0:00:50.27,0:00:50.93,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN THE SKY
+Dialogue: 0,0:00:50.93,0:00:51.63,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}PUT IT ON,
+Dialogue: 0,0:00:51.63,0:00:51.97,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}RIGHT WHERE
+Dialogue: 0,0:00:51.97,0:00:52.96,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE {\c&H003C96FF&}SUN GOES.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:00:52.96,0:00:53.54,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT WAS CROOKED,
+Dialogue: 0,0:00:53.54,0:00:54.24,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}OF COURSE.
+Dialogue: 0,0:00:54.24,0:00:55.44,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SO THE {\c&H00E1E65A&}WIND{\c&H00FFFFFF&\3c&H00000000&\blur0} FIXED IT.
+Dialogue: 0,0:00:55.44,0:00:56.04,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN THE RAIN
+Dialogue: 0,0:00:56.04,0:00:57.11,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}CAME DOWN HARDER.
+Dialogue: 0,0:00:57.11,0:00:58.01,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY DROP THAT HIT
+Dialogue: 0,0:00:58.01,0:00:59.23,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}A RED-EYED REFLECTION
+Dialogue: 0,0:00:59.23,0:00:59.97,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WASHED THE {\c&H004A5AFF&\3c&H00101060&\blur1.5\t(150,650,\c&H00FFFFFF&\3c&H00000000&\blur0)}RED
+Dialogue: 0,0:00:59.97,0:01:01.16,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}RIGHT OUT OF ITS EYES,
+Dialogue: 0,0:01:01.16,0:01:01.88,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE RAIN ON A
+Dialogue: 0,0:01:01.88,0:01:02.87,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}CHALK DRAWING.
+Dialogue: 0,0:01:02.87,0:01:03.83,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ONE BY ONE,
+Dialogue: 0,0:01:03.83,0:01:04.57,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEY TURNED AROUND
+Dialogue: 0,0:01:04.57,0:01:05.21,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND WALKED BACK
+Dialogue: 0,0:01:05.21,0:01:06.19,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TO THEIR KIDS.
+Dialogue: 0,0:01:06.19,0:01:06.85,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE {\c&H00E1E65A&}FOURTEEN{\c&H00FFFFFF&\3c&H00000000&\blur0} FROM
+Dialogue: 0,0:01:06.85,0:01:07.55,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE BUBBLES STOOD
+Dialogue: 0,0:01:07.55,0:01:08.58,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}UP AND CHEERED.
+Dialogue: 0,0:01:08.58,0:01:09.29,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}NOW IT WAS JUST
+Dialogue: 0,0:01:09.29,0:01:10.50,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE KING'S REFLECTION.
+Dialogue: 0,0:01:10.50,0:01:12.03,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT LOOKED UP. WAY UP.
+Dialogue: 0,0:01:12.03,0:01:13.30,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE SKY LOOKED BACK.
+Dialogue: 0,0:01:13.30,0:01:14.41,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT RAN.
+Dialogue: 0,0:01:14.47,0:01:15.35,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE CLOUDS GRABBED
+Dialogue: 0,0:01:15.35,0:01:16.02,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT AND {\c&H00E1E65A&}WRUNG{\c&H00FFFFFF&\3c&H00000000&\blur0} IT OUT
+Dialogue: 0,0:01:16.02,0:01:16.92,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE A WET TOWEL,
+Dialogue: 0,0:01:16.92,0:01:17.46,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}UNTIL IT WAS
+Dialogue: 0,0:01:17.46,0:01:18.37,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}JUST A PUDDLE.
+Dialogue: 0,0:01:18.37,0:01:19.24,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE KING LOOKED DOWN
+Dialogue: 0,0:01:19.24,0:01:20.09,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}INTO THAT PUDDLE.
+Dialogue: 0,0:01:20.09,0:01:20.73,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ALL HE SAW
+Dialogue: 0,0:01:20.73,0:01:21.66,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WAS HIMSELF.
+Dialogue: 0,0:01:21.66,0:01:22.30,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SMALL,
+Dialogue: 0,0:01:22.30,0:01:23.02,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND WET,
+Dialogue: 0,0:01:23.02,0:01:24.26,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND IN BIG TROUBLE.
+Dialogue: 0,0:01:24.26,0:01:24.91,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TIANNA PATTED
+Dialogue: 0,0:01:24.91,0:01:25.69,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MY SHOULDER.
+Dialogue: 0,0:01:25.69,0:01:26.65,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"SHOW-OFF."
+Dialogue: 0,0:01:26.65,0:01:27.27,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN THE LAKE
+Dialogue: 0,0:01:27.27,0:01:28.35,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}STARTED TO {\c&H005ACDFF&}GLOW.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:01:28.35,0:01:29.22,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IN THIS TOWN,
+Dialogue: 0,0:01:29.22,0:01:29.77,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE LAKE TELLS
+Dialogue: 0,0:01:29.77,0:01:30.59,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}YOU HOW RARE YOUR
+Dialogue: 0,0:01:30.59,0:01:31.58,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}REFLECTION IS.
+Dialogue: 0,0:01:31.58,0:01:32.28,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MINE USED TO SAY
+Dialogue: 0,0:01:32.28,0:01:33.81,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ONE IN TEN MILLION.
+Dialogue: 0,0:01:33.81,0:01:34.20,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE NUMBERS
+Dialogue: 0,0:01:34.20,0:01:34.89,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}STARTED SPINNING,
+Dialogue: 0,0:01:34.89,0:01:36.03,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE A SLOT MACHINE.
+Dialogue: 0,0:01:36.03,0:01:37.09,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY ZERO MELTED
+Dialogue: 0,0:01:37.09,0:01:38.13,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}INTO THE NEXT ONE.
+Dialogue: 0,0:01:38.13,0:01:39.79,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ONE IN INFINITY.
+Dialogue: 0,0:01:40.17,0:01:40.75,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MY REFLECTION
+Dialogue: 0,0:01:40.75,0:01:41.46,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}USED TO BE TALLER
+Dialogue: 0,0:01:41.46,0:01:42.54,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THAN THE CLOCK TOWER.
+Dialogue: 0,0:01:42.54,0:01:43.20,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}NOW HE'S TALLER
+Dialogue: 0,0:01:43.20,0:01:44.25,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THAN {\c&H003C96FF&}EVERYTHING.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 3,0:01:32.28,0:01:33.88,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\fad(120,0)\fscx80\fscy80\t(0,160,\fscx100\fscy100)}1 IN 10,000,000
+Dialogue: 4,0:01:32.28,0:01:33.88,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\fad(120,0)\fscx80\fscy80\t(0,160,\fscx100\fscy100)}1 IN 10,000,000
+Dialogue: 3,0:01:33.88,0:01:33.99,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 87,016,831
+Dialogue: 4,0:01:33.88,0:01:33.99,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 87,016,831
+Dialogue: 3,0:01:33.99,0:01:34.09,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 75,100,245
+Dialogue: 4,0:01:33.99,0:01:34.09,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 75,100,245
+Dialogue: 3,0:01:34.09,0:01:34.18,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 14,942,265
+Dialogue: 4,0:01:34.09,0:01:34.18,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 14,942,265
+Dialogue: 3,0:01:34.18,0:01:34.27,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 29,539,150
+Dialogue: 4,0:01:34.18,0:01:34.27,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 29,539,150
+Dialogue: 3,0:01:34.27,0:01:34.36,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 88,716,606
+Dialogue: 4,0:01:34.27,0:01:34.36,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 88,716,606
+Dialogue: 3,0:01:34.36,0:01:34.43,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 60,084,737
+Dialogue: 4,0:01:34.36,0:01:34.43,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 60,084,737
+Dialogue: 3,0:01:34.43,0:01:34.50,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 12,937,999
+Dialogue: 4,0:01:34.43,0:01:34.50,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 12,937,999
+Dialogue: 3,0:01:34.50,0:01:34.57,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 75,611,164
+Dialogue: 4,0:01:34.50,0:01:34.57,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 75,611,164
+Dialogue: 3,0:01:34.57,0:01:34.63,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 65,567,003
+Dialogue: 4,0:01:34.57,0:01:34.63,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 65,567,003
+Dialogue: 3,0:01:34.63,0:01:34.69,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 82,376,968
+Dialogue: 4,0:01:34.63,0:01:34.69,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 82,376,968
+Dialogue: 3,0:01:34.69,0:01:34.74,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 22,644,680
+Dialogue: 4,0:01:34.69,0:01:34.74,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 22,644,680
+Dialogue: 3,0:01:34.74,0:01:34.79,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 85,620,694
+Dialogue: 4,0:01:34.74,0:01:34.79,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 85,620,694
+Dialogue: 3,0:01:34.79,0:01:34.84,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 45,637,632
+Dialogue: 4,0:01:34.79,0:01:34.84,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 45,637,632
+Dialogue: 3,0:01:34.84,0:01:34.88,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 91,879,126
+Dialogue: 4,0:01:34.84,0:01:34.88,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 91,879,126
+Dialogue: 3,0:01:34.88,0:01:34.93,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 21,825,796
+Dialogue: 4,0:01:34.88,0:01:34.93,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 21,825,796
+Dialogue: 3,0:01:34.93,0:01:34.97,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 55,041,055
+Dialogue: 4,0:01:34.93,0:01:34.97,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 55,041,055
+Dialogue: 3,0:01:34.97,0:01:35.02,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 58,605,686
+Dialogue: 4,0:01:34.97,0:01:35.02,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 58,605,686
+Dialogue: 3,0:01:35.02,0:01:35.06,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 43,619,751
+Dialogue: 4,0:01:35.02,0:01:35.06,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 43,619,751
+Dialogue: 3,0:01:35.06,0:01:35.11,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 22,586,988
+Dialogue: 4,0:01:35.06,0:01:35.11,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 22,586,988
+Dialogue: 3,0:01:35.11,0:01:35.15,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 95,217,365
+Dialogue: 4,0:01:35.11,0:01:35.15,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 95,217,365
+Dialogue: 3,0:01:35.15,0:01:35.20,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 23,093,063
+Dialogue: 4,0:01:35.15,0:01:35.20,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 23,093,063
+Dialogue: 3,0:01:35.20,0:01:35.24,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 88,996,500
+Dialogue: 4,0:01:35.20,0:01:35.24,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 88,996,500
+Dialogue: 3,0:01:35.24,0:01:35.29,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 97,966,834
+Dialogue: 4,0:01:35.24,0:01:35.29,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 97,966,834
+Dialogue: 3,0:01:35.29,0:01:35.33,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 75,324,045
+Dialogue: 4,0:01:35.29,0:01:35.33,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 75,324,045
+Dialogue: 3,0:01:35.33,0:01:35.38,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 79,075,309
+Dialogue: 4,0:01:35.33,0:01:35.38,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 79,075,309
+Dialogue: 3,0:01:35.38,0:01:35.42,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 96,512,963
+Dialogue: 4,0:01:35.38,0:01:35.42,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 96,512,963
+Dialogue: 3,0:01:35.42,0:01:35.47,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 77,604,208
+Dialogue: 4,0:01:35.42,0:01:35.47,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 77,604,208
+Dialogue: 3,0:01:35.47,0:01:35.51,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 95,024,038
+Dialogue: 4,0:01:35.47,0:01:35.51,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 95,024,038
+Dialogue: 3,0:01:35.51,0:01:35.56,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 42,869,345
+Dialogue: 4,0:01:35.51,0:01:35.56,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 42,869,345
+Dialogue: 3,0:01:35.56,0:01:35.60,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 67,671,828
+Dialogue: 4,0:01:35.56,0:01:35.60,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 67,671,828
+Dialogue: 3,0:01:35.60,0:01:35.65,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 57,966,680
+Dialogue: 4,0:01:35.60,0:01:35.65,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 57,966,680
+Dialogue: 3,0:01:35.65,0:01:35.69,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 26,050,383
+Dialogue: 4,0:01:35.65,0:01:35.69,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 26,050,383
+Dialogue: 3,0:01:35.69,0:01:35.74,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 77,129,956
+Dialogue: 4,0:01:35.69,0:01:35.74,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 77,129,956
+Dialogue: 3,0:01:35.74,0:01:35.78,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 80,499,631
+Dialogue: 4,0:01:35.74,0:01:35.78,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 80,499,631
+Dialogue: 3,0:01:35.78,0:01:35.83,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 25,679,904
+Dialogue: 4,0:01:35.78,0:01:35.83,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 25,679,904
+Dialogue: 3,0:01:35.83,0:01:35.87,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 98,951,614
+Dialogue: 4,0:01:35.83,0:01:35.87,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 98,951,614
+Dialogue: 3,0:01:35.87,0:01:35.92,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 51,913,600
+Dialogue: 4,0:01:35.87,0:01:35.92,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 51,913,600
+Dialogue: 3,0:01:35.92,0:01:35.96,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx8}1 IN 36,336,757
+Dialogue: 4,0:01:35.92,0:01:35.96,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx8}1 IN 36,336,757
+Dialogue: 3,0:01:35.96,0:01:36.01,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx0}1 IN 74,927,058
+Dialogue: 4,0:01:35.96,0:01:36.01,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx0}1 IN 74,927,058
+Dialogue: 3,0:01:36.01,0:01:36.03,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\frx-8}1 IN 28,536,212
+Dialogue: 4,0:01:36.01,0:01:36.03,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\frx-8}1 IN 28,536,212
+Dialogue: 3,0:01:36.03,0:01:38.13,Glow,,0,0,0,,{\pos(540,800)\fs175\bord18\blur12\3c&H00FF60C0&\t(0,2102,\fsp-16\fscx84\blur18)}1 IN 10,000,000
+Dialogue: 4,0:01:36.03,0:01:38.13,Glow,,0,0,0,,{\pos(540,800)\fs175\bord3\3c&H00401040&\t(0,2102,\fsp-16\fscx84\blur1.5)}1 IN 10,000,000
+Dialogue: 3,0:01:38.13,0:01:40.17,Glow,,0,0,0,,{\pos(540,800)\fs280\bord26\blur20\3c&H00FFFFFF&\fscx40\fscy40\t(0,180,\fscx118\fscy118)\t(180,320,\fscx100\fscy100)\fad(0,250)}1 IN ∞
+Dialogue: 4,0:01:38.13,0:01:40.17,Glow,,0,0,0,,{\pos(540,800)\fs280\bord4\3c&H00402020&\fscx40\fscy40\t(0,180,\fscx118\fscy118)\t(180,320,\fscx100\fscy100)\t(0,160,\1c&H004040FF&)\t(160,320,\1c&H0000A5FF&)\t(320,480,\1c&H0000FFFF&)\t(480,640,\1c&H0040FF40&)\t(640,800,\1c&H00FF9040&)\t(800,960,\1c&H00FF40A0&)\t(960,1120,\1c&H004040FF&)\t(1120,1280,\1c&H0000A5FF&)\t(1280,1440,\1c&H0000FFFF&)\t(1440,1600,\1c&H0040FF40&)\t(1600,1760,\1c&H00FF9040&)\t(1760,1920,\1c&H00FF40A0&)\t(1920,2080,\1c&H004040FF&)\fad(0,250)}1 IN ∞
