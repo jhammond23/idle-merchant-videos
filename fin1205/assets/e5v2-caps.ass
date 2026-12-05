@@ -1,0 +1,153 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins ExtraBold,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,3,5,40,40,0,1
+Style: Glow,Poppins ExtraBold,190,&H00FFFFFF,&H00FFFFFF,&H00E8B040,&H00000000,0,0,0,0,100,100,4,0,1,10,0,5,20,20,0,1
+Style: Sfx,Luckiest Guy,150,&H00FFD442,&H00FFFFFF,&H00FFFFFF,&H96000000,0,0,0,0,100,100,0,0,1,10,6,5,20,20,0,1
+Style: Shape,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,2,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.26,0:00:03.84,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TONIGHT,
+Dialogue: 0,0:00:03.84,0:00:04.62,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY REFLECTION
+Dialogue: 0,0:00:04.62,0:00:05.71,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)\fs98}IN TOWN TURNED AROUND
+Dialogue: 0,0:00:05.71,0:00:06.63,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND LOOKED AT ME.
+Dialogue: 0,0:00:06.63,0:00:07.45,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY ONE OF THEM
+Dialogue: 0,0:00:07.45,0:00:08.79,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HAD {\c&H004A5AFF&\3c&H00101060&\blur1}RED EYES{\c&H00FFFFFF&\3c&H00000000&\blur0}.
+Dialogue: 0,0:00:08.79,0:00:09.64,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LAST EPISODE,
+Dialogue: 0,0:00:09.64,0:00:10.52,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MY REFLECTION DRANK
+Dialogue: 0,0:00:10.52,0:00:11.54,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE WHOLE {\c&H00E1E65A&}SEA.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:00:11.54,0:00:12.35,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE STILL SLOSHED
+Dialogue: 0,0:00:12.35,0:00:13.21,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WHEN HE WALKED.
+Dialogue: 0,0:00:13.21,0:00:13.84,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN THE KING'S
+Dialogue: 0,0:00:13.84,0:00:14.60,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}REFLECTION SLID
+Dialogue: 0,0:00:14.60,0:00:15.74,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}INTO EVERY WINDOW,
+Dialogue: 0,0:00:15.74,0:00:16.57,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY PUDDLE,
+Dialogue: 0,0:00:16.57,0:00:17.27,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY SHINY
+Dialogue: 0,0:00:17.27,0:00:18.41,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SPOON IN TOWN.
+Dialogue: 0,0:00:18.41,0:00:19.45,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\t(90,230,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}AND {\t(190,330,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}ONE {\t(455,595,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}BY {\t(597,737,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}ONE,
+Dialogue: 0,0:00:19.45,0:00:20.49,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\t(90,230,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}EVERY {\t(388,528,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}KID'S {\t(646,786,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}REFLECTION
+Dialogue: 0,0:00:20.49,0:00:21.57,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\t(90,230,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}GOT {\t(256,396,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}RED {\t(564,704,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}EYES,
+Dialogue: 0,0:00:21.57,0:00:22.31,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\t(90,230,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}LIKE {\t(222,362,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}STREETLIGHTS
+Dialogue: 0,0:00:22.31,0:00:23.09,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\t(90,230,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}TURNING {\t(372,512,\1c&H004A5AFF&\3c&H00101060&\blur1.5)}ON.
+Dialogue: 0,0:00:23.09,0:00:23.96,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HUNDREDS OF THEM.
+Dialogue: 0,0:00:23.96,0:00:25.35,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)\fs97}ALL WALKING TOWARD US.
+Dialogue: 0,0:00:25.35,0:00:26.18,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"OKAY,"
+Dialogue: 0,0:00:26.18,0:00:26.99,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SAID TIANNA.
+Dialogue: 0,0:00:26.99,0:00:27.55,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"THAT'S A LOT
+Dialogue: 0,0:00:27.55,0:00:28.38,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}OF EYES."
+Dialogue: 0,0:00:28.38,0:00:29.19,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"EVERY REFLECTION
+Dialogue: 0,0:00:29.19,0:00:30.75,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IN TOWN IS MINE NOW,"
+Dialogue: 0,0:00:30.75,0:00:31.52,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SAID THE KING.
+Dialogue: 0,0:00:31.52,0:00:32.62,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"EXCEPT ONE."
+Dialogue: 0,0:00:32.62,0:00:33.77,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE POINTED AT MINE.
+Dialogue: 0,0:00:33.77,0:00:34.60,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MY REFLECTION STEPPED
+Dialogue: 0,0:00:34.60,0:00:35.32,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IN FRONT OF ME.
+Dialogue: 0,0:00:35.32,0:00:36.29,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE WAS A WALL.
+Dialogue: 0,0:00:36.29,0:00:36.76,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE RED-EYED
+Dialogue: 0,0:00:36.76,0:00:37.37,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}REFLECTIONS
+Dialogue: 0,0:00:37.37,0:00:38.19,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}JUMPED ON HIM,
+Dialogue: 0,0:00:38.19,0:00:38.89,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE ANTS ON A
+Dialogue: 0,0:00:38.89,0:00:40.00,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}DROPPED POPSICLE.
+Dialogue: 0,0:00:40.00,0:00:41.07,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SO I GAVE THE ORDER.
+Dialogue: 1,0:00:41.07,0:00:42.19,Glow,,0,0,0,,{\pos(540,1300)\3c&H00E1E65A&\blur12\bord16\fs190\fscx70\fscy70\t(0,110,\fscx106\fscy106)\t(110,220,\fscx100\fscy100)\fad(30,120)}SPIT IT OUT!
+Dialogue: 2,0:00:41.07,0:00:42.19,Glow,,0,0,0,,{\pos(540,1300)\bord0\fs190\fscx70\fscy70\t(0,110,\fscx106\fscy106)\t(110,220,\fscx100\fscy100)\fad(30,120)}SPIT IT OUT!
+Dialogue: 0,0:00:42.04,0:00:42.60,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MY REFLECTION
+Dialogue: 0,0:00:42.60,0:00:43.47,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}OPENED HIS MOUTH,
+Dialogue: 0,0:00:43.47,0:00:44.28,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND THE WHOLE SEA
+Dialogue: 0,0:00:44.28,0:00:45.21,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}CAME BACK OUT.
+Dialogue: 0,0:00:45.21,0:00:46.05,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT BLASTED DOWN
+Dialogue: 0,0:00:46.05,0:00:46.90,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE STREET AND WASHED
+Dialogue: 0,0:00:46.90,0:00:47.70,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEM ALL AWAY,
+Dialogue: 0,0:00:47.70,0:00:48.34,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE {\c&H00E1E65A&}MARBLES{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:00:48.34,0:00:49.27,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}DOWN A SLIDE.
+Dialogue: 0,0:00:49.27,0:00:50.98,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT WORKED. ALMOST.
+Dialogue: 0,0:00:51.05,0:00:52.00,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WITH THE SEA GONE,
+Dialogue: 0,0:00:52.00,0:00:53.27,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE SHRANK AND SHRANK,
+Dialogue: 0,0:00:53.27,0:00:54.07,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}UNTIL HE WAS BARELY
+Dialogue: 0,0:00:54.07,0:00:54.99,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TALLER THAN ME.
+Dialogue: 0,0:00:54.99,0:00:55.46,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND THE KING'S
+Dialogue: 0,0:00:55.46,0:00:56.06,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}REFLECTION WAS
+Dialogue: 0,0:00:56.06,0:00:57.03,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}STILL STANDING.
+Dialogue: 0,0:00:57.03,0:00:57.75,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN THE FOURTEEN
+Dialogue: 0,0:00:57.75,0:00:58.66,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}REFLECTIONS WE FREED
+Dialogue: 0,0:00:58.66,0:00:59.42,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}FROM THE BUBBLES CAME
+Dialogue: 0,0:00:59.42,0:01:00.64,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}RUNNING BACK FOR US.
+Dialogue: 0,0:01:00.64,0:01:01.69,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TIANNA RAN WITH THEM,
+Dialogue: 0,0:01:01.69,0:01:02.50,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H005ACDFF&}SHIELD UP.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:01:02.50,0:01:03.32,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE KING'S REFLECTION
+Dialogue: 0,0:01:03.32,0:01:04.39,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SWATTED THEM AWAY,
+Dialogue: 0,0:01:04.39,0:01:05.10,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ONE BY ONE,
+Dialogue: 0,0:01:05.10,0:01:06.06,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE FLIES.
+Dialogue: 0,0:01:06.06,0:01:07.30,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN IT WAS JUST ME
+Dialogue: 0,0:01:07.30,0:01:08.26,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND MY REFLECTION.
+Dialogue: 0,0:01:08.26,0:01:09.22,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE KING'S REFLECTION
+Dialogue: 0,0:01:09.22,0:01:10.44,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}RAISED ITS FIST.
+Dialogue: 0,0:01:10.44,0:01:11.32,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AT ME.
+Dialogue: 0,0:01:11.32,0:01:12.42,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I DIDN'T MOVE.
+Dialogue: 0,0:01:12.42,0:01:12.99,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I'M SMALL,
+Dialogue: 0,0:01:12.99,0:01:13.74,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}BUT I CAN STILL
+Dialogue: 0,0:01:13.74,0:01:14.71,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}BE IN THE WAY.
+Dialogue: 0,0:01:14.71,0:01:15.47,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MY REFLECTION SET
+Dialogue: 0,0:01:15.47,0:01:16.42,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ME BEHIND HIM,
+Dialogue: 0,0:01:16.42,0:01:17.16,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}GENTLY,
+Dialogue: 0,0:01:17.16,0:01:17.88,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE I WAS THE ONE
+Dialogue: 0,0:01:17.88,0:01:18.98,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MADE OF GLASS.
+Dialogue: 0,0:01:18.98,0:01:19.58,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN HE FIXED
+Dialogue: 0,0:01:19.58,0:01:20.55,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HIS {\c&H005ACDFF&}CROWN.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:01:20.55,0:01:21.03,Cap,,0,0,0,,{\pos(540,1580)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE LOOKED BACK
+Dialogue: 0,0:01:21.03,0:01:22.38,Cap,,0,0,0,,{\pos(540,1580)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AT ME ONE LAST TIME,
+Dialogue: 0,0:01:22.38,0:01:23.20,Cap,,0,0,0,,{\pos(540,1580)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WITH A LOOK I'D NEVER
+Dialogue: 0,0:01:23.20,0:01:24.55,Cap,,0,0,0,,{\pos(540,1580)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SEEN ON HIS FACE.
+Dialogue: 1,0:01:24.55,0:01:25.73,Glow,,0,0,0,,{\pos(540,1580)\3c&H00FFE6C8&\blur12\bord14\fs180\fscx80\fscy80\t(0,140,\fscx100\fscy100)\t(160,260,\frz2)\t(260,360,\frz-2)\t(360,460,\frz1)\t(460,560,\frz0)\fad(60,250)}FEAR.
+Dialogue: 2,0:01:24.55,0:01:25.73,Glow,,0,0,0,,{\pos(540,1580)\bord0\fs180\c&H00FFF4E6&\fscx80\fscy80\t(0,140,\fscx100\fscy100)\t(160,260,\frz2)\t(260,360,\frz-2)\t(360,460,\frz1)\t(460,560,\frz0)\fad(60,250)}FEAR.
+Dialogue: 0,0:01:25.67,0:01:26.97,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I RAISED MY HAND.
+Dialogue: 0,0:01:26.97,0:01:28.10,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE RAISED HIS.
+Dialogue: 0,0:01:28.10,0:01:28.79,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}JUST LIKE THE DAY
+Dialogue: 0,0:01:28.79,0:01:29.29,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE CLIMBED
+Dialogue: 0,0:01:29.29,0:01:30.32,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}OUT OF THE {\c&H003C96FF&}LAKE.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:01:30.41,0:01:31.97,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE FIST CAME DOWN.
+Dialogue: 0,0:01:32.86,0:01:34.06,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE DIDN'T FALL.
+Dialogue: 0,0:01:34.21,0:01:35.95,Cap,,0,0,0,,{\move(540,1300,540,1210,930,1730)\fscx90\fscy90\t(0,80,\fscx100\fscy100)\t(930,1730,\blur10\alpha&HFF&)}HE BURST INTO MIST,
+Dialogue: 0,0:01:35.55,0:01:36.12,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE BREATH
+Dialogue: 0,0:01:36.12,0:01:37.46,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ON A COLD WINDOW.
+Dialogue: 0,0:01:37.55,0:01:38.61,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE MIST ROSE PAST
+Dialogue: 0,0:01:38.61,0:01:39.30,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE CLOCK TOWER,
+Dialogue: 0,0:01:39.30,0:01:40.84,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND INTO THE CLOUDS.
+Dialogue: 0,0:01:40.99,0:01:41.82,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE TOOK THE HIT THAT
+Dialogue: 0,0:01:41.82,0:01:43.11,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WAS MEANT FOR ME.
+Dialogue: 0,0:01:43.66,0:01:44.89,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE KING LAUGHED.
+Dialogue: 0,0:01:44.89,0:01:46.44,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SO DID HIS REFLECTION.
+Dialogue: 0,0:01:46.63,0:01:47.66,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)\fs97}HIS CROWN DROPPED INTO
+Dialogue: 0,0:01:47.66,0:01:49.08,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE PUDDLE AT MY FEET.
+Dialogue: 0,0:01:49.08,0:01:50.61,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TINY. {\c&H005ACDFF&}GOLD.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:01:50.61,0:01:51.73,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}STILL CROOKED.
+Dialogue: 0,0:01:51.82,0:01:52.77,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I PICKED IT UP.
+Dialogue: 0,0:01:52.77,0:01:54.10,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT WAS STILL {\c&H003C96FF&}WARM.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:01:54.35,0:01:55.61,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I TOLD HIM TO GET UP.
+Dialogue: 0,0:01:55.61,0:01:56.05,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I TOLD HIM HE
+Dialogue: 0,0:01:56.05,0:01:56.66,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WAS TALLER THAN
+Dialogue: 0,0:01:56.66,0:01:57.83,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE CLOCK TOWER.
+Dialogue: 0,0:01:57.92,0:01:59.40,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MIST DOESN'T LISTEN.
+Dialogue: 0,0:01:59.95,0:02:00.23,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I LOOKED
+Dialogue: 0,0:02:00.23,0:02:01.20,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}INTO THE PUDDLE.
+Dialogue: 0,0:02:01.20,0:02:02.99,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)\fad(0,700)}NOBODY LOOKED BACK.
+Dialogue: 0,0:02:03.04,0:02:03.80,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY REFLECTION
+Dialogue: 0,0:02:03.80,0:02:04.70,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IN TOWN WAS STILL
+Dialogue: 0,0:02:04.70,0:02:05.87,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}STARING AT ME.
+Dialogue: 0,0:02:05.87,0:02:08.07,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY ONE EXCEPT {\c&H00E1E65A&}MINE.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:02:08.26,0:02:08.87,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I WAITED FOR HIM
+Dialogue: 0,0:02:08.87,0:02:10.19,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TO CLIMB BACK OUT.
+Dialogue: 0,0:02:10.24,0:02:11.93,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I WAITED A LONG TIME.
+Dialogue: 0,0:02:12.12,0:02:14.01,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)\fad(0,700)}HE DIDN'T.
+Dialogue: 0,0:02:14.06,0:02:14.61,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN IT STARTED
+Dialogue: 0,0:02:14.61,0:02:15.56,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TO RAIN.
+Dialogue: 0,0:02:15.66,0:02:17.49,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY DROP FELT {\c&H003C96FF&}WARM.{\c&H00FFFFFF&\3c&H00000000&\blur0}
+Dialogue: 0,0:02:17.58,0:02:18.63,Cap,,0,0,0,,{\pos(540,1300)}{\alpha&HFF&\blur4\t(0,200,\alpha&H00&)\t(0,240,\blur0)}ALMOST {\alpha&HFF&\blur4\t(311,511,\alpha&H00&)\t(311,551,\blur0)}LIKE {\alpha&HFF&\blur4\t(448,648,\alpha&H00&)\t(448,688,\blur0)}MY {\alpha&HFF&\blur4\t(578,778,\alpha&H00&)\t(578,818,\blur0)}REFLECT—
+Dialogue: 0,0:02:17.58,0:02:18.63,Cap,,0,0,0,,{\pos(540,1380)\org(540,1380)\frx180\blur3\c&H004A5AFF&\3c&H00101060&\alpha&HFF&}{\alpha&HFF&\t(100,380,\alpha&H60&)\t(380,700,\alpha&HFF&\blur9)}ALMOST {\alpha&HFF&\t(411,691,\alpha&H60&)\t(691,1011,\alpha&HFF&\blur9)}LIKE {\alpha&HFF&\t(548,828,\alpha&H60&)\t(828,1148,\alpha&HFF&\blur9)}MY {\alpha&HFF&\t(678,958,\alpha&H60&)\t(958,1278,\alpha&HFF&\blur9)}REFLECT—
