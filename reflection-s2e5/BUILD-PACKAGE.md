@@ -1,0 +1,23 @@
+# BUILD PACKAGE: Reflection S2E5 "EVERY REFLECTION IN TOWN TURNED ON [ME.]" (new build)
+- **Voice:** voice-final.mp3 (101.7 s). Word times are in word-timings.json; lines are in lines.srt; the script is in script.txt.
+- **Build exactly from SHOT-PLAN.md** (43 shots, word-timed, each with a camera angle and a reason). If a shot can't work, pick the closest alternative that keeps its angle and purpose, and note it in notes.json.
+- **New build:** take at least 3 hours with a full polish pass. Kling is OFF; render everything in Blender.
+- **Deliver:** ready/reflection-s2e5/notext.mp4 (no captions; voice + SFX, no music) and clean.mp4, both 1080x1920, 30 fps, 101.7 s, plus notes.json. Claude adds the title, captions and music in finishing.
+- **Cast (house cast only):**
+  - the kid;
+  - our giant reflection (water/glass, gold crown, the crooked-crown gag);
+  - Tianna (dry, with her shield);
+  - the king;
+  - the king's reflection (our giant's build in black and dark red, red glowing eyes, bigger than ours);
+  - the town kids' reflections (water-glass kids that get red eyes);
+  - the 14 freed fan reflections, with @name tags from NAMES.txt shown ONCE, fast (shot 26).
+- **Hard rules:**
+  - Opening is a NEW picture, with NO lake (the reused lake openings skip ~30%). Frame 0 is the ring of red eyes around the kid, seen from above.
+  - A new place on every cut in the first ~15 s, and a fast camera.
+  - No mouth morphs: when the mouth needs to be open, it is ALREADY open.
+  - No hand or finger close-ups; stage hand beats wide.
+  - Nothing from the opening reappears, and no two cuts in a row share a place or angle.
+  - Kid-safe: the fist hit is never shown landing; the 14 land safely.
+  - Keep the title band (top) clear 0-2.5 s.
+  - Keep the caption line (y 1200-1450 of 1920) clear of faces, @tags and the signature-word spots in shots 10-11, 19, 36 and 43.
+- **Ending:** shot 43 hard-cuts to BLACK at 101.7 s, mid-word ("reflect-"). Claude handles the audio cut.
