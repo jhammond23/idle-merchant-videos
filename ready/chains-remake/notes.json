@@ -1,0 +1,702 @@
+{
+  "title": "I TOOK MY CHAINS [OFF.]",
+  "length_seconds": 101.87,
+  "summary": "A ten-year-old drops the chains he has dragged his whole life so his little sister can run free.",
+  "frame_0": "In the golden-hour square, the orange-shirted boy stands waist-deep in a mountain of interlocked iron while the townspeople watch.",
+  "source_package": "scripts-inbox/chains-remake",
+  "source_commit": "99934f31fda1699ccc0013b2d18e2c1f74d52df0",
+  "source_blobs": {
+    "script.txt": "ddabbed1f26454b98504cd902e49dc5efd1e5094",
+    "lines.srt": "eb9aa8e89280aee0a87de2622cd67b84ef73a5f2",
+    "word-timings.json": "637e9fc1616b6aeb3492b2a8ffbc9c2afe0a4c31",
+    "voice-final.mp3": "bb8178f13c9cdd1f2bf883ac0b374d53a2d48bfe",
+    "BUILD-PACKAGE.md": "f316d2c8b7774b470d218ac98e34a05e27a47e0e",
+    "SHOT-PLAN.md": "efb2b493d1ee0bb2f4c359cbc57b7c97ebcf4d93"
+  },
+  "picture": {
+    "width": 1080,
+    "height": 1920,
+    "nominal_fps": 30,
+    "frames": 3056,
+    "render_engine": "Blender Cycles / OptiX",
+    "time_base": "1/60000",
+    "ordinary_sample_ticks": 2000,
+    "last_sample_ticks": 2200,
+    "frame_numbering": "Zero-based. Ranges have an exclusive end. The last sample reaches exactly 101.870 seconds.",
+    "overlay_text": false
+  },
+  "cast": {
+    "hero": "Cast v2 | Hero kid | Basic",
+    "sister": "Cast v2 | Little sister | Basic",
+    "captain": "Cast v2 | Knight | Adventurer",
+    "king": "Cast v2 | Villain | Royal, with fitted crown",
+    "baker": "Cast v2 | Goofy guard | Basic, with baker apron",
+    "wardrobe_blob": "3e1890360cbbf118e5f0af42c836eb34d1f362a8"
+  },
+  "shot_count": 36,
+  "cut_times": [
+    0.0,
+    0.966667,
+    4.533333,
+    7.0,
+    8.566667,
+    10.4,
+    13.3,
+    16.133333,
+    18.533333,
+    19.3,
+    20.566667,
+    23.866667,
+    25.766667,
+    28.5,
+    29.2,
+    31.4,
+    32.6,
+    36.166667,
+    38.666667,
+    41.766667,
+    44.0,
+    46.633333,
+    49.266667,
+    52.433333,
+    55.066667,
+    58.766667,
+    62.233333,
+    64.133333,
+    68.033333,
+    69.2,
+    70.666667,
+    74.666667,
+    77.733333,
+    80.833333,
+    83.8,
+    87.8,
+    91.533333,
+    96.0,
+    100.166667
+  ],
+  "cut_frames": [
+    0,
+    29,
+    136,
+    210,
+    257,
+    312,
+    399,
+    484,
+    556,
+    579,
+    617,
+    716,
+    773,
+    855,
+    876,
+    942,
+    978,
+    1085,
+    1160,
+    1253,
+    1320,
+    1399,
+    1478,
+    1573,
+    1652,
+    1763,
+    1867,
+    1924,
+    2041,
+    2076,
+    2120,
+    2240,
+    2332,
+    2425,
+    2514,
+    2634,
+    2746,
+    2880,
+    3005
+  ],
+  "shots": [
+    {
+      "shot": "1",
+      "place": "Town square, golden hour",
+      "start_frame": 0,
+      "end_frame_exclusive": 29,
+      "start_seconds": 0.0,
+      "end_seconds": 0.966667,
+      "planned_start_seconds": 0.0
+    },
+    {
+      "shot": "2",
+      "place": "Castle balcony",
+      "start_frame": 29,
+      "end_frame_exclusive": 136,
+      "start_seconds": 0.966667,
+      "end_seconds": 4.533333,
+      "planned_start_seconds": 0.95
+    },
+    {
+      "shot": "3",
+      "place": "Bakery front",
+      "start_frame": 136,
+      "end_frame_exclusive": 210,
+      "start_seconds": 4.533333,
+      "end_seconds": 7.0,
+      "planned_start_seconds": 4.54
+    },
+    {
+      "shot": "4",
+      "place": "Main street",
+      "start_frame": 210,
+      "end_frame_exclusive": 257,
+      "start_seconds": 7.0,
+      "end_seconds": 8.566667,
+      "planned_start_seconds": 6.99
+    },
+    {
+      "shot": "5",
+      "place": "Blacksmith yard",
+      "start_frame": 257,
+      "end_frame_exclusive": 312,
+      "start_seconds": 8.566667,
+      "end_seconds": 10.4,
+      "planned_start_seconds": 8.58
+    },
+    {
+      "shot": "6",
+      "place": "Kid's yard by a height chart",
+      "start_frame": 312,
+      "end_frame_exclusive": 399,
+      "start_seconds": 10.4,
+      "end_seconds": 13.3,
+      "planned_start_seconds": 10.41
+    },
+    {
+      "shot": "7a",
+      "place": "Kid's front door",
+      "start_frame": 399,
+      "end_frame_exclusive": 484,
+      "start_seconds": 13.3,
+      "end_seconds": 16.133333,
+      "planned_start_seconds": 13.29
+    },
+    {
+      "shot": "7b",
+      "place": "Courtyard",
+      "start_frame": 484,
+      "end_frame_exclusive": 556,
+      "start_seconds": 16.133333,
+      "end_seconds": 18.533333,
+      "planned_start_seconds": 16.13
+    },
+    {
+      "shot": "8",
+      "place": "Town square",
+      "start_frame": 556,
+      "end_frame_exclusive": 617,
+      "start_seconds": 18.533333,
+      "end_seconds": 20.566667,
+      "planned_start_seconds": 18.52
+    },
+    {
+      "shot": "9",
+      "place": "Town square",
+      "start_frame": 617,
+      "end_frame_exclusive": 716,
+      "start_seconds": 20.566667,
+      "end_seconds": 23.866667,
+      "planned_start_seconds": 20.56
+    },
+    {
+      "shot": "10",
+      "place": "Town square",
+      "start_frame": 716,
+      "end_frame_exclusive": 773,
+      "start_seconds": 23.866667,
+      "end_seconds": 25.766667,
+      "planned_start_seconds": 23.87
+    },
+    {
+      "shot": "11",
+      "place": "Town square",
+      "start_frame": 773,
+      "end_frame_exclusive": 876,
+      "start_seconds": 25.766667,
+      "end_seconds": 29.2,
+      "planned_start_seconds": 25.78
+    },
+    {
+      "shot": "12",
+      "place": "Square",
+      "start_frame": 876,
+      "end_frame_exclusive": 942,
+      "start_seconds": 29.2,
+      "end_seconds": 31.4,
+      "planned_start_seconds": 29.19
+    },
+    {
+      "shot": "13",
+      "place": "Square",
+      "start_frame": 942,
+      "end_frame_exclusive": 978,
+      "start_seconds": 31.4,
+      "end_seconds": 32.6,
+      "planned_start_seconds": 31.4
+    },
+    {
+      "shot": "14",
+      "place": "Square",
+      "start_frame": 978,
+      "end_frame_exclusive": 1085,
+      "start_seconds": 32.6,
+      "end_seconds": 36.166667,
+      "planned_start_seconds": 32.59
+    },
+    {
+      "shot": "15",
+      "place": "Square",
+      "start_frame": 1085,
+      "end_frame_exclusive": 1160,
+      "start_seconds": 36.166667,
+      "end_seconds": 38.666667,
+      "planned_start_seconds": 36.16
+    },
+    {
+      "shot": "16",
+      "place": "Square",
+      "start_frame": 1160,
+      "end_frame_exclusive": 1253,
+      "start_seconds": 38.666667,
+      "end_seconds": 41.766667,
+      "planned_start_seconds": 38.67
+    },
+    {
+      "shot": "17",
+      "place": "Square",
+      "start_frame": 1253,
+      "end_frame_exclusive": 1320,
+      "start_seconds": 41.766667,
+      "end_seconds": 44.0,
+      "planned_start_seconds": 41.77
+    },
+    {
+      "shot": "18",
+      "place": "Square",
+      "start_frame": 1320,
+      "end_frame_exclusive": 1399,
+      "start_seconds": 44.0,
+      "end_seconds": 46.633333,
+      "planned_start_seconds": 44.0
+    },
+    {
+      "shot": "19",
+      "place": "Square",
+      "start_frame": 1399,
+      "end_frame_exclusive": 1478,
+      "start_seconds": 46.633333,
+      "end_seconds": 49.266667,
+      "planned_start_seconds": 46.64
+    },
+    {
+      "shot": "20",
+      "place": "Square to clock tower",
+      "start_frame": 1478,
+      "end_frame_exclusive": 1573,
+      "start_seconds": 49.266667,
+      "end_seconds": 52.433333,
+      "planned_start_seconds": 49.27
+    },
+    {
+      "shot": "21",
+      "place": "Square",
+      "start_frame": 1573,
+      "end_frame_exclusive": 1652,
+      "start_seconds": 52.433333,
+      "end_seconds": 55.066667,
+      "planned_start_seconds": 52.42
+    },
+    {
+      "shot": "22",
+      "place": "Square",
+      "start_frame": 1652,
+      "end_frame_exclusive": 1763,
+      "start_seconds": 55.066667,
+      "end_seconds": 58.766667,
+      "planned_start_seconds": 55.08
+    },
+    {
+      "shot": "23",
+      "place": "Memory: a schoolyard",
+      "start_frame": 1763,
+      "end_frame_exclusive": 1867,
+      "start_seconds": 58.766667,
+      "end_seconds": 62.233333,
+      "planned_start_seconds": 58.77
+    },
+    {
+      "shot": "24",
+      "place": "Square",
+      "start_frame": 1867,
+      "end_frame_exclusive": 1924,
+      "start_seconds": 62.233333,
+      "end_seconds": 64.133333,
+      "planned_start_seconds": 62.22
+    },
+    {
+      "shot": "25",
+      "place": "Square to balcony",
+      "start_frame": 1924,
+      "end_frame_exclusive": 2041,
+      "start_seconds": 64.133333,
+      "end_seconds": 68.033333,
+      "planned_start_seconds": 64.13
+    },
+    {
+      "shot": "26",
+      "place": "Balcony, then the square",
+      "start_frame": 2041,
+      "end_frame_exclusive": 2120,
+      "start_seconds": 68.033333,
+      "end_seconds": 70.666667,
+      "planned_start_seconds": 68.03
+    },
+    {
+      "shot": "27",
+      "place": "The royal forge",
+      "start_frame": 2120,
+      "end_frame_exclusive": 2240,
+      "start_seconds": 70.666667,
+      "end_seconds": 74.666667,
+      "planned_start_seconds": 70.68
+    },
+    {
+      "shot": "28",
+      "place": "Hill road, seasons changing",
+      "start_frame": 2240,
+      "end_frame_exclusive": 2332,
+      "start_seconds": 74.666667,
+      "end_seconds": 77.733333,
+      "planned_start_seconds": 74.68
+    },
+    {
+      "shot": "29",
+      "place": "Square",
+      "start_frame": 2332,
+      "end_frame_exclusive": 2425,
+      "start_seconds": 77.733333,
+      "end_seconds": 80.833333,
+      "planned_start_seconds": 77.72
+    },
+    {
+      "shot": "30",
+      "place": "Castle wall",
+      "start_frame": 2425,
+      "end_frame_exclusive": 2514,
+      "start_seconds": 80.833333,
+      "end_seconds": 83.8,
+      "planned_start_seconds": 80.82
+    },
+    {
+      "shot": "31",
+      "place": "Square",
+      "start_frame": 2514,
+      "end_frame_exclusive": 2634,
+      "start_seconds": 83.8,
+      "end_seconds": 87.8,
+      "planned_start_seconds": 83.8
+    },
+    {
+      "shot": "32",
+      "place": "Square",
+      "start_frame": 2634,
+      "end_frame_exclusive": 2746,
+      "start_seconds": 87.8,
+      "end_seconds": 91.533333,
+      "planned_start_seconds": 87.81
+    },
+    {
+      "shot": "33",
+      "place": "Square",
+      "start_frame": 2746,
+      "end_frame_exclusive": 2880,
+      "start_seconds": 91.533333,
+      "end_seconds": 96.0,
+      "planned_start_seconds": 91.54
+    },
+    {
+      "shot": "34",
+      "place": "Square",
+      "start_frame": 2880,
+      "end_frame_exclusive": 3005,
+      "start_seconds": 96.0,
+      "end_seconds": 100.166667,
+      "planned_start_seconds": 96.0
+    },
+    {
+      "shot": "35",
+      "place": "Square at sunset",
+      "start_frame": 3005,
+      "end_frame_exclusive": 3056,
+      "start_seconds": 100.166667,
+      "end_seconds": 101.87,
+      "planned_start_seconds": 100.15
+    }
+  ],
+  "internal_cuts": [
+    {
+      "frame": 579,
+      "seconds": 19.3,
+      "view": "Open shackle"
+    },
+    {
+      "frame": 855,
+      "seconds": 28.5,
+      "view": "Crowd catches its breath"
+    },
+    {
+      "frame": 2076,
+      "seconds": 69.2,
+      "view": "Guards hold their ground"
+    }
+  ],
+  "dissolves": [
+    {
+      "shots": [
+        "22",
+        "23"
+      ],
+      "first_frame": 1761,
+      "exclusive_end_frame": 1765,
+      "start_seconds": 58.7,
+      "end_seconds": 58.833333,
+      "frame_count": 4
+    },
+    {
+      "shots": [
+        "23",
+        "24"
+      ],
+      "first_frame": 1864,
+      "exclusive_end_frame": 1871,
+      "start_seconds": 62.133333,
+      "end_seconds": 62.366667,
+      "frame_count": 7
+    }
+  ],
+  "growth_dissolves": [
+    {
+      "first_frame": 337,
+      "exclusive_end_frame": 342,
+      "start_seconds": 11.233333,
+      "end_seconds": 11.4,
+      "frame_count": 5
+    },
+    {
+      "first_frame": 359,
+      "exclusive_end_frame": 364,
+      "start_seconds": 11.966667,
+      "end_seconds": 12.133333,
+      "frame_count": 5
+    },
+    {
+      "first_frame": 379,
+      "exclusive_end_frame": 384,
+      "start_seconds": 12.633333,
+      "end_seconds": 12.8,
+      "frame_count": 5
+    }
+  ],
+  "impact_frames": [
+    {
+      "shot": "9",
+      "frames": [
+        641,
+        642
+      ],
+      "times_seconds": [
+        21.366667,
+        21.4
+      ]
+    },
+    {
+      "shot": "10",
+      "frames": [
+        742,
+        743
+      ],
+      "times_seconds": [
+        24.733333,
+        24.766667
+      ]
+    },
+    {
+      "shot": "11",
+      "frames": [
+        795,
+        796
+      ],
+      "times_seconds": [
+        26.5,
+        26.533333
+      ]
+    },
+    {
+      "shot": "13",
+      "frames": [
+        952,
+        953
+      ],
+      "times_seconds": [
+        31.733333,
+        31.766667
+      ]
+    },
+    {
+      "shot": "16",
+      "frames": [
+        1200,
+        1201
+      ],
+      "times_seconds": [
+        40.0,
+        40.033333
+      ]
+    },
+    {
+      "shot": "20",
+      "frames": [
+        1545,
+        1546
+      ],
+      "times_seconds": [
+        51.5,
+        51.533333
+      ]
+    },
+    {
+      "shot": "29",
+      "frames": [
+        2401,
+        2402
+      ],
+      "times_seconds": [
+        80.033333,
+        80.066667
+      ]
+    },
+    {
+      "shot": "32",
+      "frames": [
+        2656,
+        2657
+      ],
+      "times_seconds": [
+        88.533333,
+        88.566667
+      ]
+    }
+  ],
+  "impact_frame_times": [
+    21.366667,
+    21.4,
+    24.733333,
+    24.766667,
+    26.5,
+    26.533333,
+    31.733333,
+    31.766667,
+    40.0,
+    40.033333,
+    51.5,
+    51.533333,
+    80.033333,
+    80.066667,
+    88.533333,
+    88.566667
+  ],
+  "hit_stops": [
+    {
+      "shot": "9",
+      "first_frame": 643,
+      "exclusive_end_frame": 647,
+      "start_seconds": 21.433333,
+      "end_seconds": 21.566667,
+      "frame_count": 4
+    },
+    {
+      "shot": "11",
+      "first_frame": 797,
+      "exclusive_end_frame": 801,
+      "start_seconds": 26.566667,
+      "end_seconds": 26.7,
+      "frame_count": 4
+    },
+    {
+      "shot": "16",
+      "first_frame": 1202,
+      "exclusive_end_frame": 1206,
+      "start_seconds": 40.066667,
+      "end_seconds": 40.2,
+      "frame_count": 4
+    }
+  ],
+  "pre_drop_stillness": {
+    "first_frame": 599,
+    "exclusive_end_frame": 617,
+    "start_seconds": 19.966667,
+    "end_seconds": 20.566667,
+    "frame_count": 18
+  },
+  "sound": {
+    "voice": "voice-final.mp3, on its supplied clock",
+    "music": false,
+    "sample_rate": 48000,
+    "channels": 2,
+    "mix_samples_per_channel": 4889760,
+    "chain_boom_seconds": [
+      21.366667,
+      24.733333,
+      26.5
+    ],
+    "sword_clang_seconds": 40.0,
+    "integrated_lufs": -14.8,
+    "true_peak_dbtp": -1.3
+  },
+  "finishing": {
+    "clean.mp4": "Same text-free picture and voice-and-effects mix as notext.mp4.",
+    "sha256_both_editions": "c9fbca010c7502e27993ce59c3adeaf75e29c633ef777103d394a34c145244ae",
+    "bytes_per_edition": 23830081
+  },
+  "quality_review": {
+    "decoded_frames": 3056,
+    "voice_anchors": 30,
+    "maximum_voice_offset_ms": 0.0,
+    "face_envelopes_checked_at_each_frame": true,
+    "caption_band_y": [
+      1200,
+      1450
+    ],
+    "opening_title_interval_seconds": [
+      0,
+      2.5
+    ],
+    "opening_subject_minimum_y": {
+      "1": 428.4,
+      "2": 398.5
+    },
+    "independent_windows_decode_frames": 3056,
+    "independent_luma_samples": 153,
+    "offline_speech_readback": "All six sections matched every scripted word after normalizing punctuation and spoken numerals.",
+    "editorial_checks": [
+      "Screened all 3056 frames at normal speed with the mixed soundtrack, then all 3056 frames muted at phone size. Inspected each shot and each pair of impact frames on the final H.264 print.",
+      "The opening shows the orange boy surrounded by iron. The top of the mountain and then the crown clear the first 2.5 seconds of the house title band.",
+      "The eyes narrow before the shackle opens. Eighteen held frames precede the first falling chain. The foreground paving fractures, the next impact opens a crater and the last drives a dust ring past the airborne market.",
+      "The medium sword shot holds the blade between the fingers. The captain’s reaction preserves the pinch. Three separate run poses lead into the child-shaped vacancy in the dust and the waiting boy at the wagon.",
+      "The wagon clears the clock roof. The chain breaks with the sister’s face in view. Her brother supports her during the lift and the captain’s release. The schoolyard memory returns to her laugh.",
+      "The boy’s shadow grows across the wall. The captain sheds his chains. The last shot holds on the children as more iron falls behind them.",
+      "The mono Foley attacks increase across all three drops in full-range and small-speaker measurements. The sword clang lands at 40.000 seconds. The final AAC readback matches all 337 source words.",
+      "Two independent decoders recovered all 3056 timestamps. Across 153 sampled pictures the mean luma difference after phone-size resampling rounded to 0.00000."
+    ]
+  },
+  "package_differences": []
+}
