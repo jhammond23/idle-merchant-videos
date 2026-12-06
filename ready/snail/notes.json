@@ -1,0 +1,648 @@
+{
+  "title": "MY SNAIL WON THE KNIGHTS' [RACE.]",
+  "length_seconds": 104.37,
+  "rate_fps": 30,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "frame_count": 3132,
+  "summary": "A kid enters a pumpkin-sized shell in the Knights' Race. When a griffin knocks it off a bridge, Pebble hatches again and flies the kid to the finish.",
+  "frame_0": "A golden griffin is bursting from its egg in the vaulted Egg Hall, towering over the child at the lower left.",
+  "source_commit": "96353040b252a9d05093f5c4ddf95d48d4286c6d",
+  "renderer": "Blender Cycles",
+  "audio": "Both exports carry the same locked voice and sound effects.",
+  "package_differences": [],
+  "cut_times": [
+    0.0,
+    1.94,
+    4.41,
+    7.11,
+    8.66,
+    10.75,
+    12.04,
+    13.87,
+    16.27,
+    18.68,
+    21.09,
+    23.04,
+    25.44,
+    28.3,
+    31.61,
+    35.74,
+    38.16,
+    39.28,
+    41.35,
+    43.28,
+    45.62,
+    47.12,
+    49.72,
+    51.99,
+    53.42,
+    56.8,
+    58.18,
+    60.9,
+    62.79,
+    64.21,
+    67.41,
+    68.75,
+    71.7,
+    75.46,
+    77.47,
+    78.79,
+    80.23,
+    83.02,
+    83.97,
+    85.82,
+    88.23,
+    92.3,
+    95.07,
+    98.17,
+    102.27
+  ],
+  "cut_frames": [
+    0,
+    58,
+    132,
+    213,
+    260,
+    323,
+    361,
+    416,
+    488,
+    560,
+    633,
+    691,
+    763,
+    849,
+    948,
+    1072,
+    1145,
+    1178,
+    1241,
+    1298,
+    1369,
+    1414,
+    1492,
+    1560,
+    1603,
+    1704,
+    1745,
+    1827,
+    1884,
+    1926,
+    2022,
+    2063,
+    2151,
+    2264,
+    2324,
+    2364,
+    2407,
+    2491,
+    2519,
+    2575,
+    2647,
+    2769,
+    2852,
+    2945,
+    3068
+  ],
+  "cut_times_units": "Plan cue seconds, including the start of shot 1.",
+  "frame_numbering": "Zero-based at 30 fps. Frame 3131 begins at 104.366667 s and ends at 104.370000 s.",
+  "impact_frames": {
+    "shell_burst": 1884,
+    "wing_unfurl": 1945
+  },
+  "impact_cues": {
+    "shell_burst": {
+      "cue_seconds": 62.79,
+      "frame": 1884,
+      "frame_start_seconds": 62.8
+    },
+    "wing_unfurl": {
+      "cue_seconds": 64.83,
+      "frame": 1945,
+      "frame_start_seconds": 64.833333
+    }
+  },
+  "story_beats": {
+    "griffin_hatch": {
+      "cue_seconds": 0.3,
+      "frame": 9,
+      "frame_start_seconds": 0.3
+    },
+    "lone_shell": {
+      "cue_seconds": 41.35,
+      "frame": 1241,
+      "frame_start_seconds": 41.366667
+    },
+    "wing_contacts_shell": {
+      "cue_seconds": 53.9,
+      "frame": 1617,
+      "frame_start_seconds": 53.9
+    },
+    "stillness_begins": {
+      "cue_seconds": 60.09,
+      "frame": 1803,
+      "frame_start_seconds": 60.1
+    },
+    "stillness_ends": {
+      "cue_seconds": 60.9,
+      "frame": 1827,
+      "frame_start_seconds": 60.9
+    },
+    "all_beasts_bow": {
+      "cue_seconds": 80.23,
+      "frame": 2407,
+      "frame_start_seconds": 80.233333
+    },
+    "bows_settle": {
+      "cue_seconds": 81.98,
+      "frame": 2459,
+      "frame_start_seconds": 81.966667
+    },
+    "crown_tips": {
+      "cue_seconds": 85.82,
+      "frame": 2575,
+      "frame_start_seconds": 85.833333
+    },
+    "crown_clonk": {
+      "cue_seconds": 86.3,
+      "frame": 2589,
+      "frame_start_seconds": 86.3
+    },
+    "turtle_wink": {
+      "cue_seconds": 104.0,
+      "frame": 3120,
+      "frame_start_seconds": 104.0
+    }
+  },
+  "files": {
+    "notext.mp4": {
+      "sha256": "47b23f492cb2c8112b0c039ea61e4dbaab69dbd629f1c40466b82d741531a6d6",
+      "bytes": 24595937,
+      "audio": "Locked narration and stereo sound effects",
+      "captions": false,
+      "music": false
+    },
+    "clean.mp4": {
+      "sha256": "47b23f492cb2c8112b0c039ea61e4dbaab69dbd629f1c40466b82d741531a6d6",
+      "bytes": 24595937,
+      "audio": "Locked narration and stereo sound effects",
+      "captions": false,
+      "music": false
+    }
+  },
+  "shots": [
+    {
+      "number": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 1.94,
+      "start_frame": 0,
+      "last_frame": 57,
+      "location": "The Egg Hall: a vast stone hall of giant glowing eggs on pedestals",
+      "camera": "Low wide, the griffin towering over the kid: big creature + tiny kid in one frame",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 2,
+      "start_seconds": 1.94,
+      "end_seconds": 4.41,
+      "start_frame": 58,
+      "last_frame": 131,
+      "location": "Castle courtyard",
+      "camera": "Long lens down the line, the pops rippling toward camera",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 3,
+      "start_seconds": 4.41,
+      "end_seconds": 7.11,
+      "start_frame": 132,
+      "last_frame": 212,
+      "location": "Hall of Knights",
+      "camera": "Low angle up the statues to the empty pedestal",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 4,
+      "start_seconds": 7.11,
+      "end_seconds": 8.66,
+      "start_frame": 213,
+      "last_frame": 259,
+      "location": "Palace garden",
+      "camera": "Low angle: he is above everyone",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 5,
+      "start_seconds": 8.66,
+      "end_seconds": 10.75,
+      "start_frame": 260,
+      "last_frame": 322,
+      "location": "Market road",
+      "camera": "Side wide for the size comparison",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 6,
+      "start_seconds": 10.75,
+      "end_seconds": 12.04,
+      "start_frame": 323,
+      "last_frame": 360,
+      "location": "Kid's front porch at dawn",
+      "camera": "Top-down: the kid small, the shell smaller",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 7,
+      "start_seconds": 12.04,
+      "end_seconds": 13.87,
+      "start_frame": 361,
+      "last_frame": 415,
+      "location": "Pumpkin patch",
+      "camera": "Ground level, side on",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 8,
+      "start_seconds": 13.87,
+      "end_seconds": 16.27,
+      "start_frame": 416,
+      "last_frame": 487,
+      "location": "Town square",
+      "camera": "Wide, slightly high",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 9,
+      "start_seconds": 16.27,
+      "end_seconds": 18.68,
+      "start_frame": 488,
+      "last_frame": 559,
+      "location": "Town square, other side",
+      "camera": "Over the kid's shoulder at the prince",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 10,
+      "start_seconds": 18.68,
+      "end_seconds": 21.09,
+      "start_frame": 560,
+      "last_frame": 632,
+      "location": "Wizard's tower at dusk, shelves of eggs",
+      "camera": "Low angle up at the wizard: he knows something",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 11,
+      "start_seconds": 21.09,
+      "end_seconds": 23.04,
+      "start_frame": 633,
+      "last_frame": 690,
+      "location": "Wizard's tower, candlelight",
+      "camera": "Close-up on the face (no hands)",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 12,
+      "start_seconds": 23.04,
+      "end_seconds": 25.44,
+      "start_frame": 691,
+      "last_frame": 762,
+      "location": "Kid's bedroom",
+      "camera": "Medium side, eye level with Mira",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 13,
+      "start_seconds": 25.44,
+      "end_seconds": 28.3,
+      "start_frame": 763,
+      "last_frame": 848,
+      "location": "Bedroom window, morning light",
+      "camera": "Low, at shell height: shell in the foreground, Mira behind",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 14,
+      "start_seconds": 28.3,
+      "end_seconds": 31.61,
+      "start_frame": 849,
+      "last_frame": 947,
+      "location": "Back yard",
+      "camera": "Static wide, time-lapse",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 15,
+      "start_seconds": 31.61,
+      "end_seconds": 35.74,
+      "start_frame": 948,
+      "last_frame": 1071,
+      "location": "The house at night",
+      "camera": "Wide exterior, slow push toward the window",
+      "transition_out": "Dissolve"
+    },
+    {
+      "number": 16,
+      "start_seconds": 35.74,
+      "end_seconds": 38.16,
+      "start_frame": 1072,
+      "last_frame": 1144,
+      "location": "Race track and stands",
+      "camera": "High crane down over the crowd to the King",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 17,
+      "start_seconds": 38.16,
+      "end_seconds": 39.28,
+      "start_frame": 1145,
+      "last_frame": 1177,
+      "location": "Herald's platform",
+      "camera": "Low angle up the horn",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 18,
+      "start_seconds": 39.28,
+      "end_seconds": 41.35,
+      "start_frame": 1178,
+      "last_frame": 1240,
+      "location": "Start line",
+      "camera": "Ground level in front: the beasts thunder past and over camera",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 19,
+      "start_seconds": 41.35,
+      "end_seconds": 43.28,
+      "start_frame": 1241,
+      "last_frame": 1297,
+      "location": "Start line, the dust settling",
+      "camera": "Low, ground level, centred: comedy",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 20,
+      "start_seconds": 43.28,
+      "end_seconds": 45.62,
+      "start_frame": 1298,
+      "last_frame": 1368,
+      "location": "Track, first straight",
+      "camera": "Side tracking at knee height",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 21,
+      "start_seconds": 45.62,
+      "end_seconds": 47.12,
+      "start_frame": 1369,
+      "last_frame": 1413,
+      "location": "Stands",
+      "camera": "Long lens across the stands",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 22,
+      "start_seconds": 47.12,
+      "end_seconds": 49.72,
+      "start_frame": 1414,
+      "last_frame": 1491,
+      "location": "Above the course",
+      "camera": "Drone, top-down, tilting up",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 23,
+      "start_seconds": 49.72,
+      "end_seconds": 51.99,
+      "start_frame": 1492,
+      "last_frame": 1559,
+      "location": "On the bridge",
+      "camera": "Low angle up: the griffin looms",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 24,
+      "start_seconds": 51.99,
+      "end_seconds": 53.42,
+      "start_frame": 1560,
+      "last_frame": 1602,
+      "location": "On the bridge",
+      "camera": "Close-up, slight dutch tilt (he's lying)",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 25,
+      "start_seconds": 53.42,
+      "end_seconds": 56.8,
+      "start_frame": 1603,
+      "last_frame": 1703,
+      "location": "Bridge edge",
+      "camera": "Side angle along the bridge, the wing crossing the whole frame",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 26,
+      "start_seconds": 56.8,
+      "end_seconds": 58.18,
+      "start_frame": 1704,
+      "last_frame": 1744,
+      "location": "Stands",
+      "camera": "Low medium on Mira",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 27,
+      "start_seconds": 58.18,
+      "end_seconds": 60.9,
+      "start_frame": 1745,
+      "last_frame": 1826,
+      "location": "Under the bridge",
+      "camera": "Top-down, falling with the shell (the impossible camera)",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 28,
+      "start_seconds": 60.9,
+      "end_seconds": 62.79,
+      "start_frame": 1827,
+      "last_frame": 1883,
+      "location": "Mid-air",
+      "camera": "Medium on the shell (not a hand), the river far below",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 29,
+      "start_seconds": 62.79,
+      "end_seconds": 64.21,
+      "start_frame": 1884,
+      "last_frame": 1925,
+      "location": "Mid-air",
+      "camera": "Medium wide, centred",
+      "transition_out": "White flash"
+    },
+    {
+      "number": 30,
+      "start_seconds": 64.21,
+      "end_seconds": 67.41,
+      "start_frame": 1926,
+      "last_frame": 2021,
+      "location": "Riverbank",
+      "camera": "Extreme wide, low from the riverbank: scale",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 31,
+      "start_seconds": 67.41,
+      "end_seconds": 68.75,
+      "start_frame": 2022,
+      "last_frame": 2062,
+      "location": "In the mist",
+      "camera": "Low close-up on the face",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 32,
+      "start_seconds": 68.75,
+      "end_seconds": 71.7,
+      "start_frame": 2063,
+      "last_frame": 2150,
+      "location": "Above the river",
+      "camera": "Over the kid's shoulder: tiny kid vs dragon",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 33,
+      "start_seconds": 71.7,
+      "end_seconds": 75.46,
+      "start_frame": 2151,
+      "last_frame": 2263,
+      "location": "Bridge",
+      "camera": "Wide, side on",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 34,
+      "start_seconds": 75.46,
+      "end_seconds": 77.47,
+      "start_frame": 2264,
+      "last_frame": 2323,
+      "location": "Bridge to sky",
+      "camera": "Behind the kid on the dragon's shoulder (the riding camera)",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 35,
+      "start_seconds": 77.47,
+      "end_seconds": 78.79,
+      "start_frame": 2324,
+      "last_frame": 2363,
+      "location": "Track straight",
+      "camera": "Low from the track looking up",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 36,
+      "start_seconds": 78.79,
+      "end_seconds": 80.23,
+      "start_frame": 2364,
+      "last_frame": 2406,
+      "location": "In the air",
+      "camera": "Side tracking in the air",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 37,
+      "start_seconds": 80.23,
+      "end_seconds": 83.02,
+      "start_frame": 2407,
+      "last_frame": 2490,
+      "location": "Above the track",
+      "camera": "Top-down drone along the line of bowing beasts",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 38,
+      "start_seconds": 83.02,
+      "end_seconds": 83.97,
+      "start_frame": 2491,
+      "last_frame": 2518,
+      "location": "Track",
+      "camera": "Low medium",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 39,
+      "start_seconds": 83.97,
+      "end_seconds": 85.82,
+      "start_frame": 2519,
+      "last_frame": 2574,
+      "location": "Finish arch",
+      "camera": "Finish-line camera, low, under the arch",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 40,
+      "start_seconds": 85.82,
+      "end_seconds": 88.23,
+      "start_frame": 2575,
+      "last_frame": 2646,
+      "location": "Royal box",
+      "camera": "Medium, eye level: comedy",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 41,
+      "start_seconds": 88.23,
+      "end_seconds": 92.3,
+      "start_frame": 2647,
+      "last_frame": 2768,
+      "location": "Finish line",
+      "camera": "HIGH angle looking down on him (he has lost)",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 42,
+      "start_seconds": 92.3,
+      "end_seconds": 95.07,
+      "start_frame": 2769,
+      "last_frame": 2851,
+      "location": "Finish line",
+      "camera": "Low, eye level with the kid",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 43,
+      "start_seconds": 95.07,
+      "end_seconds": 98.17,
+      "start_frame": 2852,
+      "last_frame": 2944,
+      "location": "Castle steps at golden hour",
+      "camera": "Low wide hero shot",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 44,
+      "start_seconds": 98.17,
+      "end_seconds": 102.27,
+      "start_frame": 2945,
+      "last_frame": 3067,
+      "location": "Castle wall at sunset",
+      "camera": "Wide, frontal, a hero frame",
+      "transition_out": "Hard cut"
+    },
+    {
+      "number": 45,
+      "start_seconds": 102.27,
+      "end_seconds": 104.37,
+      "start_frame": 3068,
+      "last_frame": 3131,
+      "location": "Kid's front yard",
+      "camera": "Medium, eye level with Mira",
+      "transition_out": "End"
+    }
+  ]
+}
