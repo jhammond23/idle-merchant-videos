@@ -28,6 +28,9 @@ def big(a,b,word,glowc,fsz,extra_in=r"\fscx70\fscy70\t(0,140,\fscx106\fscy106)\t
         add(lay,a,b,"Glow",r"{\pos(540,%d)%s%s\fad(40,180)}%s"%(y,ex,extra_in,word))
 for i,c in enumerate(C):
     txt=c['text']; a,b=c['t0'],c['t1']
+    if txt=="AND BURST INTO MIST.":         # the line itself turns to mist and drifts up (as in E5)
+        m0=int((c['words'][-1][1]-a)*1000)+150
+        add(0,a,b+0.4,"Cap",r"{\move(540,%d,540,%d,%d,%d)%s\t(%d,%d,\blur10\alpha&HFF&)}AND BURST INTO MIST."%(Y,Y-90,m0,m0+800,POP,m0,m0+800)); continue
     if txt=="THE WHOLE SKY.":            # SIGNATURE 1: sky-blue glow, rises gently
         for lay,ex in ((1,r"\3c&H00FFD090&\blur14\bord16\fs150"),(2,r"\bord0\fs150")):
             add(lay,a,b+0.2,"Glow",r"{\move(540,%d,540,%d,0,1200)%s\fscx80\fscy80\t(0,220,\fscx100\fscy100)\fad(60,200)}THE WHOLE SKY."%(Y+20,Y-20,ex))
