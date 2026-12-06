@@ -1,0 +1,34 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins ExtraBold,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,3,5,40,40,0,1
+Style: Glow,Poppins ExtraBold,190,&H00FFFFFF,&H00FFFFFF,&H00E8B040,&H00000000,0,0,0,0,100,100,4,0,1,10,0,5,20,20,0,1
+Style: Sfx,Luckiest Guy,150,&H00FFD442,&H00FFFFFF,&H00FFFFFF,&H96000000,0,0,0,0,100,100,0,0,1,10,6,5,20,20,0,1
+Style: Shape,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,2,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.36,0:00:01.39,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THAT NIGHT,
+Dialogue: 0,0:00:01.39,0:00:02.22,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY REFLECTION
+Dialogue: 0,0:00:02.22,0:00:03.72,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IN TOWN WENT HOME.
+Dialogue: 0,0:00:03.90,0:00:04.66,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I CLIMBED ONTO THE
+Dialogue: 0,0:00:04.66,0:00:06.09,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ROOF AND LOOKED UP.
+Dialogue: 0,0:00:06.26,0:00:07.83,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"HEY," I SAID.
+Dialogue: 0,0:00:07.87,0:00:08.75,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"ARE YOU STILL TALLER
+Dialogue: 0,0:00:08.75,0:00:09.85,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THAN EVERYTHING?"
+Dialogue: 0,0:00:10.12,0:00:11.71,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE STARS MOVED.
+Dialogue: 0,0:00:11.71,0:00:12.76,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ALL OF THEM.
+Dialogue: 0,0:00:12.76,0:00:13.40,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}INTO THE SHAPE
+Dialogue: 0,0:00:13.40,0:00:15.09,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}OF A {\c&H005ACDFF&\blur1}CROOKED CROWN{\c&H00FFFFFF&\blur0}.
+Dialogue: 0,0:00:15.32,0:00:16.56,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN A CLOUD CAME DOWN
+Dialogue: 0,0:00:16.56,0:00:17.80,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND SETTLED OVER ME,
+Dialogue: 0,0:00:17.80,0:00:19.02,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LIKE A BLANKET.
+Dialogue: 0,0:00:19.60,0:00:20.75,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}FAR AWAY,
+Dialogue: 0,0:00:20.75,0:00:22.19,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IN THE KING'S CASTLE,
+Dialogue: 0,0:00:22.19,0:00:25.23,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ONE MIRROR {\c&H004A5AFF&\3c&H00101060&\blur1}CRACKED.
