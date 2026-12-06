@@ -1,0 +1,639 @@
+{
+  "title": "I SAVED MY ONE SPELL FOR 7 [YEARS.]",
+  "series": "In This Town",
+  "standalone": true,
+  "summary": "A child keeps his one spell for seven years, stops the mountain snow above his town and shares a spark with every child, including Brick.",
+  "frame_0": "In the snowy square, the orange-coated child stands still with his pocket glowing. A purple dog stands to his left, a cherry-topped pudding cloud floats over Mira to his right, and the other children have their spell-casting arms raised.",
+  "source_branch": "scripts-inbox",
+  "source_commit": "d13c34b06a106f6a216427968ade61038ea4d7d1",
+  "approved_cast_blob": "3e1890360cbbf118e5f0af42c836eb34d1f362a8",
+  "cast": {
+    "hero": "Hero kid / Basic",
+    "wizard": "Wizard / Basic",
+    "queen": "Queen / Royal",
+    "Tommy": "Bacon kid / Basic",
+    "Mira": "Little sister / Basic",
+    "Brick": "Big kid / Basic"
+  },
+  "length_seconds": 104.05,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "rate_fps": 30,
+  "frame_count": 3122,
+  "picture_clock": "All 3,122 video samples have a duration of 1/30 second. The MP4 edit list displays the last sample for 1/60 second so picture and audio end together at 104.05 seconds.",
+  "camera": "33 word-timed Blender shots. The opening changes place on every cut through 15 seconds.",
+  "cut_times_seconds": [
+    0.0,
+    2.533333,
+    3.866667,
+    5.933333,
+    8.366667,
+    10.233333,
+    12.366667,
+    16.166667,
+    18.1,
+    22.666667,
+    26.733333,
+    30.666667,
+    35.233333,
+    37.833333,
+    41.8,
+    47.266667,
+    50.466667,
+    56.833333,
+    58.9,
+    62.4,
+    66.766667,
+    68.366667,
+    72.366667,
+    74.933333,
+    77.5,
+    79.833333,
+    84.133333,
+    88.433333,
+    89.6,
+    92.166667,
+    94.333333,
+    98.333333,
+    102.666667
+  ],
+  "shots": [
+    {
+      "shot": 1,
+      "package_start": 0.0,
+      "first_frame": 0,
+      "start_seconds": 0.0,
+      "end_seconds": 2.533333,
+      "setting": "Snowy town square at golden hour",
+      "camera": "High wide crane-down into the square, landing on the glowing pocket kid",
+      "movement": "Fast crane down"
+    },
+    {
+      "shot": 2,
+      "package_start": 2.53,
+      "first_frame": 76,
+      "start_seconds": 2.533333,
+      "end_seconds": 3.866667,
+      "setting": "Wizard's tower steps",
+      "camera": "Low angle up the steps: the wizard is big and important",
+      "movement": "Push in"
+    },
+    {
+      "shot": 3,
+      "package_start": 3.86,
+      "first_frame": 116,
+      "start_seconds": 3.866667,
+      "end_seconds": 5.933333,
+      "setting": "Kid's bedroom",
+      "camera": "Side, the row of cakes left to right",
+      "movement": "Track sideways"
+    },
+    {
+      "shot": 4,
+      "package_start": 5.92,
+      "first_frame": 178,
+      "start_seconds": 5.933333,
+      "end_seconds": 8.366667,
+      "setting": "Spell Day line in front of the tower",
+      "camera": "Long-lens down the line",
+      "movement": "Slow push"
+    },
+    {
+      "shot": 5,
+      "package_start": 8.37,
+      "first_frame": 251,
+      "start_seconds": 8.366667,
+      "end_seconds": 10.233333,
+      "setting": "Front yard",
+      "camera": "Low, dog's eye level",
+      "movement": "Static"
+    },
+    {
+      "shot": 6,
+      "package_start": 10.24,
+      "first_frame": 307,
+      "start_seconds": 10.233333,
+      "end_seconds": 12.366667,
+      "setting": "Street",
+      "camera": "High angle looking down at the umbrellas",
+      "movement": "Slow tilt"
+    },
+    {
+      "shot": 7,
+      "package_start": 12.36,
+      "first_frame": 371,
+      "start_seconds": 12.366667,
+      "end_seconds": 16.166667,
+      "setting": "Snowy alley at dusk",
+      "camera": "Low side tracking at knee height, the glow in the foreground",
+      "movement": "Track"
+    },
+    {
+      "shot": 8,
+      "package_start": 16.18,
+      "first_frame": 485,
+      "start_seconds": 16.166667,
+      "end_seconds": 18.1,
+      "setting": "Schoolyard",
+      "camera": "Wide, slightly high: the kid small among them",
+      "movement": "Static"
+    },
+    {
+      "shot": 9,
+      "package_start": 18.09,
+      "first_frame": 543,
+      "start_seconds": 18.1,
+      "end_seconds": 22.666667,
+      "setting": "Lunch table",
+      "camera": "Low angle up at Brick (he looks huge)",
+      "movement": "Push in"
+    },
+    {
+      "shot": 10,
+      "package_start": 22.67,
+      "first_frame": 680,
+      "start_seconds": 22.666667,
+      "end_seconds": 26.733333,
+      "setting": "Schoolyard",
+      "camera": "Over the kid's shoulder up at Brick",
+      "movement": "Static"
+    },
+    {
+      "shot": 11,
+      "package_start": 26.73,
+      "first_frame": 802,
+      "start_seconds": 26.733333,
+      "end_seconds": 30.666667,
+      "setting": "Dusty library",
+      "camera": "Top-down onto the book",
+      "movement": "Slow push"
+    },
+    {
+      "shot": 12,
+      "package_start": 30.68,
+      "first_frame": 920,
+      "start_seconds": 30.666667,
+      "end_seconds": 35.233333,
+      "setting": "Snowy hill",
+      "camera": "Low ground-level as it rolls past camera",
+      "movement": "Fast track"
+    },
+    {
+      "shot": 13,
+      "package_start": 35.22,
+      "first_frame": 1057,
+      "start_seconds": 35.233333,
+      "end_seconds": 37.833333,
+      "setting": "Kid's bedroom at night",
+      "camera": "Wide from the door",
+      "movement": "Slow push"
+    },
+    {
+      "shot": 14,
+      "package_start": 37.84,
+      "first_frame": 1135,
+      "start_seconds": 37.833333,
+      "end_seconds": 41.8,
+      "setting": "The mountain",
+      "camera": "Extreme wide from the valley floor",
+      "movement": "Slow push"
+    },
+    {
+      "shot": 15,
+      "package_start": 41.79,
+      "first_frame": 1254,
+      "start_seconds": 41.8,
+      "end_seconds": 47.266667,
+      "setting": "Mountain slope",
+      "camera": "Low angle from the town's edge looking up the slope",
+      "movement": "Shake + push"
+    },
+    {
+      "shot": 16,
+      "package_start": 47.25,
+      "first_frame": 1418,
+      "start_seconds": 47.266667,
+      "end_seconds": 50.466667,
+      "setting": "Town square",
+      "camera": "Low medium, handheld energy",
+      "movement": "Track"
+    },
+    {
+      "shot": 17,
+      "package_start": 50.48,
+      "first_frame": 1514,
+      "start_seconds": 50.466667,
+      "end_seconds": 56.833333,
+      "setting": "Town square",
+      "camera": "High wide, then a whip-pan across the crowd",
+      "movement": "Whip"
+    },
+    {
+      "shot": 18,
+      "package_start": 56.84,
+      "first_frame": 1705,
+      "start_seconds": 56.833333,
+      "end_seconds": 58.9,
+      "setting": "Town square",
+      "camera": "Wide from behind the crowd, the kid in the centre",
+      "movement": "Static"
+    },
+    {
+      "shot": 19,
+      "package_start": 58.9,
+      "first_frame": 1767,
+      "start_seconds": 58.9,
+      "end_seconds": 62.4,
+      "setting": "Town square",
+      "camera": "Low, Brick large in the foreground, the wave behind",
+      "movement": "Static"
+    },
+    {
+      "shot": 20,
+      "package_start": 62.39,
+      "first_frame": 1872,
+      "start_seconds": 62.4,
+      "end_seconds": 66.766667,
+      "setting": "Town edge road",
+      "camera": "From behind the kid: tiny kid vs a wall of snow",
+      "movement": "Slow push"
+    },
+    {
+      "shot": 21,
+      "package_start": 66.76,
+      "first_frame": 2003,
+      "start_seconds": 66.766667,
+      "end_seconds": 68.366667,
+      "setting": "Town edge",
+      "camera": "Low close-up",
+      "movement": "Static"
+    },
+    {
+      "shot": 22,
+      "package_start": 68.38,
+      "first_frame": 2051,
+      "start_seconds": 68.366667,
+      "end_seconds": 72.366667,
+      "setting": "Town edge",
+      "camera": "Extreme wide, low, the kid tiny at the base of the light",
+      "movement": "Fast pull back"
+    },
+    {
+      "shot": 23,
+      "package_start": 72.37,
+      "first_frame": 2171,
+      "start_seconds": 72.366667,
+      "end_seconds": 74.933333,
+      "setting": "Valley",
+      "camera": "Side angle along the wall of light",
+      "movement": "Slow motion"
+    },
+    {
+      "shot": 24,
+      "package_start": 74.94,
+      "first_frame": 2248,
+      "start_seconds": 74.933333,
+      "end_seconds": 77.5,
+      "setting": "Town rooftops",
+      "camera": "High over the rooftops",
+      "movement": "Slow tilt down"
+    },
+    {
+      "shot": 25,
+      "package_start": 77.51,
+      "first_frame": 2325,
+      "start_seconds": 77.5,
+      "end_seconds": 79.833333,
+      "setting": "Square",
+      "camera": "Low, looking up past faces",
+      "movement": "Slow push"
+    },
+    {
+      "shot": 26,
+      "package_start": 79.82,
+      "first_frame": 2395,
+      "start_seconds": 79.833333,
+      "end_seconds": 84.133333,
+      "setting": "Square",
+      "camera": "Overhead top-down onto the crowd",
+      "movement": "Static"
+    },
+    {
+      "shot": 27,
+      "package_start": 84.13,
+      "first_frame": 2524,
+      "start_seconds": 84.133333,
+      "end_seconds": 88.433333,
+      "setting": "Town streets",
+      "camera": "Fast drone glide down a street",
+      "movement": "Fast track"
+    },
+    {
+      "shot": 28,
+      "package_start": 88.42,
+      "first_frame": 2653,
+      "start_seconds": 88.433333,
+      "end_seconds": 89.6,
+      "setting": "Square",
+      "camera": "Medium, eye level on Brick (first time not from below)",
+      "movement": "Static"
+    },
+    {
+      "shot": 29,
+      "package_start": 89.6,
+      "first_frame": 2688,
+      "start_seconds": 89.6,
+      "end_seconds": 92.166667,
+      "setting": "Square",
+      "camera": "Over the kid's shoulder (now Brick is the same height)",
+      "movement": "Static"
+    },
+    {
+      "shot": 30,
+      "package_start": 92.16,
+      "first_frame": 2765,
+      "start_seconds": 92.166667,
+      "end_seconds": 94.333333,
+      "setting": "Square",
+      "camera": "Low medium on the kid",
+      "movement": "Slow push"
+    },
+    {
+      "shot": 31,
+      "package_start": 94.33,
+      "first_frame": 2830,
+      "start_seconds": 94.333333,
+      "end_seconds": 98.333333,
+      "setting": "Snowy alley at dusk (callback to shot 7)",
+      "camera": "Same low side track as shot 7 but the other direction",
+      "movement": "Track"
+    },
+    {
+      "shot": 32,
+      "package_start": 98.34,
+      "first_frame": 2950,
+      "start_seconds": 98.333333,
+      "end_seconds": 102.666667,
+      "setting": "Hill above town",
+      "camera": "Wide symmetrical",
+      "movement": "Static"
+    },
+    {
+      "shot": 33,
+      "package_start": 102.67,
+      "first_frame": 3080,
+      "start_seconds": 102.666667,
+      "end_seconds": 104.05,
+      "setting": "Kid's bedroom window",
+      "camera": "Front medium",
+      "movement": "Slow push"
+    }
+  ],
+  "editions": {
+    "notext.mp4": "Voice and Foley, without captions or music. The schoolyard chalk sign and spellbook lettering are part of the sets.",
+    "clean.mp4": "Same picture, voice and effects with word-timed captions. No music or sponsor ending."
+  },
+  "caption_band_y": [
+    1200,
+    1450
+  ],
+  "title_band_window_seconds": [
+    0,
+    2.5
+  ],
+  "caption_groups": 117,
+  "measured_caption_extents": {
+    "groups": 117,
+    "leftmost_x": 174,
+    "top_y": 1296,
+    "rightmost_x": 909,
+    "bottom_y": 1372
+  },
+  "renderer": "Blender 5.1.2 EEVEE. The captioned edition is composited in Blender’s Video Sequencer.",
+  "kling_used": false,
+  "music_track": false,
+  "voice_blob": "3593b67462e916a91e82cd25961bf0f6f936ba01",
+  "effects": "Recorded town and mountain ambience, cloth, footsteps, impacts, falling pudding, rain and spell effects. Separate Foley and voice stems retained locally.",
+  "sound_cues": 125,
+  "audio_clock": {
+    "sample_rate_hz": 48000,
+    "samples_per_channel": 4994400,
+    "decoded_source_tail_trimmed_samples": 170,
+    "trimmed_tail_peak_linear": 0.00010241921700071543
+  },
+  "rain_recording": {
+    "recordist": "soundrecorder7",
+    "source": "https://freesound.org/people/soundrecorder7/sounds/167034/",
+    "license": "CC0 1.0"
+  },
+  "audio_checks": {
+    "whole": {
+      "integrated_lufs": -14.03,
+      "true_peak_dbtp": -3.86
+    },
+    "last_eight_seconds": {
+      "integrated_lufs": -13.46,
+      "true_peak_dbtp": -4.14
+    },
+    "mono": {
+      "integrated_lufs": -17.04,
+      "true_peak_dbtp": -3.87
+    }
+  },
+  "narration_sync": [
+    {
+      "at": 0.8,
+      "lag_samples_12k": 0,
+      "correlation": 0.99966
+    },
+    {
+      "at": 13.22,
+      "lag_samples_12k": 0,
+      "correlation": 0.99945
+    },
+    {
+      "at": 29.28,
+      "lag_samples_12k": 0,
+      "correlation": 0.9997
+    },
+    {
+      "at": 41.88,
+      "lag_samples_12k": 0,
+      "correlation": 0.99952
+    },
+    {
+      "at": 50.5,
+      "lag_samples_12k": 0,
+      "correlation": 0.99977
+    },
+    {
+      "at": 66.86,
+      "lag_samples_12k": 0,
+      "correlation": 0.99981
+    },
+    {
+      "at": 73.5,
+      "lag_samples_12k": 0,
+      "correlation": 0.99969
+    },
+    {
+      "at": 83,
+      "lag_samples_12k": 0,
+      "correlation": 0.99954
+    },
+    {
+      "at": 91.03,
+      "lag_samples_12k": 0,
+      "correlation": 0.99984
+    },
+    {
+      "at": 102.75,
+      "lag_samples_12k": 0,
+      "correlation": 0.99989
+    }
+  ],
+  "encoded_transcription_comparison": {
+    "recognized_words_match_locked_voice": true,
+    "verbatim_punctuation_match": false,
+    "differences": [
+      [
+        "insert",
+        "",
+        ","
+      ]
+    ],
+    "checked_words": 349
+  },
+  "priority": {
+    "reflection_epilogue_verified_on_main": "2c85eb2da0b27a538b0f04a0c63ea0efc03aacd3",
+    "chains_picture_finished_before_one_spell": true
+  },
+  "snow_clearance_scene_units": {
+    "15.blend": "No people on this set",
+    "16.blend": 15.197,
+    "17.blend": 15.119,
+    "18.blend": 12.603,
+    "19.blend": 15.079,
+    "20.blend": 6.584,
+    "22.blend": 4.135,
+    "23.blend": "No people on this set"
+  },
+  "story_action_checks": {
+    "coal_leaves_pocket": {
+      "at_seconds": 66.21,
+      "remaining_scale_fraction": 0.0126
+    },
+    "shield": {
+      "initial_width": 0.731,
+      "full_width": 43.0
+    },
+    "avalanche_stop": {
+      "at_seconds": 73.48,
+      "objects_checked": 123,
+      "remaining_frames_checked": 43,
+      "maximum_displacement_scene_units": 0
+    },
+    "wide_catches": {
+      "visible_children": 7,
+      "retained_sparks": 7,
+      "largest_landing_error": 0.0
+    },
+    "closing_pocket_pat": {
+      "at_seconds": 103.37,
+      "hand_to_ember_gap_scene_units": 0.0
+    }
+  },
+  "polish": [
+    "Compared two opening lenses, brought the purple dog closer and started the other children mid-gesture. Tested the upper title space through the crane move.",
+    "Reshaped the mountain into two snowy summits. Kept the approaching crest visible through the queen’s entrance, the crowd’s silence and the raised hand.",
+    "Folded the avalanche lip into rolling powder and rebuilt the shield as a spreading sheet of amber. The contact angle shows the lit houses on its sheltered side.",
+    "Brought the sleeper, quilt and hanging coat into the same readable composition. Fitted the speaking expressions to Brick’s face and cleared the foreground shoulder from his spark.",
+    "Matched the gold reservoir across the overhead cut. All seven children finish with visible light on their palms. Corrected the local shadow range and verified the closing wink and pocket pat in the encoded movie.",
+    "Added a gentle rain field recording at the thaw and strengthened the pudding, lunchbox, spell release and pocket-pat sounds under the locked voice.",
+    "Set the movie edit list to end picture and voice together at exactly 104.05 seconds. Replayed both editions with all 3,122 samples at 30 fps and verified the compressed picture and audio payloads against the approved encodes."
+  ],
+  "review_limitations": [
+    "Picture review used real-time playback sampled at phone size, a comparison of every encoded frame to its Blender source, and targeted full-resolution checks. Audio review used transcription, waveform alignment, mono fold-down and loudness measurements. A human listening pass is pending."
+  ],
+  "picture_verification": {
+    "decoded_frames_checked": 3122,
+    "missing_texture_magenta_candidates": 0,
+    "full_resolution_compression_comparison": {
+      "notext.mp4": {
+        "frames": 3122,
+        "source_dimensions": [
+          1080,
+          1920
+        ],
+        "mean_ssim": 0.979925,
+        "minimum_ssim": 0.953413,
+        "minimum_frame": 821,
+        "fifth_percentile": 0.965903
+      },
+      "clean.mp4": {
+        "frames": 3122,
+        "source_dimensions": [
+          1080,
+          1920
+        ],
+        "mean_ssim": 0.980911,
+        "minimum_ssim": 0.955778,
+        "minimum_frame": 821,
+        "fifth_percentile": 0.967407
+      }
+    },
+    "release_native_checks": {
+      "10": {
+        "first_frame": 680,
+        "frames_checked": 122,
+        "differing_channel_samples": 0
+      },
+      "19": {
+        "first_frame": 1767,
+        "frames_checked": 105,
+        "differing_channel_samples": 0
+      },
+      "26": {
+        "first_frame": 2395,
+        "frames_checked": 129,
+        "differing_channel_samples": 0
+      },
+      "29": {
+        "first_frame": 2688,
+        "frames_checked": 77,
+        "differing_channel_samples": 0
+      }
+    }
+  },
+  "package_differences": [],
+  "files": {
+    "notext.mp4": {
+      "file": "notext.mp4",
+      "sha256": "8d362d74df877d3727ad0dd3d702a41385899c06e4b0587142ad23b1159dbffd",
+      "bytes": 24493840,
+      "frames": 3122,
+      "cuts_starting_at_keyframes": 33,
+      "last_pts": 104.03333333333333,
+      "last_duration": 0.016666666666666666,
+      "sample_duration": 0.03333333333333333,
+      "nominal_fps": "30/1",
+      "average_fps": "30/1",
+      "edit_duration": 104.05
+    },
+    "clean.mp4": {
+      "file": "clean.mp4",
+      "sha256": "70bae36b8359e3e7bd9a2dd7de4328cbc19115e9756c7e702dcedfa9def39927",
+      "bytes": 24496219,
+      "frames": 3122,
+      "cuts_starting_at_keyframes": 33,
+      "last_pts": 104.03333333333333,
+      "last_duration": 0.016666666666666666,
+      "sample_duration": 0.03333333333333333,
+      "nominal_fps": "30/1",
+      "average_fps": "30/1",
+      "edit_duration": 104.05
+    }
+  }
+}
