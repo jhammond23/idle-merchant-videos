@@ -1,0 +1,123 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins ExtraBold,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,3,5,40,40,0,1
+Style: Glow,Poppins ExtraBold,190,&H00FFFFFF,&H00FFFFFF,&H00E8B040,&H00000000,0,0,0,0,100,100,4,0,1,10,0,5,20,20,0,1
+Style: Sfx,Luckiest Guy,150,&H00FFD442,&H00FFFFFF,&H00FFFFFF,&H96000000,0,0,0,0,100,100,0,0,1,10,6,5,20,20,0,1
+Style: Shape,Arial,20,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00000000,0,0,0,0,100,100,0,0,1,2,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.14,0:00:04.54,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}KING MAKES YOU WEAR.
+Dialogue: 0,0:00:04.54,0:00:05.98,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE BAKER DRAGS ONE,
+Dialogue: 0,0:00:05.98,0:00:06.99,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND BRAGS.
+Dialogue: 0,0:00:06.99,0:00:08.58,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE CAPTAIN DRAGS TEN.
+Dialogue: 0,0:00:08.58,0:00:09.14,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEY RAN OUT
+Dialogue: 0,0:00:09.14,0:00:10.41,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}OF {\c&H00C8BEB4&\3c&H00000000&}IRON{\c&H00FFFFFF&} FOR ME.
+Dialogue: 0,0:00:10.41,0:00:11.58,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I'M TEN YEARS OLD.
+Dialogue: 0,0:00:11.58,0:00:12.25,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}EVERY YEAR,
+Dialogue: 0,0:00:12.25,0:00:13.29,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I NEEDED MORE.
+Dialogue: 0,0:00:13.29,0:00:13.99,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TODAY,
+Dialogue: 0,0:00:13.99,0:00:14.48,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE CAPTAIN
+Dialogue: 0,0:00:14.48,0:00:15.07,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}CAME TO CHAIN
+Dialogue: 0,0:00:15.07,0:00:16.13,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MY LITTLE SISTER.
+Dialogue: 0,0:00:16.13,0:00:17.14,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SHE'S FIVE.
+Dialogue: 0,0:00:17.14,0:00:18.52,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SHE RUNS EVERYWHERE.
+Dialogue: 0,0:00:18.52,0:00:20.12,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SO I TOOK MINE OFF.
+Dialogue: 0,0:00:20.56,0:00:21.35,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE FIRST CHAIN
+Dialogue: 0,0:00:21.35,0:00:22.28,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HIT THE GROUND AND
+Dialogue: 0,0:00:22.28,0:00:23.73,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H00C8BEB4&\3c&H00000000&}CRACKED{\c&H00FFFFFF&} THE STONE.
+Dialogue: 0,0:00:23.87,0:00:24.46,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE SECOND ONE
+Dialogue: 0,0:00:24.46,0:00:25.68,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LEFT A {\c&H00C8BEB4&\3c&H00000000&}HOLE.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:25.78,0:00:26.29,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WHEN THE LAST
+Dialogue: 0,0:00:26.29,0:00:27.05,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ONE DROPPED,
+Dialogue: 0,0:00:27.05,0:00:27.46,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE WHOLE
+Dialogue: 0,0:00:27.46,0:00:28.94,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SQUARE {\c&H003C96FF&\3c&H00000000&}JUMPED.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:29.19,0:00:30.40,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"PUT THEM BACK ON,"
+Dialogue: 0,0:00:30.40,0:00:31.40,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE CAPTAIN SAID.
+Dialogue: 1,0:00:31.40,0:00:32.73,Glow,,0,0,0,,{\pos(540,1300)\3c&H00FFFFFF&\blur12\bord16\fs170\fscx60\fscy60\t(0,120,\fscx110\fscy110)\t(120,240,\fscx100\fscy100)\t(0,60,\frz-4)\t(60,120,\frz3)\t(120,180,\frz-2)\t(180,240,\frz0)\fad(0,160)}"MAKE ME."
+Dialogue: 2,0:00:31.40,0:00:32.73,Glow,,0,0,0,,{\pos(540,1300)\bord5\3c&H00102040&\fs170\c&H00FFFFFF&\fscx60\fscy60\t(0,120,\fscx110\fscy110)\t(120,240,\fscx100\fscy100)\t(0,60,\frz-4)\t(60,120,\frz3)\t(120,180,\frz-2)\t(180,240,\frz0)\fad(0,160)}"MAKE ME."
+Dialogue: 0,0:00:32.59,0:00:33.54,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE IS THE STRONGEST
+Dialogue: 0,0:00:33.54,0:00:34.47,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MAN ALIVE.
+Dialogue: 0,0:00:34.47,0:00:35.07,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE PUSHED ME
+Dialogue: 0,0:00:35.07,0:00:36.16,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WITH BOTH HANDS.
+Dialogue: 0,0:00:36.16,0:00:36.65,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HIS BOOTS
+Dialogue: 0,0:00:36.65,0:00:37.69,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SLID BACKWARD.
+Dialogue: 0,0:00:37.69,0:00:38.67,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I DIDN'T MOVE.
+Dialogue: 0,0:00:38.67,0:00:39.90,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE SWUNG HIS SWORD.
+Dialogue: 0,0:00:39.90,0:00:40.40,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I CAUGHT IT
+Dialogue: 0,0:00:40.40,0:00:41.76,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WITH {\c&H005ACDFF&\3c&H00103050&\blur1}TWO FINGERS.
+Dialogue: 0,0:00:41.77,0:00:42.43,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}YES,
+Dialogue: 0,0:00:42.43,0:00:43.13,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}IT FELT AS GOOD
+Dialogue: 0,0:00:43.13,0:00:44.00,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AS YOU THINK.
+Dialogue: 0,0:00:44.00,0:00:45.04,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I TOOK ONE STEP,
+Dialogue: 0,0:00:45.04,0:00:45.63,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND THE {\c&H00C8BEB4&\3c&H00000000&}WIND{\c&H00FFFFFF&}
+Dialogue: 0,0:00:45.63,0:00:46.64,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WENT WITH ME.
+Dialogue: 0,0:00:46.64,0:00:47.45,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I WAS AT THE CHAIN
+Dialogue: 0,0:00:47.45,0:00:47.99,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WAGON BEFORE
+Dialogue: 0,0:00:47.99,0:00:49.27,Cap,,0,0,0,,{\move(700,1300,540,1300,0,140)\blur8\t(0,140,\blur0)\fscx130\t(0,140,\fscx100)}THE DUST CAME DOWN.
+Dialogue: 0,0:00:49.27,0:00:49.95,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I THREW IT OVER
+Dialogue: 0,0:00:49.95,0:00:51.05,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE {\c&H003C96FF&\3c&H00000000&}CLOCK TOWER.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:51.05,0:00:52.42,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}NO MORE CHAINS TODAY.
+Dialogue: 0,0:00:52.42,0:00:52.81,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I PULLED
+Dialogue: 0,0:00:52.81,0:00:53.66,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MY SISTER'S CHAIN
+Dialogue: 0,0:00:53.66,0:00:55.08,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}APART LIKE {\c&H00FFFFFF&\3c&H00000000&}STRING.{\c&H00FFFFFF&}
+Dialogue: 0,0:00:55.08,0:00:55.91,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN I DID THE ONE
+Dialogue: 0,0:00:55.91,0:00:56.80,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THING I WAS NEVER
+Dialogue: 0,0:00:56.80,0:00:57.78,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ALLOWED TO DO.
+Dialogue: 0,0:00:57.78,0:00:58.77,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I PICKED HER UP.
+Dialogue: 0,0:00:58.77,0:00:59.37,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE KING ALWAYS
+Dialogue: 0,0:00:59.37,0:01:00.34,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SAID STRONG KIDS
+Dialogue: 0,0:01:00.34,0:01:01.31,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}BREAK THINGS.
+Dialogue: 0,0:01:01.31,0:01:02.22,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I BELIEVED HIM.
+Dialogue: 0,0:01:02.22,0:01:03.18,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SHE DIDN'T BREAK.
+Dialogue: 0,0:01:03.18,0:01:04.13,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SHE {\c&H00B482FF&\3c&H00000000&}LAUGHED.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:04.13,0:01:04.57,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}I LOOKED UP
+Dialogue: 0,0:01:04.57,0:01:05.34,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AT THE KING.
+Dialogue: 0,0:01:05.34,0:01:05.89,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE WEARS NO
+Dialogue: 0,0:01:05.89,0:01:06.87,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}CHAINS AT ALL.
+Dialogue: 0,0:01:06.87,0:01:07.18,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SO WHAT DOES
+Dialogue: 0,0:01:07.18,0:01:08.03,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THAT MAKE HIM?
+Dialogue: 0,0:01:08.03,0:01:08.82,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}"GRAB HIM,"
+Dialogue: 0,0:01:08.82,0:01:09.61,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE {\c&H003C96FF&\3c&H00000000&}SQUEAKED.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:09.61,0:01:10.68,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}NOBODY MOVED.
+Dialogue: 0,0:01:10.68,0:01:11.03,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HERE'S WHAT
+Dialogue: 0,0:01:11.03,0:01:11.99,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE KING MISSED.
+Dialogue: 0,0:01:11.99,0:01:13.72,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}MORE IRON EVERY YEAR.
+Dialogue: 0,0:01:13.72,0:01:14.68,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}NEVER ENOUGH.
+Dialogue: 0,0:01:14.68,0:01:15.58,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WHAT HAPPENS TO A KID
+Dialogue: 0,0:01:15.58,0:01:16.36,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}WHO DRAGS A HILL
+Dialogue: 0,0:01:16.36,0:01:17.72,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}OF {\c&H00C8BEB4&\3c&H00000000&}IRON{\c&H00FFFFFF&} EVERY DAY?
+Dialogue: 0,0:01:17.72,0:01:18.55,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE CHAINS NEVER
+Dialogue: 0,0:01:18.55,0:01:19.90,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HELD MY STRENGTH IN.
+Dialogue: 1,0:01:19.90,0:01:21.12,Glow,,0,0,0,,{\pos(540,1300)\3c&H0030B4FF&\blur12\bord16\fs160\fscx60\fscy60\t(0,120,\fscx110\fscy110)\t(120,240,\fscx100\fscy100)\fad(0,160)}THEY BUILT IT.
+Dialogue: 2,0:01:19.90,0:01:21.12,Glow,,0,0,0,,{\pos(540,1300)\bord5\3c&H00102040&\fs160\c&H00B4F0FF&\fscx60\fscy60\t(0,120,\fscx110\fscy110)\t(120,240,\fscx100\fscy100)\fad(0,160)}THEY BUILT IT.
+Dialogue: 0,0:01:20.82,0:01:21.52,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE KING WAS SO
+Dialogue: 0,0:01:21.52,0:01:22.73,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}SCARED OF STRONG KIDS
+Dialogue: 0,0:01:22.73,0:01:23.80,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THAT HE MADE ONE.
+Dialogue: 0,0:01:23.80,0:01:24.62,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND HE PUT CHAINS
+Dialogue: 0,0:01:24.62,0:01:25.94,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}ON THIS {\c&H003C96FF&\3c&H00000000&}WHOLE TOWN.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:25.94,0:01:26.61,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE CROWD LOOKED
+Dialogue: 0,0:01:26.61,0:01:27.81,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}DOWN AT {\c&H00C8BEB4&\3c&H00000000&}THEIR OWN.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:27.81,0:01:28.79,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEN IRON HIT THE
+Dialogue: 0,0:01:28.79,0:01:29.90,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}GROUND BEHIND ME.
+Dialogue: 0,0:01:29.90,0:01:30.51,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THE CAPTAIN WAS
+Dialogue: 0,0:01:30.51,0:01:31.54,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}TAKING HIS OFF.
+Dialogue: 0,0:01:31.54,0:01:32.63,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}{\c&H00C8BEB4&\3c&H00000000&}TEN CHAINS.{\c&H00FFFFFF&}
+Dialogue: 0,0:01:32.63,0:01:33.80,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THIRTY YEARS.
+Dialogue: 0,0:01:33.80,0:01:34.81,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THREE TIMES LONGER
+Dialogue: 0,0:01:34.81,0:01:36.00,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THAN I'VE BEEN ALIVE.
+Dialogue: 0,0:01:36.00,0:01:36.39,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE WASN'T
+Dialogue: 0,0:01:36.39,0:01:37.27,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}LOOKING AT ME.
+Dialogue: 0,0:01:37.27,0:01:37.78,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HE WAS LOOKING
+Dialogue: 0,0:01:37.78,0:01:38.72,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AT MY SISTER,
+Dialogue: 0,0:01:38.72,0:01:39.31,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}AND I WAS STILL
+Dialogue: 0,0:01:39.31,0:01:40.15,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}HOLDING HER.
+Dialogue: 0,0:01:40.15,0:01:40.91,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)\fs92}HOW MANY CHAINS WOULD
+Dialogue: 0,0:01:40.91,0:01:41.87,Cap,,0,0,0,,{\pos(540,1300)\fscx90\fscy90\t(0,80,\fscx100\fscy100)}THEY PUT ON YOU?
