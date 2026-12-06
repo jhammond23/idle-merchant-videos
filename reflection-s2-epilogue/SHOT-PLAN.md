@@ -1,0 +1,15 @@
+# S2 EPILOGUE SHOT PLAN ("one mirror cracked"; voice 25.23 s)
+Goes at the end of the Season 2 long reel and may also post alone. Warm, quiet closure after the finale, then a chill for Season 3. Same world, same assets as E6 v4. Keep it slow and gentle: the only fast moment is the crack.
+Rules: power shots only; no hand close-ups; mouths already in shape; no two cuts in a row with the same angle; kid-safe (the mirror crack is mysterious, not scary). Keep y 1200-1450 clear for captions.
+
+| # | Start | End | Line | Place | Action | Camera angle + why | Move | Transition |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0.00 | 3.90 | "That night, every reflection in town went home." | Town rooftops at night | Calm night town, warm-lit windows. In several windows a kid and their own normal reflection (no red eyes) say goodnight. Peaceful. | High wide drifting over the rooftops: everything is safe again | Slow drift | Soft dissolve in from black (0.3 s) |
+| 2 | 3.90 | 6.26 | "I climbed onto the roof and looked up." | The SAME roof ridge as E6 shot 1 (callback) | The kid climbs onto the ridge and sits, the tiny crown in his lap. The storm is gone: a clear, deep, starry sky | Low from behind the kid, then tilt up to the stars | Slow tilt up | Hard cut |
+| 3 | 6.26 | 7.82 | "Hey," I said. | Roof | The kid's face lit by moonlight, a small hopeful smile, mouth ALREADY open | Side profile close-up | Static | Hard cut |
+| 4 | 7.82 | 10.12 | "Are you still taller than everything?" | Sky | The vast quiet starry sky; one shooting star crosses | Kid's POV looking straight up, very wide | Very slow push | Hard cut |
+| 5 | 10.12 | 12.71 | "The stars moved. All of them." | Sky over the town | EVERY star starts drifting at once in a slow, huge swirl | Extreme wide from behind the kid (tiny, bottom corner) | Static, the stars move | Hard cut |
+| 6 | 12.71 | 15.32 | "Into the shape of a crooked crown." | Sky | The stars settle into a gigantic glowing CROWN shape, tilted crooked, twinkling gold | Low angle up past the roof edge, the kid tiny in the corner | Slow rise | Hard cut |
+| 7 | 15.32 | 19.60 | "Then a cloud came down and settled over me, like a blanket." | Roof | A small soft cloud drifts down and settles over the kid's shoulders like a blanket. He curls up smiling and his eyes close. Two tiny gold glints in the cloud blink once, softly (it is HIM). Warm gold glow. | Medium side, slow push | Slow push | Slow dissolve (0.4 s): the mood turns |
+| 8 | 19.60 | 22.16 | "Far away, in the king's castle," | The king's castle on a cliff at night | Dark castle silhouette, one high window faintly lit, wind | Wide from below, push in toward the window | Slow push | Hard cut |
+| 9 | 22.16 | 25.23 | "one mirror cracked." (+1.6 s hold) | Dark castle room | A tall ornate mirror in the dark. Exactly on "cracked" (22.91 s) one sharp crack shoots across the glass; a faint RED glow pulses deep inside the crack. Hold on it, then hard cut to black at the end. | Front, slow push toward the mirror (we never see who is in it) | Slow push | Hard cut to black at 25.23 |
