@@ -1,0 +1,1022 @@
+{
+  "title": "MY REFLECTION IS THE WHOLE [SKY.]",
+  "series": "Reflection",
+  "season": 2,
+  "episode": 6,
+  "season_finale": true,
+  "summary": "The kid recognizes his lost giant in the storm. The giant wears the sun as his crown, frees the town in golden rain, and answers the lake from the whole sky.",
+  "frame_0": "The kid stands on the wet roof ridge holding his crooked crown. Unlit storm layers start to take the shape of his giant overhead.",
+  "source_branch": "scripts-inbox",
+  "source_commit": "26e0b94681bb6057bf1db8397a6d7409655bfb62",
+  "voice_blob": "e9cea6c68ff8502aa6b75f6df9b62121f8357153",
+  "length_seconds": 104.25,
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "rate_fps": 30,
+  "frame_count": 3128,
+  "picture_clock": "Zero-based frame starts on a 30 Hz grid. The final frame starts at 104.233333 s and is displayed for 1/60 s.",
+  "editions": {
+    "notext.mp4": "Locked voice and timed sound effects. Story tags appear in shot 23.",
+    "clean.mp4": "Identical picture, voice, effects and in-scene tags, following the Reflection finishing convention."
+  },
+  "finishing": {
+    "by": "Claude",
+    "title_window_seconds": [
+      0,
+      2.5
+    ],
+    "caption_band_y": [
+      1200,
+      1450
+    ],
+    "rarity_shots": [
+      "33",
+      "34",
+      "35",
+      "36"
+    ],
+    "rarity_progression": [
+      "1 IN 10,000,000",
+      "spinning digits",
+      "melting zeros",
+      "1 IN INFINITY"
+    ],
+    "rarity_voice_cues": [
+      {
+        "word": "mine",
+        "start_s": 91.575,
+        "end_s": 91.833
+      },
+      {
+        "word": "used",
+        "start_s": 91.833,
+        "end_s": 92.008
+      },
+      {
+        "word": "to",
+        "start_s": 92.008,
+        "end_s": 92.075
+      },
+      {
+        "word": "say",
+        "start_s": 92.075,
+        "end_s": 92.283
+      },
+      {
+        "word": "one",
+        "start_s": 92.283,
+        "end_s": 92.616
+      },
+      {
+        "word": "in",
+        "start_s": 92.616,
+        "end_s": 92.807
+      },
+      {
+        "word": "ten",
+        "start_s": 92.807,
+        "end_s": 93.124
+      },
+      {
+        "word": "million",
+        "start_s": 93.124,
+        "end_s": 93.582
+      },
+      {
+        "word": "the",
+        "start_s": 93.81,
+        "end_s": 93.877
+      },
+      {
+        "word": "numbers",
+        "start_s": 93.877,
+        "end_s": 94.202
+      },
+      {
+        "word": "started",
+        "start_s": 94.202,
+        "end_s": 94.476
+      },
+      {
+        "word": "spinning",
+        "start_s": 94.476,
+        "end_s": 94.893
+      },
+      {
+        "word": "like",
+        "start_s": 94.893,
+        "end_s": 95.034
+      },
+      {
+        "word": "a",
+        "start_s": 95.034,
+        "end_s": 95.076
+      },
+      {
+        "word": "slot",
+        "start_s": 95.076,
+        "end_s": 95.409
+      },
+      {
+        "word": "machine",
+        "start_s": 95.409,
+        "end_s": 95.825
+      },
+      {
+        "word": "every",
+        "start_s": 96.028,
+        "end_s": 96.336
+      },
+      {
+        "word": "zero",
+        "start_s": 96.336,
+        "end_s": 96.702
+      },
+      {
+        "word": "melted",
+        "start_s": 96.702,
+        "end_s": 97.094
+      },
+      {
+        "word": "into",
+        "start_s": 97.094,
+        "end_s": 97.252
+      },
+      {
+        "word": "the",
+        "start_s": 97.252,
+        "end_s": 97.327
+      },
+      {
+        "word": "next",
+        "start_s": 97.327,
+        "end_s": 97.576
+      },
+      {
+        "word": "one",
+        "start_s": 97.576,
+        "end_s": 97.851
+      },
+      {
+        "word": "one",
+        "start_s": 98.131,
+        "end_s": 98.439
+      },
+      {
+        "word": "in",
+        "start_s": 98.439,
+        "end_s": 98.623
+      },
+      {
+        "word": "infinity",
+        "start_s": 98.623,
+        "end_s": 99.339
+      }
+    ],
+    "rarity_tested_text_center_xy": [
+      540,
+      960
+    ],
+    "infinity_placement": "The open center of the lake is between the clock on the left and the rising rainbow on the right.",
+    "final_camera_settles_seconds": 104.033333,
+    "end_card": "Add over the held final pull-back through 104.25 s.",
+    "music": "Add in finishing.",
+    "jackpot_pillar_width_at_infinity": 0.3371,
+    "jackpot_pillar_width_measurement": "Fraction of the picture at 62% of image height from the bottom, on frame 16 of shot 36.",
+    "rarity_proof": "Checked temporary outlined lettering centered at (540, 960) at four points in each of shots 33–36. The approved clock move continues through shot 34."
+  },
+  "render": "Native Blender Cycles on the approved animated sets. The storm uses OpenVDB density sculpted from the returning giant and photographed from below. Advected outer cloud decks move around a fixed brow, jaw and solar apertures. Volumetric rain shafts connect the eyes to real light on the town. The sunrise print was applied in finishing.",
+  "e5_v2_on_main_before_render": {
+    "path": "ready/reflection-s2e5-v2/notext.mp4",
+    "main_commit": "3589aaa1315135a923d451cc32642b9f0e45d9b8",
+    "video_blob": "3a1081038f9b966a1f7e1c29f9aa7c370df06344",
+    "size": 24901894,
+    "verified_utc": "2026-12-05T14:54:22.205988+00:00"
+  },
+  "cut_times_seconds": [
+    0.0,
+    1.566667,
+    3.5,
+    5.533333,
+    7.466667,
+    9.866667,
+    14.033333,
+    16.733333,
+    22.666667,
+    25.3,
+    26.166667,
+    28.9,
+    31.4,
+    36.566667,
+    38.866667,
+    41.466667,
+    42.9,
+    45.9,
+    50.266667,
+    52.966667,
+    55.433333,
+    57.1,
+    59.9,
+    62.866667,
+    66.2,
+    68.566667,
+    70.5,
+    72.033333,
+    73.3,
+    74.466667,
+    78.366667,
+    84.266667,
+    86.666667,
+    88.366667,
+    91.566667,
+    93.8,
+    96.033333,
+    98.133333,
+    100.166667,
+    102.533333
+  ],
+  "shots": [
+    {
+      "id": "1",
+      "planned_in_s": 0.0,
+      "planned_out_s": 1.55,
+      "in_s": 0.0,
+      "out_s": 1.566667,
+      "first_frame": 0,
+      "last_frame": 46,
+      "line": "\"In this town, your reflection\"",
+      "place": "Rooftop ridge of a house at dawn, storm clouds",
+      "camera": "From behind the tiny kid on the roof ridge, tilt sharply up into the unlit storm.",
+      "action": "The storm begins to gather into the giant’s blocky shape above the kid and his crooked crown. Both eye sockets remain dark."
+    },
+    {
+      "id": "2",
+      "planned_in_s": 1.55,
+      "planned_out_s": 3.5,
+      "in_s": 1.566667,
+      "out_s": 3.5,
+      "first_frame": 47,
+      "last_frame": 104,
+      "line": "\"climbs out of the lake to protect you.\"",
+      "place": "Main street at dawn, rain",
+      "camera": "Ground-level tracking alongside them, fast",
+      "action": "A town kid walks to school; his water-glass reflection walks beside him like a bodyguard, BUT its eyes still glow red (the king still controls them). It turns its head to camera"
+    },
+    {
+      "id": "3",
+      "planned_in_s": 3.5,
+      "planned_out_s": 5.52,
+      "in_s": 3.5,
+      "out_s": 5.533333,
+      "first_frame": 105,
+      "last_frame": 165,
+      "line": "\"Mine is the whole sky.\"",
+      "place": "The low approach to the town and its clock tower",
+      "camera": "Low across the approach to town. Rooftops and their clock are dwarfed by the angled weather brow.",
+      "action": "Two house-sized gold eyes ignite beneath the weather brow. Their separate volumes of light fan through the rain and illuminate the town."
+    },
+    {
+      "id": "4",
+      "planned_in_s": 5.52,
+      "planned_out_s": 7.48,
+      "in_s": 5.533333,
+      "out_s": 7.466667,
+      "first_frame": 166,
+      "last_frame": 223,
+      "line": "\"Last episode, my reflection took a hit\"",
+      "place": "Square at night (ONE quick recap picture, new render, not E5 footage)",
+      "camera": "Low side angle, slow motion",
+      "action": "The king's reflection's fist comes down; our giant stands in front of the kid; white flash (contact never shown)"
+    },
+    {
+      "id": "5",
+      "planned_in_s": 7.48,
+      "planned_out_s": 9.88,
+      "in_s": 7.466667,
+      "out_s": 9.866667,
+      "first_frame": 224,
+      "last_frame": 295,
+      "line": "\"that was meant for me, and burst into mist.\"",
+      "place": "Same night, the sky over the clock tower",
+      "camera": "Worm's-eye up the clock tower",
+      "action": "Glittering mist rises past the clock face into the clouds"
+    },
+    {
+      "id": "6",
+      "planned_in_s": 9.88,
+      "planned_out_s": 14.04,
+      "in_s": 9.866667,
+      "out_s": 14.033333,
+      "first_frame": 296,
+      "last_frame": 420,
+      "line": "\"All I had left was his crown. Tiny. Gold. Still crooked.\"",
+      "place": "Doorstep of a house, rain",
+      "camera": "Low side medium, the crown sharp in the foreground",
+      "action": "The kid sits on a stone doorstep; the tiny crooked crown glints on his knee. NO hand close-up"
+    },
+    {
+      "id": "7",
+      "planned_in_s": 14.04,
+      "planned_out_s": 16.73,
+      "in_s": 14.033333,
+      "out_s": 16.733333,
+      "first_frame": 421,
+      "last_frame": 501,
+      "line": "\"The rain kept falling, warm, like a hug.\"",
+      "place": "Little side street",
+      "camera": "High angle looking down on him, slow crane down: he is held by the rain",
+      "action": "The kid stands and tilts his face up into the rain; the drops are golden and warm-lit, steam curls off his shoulders"
+    },
+    {
+      "id": "8",
+      "planned_in_s": 16.73,
+      "planned_out_s": 22.65,
+      "in_s": 16.733333,
+      "out_s": 22.666667,
+      "first_frame": 502,
+      "last_frame": 679,
+      "line": "\"I looked into the puddle again. This time, something looked back. / Not my face. The whole sky.\"",
+      "place": "The puddle from E5",
+      "camera": "From the curb, follow the kneeling kid’s gaze to a low-angle image of the giant reflected across the puddle.",
+      "action": "The camera follows the kid’s gaze into the puddle. Disturbed water reflects the same storm brow and gold eyes."
+    },
+    {
+      "id": "9",
+      "planned_in_s": 22.65,
+      "planned_out_s": 25.3,
+      "in_s": 22.666667,
+      "out_s": 25.3,
+      "first_frame": 680,
+      "last_frame": 758,
+      "line": "\"I raised my hand. The clouds raised theirs.\"",
+      "place": "Market street below the answering cloud hand",
+      "camera": "Low behind the waving kid, with the answering hand and the immense head in the same view.",
+      "action": "Behind the kid’s goodbye, the cloud hand rises from a continuous bank of weather attached to the immense figure."
+    },
+    {
+      "id": "10a",
+      "planned_in_s": 25.3,
+      "planned_out_s": 26.18,
+      "in_s": 25.3,
+      "out_s": 26.166667,
+      "first_frame": 759,
+      "last_frame": 784,
+      "line": "\"It was him.\"",
+      "place": "Same street",
+      "camera": "Top-down from the sky onto his upturned face (the sky's POV), close",
+      "action": "The kid's face: rain and tears, a huge smile already on (no morph)"
+    },
+    {
+      "id": "10b",
+      "planned_in_s": 26.18,
+      "planned_out_s": 28.89,
+      "in_s": 26.166667,
+      "out_s": 28.9,
+      "first_frame": 785,
+      "last_frame": 866,
+      "line": "\"He wasn't gone. He was everywhere.\"",
+      "place": "The field at the edge of town",
+      "camera": "Wide oblique view from the field. The crooked cloud crown clears the tiny skyline.",
+      "action": "The rooflines and little clock sit beneath the storm head, crooked cloud crown and recurrent gold shafts."
+    },
+    {
+      "id": "11",
+      "planned_in_s": 28.89,
+      "planned_out_s": 31.41,
+      "in_s": 28.9,
+      "out_s": 31.4,
+      "first_frame": 867,
+      "last_frame": 941,
+      "line": "\"Okay,\" said Tianna. \"That's new.\"",
+      "place": "Market corner",
+      "camera": "Level medium two-shot, static (comedy needs stillness)",
+      "action": "Tianna beside the kid, shield up, staring at the sky, deadpan; mouth already open"
+    },
+    {
+      "id": "12",
+      "planned_in_s": 31.41,
+      "planned_out_s": 36.55,
+      "in_s": 31.4,
+      "out_s": 36.566667,
+      "first_frame": 942,
+      "last_frame": 1096,
+      "line": "\"Then the king's reflection stomped into the square, with every red-eyed reflection in town behind it.\"",
+      "place": "Town square",
+      "camera": "Worm's-eye -> high crane reveal",
+      "action": "ONE move: worm's-eye as the huge black-and-red foot stomps into a puddle (splash at camera), then crane UP to reveal the king's reflection with hundreds of red-eyed reflections filling the square behind it, the king beside it"
+    },
+    {
+      "id": "13",
+      "planned_in_s": 36.55,
+      "planned_out_s": 38.86,
+      "in_s": 36.566667,
+      "out_s": 38.866667,
+      "first_frame": 1097,
+      "last_frame": 1165,
+      "line": "\"Your reflection is gone,\" it said.",
+      "place": "Square",
+      "camera": "Low extreme close-up (villain power)",
+      "action": "The king's reflection leans down into camera, red eyes blazing, mouth ALREADY open"
+    },
+    {
+      "id": "14",
+      "planned_in_s": 38.86,
+      "planned_out_s": 41.48,
+      "in_s": 38.866667,
+      "out_s": 41.466667,
+      "first_frame": 1166,
+      "last_frame": 1243,
+      "line": "\"He's not gone,\" I said. \"He just got bigger.\"",
+      "place": "Square",
+      "camera": "Very low wide-ish, full body (small kid shot from low = brave): different framing from 13",
+      "action": "The tiny kid in the rain, chin up, mouth ALREADY open, the army towering behind him"
+    },
+    {
+      "id": "15",
+      "planned_in_s": 41.48,
+      "planned_out_s": 42.89,
+      "in_s": 41.466667,
+      "out_s": 42.9,
+      "first_frame": 1244,
+      "last_frame": 1286,
+      "line": "\"I held up the crown.\"",
+      "place": "Square",
+      "camera": "From behind the kid, wide, low",
+      "action": "The kid lifts the tiny crown high over his head; it catches the light. WIDE silhouette, no hand close-up"
+    },
+    {
+      "id": "16",
+      "planned_in_s": 42.89,
+      "planned_out_s": 45.9,
+      "in_s": 42.9,
+      "out_s": 45.9,
+      "first_frame": 1287,
+      "last_frame": 1376,
+      "line": "\"The sky reached down, like a hand made of clouds.\"",
+      "place": "Market street between the eaves",
+      "camera": "Up between the eaves from behind the child. The cloud hand descends through the light.",
+      "action": "From below the eaves, the child offers his crown. The hand reaches down out of a bank running into the sky giant."
+    },
+    {
+      "id": "17",
+      "planned_in_s": 45.9,
+      "planned_out_s": 50.27,
+      "in_s": 45.9,
+      "out_s": 50.266667,
+      "first_frame": 1377,
+      "last_frame": 1507,
+      "line": "\"It took the crown, and the crown grew and grew, until it was as big as the sun.\"",
+      "place": "Over the market and clock tower",
+      "camera": "Rise with the lifted crown, holding the clock, the roofs and the low-angle storm in perspective.",
+      "action": "A low-angle view of the weather giant hangs above the palm as the little crown grows into the sun."
+    },
+    {
+      "id": "18",
+      "planned_in_s": 50.27,
+      "planned_out_s": 52.96,
+      "in_s": 50.266667,
+      "out_s": 52.966667,
+      "first_frame": 1508,
+      "last_frame": 1588,
+      "line": "\"Then the sky put it on, right where the sun goes.\"",
+      "place": "Hills outside town at sunrise",
+      "camera": "Low across the fields as the glowing metal comes down onto the weather giant.",
+      "action": "The glowing sun-crown drops and settles into the cloud hair. Warm light travels across town."
+    },
+    {
+      "id": "19",
+      "planned_in_s": 52.96,
+      "planned_out_s": 55.44,
+      "in_s": 52.966667,
+      "out_s": 55.433333,
+      "first_frame": 1589,
+      "last_frame": 1662,
+      "line": "\"It was crooked, of course. So the wind fixed it.\"",
+      "place": "The belfry beneath the changing crown",
+      "camera": "Look up past the little belfry into the crown from the opposite side as the wind straightens it.",
+      "action": "Wind tips the crooked crown upright above the belfry. The cloud brow and jaw stay still."
+    },
+    {
+      "id": "20",
+      "planned_in_s": 55.44,
+      "planned_out_s": 57.11,
+      "in_s": 55.433333,
+      "out_s": 57.1,
+      "first_frame": 1663,
+      "last_frame": 1712,
+      "line": "\"Then the rain came down harder.\"",
+      "place": "Square from above",
+      "camera": "Overhead, top-down",
+      "action": "Heavy golden rain pours over the red-eyed army"
+    },
+    {
+      "id": "21a",
+      "planned_in_s": 57.11,
+      "planned_out_s": 59.9,
+      "in_s": 57.1,
+      "out_s": 59.9,
+      "first_frame": 1713,
+      "last_frame": 1796,
+      "line": "\"Every drop that hit a red-eyed reflection washed the red right\"",
+      "place": "Stone bridge",
+      "camera": "Extreme close-up on the face (faces only)",
+      "action": "One red-eyed reflection's face: drops hit, and the red RUNS off like chalk in the rain, leaving its normal eyes"
+    },
+    {
+      "id": "21b",
+      "planned_in_s": 59.9,
+      "planned_out_s": 62.87,
+      "in_s": 59.9,
+      "out_s": 62.866667,
+      "first_frame": 1797,
+      "last_frame": 1885,
+      "line": "\"out of its eyes, like rain on a chalk drawing.\"",
+      "place": "Long harbor road",
+      "camera": "Long-lens street perspective",
+      "action": "A wave of red eyes switching off down the whole street toward camera"
+    },
+    {
+      "id": "22",
+      "planned_in_s": 62.87,
+      "planned_out_s": 66.19,
+      "in_s": 62.866667,
+      "out_s": 66.2,
+      "first_frame": 1886,
+      "last_frame": 1985,
+      "line": "\"One by one, they turned around and walked back to their kids.\"",
+      "place": "Market street",
+      "camera": "Crowd level, tracking backward",
+      "action": "Reflections walk back to their kids; kids hug them; a dog greets its reflection"
+    },
+    {
+      "id": "23",
+      "planned_in_s": 66.19,
+      "planned_out_s": 68.58,
+      "in_s": 66.2,
+      "out_s": 68.566667,
+      "first_frame": 1986,
+      "last_frame": 2056,
+      "line": "\"The fourteen from the bubbles stood up and cheered.\"",
+      "place": "Hay carts by the fountain",
+      "camera": "Wide medium, slightly low",
+      "action": "The 14 freed fan reflections jump up cheering; each has its @name tag from NAMES.txt, shown ONCE, fast (tags above y 1150, never on the caption line)"
+    },
+    {
+      "id": "24",
+      "planned_in_s": 68.58,
+      "planned_out_s": 70.5,
+      "in_s": 68.566667,
+      "out_s": 70.5,
+      "first_frame": 2057,
+      "last_frame": 2114,
+      "line": "\"Now it was just the king's reflection.\"",
+      "place": "Bakery street, empty",
+      "camera": "Long lens down the street, high: alone",
+      "action": "The king's reflection stands alone in the empty street; leaves blow past"
+    },
+    {
+      "id": "25",
+      "planned_in_s": 70.5,
+      "planned_out_s": 72.03,
+      "in_s": 70.5,
+      "out_s": 72.033333,
+      "first_frame": 2115,
+      "last_frame": 2160,
+      "line": "\"It looked up. Way up.\"",
+      "place": "Bakery street",
+      "camera": "Over its shoulder, tilting up and up until the sky fills the frame",
+      "action": "It tilts its head up"
+    },
+    {
+      "id": "26",
+      "planned_in_s": 72.03,
+      "planned_out_s": 73.3,
+      "in_s": 72.033333,
+      "out_s": 73.3,
+      "first_frame": 2161,
+      "last_frame": 2198,
+      "line": "\"The sky looked back.\"",
+      "place": "The wet square beneath the storm",
+      "camera": "Street-level push beneath the villain. The eyes and the converging shafts are in the sky above him.",
+      "action": "In the actual sky above the villain, the giant’s gold eyes pin him between converging columns of light on the wet square. The pools of light tighten on “back.”"
+    },
+    {
+      "id": "27",
+      "planned_in_s": 73.3,
+      "planned_out_s": 74.47,
+      "in_s": 73.3,
+      "out_s": 74.466667,
+      "first_frame": 2199,
+      "last_frame": 2233,
+      "line": "\"It ran.\"",
+      "place": "Road to the town gate",
+      "camera": "Low side tracking, fast",
+      "action": "It runs away comically fast, arms flailing"
+    },
+    {
+      "id": "28",
+      "planned_in_s": 74.47,
+      "planned_out_s": 78.37,
+      "in_s": 74.466667,
+      "out_s": 78.366667,
+      "first_frame": 2234,
+      "last_frame": 2350,
+      "line": "\"The clouds grabbed it and wrung it out like a wet towel, until it was just a puddle.\"",
+      "place": "Town gate",
+      "camera": "Wide, level, symmetrical through the gate",
+      "action": "Two cloud hands grab it and twist; water pours out of it and it shrinks into a puddle. Cartoony and kid-safe"
+    },
+    {
+      "id": "29",
+      "planned_in_s": 78.37,
+      "planned_out_s": 84.26,
+      "in_s": 78.366667,
+      "out_s": 84.266667,
+      "first_frame": 2351,
+      "last_frame": 2527,
+      "line": "\"The king looked down into that puddle. / All he saw was himself. Small, and wet, and in big trouble.\"",
+      "place": "Town gate puddle",
+      "camera": "Ground level -> top-down -> rise to high",
+      "action": "ONE move: ground level across the puddle as the king leans in; tip to top-down: only the king's own soggy reflection, crown askew; then rise high: the kid, Tianna, kids and reflections in a circle around him, arms crossed"
+    },
+    {
+      "id": "30",
+      "planned_in_s": 84.26,
+      "planned_out_s": 86.65,
+      "in_s": 84.266667,
+      "out_s": 86.666667,
+      "first_frame": 2528,
+      "last_frame": 2599,
+      "line": "Tianna patted my shoulder. \"Show-off.\"",
+      "place": "Gate road",
+      "camera": "Side two-shot, waist-up (not a hand close-up)",
+      "action": "Tianna pats the kid's shoulder; the kid grins; mouths already in shape"
+    },
+    {
+      "id": "31",
+      "planned_in_s": 86.65,
+      "planned_out_s": 88.35,
+      "in_s": 86.666667,
+      "out_s": 88.366667,
+      "first_frame": 2600,
+      "last_frame": 2650,
+      "line": "\"Then the lake started to glow.\"",
+      "place": "Town square",
+      "camera": "Low wide, faces lit from the side",
+      "action": "Rainbow light washes over the townsfolk's faces and windows; everyone turns toward the lake",
+      "v2_color": "Golden sunrise, teal shadows and water, enriched spectral light."
+    },
+    {
+      "id": "32",
+      "planned_in_s": 88.35,
+      "planned_out_s": 91.58,
+      "in_s": 88.366667,
+      "out_s": 91.566667,
+      "first_frame": 2651,
+      "last_frame": 2746,
+      "line": "\"In this town, the lake tells you how rare your reflection is.\"",
+      "place": "Lake shore",
+      "camera": "Low wide from just above the water surface",
+      "action": "The kid walks down to the shore, the whole town behind him",
+      "v2_color": "Golden sunrise, teal shadows and water, enriched spectral light."
+    },
+    {
+      "id": "33",
+      "planned_in_s": 91.58,
+      "planned_out_s": 93.81,
+      "in_s": 91.566667,
+      "out_s": 93.8,
+      "first_frame": 2747,
+      "last_frame": 2813,
+      "line": "\"Mine used to say one in ten million.\"",
+      "place": "Over the lake",
+      "camera": "Top-down over the lake",
+      "action": "The lake surface glows; keep the CENTRE CLEAR and bright: Claude adds \"1 IN 10,000,000\" in finishing",
+      "v2_color": "Golden sunrise, teal shadows and water, enriched spectral light."
+    },
+    {
+      "id": "34",
+      "planned_in_s": 93.81,
+      "planned_out_s": 96.03,
+      "in_s": 93.8,
+      "out_s": 96.033333,
+      "first_frame": 2814,
+      "last_frame": 2880,
+      "line": "\"The numbers started spinning, like a slot machine.\"",
+      "place": "Clock tower and rooftops",
+      "camera": "Orbit around the clock tower top",
+      "action": "The lake's spinning glow flickers across the clock face and every window in town like a slot machine's lights",
+      "v2_color": "Golden sunrise, teal shadows and water, enriched spectral light."
+    },
+    {
+      "id": "35",
+      "planned_in_s": 96.03,
+      "planned_out_s": 98.13,
+      "in_s": 96.033333,
+      "out_s": 98.133333,
+      "first_frame": 2881,
+      "last_frame": 2943,
+      "line": "\"Every zero melted into the next one.\"",
+      "place": "Lake centre",
+      "camera": "Push-in to the lake centre from a low angle",
+      "action": "The glow pulses brighter and brighter in rainbow rings; keep the centre clear",
+      "v2_color": "Golden sunrise, teal shadows and water, enriched spectral light."
+    },
+    {
+      "id": "36",
+      "planned_in_s": 98.13,
+      "planned_out_s": 100.17,
+      "in_s": 98.133333,
+      "out_s": 100.166667,
+      "first_frame": 2944,
+      "last_frame": 3004,
+      "line": "\"One in infinity.\"",
+      "place": "The near bank of the lake, facing the clock and far-shore houses",
+      "camera": "Low from the near bank, across the lake to the giant above the small clock and far-shore houses. The rainbow shaft stays at frame right.",
+      "action": "A broad rainbow pillar erupts at the right shore on “one in infinity.” A wavefront runs across the water and the colored light reaches town. The middle is open for finishing.",
+      "v2_color": "Golden sunrise, teal shadows and water, enriched spectral light."
+    },
+    {
+      "id": "37",
+      "planned_in_s": 100.17,
+      "planned_out_s": 102.54,
+      "in_s": 100.166667,
+      "out_s": 102.533333,
+      "first_frame": 3005,
+      "last_frame": 3075,
+      "line": "\"My reflection used to be taller than the clock tower.\"",
+      "place": "Clock tower",
+      "camera": "Crane up the face of the clock and ease back into the sky giant. The clock roof stays visible at the end.",
+      "action": "The camera cranes up the clock tower to the enormous brow, two glowing eyes and sun-crown. The tower tip remains in the foreground.",
+      "v2_color": "Golden sunrise, teal shadows and water, enriched spectral light."
+    },
+    {
+      "id": "38",
+      "planned_in_s": 102.54,
+      "planned_out_s": 104.25,
+      "in_s": 102.533333,
+      "out_s": 104.25,
+      "first_frame": 3076,
+      "last_frame": 3127,
+      "line": "\"Now he's taller than everything.\"",
+      "place": "The lakefront and roofs beneath the crowned sky",
+      "camera": "Pull away behind the kid and low over the settlement to the crowned sky.",
+      "action": "The camera pulls back past the kid and rooftops as one sun-eye briefly goes dark and then returns. The final view holds.",
+      "v2_color": "Golden sunrise, teal shadows and water, enriched spectral light."
+    }
+  ],
+  "fan_tags": [
+    {
+      "handle": "@lebronnnnnnnn23",
+      "first_frame": 1986,
+      "last_frame": 2020,
+      "lowest_text_pixel": 231.3
+    },
+    {
+      "handle": "@itzzzzz._kowshik",
+      "first_frame": 1986,
+      "last_frame": 2020,
+      "lowest_text_pixel": 231.4
+    },
+    {
+      "handle": "@thaneeshv_1212",
+      "first_frame": 1986,
+      "last_frame": 2020,
+      "lowest_text_pixel": 231.4
+    },
+    {
+      "handle": "@flf2009",
+      "first_frame": 1986,
+      "last_frame": 2020,
+      "lowest_text_pixel": 483.4
+    },
+    {
+      "handle": "@phaxzo",
+      "first_frame": 1986,
+      "last_frame": 2020,
+      "lowest_text_pixel": 485.0
+    },
+    {
+      "handle": "@ma_riosk",
+      "first_frame": 1986,
+      "last_frame": 2020,
+      "lowest_text_pixel": 483.9
+    },
+    {
+      "handle": "@t4deas_tur_",
+      "first_frame": 1986,
+      "last_frame": 2020,
+      "lowest_text_pixel": 483.4
+    },
+    {
+      "handle": "@mannith_98",
+      "first_frame": 2021,
+      "last_frame": 2056,
+      "lowest_text_pixel": 1008.5
+    },
+    {
+      "handle": "@plaatjies.joel",
+      "first_frame": 2021,
+      "last_frame": 2056,
+      "lowest_text_pixel": 1009.4
+    },
+    {
+      "handle": "@its._akshat._._",
+      "first_frame": 2021,
+      "last_frame": 2056,
+      "lowest_text_pixel": 722.9
+    },
+    {
+      "handle": "@shrihan20148",
+      "first_frame": 2021,
+      "last_frame": 2056,
+      "lowest_text_pixel": 1008.5
+    },
+    {
+      "handle": "@kamerikukutaki2.1",
+      "first_frame": 2021,
+      "last_frame": 2056,
+      "lowest_text_pixel": 722.9
+    },
+    {
+      "handle": "@ralphdumpppppp",
+      "first_frame": 2021,
+      "last_frame": 2056,
+      "lowest_text_pixel": 724.0
+    },
+    {
+      "handle": "@chai.nz831",
+      "first_frame": 2021,
+      "last_frame": 2056,
+      "lowest_text_pixel": 1008.5
+    }
+  ],
+  "mp4_git_blob": "7edb5864516bba8c655ed30e19de5ca9a8a2bd93",
+  "bytes_per_mp4": 24985117,
+  "audio": {
+    "integrated_lufs": -13.98,
+    "true_peak_dbtp": -2.84,
+    "rate_hz": 48000,
+    "voice_time_change": 1.0,
+    "mix_samples": 5004000,
+    "loudness_range_lu": 3.3,
+    "source": "Byte-for-byte copy of every published v1 AAC sample with its original timing and preroll.",
+    "identical_aac_packets": 4888,
+    "aac_payload_sha256": "4e09dea93eb71a384c200779cd08bad00f7c5cbd82da1592919151b139a676df"
+  },
+  "quality_review": {
+    "revision": 2,
+    "started_utc": "2026-12-05T22:31:51+00:00",
+    "notes_prepared_utc": "2026-12-06T01:32:01.710355+00:00",
+    "elapsed_production_seconds": 10811,
+    "protected_decoded_frames_identical": 1739,
+    "protected_h264_samples_identical": 1739,
+    "native_blender_frames": 1045,
+    "grade_only_frames": 344,
+    "all_changed_frames_match_individual_shot_encodes": true,
+    "native_decoder_frames": 3128,
+    "native_luma_comparisons": 121,
+    "largest_native_mean_luma_difference": 0.0,
+    "program_and_muted_screenings": [
+      {
+        "edition": "notext.mp4",
+        "frames": 3128,
+        "observed_runtime_seconds": 103.91,
+        "audio_output": "Windows playback dispatched from the decoded AAC track"
+      },
+      {
+        "edition": "clean.mp4",
+        "frames": 3128,
+        "observed_runtime_seconds": 103.8,
+        "audio_output": null
+      }
+    ],
+    "independently_seekable_shot_starts": 40,
+    "protected_title_caption_and_rarity_areas": true,
+    "random_access_frames_compared_in_each_decoder": 121,
+    "every_cut_reviewed_at_phone_size": 40,
+    "pickup_single_frame_reversals": 0,
+    "polish": [
+      "Used the returning giant’s native block head, hair and crooked six-spire crown to drive the OpenVDB density. Carved the eye sockets and brows, built rain-shadow cores, and layered drifting shelves into the horizon.",
+      "Reviewed the same storm from three cameras below the head. Reduced the pale first lighting test, kept the eyes unlit through the opening, and lit the paving and rooftops from the eye beams.",
+      "Matched the puddle to the photographed storm and checked the reflected eyes against the caption strip through the full camera move.",
+      "Retested the hand against the dark sky, added vapor that follows the actual fingers and wrist, and lit its edges from the eye so the answering wave remains legible.",
+      "Animated the actual crown in Blender through its landing and gust. The original cloud hair occludes the lower rim, and the crown settles from approximately twelve degrees of lean to level.",
+      "Replaced shot 26’s overhead puddle view with a low angle. Two columns of light converge on the wet square beside the villain.",
+      "Deepened the teal water and gold sunrise using the approved picture for shots 31 through 35. Protected the charcoal-blue storm shadows in the last three shots.",
+      "Widened the jackpot at the right shore. A lake wavefront, rain streaks and moving light on the houses sell the strike. The central patch of water stays open for Claude’s rarity insert.",
+      "Reframed the clock crane to hold both the tower tip and the giant’s glowing eyes. Preserved the final eye-light wink and the closing hold.",
+      "Photographed solar granulation through both apertures. Amber darkening at the limbs and hot cores give the light depth; the brows stay fixed. The outer cloud density advects separately.",
+      "Moved the jackpot camera to the near bank and lowered the distant ridge so both eyes clear the rooftops. Measured the optical column at three heights on eight frames. Its mid-height width reaches one third of the frame on the word “infinity.”",
+      "Retested the waving palm at phone size and raked the near eye’s light across the fingers. An emitting scatter layer joins the wrist to the blue-grey cloud bank.",
+      "The lower cameras exposed a gap beneath the old field edge and lane. Extended the meadow toward the camera and seated the road shoulders on the ground in shots 3, 10b and 18.",
+      "Compared the opening at the start, through the crash tilt and on the outgoing frame. Chose the take in which wind turns the veil of mist around a fixed, unlit brow, so the giant starts to form before the child leaves the picture.",
+      "Reviewed the final H.264 at native size. A finer motion search preserved the thin crown rings and the limbs of the solar eyes. The spare encoding capacity went to the crown correction and the jackpot.",
+      "Measured the jackpot light on the clock stone and far-shore house fronts. The light wash peaks on local frames 14–15, just before the first frame of “infinity.”",
+      "Proofed the title, spoken captions, both groups of fan handles and rarity lettering on the decoded master. The delivery carries the original in-scene tags.",
+      "Kept the approved image in shot 25 and every other shot outside the pickup and grade lists."
+    ],
+    "additional_picture_bitrate": [
+      {
+        "shot": "36",
+        "mean_luma_ssim_before": 0.953602,
+        "mean_luma_ssim_after": 0.972699
+      },
+      {
+        "shot": "19",
+        "mean_luma_ssim_before": 0.95633,
+        "mean_luma_ssim_after": 0.971915
+      },
+      {
+        "shot": "9",
+        "mean_luma_ssim_before": 0.953992,
+        "mean_luma_ssim_after": 0.958732
+      }
+    ],
+    "final_crown_and_jackpot_prints": [
+      {
+        "shot": "19",
+        "frames_measured": 74,
+        "native_reference_vmaf_mean": 82.457,
+        "native_reference_vmaf_fifth_percentile": 80.231
+      },
+      {
+        "shot": "36",
+        "frames_measured": 61,
+        "native_reference_vmaf_mean": 84.473,
+        "native_reference_vmaf_fifth_percentile": 83.212
+      }
+    ]
+  },
+  "package_differences": [
+    "Shot 23 shows the fourteen handles in two consecutive groups of seven within the single cheering shot."
+  ],
+  "revision": 2,
+  "revision_of": {
+    "commit": "fdc8a16261494aa1c75346d15ebb333917c1d5bd",
+    "file": "ready/reflection-s2e6/notext.mp4",
+    "mp4_git_blob": "6ffc9a0194318b8bf48ecf4f1737ae1c306e48b6"
+  },
+  "v2_changes": {
+    "sky_shots": [
+      "1",
+      "3",
+      "8",
+      "9",
+      "10b",
+      "16",
+      "17",
+      "18",
+      "19",
+      "26",
+      "36",
+      "37",
+      "38"
+    ],
+    "sunrise_grade": [
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38"
+    ],
+    "grade_only": [
+      "31",
+      "32",
+      "33",
+      "34",
+      "35"
+    ],
+    "protected_shots": [
+      "2",
+      "4",
+      "5",
+      "6",
+      "7",
+      "10a",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "20",
+      "21a",
+      "21b",
+      "22",
+      "23",
+      "24",
+      "25",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "review_request": "Jake, December 5 at 4:30 p.m. Central. Revised the sky giant, sunrise print and jackpot while locking the published v1 cut and soundtrack.",
+    "shot_25": "The approved v1 image is retained. Shot 25 is outside the supplied sky pickup list."
+  }
+}
