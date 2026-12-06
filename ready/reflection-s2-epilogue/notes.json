@@ -1,0 +1,324 @@
+{
+  "title": "Reflection Season 2 Epilogue",
+  "length_seconds": 25.23,
+  "summary": "On the familiar ridge, the kid sees his giant’s crooked crown form from stars. A little cloud tucks him in. Far away, a mirror cracks in the king’s castle.",
+  "frame_0": "Black at the start of the nine-frame dissolve. The first image resolves into three lamplit town windows, where children wave goodnight to their ordinary reflections.",
+  "package_differences": [],
+  "source": {
+    "branch": "scripts-inbox",
+    "commit": "6b66aacf4945d0d13be7228ada455124bfbfaaf6",
+    "folder": "reflection-s2-epilogue",
+    "voice_file": "voice-final.mp3",
+    "voice_git_blob": "3fb600d6ec8092bce705503c9fed6ea6ade20090"
+  },
+  "continuity": "The town and ridge use the E6 shot 1 layout, the same slate cap, the same fitted kid, his six-point crooked crown, and the finale sky rig’s paired solar apertures. Miniature shoulder weather is shaped from the finale cloud density. The cliff keep and reflective chamber were built for the epilogue.",
+  "e6_v4_reference_commit": "a6d06eb2785c312458c32b516fc10df303bd479f",
+  "cut_times_seconds": [
+    0.0,
+    3.9,
+    6.26,
+    7.82,
+    10.12,
+    12.71,
+    15.32,
+    19.6,
+    22.16,
+    25.23
+  ],
+  "picture_cut_frames": [
+    0,
+    117,
+    188,
+    235,
+    304,
+    381,
+    460,
+    588,
+    665
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 3.9,
+      "first_frame": 0,
+      "last_frame": 116,
+      "picture_start_seconds": 0.0,
+      "picture_end_seconds": 3.9,
+      "line": "\"That night, every reflection in town went home.\"",
+      "place": "Town rooftops at night",
+      "action": "Calm night town, warm-lit windows. In several windows a kid and their own normal reflection (no red eyes) say goodnight. Peaceful.",
+      "camera": "High wide drifting over the rooftops: everything is safe again",
+      "move": "Slow drift",
+      "transition": "Soft dissolve in from black (0.3 s)"
+    },
+    {
+      "id": 2,
+      "start": 3.9,
+      "end": 6.26,
+      "first_frame": 117,
+      "last_frame": 187,
+      "picture_start_seconds": 3.9,
+      "picture_end_seconds": 6.266667,
+      "line": "\"I climbed onto the roof and looked up.\"",
+      "place": "The SAME roof ridge as E6 shot 1 (callback)",
+      "action": "The kid climbs onto the ridge and sits, the tiny crown in his lap. The storm is gone: a clear, deep, starry sky",
+      "camera": "Low from behind the kid, then tilt up to the stars",
+      "move": "Slow tilt up",
+      "transition": "Hard cut"
+    },
+    {
+      "id": 3,
+      "start": 6.26,
+      "end": 7.82,
+      "first_frame": 188,
+      "last_frame": 234,
+      "picture_start_seconds": 6.266667,
+      "picture_end_seconds": 7.833333,
+      "line": "\"Hey,\" I said.",
+      "place": "Roof",
+      "action": "The kid's face lit by moonlight, a small hopeful smile, mouth ALREADY open",
+      "camera": "Side profile close-up",
+      "move": "Static",
+      "transition": "Hard cut"
+    },
+    {
+      "id": 4,
+      "start": 7.82,
+      "end": 10.12,
+      "first_frame": 235,
+      "last_frame": 303,
+      "picture_start_seconds": 7.833333,
+      "picture_end_seconds": 10.133333,
+      "line": "\"Are you still taller than everything?\"",
+      "place": "Sky",
+      "action": "The vast quiet starry sky; one shooting star crosses",
+      "camera": "Kid's POV looking straight up, very wide",
+      "move": "Very slow push",
+      "transition": "Hard cut"
+    },
+    {
+      "id": 5,
+      "start": 10.12,
+      "end": 12.71,
+      "first_frame": 304,
+      "last_frame": 380,
+      "picture_start_seconds": 10.133333,
+      "picture_end_seconds": 12.7,
+      "line": "\"The stars moved. All of them.\"",
+      "place": "Sky over the town",
+      "action": "EVERY star starts drifting at once in a slow, huge swirl",
+      "camera": "Extreme wide from behind the kid (tiny, bottom corner)",
+      "move": "Static, the stars move",
+      "transition": "Hard cut"
+    },
+    {
+      "id": 6,
+      "start": 12.71,
+      "end": 15.32,
+      "first_frame": 381,
+      "last_frame": 459,
+      "picture_start_seconds": 12.7,
+      "picture_end_seconds": 15.333333,
+      "line": "\"Into the shape of a crooked crown.\"",
+      "place": "Sky",
+      "action": "The stars settle into a gigantic glowing CROWN shape, tilted crooked, twinkling gold",
+      "camera": "Low angle up past the roof edge, the kid tiny in the corner",
+      "move": "Slow rise",
+      "transition": "Hard cut"
+    },
+    {
+      "id": 7,
+      "start": 15.32,
+      "end": 19.6,
+      "first_frame": 460,
+      "last_frame": 587,
+      "picture_start_seconds": 15.333333,
+      "picture_end_seconds": 19.6,
+      "line": "\"Then a cloud came down and settled over me, like a blanket.\"",
+      "place": "Roof",
+      "action": "A small soft cloud drifts down and settles over the kid's shoulders like a blanket. He curls up smiling and his eyes close. Two tiny gold glints in the cloud blink once, softly (it is HIM). Warm gold glow.",
+      "camera": "Medium side, slow push",
+      "move": "Slow push",
+      "transition": "Slow dissolve (0.4 s): the mood turns"
+    },
+    {
+      "id": 8,
+      "start": 19.6,
+      "end": 22.16,
+      "first_frame": 588,
+      "last_frame": 664,
+      "picture_start_seconds": 19.6,
+      "picture_end_seconds": 22.166667,
+      "line": "\"Far away, in the king's castle,\"",
+      "place": "The king's castle on a cliff at night",
+      "action": "Dark castle silhouette, one high window faintly lit, wind",
+      "camera": "Wide from below, push in toward the window",
+      "move": "Slow push",
+      "transition": "Hard cut"
+    },
+    {
+      "id": 9,
+      "start": 22.16,
+      "end": 25.23,
+      "first_frame": 665,
+      "last_frame": 756,
+      "picture_start_seconds": 22.166667,
+      "picture_end_seconds": 25.23,
+      "line": "\"one mirror cracked.\" (+1.6 s hold)",
+      "place": "Dark castle room",
+      "action": "A tall ornate mirror in the dark. Exactly on \"cracked\" (22.91 s) one sharp crack shoots across the glass; a faint RED glow pulses deep inside the crack. Hold on it, then hard cut to black at the end.",
+      "camera": "Front, slow push toward the mirror (we never see who is in it)",
+      "move": "Slow push",
+      "transition": "Hard cut to black at 25.23"
+    }
+  ],
+  "picture": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 757,
+    "color": "BT.709",
+    "render": "Blender Cycles",
+    "captions": false,
+    "titles": false,
+    "opening_dissolve_seconds": 0.3,
+    "blanket_to_castle_dissolve": {
+      "center_seconds": 19.6,
+      "duration_seconds": 0.4,
+      "rendered_handles_each_side": 6
+    },
+    "crack_animated_onset_seconds": 22.91,
+    "first_frame_containing_crack": 687,
+    "first_full_frame_after_crack_onset": 688,
+    "end": "The cracked silver holds through frame 755. Frame 756 is black from 25.20 until the exact 25.23-second out.",
+    "last_frame_duration_seconds": 0.03,
+    "crown_constellation": {
+      "catalogued_stars": 570,
+      "stars_that_travel": 570,
+      "median_travel_px": 605.6,
+      "minimum_travel_px": 64.6,
+      "crown_tips": 6,
+      "visible_crown_bounds_px": [
+        173.7,
+        536.6,
+        1012.3,
+        1118.5
+      ],
+      "crown_screen_width_fraction": 0.776
+    }
+  },
+  "sound": {
+    "music": false,
+    "captioned": false,
+    "voice": "Unretimed supplied narration",
+    "effects": [
+      "soft field crickets",
+      "night wind",
+      "single glassy crack with a short room reflection"
+    ],
+    "sample_rate": 48000,
+    "channels": 2,
+    "length_samples": 1211040,
+    "crack_onset_seconds": 22.91,
+    "crack_onset_sample": 1099680,
+    "encoded_integrated_lufs": -14.91,
+    "encoded_true_peak_dbtp": -2.01,
+    "encoded_glass_offset_samples": 0
+  },
+  "caption_safe": {
+    "reserved_top_y": 1200,
+    "reserved_bottom_y": 1450,
+    "head_and_glint_extents_y": {
+      "1": {
+        "Schoolchild 1H": [
+          937,
+          1058
+        ],
+        "Schoolchild 1H.001": [
+          937,
+          1053
+        ],
+        "Schoolchild 2H": [
+          732,
+          861
+        ],
+        "Schoolchild 2H.001": [
+          732,
+          858
+        ],
+        "Schoolchild 3H": [
+          616,
+          732
+        ],
+        "Schoolchild 3H.001": [
+          616,
+          731
+        ]
+      },
+      "2": {
+        "kid": [
+          748,
+          1136
+        ]
+      },
+      "3": {
+        "kid": [
+          329,
+          1136
+        ]
+      },
+      "4": {},
+      "5": {
+        "kid": [
+          1522,
+          1580
+        ]
+      },
+      "6": {
+        "kid": [
+          1519,
+          1627
+        ]
+      },
+      "7": {
+        "kid": [
+          535,
+          976
+        ],
+        "glint_y_after_settling": [
+          887.08,
+          1081.02
+        ]
+      },
+      "8": {
+        "window": [
+          772,
+          893
+        ]
+      },
+      "9": {}
+    }
+  },
+  "quality_review": {
+    "windows_decoder_frames": 757,
+    "ffmpeg_frames": 757,
+    "protected_voice_anchors": 18,
+    "maximum_voice_offset_ms": 0.0,
+    "opening_and_final_sample_black": true,
+    "encoded_masters_identical": true,
+    "clean_and_notext_sha256": "969724e29300d5381c2c339c8acc2a8495abee98cd5a8bd2181155f78369fad9",
+    "all_frames_compared_to_blender_print": 757,
+    "html5_seek_checks": 24,
+    "synchronous_cloud_blinks": 1,
+    "glint_hold_seconds": [
+      18.733333,
+      18.933333
+    ],
+    "mirror_fracture_y_bounds": [
+      378,
+      1162
+    ]
+  },
+  "bytes_per_mp4": 20986538
+}
