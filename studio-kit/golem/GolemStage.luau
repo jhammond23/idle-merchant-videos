@@ -156,7 +156,7 @@ local function haystrew(center)
   end
 end
 local LINE = {{"TownKidFinn", 7970}, {"TownKidPip", 7975}, {"TownKidNell", 7980}, {"TownKidBea", 7985}, {"Brick", 7990}, {"Mira", 7995}}
-local function newLine() for _, k in ipairs(LINE) do G.cast(k[1], k[2], -6, 180, k[1]) end end
+local function newLine() for _, k in ipairs(LINE) do G.cast(k[1], k[2], 3, 180, k[1]) end end
 S[35] = function() golem(); standKid(); aura() end
 S[36] = function() golem(); standKid(); G.emitter("FeetDust", CFrame.new(H.HP + V3(0, 0.3, 0)), {rate = 14, col = C(222, 200, 160), s0 = 0.4, s1 = 1.4, a0 = 0.5, l0 = 1, l1 = 1.8, v0 = 1, v1 = 2.5, spread = 90}) end
 S[37] = function() golem(); standKid(); aura() end
@@ -188,9 +188,9 @@ S[53] = function() golem(); trough(); local p = G.cast("Prince", H.TROUGH.X, H.T
   local hp = H.TROUGH + H.RIGHT * 4.2 - H.F * 1.0
   G.creature("Warhorse", CFrame.lookAt(hp, H.TROUGH) * CFrame.new(0, 0, 0), "Horse") end
 S[54] = function() golem(); standKid(); local kp = H.HP + H.F * 3.2; local k = G.cast("King", kp.X, kp.Z, KIDYAW + 180, "King"); sword(k) end
-S[55] = function() golem(); newLine(); hero(7966, -3.2, -90) end
+S[55] = function() golem(); newLine(); hero(7966, 5.6, -90) end
 S[56] = function() local p = G.cast("Prince", 7990, 12, -90, "Prince"); broom(p); G.hay(p); haystrew(V3(7990, 0, 12))
   G.creature("Warhorse", CFrame.new(7984, 0, 16.5) * CFrame.Angles(0, math.rad(-20), 0), "Horse"); G.creature("Warhorse", CFrame.new(7996, 0, 17) * CFrame.Angles(0, math.rad(10), 0), "Horse2") end
 S[57] = function() golem(); G.cast("Prince", 7962, LZ, 0, "Prince"); chalk(); torch("TorchA", 7958.6, 7.2, 4.2, 1.0, 11); torch("TorchB", 7965.6, 7.6, 4.2, 1.0, 11) end
-S[58] = function() golem(); newLine(); hero(7995, -3.4, 0) end
+S[58] = function() golem(); newLine(); hero(7995, 5.6, 0) end
 return G

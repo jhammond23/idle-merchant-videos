@@ -243,10 +243,9 @@ init = function(S) M.preload(acts(S, {"Hero"}), {"idle"}) end,
 update = function(t, k, S)
   S._t = t; local imp, g = golem(S, t)
   local h = S.act("Hero"); S.hface(h, "shocked"); M.idle(h, t, 0.2); M.over(h, {neck = {rad(32), 0, 0}})
-  local gh = gHead(g)
-  local c = gh - F * 6 + RIGHT * 10.5 + V3(0, 5, 0)
-  return look(c, headOf(h)), 40, 0.0015 + 0.008 * imp
-end, focus = function(t, S) return (headOf(S.act("Hero")) - (gHead(S.act("Golem")) - F * 6 + RIGHT * 10.5 + V3(0, 5, 0))).Magnitude end, focusR = 3, far = 0.3}
+  local c = H.HP + F * 10 + RIGHT * 3.5 + V3(0, 12, 0)
+  return look(c:Lerp(c + V3(0, 1.5, 0) + F * 1.5, S.ease(k)), H.HP - F * 4 + V3(0, 3, 0)), 56, 0.0015 + 0.008 * imp
+end, focus = function() return 17 end, focusR = 8, far = 0.15}
 
 -- 31 52.55-54.82 "And the golem knelt to me." SHARE: side-on, the giant sinks to one knee before the kid
 L[31] = {t0 = 52.55, t1 = 54.82, light = "golden", need = {"Golem", "Hero", "KneelDust"},
