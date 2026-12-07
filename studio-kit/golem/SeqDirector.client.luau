@@ -48,6 +48,7 @@ local function stageN(n)
   S.light(shot.light or "golden")
   if shot.init then local ok, e = pcall(shot.init, S); if not ok then warn("INIT ERR " .. n .. " " .. tostring(e)) end end
   local ok, cf, V = pcall(shot.update, shot.t0, 0, S)
+  cam.CameraType = Enum.CameraType.Scriptable
   if ok and cf then cam.CFrame = cf * ROLL; cam.FieldOfView = math.deg(2 * math.atan(math.tan(math.rad(V) / 2) * 9 / 16)) end
   cur = n
   return "staged " .. n .. " (" .. tostring(cnt) .. " items, " .. string.format("%.1f", os.clock() - t0w) .. " s)"
@@ -57,8 +58,11 @@ local function runN(n)
   task.wait(0.8)
   local T0, T1 = shot.t0 - 0.12, shot.t1 + 0.08
   local acc, done, err = 0, false, nil
-  local conn
-  conn = RSv.RenderStepped:Connect(function(dt)
+  local BIND = "SeqShot" .. n
+  local conn = {Disconnect = function() RSv:UnbindFromRenderStep(BIND) end}
+  cam.CameraType = Enum.CameraType.Scriptable
+  RSv:BindToRenderStep(BIND, Enum.RenderPriority.Last.Value, function(dt)
+    cam.CameraType = Enum.CameraType.Scriptable
     acc += dt
     local t = T0 + acc / SLOW
     if t > T1 then cc.Brightness = -1; sentinel(); done = true; conn:Disconnect(); return end
