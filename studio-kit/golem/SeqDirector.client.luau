@@ -34,6 +34,7 @@ end
 slowAll(workspace)
 local cur = nil
 local function stageN(n)
+  LIB = require(RS:WaitForChild("ShotLib"):Clone())
   local shot = LIB[n]; if not shot then return "noshot" end
   cc.Brightness = -1; sentinel()
   local cnt = stageShot:InvokeServer(n)

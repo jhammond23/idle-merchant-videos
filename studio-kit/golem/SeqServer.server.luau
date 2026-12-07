@@ -11,6 +11,7 @@ focus.Transparency = 1; focus.Size = Vector3.one; focus.Position = fp; focus.Par
 local function setf(p) p.ReplicationFocus = focus end
 Players.PlayerAdded:Connect(setf); for _, p in Players:GetPlayers() do setf(p) end
 rf.OnServerInvoke = function(_, n)
+  G = require(game.ServerStorage:WaitForChild(workspace:GetAttribute("StageModule") or "GolemStage"):Clone())
   G.clear()
   local f = G.SHOTS[n]
   if f then local ok, e = pcall(f); if not ok then warn("STAGE ERR " .. n .. ": " .. tostring(e)) end end
