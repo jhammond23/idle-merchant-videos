@@ -181,8 +181,9 @@ function H.tapSpec(k, left, raise)
   local tap = 0.10 * sin(pi * clamp((k - 0.5) / 0.14, 0, 1)) + 0.10 * sin(pi * clamp((k - 0.66) / 0.14, 0, 1))
   local down = sm(0.82, 1.0, k)
   local a = (up + tap) * (1 - down)
-  local sh = {rad(-(raise or 70) * a), rad(left and 10 or -10) * a, rad(left and -14 or 14) * a}
-  local el = {rad(-28 * a), 0, 0}
+  -- AnimationConstraint rigs (house cast): shoulder +X raises the arm forward, elbow +X flexes, +Z swings the LEFT arm inward
+  local sh = {rad((raise or 70) * a), 0, rad(left and 12 or -12) * a}
+  local el = {rad(26 * a), 0, 0}
   if left then return {ls = sh, le = el} end
   return {rs = sh, re = el}
 end

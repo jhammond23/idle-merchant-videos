@@ -15,10 +15,10 @@ local function hero(x, z, yaw) return G.cast("Hero", x or 7962, z or LZ, yaw or 
 local function chalk() local s = G.part("LineChalk", Vector3.new(44, 0.05, 1.1), CFrame.new(7982, 0.03, LZ + 1.4), C(238, 230, 208)); s.Transparency = 0.2; return s end
 local KIDS = {{"TownKidFinn", 7968}, {"TownKidPip", 7974}, {"TownKidNell", 7980}, {"TownKidBea", 7986}, {"Brick", 7992}, {"Prince", 7998}}
 local function kids(skip) for _, k in ipairs(KIDS) do if not (skip and skip[k[1]]) then G.cast(k[1], k[2], LZ, 0, k[1]) end end end
-local function torch(name, x, z, h)
+local function torch(name, x, z, h, br, rng)
   G.part(name .. "Post", Vector3.new(0.35, h, 0.35), CFrame.new(x, h / 2, z), C(64, 46, 32), M.Wood)
   local f = G.emitter(name, CFrame.new(x, h + 0.35, z), {rate = 45, col = C(255, 150, 50), s0 = 0.7, s1 = 0.1, a0 = 0.05, l0 = 0.35, l1 = 0.7, v0 = 1.2, v1 = 2.6, spread = 18, le = 1, tex = "rbxasset://textures/particles/fire_main.dds"})
-  local pl = Instance.new("PointLight"); pl.Name = "TorchLight"; pl.Color = C(255, 160, 70); pl.Range = 14; pl.Brightness = 1.1; pl.Shadows = true; pl.Parent = f
+  local pl = Instance.new("PointLight"); pl.Name = "TorchLight"; pl.Color = C(255, 160, 70); pl.Range = rng or 14; pl.Brightness = br or 1.1; pl.Shadows = true; pl.Parent = f
   return f
 end
 G.torch = torch; G.golem = golem; G.hero = hero; G.chalk = chalk; G.kids = kids
@@ -39,7 +39,7 @@ S[4] = function()
 end
 S[5] = function() golem(); hero(); chalk(); kids(); G.cast("KnightSilver", 7957, 7.2, -90, "Walker") end
 S[6] = function() golem(); hero(); chalk() end
-S[7] = function() golem(); hero(); chalk(); torch("TorchA", 7957.5, 13.5, 4.2); torch("TorchB", 7966.5, 13.5, 4.2); torch("TorchC", 7962, 15.5, 5) end
+S[7] = function() golem(); hero(); chalk(); torch("TorchA", 7958.6, 7.2, 4.2, 1.7, 11); torch("TorchB", 7965.6, 7.6, 4.2, 1.7, 11); torch("TorchC", 7962.4, 14.5, 5, 1.4, 12) end
 S[8] = function() golem(); G.cast("DarkKnight", 8004, 2, 90, "DK") end
 S[9] = function() golem(); chalk(); hero(); kids(); G.cast("DarkKnight", 7998.3, 7.3, 180, "DK") end
 S[10] = function()

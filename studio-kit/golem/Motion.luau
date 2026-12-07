@@ -69,11 +69,13 @@ function M.gesture(m, t, name, ts, opts)
   local w = clamp(lt / 0.2, 0, 1)
   if not opts.loop and not opts.holdEnd then w = w * clamp((L - lt) / 0.25, 0, 1) end
   local layers = {idle = {t + (opts.seed or 0), 1}}
+  if opts.holdAt then lt = min(lt, opts.holdAt); w = clamp((t - ts) * rate / 0.2, 0, 1) end
   if lt > 0 then layers[name] = {opts.loop and lt or min(lt, L - 0.03), max(w, 0.0001), not opts.loop} end
   if opts.extra then for k, v in pairs(opts.extra) do layers[k] = v end end
   M.set(m, layers)
 end
 
+-- House-cast rigs use AnimationConstraints: shoulder/hip +X = forward, elbow +X = flex, neck +X = look up, waist -X = lean forward.
 -- joint overrides, applied after the animation step every frame (shared across module clones)
 local JN = {neck = "Neck", waist = "Waist", root = "Root", ls = "LeftShoulder", rs = "RightShoulder", le = "LeftElbow", re = "RightElbow",
   lw = "LeftWrist", rw = "RightWrist", lh = "LeftHip", rh = "RightHip", lk = "LeftKnee", rk = "RightKnee", la = "LeftAnkle", ra = "RightAnkle"}

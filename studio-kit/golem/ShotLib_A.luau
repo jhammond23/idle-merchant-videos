@@ -65,8 +65,8 @@ update = function(t, k, S)
   if t > 7.15 then S.face(finn, "smile") end
   for i, nm in ipairs({"Silver", "Azure", "Crimson"}) do local kn = S.act(nm); if kn then M.lookAt(kn, headOf(S.act(KIDS[i + 1])), 0.6) end end
   -- down the corridor between the knights and the kids: Captain and Finn in profile, the golem asleep above them
-  return look(V3(7977.2, 4.3, 8.5):Lerp(V3(7976.2, 4.4, 8.5), S.ease(k)), V3(7963, 8.2, 8.6)), 52, 0.0018
-end, focus = function() return 9 end, focusR = 4, far = 0.15}
+  return look(V3(7973.6, 4.5, 8.6):Lerp(V3(7973.0, 4.6, 8.6), S.ease(k)), V3(7966.8, 6.2, 8.6)), 62, 0.0018
+end, focus = function() return 5.8 end, focusR = 2.5, far = 0.2}
 -- 5  7.83-9.37  "Nobody ever picks me." medium on the kid; a knight walks past without looking
 L[5] = {t0 = 7.83, t1 = 9.37, light = "golden", need = {"Hero", "Walker"},
 init = function(S) M.preload(acts(S, {"Hero", "Walker", table.unpack(KIDS)}), {"idle", "walk"}) end,
@@ -98,8 +98,8 @@ update = function(t, k, S)
   S._t = t; sleepGolem(S)
   local h = S.act("Hero"); S.hface(h, "overlooked"); M.idle(h, t, 0.2); M.over(h, {neck = {rad(-6), 0, 0}})
   for i, n in ipairs({"TorchA", "TorchB", "TorchC"}) do
-    local on = k < 0.18 + i * 0.2
-    local p = S.act(n); if p then local pe = p:FindFirstChildOfClass("ParticleEmitter"); if pe then pe.Enabled = on end; local l = p:FindFirstChild("TorchLight"); if l then l.Enabled = on; l.Brightness = 1.1 + 0.25 * math.noise(t * 6, i) end end
+    local on = k < ({0.3, 0.5, 0.74})[i]
+    local p = S.act(n); if p then local pe = p:FindFirstChildOfClass("ParticleEmitter"); if pe then pe.Enabled = on end; local l = p:FindFirstChild("TorchLight"); if l then l.Enabled = on; l.Brightness = (i == 3 and 1.4 or 1.7) * (1 + 0.18 * math.noise(t * 6, i)) end end
   end
   local hp = headOf(h)
   return look((hp + V3(0.8, -1.8, -6.5)):Lerp(hp + V3(0.6, -1.6, -5.8), S.ease(k)), hp + V3(0, -0.8, 0)), 52, 0.0012
@@ -161,7 +161,7 @@ init = function(S) M.preload(acts(S, {"Prince", "Hero", "DK"}), {"idle", "point"
 update = function(t, k, S)
   S._t = t; sleepGolem(S)
   local p = S.act("Prince"); S.face(p, "smug")
-  M.gesture(p, t, "point", 19.62, {holdEnd = true, rate = 1.1, seed = 0.9})
+  M.gesture(p, t, "point", 19.55, {holdAt = 0.85, rate = 1.1, seed = 0.9})
   local d = S.act("DK"); S.face(d, "smug"); M.idle(d, t, 2.2)
   local h = S.act("Hero"); S.hface(h, "hurt"); M.idle(h, t, 0.2)
   local pp, hp = headOf(p), headOf(h)
