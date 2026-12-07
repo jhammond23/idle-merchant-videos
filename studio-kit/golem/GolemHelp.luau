@@ -99,7 +99,8 @@ end
 
 -- ===== the golem's timeline =====
 H.T = {wake = 29.95, fis0 = 30.97, fis1 = 31.75, lift0 = 33.39, lift1 = 35.2, lookDown = 38.9, push = 42.87, hop = 43.42, land = 44.45, stood = 45.6,
-  walk0 = 47.5, walk1 = 49.18, walk2 = 52.55, kneel1 = 54.0}
+  walk0 = 47.5, walk1 = 49.18, walk2 = 52.55, kneel1 = 54.0, tap0 = 64.85, tap1 = 65.8, lift0 = 73.3, lift1 = 74.3}
+H.TAP = {40, -41, 24}   -- FrontR X, FrontR Z, elbow (deg) that put the fist on the kid's right shoulder at HP
 function H.walkS(t)
   local T = H.T
   if t <= T.walk0 then return 0, 0 end
@@ -159,6 +160,15 @@ function H.golemAt(S, g, t, opts)
     local br = sin(t * 1.15)
     pose.Body = {pose.Body[1] + 0.8 * br * k, 0, 0}
     pose.Neck = {pose.Neck[1] - 8 * sm(T.kneel1 - 0.3, T.kneel1 + 0.9, t) + 0.8 * br, 0, 0}
+    -- the tap: right hand reaches forward-down onto the kid's right shoulder (solved by FK for the kid at HP), two little taps, rests, lifts away
+    local a = sm(T.tap0, T.tap1, t) * (1 - sm(T.lift0, T.lift1, t))
+    if a > 0 then
+      local dip = 7 * sin(pi * clamp((t - 66.0) / 0.22, 0, 1)) + 7 * sin(pi * clamp((t - 66.32) / 0.22, 0, 1))
+      local fr, fe = pose.FrontR, pose.FrontRKnee
+      pose.FrontR = {fr[1] + (H.TAP[1] - dip - fr[1]) * a, 0, fr[3] + (H.TAP[2] - fr[3]) * a}
+      pose.FrontRKnee = {fe[1] + (H.TAP[3] - fe[1]) * a, 0, 0}
+      pose.Neck = {pose.Neck[1] - 6 * a, 0, 0}
+    end
     root = CF(H.KR) * CFrame.Angles(0, H.YAW, 0)
     if t > T.kneel1 - 0.55 and t < T.kneel1 + 0.1 then imp = 1 - abs(t - (T.kneel1 - 0.35)) / 0.45 end
   end

@@ -31,16 +31,16 @@ update = function(t, k, S)
   M.idle(h, t, 0.2)
   M.idle(p, t, 0.9)
   local pinch = sm(21.95, 22.25, t)
-  M.over(p, {ls = {rad(72) * pinch, 0, rad(32) * pinch}, le = {rad(118) * pinch, 0, 0}, rs = {rad(38) * pinch, 0, rad(-8)}, re = {rad(20) * pinch, 0, 0}})
+  M.over(p, {ls = {rad(66) * pinch, 0, rad(58) * pinch}, le = {rad(128) * pinch, 0, 0}, rs = {rad(38) * pinch, 0, rad(-8)}, re = {rad(20) * pinch, 0, 0}})
   M.lookAt(p, headOf(h), 0.8)
   S.face(p, "smug"); M.talk(p, t, "Prince")
   M.gesture(d, t, "laugh", 21.9, {rate = 1.0, seed = 2.2})
   local pp = headOf(p)
   local fp = (headOf(h) - pp); fp = V3(fp.X, 0, fp.Z).Unit
   local side = V3(-fp.Z, 0, fp.X)
-  local from = pp + fp * 4.6 + side * 1.1 + V3(0, -0.5, 0)
-  return look(from:Lerp(from - fp * 0.5, S.ease(k)), pp + V3(0, -0.35, 0) - side * 0.4), 44, 0.0016
-end, focus = function() return 4.7 end, focusR = 2.5, far = 0.45}
+  local from = pp + fp * 6.2 + side * 1.6 + V3(0, -0.6, 0)
+  return look(from:Lerp(from - fp * 0.6, S.ease(k)), pp + V3(0, -0.6, 0) - fp * 1.6 - side * 0.9), 50, 0.0016
+end, focus = function() return 6.4 end, focusR = 3.5, far = 0.4}
 
 -- 14 23.47-25.10 "The whole Arena laughed." the south stands rock with laughter
 L[14] = {t0 = 23.47, t1 = 25.10, light = "golden", need = {"Golem"},
@@ -48,8 +48,8 @@ init = function(S) M.crowd(S, 0, nil) end,
 update = function(t, k, S)
   S._t = t; H.sleepGolem(S)
   if k > 1.01 then M.crowd(S, t, nil) else M.crowd(S, t, "laugh", sm(0, 0.12, k)) end
-  return look(V3(7957, 3.2, 8):Lerp(V3(7960, 3.4, 9), S.ease(k)), V3(7953, 9, 36)), 50, 0.0022
-end, focus = function() return 26 end, focusR = 12, far = 0.15}
+  return look(V3(8049, 3.6, -14):Lerp(V3(8051, 3.8, -15.5), S.ease(k)), V3(8076, 8.5, -30)), 50, 0.0022
+end, focus = function() return 29 end, focusR = 12, far = 0.15}
 
 -- 15 25.10-26.21 "My eyes burned." close on the kid, eyes wet
 L[15] = {t0 = 25.10, t1 = 26.21, light = "golden", need = {"Hero"},
@@ -67,8 +67,8 @@ init = function(S) M.preload(acts(S, {"Hero"}), {"idle"}) end,
 update = function(t, k, S)
   S._t = t; H.sleepGolem(S)
   local h = S.act("Hero"); M.idle(h, t, 0.2)
-  return look(V3(7964.2, 0.5, 7.4):Lerp(V3(7963.8, 0.5, 7.7), S.ease(k)), V3(7962, 0.7, 9.8)), 40, 0.0015
-end, focus = function() return 3.2 end, focusR = 1.2, far = 0.5}
+  return look(V3(7959.2, 0.9, 5.8):Lerp(V3(7959.6, 0.85, 6.3), S.ease(k)), V3(7962, 0.9, 9.9)), 44, 0.0015
+end, focus = function() return 4.8 end, focusR = 1.6, far = 0.5}
 
 -- 17 27.95-29.35 "Then, above the gate," tilt up the gate to the sleeping stone face
 L[17] = {t0 = 27.95, t1 = 29.35, light = "golden", need = {"Golem"},
@@ -86,8 +86,8 @@ update = function(t, k, S)
   if t > 29.95 then once(S, "browdust", function() S.emit("BrowDust", 18) end) end
   local hp = gHead(g)
   local x = S.ease(k)
-  return look((hp + V3(8.8, -1.0, 1.6)):Lerp(hp + V3(7.2, -0.8, 1.2), x), hp + V3(0.4, 0.5, 0)), 34, 0.0012 + 0.004 * sm(0.36, 0.42, k) * (1 - sm(0.42, 0.6, k))
-end, focus = function() return 8 end, focusR = 3, far = 0.4}
+  return look((hp + V3(15, -1.6, 2.6)):Lerp(hp + V3(12.5, -1.3, 2.1), x), hp + V3(0.4, 0.4, 0)), 50, 0.0012 + 0.004 * sm(0.36, 0.42, k) * (1 - sm(0.42, 0.6, k))
+end, focus = function() return 13.5 end, focusR = 4, far = 0.4}
 
 -- 19 30.97-32.28 "They glowed gold," the glow runs down the cracks of his whole body
 L[19] = {t0 = 30.97, t1 = 32.28, light = "golden", need = {"Golem", "ChestGlow"},
@@ -115,7 +115,7 @@ update = function(t, k, S)
   S._t = t; golem(S, t)
   if t > 33.55 then once(S, "d1", function() S.emit("NeckDust", 30); S.emit("MossFall", 40) end) end
   if t > 34.1 then once(S, "d2", function() S.emit("ShoulderDustL", 22); S.emit("ShoulderDustR", 22) end) end
-  return look(V3(7954, 2.2, -11):Lerp(V3(7950, 2.6, -9.5), S.ease(k)), V3(7916, 23, 0)), 54, 0.0022
+  return look(V3(7949, 6.5, 13):Lerp(V3(7946, 6.8, 11.5), S.ease(k)), V3(7916, 25, 0)), 52, 0.0022
 end, focus = function() return 40 end, focusR = 16, far = 0.12}
 
 -- 22 35.66-38.66 "The Dark Knight and the Prince rode a war bear up to the golem." tracking the charge to the gate
@@ -149,9 +149,9 @@ update = function(t, k, S)
   local dk = S.act("DK"); M.talkHelm(dk, t, "DK", rad(12) * fist)
   S.face(S.act("Prince"), "smug")
   local dh = headOf(dk)
-  local c = dh - F * 6.8 + RIGHT * 1.6 + V3(0, -3.4, 0)
-  return look(c:Lerp(c + F * 0.8, S.ease(k)), dh + V3(0, 0.6, 0)), 50, 0.0018
-end, focus = function() return 7.4 end, focusR = 3, far = 0.3}
+  local c = dh - F * 9.5 + RIGHT * 4.2 + V3(0, -1.0, 0)
+  return look(c:Lerp(c + F * 0.9, S.ease(k)), dh + V3(0, 0.2, 0)), 46, 0.0018
+end, focus = function() return 10.4 end, focusR = 3, far = 0.3}
 
 -- 24 40.40-42.87 "the Dark Knight shouted. 'Kneel!'" over his shoulder, up at the waking giant
 L[24] = {t0 = 40.40, t1 = 42.87, light = "golden", need = {"Bear", "DK", "Golem"},
@@ -163,7 +163,7 @@ update = function(t, k, S)
   local dk = S.act("DK"); M.talkHelm(dk, t, "DK", rad(16))
   S.face(S.act("Prince"), "smug")
   local dh = headOf(dk); local gh = gHead(g)
-  local c = dh + F * 3.4 + RIGHT * 1.3 + V3(0, 0.9, 0)
+  local c = dh + F * 2.7 + RIGHT * 1.7 + V3(0, -0.4, 0)
   local push = S.ease(sm(0.45, 1, k))
   return look(c:Lerp(c - F * 1.2, push), gh:Lerp(gh + V3(0, -2, 0), 0.5)), 56 - 10 * push, 0.0018 + 0.003 * sm(0.45, 0.52, k) * (1 - sm(0.52, 0.7, k))
 end, focus = function(t, S) return 26 end, focusR = 10, far = 0.2}
@@ -206,7 +206,7 @@ update = function(t, k, S)
   local pr = S.act("Prince"); S.face(pr, "laugh")
   M.crowd(S, t, k > 1.01 and nil or "gasp", 0.6)
   local c = H.B1 + RIGHT * 14 + F * 3 + V3(0, 6, 0)
-  return look(c:Lerp(c + RIGHT * -1.5, S.ease(k)), H.B1 - F * 6 + V3(0, 10, 0)), 58, 0.0018
+  return look(c:Lerp(c + RIGHT * -1.5, S.ease(k)), H.B1 - F * 4 + V3(0, 7, 0)), 64, 0.0018
 end, focus = function() return 15 end, focusR = 8, far = 0.15}
 
 -- 28 47.50-49.18 "The golem stepped right over him." SHARE: low behind the riders as the giant strides over them
@@ -244,9 +244,9 @@ update = function(t, k, S)
   S._t = t; local imp, g = golem(S, t)
   local h = S.act("Hero"); S.hface(h, "shocked"); M.idle(h, t, 0.2); M.over(h, {neck = {rad(32), 0, 0}})
   local gh = gHead(g)
-  local c = gh - F * 2.5 + RIGHT * 3.4 + V3(0, 2.2, 0)
+  local c = gh - F * 6 + RIGHT * 10.5 + V3(0, 5, 0)
   return look(c, headOf(h)), 40, 0.0015 + 0.008 * imp
-end, focus = function(t, S) return (headOf(S.act("Hero")) - (gHead(S.act("Golem")) - F * 2.5 + RIGHT * 3.4 + V3(0, 2.2, 0))).Magnitude end, focusR = 3, far = 0.3}
+end, focus = function(t, S) return (headOf(S.act("Hero")) - (gHead(S.act("Golem")) - F * 6 + RIGHT * 10.5 + V3(0, 5, 0))).Magnitude end, focusR = 3, far = 0.3}
 
 -- 31 52.55-54.82 "And the golem knelt to me." SHARE: side-on, the giant sinks to one knee before the kid
 L[31] = {t0 = 52.55, t1 = 54.82, light = "golden", need = {"Golem", "Hero", "KneelDust"},
@@ -257,9 +257,9 @@ update = function(t, k, S)
   local h = S.act("Hero"); S.hface(h, "shocked"); M.idle(h, t, 0.2); M.lookAt(h, gHead(g), 0.8)
   M.crowd(S, t, k > 1.01 and nil or "gasp", sm(0.4, 0.7, k))
   local mid = (H.KR + H.HP) / 2
-  local c = mid + RIGHT * 50 + F * 3 + V3(0, 5, 0)
-  return look(c:Lerp(c - RIGHT * 4, S.ease(k)), mid + V3(0, 10, 0)), 46, 0.0015 + 0.02 * imp
-end, focus = function() return 48 end, focusR = 18, far = 0.1}
+  local c = mid - RIGHT * 33 + F * 3 + V3(0, 5, 0)
+  return look(c:Lerp(c + RIGHT * 3.5, S.ease(k)), mid + V3(0, 10, 0)), 50, 0.0015 + 0.02 * imp
+end, focus = function() return 33 end, focusR = 14, far = 0.1}
 
 -- 32 54.82-57.13 "The Dark Knight thought the legend meant the champion." stunned on his bear, fist sinking
 L[32] = {t0 = 54.82, t1 = 57.13, light = "golden", need = {"Bear", "DK", "Prince", "Golem"},
@@ -282,8 +282,8 @@ update = function(t, k, S)
   S._t = t; local _, g = golem(S, t)
   local h = S.act("Hero"); S.hface(h, "determined"); M.idle(h, t, 0.2); M.lookAt(h, gHead(g), 0.9)
   local gh = gHead(g)
-  local c = H.HP + F * 2.0 + RIGHT * 0.9 + V3(0, 4.2, 0)
-  return look(c:Lerp(c - F * 0.6 + V3(0, 0.3, 0), S.ease(k)), gh + V3(0, -1.2, 0)), 46, 0.0015
+  local c = H.HP + F * 3.6 + RIGHT * 1.3 + V3(0, 3.0, 0)
+  return look(c:Lerp(c - F * 0.7 + V3(0, 0.2, 0), S.ease(k)), gh + V3(0, -3.5, 0)), 62, 0.0015
 end, focus = function(t, S) return 10 end, focusR = 5, far = 0.2}
 
 -- 34 58.97-61.81 "'Knock that stable boy down!' the Prince screamed." standing on the bear's back, pointing
@@ -299,7 +299,7 @@ update = function(t, k, S)
   M.over(p, {rs = {rad(92 + 4 * shake) * pt, 0, rad(-6)}, re = {rad(4), 0, 0}, ls = {rad(20), 0, rad(-25) * pt}, le = {rad(60) * pt, 0, 0}, waist = {rad(-10) * pt, 0, 0}})
   S.face(p, "angry"); M.talk(p, t, "Prince", 1.15)
   local ph = headOf(p)
-  local c = ph - F * 6.2 + RIGHT * 2.2 + V3(0, -3.2, 0)
+  local c = ph + RIGHT * 7 - F * 3.4 + V3(0, -2.4, 0)
   return look(c:Lerp(c + F * 0.7, S.ease(k)), ph + V3(0, -0.3, 0)), 46, 0.0018 + 0.0015 * pt
-end, focus = function() return 7 end, focusR = 3, far = 0.3}
+end, focus = function() return 8 end, focusR = 3.5, far = 0.3}
 return L

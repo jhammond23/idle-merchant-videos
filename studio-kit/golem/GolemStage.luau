@@ -117,4 +117,80 @@ S[33] = function() golem(); hero(H.HP.X, H.HP.Z, math.deg(H.YAW) + 180); goldLig
 S[34] = function() golem(); local b = bear(H.B2, H.YAW + math.pi, false); seatAt(G.cast("DarkKnight", 0, 0, 0, "DK", 50), b, CFrame.new(0, 0, -0.3))
   local p = G.cast("Prince", 0, 0, 0, "Prince", 50); local back = b:FindFirstChild("Saddle", true)
   p:PivotTo(back.CFrame * CFrame.new(0, 3.0, 1.8)); p:SetAttribute("StandOn", true) end
+-- ===== shots 35-58 =====
+local KIDYAW = math.deg(H.YAW)          -- kid facing F (toward the bear), back to the kneeling golem
+local function aura()
+  G.emitter("Aura", CFrame.new(H.HP + V3(0, 2.4, 0)), {rate = 0, col = C(255, 200, 80), s0 = 0.35, s1 = 0.05, a0 = 0.15, l0 = 0.8, l1 = 1.6, v0 = 1.5, v1 = 3.5, spread = 180, le = 1, acc = V3(0, 3, 0), tex = "rbxasset://textures/particles/sparkles_main.dds", shape = Enum.ParticleEmitterShape.Cylinder})
+  goldLight("KidGlow", H.HP + V3(0, 3, 0) + H.F * 1.2, 0, 10)
+end
+local function shockF(name, pos)
+  local d = G.part(name, V3(0.12, 1, 1), CFrame.lookAt(pos, pos + H.F) * CFrame.Angles(0, math.rad(90), 0), C(255, 214, 120), M.Neon, Enum.PartType.Cylinder)
+  d.Transparency = 1; d.CastShadow = false; return d
+end
+local function standKid() return hero(H.HP.X, H.HP.Z, KIDYAW) end
+local function riderFree(name, as)  -- a rider that is NOT welded (for the flight into the trough)
+  return G.cast(name, 0, 0, 0, as, 50)
+end
+local function sword(king)
+  local hand = king:FindFirstChild("RightHand"); if not hand then return end
+  local function wpart(n, size, off, col, mat)
+    local p = Instance.new("Part"); p.Name = n; p.Size = size; p.Color = col; p.Material = mat; p.CanCollide = false; p.Massless = true; p.Anchored = false
+    p.CFrame = hand.CFrame * off; local w = Instance.new("WeldConstraint"); w.Part0 = hand; w.Part1 = p; w.Parent = p; p.Parent = king; return p
+  end
+  wpart("SwordGrip", V3(0.2, 0.9, 0.2), CFrame.new(0, -0.1, 0), C(80, 50, 30), M.Wood)
+  wpart("SwordGuard", V3(1.1, 0.16, 0.24), CFrame.new(0, -0.6, 0), C(220, 180, 70), M.Metal)
+  wpart("SwordBlade", V3(0.24, 3.6, 0.07), CFrame.new(0, -2.45, 0), C(220, 226, 235), M.Metal)
+end
+local function broom(m)
+  local hand = m:FindFirstChild("RightHand"); if not hand then return end
+  local function wpart(n, size, off, col, mat)
+    local p = Instance.new("Part"); p.Name = n; p.Size = size; p.Color = col; p.Material = mat; p.CanCollide = false; p.Massless = true; p.Anchored = false
+    p.CFrame = hand.CFrame * off; local w = Instance.new("WeldConstraint"); w.Part0 = hand; w.Part1 = p; w.Parent = p; p.Parent = m; return p
+  end
+  wpart("BroomHandle", V3(0.16, 4.4, 0.16), CFrame.new(0, -1.6, 0), C(120, 86, 52), M.Wood)
+  wpart("BroomHead", V3(1.1, 0.9, 0.35), CFrame.new(0, -3.9, 0), C(214, 182, 96), M.Fabric)
+end
+local function haystrew(center)
+  for i = 1, 26 do
+    local p = G.part("Straw", V3(0.08, 0.06, 0.9), CFrame.new(center + V3(math.random(-30, 30) / 10, 0.05, math.random(-30, 30) / 10)) * CFrame.Angles(0, math.random() * 6.28, 0), C(226, 196, 90), M.Fabric)
+  end
+end
+local LINE = {{"TownKidFinn", 7970}, {"TownKidPip", 7975}, {"TownKidNell", 7980}, {"TownKidBea", 7985}, {"Brick", 7990}, {"Mira", 7995}}
+local function newLine() for _, k in ipairs(LINE) do G.cast(k[1], k[2], -6, 180, k[1]) end end
+S[35] = function() golem(); standKid(); aura() end
+S[36] = function() golem(); standKid(); G.emitter("FeetDust", CFrame.new(H.HP + V3(0, 0.3, 0)), {rate = 14, col = C(222, 200, 160), s0 = 0.4, s1 = 1.4, a0 = 0.5, l0 = 1, l1 = 1.8, v0 = 1, v1 = 2.5, spread = 90}) end
+S[37] = function() golem(); standKid(); aura() end
+S[38] = function() golem(); standKid(); aura() end
+S[39] = function() golem(); standKid(); aura()
+  G.emitter("GoldPour", CFrame.new(H.HP + V3(0, 4.6, 0) + H.RIGHT * 0.7), {rate = 0, col = C(255, 210, 90), s0 = 0.45, s1 = 0.1, a0 = 0.05, l0 = 0.5, l1 = 0.9, v0 = 3, v1 = 6, spread = 25, le = 1, dir = Enum.NormalId.Bottom, tex = "rbxasset://textures/particles/sparkles_main.dds"}) end
+S[40] = function() golem(); standKid(); aura() end
+S[41] = function() golem(); standKid() end
+S[42] = function() golem(); standKid(); aura() end
+S[43] = function() golem(); standKid(); bear(H.HP + H.F * 26, H.YAW + math.pi, true) end
+S[44] = function() golem(); standKid(); aura(); bear(H.HP + H.F * 26, H.YAW + math.pi, true)
+  G.emitter("BearDust", CFrame.new(H.HP + H.F * 20 + V3(0, 0.4, 0)), {rate = 0, col = C(214, 190, 150), s0 = 1.2, s1 = 3.5, a0 = 0.45, l0 = 0.8, l1 = 1.6, v0 = 2, v1 = 5, spread = 70}) end
+S[45] = function() golem(); standKid(); aura(); bear(H.HP + H.F * 12, H.YAW + math.pi, true) end
+S[46] = function() golem(); standKid(); aura(); bear(H.HP + H.F * 6, H.YAW + math.pi, true); shockF("ShockHand", H.HP + H.F * 1.4 + V3(0, 3.6, 0))
+  dust("BounceDust", H.HP + H.F * 15 + V3(0, 0.5, 0), 3); dust("HitDust", H.HP + H.F * 2.5 + V3(0, 0.5, 0), 2) end
+S[47] = function() golem(); standKid(); aura(); bear(H.HP + H.F * 15, H.YAW + math.pi, true); shockF("ShockPush", H.HP + H.F * 1.4 + V3(0, 3.6, 0)) end
+S[48] = function() golem(); standKid(); bear(H.HP + H.F * 15, H.YAW + math.pi, false); trough()
+  riderFree("DarkKnight", "DK"); riderFree("Prince", "Prince")
+  G.emitter("Splash", CFrame.new(H.TROUGH + V3(0, 2.2, 0)), {rate = 0, col = C(170, 214, 235), s0 = 0.5, s1 = 1.2, a0 = 0.2, l0 = 0.7, l1 = 1.3, v0 = 12, v1 = 20, spread = 35, acc = V3(0, -40, 0), drag = 0.5}) end
+S[49] = function() golem(); trough(); local dk = G.cast("DarkKnight", H.TROUGH.X, H.TROUGH.Z, KIDYAW, "DK", 0.4)
+  G.emitter("DripDK", CFrame.new(), {rate = 40, col = C(170, 214, 235), s0 = 0.12, s1 = 0.05, a0 = 0.1, l0 = 0.5, l1 = 0.9, v0 = 0.2, v1 = 1, spread = 180, acc = V3(0, -30, 0)}, dk:FindFirstChild("UpperTorso")) end
+S[50] = function() golem(); standKid(); aura(); trough(); G.cast("DarkKnight", H.TROUGH.X - H.RIGHT.X * 3, H.TROUGH.Z - H.RIGHT.Z * 3, math.deg(H.YAW) + 180, "DK")
+  for i, kn in ipairs({"KnightCaptain", "KnightSilver", "KnightAzure", "KnightCrimson"}) do local pos = H.HP + H.F * 7 + H.RIGHT * (-7.5 + i * 3); G.cast(kn, pos.X, pos.Z, math.deg(H.YAW) + 180, kn) end end
+S[51] = function() golem(); trough(); local p = G.cast("Prince", H.TROUGH.X, H.TROUGH.Z, KIDYAW + 180, "Prince", 0.4)
+  G.emitter("DripP", CFrame.new(), {rate = 40, col = C(170, 214, 235), s0 = 0.1, s1 = 0.04, a0 = 0.1, l0 = 0.5, l1 = 0.9, v0 = 0.2, v1 = 1, spread = 180, acc = V3(0, -30, 0)}, p:FindFirstChild("Head")); G.hay(p) end
+S[52] = function() golem(); standKid(); aura() end
+S[53] = function() golem(); trough(); local p = G.cast("Prince", H.TROUGH.X, H.TROUGH.Z, KIDYAW + 180, "Prince", 0.4)
+  G.emitter("DripP", CFrame.new(), {rate = 30, col = C(170, 214, 235), s0 = 0.1, s1 = 0.04, a0 = 0.1, l0 = 0.5, l1 = 0.9, v0 = 0.2, v1 = 1, spread = 180, acc = V3(0, -30, 0)}, p:FindFirstChild("Head")); G.hay(p)
+  local hp = H.TROUGH + H.RIGHT * 4.2 - H.F * 1.0
+  G.creature("Warhorse", CFrame.lookAt(hp, H.TROUGH) * CFrame.new(0, 0, 0), "Horse") end
+S[54] = function() golem(); standKid(); local kp = H.HP + H.F * 3.2; local k = G.cast("King", kp.X, kp.Z, KIDYAW + 180, "King"); sword(k) end
+S[55] = function() golem(); newLine(); hero(7966, -3.2, -90) end
+S[56] = function() local p = G.cast("Prince", 7990, 12, -90, "Prince"); broom(p); G.hay(p); haystrew(V3(7990, 0, 12))
+  G.creature("Warhorse", CFrame.new(7984, 0, 16.5) * CFrame.Angles(0, math.rad(-20), 0), "Horse"); G.creature("Warhorse", CFrame.new(7996, 0, 17) * CFrame.Angles(0, math.rad(10), 0), "Horse2") end
+S[57] = function() golem(); G.cast("Prince", 7962, LZ, 0, "Prince"); chalk(); torch("TorchA", 7958.6, 7.2, 4.2, 1.0, 11); torch("TorchB", 7965.6, 7.6, 4.2, 1.0, 11) end
+S[58] = function() golem(); newLine(); hero(7995, -3.4, 0) end
 return G
