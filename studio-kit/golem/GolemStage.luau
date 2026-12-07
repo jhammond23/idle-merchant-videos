@@ -6,9 +6,11 @@ local C, M = Color3.fromRGB, Enum.Material
 local rad = math.rad
 local function ycf(x, y, z, yaw) return CFrame.new(x, y, z) * CFrame.Angles(0, rad(yaw or 0), 0) end
 G.ycf = ycf
-G.GATE = ycf(7911, 12.6, 0, -90)       -- golem sitting on the West Gate vault, facing into the Arena
+G.GATE = ycf(7914.5, 11.2, 0, -90)     -- golem (x1.8) sitting on the West Gate facade, legs over the sign, facing into the Arena
+G.GS = 1.8
 local LZ = 10                          -- squire line z; kids face north (yaw 0)
-local function golem(cf) return G.creature("StoneGolem", cf or G.GATE, "Golem") end
+local function golem(cf) return G.creature("StoneGolem", cf or G.GATE, "Golem", G.GS) end
+function G.key(name, pos, br, range) local p = G.part(name or "Key", Vector3.new(0.2, 0.2, 0.2), CFrame.new(pos), C(0, 0, 0)); p.Transparency = 1; local l = Instance.new("PointLight"); l.Color = C(255, 222, 190); l.Brightness = br or 1.2; l.Range = range or 9; l.Shadows = false; l.Parent = p; return p end
 local function hero(x, z, yaw) return G.cast("Hero", x or 7962, z or LZ, yaw or 0, "Hero") end
 local function chalk() local s = G.part("LineChalk", Vector3.new(44, 0.05, 1.1), CFrame.new(7982, 0.03, LZ + 1.4), C(238, 230, 208)); s.Transparency = 0.2; return s end
 local KIDS = {{"TownKidFinn", 7968}, {"TownKidPip", 7974}, {"TownKidNell", 7980}, {"TownKidBea", 7986}, {"Brick", 7992}, {"Prince", 7998}}
@@ -23,8 +25,9 @@ G.torch = torch; G.golem = golem; G.hero = hero; G.chalk = chalk; G.kids = kids
 -- 1 frame 0: sleeping golem on the gate, two knights gallop out under it, the kid in front
 S[1] = function()
   golem(); local h = hero(7944, 4, -90)
-  local h1 = G.creature("Warhorse", ycf(7905, 0, -4, -90), "Horse1"); G.seat(G.cast("KnightSilver", 0, 0, 0, "Rider1", 50), h1)
-  local h2 = G.creature("Warhorse", ycf(7898, 0, 11, -90), "Horse2"); G.seat(G.cast("KnightAzure", 0, 0, 0, "Rider2", 50), h2)
+  local h1 = G.creature("Warhorse", ycf(7905, 0, -1.5, -90), "Horse1"); G.seat(G.cast("KnightSilver", 0, 0, 0, "Rider1", 50), h1)
+  local h2 = G.creature("Warhorse", ycf(7898, 0, 9.5, -90), "Horse2"); G.seat(G.cast("KnightAzure", 0, 0, 0, "Rider2", 50), h2)
+  G.key("Key1", Vector3.new(7947.5, 5.2, 4.3), 1.4, 7)
   G.emitter("GateDust", CFrame.new(7915, 0.4, 3), {rate = 18, col = C(214, 190, 150), s0 = 2, s1 = 6, a0 = 0.55, l0 = 1, l1 = 2, v0 = 2, v1 = 5, spread = 60})
 end
 S[2] = function() golem() end

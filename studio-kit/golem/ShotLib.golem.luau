@@ -5,7 +5,7 @@ local rad, sin = math.rad, math.sin
 local function look(a, b) return CFrame.lookAt(a, b) end
 local function part(m, n) for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") and d.Name == n then return d end end end
 local hcache = {}
-local function gHead(g) local p = hcache[g]; if not p then p = part(g, "Head"); hcache[g] = p end; return p and p.Position or V3(7911, 27, 0) end
+local function gHead(g) local p = hcache[g]; if not p then p = part(g, "Head"); hcache[g] = p end; return p and p.Position or V3(7914, 36, 0) end
 local function headOf(m) local h = m:FindFirstChild("FaceHead") or m:FindFirstChild("Head"); return h.Position end
 -- golem sitting on the gate; sleep 1 = head bowed
 local function gSit(S, g, sleep, lift)
@@ -25,13 +25,13 @@ update = function(t, k, S)
   local g, h = sleepGolem(S), S.act("Hero")
   S.hface(h, "overlooked"); S.pose(h, {neck = {rad(4), 0, 0}})
   local h1, h2 = S.act("Horse1"), S.act("Horse2")
-  local x1 = 7905 + 31 * S.clamp((t + 0.3) / 2.9, 0, 1); local x2 = 7898 + 30 * S.clamp(t / 2.69, 0, 1)
-  h1:PivotTo(CF(x1, 0, -4) * CFrame.Angles(0, rad(-90), 0)); h2:PivotTo(CF(x2, 0, 11) * CFrame.Angles(0, rad(-90), 0))
+  local x1 = 7905 + 30 * S.clamp((t + 0.3) / 2.9, 0, 1); local x2 = 7898 + 30 * S.clamp(t / 2.69, 0, 1)
+  h1:PivotTo(CF(x1, 0, -1.5) * CFrame.Angles(0, rad(-90), 0)); h2:PivotTo(CF(x2, 0, 9.5) * CFrame.Angles(0, rad(-90), 0))
   S.creatureWalk(h1, t, 0.75, 15); S.creatureWalk(h2, t + 0.25, 0.75, 15)
   local gp = gHead(g)
   local x = S.ease(S.sm(0.06, 0.40, k))
-  local aim = gp:Lerp(V3(7930, 11.5, 2.4), x)
-  local V = S.lerp(12, 64, x) - 4 * S.sm(0.40, 1, k)
+  local aim = gp:Lerp(V3(7930, 14, 2.4), x)
+  local V = S.lerp(12, 68, x) - 4 * S.sm(0.40, 1, k)
   local from = V3(7949.6 - 1.0 * S.sm(0.40, 1, k), 3.4, 4.7)
   return look(from, aim), V, 0.002 + 0.006 * S.sm(0.12, 0.25, k) * (1 - S.sm(0.25, 0.45, k))
 end, focus = function() return 5.6 end, focusR = 3.5, far = 0.06}
@@ -45,8 +45,8 @@ end, focus = function() return 120 end, focusR = 90, far = 0.05}
 L[3] = {t0 = 5.04, t1 = 6.01, light = "sunrise_gold", need = {"Golem"},
 update = function(t, k, S)
   local g = sleepGolem(S); local gp = gHead(g)
-  return look(gp + V3(13.5, -9.5, 4.5):Lerp(gp + V3(11, -8.6, 3.6), S.ease(k)), gp + V3(0, 0.4, 0)), 40, 0.0015
-end, focus = function() return 16 end, focusR = 6, far = 0.3}
+  return look(gp + V3(20, -15, 6.5):Lerp(gp + V3(17, -13.5, 5.4), S.ease(k)), gp + V3(0, 0.8, 0)), 40, 0.0015
+end, focus = function() return 25 end, focusR = 6, far = 0.3}
 -- 4  6.01-7.83  "Knights pick their squires under him." the Captain taps Finn; golem on the gate behind
 L[4] = {t0 = 6.01, t1 = 7.83, light = "golden", need = {"Golem", "Hero", "Captain", "TownKidFinn"},
 update = function(t, k, S)
