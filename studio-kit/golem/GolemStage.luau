@@ -18,7 +18,7 @@ local function kids(skip) for _, k in ipairs(KIDS) do if not (skip and skip[k[1]
 local function torch(name, x, z, h)
   G.part(name .. "Post", Vector3.new(0.35, h, 0.35), CFrame.new(x, h / 2, z), C(64, 46, 32), M.Wood)
   local f = G.emitter(name, CFrame.new(x, h + 0.35, z), {rate = 45, col = C(255, 150, 50), s0 = 0.7, s1 = 0.1, a0 = 0.05, l0 = 0.35, l1 = 0.7, v0 = 1.2, v1 = 2.6, spread = 18, le = 1, tex = "rbxasset://textures/particles/fire_main.dds"})
-  local pl = Instance.new("PointLight"); pl.Name = "TorchLight"; pl.Color = C(255, 160, 70); pl.Range = 18; pl.Brightness = 2.5; pl.Shadows = true; pl.Parent = f
+  local pl = Instance.new("PointLight"); pl.Name = "TorchLight"; pl.Color = C(255, 160, 70); pl.Range = 14; pl.Brightness = 1.1; pl.Shadows = true; pl.Parent = f
   return f
 end
 G.torch = torch; G.golem = golem; G.hero = hero; G.chalk = chalk; G.kids = kids
@@ -41,7 +41,7 @@ S[5] = function() golem(); hero(); chalk(); kids(); G.cast("KnightSilver", 7957,
 S[6] = function() golem(); hero(); chalk() end
 S[7] = function() golem(); hero(); chalk(); torch("TorchA", 7957.5, 13.5, 4.2); torch("TorchB", 7966.5, 13.5, 4.2); torch("TorchC", 7962, 15.5, 5) end
 S[8] = function() golem(); G.cast("DarkKnight", 8004, 2, 90, "DK") end
-S[9] = function() golem(); chalk(); hero(); kids(); G.cast("DarkKnight", 7998, 6.6, 180, "DK") end
+S[9] = function() golem(); chalk(); hero(); kids(); G.cast("DarkKnight", 7998.3, 7.3, 180, "DK") end
 S[10] = function()
   golem(); hero(); chalk(); kids({Prince = true})
   G.cast("KnightSilver", 7974, 7.0, 180, "Silver"); G.cast("KnightAzure", 7980, 7.0, 180, "Azure"); G.cast("KnightCrimson", 7986, 7.0, 180, "Crimson")
