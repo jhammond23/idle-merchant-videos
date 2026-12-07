@@ -23,7 +23,7 @@ H.KR = H.HP - H.F * 8.5               -- golem root when kneeling to the kid
 H.YAW = math.atan2(-H.F.X, -H.F.Z)    -- facing the kid
 H.B1 = H.S0 + H.F * 14                -- war bear when he steps over it (riders facing the golem)
 H.B2 = H.HP + H.F * 14                -- war bear later, in front of the kid
-H.TROUGH = H.HP + H.F * 15 + H.RIGHT * 8
+H.TROUGH = H.HP + H.F * 15 + H.RIGHT * 6.5
 H.PATH = (H.KR - H.S0).Magnitude
 
 -- ===== poses (degrees; Body may carry y = drop) =====
@@ -98,7 +98,7 @@ function H.walkPose(dist, speed)
 end
 
 -- ===== the golem's timeline =====
-H.T = {wake = 29.95, lift0 = 33.39, lift1 = 35.2, lookDown = 38.9, push = 42.87, hop = 43.42, land = 44.45, stood = 45.6,
+H.T = {wake = 29.95, fis0 = 30.97, fis1 = 31.75, lift0 = 33.39, lift1 = 35.2, lookDown = 38.9, push = 42.87, hop = 43.42, land = 44.45, stood = 45.6,
   walk0 = 47.5, walk1 = 49.18, walk2 = 52.55, kneel1 = 54.0}
 function H.walkS(t)
   local T = H.T
@@ -165,8 +165,7 @@ function H.golemAt(S, g, t, opts)
   if opts.pose then opts.pose(pose, t) end
   g:PivotTo(root)
   H.apply(S, g, pose)
-  local glowX = sm(T.wake, T.wake + 0.45, t)
-  S.golemGlow(g, (t < T.wake + 1.0) and glowX or 1, t < T.wake + 1.0)
+  S.golemGlow(g, sm(T.wake, T.wake + 0.45, t), sm(T.fis0, T.fis1, t))
   return max(0, imp)
 end
 

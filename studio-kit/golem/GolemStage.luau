@@ -49,4 +49,72 @@ S[10] = function()
 end
 S[11] = function() golem(); hero(); chalk() end
 S[12] = function() golem(); hero(7962, LZ, -61); G.cast("Prince", 7968, 6.6, 119, "Prince"); G.cast("DarkKnight", 7971.5, 4.2, 125, "DK") end
+-- ===== shots 13-34 (Claude, 12-07 v2) =====
+local H = require(game.ReplicatedStorage.GolemHelp:Clone())
+local V3 = Vector3.new
+local function seatAt(rider, mount, off)
+  local seat = mount:FindFirstChild("Saddle", true)
+  local hrp = rider.HumanoidRootPart; local lt = rider.LowerTorso
+  local d = hrp.Position.Y - (lt.Position.Y - lt.Size.Y / 2)
+  rider:PivotTo(seat.CFrame * CFrame.new(0, seat.Size.Y / 2 + d - 0.35, 0) * (off or CFrame.identity))
+  hrp.Anchored = false
+  local w = Instance.new("WeldConstraint"); w.Part0 = seat; w.Part1 = hrp; w.Parent = hrp
+  rider:SetAttribute("Seated", true); return rider
+end
+local function bear(pos, yaw, riders)
+  local b = G.creature("WarBear", CFrame.new(pos.X, 0, pos.Z) * CFrame.Angles(0, yaw, 0), "Bear")
+  if riders ~= false then
+    seatAt(G.cast("DarkKnight", 0, 0, 0, "DK", 50), b, CFrame.new(0, 0, -0.3))
+    seatAt(G.cast("Prince", 0, 0, 0, "Prince", 50), b, CFrame.new(0, -0.12, 1.75))
+  end
+  return b
+end
+local function goldLight(name, pos, br, range)
+  local p = G.part(name, V3(0.2, 0.2, 0.2), CFrame.new(pos), C(0, 0, 0)); p.Transparency = 1
+  local l = Instance.new("PointLight"); l.Color = C(255, 196, 90); l.Brightness = br or 0; l.Range = range or 10; l.Shadows = false; l.Parent = p
+  return p
+end
+local function dust(name, pos, size, col)
+  return G.emitter(name, CFrame.new(pos), {rate = 0, col = col or C(214, 190, 150), s0 = size or 3, s1 = (size or 3) * 2.6, a0 = 0.45, l0 = 1.2, l1 = 2.4, v0 = 6, v1 = 14, spread = 80, acc = V3(0, -1.5, 0)})
+end
+local function trough()
+  local cf = CFrame.new(H.TROUGH) * CFrame.Angles(0, H.YAW, 0)
+  local wood = C(112, 80, 50)
+  G.part("TroughBase", V3(3.6, 0.4, 9.6), cf * CFrame.new(0, 0.2, 0), wood, M.WoodPlanks)
+  G.part("TroughL", V3(0.4, 2.5, 9.6), cf * CFrame.new(-1.6, 1.25, 0), wood, M.WoodPlanks)
+  G.part("TroughR", V3(0.4, 2.5, 9.6), cf * CFrame.new(1.6, 1.25, 0), wood, M.WoodPlanks)
+  G.part("TroughF", V3(3.6, 2.5, 0.4), cf * CFrame.new(0, 1.25, -4.6), wood, M.WoodPlanks)
+  G.part("TroughB", V3(3.6, 2.5, 0.4), cf * CFrame.new(0, 1.25, 4.6), wood, M.WoodPlanks)
+  local w = G.part("TroughWater", V3(2.8, 1.7, 8.8), cf * CFrame.new(0, 1.3, 0), C(78, 150, 176), M.Glass); w.Transparency = 0.3
+  return cf
+end
+G.bear = bear; G.trough = trough; G.goldLight = goldLight; G.dust = dust
+local SITTING = function() return golem() end
+S[13] = function() golem(); hero(7962, LZ, -61); G.cast("Prince", 7968, 6.6, 119, "Prince"); G.cast("DarkKnight", 7971.5, 4.2, 125, "DK") end
+S[14] = function() golem(); hero(7962, LZ, 0) end
+S[15] = function() golem(); hero(7962, LZ, 0) end
+S[16] = function() golem(); hero(7962, LZ, 0); local c = G.part("LineChalk2", V3(30, 0.05, 0.9), CFrame.new(7962, 0.03, 9.1), C(238, 230, 208)); c.Transparency = 0.15
+  G.emitter("SandDrift", CFrame.new(7958, 0.3, 9.6), {rate = 26, col = C(222, 200, 160), s0 = 0.12, s1 = 0.3, a0 = 0.35, l0 = 1.2, l1 = 2.2, v0 = 2.5, v1 = 4, spread = 12, acc = V3(0, 0, 0)}) end
+S[17] = function() golem() end
+S[18] = function() golem(); G.emitter("BrowDust", CFrame.new(7917.5, 35, 0), {rate = 0, col = C(190, 200, 170), s0 = 0.15, s1 = 0.35, a0 = 0.25, l0 = 1.5, l1 = 2.5, v0 = 0.4, v1 = 1.2, spread = 70, acc = V3(0, -2, 0)}) end
+S[19] = function() golem(); goldLight("ChestGlow", V3(7919, 27, 0), 0, 26) end
+S[20] = function() golem(); hero(7962, LZ, 90); goldLight("LanternLight", V3(7958.5, 7.5, 10.4), 0, 9) end
+S[21] = function() golem()
+  dust("NeckDust", V3(7916, 33, 0), 1.6, C(188, 190, 170)); dust("ShoulderDustL", V3(7915, 30, -6.5), 1.4, C(188, 190, 170)); dust("ShoulderDustR", V3(7915, 30, 6.5), 1.4, C(188, 190, 170))
+  G.emitter("MossFall", CFrame.new(7916, 33, 0), {rate = 0, col = C(110, 150, 90), s0 = 0.25, s1 = 0.4, a0 = 0.1, l0 = 1.6, l1 = 2.4, v0 = 2, v1 = 4, spread = 60, acc = V3(0, -12, 0)}) end
+S[22] = function() golem(); hero(7962, LZ, 90); bear(H.B1 + V3(30, 0, -9), math.rad(73), true) end
+S[23] = function() golem(); bear(H.B1, H.YAW + math.pi, true) end
+S[24] = function() golem(); bear(H.B1, H.YAW + math.pi, true) end
+S[25] = function() golem(); hero(7962, LZ, 90); bear(H.B1, H.YAW + math.pi, true) end
+S[26] = function() golem(); bear(H.B1, H.YAW + math.pi, true); dust("LandDust", H.S0 + V3(0, 0.6, 0), 4.5); dust("LandDust2", H.S0 + V3(3, 0.4, 2), 3) end
+S[27] = function() golem(); bear(H.B1, H.YAW + math.pi, true) end
+S[28] = function() golem(); hero(7962, LZ, 74.5); bear(H.B1, H.YAW + math.pi, true); dust("StepDust", H.B1 + V3(0, 0.4, 0), 3) end
+S[29] = function() golem(); hero(H.HP.X, H.HP.Z, math.deg(H.YAW) + 180); dust("StepDust", H.KR - H.F * 6 + V3(0, 0.4, 0), 3) end
+S[30] = function() golem(); hero(H.HP.X, H.HP.Z, math.deg(H.YAW) + 180); chalk() end
+S[31] = function() golem(); hero(H.HP.X, H.HP.Z, math.deg(H.YAW) + 180); chalk(); dust("KneelDust", H.KR - H.F * 1.5 + H.RIGHT * 3 + V3(0, 0.4, 0), 3.5) end
+S[32] = function() golem(); bear(H.B2, H.YAW + math.pi, true) end
+S[33] = function() golem(); hero(H.HP.X, H.HP.Z, math.deg(H.YAW) + 180); goldLight("FaceGold", H.HP + H.F * -1.2 + V3(0, 6, 0), 1.2, 9) end
+S[34] = function() golem(); local b = bear(H.B2, H.YAW + math.pi, false); seatAt(G.cast("DarkKnight", 0, 0, 0, "DK", 50), b, CFrame.new(0, 0, -0.3))
+  local p = G.cast("Prince", 0, 0, 0, "Prince", 50); local back = b:FindFirstChild("Saddle", true)
+  p:PivotTo(back.CFrame * CFrame.new(0, 3.0, 1.8)); p:SetAttribute("StandOn", true) end
 return G

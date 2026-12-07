@@ -166,6 +166,7 @@ update = function(t, k, S)
   local h = S.act("Hero"); S.hface(h, "hurt"); M.idle(h, t, 0.2)
   local pp, hp = headOf(p), headOf(h)
   M.lookAt(p, hp, 0.8); M.lookAt(d, hp, 0.5)
+  M.talk(p, t, "Prince")
   local dd = V3(pp.X - hp.X, 0, pp.Z - hp.Z).Unit; local side = V3(-dd.Z, 0, dd.X)
   local from = hp - dd * 2.8 + side * 1.0 + V3(0, 0.5, 0)
   S._fd12 = (pp - from).Magnitude

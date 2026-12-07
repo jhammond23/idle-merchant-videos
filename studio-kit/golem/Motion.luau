@@ -216,4 +216,84 @@ function M.drive(m, t, ta, tb, p0, p1, opts)
   m:PivotTo(CF(pos.X, opts.y or p0.Y, pos.Z) * CFrame.Angles(0, yaw, 0))
   return s * len + (opts.dist0 or 0), vf * len / (tb - ta), pos
 end
+-- ===== talking =====
+-- lip-sync from LipSync (one open/close per syllable, built from the word timings); call AFTER S.face so it wins
+local LS
+function M.lipAt(who, t)
+  LS = LS or require(game:GetService("ReplicatedStorage"):WaitForChild("LipSync"))
+  for _, w in ipairs(LS) do
+    if w.who == who and t >= w.t0 and t < w.t1 then
+      local x = (t - w.t0) * 100; local i = math.floor(x); local f = x - i
+      local function g(a) local v0, v1 = a[i + 1] or 0, a[i + 2] or 0; return (v0 + (v1 - v0) * f) / 99 end
+      return g(w.jaw), g(w["round"]), g(w.wide), true
+    end
+  end
+  return 0, 0, 0, false
+end
+function M.talk(m, t, who, gain)
+  local j, r, w, on = M.lipAt(who, t)
+  if not on or not m then return 0 end
+  local h = m:FindFirstChild("Head"); local fc = h and h:FindFirstChildOfClass("FaceControls"); if not fc then return j end
+  gain = gain or 1
+  local function set(p, v) pcall(function() fc[p] = clamp(v, 0, 1) end) end
+  set("JawDrop", j * 0.9 * gain); set("Funneler", r * 0.75); set("Pucker", r * 0.25)
+  set("LeftLipStretcher", w * 0.45); set("RightLipStretcher", w * 0.45)
+  set("LeftUpperLipRaiser", j * 0.4); set("RightUpperLipRaiser", j * 0.4)
+  set("LeftLowerLipDepressor", j * 0.5); set("RightLowerLipDepressor", j * 0.5)
+  set("LipsTogether", j < 0.06 and 0.4 or 0)
+  return j
+end
+-- closed helmet (Dark Knight): the head jerks on each syllable and the eye slits flare
+local eyesC = setmetatable({}, {__mode = "k"})
+function M.talkHelm(m, t, who, extraNeck)
+  local j, _, _, on = M.lipAt(who, t)
+  if not m then return 0 end
+  local eyes = eyesC[m]
+  if not eyes then
+    eyes = {}
+    for _, d in ipairs(m:GetDescendants()) do
+      if d:IsA("BasePart") and d.Material == Enum.Material.Neon and d.Color.R > 0.5 and d.Color.G < 0.4 then eyes[#eyes + 1] = {d, d.Color} end
+    end
+    eyesC[m] = eyes
+  end
+  for _, e in ipairs(eyes) do e[1].Color = e[2]:Lerp(Color3.fromRGB(255, 150, 120), on and j * 0.8 or 0) end
+  if on then M.over(m, {neck = {rad(10) * j + (extraNeck or 0), 0, rad(3) * sin(t * 23) * j}}) end
+  return j
+end
+-- crowd in the Arena stands (world dressing, not Stage): mode "laugh" | "jolt" | "bow" | "cheer" | nil (reset)
+local crowdList
+function M.crowd(S, t, mode, amt)
+  if not crowdList then
+    crowdList = {}
+    local f = workspace:FindFirstChild("Bank") and workspace.Bank:FindFirstChild("Worlds") and workspace.Bank.Worlds:FindFirstChild("Arena")
+    f = f and f:FindFirstChild("Dressing"); f = f and f:FindFirstChild("Spectators and officials")
+    if f then for i, m in ipairs(f:GetChildren()) do if m:IsA("Model") then crowdList[#crowdList + 1] = {m, i * 0.61} end end end
+  end
+  amt = amt or 1
+  for _, c in ipairs(crowdList) do
+    local m, ph = c[1], c[2]
+    if mode == "laugh" then
+      local b = sin(t * 15 + ph)
+      M.over(m, {waist = {rad(-4 + 7 * b) * amt, 0, 0}, neck = {rad(14 + 6 * sin(t * 15 + ph + 1)) * amt, 0, 0},
+        ls = {rad(35) * amt, 0, rad(18) * amt}, rs = {rad(35) * amt, 0, rad(-18) * amt}, le = {rad(70) * amt, 0, 0}, re = {rad(70) * amt, 0, 0}})
+      S.face(m, "laugh")
+    elseif mode == "cheer" then
+      local b = sin(t * 11 + ph)
+      M.over(m, {ls = {rad(160 + 12 * b) * amt, 0, rad(-12)}, rs = {rad(160 - 12 * b) * amt, 0, rad(12)}, neck = {rad(12) * amt, 0, 0}})
+      S.face(m, "open")
+    elseif mode == "jolt" then
+      M.over(m, {waist = {rad(8 * amt * sin(t * 30 + ph)), 0, 0}, neck = {rad(12) * amt, 0, 0}})
+      S.face(m, "shock")
+    elseif mode == "bow" then
+      M.over(m, {waist = {rad(-38) * amt, 0, 0}, neck = {rad(-25) * amt, 0, 0}, ls = {rad(12) * amt, 0, 0}, rs = {rad(12) * amt, 0, 0}})
+      S.face(m, "neutral")
+    elseif mode == "gasp" then
+      M.over(m, {waist = {rad(6) * amt, 0, 0}, neck = {rad(16) * amt, 0, 0}})
+      S.face(m, "shock")
+    else
+      M.over(m, {waist = {0, 0, 0}, neck = {0, 0, 0}, ls = {0, 0, 0}, rs = {0, 0, 0}, le = {0, 0, 0}, re = {0, 0, 0}})
+      S.face(m, "neutral")
+    end
+  end
+end
 return M
