@@ -64,8 +64,9 @@ update = function(t, k, S)
   M.idle(finn, t, 1.3); M.lookAt(finn, headOf(cap), 0.9)
   if t > 7.15 then S.face(finn, "smile") end
   for i, nm in ipairs({"Silver", "Azure", "Crimson"}) do local kn = S.act(nm); if kn then M.lookAt(kn, headOf(S.act(KIDS[i + 1])), 0.6) end end
-  return look(V3(7985.5, 5.2, 20.5):Lerp(V3(7984.5, 5.0, 19.6), S.ease(k)), V3(7962, 7, 7)), 66, 0.0018
-end, focus = function() return 21 end, focusR = 12, far = 0.12}
+  -- down the corridor between the knights and the kids: Captain and Finn in profile, the golem asleep above them
+  return look(V3(7977.2, 4.3, 8.5):Lerp(V3(7976.2, 4.4, 8.5), S.ease(k)), V3(7963, 8.2, 8.6)), 52, 0.0018
+end, focus = function() return 9 end, focusR = 4, far = 0.15}
 -- 5  7.83-9.37  "Nobody ever picks me." medium on the kid; a knight walks past without looking
 L[5] = {t0 = 7.83, t1 = 9.37, light = "golden", need = {"Hero", "Walker"},
 init = function(S) M.preload(acts(S, {"Hero", "Walker", table.unpack(KIDS)}), {"idle", "walk"}) end,
