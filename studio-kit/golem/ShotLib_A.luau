@@ -99,7 +99,7 @@ update = function(t, k, S)
   local h = S.act("Hero"); S.hface(h, "overlooked"); M.idle(h, t, 0.2); M.over(h, {neck = {rad(-6), 0, 0}})
   for i, n in ipairs({"TorchA", "TorchB", "TorchC"}) do
     local on = k < ({0.3, 0.5, 0.74})[i]
-    local p = S.act(n); if p then local pe = p:FindFirstChildOfClass("ParticleEmitter"); if pe then pe.Enabled = on end; local l = p:FindFirstChild("TorchLight"); if l then l.Enabled = on; l.Brightness = (i == 3 and 1.4 or 1.7) * (1 + 0.18 * math.noise(t * 6, i)) end end
+    local p = S.act(n); if p then local pe = p:FindFirstChildOfClass("ParticleEmitter"); if pe then pe.Enabled = on end; local l = p:FindFirstChild("TorchLight"); if l then l.Enabled = on; l.Brightness = (i == 3 and 0.8 or 0.42) * (1 + 0.18 * math.noise(t * 6, i)); l.Range = i == 3 and 12 or 9 end end
   end
   local hp = headOf(h)
   return look((hp + V3(0.8, -1.8, -6.5)):Lerp(hp + V3(0.6, -1.6, -5.8), S.ease(k)), hp + V3(0, -0.8, 0)), 52, 0.0012
