@@ -31,7 +31,7 @@ end, focus = function() return 120 end, focusR = 90, far = 0.05}
 L[3] = {t0 = 5.04, t1 = 6.01, light = "sunrise_gold", need = {"Golem"},
 update = function(t, k, S)
   local g = sleepGolem(S); local gp = gHead(g)
-  return look(gp + V3(20, -15, 6.5):Lerp(gp + V3(17, -13.5, 5.4), S.ease(k)), gp + V3(0, 0.8, 0)), 40, 0.0015
+  return look((gp + V3(20, -15, 6.5)):Lerp(gp + V3(17, -13.5, 5.4), S.ease(k)), gp + V3(0, 0.8, 0)), 40, 0.0015
 end, focus = function() return 25 end, focusR = 6, far = 0.3}
 -- 4  6.01-7.83  "Knights pick their squires under him." the Captain taps Finn; golem on the gate behind
 L[4] = {t0 = 6.01, t1 = 7.83, light = "golden", need = {"Golem", "Hero", "Captain", "TownKidFinn"},
@@ -40,15 +40,15 @@ update = function(t, k, S)
   S.hface(S.act("Hero"), "overlooked")
   tap(S, S.act("Captain"), k, 0.1, 0.55)
   if k > 0.55 then S.face(S.act("TownKidFinn"), "smile") end
-  return look(V3(7990.5, 4.6, 4.2):Lerp(V3(7989.5, 4.5, 4.4), S.ease(k)), V3(7966, 4.6, 8.0)), 58, 0.0018
-end, focus = function() return 22 end, focusR = 12, far = 0.15}
+  return look(V3(7985.5, 5.2, 20.5):Lerp(V3(7984.5, 5.0, 19.6), S.ease(k)), V3(7962, 7, 7)), 66, 0.0018
+end, focus = function() return 21 end, focusR = 12, far = 0.12}
 -- 5  7.83-9.37  "Nobody ever picks me." medium on the kid; a knight walks past without looking
 L[5] = {t0 = 7.83, t1 = 9.37, light = "golden", need = {"Hero", "Walker"},
 update = function(t, k, S)
   local h = S.act("Hero"); S.hface(h, "overlooked")
   local w = S.act("Walker"); w:PivotTo(CF(7956.5 + 11 * k, w:GetPivot().Y, 7.2) * CFrame.Angles(0, rad(-90), 0)); S.walk(w, t, 0.55, 9)
   local hp = headOf(h)
-  return look(hp + V3(0.5, 0.1, -5.6):Lerp(hp + V3(0.4, 0.05, -4.8), S.ease(k)), hp + V3(0, -0.35, 0)), 46, 0.0015
+  return look((hp + V3(0.5, 0.1, -5.6)):Lerp(hp + V3(0.4, 0.05, -4.8), S.ease(k)), hp + V3(0, -0.35, 0)), 46, 0.0015
 end, focus = function() return 5.2 end, focusR = 1.6, far = 0.35}
 -- 6  9.37-11.49  "For five years..." time-lapse: the kid never moves while the sky runs from gold to night
 L[6] = {t0 = 9.37, t1 = 11.49, light = "golden", need = {"Hero"},
@@ -66,7 +66,7 @@ update = function(t, k, S)
     local p = S.act(n); if p then local pe = p:FindFirstChildOfClass("ParticleEmitter"); if pe then pe.Enabled = on end; local l = p:FindFirstChild("TorchLight"); if l then l.Enabled = on end end
   end
   local hp = headOf(S.act("Hero"))
-  return look(hp + V3(0.8, -1.8, -6.5):Lerp(hp + V3(0.6, -1.6, -5.8), S.ease(k)), hp + V3(0, -0.8, 0)), 52, 0.0012
+  return look((hp + V3(0.8, -1.8, -6.5)):Lerp(hp + V3(0.6, -1.6, -5.8), S.ease(k)), hp + V3(0, -0.8, 0)), 52, 0.0012
 end, focus = function() return 6.2 end, focusR = 3, far = 0.3}
 -- 8  13.05-14.70  "The champion, the Dark Knight," low angle as he strides in
 L[8] = {t0 = 13.05, t1 = 14.70, light = "golden", need = {"DK"},
