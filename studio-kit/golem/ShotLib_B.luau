@@ -192,7 +192,7 @@ update = function(t, k, S)
   riders(S, t, {dk = {waist = {rad(22 + 8 * jolt), 0, 0}, neck = {rad(18), 0, 0}}, pr = {waist = {rad(28 + 10 * jolt), 0, 0}, neck = {rad(16), 0, 0}}})
   S.face(S.act("Prince"), "shock")
   if k > 1.01 then M.crowd(S, t, nil) else M.crowd(S, t, "jolt", jolt + 0.4 * sm(0.1, 0.3, k)) end
-  return look(V3(7945, 1.3, 9.5), V3(7927, 7, 0) + V3(0, 3 * sm(0.3, 1, k), 0)), 58, 0.0018 + 0.03 * imp
+  return look(V3(7942, 1.4, 17.5), V3(7926, 9, 0) + V3(0, 3 * sm(0.3, 1, k), 0)), 60, 0.0018 + 0.03 * imp
 end, focus = function() return 20 end, focusR = 10, far = 0.15}
 
 -- 27 45.91-47.50 "The Dark Knight cheered." he pumps both fists; the giant stands right behind them
@@ -223,9 +223,9 @@ update = function(t, k, S)
   S.face(S.act("Prince"), "shock")
   M.idle(S.act("Hero"), t, 0.2)
   if s > 12 then once(S, "stepdust", function() S.emit("StepDust", 40) end) end
-  local c = H.B1 + F * 7.5 + RIGHT * 3.2 + V3(0, 1.4, 0)
-  return look(c, H.B1 - F * 3 + V3(0, 9.5, 0)), 72, 0.002 + 0.02 * imp
-end, focus = function() return 9 end, focusR = 6, far = 0.15}
+  local c = H.B1 + F * 13 + RIGHT * 4.5 + V3(0, 1.1, 0)
+  return look(c, H.B1 - F * 2 + V3(0, 9, 0)), 72, 0.002 + 0.02 * imp
+end, focus = function() return 14 end, focusR = 8, far = 0.15}
 
 -- 29 49.18-50.93 "The golem crossed the sand to the one kid" over the kid's shoulder as the giant comes on
 L[29] = {t0 = 49.18, t1 = 50.93, light = "golden", need = {"Golem", "Hero"},
@@ -257,9 +257,9 @@ update = function(t, k, S)
   local h = S.act("Hero"); S.hface(h, "shocked"); M.idle(h, t, 0.2); M.lookAt(h, gHead(g), 0.8)
   M.crowd(S, t, k > 1.01 and nil or "gasp", sm(0.4, 0.7, k))
   local mid = (H.KR + H.HP) / 2
-  local c = mid + RIGHT * 34 + F * 2 + V3(0, 4.5, 0)
-  return look(c:Lerp(c - RIGHT * 3, S.ease(k)), mid + V3(0, 8, 0)), 46, 0.0015 + 0.02 * imp
-end, focus = function() return 34 end, focusR = 14, far = 0.12}
+  local c = mid + RIGHT * 50 + F * 3 + V3(0, 5, 0)
+  return look(c:Lerp(c - RIGHT * 4, S.ease(k)), mid + V3(0, 10, 0)), 46, 0.0015 + 0.02 * imp
+end, focus = function() return 48 end, focusR = 18, far = 0.1}
 
 -- 32 54.82-57.13 "The Dark Knight thought the legend meant the champion." stunned on his bear, fist sinking
 L[32] = {t0 = 54.82, t1 = 57.13, light = "golden", need = {"Bear", "DK", "Prince", "Golem"},

@@ -19,7 +19,7 @@ H.S0 = V3(7926, 0, 0)                 -- where he lands
 H.HP = V3(7962, 0, 10)                -- the kid on the squire line
 local d0 = H.HP - H.S0; H.F = V3(d0.X, 0, d0.Z).Unit
 H.RIGHT = V3(-H.F.Z, 0, H.F.X)
-H.KR = H.HP - H.F * 8.5               -- golem root when kneeling to the kid
+H.KR = H.HP - H.F * 10.5               -- golem root when kneeling to the kid
 H.YAW = math.atan2(-H.F.X, -H.F.Z)    -- facing the kid
 H.B1 = H.S0 + H.F * 14                -- war bear when he steps over it (riders facing the golem)
 H.B2 = H.HP + H.F * 14                -- war bear later, in front of the kid
