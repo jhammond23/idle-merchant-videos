@@ -80,10 +80,10 @@ end, focus = function(t, S) return (headOf(S.act("DK")) - V3(7991, 0.9, 3.4)).Ma
 L[9] = {t0 = 14.70, t1 = 16.88, light = "golden", need = {"DK", "Prince"},
 update = function(t, k, S)
   sleepGolem(S)
-  tap(S, S.act("DK"), k, 0.35, 0.8)
-  S.face(S.act("Prince"), k > 0.75 and "smug" or "smile")
-  return look(V3(8006.5, 3.4, 8.6):Lerp(V3(8005.6, 3.5, 8.5), S.ease(k)), V3(7997.6, 4.0, 8.4)), 54, 0.0016
-end, focus = function() return 8.5 end, focusR = 4, far = 0.4}
+  tap(S, S.act("DK"), k, 0.25, 0.75, true)   -- left arm: the one on the camera side
+  S.face(S.act("Prince"), k > 0.7 and "smug" or "smile")
+  return look(V3(8011.0, 4.4, 8.9):Lerp(V3(8010.0, 4.5, 8.7), S.ease(k)), V3(7998, 4.8, 8.3)), 54, 0.0016
+end, focus = function() return 12.5 end, focusR = 5, far = 0.3}
 -- 10 16.88-18.16  "Every other kid got picked," knights lead the kids away
 L[10] = {t0 = 16.88, t1 = 18.16, light = "golden", need = {"Hero", "Silver", "Captain"},
 update = function(t, k, S)
@@ -111,7 +111,11 @@ update = function(t, k, S)
   sleepGolem(S)
   local p = S.act("Prince"); S.face(p, "smug"); S.pose(p, {rs = {rad(-90 * S.sm(0, 0.3, k)), 0, rad(6)}})
   S.face(S.act("DK"), "smug")
-  local pp = headOf(p)
-  return look(V3(7959.4, 4.7, 11.9):Lerp(V3(7959.9, 4.65, 11.6), S.ease(k)), pp + V3(0, -0.2, 0)), 40, 0.0016
-end, focus = function(t, S) return (headOf(S.act("Prince")) - V3(7959.6, 4.7, 11.8)).Magnitude end, focusR = 2.5, far = 0.4}
+  local h = S.act("Hero"); S.hface(h, "hurt")
+  local pp, hp = headOf(p), headOf(h)
+  local d = V3(pp.X - hp.X, 0, pp.Z - hp.Z).Unit; local side = V3(-d.Z, 0, d.X)
+  local from = hp - d * 2.8 + side * 1.0 + V3(0, 0.5, 0)
+  S._fd12 = (pp - from).Magnitude
+  return look(from:Lerp(from + d * 0.45, S.ease(k)), pp + V3(0, -0.3, 0)), 44, 0.0016
+end, focus = function(t, S) return S._fd12 or 8 end, focusR = 2.5, far = 0.4}
 return L

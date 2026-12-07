@@ -16,9 +16,10 @@ end
 H.gSit = gSit; H.gHead = gHead; H.headOf = headOf; H.part = part
 local function sleepGolem(S) local g = S.act("Golem"); if g then gSit(S, g, 1); S.golemGlow(g, 0) end; return g end
 H.sleepGolem = sleepGolem
-function H.tap(S, m, k, a, b)  -- knight's right-arm tap between k=a..b
+function H.tap(S, m, k, a, b, left)  -- knight's arm tap between k=a..b (right arm unless left)
   local up = S.sm(a, a + (b - a) * 0.45, k); local down = S.sm(a + (b - a) * 0.45, b, k)
-  S.pose(m, {rs = {rad(-110 * up + 40 * down), 0, rad(8)}, re = {rad(-20 * up), 0, 0}})
+  if left then S.pose(m, {ls = {rad(-110 * up + 40 * down), 0, rad(-8)}, le = {rad(-20 * up), 0, 0}})
+  else S.pose(m, {rs = {rad(-110 * up + 40 * down), 0, rad(8)}, re = {rad(-20 * up), 0, 0}}) end
 end
 
 return H

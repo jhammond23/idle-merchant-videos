@@ -111,7 +111,8 @@ function S.lerpLight(a, b, x)
   S.applySky(a, b, x)
   local pa, pb = S.presets[a], S.presets[b]
   local function lc(c1, c2) return c1:Lerp(c2, x) end
-  L.ClockTime = S.lerp(pa.ClockTime, pb.ClockTime, x); L.Brightness = S.lerp(pa.Brightness, pb.Brightness, x); L.ExposureCompensation = S.lerp(pa.Exposure, pb.Exposure, x)
+  local ca, cb = pa.ClockTime, pb.ClockTime; if cb - ca < -12 then cb = cb + 24 elseif cb - ca > 12 then ca = ca + 24 end
+  L.ClockTime = S.lerp(ca, cb, x) % 24; L.Brightness = S.lerp(pa.Brightness, pb.Brightness, x); L.ExposureCompensation = S.lerp(pa.Exposure, pb.Exposure, x)
   L.Ambient = lc(pa.Ambient, pb.Ambient); L.OutdoorAmbient = lc(pa.Outdoor, pb.Outdoor)
   local at = L:FindFirstChildOfClass("Atmosphere"); at.Density = S.lerp(pa.AtmD, pb.AtmD, x); at.Color = lc(pa.AtmC, pb.AtmC); at.Decay = lc(pa.AtmDecay, pb.AtmDecay); at.Haze = S.lerp(pa.Haze, pb.Haze, x)
   local cc = L:FindFirstChildOfClass("ColorCorrectionEffect"); cc.TintColor = lc(pa.Tint, pb.Tint)
