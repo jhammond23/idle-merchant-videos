@@ -14,7 +14,7 @@ gui.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 local function tc(t) local tf = math.max(0, math.floor(t * 100 + 0.5)); local a = (tf % 50) * 5; local b = (math.floor(tf / 50) % 25) * 10; local c = math.floor(tf / 1250) * 25
   tcs[1].BackgroundColor3 = Color3.fromRGB(a, a, a); tcs[2].BackgroundColor3 = Color3.fromRGB(b, b, b); tcs[3].BackgroundColor3 = Color3.fromRGB(c, c, c) end
 local function sentinel() for i = 1, 3 do tcs[i].BackgroundColor3 = Color3.new(1, 1, 1) end end
-local S = require(RS:WaitForChild("ShotCore")); local LIB = require(RS:WaitForChild("ShotLib"))
+local S = require(RS:WaitForChild("ShotCore")); local LIB = {}
 local SLOW = workspace:GetAttribute("Slow") or 5; S.SLOW = SLOW
 local plr = game:GetService("Players").LocalPlayer
 local fp = workspace:GetAttribute("FocusPos") or Vector3.new(7960, 10, 0)
@@ -34,7 +34,13 @@ end
 slowAll(workspace)
 local cur = nil
 local function stageN(n)
-  LIB = require(RS:WaitForChild("ShotLib"):Clone())
+  LIB = {}
+  for _, m in ipairs(RS:GetChildren()) do
+    if m:IsA("ModuleScript") and m.Name:match("^ShotLib_") then
+      local ok, part = pcall(require, m:Clone())
+      if ok and type(part) == "table" then for k, v in pairs(part) do LIB[k] = v end else warn("SHOTLIB PART ERR " .. m.Name .. " " .. tostring(part)) end
+    end
+  end
   local shot = LIB[n]; if not shot then return "noshot" end
   cc.Brightness = -1; sentinel()
   local cnt = stageShot:InvokeServer(n)
