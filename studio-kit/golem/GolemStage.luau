@@ -9,7 +9,7 @@ G.ycf = ycf
 G.GATE = ycf(7914.5, 11.2, 0, -90)     -- golem (x1.8) sitting on the West Gate facade, legs over the sign, facing into the Arena
 G.GS = 1.8
 local LZ = 10                          -- squire line z; kids face north (yaw 0)
-local function golem(cf) return G.creature("StoneGolem", cf or G.GATE, "Golem", G.GS) end
+local function golem(cf) local g = G.creature("StoneGolem", cf or G.GATE, "Golem"); g:ScaleTo(g:GetScale() * G.GS); g:PivotTo(cf or G.GATE); return g end
 function G.key(name, pos, br, range) local p = G.part(name or "Key", Vector3.new(0.2, 0.2, 0.2), CFrame.new(pos), C(0, 0, 0)); p.Transparency = 1; local l = Instance.new("PointLight"); l.Color = C(255, 222, 190); l.Brightness = br or 1.2; l.Range = range or 9; l.Shadows = false; l.Parent = p; return p end
 local function hero(x, z, yaw) return G.cast("Hero", x or 7962, z or LZ, yaw or 0, "Hero") end
 local function chalk() local s = G.part("LineChalk", Vector3.new(44, 0.05, 1.1), CFrame.new(7982, 0.03, LZ + 1.4), C(238, 230, 208)); s.Transparency = 0.2; return s end
