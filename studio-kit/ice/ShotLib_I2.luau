@@ -13,8 +13,8 @@ local function prepAll(S) M.preload(humans(S), {"idle", "walk", "run", "point", 
 local function once(S, key) if S["_" .. key] then return false end S["_" .. key] = true; return true end
 local TK = {"TownKidBea", "TownKidFinn", "TownKidPip", "TownKidNell", "Mira"}
 local function soldierStart(i) return V3(5040 + ((i - 1) // 2) * 3.4, 0, -6 + ((i - 1) % 2) * 2.6) end
-local function soldierEnd(i) return V3(5014 + ((i - 1) // 2) * 3.4, 0, -6 + ((i - 1) % 2) * 2.6) end
-local CAP0, CAP1 = V3(5036, 0, -4.7), V3(5010, 0, -4.7)
+local function soldierEnd(i) return V3(5017 + ((i - 1) // 2) * 3.4, 0, -6 + ((i - 1) % 2) * 2.6) end
+local CAP0, CAP1 = V3(5036, 0, -4.7), V3(5013, 0, -4.7)
 local function soldiers(S, t, mode, amt)
   for i = 1, 10 do
     local m = S.act("Soldier" .. i)
@@ -92,7 +92,7 @@ update = function(t, k, S)
   crowd(S, t); kids(S, t)
   heroFace(S, "grin1")
   local e = S.ease(k)
-  return look(V3(5058, 5.5, -4.6):Lerp(V3(5050, 5.2, -4.8), e), V3(5004, 24, -38)), 58, 0.004
+  return look(V3(5009, 3.6, -2.6):Lerp(V3(5006.5, 3.4, -2.9), e), V3(5045, 5.5, -5)), 56, 0.004
 end, focus = function() return 30 end, focusR = 20, far = 0.08}
 -- 20  33.71-35.70  "The dragon lowered its chin to the street." side: the head comes down, soldiers stop dead
 L[20] = {t0 = 33.71, t1 = 35.70, light = "day", need = {"IceDragon", "Soldier10"}, settle = 4,
@@ -116,7 +116,7 @@ update = function(t, k, S)
   crowd(S, t); kids(S, t)
   heroFace(S, "grin2")
   local e = S.ease(k)
-  return look(V3(5022, 15, 30):Lerp(V3(5021, 14, 27), e), V3(5000, 9, -42)), 58, 0.002
+  return look(V3(5017, 15, 33):Lerp(V3(5016, 14, 30), e), V3(5000, 9, -42)), 58, 0.002
 end, focus = function() return 60 end, focusR = 40, far = 0.05}
 -- 22  36.42-37.59  "To me." the hero turns to us, smug, the dragon's snout right behind him
 L[22] = {t0 = 36.42, t1 = 37.59, light = "day", need = {"IceDragon", "Hero"},
