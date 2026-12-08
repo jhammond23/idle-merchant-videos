@@ -72,16 +72,26 @@ local function crowd(n, cx, cz, rx, rz, seed)
 end
 local function hands() local h = kit("BoneHands", "Hands"); for _, m in ipairs(h:GetChildren()) do m:SetAttribute("Rest", m:GetPivot()) end; return h end
 local function leaf() local l = kit("Leaf", "Leaf"); l:SetAttribute("Rest", l:GetPivot()); return l end
-local function skel(i, x, z, yaw, y, warrior) return castAt(warrior and "SkeletonWarrior" or "Skeleton", "Sk" .. i, x, z, yaw, y) end
--- a cheap far skeleton: bone body, skull, two glowing eyes (anchored, one model)
+local WARRIORS = {"SkeletonWarrior", "SkelSpear", "SkelArcher", "SkeletonWarrior", "SkelBrute", "SkelSpear", "Skeleton"}
+local function skel(i, x, z, yaw, y, warrior) return castAt(warrior and WARRIORS[(i - 1) % #WARRIORS + 1] or "Skeleton", "Sk" .. i, x, z, yaw, y) end
+-- a far skeleton: a static copy of one of the armored types (no Humanoid), feet on the ground, facing the castle (+Z)
+local FARSRC = {}
 local function farSkel(i, x, z, y)
-  local m = Instance.new("Model"); m.Name = "F" .. i
-  local bone = C(232, 226, 206)
-  G.part("B", V3(1.4, 2.8, 0.8), CF(x, y + 2.2, z), bone, M.SmoothPlastic, nil, m)
-  G.part("L", V3(1.2, 1.6, 0.6), CF(x, y + 0.8, z), bone:Lerp(C(0, 0, 0), 0.2), M.SmoothPlastic, nil, m)
-  G.part("H", V3(1.3, 1.3, 1.3), CF(x, y + 4.1, z), bone, M.SmoothPlastic, Enum.PartType.Ball, m)
-  for _, sx in ipairs({-0.28, 0.28}) do G.part("E", V3(0.32, 0.32, 0.32), CF(x + sx, y + 4.15, z + 0.55), C(150, 225, 255), M.Neon, Enum.PartType.Ball, m) end
-  G.part("S", V3(0.2, 1.8, 1.8), CF(x - 0.9, y + 2.1, z + 0.2) * ANG(0, 0, 0), C(110, 74, 44), M.WoodPlanks, Enum.PartType.Cylinder, m)
+  local name = WARRIORS[(i * 7 - 1) % #WARRIORS + 1]
+  local src = FARSRC[name]
+  if not src then
+    src = SS.Cast[name]:Clone()
+    for _, d in ipairs(src:GetDescendants()) do
+      if d:IsA("Humanoid") or d:IsA("LuaSourceContainer") then d:Destroy() elseif d:IsA("BasePart") then d.Anchored = true; d.CanCollide = false; d.CastShadow = false end
+    end
+    local hrp = src:FindFirstChild("HumanoidRootPart"); local look = hrp.CFrame.LookVector
+    src:PivotTo(CF(0, 0, 0) * ANG(0, math.pi - math.atan2(-look.X, -look.Z), 0) * (src:GetPivot() - src:GetPivot().Position))
+    local cf, sz = src:GetBoundingBox(); src:SetAttribute("Foot", src:GetPivot().Y - (cf.Y - sz.Y / 2))
+    FARSRC[name] = src
+  end
+  local m = src:Clone(); m.Name = "F" .. i
+  local p = m:GetPivot()
+  m:PivotTo(CF(x, y + src:GetAttribute("Foot"), z) * (p - p.Position))
   m.Parent = stage(); return m
 end
 local function ground(x, z) return G.groundY(x, z) end
@@ -204,7 +214,7 @@ S[30] = function() catapult("Catapult", 160, 39.4, false); for i = 1, 2 do local
 S[31] = function()
   catapult("Launcher", 140, 39.4, true); pebble(); G.burst("Spark", C(200, 255, 150))
   local x, z = polar(140, 58); local y = ground(x, z)
-  local m = skel(1, x, z, 140, y, true); m:SetAttribute("P0", V3(x, y, z)); m:SetAttribute("Yaw", rad(140))
+  local m = skel(1, x, z, 140, y, false); m:SetAttribute("P0", V3(x, y, z)); m:SetAttribute("Yaw", rad(140))
   local hb = G.part("BonkHelm", V3(1.5, 0.7, 1.5), CF(0, -300, 0), C(122, 78, 52), M.CorrodedMetal, Enum.PartType.Ball)
   local rim = G.part("BonkRim", V3(0.12, 1.9, 1.9), CF(0, -300, 0), C(100, 64, 44), M.CorrodedMetal, Enum.PartType.Cylinder)
   local w = Instance.new("WeldConstraint"); rim.CFrame = hb.CFrame * CF(0, -0.2, 0) * ANG(0, 0, rad(90)); hb.Anchored = true; rim.Anchored = false; w.Part0 = hb; w.Part1 = rim; w.Parent = rim

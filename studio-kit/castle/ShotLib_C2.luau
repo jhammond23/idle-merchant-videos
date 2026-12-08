@@ -207,8 +207,8 @@ end, focus = function() return 6.5 end, focusR = 3, far = 0.35}
 L[27] = {t0 = 47.32, t1 = 50.19, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local a = lerp(200, 245, S.ease(k))
-  local cam = H.polar(a, 74, 46)
+  local a = lerp(20, 65, S.ease(k))
+  local cam = H.polar(a, 80, 52)
   H.idleAll(S, t); H.gate(0)
   return look(cam, V3(CX - 4, 8, CZ - 6)), 46
 end, focus = function() return 80 end, focusR = 40, far = 0.1}
