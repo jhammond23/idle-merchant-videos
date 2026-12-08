@@ -220,7 +220,7 @@ end
 local function base(full, opts)
   G.water(full)
   opts = opts or {}
-  workspace.Terrain.WaterTransparency = opts.clear and 0.82 or 0.34
+  workspace.Terrain.WaterTransparency = opts.clear and 0.62 or 0.34
   if not full then G.seabed() end
   if opts.slab then G.slab() end
 end

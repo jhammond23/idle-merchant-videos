@@ -43,7 +43,7 @@ update = function(t, k, S)
   local lv = S.act("Leviathan")
   if lv then
     local sw = 1.2 * sin(t * 2.4)
-    H.K.pose(lv, {V3(13925, -60, -118), V3(13938, -26, -96), V3(13962 + sw, -21, -74), V3(13984, -18.5, -57), V3(13999 - sw, -16.5, -45), V3(14008, -15.5, -35.5 + 1.5 * t)},
+    H.K.pose(lv, {V3(13925, -70, -118), V3(13938, -34, -96), V3(13962 + sw, -27, -74), V3(13984, -25, -57), V3(13999 - sw, -23.5, -45), V3(14009, -21.5, -36 + 1.5 * t)},
       {headDir = V3(0.28, 0.04, 1).Unit, dorsal = Vector3.yAxis, jaw = 0})
   end
   local names = {"Hero", "TownKidBea", "Prince", "TownKidFinn", "TownKidPip", "TownKidNell", "Mira"}
@@ -56,7 +56,7 @@ update = function(t, k, S)
     H.ring(S, "Ring" .. i, t, ta + 1.45, land + V3(0, 0.05, 0), 3)
   end
   local e = S.ease(k)
-  return look(V3(14031, 34, -58):Lerp(V3(14027, 17, -44), e), V3(14014, -9, -33):Lerp(V3(14016, -2, -24), e)), S.lerp(66, 56, e), 0.003
+  return look(V3(14018, 23, -57):Lerp(V3(14017, 12.5, -42), e), V3(14011, -8, -31):Lerp(V3(14014, -1.5, -22), e)), S.lerp(64, 54, e), 0.003
 end, focus = function() return 30 end, focusR = 20, far = 0.08}
 -- 2  1.33-3.31  "the sea gives you a creature": a little turtle pops up for Nell
 L[2] = {t0 = 1.33, t1 = 3.31, light = "golden", need = {"LittleTurtle", "TownKidNell"},
@@ -75,7 +75,7 @@ update = function(t, k, S)
     M.over(nell, {ls = {rad(150) * ch, 0, rad(-14)}, rs = {rad(150) * ch, 0, rad(14)}, neck = {rad(-22) * (1 - ch) + rad(8) * ch, 0, 0}})
     S.face(nell, ch > 0.4 and "laugh" or "open")
   end
-  return look(V3(14034.5, -2.4, -34):Lerp(V3(14033.5, -2.2, -32.6), S.ease(k)), V3(14029, -1.2, -22)), 50, 0.002
+  return look(V3(14029.5, -3.0, -34):Lerp(V3(14029.3, -2.8, -32.8), S.ease(k)), V3(14029, -0.8, -22)), 50, 0.002
 end, focus = function() return 9 end, focusR = 5, far = 0.3}
 -- 3  3.31-4.50  "You throw one coin." Pip throws, the coin flies over the camera
 L[3] = {t0 = 3.31, t1 = 4.50, light = "golden", need = {"TownKidPip", "Coin1"},
