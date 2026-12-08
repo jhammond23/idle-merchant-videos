@@ -345,13 +345,11 @@ local function turtle(S, t)
   local ef = tt:FindFirstChild("TurtleEye")
   if rel and ef then
     local ecf = cf * rel
-    local op = H.sm(93.38, 93.8, t)
-    local blink = 0
-    local lt, lb, g, pu = ef:FindFirstChild("LidTop"), ef:FindFirstChild("LidBot"), ef:FindFirstChild("EyeGlow"), ef:FindFirstChild("Pupil")
-    if lt then lt.CFrame = ecf * CF(0, 2.2 + 5.6 * op, -1.6) end
-    if lb then lb.CFrame = ecf * CF(0, -2.2 - 5.6 * op, -1.6) end
-    if g then g.CFrame = ecf; local l = g:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 4 * op end end
-    if pu then pu.CFrame = ecf * CF(0, 0, -1.2) * CF(0.35 * sin(t * 1.7) * op, 0, 0) end
+    local op = H.sm(93.38, 93.75, t)
+    local g, pu, so = ef:FindFirstChild("EyeGlow"), ef:FindFirstChild("Pupil"), ef:FindFirstChild("Socket")
+    if so then so.CFrame = ecf * CF(0, 0, 0.9) end
+    if g then g.Size = V3(11, 0.6 + 11.4 * op, 4); g.CFrame = ecf; local l = g:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 0.6 + 4.4 * op end end
+    if pu then pu.Size = V3(1.6, 0.5 + 9.5 * op, 0.6); pu.CFrame = ecf * CF(0.4 * sin(t * 1.7) * op, 0, -1.9) end
   end
   if t > 94.9 and not S._rs then S._rs = true; for i = 1, 4 do S.rate("RiseSpray" .. i, 160) end end
   if t > 96.9 and S._rs and not S._rs2 then S._rs2 = true; for i = 1, 4 do S.rate("RiseSpray" .. i, 30) end end
@@ -404,7 +402,7 @@ update = function(t, k, S)
   turtle(S, t)
   extLev(S, t, 30 + 1.5 * sin(t * 1.3))
   local e = S.ease(k)
-  return look(V3(13800, 40, -40):Lerp(V3(13806, 42, -46), e), V3(13925, 32, -165)), 66, 0.0015
+  return look(V3(13800, 40, -40):Lerp(V3(13806, 42, -46), e), V3(13935, 30, -150)), 66, 0.0015
 end, focus = function() return 150 end, focusR = 120, far = 0.02}
 -- 53  98.77-100.97  "My Leviathan did not bow." it rears up taller, facing the rock
 L[53] = {t0 = 98.77, t1 = 100.97, light = "golden", need = {"BigTurtle", "Leviathan"},
@@ -430,8 +428,8 @@ update = function(t, k, S)
   end
   local hc = head or CF(13967, 56, -118)
   local e = S.ease(k)
-  local from = hc.Position + hc.LookVector * S.lerp(30, 21, e) + hc.RightVector * S.lerp(11, 8, e) + V3(0, S.lerp(-2, -3, e), 0)
+  local from = hc.Position + hc.LookVector * S.lerp(46, 36, e) + hc.RightVector * S.lerp(16, 13, e) + V3(0, S.lerp(4, 2, e), 0)
   local imp = H.sm(101.3, 101.4, t)
-  return look(from, hc.Position + hc.LookVector * 5 + V3(0, -2, 0)), 52, 0.002 + 0.004 * imp
+  return look(from, hc.Position + hc.LookVector * 6 + V3(0, -2, 0)), 50, 0.002 + 0.004 * imp
 end, focus = function() return 24 end, focusR = 12, far = 0.08}
 return L
