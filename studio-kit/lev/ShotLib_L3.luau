@@ -333,7 +333,7 @@ update = function(t, k, S)
   H.ring(S, "StampRing", t, 91.3, V3(6000, 2.75, -28), 14)
   local imp = H.sm(91.28, 91.32, t) * (1 - H.sm(91.36, 91.85, t))
   local e = S.ease(k)
-  return look(V3(6008, 3.2, -17):Lerp(V3(6007.5, 3.0, -18.5), e), V3(6000, 4.4, -28.5)), 56, 0.0015 + 0.02 * imp
+  return look(V3(6006.5, 3.0, -20.5):Lerp(V3(6005.6, 2.8, -22.2), e), V3(6000, 4.4, -28.5)), 58, 0.0015 + 0.02 * imp
 end, focus = function() return 14 end, focusR = 8, far = 0.1}
 
 -- ======================= 50-54: the black rock =======================
