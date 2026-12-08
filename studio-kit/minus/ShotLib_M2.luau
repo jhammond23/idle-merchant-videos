@@ -101,7 +101,7 @@ update = function(t, k, S)
   local d0 = tagPos - face; local dir = V3(d0.X, 0, d0.Z).Unit
   local cam = (tagPos + dir * 5.6 + V3(0, -0.9, 2.6)):Lerp(tagPos + dir * 4.6 + V3(0, -0.8, 2.2), S.ease(k))
   common(S, t, cam, {tagLift = 1.4, glitch = 1})
-  if h then H.arm(h, 70, 25) end
+  if h then H.arm(h, 45, 25) end
   if c then H.arm(c, 30, 10); M.lookAt(c, tagPos, sm(53.7, 54.3, t)); S.face(c, t > 54.85 and "smug" or "deadpan") end
   return look(cam, face:Lerp(tagPos, 0.45)), 46
 end, focus = function(t, S) return 9 end, focusR = 3, far = 0.4}
