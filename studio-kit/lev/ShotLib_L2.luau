@@ -22,7 +22,7 @@ local function heroIdle(S, t) local h = S.act("Hero"); if h then M.idle(h, t, 0.
 -- serpent on the seabed beside the jetty, head up at deck height
 local function serpentSeabed(S, t, bow, hide)
   local s = S.act("Serpent"); if not s then return end
-  s:PivotTo(CF(14023, (s:GetAttribute("SeabedY") or -13), -27.5) * CFrame.Angles(0, rad(180), 0))
+  s:PivotTo(CF(14030.2, (s:GetAttribute("SeabedY") or -13), -29.4) * CFrame.Angles(0, rad(180), 0))
   S.cj(s, "Neck", CFrame.Angles(rad(28) * (bow or 0) + rad(14) * (hide or 0) + rad(2) * sin(t * 2), 0, 0))
   S.cj(s, "Head", CFrame.Angles(rad(30) * (bow or 0) + rad(10) * (hide or 0), 0, 0))
   return s
@@ -67,8 +67,8 @@ init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t); heroIdle(S, t)
   serpentSeabed(S, t, H.sm(38.25, 38.9, t))
-  local p = S.act("Prince"); if p then S.face(p, "shock"); M.lookAt(p, V3(14023, -2, -27), 0.8) end
-  return look(V3(14015, 3, -42):Lerp(V3(14015.8, 2.8, -41), S.ease(k)), V3(14022, 0.5, -24)), 56, 0.0015
+  local p = S.act("Prince"); if p then S.face(p, "shock"); M.lookAt(p, V3(14031, 0, -22), 0.8) end
+  return look(V3(14021, 19, -44):Lerp(V3(14021.5, 18, -43), S.ease(k)), V3(14029, 0, -22)), 56, 0.0015
 end, focus = function() return 16 end, focusR = 9, far = 0.12}
 -- 25  39.56-42.59  the duke's son: "My father will buy that monster!"
 L[25] = {t0 = 39.56, t1 = 42.59, light = "golden", need = {"Prince", "Leviathan"},
@@ -77,10 +77,11 @@ update = function(t, k, S)
   local head = common(S, t); heroIdle(S, t); serpentSeabed(S, t, 1)
   local p = S.act("Prince")
   if p then
-    M.gesture(p, t, "point", 40.4, {holdAt = 0.85}); M.lookAt(p, (head * CF(0, 1, -8 * H.K.H)).Position, 0.6)
+    p:PivotTo(CF(14017, -1 + (p:GetAttribute("Hip") or 3), -19.2) * CFrame.Angles(0, rad(60), 0))
+    M.gesture(p, t, "point", 40.4, {holdAt = 0.85}); M.lookAt(p, V3(14010, 3.5, -17.5), 0.5)
     S.face(p, "angry"); M.talk(p, t, "Prince", 1.1)
   end
-  return look(V3(14025.5, 3.4, -25.5):Lerp(V3(14024.6, 3.6, -24.6), S.ease(k)), V3(14016.5, 3.6, -19.4)), 50, 0.0015
+  return look(V3(14011.8, 3.8, -17.2):Lerp(V3(14012.4, 3.8, -17.6), S.ease(k)), V3(14017, 3.7, -19.2)), 50, 0.0015
 end, focus = function() return 9.5 end, focusR = 4, far = 0.3}
 -- 26  42.59-44.36  me: "Ask it." with the giant eye behind me
 L[26] = {t0 = 42.59, t1 = 44.36, light = "golden", need = {"Hero", "Leviathan"},
@@ -92,7 +93,7 @@ update = function(t, k, S)
     local j = M.lipAt and select(1, M.lipAt("Hero", t)) or 0
     S.hface(h, j > 0.5 and "grin2" or (j > 0.14 and "grin1" or "grin0"))
   end
-  return look(V3(14013.2, 4.0, -10.6):Lerp(V3(14012.8, 3.9, -11.4), S.ease(k)), V3(14010, 3.7, -17.6)), 46, 0.0015
+  return look(V3(14015.5, 3.9, -16.0):Lerp(V3(14015.0, 3.9, -16.3), S.ease(k)), V3(14010, 3.8, -17.7)), 46, 0.0015
 end, focus = function() return 7.5 end, focusR = 3, far = 0.45}
 -- 27  44.36-45.66  "The Leviathan sniffed him."
 L[27] = {t0 = 44.36, t1 = 45.66, light = "golden", need = {"Prince", "Leviathan"},
@@ -101,7 +102,7 @@ update = function(t, k, S)
   local head, c, o = common(S, t); heroIdle(S, t); serpentSeabed(S, t, 1)
   local p = S.act("Prince")
   if p then S.face(p, "shock"); M.over(p, {waist = {rad(10) * H.sm(44.8, 45.1, t), 0, 0}}); M.lookAt(p, (head * CF(0, 0, -13 * H.K.H)).Position, 0.9) end
-  return look(V3(14004, 1.6, -24):Lerp(V3(14004.5, 1.8, -23.2), S.ease(k)), V3(14016, 2.6, -20.5)), 58, 0.0015
+  return look(V3(14025, 7, -12.5):Lerp(V3(14024, 6.5, -13), S.ease(k)), V3(14014, 2.5, -22)), 58, 0.0015
 end, focus = function() return 12 end, focusR = 6, far = 0.2}
 -- 28  45.66-47.50  "He hid behind his own sea serpent."
 L[28] = {t0 = 45.66, t1 = 47.50, light = "golden", need = {"Prince", "Serpent"},
@@ -112,12 +113,12 @@ update = function(t, k, S)
   serpentSeabed(S, t, 1 - x, x)
   local p = S.act("Prince")
   if p then
-    M.walk(p, t, 45.7, 46.3, V3(14017, 0, -19.2), V3(14022, 0, -19.6), {run = true})
+    M.walk(p, t, 45.7, 46.35, V3(14017, 0, -19.2), V3(14034.5, 0, -18.2), {run = true})
     local cr = H.sm(46.25, 46.6, t)
     M.over(p, {waist = {rad(-32) * cr, 0, 0}, neck = {rad(20) * cr, 0, 0}, lk = {rad(-60) * cr, 0, 0}, rk = {rad(-60) * cr, 0, 0}, lh = {rad(40) * cr, 0, 0}, rh = {rad(40) * cr, 0, 0}, root = CF(0, -1.2 * cr, 0)})
     S.face(p, "shock")
   end
-  return look(V3(14012, 2.2, -33):Lerp(V3(14012.8, 2.4, -32.2), S.ease(k)), V3(14022, 2.2, -21)), 56, 0.0015
+  return look(V3(14021, 15, -31):Lerp(V3(14021.8, 14, -30.2), S.ease(k)), V3(14032, 2, -19.5)), 56, 0.0015
 end, focus = function() return 12 end, focusR = 6, far = 0.2}
 -- 29  47.50-49.69  "Its neck lay across the dock like a bridge." high over the quay
 L[29] = {t0 = 47.50, t1 = 49.69, light = "golden", need = {"Leviathan", "Hero"},

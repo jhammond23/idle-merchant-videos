@@ -145,7 +145,7 @@ function G.serpent(cf, scale)
   local bb, sz = s:GetBoundingBox()
   local off = s:GetPivot().Y - (bb.Position.Y - sz.Y / 2)
   s:SetAttribute("BottomOff", off)
-  if HB:GetAttribute("Drained") then s:SetAttribute("SeabedY", G.groundY(14023, -27.5) + off - 1.0); s:PivotTo(CF(14023, s:GetAttribute("SeabedY"), -27.5) * CFrame.Angles(0, rad(180), 0)) end
+  if HB:GetAttribute("Drained") then s:SetAttribute("SeabedY", G.groundY(14030.2, -29.4) + off - 1.0); s:PivotTo(CF(14030.2, s:GetAttribute("SeabedY"), -29.4) * CFrame.Angles(0, rad(180), 0)) end
   return s
 end
 function G.soldiers(n, x0, z0, dx, rows)
@@ -280,18 +280,20 @@ S[18] = function() base(false); G.lev(); G.hero(); G.kids(); G.prince(); G.crowd
 S[19] = S[18]
 local function drained(extra) base(false); G.lev(); G.hero(); G.kids(); G.prince() end
 local function crew() G.soldiers(16, 14070, -17.0, 3.2, 2); G.captain(14067, -16, 90) end
-local SERP = ycf(14023, -13, -27.5, 180)
-S[20] = function() drained(); G.crowd(nil, true); crew(); G.serpent(SERP, 2.4) end
+local SERP = ycf(14030.2, -13, -29.4, 180)
+local function westKids() for _, k in ipairs({{"TownKidBea", 14013.5}}) do local m = G.cast(k[1], k[2], -19.0, 0, k[1], -1); local hum = m:FindFirstChildOfClass("Humanoid"); m:SetAttribute("Hip", hum.HipHeight + m.HumanoidRootPart.Size.Y / 2) end end
+local function drainedW() base(false); G.lev(); G.hero(); westKids(); G.prince() end
+S[20] = function() drained(); G.crowd(nil, true); crew() end
 S[21] = function() drained(); G.crowd(nil, true); crew() end
-S[22] = function() drained(); G.crowd(nil, true); crew(); G.serpent(SERP, 2.4) end
+S[22] = function() drained(); G.crowd(nil, true); crew() end
 S[23] = function() drained(); crew() end
-S[24] = function() drained(); G.serpent(SERP, 2.4) end
-S[25] = function() drained(); G.crowd(5); G.serpent(SERP, 2.4) end
+S[24] = function() drainedW(); G.serpent(SERP, 2.4) end
+S[25] = function() drained(); G.crowd(nil, true) end
 S[26] = function() drained() end
-S[27] = function() drained(); G.serpent(SERP, 2.4) end
-S[28] = function() drained(); G.serpent(SERP, 2.4) end
-S[29] = function() drained(); G.crowd(nil, true); crew(); G.serpent(SERP, 2.4) end
-S[30] = function() drained(); G.serpent(SERP, 2.4) end
+S[27] = function() drained() end
+S[28] = function() drainedW(); G.serpent(SERP, 2.4) end
+S[29] = function() drained(); G.crowd(nil, true); crew() end
+S[30] = function() drained() end
 S[31] = function() base(false); G.lev(); G.hero() end
 S[32] = function() base(false, {slab = true}); G.lev(); G.hero()
   local wf = G.part("WaveFront", V3(300, 7, 10), CF(13905, -200, -270), C(225, 245, 250), M.SmoothPlastic); wf.Transparency = 1; wf.CastShadow = false
