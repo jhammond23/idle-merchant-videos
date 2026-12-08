@@ -315,34 +315,30 @@ S[38] = function() G.lev(); G.portcullis() end
 -- ===== 39-49: the throne room (ThroneRoom world, x 6000) =====
 local SADDLE = {"saddle", "stirrup", "girth", "seat", "cantle", "pommel", "blanket", "hem", "piping", "lozenge", "strap", "skirt", "rein", "bridle", "harness"}
 function G.king() return hip(G.cast("King", 6000, -28.5, 180, "King", 2.57)) end
-function G.cage(name, c, w, h, d)
+function G.cage(name, c, w, h, d, front)
   local m = Instance.new("Model"); m.Name = name
-  local iron, gold = C(38, 38, 44), C(196, 150, 60)
+  local iron, gold = C(34, 34, 40), C(196, 150, 60)
   G.part("Floor", V3(w + 0.6, 0.5, d + 0.6), CF(c.X, 0.25, c.Z), iron, M.DiamondPlate, nil, m)
-  G.part("Roof", V3(w + 0.6, 0.6, d + 0.6), CF(c.X, h, c.Z), iron, M.Metal, nil, m)
-  for _, sd in ipairs({{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) do G.part("Post", V3(0.7, h, 0.7), CF(c.X + sd[1] * w / 2, h / 2, c.Z + sd[2] * d / 2), gold, M.Metal, nil, m) end
-  for i = 1, 5 do
-    local f = i / 6 - 0.5
-    for _, sd in ipairs({1, -1}) do
-      G.part("Bar", V3(0.3, h, 0.3), CF(c.X + f * w, h / 2, c.Z + sd * d / 2), iron, M.Metal, nil, m)
-      G.part("Bar", V3(0.3, h, 0.3), CF(c.X + sd * w / 2, h / 2, c.Z + f * d), iron, M.Metal, nil, m)
-    end
+  G.part("Roof", V3(w + 0.6, 0.5, d + 0.6), CF(c.X, h, c.Z), iron, M.Metal, nil, m)
+  for _, sd in ipairs({{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) do G.part("Post", V3(0.45, h, 0.45), CF(c.X + sd[1] * w / 2, h / 2, c.Z + sd[2] * d / 2), gold, M.Metal, nil, m) end
+  for i = 1, 4 do
+    local f = i / 5 - 0.5
+    G.part("Bar", V3(0.2, h, 0.2), CF(c.X + front * w / 2, h / 2, c.Z + f * d), iron, M.Metal, nil, m)
   end
-  for _, yy in ipairs({h * 0.33, h * 0.66}) do
-    for _, sd in ipairs({1, -1}) do
-      G.part("Band", V3(w, 0.35, 0.35), CF(c.X, yy, c.Z + sd * d / 2), gold, M.Metal, nil, m)
-      G.part("Band", V3(0.35, 0.35, d), CF(c.X + sd * w / 2, yy, c.Z), gold, M.Metal, nil, m)
-    end
+  for i = 1, 2 do
+    local f = i / 3 - 0.5
+    for _, sd in ipairs({1, -1}) do G.part("Bar", V3(0.2, h, 0.2), CF(c.X + f * w, h / 2, c.Z + sd * d / 2), iron, M.Metal, nil, m) end
   end
+  G.part("Trim", V3(0.4, 0.4, d), CF(c.X + front * w / 2, h - 0.6, c.Z), gold, M.Metal, nil, m)
   m.Parent = stage(); return m
 end
 local CAGES = {
-  {"Phoenix", "C_Phoenix", 5988, 10, -90, 0.5, "T_Phoenix", "1 IN 8,000,000", "rainbow"},
-  {"Unicorn", "C_Unicorn", 5988, -2, -90, 0.82, "T_Unicorn", "1 IN 2,000,000", "purple"},
-  {"BabyDragonBlue", "C_DragonB", 5988, -14, -90, 1.15, "T_Dragons", "1 IN 500,000", "blue"},
-  {"WarBear", "C_WarBear", 6012, 10, 90, 0.85, "T_WarBear", "1 IN 900,000", "red"},
-  {"Griffin", "C_Griffin", 6012, -2, 90, 0.5, "T_Griffin", "1 IN 3,000,000", "gold"},
-  {"DireWolf", "C_DireWolf", 6012, -14, 90, 0.8, "T_DireWolf", "1 IN 750,000", "blue"},
+  {"Phoenix", "C_Phoenix", 5988, 10, -90, 0.62, "T_Phoenix", "1 IN 8,000,000", "rainbow"},
+  {"Unicorn", "C_Unicorn", 5988, -2, -90, 1.0, "T_Unicorn", "1 IN 2,000,000", "purple"},
+  {"BabyDragonBlue", "C_DragonB", 5988, -14, -90, 1.45, "T_Dragons", "1 IN 500,000", "blue"},
+  {"WarBear", "C_WarBear", 6012, 10, 90, 1.05, "T_WarBear", "1 IN 900,000", "red"},
+  {"Griffin", "C_Griffin", 6012, -2, 90, 0.56, "T_Griffin", "1 IN 3,000,000", "gold"},
+  {"DireWolf", "C_DireWolf", 6012, -14, 90, 0.95, "T_DireWolf", "1 IN 750,000", "blue"},
 }
 local function pet(name, cf, as, sc, ord)
   local m = G.creature(name, cf, as)
@@ -353,7 +349,7 @@ local function pet(name, cf, as, sc, ord)
 end
 function G.cages()
   for i, c in ipairs(CAGES) do
-    G.cage("Cage" .. i, V3(c[3], 0, c[4]), 9, 11, 9)
+    G.cage("Cage" .. i, V3(c[3], 0, c[4]), 10, 11, 10, c[3] < 6000 and 1 or -1)
     local cf = ycf(c[3], 0.5, c[4], c[5])
     if c[1] == "BabyDragonBlue" then
       pet("BabyDragonBlue", cf * CF(0, 0, 0.5), "C_DragonB", c[6], i)

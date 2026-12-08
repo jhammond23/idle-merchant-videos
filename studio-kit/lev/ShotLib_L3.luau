@@ -40,10 +40,10 @@ local function gateCtrl(hz, sw)
   return {V3(7000, -80, hz + 160), V3(7000, -50, hz + 125), V3(7000, -20, hz + 92), V3(7000 + sw * 0.3, 0, hz + 62), V3(7000 + sw * 0.6, 9, hz + 32), V3(7000 + sw, 12, hz)}
 end
 local function gateHz(t)
-  local a = H.sm(66.89, 67.05, t) * 8
+  local a = H.sm(66.89, 67.05, t) * 22
   local r = H.sm(67.05, 67.16, t) * 3 * (1 - H.sm(67.16, 67.3, t))
   local ram = eout((t - 67.22) / 1.1) * 24
-  return -8 - a + r - ram
+  return 6 - a + r - ram
 end
 -- 38  66.89-68.38  "and put its head through his gate." inside the gate passage: the portcullis bursts, the head comes at us
 L[38] = {t0 = 66.89, t1 = 68.38, light = "golden", need = {"Leviathan", "PBar1"}, settle = 4,
@@ -75,12 +75,12 @@ update = function(t, k, S)
   if t >= 67.3 and not S._dust then S._dust = true; S.emit("GateDust", 90) end
   local imp = H.sm(67.28, 67.32, t) * (1 - H.sm(67.36, 67.9, t)) + 0.5 * H.sm(67.03, 67.06, t) * (1 - H.sm(67.08, 67.3, t))
   local e = S.ease(k)
-  return look(V3(7003.5, 6.2, -69):Lerp(V3(7002.5, 6.6, -66.5), e), V3(7000, 12, -32):Lerp(V3(7000, 12.5, -38), e)), 58, 0.002 + 0.012 * imp
-end, focus = function() return 30 end, focusR = 22, far = 0.05}
+  return look(V3(7012, 16, 46):Lerp(V3(7009, 13, 36), e), V3(7000, 14, -22):Lerp(V3(7000, 13, -30), e)), 56, 0.002 + 0.012 * imp
+end, focus = function() return 60 end, focusR = 40, far = 0.03}
 
 -- ======================= throne room =======================
 local DOOR_T = 68.66
-local doorBank
+local doorBank, S_chand
 local function doors(t)
   if not doorBank then
     doorBank = {}
@@ -96,8 +96,18 @@ local function doors(t)
     end
   end
   hideAll(doorBank, t >= DOOR_T)
+  if not S_chand then
+    S_chand = {}
+    for _, d in ipairs(workspace.Bank.Worlds.ThroneRoom:GetDescendants()) do
+      if d:IsA("Model") and d.Name == "Forged sunwheel chandelier" then
+        local cf = d:GetBoundingBox()
+        if cf.Position.Z > -6 then for _, q in ipairs(d:GetDescendants()) do if q:IsA("BasePart") then S_chand[#S_chand + 1] = q elseif q:IsA("Light") then q.Enabled = false end end end
+      end
+    end
+  end
+  hideAll(S_chand, true)
 end
-local function thrHz(t) if t < 68.5 then return 80 end; return 80 - 50 * eout((t - 68.5) / 0.8) end
+local function thrHz(t) if t < 68.5 then return 84 end; return 84 - 44 * eout((t - 68.5) / 0.8) end
 local function thrCtrl(hz, sw, lift)
   lift = lift or 0
   return {V3(6000, -70, hz + 150), V3(6000, -40, hz + 115), V3(6000, -8, hz + 82), V3(6000 + sw * 0.3, 8, hz + 52), V3(6000 + sw * 0.6, 13 + lift * 0.5, hz + 26), V3(6000 + sw, 14 + lift, hz)}
@@ -173,7 +183,7 @@ update = function(t, k, S)
   king(S, t, "smug")
   local imp = H.sm(DOOR_T - 0.02, DOOR_T + 0.02, t) * (1 - H.sm(DOOR_T + 0.05, DOOR_T + 0.6, t))
   local e = S.ease(k)
-  return look(V3(6007, 17, -24):Lerp(V3(6006, 15.5, -19), e), V3(6000, 11, 40):Lerp(V3(6000, 10, 28), e)), 64, 0.0025 + 0.01 * imp
+  return look(V3(6009, 27, -41):Lerp(V3(6008, 24, -38), e), V3(6000, 11, 44):Lerp(V3(6000, 10, 26), e)), 66, 0.0025 + 0.01 * imp
 end, focus = function() return 40 end, focusR = 40, far = 0.03}
 -- 40  71.02-73.05  "Every rare creature he ever took." dolly past the west cages, tags over each
 L[40] = {t0 = 71.02, t1 = 73.05, light = "golden", need = {"C_Phoenix", "T_Phoenix"},
@@ -182,9 +192,8 @@ update = function(t, k, S)
   throne(S, t, {tags = 0})
   king(S, t, "smug")
   local e = S.ease(k)
-  local z = 17 - 22 * e
-  return look(V3(5999, 6.2, z), V3(5987, 5.4, z - 6.5)), 56, 0.0015
-end, focus = function() return 13 end, focusR = 8, far = 0.08}
+  return look(V3(6001.5, 4.8, -25):Lerp(V3(6001, 5.2, -15), e), V3(5989, 5.2, -6):Lerp(V3(5989, 5.6, 4), e)), 56, 0.0015
+end, focus = function() return 16 end, focusR = 12, far = 0.06}
 -- 41  73.05-75.17  "The king wasn't scared. He was smiling."
 L[41] = {t0 = 73.05, t1 = 75.17, light = "golden", need = {"King"},
 init = function(S) prepAll(S) end,
@@ -216,7 +225,7 @@ update = function(t, k, S)
   if h then S.hface(h, "grin0") end
   local kh = kingHead(kg)
   local e = S.ease(k)
-  return look(kh + V3(2.6, -0.9, -4.6):Lerp(V3(2.2, -1.2, -4.0), e), heroHeadPos(h):Lerp(kh, 0.18)), 56, 0.0012
+  return look(kh + V3(2.6, -0.9, -4.6):Lerp(V3(2.2, -1.2, -4.0), e), heroHeadPos(h):Lerp(kh, 0.12)), 44, 0.0012
 end, focus = function() return 30 end, focusR = 30, far = 0.04}
 -- hero tag sequence over my head
 local function heroTags(S, t, h, cam)
@@ -262,7 +271,7 @@ update = function(t, k, S)
   local hp = heroHeadPos(h)
   local gl = H.sm(83.3, 83.4, t) * (1 - H.sm(83.5, 83.8, t))
   local e = S.ease(k)
-  return look(V3(6008, 8.5, -2):Lerp(V3(6006, 11, 4), e), hp + V3(0, 2.4, 0)), S.lerp(60, 52, e), 0.0015 + 0.008 * gl
+  return look(V3(6007, 9, 8):Lerp(V3(6005.5, 12, 14), e), hp + V3(0, 2.4, 0)), S.lerp(58, 50, e), 0.0015 + 0.008 * gl
 end, focus = function() return 30 end, focusR = 20, far = 0.05}
 -- 46  85.11-86.83  "One of one." gold tag, a ring of light bursts out, low and wide
 L[46] = {t0 = 85.11, t1 = 86.83, light = "golden", need = {"Hero", "TagO", "HeroRing"},
@@ -278,7 +287,7 @@ update = function(t, k, S)
   H.ring(S, "HeroRing", t, 85.15, fp, 26)
   local imp = H.sm(85.11, 85.16, t) * (1 - H.sm(85.2, 85.7, t))
   local e = S.ease(k)
-  return look(V3(5991, 1.6, 1):Lerp(V3(5992.2, 2.2, 4.5), e), heroHeadPos(h) + V3(0, 1.4, 0)), 64, 0.002 + 0.01 * imp
+  return look(V3(5993, 1.6, 6):Lerp(V3(5994, 2.2, 10.5), e), heroHeadPos(h) + V3(0, 1.4, 0)), 64, 0.002 + 0.01 * imp
 end, focus = function() return 26 end, focusR = 26, far = 0.04}
 -- 47  86.83-89.45  "Every creature in his cages bowed. To me." the east cages, one after another
 L[47] = {t0 = 86.83, t1 = 89.45, light = "golden", need = {"C_WarBear", "C_Griffin"},
@@ -290,7 +299,7 @@ update = function(t, k, S)
   glow(S, t, h, 0.4)
   H.tag(S, "TagO", heroHeadPos(h) + V3(0, 4, 0), 1, 0)
   local e = S.ease(k)
-  return look(V3(5995.5, 4.8, -21):Lerp(V3(5997, 5.4, -7), e), V3(6012, 4.6, -6):Lerp(V3(6011, 5.6, 8), e)), 60, 0.0015
+  return look(V3(5998, 4.2, -26):Lerp(V3(5998.5, 4.8, -16), e), V3(6011, 4.6, -6):Lerp(V3(6010, 6.5, 8), e)), 58, 0.0015
 end, focus = function() return 16 end, focusR = 10, far = 0.08}
 -- 48  89.45-90.85  "The king stopped smiling."
 L[48] = {t0 = 89.45, t1 = 90.85, light = "golden", need = {"King"},
