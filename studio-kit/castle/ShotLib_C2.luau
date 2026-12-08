@@ -48,7 +48,7 @@ update = function(t, k, S)
   -- up on the walkway, over Max's shoulder: he knocks on a wall log, the dark valley beyond, then turns to us
   local mp = H.polar(84, 39.6, WY)
   local wall = H.polar(84, 42, WY)
-  local cam = H.polar(80.6, 35.4, WY + 4.6):Lerp(H.polar(81.2, 35.8, WY + 4.5), S.ease(k))
+  local cam = H.polar(75.5, 33.8, WY + 4.6):Lerp(H.polar(76.2, 34.2, WY + 4.4), S.ease(k))
   local h = S.act("Max")
   if h then
     H.place(h, mp, H.yaw(mp, wall) - rad(14)); M.idle(h, t, 0.3)
@@ -59,8 +59,8 @@ update = function(t, k, S)
     if t > 30.3 then M.lookAt(h, cam, 0.8) end
   end
   for i, tk in ipairs({29.55, 29.85, 30.15}) do if t > tk and once(S, "kn" .. i) then H.burst(S, "Dust", H.polar(84, 41.0, WY + 3.6), 14) end end
-  return look(cam, H.polar(85.4, 41.2, WY + 3.4)), 54, 0.003 * sm(29.55, 29.6, t) * (1 - sm(30.2, 30.6, t))
-end, focus = function() return 6.5 end, focusR = 3, far = 0.3}
+  return look(cam, H.polar(84.6, 40.6, WY + 3.2)), 60, 0.003 * sm(29.55, 29.6, t) * (1 - sm(30.2, 30.6, t))
+end, focus = function() return 8.5 end, focusR = 4, far = 0.3}
 -- 19  30.91-32.56  "Even little Pebble could knock it over."  Pebble bumps a wall log with his shell; it tips out over the wall, whump
 L[19] = {t0 = 30.91, t1 = 32.56, light = "sunset",
 init = function(S) H.prepAll(S) end,
@@ -305,21 +305,21 @@ end, focus = function() return 15 end, focusR = 8, far = 0.25}
 L[32] = {t0 = 54.05, t1 = 56.87, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  -- Max beside the YOUR NAME HERE plank on the wall: taps it, then points at you
-  local mp = H.polar(30.0, 39.0, WY)
-  local plank = H.polar(34.6, 40.6, WY + 3.0)
-  local cam = H.polar(32.3, 25.0, WY + 3.8):Lerp(H.polar(32.3, 26.6, WY + 3.6), S.ease(k))
+  -- high angle: the YOUR NAME HERE sign sits on the wall top right above Max; he points up at it, then up at you
+  local mp = H.polar(31.5, 39.0, WY)
+  local plank = H.polar(31.5, 40.75, 16.6)
+  local cam = H.polar(31.5, 29.0, 18.6):Lerp(H.polar(31.5, 30.2, 18.2), S.ease(k))
   local h = S.act("Max")
   if h then
     H.place(h, mp, H.yaw(mp, cam)); M.idle(h, t, 0.3)
-    local tap = sm(54.45, 54.7, t) * (1 - sm(55.45, 55.7, t))
+    local up = sm(54.4, 54.65, t) * (1 - sm(55.45, 55.7, t))
     local pt = sm(55.65, 55.9, t)
-    local knock = 0.5 + 0.5 * sin((t - 54.7) * 28) * sm(54.7, 54.75, t) * (1 - sm(55.1, 55.2, t))
-    M.over(h, {rs = {rad(lerp(10, 40 + 8 * knock, tap) + 75 * pt * (1 - tap)), 0, rad(-72 * tap)}, re = {rad(lerp(8, 18, tap) + 4 * pt), 0, 0}})
+    local jab = 6 * sin((t - 54.7) * 26) * sm(54.7, 54.75, t) * (1 - sm(55.15, 55.25, t))
+    M.over(h, {rs = {rad(lerp(10, 168 + jab, up) + 112 * pt * (1 - up)), 0, rad(-12 * up)}, re = {rad(lerp(8, 6, up) + 4 * pt), 0, 0}})
     H.talk(S, h, t)
-    M.lookAt(h, pt > 0.3 and cam or plank, 0.8)
+    M.lookAt(h, pt > 0.3 and cam or plank, 0.85)
   end
   if t > 54.75 and once(S, "sp") then H.burst(S, "Spark", plank, 36) end
-  return look(cam, H.polar(32.2, 39.8, WY + 3.2)), 66
-end, focus = function() return 14 end, focusR = 5, far = 0.3}
+  return look(cam, H.polar(31.5, 40.0, 13.8)), 66
+end, focus = function() return 11 end, focusR = 5, far = 0.3}
 return L
