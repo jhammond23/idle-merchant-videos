@@ -227,5 +227,5 @@ S[31] = function()
   local rim = G.part("BonkRim", V3(0.12, 1.9, 1.9), CF(0, -300, 0), C(112, 114, 124), M.Metal, Enum.PartType.Cylinder)
   local w = Instance.new("WeldConstraint"); rim.CFrame = hb.CFrame * CF(0, -0.2, 0) * ANG(0, 0, rad(90)); hb.Anchored = true; rim.Anchored = false; w.Part0 = hb; w.Part1 = rim; w.Parent = rim
 end
-S[32] = function() local x, z = polar(33, 38.6); max(x, z, 0, WY); for i = 1, 4 do villager(i, CX + 6 + i * 2, CZ + 20 + (i % 2) * 2, 0, 0) end end
+S[32] = function() local x, z = polar(30.0, 39.0); max(x, z, 0, WY) end
 return G
