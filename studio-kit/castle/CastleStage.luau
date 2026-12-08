@@ -137,7 +137,7 @@ local function moat()
   for k = 0, n - 1 do
     local a = 2 * math.pi * (k + 0.5) / n; local dx, dz = math.sin(a), math.cos(a)
     local pos = V3(CX + dx * 53, GY + 0.45, CZ + dz * 53)
-    local p = G.part("W" .. k, V3(2 * math.pi * 53 / n + 0.2, 0.6, 7), CF(pos, pos + V3(dx, 0, dz)) * ANG(0, rad(90), 0), C(60, 170, 200), M.Glass, nil, f)
+    local p = G.part("W" .. k, V3(2 * math.pi * 53 / n + 0.2, 0.6, 7), CF(pos, pos + V3(dx, 0, dz)) * ANG(0, rad(90), 0), C(40, 150, 230), M.Glass, nil, f)
     p.Transparency = 1; p:SetAttribute("Rest", p.CFrame)
     local bank = G.part("Bk" .. k, V3(2 * math.pi * 53 / n + 0.2, 0.3, 8.4), CF(pos + V3(0, -0.2, 0), pos + V3(dx, -0.2, dz)) * ANG(0, rad(90), 0), C(84, 66, 48), M.Ground, nil, f)
   end
@@ -223,8 +223,8 @@ S[31] = function()
   local m = skel(1, x, z, 140, GY, false)
   local hh = m.Head.Position.Y - GY
   m:SetAttribute("P0", V3(x, 17.3 - hh, z)); m:SetAttribute("Yaw", rad(140))
-  local hb = G.part("BonkHelm", V3(1.5, 0.7, 1.5), CF(0, -300, 0), C(122, 78, 52), M.CorrodedMetal, Enum.PartType.Ball)
-  local rim = G.part("BonkRim", V3(0.12, 1.9, 1.9), CF(0, -300, 0), C(100, 64, 44), M.CorrodedMetal, Enum.PartType.Cylinder)
+  local hb = G.part("BonkHelm", V3(1.5, 0.7, 1.5), CF(0, -300, 0), C(150, 152, 162), M.Metal, Enum.PartType.Ball)
+  local rim = G.part("BonkRim", V3(0.12, 1.9, 1.9), CF(0, -300, 0), C(112, 114, 124), M.Metal, Enum.PartType.Cylinder)
   local w = Instance.new("WeldConstraint"); rim.CFrame = hb.CFrame * CF(0, -0.2, 0) * ANG(0, 0, rad(90)); hb.Anchored = true; rim.Anchored = false; w.Part0 = hb; w.Part1 = rim; w.Parent = rim
 end
 S[32] = function() local x, z = polar(33, 38.6); max(x, z, 0, WY); for i = 1, 4 do villager(i, CX + 6 + i * 2, CZ + 20 + (i % 2) * 2, 0, 0) end end

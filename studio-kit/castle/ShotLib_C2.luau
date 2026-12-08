@@ -101,7 +101,7 @@ update = function(t, k, S)
       m:PivotTo(base * CF(0, 0.15 * math.abs(sin(t * 5 + i)), -(t - 32.56) * 1.1))
     end
   end
-  return look(cam, V3(CX, 21, -244)), 22
+  return look(cam, V3(CX, 29, -244)), 22
 end, focus = function() return 200 end, focusR = 60, far = 0.05}
 -- 21  35.26-38.96  "Three hundred shares, and we build a giant stone wall before dark."  a golden ghost wall rises around the fort
 L[21] = {t0 = 35.26, t1 = 38.96, light = "sunset",
@@ -225,7 +225,7 @@ end, focus = function() return 12 end, focusR = 5, far = 0.25}
 L[29] = {t0 = 51.56, t1 = 52.16, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = H.polar(120, 80, 36)
+  local cam = H.polar(120, 82, 44)
   local f = S.act("Moat")
   if f then
     for _, p in ipairs(f:GetChildren()) do
@@ -234,12 +234,12 @@ update = function(t, k, S)
         local ang = math.deg(math.atan2(rest.X - CX, rest.Z - CZ))
         local d = ((ang - 120) % 360) / 360; d = math.min(d, 1 - d) * 2
         local u = sm(51.58 + d * 0.35, 51.75 + d * 0.35, t)
-        p.Transparency = lerp(1, 0.25, u); p.CFrame = rest + V3(0, -0.6 + 0.6 * u, 0)
+        p.Transparency = lerp(1, 0.04, u); p.CFrame = rest + V3(0, -0.6 + 0.6 * u, 0)
       end
     end
   end
   H.idleAll(S, t)
-  return look(cam, H.polar(120, 30, GY)), 50
+  return look(cam, H.polar(120, 45, GY)), 50
 end, focus = function() return 60 end, focusR = 30, far = 0.1}
 -- 30  52.16-52.91  "A catapult?"  the catapult arm whips up and flings a stone
 L[30] = {t0 = 52.16, t1 = 52.91, light = "sunset",
@@ -247,7 +247,7 @@ init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local m = S.act("Catapult")
   local face = m and m:GetAttribute("Face") or CF()
-  local cam = (face * CF(-3.8, 2.0, 3.0)):Lerp(face * CF(-3.4, 1.9, 2.4), S.ease(k)).Position
+  local cam = (face * CF(3.8, 2.0, 3.0)):Lerp(face * CF(3.4, 1.9, 2.4), S.ease(k)).Position
   local fire = eout(sm(52.3, 52.48, t))
   if m then
     local arm = m.Arm; local rest = arm:GetAttribute("Rest")
