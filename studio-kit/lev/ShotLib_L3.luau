@@ -161,6 +161,7 @@ local function rider(S, t, head)
   if h and head then H.heroOnHead(S, h, head, 0); M.idle(h, t, 0.3) end
   return h
 end
+local function heroHeadPos(h) local hd = h and h:FindFirstChild("Head"); return hd and hd.Position or (h and h:GetPivot().Position + V3(0, 1.5, 0)) or V3(6000, 26, 24) end
 local function throne(S, t, opts)
   opts = opts or {}
   local LG = game.Lighting
@@ -178,7 +179,6 @@ local function throne(S, t, opts)
   for _, n in ipairs({"TagQ", "TagM", "TagB", "TagO"}) do if not (opts.keepTags and opts.keepTags[n]) then H.tag(S, n, V3(0, -200, 0), 0, 0) end end
   return head, h
 end
-local function heroHeadPos(h) local hd = h and h:FindFirstChild("Head"); return hd and hd.Position or (h and h:GetPivot().Position + V3(0, 1.5, 0)) or V3(6000, 26, 24) end
 
 -- 39  68.38-71.02  "Inside, the walls were lined with cages." the head smashes through the doors at the end of the hall
 L[39] = {t0 = 68.38, t1 = 71.02, light = "golden", need = {"Leviathan", "C_Phoenix", "King"}, settle = 5,
