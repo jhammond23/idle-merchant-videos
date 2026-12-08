@@ -230,8 +230,8 @@ update = function(t, k, S)
     S.hface(h, j > 0.5 and "grin2" or (j > 0.14 and "grin1" or "grin0"))
   end
   local hc = h and h:GetPivot() or head
-  local from = hc.Position + hc.LookVector * 7.5 + hc.RightVector * -2.5 + V3(0, -0.8, 0)
-  return look(from, hc.Position + V3(0, 0.8, 0)), 48, 0.002
+  local from = hc.Position + hc.LookVector * 9.5 + hc.RightVector * -2.5 + V3(0, 0.2, 0)
+  return look(from, hc.Position + V3(0, 1.5, 0)), 50, 0.002
 end, focus = function() return 7.5 end, focusR = 3, far = 0.2}
 -- 36  63.05-65.56  "The king's castle sits on a black rock in the bay." the Leviathan swims for it
 L[36] = {t0 = 63.05, t1 = 65.56, light = "golden", need = {"Leviathan", "BigTurtle"}, settle = 4,
@@ -240,7 +240,7 @@ update = function(t, k, S)
   local head = common(S, t); ride(S, t, head)
   if t > 63.5 and not S._w then S._w = true; S.rate("Wake", 40) end
   local w = S.act("Wake"); if w then w.CFrame = CF(head.Position.X, -6.4, head.Position.Z) end
-  return look(V3(14010, 34, -30):Lerp(V3(13995, 36, -55), S.ease(k)), V3(13900, 12, -180)), 58, 0.002
+  return look(V3(14035, 44, -5):Lerp(V3(13995, 36, -55), S.ease(k)), V3(13900, 12, -180)), 58, 0.002
 end, focus = function() return 110 end, focusR = 80, far = 0.03}
 -- 37  65.56-66.89  "My Leviathan swam there" tracking alongside, spray
 L[37] = {t0 = 65.56, t1 = 66.89, light = "golden", need = {"Leviathan", "Hero"},
