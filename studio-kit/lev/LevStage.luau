@@ -173,7 +173,7 @@ G.captain = function(x, z, yaw) return hip(G.cast("KnightCaptain", x, z, yaw, "C
 function G.lev() return K.build(stage(), "Leviathan") end
 -- ===== the king's black rock: a giant turtle with a castle on its back =====
 function G.rock(cf, withEye)
-  cf = cf or ycf(13880, -14, -205, 15)
+  cf = cf or ycf(13880, -30, -205, 15)
   local t = G.creature("Turtle", cf, "BigTurtle")
   t:ScaleTo(t:GetScale() * 58)
   t:PivotTo(cf)
