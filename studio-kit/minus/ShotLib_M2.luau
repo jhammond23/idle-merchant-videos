@@ -297,7 +297,7 @@ update = function(t, k, S)
   local TB = 78.48
   guards(S, t, TB - 0.25, t >= TB)
   local tp = h and H.tip(h) or HP + V3(0, 7, 0)
-  H.flash(S, "Flash", t, TB, tp, 14, 0.5)
+  H.flash(S, "Flash", t, TB, tp, 5, 0.22)
   H.pieces(S, "GShard", 60, t, TB, tp, {spread = 18, up = 12, g = 30, floor = 0.1})
   if t > TB and once(S, "spk") then H.burst(S, "Spark", tp, 160); H.burst(S, "Dust", HP + V3(0, 0.4, 0), 110) end
   return look(cam, HP + V3(0, 3.2, 0)), 62, 0.003 + 0.05 * sm(TB, TB + 0.05, t) * (1 - sm(TB + 0.1, TB + 1.0, t))
@@ -355,7 +355,7 @@ update = function(t, k, S)
   H.tag(S, "HTag", tp + V3(0, 1.4, 0), cam, 1 - sm(88.6, 88.8, t), 0)
   H.tag(S, "HTagGold", tp + V3(0, 1.8, 0), cam, sm(88.75, 88.95, t), sm(88.9, 89.05, t) * (1 - sm(89.05, 89.4, t)))
   local ray = S.act("Ray"); if ray then ray:PivotTo(CF(tp + V3(0, 20, 0))) end
-  H.flash(S, "Flash", t, 88.85, tp, 9, 0.5)
+  H.flash(S, "Flash", t, 88.85, tp, 4, 0.25)
   if t > 88.85 and once(S, "spk") then H.burst(S, "Spark", tp, 140) end
   return look(cam, HP + V3(0.6, 5.2, 0)), 60, 0.002 + 0.02 * sm(88.85, 88.9, t) * (1 - sm(88.95, 89.5, t))
 end, focus = function() return 5 end, focusR = 5, far = 0.3}
