@@ -80,11 +80,11 @@ local function heroTer(S, t, yaw)
   M.idle(h, t, 0.3)
   return h
 end
-local MOON0 = V3(7900, 600, -1300)
+local MOON0 = V3(6250, 930, -1140)
 local function moon(S, t)
   local m = S.act("Moon"); if not m then return MOON0 end
   local u = math.max(0, t - 95.05)
-  local pos = MOON0 + V3(-55 * u - 10 * u * u, -60 * u - 40 * u * u, 70 * u + 20 * u * u)
+  local pos = MOON0 + V3(45 * u + 15 * u * u, -70 * u - 45 * u * u, 60 * u + 20 * u * u)
   local wob = (t > 93.2 and t < 95.05) and sin(t * 40) * 0.006 * sm(93.2, 93.4, t) or 0
   local spin = 0.12 * sm(91.9, 95.05, t) * (t - 91.9) + 0.9 * u * u + 0.6 * u
   m:PivotTo(CF(pos) * CFrame.Angles(-spin, wob, spin * 0.25))

@@ -138,7 +138,7 @@ update = function(t, k, S)
   end
   local f = S.act("TownKidFinn"); if f then M.lookAt(f, V3(16020, 13, -62), 1); S.face(f, t > 10.05 and "deadpan" or "open") end
   local e = S.ease(k)
-  return look(V3(16022.4, 11.8, -54.5):Lerp(V3(16021.9, 11.9, -56), e), V3(16020.2, 12.6, -62)), 46, 0.0015
+  return look(V3(16020.9, 11.8, -57.4):Lerp(V3(16020.6, 11.9, -58.2), e), V3(16020, 12.6, -62)), 46, 0.0015
 end, focus = function() return 11 end, focusR = 5, far = 0.35}
 -- 6  10.51-12.74  "The mayor's son got a frost wolf." the ball bursts, a frost wolf leaps out and howls
 L[6] = {t0 = 10.51, t1 = 12.74, light = "day", need = {"FrostWolf", "Prince"}, settle = 3,
@@ -153,7 +153,7 @@ update = function(t, k, S)
   if p then local ch = sm(11.5, 11.75, t); M.over(p, {ls = {rad(155) * ch, 0, rad(-12)}, rs = {rad(155) * ch, 0, rad(12)}}); S.face(p, ch > 0.4 and "laugh" or "shock") end
   for _, i in ipairs({1, 2, 5, 6}) do local m = S.act(MTK[i][1]); if m then M.lookAt(m, V3(16028, 12, -60), 1); S.face(m, t > 11.3 and "shock" or "open") end end
   local e = S.ease(k)
-  return look(V3(16029, 11.4, -41):Lerp(V3(16028.6, 11, -43), e), V3(16028, 12.8, -61)), 58, 0.003 + 0.01 * sm(11.1, 11.2, t) * (1 - sm(11.3, 11.6, t))
+  return look(V3(16028.6, 11.6, -50):Lerp(V3(16028.4, 11.4, -51.5), e), V3(16028, 12.8, -61)), 58, 0.003 + 0.01 * sm(11.1, 11.2, t) * (1 - sm(11.3, 11.6, t))
 end, focus = function() return 14 end, focusR = 8, far = 0.25}
 -- 7  12.74-13.99  "One in a thousand." blue tag over the wolf, the prince smirks and points
 L[7] = {t0 = 12.74, t1 = 13.99, light = "day", need = {"FrostWolf", "TagW"},
@@ -232,7 +232,7 @@ local function townCommon(S, t)
   idleAll(S, t)
 end
 -- big ball rolling into the market: from the south street around the fountain to the north street
-local BP = {V3(5024, 0, 95), V3(5025, 0, 40), V3(5022, 0, 8), V3(5012, 0, -24), V3(5000, 0, -40)}
+local BP = {V3(5025, 0, 46), V3(5025, 0, 30), V3(5022, 0, 8), V3(5012, 0, -24), V3(5000, 0, -40)}
 local function bigBall(S, t)
   local u = clamp((t - 17.6) / 1.75, 0, 1)
   local e = 1 - (1 - u) ^ 1.6
@@ -240,7 +240,7 @@ local function bigBall(S, t)
   local p = BP[i]:Lerp(BP[i + 1], fr)
   local r = 4 + 6 * sm(17.6, 19.0, t)
   local pos = V3(p.X, r, p.Z)
-  H.ball(S, "BigBall", pos, r, V3(1, 0, 0), (95 - p.Z) / r)
+  H.ball(S, "BigBall", pos, r, V3(1, 0, 0), (46 - p.Z) / r)
   return pos, r
 end
 local roofList
@@ -295,7 +295,7 @@ update = function(t, k, S)
   local h = S.act("Hero"); if h then M.lookAt(h, bp, 1); S.hface(h, "grin2") end
   if t > 19.3 then roofSnow(99) end
   local e = S.ease(k)
-  return look(V3(5040, 52, 62):Lerp(V3(5036, 46, 52), e), bp:Lerp(V3(5004, 6, -20), 0.35)), 62, 0.003
+  return look(V3(5040, 52, 62):Lerp(V3(5036, 46, 52), e), V3(5014, 4, 22):Lerp(V3(5004, 6, -20), e)), 62, 0.003
 end, focus = function() return 60 end, focusR = 40, far = 0.05}
 -- 12  19.41-20.87  "All that snow stood up," the ball shudders and erupts upward into a column
 L[12] = {t0 = 19.41, t1 = 20.87, light = "day", need = {"IceDragon", "BigBall"}, settle = 3,
@@ -337,8 +337,8 @@ update = function(t, k, S)
   local br = S.act("Breath")
   if br and head then br.CFrame = K.mouth(head); if t > 22.68 and once(S, "br") then S.rate("Breath", 90); S.rate("BreathSpk", 60) end; if t > 23.4 and once(S, "br2") then S.rate("Breath", 0); S.rate("BreathSpk", 0) end end
   if not head then return look(V3(5020, 80, 0), V3(5000, 80, -40)), 50 end
-  local cam = (head * CF(13, 7, -40)).Position
-  return look(cam:Lerp((head * CF(11, 6, -36)).Position, S.ease(k)), (head * CF(0, 1, -10)).Position), 52, 0.003 + 0.01 * sm(22.62, 22.75, t) * (1 - sm(23.2, 23.6, t))
+  local cam = (head * CF(24, 1, -26)).Position
+  return look(cam:Lerp((head * CF(21, 1.5, -24)).Position, S.ease(k)), (head * CF(0, 0, -12)).Position), 52, 0.003 + 0.01 * sm(22.62, 22.75, t) * (1 - sm(23.2, 23.6, t))
 end, focus = function(t, S) return 38 end, focusR = 20, far = 0.1}
 -- 15  23.69-25.61  "One in a billion." the crowd looks up; a rainbow tag slams beside the head
 L[15] = {t0 = 23.69, t1 = 25.61, light = "day", need = {"IceDragon", "TagD"},
@@ -362,8 +362,8 @@ local function queenSit(S, t)
   S.sit(q)
   return q
 end
-local function moonPos(S) local m = S.act("Moon"); return m and m:GetPivot().Position or V3(7900, 600, -1300) end
-local function moonInit(S) local m = S.act("Moon"); if m then m:PivotTo(CF(7900, 600, -1300)) end end
+local function moonPos(S) local m = S.act("Moon"); return m and m:GetPivot().Position or V3(6250, 930, -1140) end
+local function moonInit(S) local m = S.act("Moon"); if m then m:PivotTo(CF(6250, 930, -1140)) end end
 -- 16  25.61-27.69  "The queen rolled hers fifty years ago." on her terrace by the fire, she looks up
 L[16] = {t0 = 25.61, t1 = 27.69, light = "golden", need = {"Queen", "Moon", "QFire"}, settle = 3,
 init = function(S) prepAll(S); moonInit(S) end,
@@ -380,8 +380,8 @@ init = function(S) prepAll(S); moonInit(S) end,
 update = function(t, k, S)
   queenSit(S, t)
   local mp = moonPos(S)
-  local from = V3(6994, 58.5, -36)
-  return look(from, mp + V3(-60, -40, 0)), lerp(36, 30, S.ease(k)), 0.0015
+  local from = V3(7000, 62, -30)
+  return look(from, mp + V3(120, -160, 0)), lerp(38, 32, S.ease(k)), 0.0015
 end, focus = function() return 500 end, focusR = 400, far = 0}
 -- 18  28.90-31.32  "By law, nothing stands taller than her." low angle: the queen on her throne, stern
 L[18] = {t0 = 28.90, t1 = 31.32, light = "golden", need = {"Queen", "QFire"},

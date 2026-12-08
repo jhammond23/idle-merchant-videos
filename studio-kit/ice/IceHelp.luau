@@ -114,7 +114,7 @@ local GLOBE = {V3(5030, 6, -130), V3(5020, 14, -110), V3(5004, 34, -90), V3(4998
 H.STAND, H.KNEEL, H.HILL, H.LIFT = STAND, KNEEL, HILL, LIFT
 local function dirTo(a, b) return (b - a).Unit end
 local HEROLOOK = V3(5000, 4, -12)
-local SOLD = V3(5022, 4, -18)
+local SOLD = V3(5020, 4, -5)
 local PRN = V3(4986, 4, -15)
 -- rise: control points scaled up from the snowball spot (5000, 0, -34)
 local BASE = V3(5000, 0, -40)

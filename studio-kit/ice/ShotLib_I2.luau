@@ -12,9 +12,9 @@ local function humans(S) local l = {} for _, m in ipairs(S.stage:GetChildren()) 
 local function prepAll(S) M.preload(humans(S), {"idle", "walk", "run", "point", "cheer", "laugh"}) end
 local function once(S, key) if S["_" .. key] then return false end S["_" .. key] = true; return true end
 local TK = {"TownKidBea", "TownKidFinn", "TownKidPip", "TownKidNell", "Mira"}
-local function soldierStart(i) return V3(5040 + ((i - 1) // 2) * 3.4, 0, -15 + ((i - 1) % 2) * 3.2) end
-local function soldierEnd(i) return V3(5014 + ((i - 1) // 2) * 3.4, 0, -15 + ((i - 1) % 2) * 3.2) end
-local CAP0, CAP1 = V3(5036, 0, -13.5), V3(5011, 0, -13.5)
+local function soldierStart(i) return V3(5040 + ((i - 1) // 2) * 3.4, 0, -6 + ((i - 1) % 2) * 2.6) end
+local function soldierEnd(i) return V3(5014 + ((i - 1) // 2) * 3.4, 0, -6 + ((i - 1) % 2) * 2.6) end
+local CAP0, CAP1 = V3(5036, 0, -4.7), V3(5010, 0, -4.7)
 local function soldiers(S, t, mode, amt)
   for i = 1, 10 do
     local m = S.act("Soldier" .. i)
@@ -92,7 +92,7 @@ update = function(t, k, S)
   crowd(S, t); kids(S, t)
   heroFace(S, "grin1")
   local e = S.ease(k)
-  return look(V3(5058, 5.5, -7):Lerp(V3(5046, 5, -8), e), V3(5004, 24, -38)), 58, 0.004
+  return look(V3(5058, 5.5, -4.6):Lerp(V3(5050, 5.2, -4.8), e), V3(5004, 24, -38)), 58, 0.004
 end, focus = function() return 30 end, focusR = 20, far = 0.08}
 -- 20  33.71-35.70  "The dragon lowered its chin to the street." side: the head comes down, soldiers stop dead
 L[20] = {t0 = 33.71, t1 = 35.70, light = "day", need = {"IceDragon", "Soldier10"}, settle = 4,
@@ -116,7 +116,7 @@ update = function(t, k, S)
   crowd(S, t); kids(S, t)
   heroFace(S, "grin2")
   local e = S.ease(k)
-  return look(V3(5004, 20, 34):Lerp(V3(5004, 18, 30), e), V3(5000, 10, -50)), 58, 0.002
+  return look(V3(5022, 15, 30):Lerp(V3(5021, 14, 27), e), V3(5000, 9, -42)), 58, 0.002
 end, focus = function() return 60 end, focusR = 40, far = 0.05}
 -- 22  36.42-37.59  "To me." the hero turns to us, smug, the dragon's snout right behind him
 L[22] = {t0 = 36.42, t1 = 37.59, light = "day", need = {"IceDragon", "Hero"},
@@ -142,7 +142,7 @@ update = function(t, k, S)
   if br and head then br.CFrame = CFrame.lookAt(K.mouth(head).Position, V3(5024, 3, -14)); local r = b > 0.2 and 140 or 0; S.rate("Breath", r); S.rate("BreathSpk", r * 0.6) end
   if S._fr == nil then S._fr = {} end
   local e = S.ease(k)
-  return look(V3(5034, 7.5, 6):Lerp(V3(5032, 7, 4), e), V3(5014, 6, -22)), 60, 0.003
+  return look(V3(5029, 8.5, -24):Lerp(V3(5028, 8, -22.5), e), V3(5012, 5, -8)), 60, 0.003
 end, focus = function() return 26 end, focusR = 18, far = 0.1}
 -- 24  39.92-41.48  "The frost wolf rolled over." belly up in front of the dragon
 L[24] = {t0 = 39.92, t1 = 41.48, light = "day", need = {"FrostWolf", "Prince"},
@@ -162,13 +162,13 @@ update = function(t, k, S)
   soldiers(S, t, "frost", 1); torches(S, t, 30)
   local p = S.act("Prince")
   if p then
-    local y = p:GetPivot().Y; p:PivotTo(CF(4986, y, -15) * CFrame.Angles(0, rad(-62), 0))
+    local y = p:GetPivot().Y; p:PivotTo(CF(4986, y, -15) * CFrame.Angles(0, rad(-102), 0))
     if t < 42.5 then M.gesture(p, t, "point", 41.75, {holdAt = 0.45}) else M.gesture(p, t, "point", 42.75, {holdAt = 0.45}) end
     S.face(p, "angry"); M.talk(p, t, "Prince", 1.1)
   end
   local h = S.act("Hero"); if h then M.lookAt(h, V3(4986, 4, -15), 1); S.hface(h, "grin1") end
   local e = S.ease(k)
-  return look(V3(4994, 5.0, -10):Lerp(V3(4993, 4.8, -11), e), V3(4986, 4.4, -15)), 46, 0.0015
+  return look(V3(4992.8, 4.9, -10.6):Lerp(V3(4992.2, 4.8, -11.2), e), V3(4986, 4.5, -15)), 46, 0.0015
 end, focus = function() return 8.5 end, focusR = 4, far = 0.35}
 -- 26  43.97-45.60  I said, "Tell the dragon." thumb over the shoulder at the giant head
 L[26] = {t0 = 43.97, t1 = 45.60, light = "day", need = {"Hero", "IceDragon"},
@@ -178,14 +178,14 @@ update = function(t, k, S)
   soldiers(S, t, "frost", 1); torches(S, t, 30)
   local h = S.act("Hero")
   if h then
-    local y = h:GetPivot().Y; h:PivotTo(CF(5000, y, -12) * CFrame.Angles(0, rad(115), 0))
+    local y = h:GetPivot().Y; h:PivotTo(CF(5000, y, -12) * CFrame.Angles(0, rad(78), 0))
     S.hface(h, "grin2"); M.talk(h, t, "Hero", 1.0)
     local th = sm(44.5, 44.75, t)
     M.over(h, {rs = {rad(40) * th, rad(-30) * th, rad(60) * th}, neck = {0, rad(10) * th, 0}})
   end
   local p = S.act("Prince"); if p then M.lookAt(p, V3(5000, 5, -12), 1); S.face(p, "angry") end
   local e = S.ease(k)
-  return look(V3(4994, 5.4, -16.5):Lerp(V3(4995, 5.3, -15.8), e), V3(5000, 5.4, -12.5)), 48, 0.0015
+  return look(V3(4993.5, 5.4, -8.5):Lerp(V3(4994, 5.3, -9.2), e), V3(5000, 5.4, -12.3)), 48, 0.0015
 end, focus = function() return 6.5 end, focusR = 4, far = 0.3}
 -- 27  45.60-47.41  "The ice dragon sneezed on him." wind-up... ACHOO, a blizzard over the prince
 L[27] = {t0 = 45.60, t1 = 47.41, light = "day", need = {"IceDragon", "Sneeze", "Prince"},

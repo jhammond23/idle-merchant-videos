@@ -207,14 +207,14 @@ local function dragon() return K.build(stage(), "IceDragon") end
 local function soldiers(n)
   local names = {"GuardEast", "GuardWest", "KnightSilver", "KnightAzure", "KnightCrimson"}
   for i = 1, n do
-    local m = castAt(names[(i - 1) % #names + 1], "Soldier" .. i, 5040 + ((i - 1) // 2) * 3.4, -15 + ((i - 1) % 2) * 3.2, 90)
+    local m = castAt(names[(i - 1) % #names + 1], "Soldier" .. i, 5040 + ((i - 1) // 2) * 3.4, -6 + ((i - 1) % 2) * 2.6, 90)
     m:SetAttribute("Ph", i * 0.57); torchFor(m, i)
   end
-  local cap = castAt("KnightCaptain", "Captain", 5036, -13.5, 90); torchFor(cap, 0)
+  local cap = castAt("KnightCaptain", "Captain", 5036, -4.7, 90); torchFor(cap, 0)
 end
 local function townFX() G.bfx("Snow", "SnowFX", CF(5000, 40, -10), 2) end
 local function breathFX()
-  G.emitter("Breath", CF(0, -300, 0), {rate = 0, col = C(220, 245, 255), le = 0.3, s0 = 2, s1 = 9, a0 = 0.1, l0 = 0.9, l1 = 1.6, v0 = 40, v1 = 60, spread = 14, dir = Enum.NormalId.Front, drag = 1.5})
+  G.emitter("Breath", CF(0, -300, 0), {rate = 0, col = C(220, 245, 255), le = 0.3, s0 = 2, s1 = 9, a0 = 0.4, l0 = 0.9, l1 = 1.6, v0 = 40, v1 = 60, spread = 14, dir = Enum.NormalId.Front, drag = 1.5})
   G.emitter("BreathSpk", CF(0, -300, 0), {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(200, 245, 255), le = 1, s0 = 0.8, s1 = 0.2, a0 = 0, l0 = 0.6, l1 = 1.2, v0 = 40, v1 = 70, spread = 18, dir = Enum.NormalId.Front})
 end
 S[11] = function() G.snowball("BigBall", 4, CF(5010, -300, 60))
@@ -290,7 +290,7 @@ local function moon(day)
   local halo = G.part("Halo", V3(2.5 * r, 2.5 * r, 2.5 * r), CF(), C(220, 235, 255), M.Neon, Enum.PartType.Ball, m)
   halo.Transparency = day and 0.97 or 0.9; halo.CastShadow = false
   m.PrimaryPart = core
-  m:PivotTo(CF(7330, 430, -1380)); m.Parent = stage()
+  m:PivotTo(CF(6250, 930, -1140)); m.Parent = stage()
   return m
 end
 G.moon = moon
