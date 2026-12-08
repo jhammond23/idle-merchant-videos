@@ -60,11 +60,11 @@ end, focus = function() return 8 end, focusR = 6, far = 0.25}
 L[3] = {t0 = 4.95, t1 = 6.52, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = H.signCam(6.0, 0.9, 0.55):Lerp(H.signCam(4.9, 0.7, 0.45), S.ease(k))
+  local cam = H.signCam(11.2, 0.6, 1.5):Lerp(H.signCam(9.6, 0.5, 1.3), S.ease(k))
   H.bell(0); H.leaf(S, 0, t)
   local st = H.signTop(); H.pebbleAt(S, st, H.yaw(st, cam), {look = sin(t * 2) * 0.2})
-  return look(cam, H.board().Position + V3(0, 0.45, 0)), 46
-end, focus = function() return 4.6 end, focusR = 3, far = 0.4}
+  return look(cam, H.board().Position + V3(0, 1.0, 0)), 58
+end, focus = function() return 10.4 end, focusR = 4, far = 0.4}
 -- 4  6.52-7.84  "Do ring."  low under the bell: Max grins and yanks the rope; BONG
 L[4] = {t0 = 6.52, t1 = 7.84, light = "sunset",
 init = function(S) H.prepAll(S) end,
