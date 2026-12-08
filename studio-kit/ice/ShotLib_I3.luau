@@ -349,8 +349,9 @@ L[50] = {t0 = 95.03, t1 = 96.91, light = "sunset", need = {"Moon", "WallGuard8"}
 init = function(S) terFrozen(S)
   local wv = workspace.Bank.Worlds.CastleGate.Set:FindFirstChild("Moat banks and valley")
   local wd = wv and wv:FindFirstChild("Wren valley woodland")
-  local al = wd and wd:FindFirstChild("Alder above the towpath")
-  if al then hideList(al:GetDescendants(), true) end
+  if wd then for _, al in ipairs(wd:GetChildren()) do
+    if al:IsA("Model") and (al:GetPivot().Position - V3(7080, 6, 58)).Magnitude < 45 then hideList(al:GetDescendants(), true) end
+  end end
 end,
 update = function(t, k, S)
   terraceCommon(S, t)
