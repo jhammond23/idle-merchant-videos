@@ -169,6 +169,18 @@ S[3] = function() pebble(); leaf() end
 S[4] = function() max(BELL_MAX.X, BELL_MAX.Z, 180); leaf(); fxCore() end
 S[5] = function() pebble(); leaf(); G.burst("Wind", C(220, 230, 200), "dust") end
 S[6] = function() max(BELL_MAX.X, BELL_MAX.Z, 180); hands(); fog("Fog", CF(CX, 2.5, 98), V3(44, 1, 34)) end
+-- the wide-shot armies (built once in ServerStorage.CastleKit): Horde on the far ridge, Vanguard crossing the plain
+local function kitClone(name, dz, clearBox)
+  local m = KIT[name]:Clone()
+  if clearBox then
+    for _, f in ipairs(m:GetChildren()) do
+      if f:IsA("Model") then local p = f:GetPivot().Position; if math.abs(p.X - CX) < clearBox[1] and p.Z > clearBox[2] then f:Destroy() end end
+    end
+  end
+  if dz and dz ~= 0 then m:PivotTo(m:GetPivot() + V3(0, 0, dz)) end
+  m.Parent = stage(); return m
+end
+
 S[7] = function() crowd(24, CX + 2, CZ + 6, 13, 11, 4) end
 S[8] = function() local x, z = polar(25, 39.4); max(x, z, 0, WY); for i = 1, 6 do villager(i, CX + 6 + i * 1.8, CZ + 18 + (i % 2) * 2, 180, 0) end end
 S[9] = function() local x, z = polar(25, 39.4); max(x, z, 0, WY); pebble() end
@@ -195,9 +207,9 @@ S[17] = function() pebble(); max(CX + 15.2, CZ + 11.5, 0); for i = 1, 8 do G.par
   local bl = G.part("BiteLoaf", V3(1.3, 0.65, 0.75), CF(0, -300, 0), C(205, 140, 70), M.SmoothPlastic); local mh = Instance.new("SpecialMesh"); mh.MeshType = Enum.MeshType.Sphere; mh.Parent = bl end
 S[18] = function() local x, z = polar(84, 37.6); max(x, z, 0, 0) end
 S[19] = function() pebble(); G.burst("Dust", C(140, 110, 80), "dust") end
-S[20] = function() army(5, 22, -238, 4.2, 4.6, 1); banner("Banner1", CX - 22, -246); banner("Banner2", CX + 25, -250); banner("Banner3", CX + 2, -252) end
+S[20] = function() army(5, 22, -238, 4.2, 4.6, 1); kitClone("Horde", 0, {54, -258}); banner("Banner1", CX - 22, -246); banner("Banner2", CX + 25, -250); banner("Banner3", CX + 2, -252) end
 S[21] = function() ghostWall(); for i = 1, 5 do villager(i, CX + 8 + i * 1.9, CZ + 22 + (i % 2) * 1.5, 0, 0) end; G.burst("Spark", C(255, 220, 120)) end
-S[22] = function() for i = 1, 9 do local row = math.floor((i - 1) / 3); skel(i, CX - 3.2 + ((i - 1) % 3) * 3.2 + row * 1.2, -118 - row * 3.4, 180, ground(CX, -118 - row * 3.4), true) end; fog("Fog", CF(CX, 2.5, -120), V3(30, 1, 20), C(150, 150, 170)) end
+S[22] = function() kitClone("Vanguard", 14); for i = 1, 9 do local row = math.floor((i - 1) / 3); skel(i, CX - 3.2 + ((i - 1) % 3) * 3.2 + row * 1.2, -118 - row * 3.4, 180, ground(CX, -118 - row * 3.4), true) end; fog("Fog", CF(CX, 2.5, -120), V3(30, 1, 20), C(150, 150, 170)) end
 S[23] = function() local x, z = polar(12, 39.4); max(x, z, 0, WY); pebble() end
 S[24] = function()
   -- four villagers watching the tower, far enough from the lens to read as heads along the bottom edge
@@ -212,7 +224,7 @@ S[26] = function() G.burst("Dust", C(160, 150, 150), "dust"); G.burst("Dust2", C
     local pl = Instance.new("PointLight"); pl.Brightness = d[4]; pl.Range = 14; pl.Color = d[5]; pl.Parent = lp
   end
 end
-S[27] = function() crowd(20, CX + 2, CZ + 8, 13, 11, 12) end
+S[27] = function() crowd(20, CX + 2, CZ + 8, 13, 11, 12); kitClone("Horde") end
 S[28] = function() local x, z = polar(-38, 39.4); max(x, z, 0, WY) end
 S[29] = function() moat(); crowd(12, CX + 2, CZ + 8, 12, 10, 14) end
 S[30] = function() catapult("Catapult", 160, 39.4, false); for i = 1, 2 do local x, z = polar(160 + i * 4.5, 39.4); villager(i, x, z, 0, WY) end end

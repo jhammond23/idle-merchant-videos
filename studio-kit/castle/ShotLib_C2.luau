@@ -89,7 +89,8 @@ end, focus = function() return 9 end, focusR = 5, far = 0.3}
 L[20] = {t0 = 32.56, t1 = 35.26, light = "storm",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(CX + 3, 17.2, CZ - 35):Lerp(V3(CX + 2, 17.4, CZ - 38.5), S.ease(k))
+  -- pull back and rise from over the south wall: the fort shrinks while the horde fills the far ridge
+  local cam = V3(CX + 3, 26, CZ + 58):Lerp(V3(CX + 5, 70, CZ + 150), S.ease(k))
   for _, m in ipairs(S.stage:GetChildren()) do
     if m.Name:find("^Sk") then
       local ph = m:GetAttribute("Ph") or 0
@@ -102,8 +103,8 @@ update = function(t, k, S)
       m:PivotTo(base * CF(0, 0.15 * math.abs(sin(t * 5 + i)), -(t - 32.56) * 1.1))
     end
   end
-  return look(cam, V3(CX, 29, -244)), 22
-end, focus = function() return 200 end, focusR = 60, far = 0.05}
+  return look(cam, V3(CX, 12, -80):Lerp(V3(CX, 8, -120), S.ease(k))), 62
+end, focus = function() return 220 end, focusR = 200, far = 0.02}
 -- 21  35.26-38.96  "Three hundred shares, and we build a giant stone wall before dark."  a golden ghost wall rises around the fort
 L[21] = {t0 = 35.26, t1 = 38.96, light = "sunset",
 init = function(S) H.prepAll(S) end,
@@ -127,12 +128,13 @@ update = function(t, k, S)
   if t > 35.6 and once(S, "sp") then H.burst(S, "Spark", H.polar(150, 47, 10), 60) end
   return look(cam, V3(CX, 9, CZ) + (cam - V3(CX, 0, CZ)).Unit * -6), 50
 end, focus = function() return 100 end, focusR = 50, far = 0.05}
--- 22  38.96-40.63  "If we don't..."  dutch-angle low shot of the skeleton front line marching out of the fog
+-- 22  38.96-40.63  "If we don't..."  the army's view: over the front line's shoulders toward our tiny fort, dutch angle
 L[22] = {t0 = 38.96, t1 = 40.63, light = "storm",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local gy = H.topAt(CX + 1.5, -107)
-  local cam = V3(CX + 1.5, gy + 2.2, -107):Lerp(V3(CX + 1.3, gy + 2.1, -108.2), S.ease(k))
+  -- the army's point of view: over the front line's shoulders, the vanguard marching ahead, our tiny fort far away
+  local gy = H.topAt(CX + 2, -134)
+  local cam = V3(CX + 2.2, gy + 4.2, -133):Lerp(V3(CX + 1.8, gy + 3.9, -130.5), S.ease(k))
   for i = 1, 9 do
     local m = S.act("Sk" .. i)
     if m then
@@ -143,8 +145,8 @@ update = function(t, k, S)
     end
   end
   if once(S, "fog") then H.warmFog(S) end
-  return look(cam, V3(CX, gy + 4.4, -120)) * ANG(0, 0, rad(14)), 58
-end, focus = function() return 12 end, focusR = 6, far = 0.25}
+  return look(cam, V3(CX, 9, -20)) * ANG(0, 0, rad(10)), 56
+end, focus = function() return 60 end, focusR = 80, far = 0.05}
 -- 23  40.63-42.66  "Pebble's going to need a bigger shell."  Pebble pulls into his shell and trembles; Max glances down
 L[23] = {t0 = 40.63, t1 = 42.66, light = "sunset",
 init = function(S) H.prepAll(S) end,
@@ -199,15 +201,16 @@ update = function(t, k, S)
   return look(cam, door + V3(0, 1.0, 0)), 58, 0.012 * push
 end, focus = function() return 6.5 end, focusR = 3, far = 0.35}
 -- ===================== THE ASK =====================
--- 27  47.32-50.19  "The more you share, the more of the castle opens up tomorrow."  drone orbit at sunset
+-- 27  47.32-50.19  "The more you share, the more of the castle opens up tomorrow."  very high orbit: fort, ruins, the horde on the ridge
 L[27] = {t0 = 47.32, t1 = 50.19, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local a = lerp(20, 65, S.ease(k))
-  local cam = H.polar(a, 80, 52)
+  -- high orbit: the fort a small ring on the plain, ruins smoking, the horde camped on the far ridge
+  local a = lerp(8, 34, S.ease(k))
+  local cam = H.polar(a, 232, lerp(286, 300, S.ease(k)))
   H.idleAll(S, t); H.gate(0)
-  return look(cam, V3(CX - 4, 8, CZ - 6)), 46
-end, focus = function() return 80 end, focusR = 40, far = 0.1}
+  return look(cam, V3(CX, 0, CZ - 80)), 70
+end, focus = function() return 300 end, focusR = 250, far = 0.02}
 -- 28  50.19-51.56  "So, what do we build first?"  Max on the walkway, hands on hips, low angle
 L[28] = {t0 = 50.19, t1 = 51.56, light = "sunset",
 init = function(S) H.prepAll(S) end,

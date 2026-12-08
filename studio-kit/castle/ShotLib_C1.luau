@@ -112,14 +112,15 @@ update = function(t, k, S)
   return look(cam, BM + V3(0.2, 4.3, 0)), 44
 end, focus = function() return 6.6 end, focusR = 3, far = 0.35}
 -- ===================== THE CASTLE =====================
--- 7  9.95-11.72  "Welcome to the last castle standing."  extreme wide drone push over the fort at sunset
+-- 7  9.95-11.72  "Welcome to the last castle standing."  extreme wide: the fort alone on the plain among smoking ruins of fallen castles
 L[7] = {t0 = 9.95, t1 = 11.72, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(20085, 62, 150):Lerp(V3(20058, 46, 108), S.ease(k))
+  -- world-building wide: the little fort alone on the plain, the smoking ruins of the castles that already fell, mountains all round
+  local cam = V3(20330, 230, 420):Lerp(V3(20296, 212, 382), S.ease(k))
   H.gate(0); H.idleAll(S, t)
-  return look(cam, V3(19998, 6, 8)), 46
-end, focus = function() return 90 end, focusR = 40, far = 0.1}
+  return look(cam, V3(20000, 0, -20)), 70
+end, focus = function() return 500 end, focusR = 300, far = 0.02}
 -- 8  11.72-12.79  "I'm Captain Max."  low hero angle on the walkway; salute, the helmet slips over his eyes
 L[8] = {t0 = 11.72, t1 = 12.79, light = "sunset",
 init = function(S) H.prepAll(S) end,
