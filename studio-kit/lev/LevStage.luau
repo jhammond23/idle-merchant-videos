@@ -304,4 +304,116 @@ S[35] = function() base(true); G.lev(); G.hero() end
 local function wake() G.emitter("Wake", CF(13990, -6.4, -84), {rate = 0, col = C(240, 250, 255), s0 = 3, s1 = 10, a0 = 0.3, l0 = 1, l1 = 2.2, v0 = 6, v1 = 16, spread = 75}) end
 S[36] = function() base(true); G.lev(); G.hero(); G.rock(); wake() end
 S[37] = function() base(true); G.lev(); G.hero(); wake() end
+
+-- ===== 38: the castle gate (CastleGate world, x 7000) =====
+function G.portcullis()
+  for i = 1, 13 do local x = 6988 + (i - 1) * 2; local p = G.part("PBar" .. i, V3(0.8, 28, 0.8), CF(x, 13.5, -28), C(52, 50, 54), M.Metal); p:SetAttribute("B", p.CFrame) end
+  for j, y in ipairs({3, 10, 17, 24}) do local p = G.part("PRail" .. j, V3(26, 0.7, 0.9), CF(7000, y, -28), C(60, 56, 58), M.Metal); p:SetAttribute("B", p.CFrame) end
+  G.emitter("GateDust", CF(7000, 8, -31), {rate = 0, col = C(190, 175, 150), s0 = 4, s1 = 12, a0 = 0.25, l0 = 1, l1 = 2.2, v0 = 10, v1 = 26, spread = 70, dir = Enum.NormalId.Front, acc = V3(0, -3, 0)})
+end
+S[38] = function() G.lev(); G.portcullis() end
+-- ===== 39-49: the throne room (ThroneRoom world, x 6000) =====
+local SADDLE = {"saddle", "stirrup", "girth", "seat", "cantle", "pommel", "blanket", "hem", "piping", "lozenge", "strap", "skirt", "rein", "bridle", "harness"}
+function G.king() return hip(G.cast("King", 6000, -28.5, 180, "King", 2.57)) end
+function G.cage(name, c, w, h, d)
+  local m = Instance.new("Model"); m.Name = name
+  local iron, gold = C(38, 38, 44), C(196, 150, 60)
+  G.part("Floor", V3(w + 0.6, 0.5, d + 0.6), CF(c.X, 0.25, c.Z), iron, M.DiamondPlate, nil, m)
+  G.part("Roof", V3(w + 0.6, 0.6, d + 0.6), CF(c.X, h, c.Z), iron, M.Metal, nil, m)
+  for _, sd in ipairs({{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) do G.part("Post", V3(0.7, h, 0.7), CF(c.X + sd[1] * w / 2, h / 2, c.Z + sd[2] * d / 2), gold, M.Metal, nil, m) end
+  for i = 1, 5 do
+    local f = i / 6 - 0.5
+    for _, sd in ipairs({1, -1}) do
+      G.part("Bar", V3(0.3, h, 0.3), CF(c.X + f * w, h / 2, c.Z + sd * d / 2), iron, M.Metal, nil, m)
+      G.part("Bar", V3(0.3, h, 0.3), CF(c.X + sd * w / 2, h / 2, c.Z + f * d), iron, M.Metal, nil, m)
+    end
+  end
+  for _, yy in ipairs({h * 0.33, h * 0.66}) do
+    for _, sd in ipairs({1, -1}) do
+      G.part("Band", V3(w, 0.35, 0.35), CF(c.X, yy, c.Z + sd * d / 2), gold, M.Metal, nil, m)
+      G.part("Band", V3(0.35, 0.35, d), CF(c.X + sd * w / 2, yy, c.Z), gold, M.Metal, nil, m)
+    end
+  end
+  m.Parent = stage(); return m
+end
+local CAGES = {
+  {"Phoenix", "C_Phoenix", 5988, 10, -90, 0.5, "T_Phoenix", "1 IN 8,000,000", "rainbow"},
+  {"Unicorn", "C_Unicorn", 5988, -2, -90, 0.82, "T_Unicorn", "1 IN 2,000,000", "purple"},
+  {"BabyDragonBlue", "C_DragonB", 5988, -14, -90, 1.15, "T_Dragons", "1 IN 500,000", "blue"},
+  {"WarBear", "C_WarBear", 6012, 10, 90, 0.85, "T_WarBear", "1 IN 900,000", "red"},
+  {"Griffin", "C_Griffin", 6012, -2, 90, 0.5, "T_Griffin", "1 IN 3,000,000", "gold"},
+  {"DireWolf", "C_DireWolf", 6012, -14, 90, 0.8, "T_DireWolf", "1 IN 750,000", "blue"},
+}
+local function pet(name, cf, as, sc, ord)
+  local m = G.creature(name, cf, as)
+  strip(m, SADDLE)
+  m:ScaleTo(m:GetScale() * sc); m:PivotTo(cf)
+  m:SetAttribute("Base", cf); m:SetAttribute("Ord", ord)
+  return m
+end
+function G.cages()
+  for i, c in ipairs(CAGES) do
+    G.cage("Cage" .. i, V3(c[3], 0, c[4]), 9, 11, 9)
+    local cf = ycf(c[3], 0.5, c[4], c[5])
+    if c[1] == "BabyDragonBlue" then
+      pet("BabyDragonBlue", cf * CF(0, 0, 0.5), "C_DragonB", c[6], i)
+      pet("BabyDragonGreen", cf * CF(-2.6, 0, 1.6), "C_DragonG", c[6], i + 0.35)
+      pet("BabyDragonPurple", cf * CF(2.6, 0, 1.2), "C_DragonP", c[6], i + 0.7)
+    else pet(c[1], cf, c[2], c[6], i) end
+    G.tag(c[7], c[8], c[9], 6.5, 1.5)
+  end
+end
+local function throneAll()
+  G.lev(); G.hero(6000, 20, 180, 0); G.king()
+  for _, g in ipairs({{"GuardEast", 5990, "GuardL"}, {"GuardWest", 6009, "GuardR"}}) do hip(G.cast(g[1], g[2], -31, 180, g[3], 2.48)) end
+  G.cages()
+  for i = 1, 12 do local p = G.part("Plank" .. i, V3(2.4, 6.5, 0.45), CF(0, -500, 0), C(110, 72, 40), M.WoodPlanks); p:SetAttribute("B", CF(5992 + ((i - 1) % 6) * 3.2, 2.5 + ((i - 1) // 6) * 7, 45.5)) end
+  G.emitter("DoorDust", CF(6000, 6, 42), {rate = 0, col = C(200, 180, 150), s0 = 4, s1 = 11, a0 = 0.25, l0 = 1, l1 = 2.2, v0 = 12, v1 = 28, spread = 60, dir = Enum.NormalId.Front, acc = V3(0, -4, 0)})
+  G.tag("TagQ", "1 IN ???", "grey", 8, 2)
+  G.tag("TagM", "1 IN 1,000,000", "blue", 9, 2.1)
+  G.tag("TagB", "1 IN 1,000,000,000", "purple", 10.5, 2.2)
+  G.tag("TagO", "ONE OF ONE", "gold", 12, 3.2)
+  G.ring("HeroRing")
+  local gl = G.part("HeroGlow", V3(0.2, 0.2, 0.2), CF(0, -200, 0), C(0, 0, 0)); gl.Transparency = 1
+  local l = Instance.new("PointLight"); l.Color = C(255, 205, 90); l.Range = 40; l.Brightness = 0; l.Shadows = false; l.Parent = gl
+  G.emitter("StampDust", CF(6000, 2.8, -27.5), {rate = 0, col = C(210, 196, 170), s0 = 2, s1 = 6, a0 = 0.3, l0 = 0.6, l1 = 1.3, v0 = 10, v1 = 18, spread = 90, dir = Enum.NormalId.Top, acc = V3(0, -6, 0)})
+  G.ring("StampRing")
+end
+for n = 39, 49 do S[n] = throneAll end
+-- ===== 50-54: the black rock opens one eye (harbor bay) =====
+local ROCKCF = ycf(13880, -18, -205, 195)
+function G.rockEye()
+  local t = G.rock(ROCKCF, false)
+  t:SetAttribute("Base", ROCKCF)
+  local eyeL, hd
+  for _, d in ipairs(t:GetDescendants()) do
+    if d:IsA("BasePart") then
+      if d.Name == "EyeL" then eyeL = d elseif d.Name == "Friendly turtle head" then hd = d end
+    end
+  end
+  local ep = eyeL and eyeL.Position or V3(13916, 20, -141)
+  local hc = hd and hd.Position or V3(13895, 17, -148)
+  local n = (ep - hc); n = V3(n.X, n.Y * 0.3, n.Z).Unit
+  local ecf = CFrame.lookAt(ep + n * 0.6, ep + n * 10)
+  local ef = Instance.new("Model"); ef.Name = "TurtleEye"
+  local g = G.part("EyeGlow", V3(8.4, 9.4, 2.6), ecf, C(205, 255, 60), M.Neon, Enum.PartType.Ball, ef); g.CastShadow = false
+  local pl = Instance.new("PointLight"); pl.Color = C(200, 255, 80); pl.Range = 30; pl.Brightness = 0; pl.Parent = g
+  G.part("Pupil", V3(1.3, 7.6, 0.5), ecf * CF(0, 0, -1.2), C(12, 16, 6), M.SmoothPlastic, nil, ef)
+  G.part("LidTop", V3(13, 8.5, 3.2), ecf * CF(0, 2.2, -1.6), C(40, 40, 46), M.Slate, nil, ef)
+  G.part("LidBot", V3(13, 8.5, 3.2), ecf * CF(0, -2.2, -1.6), C(40, 40, 46), M.Slate, nil, ef)
+  ef.Parent = t
+  t:SetAttribute("EyeRel", ROCKCF:ToObjectSpace(ecf))
+  for i, o in ipairs({{-46, 0}, {46, 0}, {0, -80}, {0, 80}}) do
+    G.emitter("RiseSpray" .. i, ROCKCF * CF(o[1], 0, o[2]) + V3(0, 30, 0), {rate = 0, col = C(235, 245, 255), s0 = 6, s1 = 16, a0 = 0.25, l0 = 1.2, l1 = 2.4, v0 = 8, v1 = 18, spread = 70, acc = V3(0, -14, 0), shape = Enum.ParticleEmitterShape.Box})
+  end
+  for _, d in ipairs(stage():GetChildren()) do if d.Name:match("^RiseSpray") then d.Size = V3(60, 1, 60); d.CFrame = CF(d.Position.X, -6, d.Position.Z) end end
+  return t
+end
+S[50] = function() base(true); G.rockEye() end
+S[51] = S[50]
+local function rockLev() base(true); G.rockEye(); G.lev(); G.hero()
+  G.emitter("RoarSpray2", CF(0, -200, 0), {rate = 0, col = C(230, 240, 255), s0 = 1, s1 = 4, a0 = 0.3, l0 = 0.5, l1 = 1, v0 = 20, v1 = 40, spread = 25, dir = Enum.NormalId.Front})
+  wake() end
+S[52] = rockLev; S[53] = rockLev; S[54] = rockLev
+
 return G

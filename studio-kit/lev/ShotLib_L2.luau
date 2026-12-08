@@ -66,7 +66,7 @@ L[24] = {t0 = 38.13, t1 = 39.56, light = "golden", need = {"Serpent", "Prince"},
 init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t); heroIdle(S, t)
-  serpentSeabed(S, t, H.sm(38.2, 39.0, t), nil, 2.1, 1.2, 12)
+  serpentSeabed(S, t, H.sm(38.2, 39.0, t), nil, -2.0, -1.2, 14)
   local p = S.act("Prince"); if p then S.face(p, "shock"); M.lookAt(p, V3(14031, 8, -26), 0.8) end
   local e = S.ease(k)
   return look(V3(14050, 16, -20.5):Lerp(V3(14049, 15, -21.5), e), V3(14029, 9, -27):Lerp(V3(14029, 6, -26), e)), 60, 0.0015
