@@ -155,7 +155,7 @@ local function mtSlope()
 end
 local function mtBottom(skip)
   for i, k in ipairs(MT_KIDS) do
-    if not (skip and skip[k[1]]) then castAt(k[1], k[1], k[2] + 2.6, -55, 160) end
+    if not (skip and skip[k[1]]) then castAt(k[1], k[1], k[2] + 2.6, -67.5, 180) end
   end
 end
 local function burst(name, cf, col, n)
@@ -171,13 +171,13 @@ local function bottomBalls(n)
   for i = 1, 6 do G.snowball("Ball" .. i, 2.0, CF(MT_KIDS[i][2], -300, -62)); burst("Pop" .. i, CF(MT_KIDS[i][2], -300, -62)); sparkle("Spk" .. i, CF(MT_KIDS[i][2], -300, -62)) end
   for _, i in ipairs({1, 2, 5, 6}) do G.bunny("Bunny" .. i, CF(MT_KIDS[i][2], -300, -62), 1.0) end
 end
-S[3] = function() mtBottom(); bottomBalls() end
-S[4] = function() mtBottom(); bottomBalls(); G.tag("Tag2", "1 IN 2", "grey", 3.6, 1.2) end
-S[5] = function() mtBottom(); bottomBalls(); for _, i in ipairs({1, 2, 5, 6}) do G.tag("TagB" .. i, "1 IN 2", "grey", 3.6, 1.2) end end
-S[6] = function() mtBottom(); bottomBalls(); G.frostWolf(ycf(16028, -300, -62, 180), 0.9)
+S[3] = function() mtBottom({Hero = true}); bottomBalls() end
+S[4] = function() mtBottom({Hero = true}); bottomBalls(); G.tag("Tag2", "1 IN 2", "grey", 3.6, 1.2) end
+S[5] = function() mtBottom({Hero = true}); bottomBalls(); for _, i in ipairs({1, 2, 5, 6}) do G.tag("TagB" .. i, "1 IN 2", "grey", 3.6, 1.2) end end
+S[6] = function() mtBottom({Hero = true}); bottomBalls(); G.frostWolf(ycf(16028, -300, -62, 180), 0.9)
   G.emitter("WolfBurst", CF(16028, -300, -62), {rate = 0, col = C(235, 245, 255), s0 = 2, s1 = 6, a0 = 0.1, l0 = 0.8, l1 = 1.6, v0 = 14, v1 = 30, spread = 80, acc = V3(0, -14, 0), drag = 2})
   sparkle("WolfSpk", CF(16028, -300, -62)) end
-S[7] = function() mtBottom(); bottomBalls(); G.frostWolf(ycf(16028, -300, -62, 180), 0.9); G.tag("TagW", "1 IN 1,000", "ice", 6, 1.5)
+S[7] = function() mtBottom({Hero = true}); bottomBalls(); G.frostWolf(ycf(16028, -300, -62, 180), 0.9); G.tag("TagW", "1 IN 1,000", "ice", 6, 1.5)
   for _, i in ipairs({1, 2, 5, 6}) do G.tag("TagB" .. i, "1 IN 2", "grey", 3.6, 1.2) end end
 S[8] = function() castAt("Hero", "Hero", 16036, -109, 180); mtBottom({Hero = true}); bottomBalls(); G.frostWolf(ycf(16028, -300, -62, 180), 0.9)
   G.snowball("HeroBall", 2.0, CF(16036, -300, -104)); burst("HeroKick", CF(16036, -300, -104)) end

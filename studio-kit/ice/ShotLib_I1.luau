@@ -58,7 +58,7 @@ local function wolfAt(S, t, base, leapT)
   local _, sz = w:GetBoundingBox()
   if t < leapT then w:PivotTo(base * CF(0, -sz.Y - 4, 0)); return end
   local u = clamp((t - leapT) / 0.6, 0, 1)
-  local pos = base * CF(-1.5 * u, 4.2 * sin(math.pi * u), -6 * u)
+  local pos = base * CF(-1.0 * u, 4.2 * sin(math.pi * u), -3.5 * u)
   w:PivotTo(pos * CFrame.Angles(rad(25) * cos(math.pi * u), 0, 0))
   local howl = sm(leapT + 0.75, leapT + 1.0, t) * (1 - sm(leapT + 1.9, leapT + 2.3, t))
   S.cj(w, "Neck", CFrame.Angles(rad(35) * howl, 0, 0))
@@ -111,7 +111,7 @@ update = function(t, k, S)
   if bea then M.lookAt(bea, V3(16012, 10, -62), 1); S.face(bea, t > 5.4 and "laugh" or "open")
     if t > 5.45 then local ch = sm(5.45, 5.7, t); M.over(bea, {ls = {rad(150) * ch, 0, rad(-14)}, rs = {rad(150) * ch, 0, rad(14)}}) end end
   local e = S.ease(k)
-  return look(V3(16018.5, 12.8, -50):Lerp(V3(16017, 12.2, -52.5), e), V3(16012, 10.8, -62)), 50, 0.002
+  return look(V3(16015.5, 11.6, -51):Lerp(V3(16014.6, 11.4, -53), e), V3(16012, 11.2, -63)), 50, 0.002
 end, focus = function() return 12 end, focusR = 6, far = 0.3}
 -- 4  6.09-8.40  "Most snowballs become a snow bunny," pop pop pop down the line
 L[4] = {t0 = 6.09, t1 = 8.40, light = "day", need = {"Bunny6"},
@@ -120,7 +120,7 @@ update = function(t, k, S)
   mtCommon(S, t)
   for _, i in ipairs({2, 5, 6}) do local m = S.act(MTK[i][1]); if m then S.face(m, t > BURST[i] + 0.2 and "laugh" or "open") end end
   local e = S.ease(k)
-  return look(V3(16064, 13, -50):Lerp(V3(16060, 12, -52), e), V3(16030, 10.5, -61)), 52, 0.002
+  return look(V3(16052, 14, -43):Lerp(V3(16049, 13.5, -45), e), V3(16030, 10.5, -63)), 54, 0.002
 end, focus = function() return 34 end, focusR = 20, far = 0.15}
 -- 5  8.40-10.51  "with a number over its ears. One in two." Finn's bunny gets its grey tag
 L[5] = {t0 = 8.40, t1 = 10.51, light = "day", need = {"Bunny2", "TagB2"},
@@ -138,7 +138,7 @@ update = function(t, k, S)
   end
   local f = S.act("TownKidFinn"); if f then M.lookAt(f, V3(16020, 13, -62), 1); S.face(f, t > 10.05 and "deadpan" or "open") end
   local e = S.ease(k)
-  return look(V3(16025.5, 12.2, -51.5):Lerp(V3(16024.5, 12.6, -53.5), e), V3(16020.5, 13.2, -62)), 46, 0.0015
+  return look(V3(16022.4, 11.8, -54.5):Lerp(V3(16021.9, 11.9, -56), e), V3(16020.2, 12.6, -62)), 46, 0.0015
 end, focus = function() return 11 end, focusR = 5, far = 0.35}
 -- 6  10.51-12.74  "The mayor's son got a frost wolf." the ball bursts, a frost wolf leaps out and howls
 L[6] = {t0 = 10.51, t1 = 12.74, light = "day", need = {"FrostWolf", "Prince"}, settle = 3,
@@ -153,7 +153,7 @@ update = function(t, k, S)
   if p then local ch = sm(11.5, 11.75, t); M.over(p, {ls = {rad(155) * ch, 0, rad(-12)}, rs = {rad(155) * ch, 0, rad(12)}}); S.face(p, ch > 0.4 and "laugh" or "shock") end
   for _, i in ipairs({1, 2, 5, 6}) do local m = S.act(MTK[i][1]); if m then M.lookAt(m, V3(16028, 12, -60), 1); S.face(m, t > 11.3 and "shock" or "open") end end
   local e = S.ease(k)
-  return look(V3(16029, 11.2, -45):Lerp(V3(16028.5, 10.6, -47), e), V3(16027.5, 12.5, -60)), 58, 0.003 + 0.01 * sm(11.1, 11.2, t) * (1 - sm(11.3, 11.6, t))
+  return look(V3(16029, 11.4, -41):Lerp(V3(16028.6, 11, -43), e), V3(16028, 12.8, -61)), 58, 0.003 + 0.01 * sm(11.1, 11.2, t) * (1 - sm(11.3, 11.6, t))
 end, focus = function() return 14 end, focusR = 8, far = 0.25}
 -- 7  12.74-13.99  "One in a thousand." blue tag over the wolf, the prince smirks and points
 L[7] = {t0 = 12.74, t1 = 13.99, light = "day", need = {"FrostWolf", "TagW"},
@@ -169,7 +169,7 @@ update = function(t, k, S)
   if p then M.gesture(p, t, "point", 12.95, {holdAt = 0.45}); S.face(p, "smug"); M.lookAt(p, V3(16040, 13, -48), 0.8) end
   for _, i in ipairs({1, 2, 5, 6}) do local m = S.act(MTK[i][1]); if m then M.lookAt(m, V3(16027, 14, -56), 1); S.face(m, "shock") end end
   local e = S.ease(k)
-  return look(V3(16041, 12, -47):Lerp(V3(16040, 12.4, -48.5), e), V3(16028.5, 13, -57.5)), 54, 0.002
+  return look(V3(16040, 12.5, -45):Lerp(V3(16039, 12.6, -46.5), e), V3(16029, 13, -61)), 54, 0.002
 end, focus = function() return 16 end, focusR = 8, far = 0.25}
 -- hero ball: pushed at 14.25, never stops, grows into a giant
 local function heroBallZ(t)
