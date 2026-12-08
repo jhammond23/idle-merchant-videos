@@ -68,7 +68,7 @@ update = function(t, k, S)
   common(S, t); heroIdle(S, t)
   serpentSeabed(S, t, H.sm(38.25, 38.9, t))
   local p = S.act("Prince"); if p then S.face(p, "shock"); M.lookAt(p, V3(14031, 0, -22), 0.8) end
-  return look(V3(14021, 19, -44):Lerp(V3(14021.5, 18, -43), S.ease(k)), V3(14029, 0, -22)), 56, 0.0015
+  return look(V3(14041, 7, -12.5):Lerp(V3(14040.5, 6.6, -13.2), S.ease(k)), V3(14028, 0, -22)), 60, 0.0015
 end, focus = function() return 16 end, focusR = 9, far = 0.12}
 -- 25  39.56-42.59  the duke's son: "My father will buy that monster!"
 L[25] = {t0 = 39.56, t1 = 42.59, light = "golden", need = {"Prince", "Leviathan"},
