@@ -166,10 +166,17 @@ S[10] = function() crowd(42, CX + 2, CZ + 8, 14, 12, 9) end
 S[11] = function() for i = 1, 10 do villager(i, CX - 3 + (i % 5) * 1.5, CZ + 52 + math.floor(i / 5) * 2.5, 180, 0) end; fxCore() end
 S[12] = function() local x, z = polar(-18, 39.4); max(x, z, 0, WY); for i = 1, 3 do local vx, vz = polar(-18 - i * 3.2, 39.4); villager(i, vx, vz, 0, WY) end end
 S[13] = function() max(CX - 6.5, CZ + 35.5, 0); for i = 1, 5 do villager(i, CX - 14 + i * 2.2, CZ + 26 - (i % 2) * 1.6, 0, 0) end end
-S[14] = function() villager(1, CX - 43, CZ - 19, 0, 0); for i = 2, 6 do villager(i, CX - 30 + i * 1.6, CZ - 10 + (i % 2) * 1.8, 0, 0) end; tag("Plus1", "+1", 1.8, 1.2); G.burst("Spark", C(255, 230, 120)) end
-S[15] = function() for i = 1, 3 do local x, z = polar(68 + i * 4, 36.5); villager(i, x, z, 0, 0) end; local x, z = polar(75, 40.6); local lg = G.part("NewLog", V3(14.5, 1.6, 1.6), CF(x, 9.2, z) * ANG(0, 0, rad(90)), C(150, 104, 62), M.Wood, Enum.PartType.Cylinder); lg:SetAttribute("Rest", lg.CFrame); G.part("Shine", V3(0.6, 12, 6), CF(0, -300, 0), C(255, 220, 140), M.Neon).Transparency = 1; G.burst("Spark", C(255, 230, 150)) end
+S[14] = function() local fx, fz = polar(-112, 33); local fl = G.part("Fill", V3(0.2, 0.2, 0.2), CF(fx, 9, fz), C(0, 0, 0)); fl.Transparency = 1; local pl = Instance.new("PointLight"); pl.Brightness = 2.2; pl.Range = 24; pl.Color = C(255, 196, 140); pl.Parent = fl
+  villager(1, CX - 43, CZ - 19, 0, 0); for i = 2, 6 do villager(i, CX - 30 + i * 1.6, CZ - 10 + (i % 2) * 1.8, 0, 0) end; tag("Plus1", "+1", 1.8, 1.2); G.burst("Spark", C(255, 230, 120)) end
+S[15] = function() for i = 1, 3 do local x, z = polar(68 + i * 4, 36.5); villager(i, x, z, 0, 0)
+    local ml = Instance.new("Model"); ml.Name = "Mallet" .. i
+    local hd = G.part("Handle", V3(0.22, 2.0, 0.22), CF(0, -300, 0), C(120, 84, 50), M.Wood, nil, ml)
+    local hh = G.part("Head", V3(1.0, 0.65, 0.65), CF(0, -299, 0), C(86, 60, 38), M.Wood, nil, ml)
+    ml.PrimaryPart = hd; ml.Parent = stage(); hd.CFrame = CF(0, -300, 0); hh.CFrame = CF(0, -299, 0)
+  end; local x, z = polar(75, 40.6); local lg = G.part("NewLog", V3(14.5, 1.6, 1.6), CF(x, 9.2, z) * ANG(0, 0, rad(90)), C(150, 104, 62), M.Wood, Enum.PartType.Cylinder); lg:SetAttribute("Rest", lg.CFrame); G.part("Shine", V3(0.6, 12, 6), CF(0, -300, 0), C(255, 220, 140), M.Neon).Transparency = 1; G.burst("Spark", C(255, 230, 150)) end
 S[16] = function() G.burst("Spark", C(255, 230, 150)) end
-S[17] = function() pebble(); max(CX + 15.2, CZ + 11.5, 0); for i = 1, 8 do G.part("Crumb" .. i, V3(0.18, 0.12, 0.18), CF(0, -300, 0), C(206, 150, 80), M.SmoothPlastic) end end
+S[17] = function() pebble(); max(CX + 15.2, CZ + 11.5, 0); for i = 1, 8 do G.part("Crumb" .. i, V3(0.12, 0.08, 0.12), CF(0, -300, 0), C(214, 158, 88), M.SmoothPlastic) end
+  local bl = G.part("BiteLoaf", V3(1.3, 0.65, 0.75), CF(0, -300, 0), C(205, 140, 70), M.SmoothPlastic, Enum.PartType.Ball) end
 S[18] = function() local x, z = polar(84, 37.6); max(x, z, 0, 0) end
 S[19] = function() pebble(); local x, z = polar(96, 40.3); local lg = G.part("FallLog", V3(14.5, 1.6, 1.6), CF(x, 9.2, z) * ANG(0, 0, rad(90)), C(118, 80, 48), M.Wood, Enum.PartType.Cylinder); lg:SetAttribute("Base", V3(x, 0, z)); G.burst("Dust", C(140, 110, 80), "dust") end
 S[20] = function() army(5, 22, -238, 4.2, 4.6, 1); banner("Banner1", CX - 22, -246); banner("Banner2", CX + 25, -250); banner("Banner3", CX + 2, -252) end

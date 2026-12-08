@@ -162,7 +162,20 @@ function H.towerDoor(push)
 end
 function H.loaves(n)
   local D = WORLD.Dressing
-  for i = 1, 5 do local l = D:FindFirstChild("Loaf" .. i); if l then l.Transparency = i <= n and 0 or 1 end end
+  for i = 1, 5 do
+    local l = D:FindFirstChild("Loaf" .. i)
+    if l then local tr = i <= n and 0 or 1; l.Transparency = tr; for _, c in ipairs(l:GetChildren()) do if c:IsA("BasePart") then c.Transparency = tr end end end
+  end
+end
+-- move a loaf (and its crust score marks) to cf
+function H.setLoaf(l, cf)
+  for _, c in ipairs(l:GetChildren()) do
+    if c:IsA("BasePart") then
+      if not c:GetAttribute("Off") then c:SetAttribute("Off", l.CFrame:ToObjectSpace(c.CFrame)) end
+      c.CFrame = cf * c:GetAttribute("Off")
+    end
+  end
+  l.CFrame = cf
 end
 function H.flash(S, name, t, ta, pos, size, dur)
   local p = S.act(name); if not p then return end

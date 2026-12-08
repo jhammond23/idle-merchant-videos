@@ -15,28 +15,31 @@ L[17] = {t0 = 27.57, t1 = 29.17, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local c = H.CRATE
-  local top = V3(c.X - 0.9, H.topAt(c.X - 0.9, c.Z + 0.2), c.Z + 0.2)
-  local cam = (top + V3(-1.6, 1.4, 3.6)):Lerp(top + V3(-1.3, 1.3, 3.1), S.ease(k))
+  local top = V3(c.X - 3.0, GY, c.Z + 1.6)
+  local cam = (top + V3(-2.6, 2.6, 5.4)):Lerp(top + V3(-2.2, 2.4, 4.7), S.ease(k))
+  local fwd = (V3(cam.X, 0, cam.Z) - V3(top.X, 0, top.Z)).Unit
   H.loaves(3)
-  H.pebbleAt(S, top, H.yaw(top, cam) + rad(18), {munch = 1, look = 0.2 * sin(t * 3)})
+  H.pebbleAt(S, top, H.yaw(top, cam) + rad(12), {munch = 1, look = 0.2 * sin(t * 3)})
+  local bl = S.act("BiteLoaf")
+  if bl then local s = lerp(1, 0.75, sm(27.6, 29.1, t)); bl.Size = V3(1.3, 0.65, 0.75) * s; bl.CFrame = CF(top + fwd * 1.15 + V3(0, 0.3 * s, 0)) * ANG(0, H.yaw(top, cam) + rad(70), 0) end
   for i = 1, 8 do
     local cr = S.act("Crumb" .. i)
     if cr then
       local u = ((t * 1.6 + i * 0.13) % 1)
       local dir = V3(cos(i * 2.1), 0, sin(i * 2.1))
-      cr.CFrame = CF(top + V3(0, 1.0, 0) + H.board().CFrame.LookVector * 0 + dir * (0.4 + 0.9 * u) + V3(0, 1.2 * u - 2.6 * u * u, 0) + (cam - top).Unit * 0.5) * ANG(u * 6, i, 0)
+      cr.CFrame = CF(top + fwd * 0.9 + V3(0, 1.0, 0) + dir * (0.2 + 0.6 * u) + V3(0, 0.9 * u - 2.2 * u * u, 0)) * ANG(u * 6, i, 0)
     end
   end
   local h = S.act("Max")
   if h then
-    local mp = V3(c.X + 2.4, 0, c.Z - 1.6)
+    local mp = top - fwd * 5.5 + fwd:Cross(V3(0, 1, 0)) * 1.8
     H.place(h, mp, H.yaw(mp, top)); M.idle(h, t, 0.3)
     local fp = sm(28.1, 28.4, t)
     H.arm(h, lerp(10, 150, fp), lerp(8, 120, fp), {neck = {rad(-12 * fp), 0, 0}})
     S.hface(h, "overlooked")
   end
-  return look(cam, top + V3(0.2, 1.1, 0)), 44
-end, focus = function() return 3.9 end, focusR = 2.5, far = 0.5}
+  return look(cam, top + V3(0, 1.3, 0)), 46
+end, focus = function() return 6.4 end, focusR = 2.5, far = 0.5}
 -- ===================== THE PROBLEM =====================
 -- 18  29.17-30.91  "Look at this wall. It's wood."  Max knocks on the log wall; hollow thunk, a splinter drops
 L[18] = {t0 = 29.17, t1 = 30.91, light = "sunset",
@@ -44,10 +47,10 @@ init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local mp = H.polar(84, 37.6, 0)
   local wall = H.polar(84, 42, 0)
-  local cam = H.polar(70, 34, GY + 4.4):Lerp(H.polar(72, 34.5, GY + 4.2), S.ease(k))
+  local cam = H.polar(79.6, 40.4, GY + 5.4):Lerp(H.polar(80.4, 40.3, GY + 5.2), S.ease(k))
   local h = S.act("Max")
   if h then
-    H.place(h, mp, H.yaw(mp, wall) + rad(25)); M.idle(h, t, 0.3)
+    H.place(h, mp, H.yaw(mp, wall) - rad(20)); M.idle(h, t, 0.3)
     local kn = 0
     for _, tk in ipairs({29.55, 29.85, 30.15}) do kn = math.max(kn, sm(tk - 0.12, tk, t) * (1 - sm(tk, tk + 0.14, t))) end
     H.arm(h, lerp(60, 92, kn) + 10, lerp(70, 20, kn), {waist = {0, rad(-20), 0}})
@@ -55,8 +58,8 @@ update = function(t, k, S)
     if t > 30.3 then M.lookAt(h, cam, 0.8) end
   end
   for i, tk in ipairs({29.55, 29.85, 30.15}) do if t > tk and once(S, "kn" .. i) then H.burst(S, "Dust", H.polar(84, 41.2, 7.2), 14) end end
-  return look(cam, H.polar(84, 39.5, 6.6)), 50, 0.003 * sm(29.55, 29.6, t) * (1 - sm(30.2, 30.6, t))
-end, focus = function() return 9 end, focusR = 4, far = 0.3}
+  return look(cam, H.polar(84, 38.4, GY + 4.6)), 52, 0.003 * sm(29.55, 29.6, t) * (1 - sm(30.2, 30.6, t))
+end, focus = function() return 4.6 end, focusR = 3, far = 0.3}
 -- 19  30.91-32.56  "Even little Pebble could knock it over."  Pebble boops a log; it topples over with a whump
 L[19] = {t0 = 30.91, t1 = 32.56, light = "sunset",
 init = function(S) H.prepAll(S) end,

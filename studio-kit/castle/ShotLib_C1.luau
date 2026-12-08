@@ -169,13 +169,13 @@ update = function(t, k, S)
     if m then
       local st = 16.4 + (i % 5) * 0.12 + math.floor((i - 1) / 5) * 0.18
       local a = V3(CX - 3 + (i % 5) * 1.5, 0, CZ + 52 + math.floor((i - 1) / 5) * 2.5)
-      local b = V3(CX - 7 + (i % 5) * 3.2, 0, CZ + 22 + math.floor((i - 1) / 5) * 2)
+      local b = V3(CX - 8 + (i % 5) * 2.6, 0, CZ + 31 + math.floor((i - 1) / 5) * 2)
       M.walk(m, t, st, st + 1.0, a, b, {y = GY + (m:GetAttribute("Hip") or 3), run = true})
     end
   end
-  local cam0 = V3(20006.5, 5.6, 25.0)
+  local cam0 = V3(20005.0, 7.4, 22.0)
   local zoom = eout(sm(slam, slam + 0.15, t)) * (1 - sm(slam + 0.3, slam + 0.8, t) * 0.4)
-  local cam = cam0:Lerp(V3(20005.2, 6.2, 29.5), zoom * 0.7)
+  local cam = cam0:Lerp(V3(20004.2, 7.8, 26.5), zoom * 0.7)
   if t > slam and once(S, "slam") then H.burst(S, "Dust", V3(CX, 2.5, 40.5), 90); H.burst(S, "Dust2", V3(CX, 8, 40.5), 40) end
   return look(cam, V3(CX, 7.4, 41.6)), 60, 0.02 * sm(slam, slam + 0.03, t) * (1 - sm(slam + 0.05, slam + 0.5, t))
 end, focus = function() return 16 end, focusR = 10, far = 0.15}
@@ -205,20 +205,21 @@ end, focus = function() return 8.6 end, focusR = 4, far = 0.3}
 L[13] = {t0 = 20.25, t1 = 21.55, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local board = V3(CX - 9, 4.4, CZ + 33)
-  local cam = V3(CX - 7.2, 6.4, CZ + 40.2)
+  local board = V3(CX - 9, 6.4, CZ + 33)
+  local cam = V3(CX - 7.4, GY + 5.0, CZ + 44.0)
   local whip = 1 - eout(sm(20.25, 20.5, t))
   local tgt = board + V3(0.4, 0.2, 0):Lerp(V3(14, 0, 4), whip)
   local h = S.act("Max")
   if h then
-    H.place(h, V3(CX - 6.5, GY, CZ + 35.5), H.yaw(V3(CX - 6.5, 0, CZ + 35.5), board) - rad(35)); M.idle(h, t, 0.3)
+    local mp = V3(CX - 4.9, GY, CZ + 34.6)
+    H.place(h, mp, H.yaw(mp, cam:Lerp(board, 0.55))); M.idle(h, t, 0.3)
     local slap = sm(20.62, 20.75, t) * (1 - 0.4 * sm(20.9, 21.2, t))
     H.arm(h, lerp(30, 95, slap), lerp(60, 10, slap), {waist = {0, rad(-15 * slap), 0}})
     S.hface(h, "winning"); M.lookAt(h, cam, 0.7); M.talk(h, t, "Max", 1)
   end
   H.crowd(S, t, nil, nil, board)
-  return look(cam, tgt), 52, 0.004 * sm(20.72, 20.75, t) * (1 - sm(20.8, 21.0, t))
-end, focus = function() return 7.2 end, focusR = 4, far = 0.3}
+  return look(cam, tgt + V3(0.9, 0, 0)), 54, 0.004 * sm(20.72, 20.75, t) * (1 - sm(20.8, 21.0, t))
+end, focus = function() return 10.5 end, focusR = 4, far = 0.3}
 -- 14  21.55-23.36  "One follow, one survivor."  a villager steps through the side door, "+1"
 L[14] = {t0 = 21.55, t1 = 23.36, light = "sunset",
 init = function(S) H.prepAll(S) end,
@@ -233,7 +234,7 @@ update = function(t, k, S)
   if plus then
     local u = sm(22.45, 22.65, t)
     local vp = v and v:GetPivot().Position or inside
-    if u > 0 then plus.CFrame = CF(vp + V3(0, 3.6 + 0.8 * sm(22.45, 23.3, t), 0), cam) * ANG(0, rad(180), 0); plus.Size = V3(1.8, 1.2, 0.05) * (0.4 + 0.6 * u) else plus.CFrame = CF(0, -300, 0) end
+    if u > 0 then plus.CFrame = CF(vp + V3(0, 4.2 + 0.7 * sm(22.45, 23.3, t), 0), cam) * ANG(0, rad(180), 0); plus.Size = V3(3.0, 2.0, 0.05) * (0.4 + 0.6 * eout(u)) else plus.CFrame = CF(0, -300, 0) end
   end
   if t > 22.45 and once(S, "pop") then H.burst(S, "Spark", (v and v:GetPivot().Position or inside) + V3(0, 3.6, 0), 30) end
   return look(cam, (v and v:GetPivot().Position or inside):Lerp(door, 0.3) + V3(0, 2.6, 0)), 50
@@ -242,8 +243,7 @@ end, focus = function() return 8 end, focusR = 5, far = 0.3}
 L[15] = {t0 = 23.36, t1 = 25.16, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local a0 = lerp(58, 72, S.ease(k))
-  local cam = H.polar(a0, 28, GY + 4.4)
+  local cam = H.polar(59, 38.6, GY + 4.9):Lerp(H.polar(61, 38.3, GY + 4.6), S.ease(k))
   local lg = S.act("NewLog")
   if lg then local rest = lg:GetAttribute("Rest"); local d = 1 - eout(sm(23.4, 24.0, t)); lg.CFrame = rest * CF(0, 0, -2.5 * d) end
   for i = 1, 3 do
@@ -252,23 +252,29 @@ update = function(t, k, S)
       local p = H.polar(68 + i * 4, 36.5, 0); H.place(m, p, H.yaw(p, H.polar(75, 42, 0))); M.idle(m, t, i)
       local c = (t * 2.2 + i * 0.33) % 1
       H.arm(m, lerp(150, 60, c < 0.3 and c / 0.3 or 0), 40)
+      local ml = S.act("Mallet" .. i); local hand = m:FindFirstChild("RightHand")
+      if ml and hand then ml:PivotTo(hand.CFrame * CF(0, -0.2, -0.75) * ANG(rad(90), 0, 0)) end
     end
   end
   local sh = S.act("Shine")
   if sh then local u = sm(24.0, 24.9, t); local p = H.polar(lerp(40, 115, u), 41.2, 7.5); sh.CFrame = CF(p, H.polar(lerp(40, 115, u) + 1, 41.2, 7.5)); sh.Transparency = (u <= 0 or u >= 1) and 1 or 0.35 end
   if t > 24.0 and once(S, "sp") then H.burst(S, "Spark", H.polar(75, 40, 8), 40) end
-  return look(cam, H.polar(a0 + 9, 41, 8.0)), 52
+  return look(cam, H.polar(76, 37.6, GY + 4.0)), 50
 end, focus = function() return 13 end, focusR = 6, far = 0.25}
 -- 16  25.16-27.57  "Every save is one loaf of bread."  top-down on the bread crate: a loaf pops in
 L[16] = {t0 = 25.16, t1 = 27.57, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local c = H.CRATE
-  local cam = (c + V3(0.6, 9.5, 2.2)):Lerp(c + V3(0.4, 8.2, 1.8), S.ease(k))
-  H.loaves(t > 26.2 and 5 or 4)
+  local cam = (c + V3(2.8, 6.6, 4.6)):Lerp(c + V3(2.4, 6.0, 4.0), S.ease(k))
+  H.loaves(t > 26.1 and 5 or 4)
   local D = H.WORLD.Dressing; local l5 = D:FindFirstChild("Loaf5")
-  if l5 then local u = sm(26.2, 26.4, t); if not l5:GetAttribute("CF") then l5:SetAttribute("CF", l5.CFrame) end; l5.CFrame = l5:GetAttribute("CF") * CF(0, 1.2 * (1 - u), 0) end
-  if t > 26.25 and once(S, "pop") then H.burst(S, "Spark", c + V3(0, 2.2, 0), 26) end
-  return look(cam, c + V3(0, 1.0, 0)), 44
-end, focus = function() return 8.5 end, focusR = 3, far = 0.4}
+  if l5 then
+    if not l5:GetAttribute("CF") then l5:SetAttribute("CF", l5.CFrame) end
+    local u = sm(26.1, 26.35, t); local b = 0.25 * sin(clamp((t - 26.35) * 14, 0, math.pi)) * (1 - sm(26.35, 26.6, t))
+    H.setLoaf(l5, l5:GetAttribute("CF") * CF(0, 2.2 * (1 - u) * (1 - u) + b, 0) * ANG(0, rad(40) * (1 - u), 0))
+  end
+  if t > 26.3 and once(S, "pop") then H.burst(S, "Spark", c + V3(0, 3.4, 0.4), 30) end
+  return look(cam, c + V3(0, 2.6, 0)), 46
+end, focus = function() return 7.6 end, focusR = 3, far = 0.4}
 return L
