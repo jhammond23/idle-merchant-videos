@@ -54,7 +54,7 @@ update = function(t, k, S)
     local kn = 0
     for _, tk in ipairs({29.55, 29.85, 30.15}) do kn = math.max(kn, sm(tk - 0.12, tk, t) * (1 - sm(tk, tk + 0.14, t))) end
     H.arm(h, lerp(60, 92, kn) + 10, lerp(70, 20, kn), {waist = {0, rad(-20), 0}})
-    S.hface(h, t < 30.3 and "winning" or "overlooked"); M.talk(h, t, "Max", 1)
+    if t < 30.3 then H.talk(S, h, t) else S.hface(h, "overlooked") end
     if t > 30.3 then M.lookAt(h, cam, 0.8) end
   end
   for i, tk in ipairs({29.55, 29.85, 30.15}) do if t > tk and once(S, "kn" .. i) then H.burst(S, "Dust", H.polar(84, 41.2, 7.2), 14) end end
@@ -66,7 +66,7 @@ init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local lg = S.act("FallLog")
   local base = lg and lg:GetAttribute("Base") or H.polar(96, 40.3, 0)
-  local pp = H.polar(90, 37.2, 0)
+  local pp = H.polar(93.0, 38.6, 0)
   local mid = pp:Lerp(V3(base.X, 0, base.Z), 0.5)
   local side = (V3(base.X, 0, base.Z) - pp).Unit:Cross(V3(0, 1, 0))
   local inward0 = (V3(CX, 0, CZ) - mid).Unit
@@ -76,14 +76,16 @@ update = function(t, k, S)
   local toLog = (V3(base.X, 0, base.Z) - pp).Unit
   H.pebbleAt(S, pp + toLog * 0.5 * boop, H.yaw(pp, base), {look = 0, tilt = -0.25 * boop})
   if lg then
-    -- tip inward (toward the courtyard) about the foot of the log
+    -- tip sideways along the wall, away from Pebble, pivoting on its foot
     local fall = eout(sm(31.55, 32.15, t)) ^ 1.6
     local inward = (V3(CX, 0, CZ) - V3(base.X, 0, base.Z)).Unit
-    local axis = inward:Cross(V3(0, 1, 0)).Unit
     local foot = V3(base.X, GY, base.Z)
-    local rot = CFrame.fromAxisAngle(axis, -rad(84) * fall)
-    lg.CFrame = CF(foot) * rot * CF(0, 7.2, 0) * ANG(0, 0, rad(90))
-    if t > 32.15 and once(S, "whump") then H.burst(S, "Dust", foot + inward * 7, 70) end
+    local tang = inward:Cross(V3(0, 1, 0)).Unit
+    if tang:Dot(V3(base.X, 0, base.Z) - V3(pp.X, 0, pp.Z)) < 0 then tang = -tang end
+    local th = rad(86) * fall
+    local d = V3(0, 1, 0) * cos(th) + tang * sin(th)
+    lg.CFrame = CFrame.fromMatrix(foot + d * 7.25, d, inward)
+    if t > 32.15 and once(S, "whump") then H.burst(S, "Dust", foot + tang * 11, 70) end
   end
   return look(cam, mid + V3(0, GY + 2.6, 0) + inward0 * 2), 60, 0.012 * sm(32.15, 32.18, t) * (1 - sm(32.2, 32.5, t))
 end, focus = function() return 8 end, focusR = 5, far = 0.3}
@@ -110,8 +112,8 @@ end, focus = function() return 200 end, focusR = 60, far = 0.05}
 L[21] = {t0 = 35.26, t1 = 38.96, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local a = lerp(150, 120, S.ease(k))
-  local cam = H.polar(a, 22, 15) + V3(0, 0, 0)
+  local a = lerp(168, 140, S.ease(k))
+  local cam = H.polar(a, 96, 50)
   local f = S.act("Ghost")
   if f then
     for _, p in ipairs(f:GetChildren()) do
@@ -127,8 +129,8 @@ update = function(t, k, S)
   end
   H.crowd(S, t, "cheer", 36.4, nil, H.polar(150, 47, 0))
   if t > 35.6 and once(S, "sp") then H.burst(S, "Spark", H.polar(150, 47, 10), 60) end
-  return look(cam, H.polar(a + 4, 47, 9)), 62
-end, focus = function() return 26 end, focusR = 12, far = 0.15}
+  return look(cam, V3(CX, 9, CZ) + (cam - V3(CX, 0, CZ)).Unit * -6), 50
+end, focus = function() return 100 end, focusR = 50, far = 0.05}
 -- 22  38.96-40.63  "If we don't..."  dutch-angle low shot of the skeleton front line marching out of the fog
 L[22] = {t0 = 38.96, t1 = 40.63, light = "storm",
 init = function(S) H.prepAll(S) end,
@@ -167,7 +169,7 @@ L[24] = {t0 = 42.66, t1 = 44.37, light = "storm",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local tw = V3(CX - 23, GY, CZ - 22)
-  local cam = V3(CX - 8, GY + 2.0, CZ + 8):Lerp(V3(CX - 11, GY + 2.3, CZ + 2), S.ease(k))
+  local cam = V3(CX - 1, GY + 1.8, CZ - 3):Lerp(V3(CX - 4.5, GY + 2.2, CZ - 6), S.ease(k))
   H.crowd(S, t, nil, nil, tw + V3(0, 20, 0), tw)
   H.towerDoor(0)
   return look(cam, tw + V3(0, 17, 0)), 60
@@ -182,7 +184,7 @@ update = function(t, k, S)
   if h then
     H.place(h, mp, H.yaw(mp, cam)); M.idle(h, t, 0.3); M.lookAt(h, cam, 1)
     M.over(h, {neck = {rad(-4), rad(-8), rad(10 * sm(44.45, 44.6, t))}})
-    S.hface(h, "grin1"); M.talk(h, t, "Max", 1)
+    H.talk(S, h, t, "derp0")
   end
   return look(cam, mp + V3(0, 4.55, 0)), 30
 end, focus = function() return 4.4 end, focusR = 2, far = 0.6}
@@ -191,7 +193,7 @@ L[26] = {t0 = 45.02, t1 = 47.32, light = "storm",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local door = H.TOWER_DOOR
-  local cam = (door + V3(2.2, 0.6, 7.2)):Lerp(door + V3(1.6, 0.5, 5.6), S.ease(k))
+  local cam = (door + V3(1.6, 0.9, 6.4)):Lerp(door + V3(1.2, 0.7, 5.0), S.ease(k))
   local push = 0
   for i, tk in ipairs({45.75, 46.2, 46.65}) do
     push = math.max(push, sm(tk - 0.05, tk, t) * (1 - sm(tk + 0.05, tk + 0.3, t)))
@@ -220,7 +222,7 @@ update = function(t, k, S)
   if h then
     H.place(h, mp, H.yaw(mp, cam)); M.idle(h, t, 0.3)
     M.over(h, {rs = {rad(-12), 0, rad(-38)}, re = {rad(95), 0, 0}, ls = {rad(-12), 0, rad(38)}, le = {rad(95), 0, 0}})
-    S.hface(h, "winning"); M.talk(h, t, "Max", 1); M.lookAt(h, cam, 0.8)
+    H.talk(S, h, t); M.lookAt(h, cam, 0.8)
   end
   return look(cam, mp + V3(0, 4.2, 0)), 50
 end, focus = function() return 12 end, focusR = 5, far = 0.25}
@@ -312,7 +314,7 @@ update = function(t, k, S)
     local tap = sm(54.5, 54.75, t) * (1 - sm(55.5, 55.75, t))
     local pt = sm(55.7, 55.95, t)
     H.arm(h, lerp(10, 125, tap) + lerp(0, 82, pt) * (1 - tap), lerp(8, 20, tap) + lerp(0, 4, pt), {waist = {0, rad(30 * tap), 0}})
-    S.hface(h, pt > 0.5 and "winning" or "grin1"); M.talk(h, t, "Max", 1)
+    H.talk(S, h, t)
     M.lookAt(h, pt > 0.3 and cam or plank, 0.8)
   end
   H.crowd(S, t, "cheer", 55.9, nil, mp)

@@ -61,12 +61,20 @@ function H.crowd(S, t, mode, ts, lookAt, faceYawTo)
     if lookAt then M.lookAt(m, lookAt, 0.7) end
   end
 end
+-- Max's goofy talking face from the lip-sync (derp0 closed, derp1 buck teeth, derp2 open, derpO round)
+function H.talk(S, h, t, rest)
+  if not h then return end
+  local j, r, _, on = M.lipAt("Max", t)
+  local f = rest or "derp0"
+  if on then if r > 0.35 then f = "derpO" elseif j > 0.5 then f = "derp2" elseif j > 0.14 then f = "derp1" else f = "derp0" end end
+  S.hface(h, f)
+end
 function H.lookCam(m, cam, amt) if m and cam then M.lookAt(m, cam, amt or 0.6) end end
--- Max's helmet: 0 = sits normally, 1 = slipped over his eyes
+-- Max's bucket: 0 = sits crooked on his head, 1 = slipped down over his eyes
 function H.helmet(m, slip)
   local h = m and m:FindFirstChild("Helmet"); local w = h and h:FindFirstChild("HelmetWeld")
   local s = slip or 0
-  if w then w.C0 = CF(0, lerp(0.42, -0.02, s), 0) * ANG(rad(lerp(8, -6, s)), 0, 0) end
+  if w then w.C0 = CF(0, lerp(0.40, -0.10, s), 0) * ANG(rad(lerp(5, -10, s)), 0, rad(lerp(6, 2, s))) end
 end
 -- ===== Pebble =====
 local HIDE_AT = V3(0, 1.02, 0.45)

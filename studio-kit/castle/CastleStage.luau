@@ -177,21 +177,26 @@ S[15] = function()
       local b = G.part("Band", V3(w, 0.5, 0.24), CF(p, V3(CX, y, CZ)), C(70, 72, 78), M.DiamondPlate); b.Transparency = 1; b:SetAttribute("A", a); b:SetAttribute("W", w)
     end
   end
-  local sh = G.part("Shine", V3(0.6, 14, 6), CF(0, -300, 0), C(255, 220, 140), M.Neon); sh.Transparency = 1; sh.CastShadow = false
+  local sh = G.part("Shine", V3(0.5, 15, 1.6), CF(0, -300, 0), C(255, 200, 90), M.Neon); sh.Transparency = 1; sh.CastShadow = false
   G.burst("Spark", C(255, 230, 150))
 end
 S[16] = function() G.burst("Spark", C(255, 230, 150)) end
 S[17] = function() pebble(); max(CX + 15.2, CZ + 11.5, 0); for i = 1, 8 do G.part("Crumb" .. i, V3(0.12, 0.08, 0.12), CF(0, -300, 0), C(214, 158, 88), M.SmoothPlastic) end
-  local bl = G.part("BiteLoaf", V3(1.3, 0.65, 0.75), CF(0, -300, 0), C(205, 140, 70), M.SmoothPlastic, Enum.PartType.Ball) end
+  local bl = G.part("BiteLoaf", V3(1.3, 0.65, 0.75), CF(0, -300, 0), C(205, 140, 70), M.SmoothPlastic); local mh = Instance.new("SpecialMesh"); mh.MeshType = Enum.MeshType.Sphere; mh.Parent = bl end
 S[18] = function() local x, z = polar(84, 37.6); max(x, z, 0, 0) end
 S[19] = function() pebble(); local x, z = polar(96, 40.3); local lg = G.part("FallLog", V3(14.5, 1.6, 1.6), CF(x, 9.2, z) * ANG(0, 0, rad(90)), C(118, 80, 48), M.Wood, Enum.PartType.Cylinder); lg:SetAttribute("Base", V3(x, 0, z)); G.burst("Dust", C(140, 110, 80), "dust") end
 S[20] = function() army(5, 22, -238, 4.2, 4.6, 1); banner("Banner1", CX - 22, -246); banner("Banner2", CX + 25, -250); banner("Banner3", CX + 2, -252) end
 S[21] = function() ghostWall(); for i = 1, 5 do villager(i, CX + 8 + i * 1.9, CZ + 22 + (i % 2) * 1.5, 0, 0) end; G.burst("Spark", C(255, 220, 120)) end
 S[22] = function() for i = 1, 9 do local row = math.floor((i - 1) / 3); skel(i, CX - 3.2 + ((i - 1) % 3) * 3.2 + row * 1.2, -118 - row * 3.4, 180, ground(CX, -118 - row * 3.4), true) end; fog("Fog", CF(CX, 2.5, -120), V3(30, 1, 20), C(150, 150, 170)) end
 S[23] = function() local x, z = polar(12, 39.4); max(x, z, 0, WY); pebble() end
-S[24] = function() for i = 1, 4 do villager(i, CX - 14 + i * 2, CZ - 4 + (i % 2) * 1.4, 0, 0) end end
+S[24] = function() for i = 1, 4 do villager(i, CX - 13 + i * 1.8, CZ - 10.5 + (i % 2) * 1.4, 0, 0) end end
 S[25] = function() max(CX - 17, CZ - 6, 0) end
-S[26] = function() G.burst("Dust", C(160, 150, 150), "dust"); G.burst("Dust2", C(120, 110, 110), "dust") end
+S[26] = function() G.burst("Dust", C(160, 150, 150), "dust"); G.burst("Dust2", C(120, 110, 110), "dust")
+  for i, d in ipairs({{0, 2.6, 3.2, 2.4, C(190, 150, 255)}, {2.5, 4.5, 6.5, 1.4, C(255, 200, 150)}}) do
+    local lp = G.part("DoorLight" .. i, V3(0.2, 0.2, 0.2), CF(19977.1 + d[1], d[2], -16.85 + d[3]), C(0, 0, 0)); lp.Transparency = 1
+    local pl = Instance.new("PointLight"); pl.Brightness = d[4]; pl.Range = 14; pl.Color = d[5]; pl.Parent = lp
+  end
+end
 S[27] = function() crowd(20, CX + 2, CZ + 8, 13, 11, 12) end
 S[28] = function() local x, z = polar(-38, 39.4); max(x, z, 0, WY) end
 S[29] = function() moat(); crowd(12, CX + 2, CZ + 8, 12, 10, 14) end

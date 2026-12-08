@@ -76,7 +76,7 @@ update = function(t, k, S)
     H.place(h, BM, math.pi); M.idle(h, t, 0.3)
     H.arms(h, lerp(110, 168, sm(6.55, 6.8, t)) - 30 * pull, lerp(100, 164, sm(6.6, 6.85, t)) - 30 * pull, 20 + 40 * pull, 4)
     M.over(h, {waist = {rad(-8 * pull), 0, 0}})
-    S.hface(h, t < 6.75 and "grin1" or "grinO")
+    S.hface(h, t < 6.75 and "derp2" or "derpO")
   end
   H.bell(0.32 * sin(clamp(t - 7.0, 0, 9) * 3.6) * sm(6.95, 7.1, t))
   H.leaf(S, 0, t)
@@ -132,7 +132,7 @@ update = function(t, k, S)
     local sal = sm(11.75, 11.95, t)
     H.arm(h, lerp(10, 132, sal), lerp(8, 128, sal), {waist = {rad(4), 0, 0}})
     H.helmet(h, sm(12.25, 12.38, t))
-    S.hface(h, t < 12.3 and "winning" or "shocked"); M.talk(h, t, "Max", 1)
+    if t < 12.3 then H.talk(S, h, t) else S.hface(h, "shocked") end
   end
   H.idleAll(S, t, {Max = true})
   return look(cam, mp + V3(0, 4.4, 0)), 50
@@ -190,7 +190,7 @@ update = function(t, k, S)
     H.place(h, mp, H.yaw(mp, cam) + rad(32)); M.idle(h, t, 0.3)
     local pt = sm(18.3, 18.55, t)
     H.arm(h, lerp(10, 92, pt), lerp(8, 5, pt), {waist = {rad(-6 * pt), 0, 0}})
-    S.hface(h, "determined"); M.talk(h, t, "Max", 1); M.lookAt(h, cam, 0.8)
+    H.talk(S, h, t); M.lookAt(h, cam, 0.8)
   end
   for i = 1, 3 do
     local m = S.act("V" .. i)
@@ -250,11 +250,14 @@ update = function(t, k, S)
     if b.Name == "Band" then
       local a = b:GetAttribute("A")
       local on = sm(a - 2, a, sweep)
-      b.Transparency = 1 - on; b.Size = V3(b:GetAttribute("W"), 0.5 * (0.4 + 0.6 * on), 0.24)
+      b.Transparency = 1 - on; b.Size = V3(b:GetAttribute("W"), 1.0 * (0.4 + 0.6 * on), 0.3)
+      local glow = on > 0.02 and (sweep - a) < 7
+      b.Material = glow and Enum.Material.Neon or Enum.Material.DiamondPlate
+      b.Color = glow and Color3.fromRGB(255, 205, 90) or Color3.fromRGB(150, 152, 160)
     end
   end
   local sh = S.act("Shine")
-  if sh then local p = H.polar(sweep, 41.0, 9.0); sh.CFrame = CF(p, V3(H.CX, 9.0, H.CZ)); sh.Transparency = (sweep <= 52.5 or sweep >= 113.5) and 1 or 0.35 end
+  if sh then local p = H.polar(sweep, 41.0, 9.0); sh.CFrame = CF(p, V3(H.CX, 9.0, H.CZ)); sh.Transparency = (sweep <= 52.5 or sweep >= 113.5) and 1 or 0.6 end
   local i = math.floor((sweep - 52) / 9)
   if t > 23.6 and i >= 0 and once(S, "sp" .. i) then H.burst(S, "Spark", H.polar(sweep, 40.6, 9.0), 26) end
   H.crowd(S, t, "cheer", 23.9, cam, cam)
