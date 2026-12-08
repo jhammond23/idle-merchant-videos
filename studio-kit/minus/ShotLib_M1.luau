@@ -150,15 +150,15 @@ end, focus = function() return 45 end, focusR = 30, far = 0.05}
 L[9] = {t0 = 16.06, t1 = 17.82, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8037.0, 4.7, -30.2):Lerp(V3(8036.9, 4.5, -29.4), S.ease(k))
+  local cam = V3(8037.0, 5.0, -29.3):Lerp(V3(8036.9, 5.0, -29.0), S.ease(k))
   common(S, t, cam, {heroAnim = true, tagLift = 1.1})
   local h = S.act("Hero")
-  M.walk(h, t, 15.4, 17.0, V3(8033.5, 0, -13), V3(8036.3, 0, -23.6), {y = (h and (h:GetAttribute("Hip") or 3) or 3)})
-  if h then H.arm(h, 35, 20); S.hface(h, "determined") end
+  M.walk(h, t, 15.4, 17.0, V3(8033.5, 0, -13), V3(8036.1, 0, -21.2), {y = (h and (h:GetAttribute("Hip") or 3) or 3)})
+  if h then H.arm(h, 70, 20); S.hface(h, "determined") end
   local hd = S.act("Herald")
   if hd then H.place(hd, V3(8040.2, 0, -29.4), rad(180) + rad(-30)); M.idle(hd, t, 0.4); S.face(hd, "deadpan"); M.lookAt(hd, V3(8036.3, 4, -23.6), 1) end
-  local hp = (h and h:FindFirstChild("Head")) and h.Head.Position or V3(8036.3, 4.5, -23.6)
-  return look(cam, hp + V3(0, 1.0, 0)), 50
+  local hp = (h and h:FindFirstChild("Head")) and h.Head.Position or V3(8036.1, 4.5, -21.2)
+  return look(cam, hp + V3(0, -0.4, 0)), 50
 end, focus = function() return 9 end, focusR = 6, far = 0.3}
 -- 10  17.82-19.41  "the whole arena laughed."  the fence crowd doubles over, swords waving
 L[10] = {t0 = 17.82, t1 = 19.41, light = "golden",
