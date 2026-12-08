@@ -9,11 +9,11 @@ local function lerp(a, b, x) return a + (b - a) * x end
 local function eout(x) x = clamp(x, 0, 1); return 1 - (1 - x) ^ 2.6 end
 local function hash(i, k) local v = sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - math.floor(v) end
 H.sm, H.lerp, H.eout, H.hash, H.M = sm, lerp, eout, hash, M
-H.CX, H.CZ, H.R, H.WY = 20000, 0, 42, 9.0
-H.BELL_MAX = V3(20001.9, 0, 91.7)
+H.CX, H.CZ, H.R, H.WY, H.GY = 20000, 0, 42, 9.0, 2.0
+H.BELL_MAX = V3(20002.6, 2.0, 91.7)
 H.SIGN = V3(20008.5, 4.4, 94.0)
 H.TOWER_DOOR = V3(19977.1, 3.6, -16.85)
-H.CRATE = V3(20012.5, 0, 13.5)
+H.CRATE = V3(20012.5, 2.0, 13.5)
 local WORLD = workspace:WaitForChild("Bank"):WaitForChild("Worlds"):WaitForChild("LastCastle")
 H.WORLD = WORLD
 function H.polar(a, r, y) return V3(H.CX + sin(rad(a)) * r, y or 0, H.CZ + cos(rad(a)) * r) end
@@ -29,6 +29,7 @@ end
 function H.place(m, pos, yaw)
   if not m then return end
   local hip = m:GetAttribute("Hip") or 3
+  if pos.Y < 0.5 and pos.Y > -8 then pos = pos + V3(0, H.GY, 0) end  -- y<=0 means 'relative to the ground'
   m:PivotTo(CF(pos + V3(0, hip, 0)) * ANG(0, yaw or 0, 0))
 end
 function H.yaw(from, to) local d = to - from; return math.atan2(-d.X, -d.Z) end
@@ -108,13 +109,14 @@ function H.pebbleAt(S, ground, yaw, o)
   if not p:GetAttribute("Foot") then
     p:PivotTo(CF(0, 0, 0)); local cf, sz = p:GetBoundingBox(); p:SetAttribute("Foot", -(cf.Y - sz.Y / 2))
   end
+  if ground.Y < 0.5 and ground.Y > -8 then ground = ground + V3(0, H.GY, 0) end
   H.pebble(S, CF(ground + V3(0, p:GetAttribute("Foot"), 0)) * ANG(0, yaw or 0, 0), o)
 end
 function H.signTop(x) return (H.board().CFrame * CF(x or -2.0, 1.2, 0)).Position end
 -- ===== graveyard =====
 function H.hands(S, t, rise, ripple, origin)
   local f = S.act("Hands"); if not f then return end
-  origin = origin or V3(20001, 0, 92)
+  origin = origin or V3(20001, 2, 92)
   for i, m in ipairs(f:GetChildren()) do
     local rest = m:GetAttribute("Rest")
     if rest then

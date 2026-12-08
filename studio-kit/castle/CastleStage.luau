@@ -8,7 +8,8 @@ local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
 local rad = math.rad
 local function stage() return workspace.Stage end
 local function hip(m) local hum = m:FindFirstChildOfClass("Humanoid"); m:SetAttribute("Hip", hum.HipHeight + m.HumanoidRootPart.Size.Y / 2); return m end
-local function castAt(name, as, x, z, yaw, y) local m = G.cast(name, x, z, yaw, as, y or 0); return hip(m) end
+local GY = 2.0
+local function castAt(name, as, x, z, yaw, y) if y == nil or y == 0 then y = GY end; local m = G.cast(name, x, z, yaw, as, y); return hip(m) end
 local CX, CZ, R, WY = 20000, 0, 42, 9.0
 local KIT = SS.CastleKit
 local function kit(name, as) local m = KIT[name]:Clone(); m.Name = as or name; m.Parent = stage(); return m end
@@ -110,7 +111,7 @@ local function ghostWall()
   local n = 64
   for k = 0, n - 1 do
     local a = 2 * math.pi * (k + 0.5) / n; local dx, dz = math.sin(a), math.cos(a)
-    local pos = V3(CX + dx * 47.5, -14, CZ + dz * 47.5)
+    local pos = V3(CX + dx * 47.5, -12, CZ + dz * 47.5)
     local p = G.part("G" .. k, V3(2 * math.pi * 47.5 / n + 0.15, 26, 3), CF(pos, pos + V3(dx, 0, dz)) * ANG(0, rad(90), 0), C(255, 214, 110), M.Neon, nil, f)
     p.Transparency = 0.55; p.CastShadow = false; p:SetAttribute("Rest", p.CFrame)
     if k % 2 == 0 then
@@ -125,7 +126,7 @@ local function moat()
   local n = 72
   for k = 0, n - 1 do
     local a = 2 * math.pi * (k + 0.5) / n; local dx, dz = math.sin(a), math.cos(a)
-    local pos = V3(CX + dx * 53, -1.4, CZ + dz * 53)
+    local pos = V3(CX + dx * 53, 0.6, CZ + dz * 53)
     local p = G.part("W" .. k, V3(2 * math.pi * 53 / n + 0.2, 0.6, 7), CF(pos, pos + V3(dx, 0, dz)) * ANG(0, rad(90), 0), C(60, 170, 200), M.Glass, nil, f)
     p.Transparency = 1; p:SetAttribute("Rest", p.CFrame)
     local bank = G.part("Bk" .. k, V3(2 * math.pi * 53 / n + 0.2, 0.3, 8.4), CF(pos + V3(0, -0.2, 0), pos + V3(dx, -0.2, dz)) * ANG(0, rad(90), 0), C(84, 66, 48), M.Ground, nil, f)
@@ -151,13 +152,13 @@ local function catapult(name, a, r, cabbages)
 end
 local function fxCore() G.flash("Flash"); G.burst("Spark", C(255, 236, 170)); G.burst("Dust", nil, "dust"); G.burst("Dust2", C(110, 84, 60), "dust") end
 -- ===== shots =====
-local BELL_MAX = V3(20001.9, 0, 91.7)   -- where Max stands to pull the rope
-S[1] = function() local h = max(BELL_MAX.X, BELL_MAX.Z, 180); pebble(); hands(); fog("Fog", CF(CX, 0.5, 98), V3(44, 1, 34)); fxCore() end
-S[2] = function() hands(); for i, p in ipairs({{19996, 98}, {19999.6, 101.5}, {19992.4, 100.5}, {20003.5, 104}, {19989, 104}}) do skel(i, p[1], p[2], 180 + (i - 3) * 12, 0, i > 3) end; fog("Fog", CF(CX, 0.5, 98), V3(44, 1, 34)); fxCore() end
+local BELL_MAX = V3(20002.6, 0, 91.7)   -- where Max stands to pull the rope
+S[1] = function() local h = max(BELL_MAX.X, BELL_MAX.Z, 180); pebble(); hands(); fog("Fog", CF(CX, 2.5, 98), V3(44, 1, 34)); fxCore() end
+S[2] = function() hands(); for i, p in ipairs({{19996, 98}, {19999.6, 101.5}, {19992.4, 100.5}, {20003.5, 104}, {19989, 104}}) do skel(i, p[1], p[2], 180 + (i - 3) * 12, 0, i > 3) end; fog("Fog", CF(CX, 2.5, 98), V3(44, 1, 34)); fxCore() end
 S[3] = function() pebble(); leaf() end
 S[4] = function() max(BELL_MAX.X, BELL_MAX.Z, 180); leaf(); fxCore() end
 S[5] = function() pebble(); leaf(); G.burst("Wind", C(220, 230, 200), "dust") end
-S[6] = function() max(BELL_MAX.X, BELL_MAX.Z, 180); hands(); fog("Fog", CF(CX, 0.5, 98), V3(44, 1, 34)) end
+S[6] = function() max(BELL_MAX.X, BELL_MAX.Z, 180); hands(); fog("Fog", CF(CX, 2.5, 98), V3(44, 1, 34)) end
 S[7] = function() crowd(24, CX + 2, CZ + 6, 13, 11, 4) end
 S[8] = function() local x, z = polar(25, 39.4); max(x, z, 0, WY); for i = 1, 6 do villager(i, CX + 6 + i * 1.8, CZ + 18 + (i % 2) * 2, 180, 0) end end
 S[9] = function() local x, z = polar(25, 39.4); max(x, z, 0, WY); pebble() end
@@ -166,14 +167,14 @@ S[11] = function() for i = 1, 10 do villager(i, CX - 3 + (i % 5) * 1.5, CZ + 52 
 S[12] = function() local x, z = polar(-18, 39.4); max(x, z, 0, WY); for i = 1, 3 do local vx, vz = polar(-18 - i * 3.2, 39.4); villager(i, vx, vz, 0, WY) end end
 S[13] = function() max(CX - 6.5, CZ + 35.5, 0); for i = 1, 5 do villager(i, CX - 14 + i * 2.2, CZ + 26 - (i % 2) * 1.6, 0, 0) end end
 S[14] = function() villager(1, CX - 43, CZ - 19, 0, 0); for i = 2, 6 do villager(i, CX - 30 + i * 1.6, CZ - 10 + (i % 2) * 1.8, 0, 0) end; tag("Plus1", "+1", 1.8, 1.2); G.burst("Spark", C(255, 230, 120)) end
-S[15] = function() for i = 1, 3 do local x, z = polar(68 + i * 4, 36.5); villager(i, x, z, 0, 0) end; local x, z = polar(75, 40.6); local lg = G.part("NewLog", V3(14.5, 1.6, 1.6), CF(x, 7.2, z) * ANG(0, 0, rad(90)), C(150, 104, 62), M.Wood, Enum.PartType.Cylinder); lg:SetAttribute("Rest", lg.CFrame); G.part("Shine", V3(0.6, 12, 6), CF(0, -300, 0), C(255, 220, 140), M.Neon).Transparency = 1; G.burst("Spark", C(255, 230, 150)) end
+S[15] = function() for i = 1, 3 do local x, z = polar(68 + i * 4, 36.5); villager(i, x, z, 0, 0) end; local x, z = polar(75, 40.6); local lg = G.part("NewLog", V3(14.5, 1.6, 1.6), CF(x, 9.2, z) * ANG(0, 0, rad(90)), C(150, 104, 62), M.Wood, Enum.PartType.Cylinder); lg:SetAttribute("Rest", lg.CFrame); G.part("Shine", V3(0.6, 12, 6), CF(0, -300, 0), C(255, 220, 140), M.Neon).Transparency = 1; G.burst("Spark", C(255, 230, 150)) end
 S[16] = function() G.burst("Spark", C(255, 230, 150)) end
 S[17] = function() pebble(); max(CX + 15.2, CZ + 11.5, 0); for i = 1, 8 do G.part("Crumb" .. i, V3(0.18, 0.12, 0.18), CF(0, -300, 0), C(206, 150, 80), M.SmoothPlastic) end end
 S[18] = function() local x, z = polar(84, 37.6); max(x, z, 0, 0) end
-S[19] = function() pebble(); local x, z = polar(96, 40.3); local lg = G.part("FallLog", V3(14.5, 1.6, 1.6), CF(x, 7.2, z) * ANG(0, 0, rad(90)), C(118, 80, 48), M.Wood, Enum.PartType.Cylinder); lg:SetAttribute("Base", V3(x, 0, z)); G.burst("Dust", C(140, 110, 80), "dust") end
+S[19] = function() pebble(); local x, z = polar(96, 40.3); local lg = G.part("FallLog", V3(14.5, 1.6, 1.6), CF(x, 9.2, z) * ANG(0, 0, rad(90)), C(118, 80, 48), M.Wood, Enum.PartType.Cylinder); lg:SetAttribute("Base", V3(x, 0, z)); G.burst("Dust", C(140, 110, 80), "dust") end
 S[20] = function() army(5, 22, -238, 4.2, 4.6, 1); banner("Banner1", CX - 22, -246); banner("Banner2", CX + 25, -250); banner("Banner3", CX + 2, -252) end
 S[21] = function() ghostWall(); for i = 1, 5 do villager(i, CX + 8 + i * 1.9, CZ + 22 + (i % 2) * 1.5, 0, 0) end; G.burst("Spark", C(255, 220, 120)) end
-S[22] = function() for i = 1, 9 do local row = math.floor((i - 1) / 3); skel(i, CX - 3.2 + ((i - 1) % 3) * 3.2 + row * 1.2, -118 - row * 3.4, 180, ground(CX, -118 - row * 3.4), true) end; fog("Fog", CF(CX, 0.5, -120), V3(30, 1, 20), C(150, 150, 170)) end
+S[22] = function() for i = 1, 9 do local row = math.floor((i - 1) / 3); skel(i, CX - 3.2 + ((i - 1) % 3) * 3.2 + row * 1.2, -118 - row * 3.4, 180, ground(CX, -118 - row * 3.4), true) end; fog("Fog", CF(CX, 2.5, -120), V3(30, 1, 20), C(150, 150, 170)) end
 S[23] = function() local x, z = polar(12, 39.4); max(x, z, 0, WY); pebble() end
 S[24] = function() for i = 1, 4 do villager(i, CX - 14 + i * 2, CZ - 4 + (i % 2) * 1.4, 0, 0) end end
 S[25] = function() max(CX - 17, CZ - 6, 0) end

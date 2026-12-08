@@ -8,7 +8,7 @@ local rad, sin, cos, clamp = math.rad, math.sin, math.cos, math.clamp
 local sm, lerp, eout = H.sm, H.lerp, H.eout
 local function look(a, b) return CFrame.lookAt(a, b) end
 local function once(S, key) if S["_" .. key] then return false end S["_" .. key] = true; return true end
-local CX, CZ, WY = H.CX, H.CZ, H.WY
+local CX, CZ, WY, GY = H.CX, H.CZ, H.WY, H.GY
 -- ===================== THE RULES (cont.) =====================
 -- 17  27.57-29.17  "Pebble already ate two."  Pebble on the bread crate, munching, crumbs flying; Max facepalms behind
 L[17] = {t0 = 27.57, t1 = 29.17, light = "sunset",
@@ -44,8 +44,7 @@ init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local mp = H.polar(84, 37.6, 0)
   local wall = H.polar(84, 42, 0)
-  local side = (H.polar(70, 34, 0))
-  local cam = (side + V3(0, 4.2, 0)):Lerp(H.polar(72, 34.5, 4.0), S.ease(k))
+  local cam = H.polar(70, 34, GY + 4.4):Lerp(H.polar(72, 34.5, GY + 4.2), S.ease(k))
   local h = S.act("Max")
   if h then
     H.place(h, mp, H.yaw(mp, wall) + rad(25)); M.idle(h, t, 0.3)
@@ -55,8 +54,8 @@ update = function(t, k, S)
     S.hface(h, t < 30.3 and "winning" or "overlooked"); M.talk(h, t, "Max", 1)
     if t > 30.3 then M.lookAt(h, cam, 0.8) end
   end
-  for i, tk in ipairs({29.55, 29.85, 30.15}) do if t > tk and once(S, "kn" .. i) then H.burst(S, "Dust", H.polar(84, 41.2, 5.2), 14) end end
-  return look(cam, H.polar(84, 39.5, 4.6)), 50, 0.003 * sm(29.55, 29.6, t) * (1 - sm(30.2, 30.6, t))
+  for i, tk in ipairs({29.55, 29.85, 30.15}) do if t > tk and once(S, "kn" .. i) then H.burst(S, "Dust", H.polar(84, 41.2, 7.2), 14) end end
+  return look(cam, H.polar(84, 39.5, 6.6)), 50, 0.003 * sm(29.55, 29.6, t) * (1 - sm(30.2, 30.6, t))
 end, focus = function() return 9 end, focusR = 4, far = 0.3}
 -- 19  30.91-32.56  "Even little Pebble could knock it over."  Pebble boops a log; it topples over with a whump
 L[19] = {t0 = 30.91, t1 = 32.56, light = "sunset",
@@ -65,7 +64,7 @@ update = function(t, k, S)
   local lg = S.act("FallLog")
   local base = lg and lg:GetAttribute("Base") or H.polar(96, 40.3, 0)
   local pp = H.polar(90, 37.2, 0)
-  local cam = H.polar(80, 30.5, 2.6):Lerp(H.polar(81, 31.5, 2.4), S.ease(k))
+  local cam = H.polar(80, 30.5, GY + 2.8):Lerp(H.polar(81, 31.5, GY + 2.6), S.ease(k))
   local boop = sm(31.35, 31.5, t) * (1 - sm(31.5, 31.75, t))
   local toLog = (V3(base.X, 0, base.Z) - pp).Unit
   H.pebbleAt(S, pp + toLog * 0.5 * boop, H.yaw(pp, base), {look = 0, tilt = -0.25 * boop})
@@ -74,12 +73,12 @@ update = function(t, k, S)
     local fall = eout(sm(31.55, 32.15, t)) ^ 1.6
     local inward = (V3(CX, 0, CZ) - V3(base.X, 0, base.Z)).Unit
     local axis = inward:Cross(V3(0, 1, 0)).Unit
-    local foot = V3(base.X, 0, base.Z)
+    local foot = V3(base.X, GY, base.Z)
     local rot = CFrame.fromAxisAngle(axis, -rad(84) * fall)
     lg.CFrame = CF(foot) * rot * CF(0, 7.2, 0) * ANG(0, 0, rad(90))
     if t > 32.15 and once(S, "whump") then H.burst(S, "Dust", foot + inward * 7, 70) end
   end
-  return look(cam, H.polar(92, 38.5, 3.2)), 54, 0.012 * sm(32.15, 32.18, t) * (1 - sm(32.2, 32.5, t))
+  return look(cam, H.polar(92, 38.5, GY + 3.2)), 54, 0.012 * sm(32.15, 32.18, t) * (1 - sm(32.2, 32.5, t))
 end, focus = function() return 8 end, focusR = 5, far = 0.3}
 -- 20  32.56-35.26  "And tonight, five hundred skeleton warriors are coming."  telephoto over the wall to the ridge, storm
 L[20] = {t0 = 32.56, t1 = 35.26, light = "storm",
@@ -159,8 +158,8 @@ end, focus = function() return 4.2 end, focusR = 2.5, far = 0.5}
 L[24] = {t0 = 42.66, t1 = 44.37, light = "storm",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local tw = V3(CX - 23, 0, CZ - 22)
-  local cam = V3(CX - 8, 1.6, CZ + 8):Lerp(V3(CX - 11, 1.9, CZ + 2), S.ease(k))
+  local tw = V3(CX - 23, GY, CZ - 22)
+  local cam = V3(CX - 8, GY + 2.0, CZ + 8):Lerp(V3(CX - 11, GY + 2.3, CZ + 2), S.ease(k))
   H.crowd(S, t, nil, nil, tw + V3(0, 20, 0), tw)
   H.towerDoor(0)
   return look(cam, tw + V3(0, 17, 0)), 60
@@ -169,7 +168,7 @@ end, focus = function() return 30 end, focusR = 14, far = 0.15}
 L[25] = {t0 = 44.37, t1 = 45.02, light = "storm",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local mp = V3(CX - 17, 0, CZ - 6)
+  local mp = V3(CX - 17, GY, CZ - 6)
   local cam = mp + V3(1.5, 4.9, 4.0)
   local h = S.act("Max")
   if h then
@@ -199,16 +198,16 @@ L[27] = {t0 = 47.32, t1 = 50.19, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local a = lerp(200, 245, S.ease(k))
-  local cam = H.polar(a, 74, 44)
+  local cam = H.polar(a, 74, 46)
   H.idleAll(S, t); H.gate(0)
-  return look(cam, V3(CX - 4, 6, CZ - 6)), 46
+  return look(cam, V3(CX - 4, 8, CZ - 6)), 46
 end, focus = function() return 80 end, focusR = 40, far = 0.1}
 -- 28  50.19-51.56  "So, what do we build first?"  Max on the walkway, hands on hips, low angle
 L[28] = {t0 = 50.19, t1 = 51.56, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local mp = H.polar(-38, 39.4, WY)
-  local cam = H.polar(-30, 30, 3.0):Lerp(H.polar(-33, 31, 3.4), S.ease(k))
+  local cam = H.polar(-30, 30, GY + 3.4):Lerp(H.polar(-33, 31, GY + 3.8), S.ease(k))
   local h = S.act("Max")
   if h then
     H.place(h, mp, H.yaw(mp, cam)); M.idle(h, t, 0.3)
@@ -221,7 +220,7 @@ end, focus = function() return 12 end, focusR = 5, far = 0.25}
 L[29] = {t0 = 51.56, t1 = 52.16, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = H.polar(120, 80, 34)
+  local cam = H.polar(120, 80, 36)
   local f = S.act("Moat")
   if f then
     for _, p in ipairs(f:GetChildren()) do
@@ -235,7 +234,7 @@ update = function(t, k, S)
     end
   end
   H.idleAll(S, t)
-  return look(cam, H.polar(120, 30, 0)), 50
+  return look(cam, H.polar(120, 30, GY)), 50
 end, focus = function() return 60 end, focusR = 30, far = 0.1}
 -- 30  52.16-52.91  "A catapult?"  the catapult arm whips up and flings a stone
 L[30] = {t0 = 52.16, t1 = 52.91, light = "sunset",
