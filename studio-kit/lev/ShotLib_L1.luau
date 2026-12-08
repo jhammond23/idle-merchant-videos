@@ -280,14 +280,14 @@ L[17] = {t0 = 26.14, t1 = 28.88, light = "golden", need = {"Soldier12", "Captain
 init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t); lev(S, t); soldiers(S, t)
-  return look(V3(14021, 2.4, -16.2):Lerp(V3(14020, 2.2, -16.2), S.ease(k)), V3(14046, 3, -16.5)), 52, 0.0025
+  return look(V3(14012.5, 3.2, -15.6):Lerp(V3(14013.5, 3.0, -15.8), S.ease(k)), V3(14050, 3.5, -16.4)), 50, 0.0025
 end, focus = function() return 22 end, focusR = 14, far = 0.12}
 -- 18  28.88-30.28  "A hundred soldiers ran down..." low on the deck
 L[18] = {t0 = 28.88, t1 = 30.28, light = "golden", need = {"Soldier14", "Captain"}, settle = 4,
 init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t); lev(S, t); soldiers(S, t)
-  return look(V3(14013.5, -0.2, -16.0), V3(14030, 3.2, -16.0)), 58, 0.004
+  return look(V3(14012.6, -0.3, -16.1), V3(14032, 3.6, -16.1)), 60, 0.004
 end, focus = function() return 12 end, focusR = 8, far = 0.2}
 -- 19  30.28-31.51  "...the dock with chains." over the soldiers toward the giant
 L[19] = {t0 = 30.28, t1 = 31.51, light = "golden", need = {"Soldier14", "Leviathan"}, settle = 4,

@@ -125,9 +125,10 @@ function G.prince(x, z, yaw) return hip(G.cast("Prince", x or 14017, z or -19.2,
 local CROWD = {{"Baker", 14015, -15.2, 0}, {"Farmer", 14019, -15.4, 10}, {"Grandma", 14023.5, -15.2, -5}, {"Merchant", 14027.5, -15.5, 0}, {"Bard", 14031, -15.2, 15},
   {"Blacksmith", 14036, -24, -40}, {"OldSage", 14038, -29, -50}, {"FriendlyWitch", 14041, -21, -30}, {"Herald", 14044, -26, -45}, {"Princess", 14035, -33, -60},
   {"Wizard", 14046, -32, -55}, {"Brick", 14040, -36, -70}, {"Bandit", 14049, -22, -35}}
-function G.crowd(n)
+function G.crowd(n, quayOnly)
   for i, c in ipairs(CROWD) do
     if i > (n or 99) then break end
+    if quayOnly and i <= 5 then continue end
     local m = G.cast(c[1], c[2], c[3], c[4], "Crowd" .. i)
     m:SetAttribute("Ph", i * 0.83)
   end
@@ -271,25 +272,25 @@ S[15] = function() base(false); G.lev(); G.hero(); G.kids(); G.prince(); G.crowd
 -- 16 the king has one law: the black rock castle in the bay
 S[16] = function() base(false); G.lev(); G.rock() end
 -- 17 anything that rare belongs to him: soldiers pour onto the quay
-S[17] = function() base(false); G.lev(); G.hero(); G.kids(); G.crowd()
+S[17] = function() base(false); G.lev(); G.hero(); G.kids(); G.crowd(nil, true)
   local sd = G.soldiers(12, 14052, -20, 3.2, 2); G.captain(14049, -17.5, 90) end
 -- 18 a hundred soldiers ran down the dock
-S[18] = function() base(false); G.lev(); G.hero(); G.kids(); G.prince(); G.crowd(5); G.soldiers(14, 14034, -17.3, 3.0, 2); G.captain(14031, -17.3, 90) end
+S[18] = function() base(false); G.lev(); G.hero(); G.kids(); G.prince(); G.crowd(nil, true); G.soldiers(14, 14034, -17.3, 3.0, 2); G.captain(14031, -17.3, 90) end
 -- 19 with chains (OTS behind the soldiers)
 S[19] = S[18]
 local function drained(extra) base(false); G.lev(); G.hero(); G.kids(); G.prince() end
 local function crew() G.soldiers(16, 14070, -17.0, 3.2, 2); G.captain(14067, -16, 90) end
 local SERP = ycf(14023, -13, -27.5, 180)
-S[20] = function() drained(); G.crowd(); crew(); G.serpent(SERP, 2.4) end
-S[21] = function() drained(); G.crowd(5); crew() end
-S[22] = function() drained(); G.crowd(); crew(); G.serpent(SERP, 2.4) end
+S[20] = function() drained(); G.crowd(nil, true); crew(); G.serpent(SERP, 2.4) end
+S[21] = function() drained(); G.crowd(nil, true); crew() end
+S[22] = function() drained(); G.crowd(nil, true); crew(); G.serpent(SERP, 2.4) end
 S[23] = function() drained(); crew() end
 S[24] = function() drained(); G.serpent(SERP, 2.4) end
 S[25] = function() drained(); G.crowd(5); G.serpent(SERP, 2.4) end
 S[26] = function() drained() end
 S[27] = function() drained(); G.serpent(SERP, 2.4) end
 S[28] = function() drained(); G.serpent(SERP, 2.4) end
-S[29] = function() drained(); G.crowd(); crew(); G.serpent(SERP, 2.4) end
+S[29] = function() drained(); G.crowd(nil, true); crew(); G.serpent(SERP, 2.4) end
 S[30] = function() drained(); G.serpent(SERP, 2.4) end
 S[31] = function() base(false); G.lev(); G.hero() end
 S[32] = function() base(false, {slab = true}); G.lev(); G.hero()
