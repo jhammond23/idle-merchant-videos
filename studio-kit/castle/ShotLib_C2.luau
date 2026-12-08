@@ -1,0 +1,315 @@
+-- ReplicatedStorage.ShotLib_C2 (Claude, 12-08): shots 17-32 of "DAY 1: THE LAST CASTLE".
+local L = {}
+local RS = game:GetService("ReplicatedStorage")
+local H = require(RS:WaitForChild("CastleHelp"):Clone())
+local M = H.M
+local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
+local rad, sin, cos, clamp = math.rad, math.sin, math.cos, math.clamp
+local sm, lerp, eout = H.sm, H.lerp, H.eout
+local function look(a, b) return CFrame.lookAt(a, b) end
+local function once(S, key) if S["_" .. key] then return false end S["_" .. key] = true; return true end
+local CX, CZ, WY = H.CX, H.CZ, H.WY
+-- ===================== THE RULES (cont.) =====================
+-- 17  27.57-29.17  "Pebble already ate two."  Pebble on the bread crate, munching, crumbs flying; Max facepalms behind
+L[17] = {t0 = 27.57, t1 = 29.17, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local c = H.CRATE
+  local top = V3(c.X - 0.9, H.topAt(c.X - 0.9, c.Z + 0.2), c.Z + 0.2)
+  local cam = (top + V3(-1.6, 1.4, 3.6)):Lerp(top + V3(-1.3, 1.3, 3.1), S.ease(k))
+  H.loaves(3)
+  H.pebbleAt(S, top, H.yaw(top, cam) + rad(18), {munch = 1, look = 0.2 * sin(t * 3)})
+  for i = 1, 8 do
+    local cr = S.act("Crumb" .. i)
+    if cr then
+      local u = ((t * 1.6 + i * 0.13) % 1)
+      local dir = V3(cos(i * 2.1), 0, sin(i * 2.1))
+      cr.CFrame = CF(top + V3(0, 1.0, 0) + H.board().CFrame.LookVector * 0 + dir * (0.4 + 0.9 * u) + V3(0, 1.2 * u - 2.6 * u * u, 0) + (cam - top).Unit * 0.5) * ANG(u * 6, i, 0)
+    end
+  end
+  local h = S.act("Max")
+  if h then
+    local mp = V3(c.X + 2.4, 0, c.Z - 1.6)
+    H.place(h, mp, H.yaw(mp, top)); M.idle(h, t, 0.3)
+    local fp = sm(28.1, 28.4, t)
+    H.arm(h, lerp(10, 150, fp), lerp(8, 120, fp), {neck = {rad(-12 * fp), 0, 0}})
+    S.hface(h, "overlooked")
+  end
+  return look(cam, top + V3(0.2, 1.1, 0)), 44
+end, focus = function() return 3.9 end, focusR = 2.5, far = 0.5}
+-- ===================== THE PROBLEM =====================
+-- 18  29.17-30.91  "Look at this wall. It's wood."  Max knocks on the log wall; hollow thunk, a splinter drops
+L[18] = {t0 = 29.17, t1 = 30.91, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local mp = H.polar(84, 37.6, 0)
+  local wall = H.polar(84, 42, 0)
+  local side = (H.polar(70, 34, 0))
+  local cam = (side + V3(0, 4.2, 0)):Lerp(H.polar(72, 34.5, 4.0), S.ease(k))
+  local h = S.act("Max")
+  if h then
+    H.place(h, mp, H.yaw(mp, wall) + rad(25)); M.idle(h, t, 0.3)
+    local kn = 0
+    for _, tk in ipairs({29.55, 29.85, 30.15}) do kn = math.max(kn, sm(tk - 0.12, tk, t) * (1 - sm(tk, tk + 0.14, t))) end
+    H.arm(h, lerp(60, 92, kn) + 10, lerp(70, 20, kn), {waist = {0, rad(-20), 0}})
+    S.hface(h, t < 30.3 and "winning" or "overlooked"); M.talk(h, t, "Max", 1)
+    if t > 30.3 then M.lookAt(h, cam, 0.8) end
+  end
+  for i, tk in ipairs({29.55, 29.85, 30.15}) do if t > tk and once(S, "kn" .. i) then H.burst(S, "Dust", H.polar(84, 41.2, 5.2), 14) end end
+  return look(cam, H.polar(84, 39.5, 4.6)), 50, 0.003 * sm(29.55, 29.6, t) * (1 - sm(30.2, 30.6, t))
+end, focus = function() return 9 end, focusR = 4, far = 0.3}
+-- 19  30.91-32.56  "Even little Pebble could knock it over."  Pebble boops a log; it topples over with a whump
+L[19] = {t0 = 30.91, t1 = 32.56, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local lg = S.act("FallLog")
+  local base = lg and lg:GetAttribute("Base") or H.polar(96, 40.3, 0)
+  local pp = H.polar(90, 37.2, 0)
+  local cam = H.polar(80, 30.5, 2.6):Lerp(H.polar(81, 31.5, 2.4), S.ease(k))
+  local boop = sm(31.35, 31.5, t) * (1 - sm(31.5, 31.75, t))
+  local toLog = (V3(base.X, 0, base.Z) - pp).Unit
+  H.pebbleAt(S, pp + toLog * 0.5 * boop, H.yaw(pp, base), {look = 0, tilt = -0.25 * boop})
+  if lg then
+    -- tip inward (toward the courtyard) about the foot of the log
+    local fall = eout(sm(31.55, 32.15, t)) ^ 1.6
+    local inward = (V3(CX, 0, CZ) - V3(base.X, 0, base.Z)).Unit
+    local axis = inward:Cross(V3(0, 1, 0)).Unit
+    local foot = V3(base.X, 0, base.Z)
+    local rot = CFrame.fromAxisAngle(axis, -rad(84) * fall)
+    lg.CFrame = CF(foot) * rot * CF(0, 7.2, 0) * ANG(0, 0, rad(90))
+    if t > 32.15 and once(S, "whump") then H.burst(S, "Dust", foot + inward * 7, 70) end
+  end
+  return look(cam, H.polar(92, 38.5, 3.2)), 54, 0.012 * sm(32.15, 32.18, t) * (1 - sm(32.2, 32.5, t))
+end, focus = function() return 8 end, focusR = 5, far = 0.3}
+-- 20  32.56-35.26  "And tonight, five hundred skeleton warriors are coming."  telephoto over the wall to the ridge, storm
+L[20] = {t0 = 32.56, t1 = 35.26, light = "storm",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local cam = V3(CX + 3, 14.5, CZ - 36):Lerp(V3(CX + 2, 14.8, CZ - 40), S.ease(k))
+  for _, m in ipairs(S.stage:GetChildren()) do
+    if m.Name:find("^Sk") then
+      local ph = m:GetAttribute("Ph") or 0
+      local base = m:GetAttribute("B0"); if not base then base = m:GetPivot(); m:SetAttribute("B0", base) end
+      local p0 = base.Position
+      M.walk(m, t, 32.4, 35.4, p0, p0 + V3(0, 0, 3.6), {y = p0.Y, a0 = 0, a1 = 0, seed = ph, phase = ph})
+    elseif m.Name:find("^F%d") then
+      local base = m:GetAttribute("B0"); if not base then base = m:GetPivot(); m:SetAttribute("B0", base) end
+      local i = tonumber(m.Name:sub(2)) or 0
+      m:PivotTo(base * CF(0, 0.15 * math.abs(sin(t * 5 + i)), -(t - 32.56) * 1.1))
+    end
+  end
+  return look(cam, V3(CX, 21, -244)), 22
+end, focus = function() return 200 end, focusR = 60, far = 0.05}
+-- 21  35.26-38.96  "Three hundred shares, and we build a giant stone wall before dark."  a golden ghost wall rises around the fort
+L[21] = {t0 = 35.26, t1 = 38.96, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local a = lerp(150, 120, S.ease(k))
+  local cam = H.polar(a, 22, 15) + V3(0, 0, 0)
+  local f = S.act("Ghost")
+  if f then
+    for _, p in ipairs(f:GetChildren()) do
+      local rest = p:GetAttribute("Rest")
+      if rest then
+        local ang = math.atan2(rest.X - CX, rest.Z - CZ)
+        local d = ((math.deg(ang) - 150) % 360) / 360
+        local r = eout(sm(35.5 + d * 1.6, 36.6 + d * 1.6, t))
+        p.CFrame = rest + V3(0, 26 * r, 0)
+        p.Transparency = lerp(1, p.Name:sub(1, 1) == "G" and 0.5 or 0.45, sm(35.5 + d * 1.6, 35.8 + d * 1.6, t))
+      end
+    end
+  end
+  H.crowd(S, t, "cheer", 36.4, nil, H.polar(150, 47, 0))
+  if t > 35.6 and once(S, "sp") then H.burst(S, "Spark", H.polar(150, 47, 10), 60) end
+  return look(cam, H.polar(a + 4, 47, 9)), 62
+end, focus = function() return 26 end, focusR = 12, far = 0.15}
+-- 22  38.96-40.63  "If we don't..."  dutch-angle low shot of the skeleton front line marching out of the fog
+L[22] = {t0 = 38.96, t1 = 40.63, light = "storm",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local gy = H.topAt(CX + 1.5, -107)
+  local cam = V3(CX + 1.5, gy + 1.3, -107):Lerp(V3(CX + 1.3, gy + 1.25, -108.2), S.ease(k))
+  for i = 1, 9 do
+    local m = S.act("Sk" .. i)
+    if m then
+      local base = m:GetAttribute("B0"); if not base then base = m:GetPivot(); m:SetAttribute("B0", base) end
+      local p0 = base.Position
+      M.walk(m, t, 38.8, 40.8, p0, p0 + V3(0, 0, 3.4), {y = p0.Y, a0 = 0, a1 = 0, seed = i, phase = i * 0.29})
+      M.over(m, {rs = {rad(20), 0, 0}, re = {rad(35), 0, 0}})
+    end
+  end
+  if once(S, "fog") then H.warmFog(S) end
+  return look(cam, V3(CX, gy + 4.6, -120)) * ANG(0, 0, rad(14)), 58
+end, focus = function() return 12 end, focusR = 6, far = 0.25}
+-- 23  40.63-42.66  "Pebble's going to need a bigger shell."  Pebble pulls into his shell and trembles; Max glances down
+L[23] = {t0 = 40.63, t1 = 42.66, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local mp = H.polar(12, 39.4, WY)
+  local pp = H.polar(15.2, 39.6, WY)
+  local cam = (pp + V3(1.6, 1.5, -3.9)):Lerp(pp + V3(1.4, 1.4, -3.4), S.ease(k))
+  local hide = eout(sm(41.55, 41.9, t))
+  H.pebbleAt(S, pp, H.yaw(pp, cam), {hide = hide, shake = sm(41.9, 42.0, t), look = -0.6 * (1 - hide)})
+  local h = S.act("Max")
+  if h then H.place(h, mp, H.yaw(mp, cam) + rad(30)); M.idle(h, t, 0.3); M.lookAt(h, pp, 0.8 * sm(41.6, 41.9, t)); S.hface(h, "overlooked") end
+  return look(cam, pp + V3(-0.3, 1.2, 0)), 46
+end, focus = function() return 4.2 end, focusR = 2.5, far = 0.5}
+-- ===================== THE MYSTERY =====================
+-- 24  42.66-44.37  "See that old tower? It's locked."  low push up at the leaning tower, storm light, purple windows
+L[24] = {t0 = 42.66, t1 = 44.37, light = "storm",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local tw = V3(CX - 23, 0, CZ - 22)
+  local cam = V3(CX - 8, 1.6, CZ + 8):Lerp(V3(CX - 11, 1.9, CZ + 2), S.ease(k))
+  H.crowd(S, t, nil, nil, tw + V3(0, 20, 0), tw)
+  H.towerDoor(0)
+  return look(cam, tw + V3(0, 17, 0)), 60
+end, focus = function() return 30 end, focusR = 14, far = 0.15}
+-- 25  44.37-45.02  "For now."  Max close-up: one knowing look into the lens
+L[25] = {t0 = 44.37, t1 = 45.02, light = "storm",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local mp = V3(CX - 17, 0, CZ - 6)
+  local cam = mp + V3(1.5, 4.9, 4.0)
+  local h = S.act("Max")
+  if h then
+    H.place(h, mp, H.yaw(mp, cam)); M.idle(h, t, 0.3); M.lookAt(h, cam, 1)
+    M.over(h, {neck = {rad(-4), rad(-8), rad(10 * sm(44.45, 44.6, t))}})
+    S.hface(h, "grin1"); M.talk(h, t, "Max", 1)
+  end
+  return look(cam, mp + V3(0, 4.55, 0)), 30
+end, focus = function() return 4.4 end, focusR = 2, far = 0.6}
+-- 26  45.02-47.32  "And something inside keeps knocking."  the chained tower door jolts three times, dust drops
+L[26] = {t0 = 45.02, t1 = 47.32, light = "storm",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local door = H.TOWER_DOOR
+  local cam = (door + V3(2.2, 0.6, 7.2)):Lerp(door + V3(1.6, 0.5, 5.6), S.ease(k))
+  local push = 0
+  for i, tk in ipairs({45.75, 46.2, 46.65}) do
+    push = math.max(push, sm(tk - 0.05, tk, t) * (1 - sm(tk + 0.05, tk + 0.3, t)))
+    if t > tk and once(S, "k" .. i) then H.burst(S, i % 2 == 1 and "Dust" or "Dust2", door + V3(0, 3.2, 0.6), 30) end
+  end
+  H.towerDoor(push)
+  return look(cam, door + V3(0, 0.2, 0)), 50, 0.006 * push
+end, focus = function() return 6.5 end, focusR = 3, far = 0.35}
+-- ===================== THE ASK =====================
+-- 27  47.32-50.19  "The more you share, the more of the castle opens up tomorrow."  drone orbit at sunset
+L[27] = {t0 = 47.32, t1 = 50.19, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local a = lerp(200, 245, S.ease(k))
+  local cam = H.polar(a, 74, 44)
+  H.idleAll(S, t); H.gate(0)
+  return look(cam, V3(CX - 4, 6, CZ - 6)), 46
+end, focus = function() return 80 end, focusR = 40, far = 0.1}
+-- 28  50.19-51.56  "So, what do we build first?"  Max on the walkway, hands on hips, low angle
+L[28] = {t0 = 50.19, t1 = 51.56, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local mp = H.polar(-38, 39.4, WY)
+  local cam = H.polar(-30, 30, 3.0):Lerp(H.polar(-33, 31, 3.4), S.ease(k))
+  local h = S.act("Max")
+  if h then
+    H.place(h, mp, H.yaw(mp, cam)); M.idle(h, t, 0.3)
+    M.over(h, {rs = {rad(-12), 0, rad(-38)}, re = {rad(95), 0, 0}, ls = {rad(-12), 0, rad(38)}, le = {rad(95), 0, 0}})
+    S.hface(h, "winning"); M.talk(h, t, "Max", 1); M.lookAt(h, cam, 0.8)
+  end
+  return look(cam, mp + V3(0, 4.2, 0)), 50
+end, focus = function() return 12 end, focusR = 5, far = 0.25}
+-- 29  51.56-52.16  "A moat?"  high angle: water floods the ring around the wall
+L[29] = {t0 = 51.56, t1 = 52.16, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local cam = H.polar(120, 80, 34)
+  local f = S.act("Moat")
+  if f then
+    for _, p in ipairs(f:GetChildren()) do
+      local rest = p:GetAttribute("Rest")
+      if rest then
+        local ang = math.deg(math.atan2(rest.X - CX, rest.Z - CZ))
+        local d = ((ang - 120) % 360) / 360; d = math.min(d, 1 - d) * 2
+        local u = sm(51.58 + d * 0.35, 51.75 + d * 0.35, t)
+        p.Transparency = lerp(1, 0.25, u); p.CFrame = rest + V3(0, -0.6 + 0.6 * u, 0)
+      end
+    end
+  end
+  H.idleAll(S, t)
+  return look(cam, H.polar(120, 30, 0)), 50
+end, focus = function() return 60 end, focusR = 30, far = 0.1}
+-- 30  52.16-52.91  "A catapult?"  the catapult arm whips up and flings a stone
+L[30] = {t0 = 52.16, t1 = 52.91, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local m = S.act("Catapult")
+  local face = m and m:GetAttribute("Face") or CF()
+  local cam = (face * CF(-5.5, 3.2, -2.5)).Position
+  local fire = eout(sm(52.3, 52.48, t))
+  if m then
+    local arm = m.Arm; local rest = arm:GetAttribute("Rest")
+    arm:PivotTo(rest * ANG(rad(-110) * fire, 0, 0))
+    local ammo = m:FindFirstChild("Ammo")
+    if ammo then
+      if t < 52.46 then ammo.CFrame = arm.Bucket.CFrame * CF(0, 0.6, 0)
+      else local u = t - 52.46; ammo.CFrame = face * CF(0, 7 + 9 * u - 9 * u * u, -2 - 26 * u) end
+    end
+  end
+  for i = 1, 2 do local v = S.act("V" .. i); if v then M.gesture(v, t, "cheer", 52.5, {loop = true, seed = i}) end end
+  return look(cam, (face * CF(0, 3.2, -1.0)).Position), 56
+end, focus = function() return 6 end, focusR = 3, far = 0.3}
+-- 31  52.91-54.05  "A cabbage launcher?"  Pebble rides the launcher; a cabbage bonks a skeleton's helmet clean off
+L[31] = {t0 = 52.91, t1 = 54.05, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local m = S.act("Launcher")
+  local face = m and m:GetAttribute("Face") or CF()
+  local fire = eout(sm(52.98, 53.12, t))
+  local target = S.act("Sk1")
+  local thead = target and target:FindFirstChild("Head") and target.Head.Position or (face * CF(0, 5, -18)).Position
+  local hit = 53.55
+  if m then
+    local arm = m.Arm; local rest = arm:GetAttribute("Rest")
+    arm:PivotTo(rest * ANG(rad(-110) * fire, 0, 0))
+    local ammo = m:FindFirstChild("Ammo")
+    if ammo then
+      local from = (face * CF(0, 3.5, 4.2)).Position
+      if t < 53.1 then ammo.CFrame = arm.Bucket.CFrame * CF(0, 0.6, 0)
+      elseif t < hit then local u = (t - 53.1) / (hit - 53.1); ammo.CFrame = CF(from:Lerp(thead + V3(0, 0.8, 0), u) + V3(0, 6 * u * (1 - u), 0)) * ANG(u * 9, u * 5, 0)
+      else local u = t - hit; ammo.CFrame = CF(thead + V3(1.5 * u, 0.8 + 3 * u - 9 * u * u, 2 * u)) end
+    end
+    H.pebbleAt(S, (face * CF(1.1, 0, 0.6)).Position, H.yaw((face * CF(1.1, 0, 0.6)).Position, thead), {look = 0, tilt = 0.2 * fire})
+  end
+  local helm = S.act("BonkHelm")
+  if helm and target then
+    if t < hit then helm.CFrame = target.Head.CFrame * CF(0, 0.55, 0)
+    else local u = t - hit; helm.CFrame = target.Head.CFrame * CF(0, 0.55 + 6 * u - 9 * u * u, 2.5 * u) * ANG(-u * 12, 0, u * 4) end
+  end
+  if target then
+    H.place(target, target:GetAttribute("P0") or target:GetPivot().Position, target:GetAttribute("Yaw") or 0)
+    M.idle(target, t, 2); if t > hit then M.over(target, {neck = {rad(-25), 0, rad(15)}}) end
+  end
+  if t > hit and once(S, "bonk") then H.burst(S, "Spark", thead + V3(0, 0.8, 0), 30) end
+  local cam = (face * CF(-4.5, 4.5, 6.5)).Position
+  return look(cam, (face * CF(0, 2.5, -9)).Position), 58
+end, focus = function() return 10 end, focusR = 6, far = 0.25}
+-- 32  54.05-56.87  "Most liked comment comes true, and your name goes on it."  Max taps the YOUR NAME HERE plank, points at you
+L[32] = {t0 = 54.05, t1 = 56.87, light = "sunset",
+init = function(S) H.prepAll(S) end,
+update = function(t, k, S)
+  local mp = H.polar(33, 38.6, WY)
+  local plank = H.polar(35, 41.4, 11.6)
+  local cam = H.polar(30, 31.5, 13.0):Lerp(H.polar(31, 32.6, 12.7), S.ease(k))
+  local h = S.act("Max")
+  if h then
+    H.place(h, mp, H.yaw(mp, cam) + rad(18 * (1 - sm(55.6, 55.9, t)))); M.idle(h, t, 0.3)
+    local tap = sm(54.5, 54.75, t) * (1 - sm(55.5, 55.75, t))
+    local pt = sm(55.7, 55.95, t)
+    H.arm(h, lerp(10, 125, tap) + lerp(0, 82, pt) * (1 - tap), lerp(8, 20, tap) + lerp(0, 4, pt), {waist = {0, rad(30 * tap), 0}})
+    S.hface(h, pt > 0.5 and "winning" or "grin1"); M.talk(h, t, "Max", 1)
+    M.lookAt(h, pt > 0.3 and cam or plank, 0.8)
+  end
+  H.crowd(S, t, "cheer", 55.9, nil, mp)
+  if t > 54.75 and once(S, "sp") then H.burst(S, "Spark", plank, 36) end
+  return look(cam, mp:Lerp(plank, 0.35) + V3(0, 3.6, 0)), 52
+end, focus = function() return 9 end, focusR = 4, far = 0.3}
+return L
