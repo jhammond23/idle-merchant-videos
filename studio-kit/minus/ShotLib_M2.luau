@@ -366,10 +366,10 @@ update = function(t, k, S)
   local cam = V3(7997.4, 3.6, -2.6):Lerp(V3(7997.2, 3.7, -1.8), S.ease(k))
   local h = common(S, t, cam, {tag = false, hero = {HP, rad(20)}})
   if h then H.arm(h, 168, 70); S.hface(h, "winning"); H.kidGlow(h, 1) end
-  local tp = h and H.tip(h) or HP + V3(0, 6, 0)
-  H.tag(S, "HTagGold", tp + V3(0, 1.4, 0), cam, 1, 0)
+  local hd = (h and h:FindFirstChild("Head")) and h.Head.Position or HP + V3(0, 4.5, 0)
+  H.tag(S, "HTagGold", hd + V3(0, 2.3, 0), cam, 1, 0)
   fansLook(S, t, cam, "cheer", 90.4, HP + V3(0, 4, 0), nil, false)
-  return look(cam, HP + V3(0, 3.6, 0)), 46
+  return look(cam, HP + V3(0, 4.6, 0)), 50
 end, focus = function() return 6.4 end, focusR = 4, far = 0.35}
 -- 48  92.70-96.46  "Up in the royal box, the king drew a sword I had never seen."  the sky darkens as he draws it
 L[48] = {t0 = 92.70, t1 = 96.46, light = "golden",
