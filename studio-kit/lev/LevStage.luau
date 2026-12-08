@@ -299,7 +299,7 @@ S[32] = function() base(false, {slab = true}); G.lev(); G.hero()
   local wf = G.part("WaveFront", V3(300, 7, 10), CF(13905, -200, -270), C(225, 245, 250), M.SmoothPlastic); wf.Transparency = 1; wf.CastShadow = false
   G.emitter("WaveSpray", CF(13905, -6, -100), {rate = 0, col = C(240, 250, 255), s0 = 5, s1 = 12, a0 = 0.3, l0 = 1, l1 = 2, v0 = 10, v1 = 22, spread = 60, shape = Enum.ParticleEmitterShape.Box}) end
 S[33] = function() base(true); G.lev(); G.hero() end
-S[34] = function() base(true); G.lev(); G.hero(); G.kids(); crew() end
+S[34] = function() base(true); G.lev(); G.hero(); G.captain(14018.5, -16, 70) end
 S[35] = function() base(true); G.lev(); G.hero() end
 local function wake() G.emitter("Wake", CF(13990, -6.4, -84), {rate = 0, col = C(240, 250, 255), s0 = 3, s1 = 10, a0 = 0.3, l0 = 1, l1 = 2.2, v0 = 6, v1 = 16, spread = 75}) end
 S[36] = function() base(true); G.lev(); G.hero(); G.rock(); wake() end

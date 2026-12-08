@@ -182,9 +182,9 @@ update = function(t, k, S)
   local head = common(S, t)
   local h = ride(S, t, head)
   if h then S.hface(h, "grin2") end
-  local hp = head.Position
-  local from = hp + V3(17, 4 - 6 * k, 22)
-  return look(from, hp + V3(-4, 6, -10)), 64, 0.0025
+  local hp = h and h:GetPivot().Position or head.Position
+  local from = hp + V3(16, -9 + 5 * S.ease(k), 15)
+  return look(from, hp + V3(0, 0.5, 0)), 62, 0.0025
 end, focus = function() return 26 end, focusR = 14, far = 0.08}
 -- 32  53.64-55.49  "The sea rushed back in under us." aerial looking up the bay
 L[32] = {t0 = 53.64, t1 = 55.49, light = "golden", need = {"Leviathan", "WaterSlab", "WaveFront"},
@@ -200,8 +200,8 @@ update = function(t, k, S)
   local head = common(S, t); local h = ride(S, t, head)
   if h then M.lookAt(h, V3(14002, -6, 22), 0.9) end
   local hc = h and h:GetPivot() or head
-  local from = hc.Position + hc.LookVector * -3.2 + hc.RightVector * 1.6 + V3(0, 3.2, 0)
-  return look(from, V3(14004, -6, 18):Lerp(V3(14004, -6, 24), S.ease(k))), 56, 0.002
+  local from = hc.Position + hc.LookVector * 0.8 + V3(0, 5.2, 0)
+  return look(from, V3(14004, -6, 18):Lerp(V3(14004, -6, 24), S.ease(k))), 62, 0.002
 end, focus = function() return 110 end, focusR = 60, far = 0.02}
 -- 34  57.61-60.62  the captain: "The king will hear about this!"
 L[34] = {t0 = 57.61, t1 = 60.62, light = "golden", need = {"Captain"},
@@ -210,11 +210,12 @@ update = function(t, k, S)
   local head = common(S, t); ride(S, t, head)
   local c = S.act("Captain")
   if c then
+    c:PivotTo(CF(14018.5, -1 + (c:GetAttribute("Hip") or 3), -16) * CFrame.Angles(0, rad(70), 0)); M.idle(c, t, 0.5)
     M.lookAt(c, head.Position, 0.8); S.face(c, "angry"); M.talk(c, t, "Captain", 1.1)
     local sh = sin(t * 18) * H.sm(58.9, 59.1, t)
     M.over(c, {rs = {rad(150 + 12 * sh), 0, rad(8)}, re = {rad(30), 0, 0}})
   end
-  return look(V3(14015.2, 0.6, -13.4):Lerp(V3(14015.6, 0.4, -14.0), S.ease(k)), V3(14018.8, 4.2, -16.1)), 50, 0.0015
+  return look(V3(14014.2, 0.9, -13.2):Lerp(V3(14014.6, 0.7, -13.6), S.ease(k)), V3(14018.6, 4.3, -16.1)), 50, 0.0015
 end, focus = function() return 5.5 end, focusR = 3, far = 0.4}
 -- 35  60.62-63.05  me: "Good. Let's go tell him." on the crown, pointing north
 L[35] = {t0 = 60.62, t1 = 63.05, light = "golden", need = {"Leviathan", "Hero"},
