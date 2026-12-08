@@ -258,14 +258,14 @@ S[11] = function() base(false); G.kids(); G.hero(); G.prince(); G.crowd()
   G.emitter("ShipDust", CF(14002, -22, 20), {rate = 0, col = C(200, 186, 150), s0 = 4, s1 = 10, a0 = 0.35, l0 = 1, l1 = 2, v0 = 8, v1 = 16, spread = 80}) end
 -- 12 the sand bulges and glows
 S[12] = function() base(false); G.kids(); G.hero(); G.prince(); G.crowd(); G.lev(); G.serpent(ycf(14022, -24, -31, 180), 2.2)
-  local mound = G.part("Mound", V3(30, 30, 30), CF(13966, -40, -55), C(196, 178, 136), M.Sand, Enum.PartType.Ball)
-  for i = 1, 6 do local c = G.part("Crack" .. i, V3(0.6, 0.6, 18), CF(13966, -24, -55) * CFrame.Angles(0, rad(i * 60), 0) * CF(0, 0, -9), C(255, 200, 80), M.Neon); c.Transparency = 1; c.CastShadow = false end
-  G.emitter("SandBurst", CF(13966, -23, -55), {rate = 0, col = C(214, 196, 150), s0 = 5, s1 = 14, a0 = 0.25, l0 = 1.2, l1 = 2.4, v0 = 18, v1 = 40, spread = 50, acc = V3(0, -12, 0)}) end
+  local mound = G.part("Mound", V3(30, 30, 30), CF(13981, -40, -55), C(196, 178, 136), M.Sand, Enum.PartType.Ball)
+  for i = 1, 6 do local c = G.part("Crack" .. i, V3(0.6, 0.6, 18), CF(13981, -24, -55) * CFrame.Angles(0, rad(i * 60), 0) * CF(0, 0, -9), C(255, 200, 80), M.Neon); c.Transparency = 1; c.CastShadow = false end
+  G.emitter("SandBurst", CF(13981, -23, -55), {rate = 0, col = C(214, 196, 150), s0 = 5, s1 = 14, a0 = 0.25, l0 = 1.2, l1 = 2.4, v0 = 18, v1 = 40, spread = 50, acc = V3(0, -12, 0)}) end
 -- 13 stood up, taller than the lighthouse
 S[13] = function() S[12]() end
 -- 14 a Leviathan (roar)
 S[14] = function() base(false); G.lev(); G.hero(); G.kids(); G.prince(); G.crowd()
-  G.emitter("RoarSpray", CF(13972, 86, -44), {rate = 0, col = C(230, 240, 255), s0 = 1, s1 = 4, a0 = 0.3, l0 = 0.5, l1 = 1, v0 = 20, v1 = 40, spread = 25, dir = Enum.NormalId.Back}) end
+  G.emitter("RoarSpray", CF(13987, 86, -44), {rate = 0, col = C(230, 240, 255), s0 = 1, s1 = 4, a0 = 0.3, l0 = 0.5, l1 = 1, v0 = 20, v1 = 40, spread = 25, dir = Enum.NormalId.Back}) end
 -- 15 one in ten million
 S[15] = function() base(false); G.lev(); G.hero(); G.kids(); G.prince(); G.crowd(); G.tag("TagL", "1 IN 10,000,000", "rainbow", 26, 5) end
 -- 16 the king has one law: the black rock castle in the bay

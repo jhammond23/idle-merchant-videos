@@ -195,11 +195,11 @@ update = function(t, k, S)
   common(S, t)
   lev(S, t)
   local x = H.sm(18.5, 19.7, t)
-  local mo = S.act("Mound"); if mo then mo.CFrame = CF(13966, -42 + 10 * x, -55) end
+  local mo = S.act("Mound"); if mo then mo.CFrame = CF(13981, -42 + 10 * x, -55) end
   for i = 1, 6 do local c = S.act("Crack" .. i); if c then c.Transparency = 1 - 0.9 * H.sm(18.7 + i * 0.1, 19.2 + i * 0.1, t) end end
-  local h = S.act("Hero"); if h then S.hface(h, "shocked"); M.lookAt(h, V3(13966, -20, -55), 0.7) end
+  local h = S.act("Hero"); if h then S.hface(h, "shocked"); M.lookAt(h, V3(13981, -20, -55), 0.7) end
   H.crowdPose(S, t, "look", 1)
-  return look(V3(14012.5, 4.4, -13.5):Lerp(V3(14012.0, 4.2, -14.3), S.ease(k)), V3(13968, -19, -55)), 44, 0.002 + 0.006 * x
+  return look(V3(14017, 7.5, -9):Lerp(V3(14016, 7.0, -10.5), S.ease(k)), V3(13983, -19, -55)), 50, 0.002 + 0.006 * x
 end, focus = function() return 50 end, focusR = 30, far = 0.08}
 -- 13  19.72-21.50  "...stood up, taller than the lighthouse." low angle from the jetty
 L[13] = {t0 = 19.72, t1 = 21.50, light = "golden", need = {"Hero", "Leviathan"},
@@ -210,8 +210,8 @@ update = function(t, k, S)
   if t > 19.75 and not S._b then S._b = true; S.emit("SandBurst", 160) end
   local mo = S.act("Mound"); if mo then mo.Transparency = 1 end
   for i = 1, 6 do local c = S.act("Crack" .. i); if c then c.Transparency = 1 end end
-  local hp = head and head.Position or V3(13971, 40, -46)
-  local aim = V3(13950, 20, -62):Lerp(V3(13958, math.max(30, hp.Y * 0.62), -60), H.sm(19.8, 21.2, t))
+  local hp = head and head.Position or V3(13986, 40, -46)
+  local aim = V3(13962, 18, -62):Lerp(V3(13966, math.max(30, hp.Y * 0.62), -60), H.sm(19.8, 21.2, t))
   return look(V3(14005, 0.4, -15.5):Lerp(V3(14006, 0.2, -14.5), S.ease(k)), aim), 74, 0.004 + 0.01 * H.sm(19.75, 20.0, t) * (1 - H.sm(20.4, 21.0, t))
 end, focus = function() return 60 end, focusR = 50, far = 0.05}
 -- 14  21.50-22.59  "A Leviathan." the head roars

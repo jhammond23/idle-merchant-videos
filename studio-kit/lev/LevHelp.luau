@@ -13,7 +13,7 @@ H.HERO = V3(14010, 0, -17.5)      -- hero on the north jetty end, facing north (
 H.PRINCE = V3(14017, 0, -19.2)
 H.KIDS = {{"TownKidFinn", 14021}, {"TownKidPip", 14025}, {"TownKidNell", 14029}, {"TownKidBea", 14013.5}, {"Mira", 14033}}
 H.SERP = V3(14022, 0, -31)        -- duke's sea serpent, north of the jetty
-H.RISE = V3(13966, 0, -55)        -- where the Leviathan comes up (lighthouse behind it from the jetty)
+H.RISE = V3(13981, 0, -55)        -- where the Leviathan comes up (lighthouse behind it from the jetty)
 H.ROCK = V3(13880, 0, -205)       -- the king's black rock (turtle) with the castle
 local function sm(a, b, t) local x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x) end
 local function lerp(a, b, x) return a + (b - a) * x end
@@ -66,15 +66,15 @@ function H.world(S, t)
   return wy
 end
 -- ===== Leviathan =====
-local B0, B1 = V3(13962, -90, -58), V3(13964, -46, -57)
+local B0, B1 = V3(13977, -90, -58), V3(13979, -46, -57)
 local function riseCtrl(hy, sway)
   local f = (hy + 24)
-  return {B0, B1, V3(13965, -24 + 0.28 * f, -55.5), V3(13966 + sway * 0.3, -24 + 0.56 * f, -52), V3(13968 + sway * 0.7, -24 + 0.82 * f, -48.5), V3(13971 + sway, hy, -46)}
+  return {B0, B1, V3(13980, -24 + 0.28 * f, -55.5), V3(13981 + sway * 0.3, -24 + 0.56 * f, -52), V3(13983 + sway * 0.7, -24 + 0.82 * f, -48.5), V3(13986 + sway, hy, -46)}
 end
-local KNEEL = {B0, B1, V3(13968, 0, -58), V3(13985, 22, -62), V3(14004, 14, -56), V3(14010, 4.5, -47.7)}
-local SNIFF = {B0, B1, V3(13968, 0, -58), V3(13986, 22, -63), V3(14007, 15, -57.5), V3(14012.6, 5.4, -49.8)}
-local BRIDGE = {B0, B1, V3(13970, -18, -60), V3(13988, -6, -63), V3(14003, 6, -59), V3(14010, 8.7, -48.3)}
-local LIFT = {B0, B1, V3(13966, 0, -57), V3(13972, 40, -58), V3(13985, 76, -57), V3(13995, 92, -52)}
+local KNEEL = {B0, B1, V3(13981, 0, -58), V3(13992, 22, -62), V3(14004, 14, -56), V3(14010, 4.5, -47.7)}
+local SNIFF = {B0, B1, V3(13981, 0, -58), V3(13993, 22, -63), V3(14007, 15, -57.5), V3(14012.6, 5.4, -49.8)}
+local BRIDGE = {B0, B1, V3(13983, -18, -60), V3(13994, -6, -63), V3(14003, 6, -59), V3(14010, 8.7, -48.3)}
+local LIFT = {B0, B1, V3(13980, 0, -57), V3(13984, 40, -58), V3(13990, 76, -57), V3(13995, 92, -52)}
 H.KNEEL, H.BRIDGE, H.LIFT = KNEEL, BRIDGE, LIFT
 local function mix(a, b, x) local o = {} for i = 1, #a do o[i] = a[i]:Lerp(b[i], x) end return o end
 local function dirTo(a, b) return (b - a).Unit end
@@ -108,7 +108,7 @@ function H.levPose(t)
     local x = clamp((t - 19.6) / 1.9, 0, 1)
     local e = 1 - (1 - x) ^ 2.2
     local hy = lerp(-50, 90, e) + 3 * sin(x * math.pi)
-    local look = dirTo(V3(13971, 88, -46), heroLook())
+    local look = dirTo(V3(13986, 88, -46), heroLook())
     local hd = Vector3.yAxis:Lerp(look, sm(0.55, 1, x)).Unit
     return riseCtrl(hy, 0), {headDir = hd, dorsal = V3(-0.7, 0, -0.7), jaw = 0.25 * sm(0.3, 0.8, x)}
   end
@@ -116,7 +116,7 @@ function H.levPose(t)
   if t < 32.77 then
     local sw = 1.8 * sin(t * 1.1)
     local hy = 88 + 1.4 * sin(t * 1.35)
-    local look = dirTo(V3(13971 + sw, hy, -46), heroLook())
+    local look = dirTo(V3(13986 + sw, hy, -46), heroLook())
     return riseCtrl(hy, sw), {headDir = look, dorsal = V3(-0.7, 0.2, -0.7), jaw = 0.05 + 0.95 * roar}
   end
   if t < 44.36 then
