@@ -294,6 +294,6 @@ L[19] = {t0 = 30.28, t1 = 31.51, light = "golden", need = {"Soldier14", "Leviath
 init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t); local head = lev(S, t); soldiers(S, t)
-  return look(V3(14042, 7, -11):Lerp(V3(14039, 7.5, -12), S.ease(k)), V3(13985, 50, -48)), 66, 0.003
+  return look(V3(14031, 30, -7):Lerp(V3(14029, 27, -8), S.ease(k)), V3(14024, -1, -17)), 62, 0.003
 end, focus = function() return 60 end, focusR = 45, far = 0.05}
 return L

@@ -52,7 +52,7 @@ update = function(t, k, S)
   if h then S.hface(h, "shocked"); M.lookAt(h, (head * CF(0, 2 * H.K.H, -7 * H.K.H)).Position, 0.8) end
   S.flashLevel = 0.18 * (1 - H.sm(35.1, 35.8, t)) * H.sm(35.0, 35.08, t)
   local e = S.ease(k)
-  return look(V3(14033, -8.5, -39):Lerp(V3(14031.5, -8.0, -37.5), e), V3(14011, 1.5, -25)), 66, 0.002
+  return look(V3(13987, 2.5, -29):Lerp(V3(13988.5, 2.8, -28), e), V3(14010, 2.5, -24.5)), 62, 0.002
 end, focus = function() return 22 end, focusR = 14, far = 0.08}
 -- 23  36.77-38.13  "The soldiers froze." frozen mid-stride
 L[23] = {t0 = 36.77, t1 = 38.13, light = "golden", need = {"Soldier12", "Captain"}, settle = 4,
