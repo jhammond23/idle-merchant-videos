@@ -70,8 +70,8 @@ update = function(t, k, S)
   local aL = math.deg(math.atan2(lp.X - CX, lp.Z - CZ))
   local out = (V3(lp.X, 0, lp.Z) - V3(CX, 0, CZ)).Unit
   -- near-frontal on the wall so the gap reads; Pebble faces us and bumps the log with his shell
-  local cam = H.polar(aL - 4.5, 34.2, WY + 3.6):Lerp(H.polar(aL - 3.8, 34.8, WY + 3.4), S.ease(k))
-  local pp = H.polar(aL, 39.9, WY)
+  local cam = H.polar(aL - 6.0, 34.2, WY + 3.6):Lerp(H.polar(aL - 5.3, 34.8, WY + 3.4), S.ease(k))
+  local pp = H.polar(aL - 1.0, 39.9, WY)
   local boop = sm(31.35, 31.5, t) * (1 - sm(31.5, 31.75, t))
   local yaw = H.yaw(pp, cam)
   H.pebbleAt(S, pp + out * 0.45 * boop + V3(0, 0.12 * boop, 0), yaw, {look = 0.35 * sm(31.6, 32.0, t) * (1 - sm(32.25, 32.4, t))})
@@ -82,7 +82,7 @@ update = function(t, k, S)
     for _, p in ipairs(S._wl) do p.CFrame = R * p:GetAttribute("RestCF") end
     if t > 32.2 and once(S, "whump") then H.burst(S, "Dust", foot + out * 9 + V3(0, 1, 0), 70) end
   end
-  return look(cam, H.polar(aL - 0.4, 40.8, WY + 2.7)), 70, 0.012 * sm(32.2, 32.23, t) * (1 - sm(32.25, 32.5, t))
+  return look(cam, H.polar(aL - 0.6, 40.8, WY + 2.7)), 70, 0.012 * sm(32.2, 32.23, t) * (1 - sm(32.25, 32.5, t))
 end, focus = function() return 9 end, focusR = 5, far = 0.3}
 -- 20  32.56-35.26  "And tonight, five hundred skeleton warriors are coming."  telephoto over the wall to the ridge, storm
 L[20] = {t0 = 32.56, t1 = 35.26, light = "storm",
