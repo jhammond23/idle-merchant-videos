@@ -362,8 +362,8 @@ local function queenSit(S, t)
   S.sit(q)
   return q
 end
-local function moonPos(S) local m = S.act("Moon"); return m and m:GetPivot().Position or V3(6250, 930, -1140) end
-local function moonInit(S) local m = S.act("Moon"); if m then m:PivotTo(CF(6250, 930, -1140)) end end
+local function moonPos(S) local m = S.act("Moon"); return m and m:GetPivot().Position or V3(6695, 414, -489) end
+local function moonInit(S) local m = S.act("Moon"); if m then m:PivotTo(CF(6695, 414, -489)) end end
 -- 16  25.61-27.69  "The queen rolled hers fifty years ago." on her terrace by the fire, she looks up
 L[16] = {t0 = 25.61, t1 = 27.69, light = "golden", need = {"Queen", "Moon", "QFire"}, settle = 3,
 init = function(S) prepAll(S); moonInit(S) end,
@@ -381,7 +381,7 @@ update = function(t, k, S)
   queenSit(S, t)
   local mp = moonPos(S)
   local from = V3(7000, 62, -30)
-  return look(from, mp + V3(120, -160, 0)), lerp(38, 32, S.ease(k)), 0.0015
+  return look(from, mp + V3(60, -80, 0)), lerp(38, 32, S.ease(k)), 0.0015
 end, focus = function() return 500 end, focusR = 400, far = 0}
 -- 18  28.90-31.32  "By law, nothing stands taller than her." low angle: the queen on her throne, stern
 L[18] = {t0 = 28.90, t1 = 31.32, light = "golden", need = {"Queen", "QFire"},

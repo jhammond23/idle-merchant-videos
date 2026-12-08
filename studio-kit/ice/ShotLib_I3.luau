@@ -80,11 +80,13 @@ local function heroTer(S, t, yaw)
   M.idle(h, t, 0.3)
   return h
 end
-local MOON0 = V3(6250, 930, -1140)
+local MOON0 = V3(6695, 414, -489)
 local function moon(S, t)
   local m = S.act("Moon"); if not m then return MOON0 end
   local u = math.max(0, t - 95.05)
-  local pos = MOON0 + V3(45 * u + 15 * u * u, -70 * u - 45 * u * u, 60 * u + 20 * u * u)
+  local pos = MOON0 + V3(22 * u + 8 * u * u, -34 * u - 22 * u * u, 30 * u + 10 * u * u)
+  local core = m:FindFirstChild("MoonCore")
+  if core then local snow = t > 93.25; if (core.Material == Enum.Material.Snow) ~= snow then core.Material = snow and Enum.Material.Snow or Enum.Material.Neon; core.Color = snow and Color3.fromRGB(242, 246, 252) or Color3.fromRGB(188, 198, 216) end end
   local wob = (t > 93.2 and t < 95.05) and sin(t * 40) * 0.006 * sm(93.2, 93.4, t) or 0
   local spin = 0.12 * sm(91.9, 95.05, t) * (t - 91.9) + 0.9 * u * u + 0.6 * u
   m:PivotTo(CF(pos) * CFrame.Angles(-spin, wob, spin * 0.25))
@@ -177,6 +179,8 @@ end, focus = function() return 16 end, focusR = 12, far = 0.1}
 -- ===================== THE TERRACE (dusk) =====================
 local function terInit(S, frozen)
   prepAll(S); hideList(bankGate(), true); freeze(frozen and 1 or 0)
+  game.Lighting.ExposureCompensation = 0.35
+  local at = game.Lighting:FindFirstChildOfClass("Atmosphere"); if at then at.Density = 0.22; at.Haze = 1.0 end
   local f = S.act("Terrace"); if f then local fl = f:FindFirstChild("Floor"); if fl then fl.Color = frozen and Color3.fromRGB(200, 236, 255) or Color3.fromRGB(150, 150, 160); fl.Material = frozen and ICEM or Enum.Material.Slate end end
   if frozen then local fire = S.act("QFire"); if fire then for _, d in ipairs(fire:GetDescendants()) do if d:IsA("ParticleEmitter") then d.Enabled = false elseif d:IsA("PointLight") then d.Enabled = false end end end end
 end

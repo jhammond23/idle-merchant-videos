@@ -275,22 +275,25 @@ local function terrace()
   G.emitter("FireSmoke", CF(bz + V3(0, 5, 0)), {rate = 0, col = C(210, 214, 222), s0 = 2, s1 = 6, a0 = 0.3, l0 = 1.2, l1 = 2.4, v0 = 3, v1 = 6, spread = 25})
   G.emitter("FrostFloor", CF(7000, TER + 0.2, -30), {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(190, 240, 255), le = 1, s0 = 0.8, s1 = 0.1, a0 = 0, l0 = 0.6, l1 = 1.2, v0 = 2, v1 = 6, spread = 60, shape = Enum.ParticleEmitterShape.Box})
 end
-local function queen() local q = castAt("Queen", "Queen", 7000, -42.2, 180, TER + 2.3); return q end
+local function queen() local q = castAt("Queen", "Queen", 7000, -42.2, 180, TER + 2.3)
+  local f = G.part("QueenFill", V3(0.2, 0.2, 0.2), CF(7000, TER + 7, -35), C(0, 0, 0)); f.Transparency = 1
+  local l = Instance.new("PointLight"); l.Color = C(255, 214, 170); l.Range = 14; l.Brightness = 1.3; l.Shadows = false; l.Parent = f
+  return q end
 local function moon(day)
   local m = Instance.new("Model"); m.Name = "Moon"
-  local r = 150
-  local core = G.part("MoonCore", V3(2 * r, 2 * r, 2 * r), CF(), day and C(236, 240, 248) or C(246, 248, 255), M.Snow, Enum.PartType.Ball, m)
+  local r = 75
+  local core = G.part("MoonCore", V3(2 * r, 2 * r, 2 * r), CF(), day and C(200, 206, 220) or C(188, 198, 216), M.Neon, Enum.PartType.Ball, m)
   core.CastShadow = false
   local rng = Random.new(9)
   for i = 1, 16 do
     local d = V3(rng:NextNumber(-1, 1), rng:NextNumber(-1, 1), rng:NextNumber(-1, 1)).Unit
     local s = r * rng:NextNumber(0.22, 0.42)
-    local p = G.part("Crater", V3(s, s, s), CF(d * r * 0.9), C(206, 214, 230), M.Snow, Enum.PartType.Ball, m); p.CastShadow = false
+    local p = G.part("Crater", V3(s, s, s), CF(d * r * 0.9), C(150, 162, 186), M.Snow, Enum.PartType.Ball, m); p.CastShadow = false
   end
   local halo = G.part("Halo", V3(2.5 * r, 2.5 * r, 2.5 * r), CF(), C(220, 235, 255), M.Neon, Enum.PartType.Ball, m)
-  halo.Transparency = day and 0.97 or 0.9; halo.CastShadow = false
+  halo.Transparency = day and 0.97 or 0.93; halo.CastShadow = false
   m.PrimaryPart = core
-  m:PivotTo(CF(6250, 930, -1140)); m.Parent = stage()
+  m:PivotTo(CF(6695, 414, -489)); m.Parent = stage()
   return m
 end
 G.moon = moon
