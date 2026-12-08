@@ -52,14 +52,14 @@ update = function(t, k, S)
   if h then S.hface(h, "shocked"); M.lookAt(h, (head * CF(0, 2 * H.K.H, -7 * H.K.H)).Position, 0.8) end
   S.flashLevel = 0.18 * (1 - H.sm(35.1, 35.8, t)) * H.sm(35.0, 35.08, t)
   local e = S.ease(k)
-  return look(V3(13987, 2.5, -29):Lerp(V3(13988.5, 2.8, -28), e), V3(14010, 2.5, -24.5)), 62, 0.002
+  return look(V3(13966, 11, -22):Lerp(V3(13969, 10, -23), e), V3(14008, 2.5, -28)), 50, 0.002
 end, focus = function() return 22 end, focusR = 14, far = 0.08}
 -- 23  36.77-38.13  "The soldiers froze." frozen mid-stride
 L[23] = {t0 = 36.77, t1 = 38.13, light = "golden", need = {"Soldier12", "Captain"}, settle = 4,
 init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t); heroIdle(S, t)
-  return look(V3(14015.2, 2.8, -12.6):Lerp(V3(14015.6, 2.9, -13.2), S.ease(k)), V3(14026, 2.8, -16.4)), 54, 0.0015
+  return look(V3(14007, 4.5, -7.5):Lerp(V3(14007.8, 4.4, -8.2), S.ease(k)), V3(14025, 3, -16.2)), 52, 0.0015
 end, focus = function() return 11 end, focusR = 7, far = 0.15}
 -- 24  38.13-39.56  "Even the sea serpent bowed." on the seabed below the duke's son
 L[24] = {t0 = 38.13, t1 = 39.56, light = "golden", need = {"Serpent", "Prince"},
@@ -68,7 +68,7 @@ update = function(t, k, S)
   common(S, t); heroIdle(S, t)
   serpentSeabed(S, t, H.sm(38.25, 38.9, t))
   local p = S.act("Prince"); if p then S.face(p, "shock"); M.lookAt(p, V3(14023, -2, -27), 0.8) end
-  return look(V3(14016, 4.8, -15.2):Lerp(V3(14016.4, 4.6, -15.8), S.ease(k)), V3(14023, -3, -27)), 58, 0.0015
+  return look(V3(14015, 3, -42):Lerp(V3(14015.8, 2.8, -41), S.ease(k)), V3(14022, 0.5, -24)), 56, 0.0015
 end, focus = function() return 16 end, focusR = 9, far = 0.12}
 -- 25  39.56-42.59  the duke's son: "My father will buy that monster!"
 L[25] = {t0 = 39.56, t1 = 42.59, light = "golden", need = {"Prince", "Leviathan"},
