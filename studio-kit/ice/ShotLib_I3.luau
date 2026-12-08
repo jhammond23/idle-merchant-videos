@@ -346,7 +346,12 @@ update = function(t, k, S)
 end, focus = function() return 1500 end, focusR = 900, far = 0}
 -- 50  95.03-96.91  "And it started rolling down the sky." guards on the walls watch it roll toward them
 L[50] = {t0 = 95.03, t1 = 96.91, light = "sunset", need = {"Moon", "WallGuard8"},
-init = function(S) terFrozen(S) end,
+init = function(S) terFrozen(S)
+  local wv = workspace.Bank.Worlds.CastleGate.Set:FindFirstChild("Moat banks and valley")
+  local wd = wv and wv:FindFirstChild("Wren valley woodland")
+  local al = wd and wd:FindFirstChild("Alder above the towpath")
+  if al then hideList(al:GetDescendants(), true) end
+end,
 update = function(t, k, S)
   terraceCommon(S, t)
   local mp = moon(S, t)
