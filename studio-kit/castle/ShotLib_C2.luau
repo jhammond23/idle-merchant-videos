@@ -60,7 +60,7 @@ update = function(t, k, S)
   for i, tk in ipairs({29.55, 29.85, 30.15}) do if t > tk and once(S, "kn" .. i) then H.burst(S, "Dust", H.polar(84, 41.2, 7.2), 14) end end
   return look(cam, H.polar(84, 38.4, GY + 4.6)), 52, 0.003 * sm(29.55, 29.6, t) * (1 - sm(30.2, 30.6, t))
 end, focus = function() return 4.6 end, focusR = 3, far = 0.3}
--- 19  30.91-32.56  "Even little Pebble could knock it over."  Pebble boops a log; it topples over with a whump
+-- 19  30.91-32.56  "Even little Pebble could knock it over."  Pebble bumps a wall log with his shell; it tips out over the wall, whump
 L[19] = {t0 = 30.91, t1 = 32.56, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
@@ -69,13 +69,12 @@ update = function(t, k, S)
   local lp = S._lp or H.polar(97.4, 41.7, 7)
   local aL = math.deg(math.atan2(lp.X - CX, lp.Z - CZ))
   local out = (V3(lp.X, 0, lp.Z) - V3(CX, 0, CZ)).Unit
-  local cam = H.polar(aL - 12, 37.5, WY + 3.3):Lerp(H.polar(aL - 10.8, 37.7, WY + 3.2), S.ease(k))
-  local pp = H.polar(aL, 40.0, WY)
+  -- near-frontal on the wall so the gap reads; Pebble faces us and bumps the log with his shell
+  local cam = H.polar(aL - 4.5, 34.2, WY + 3.6):Lerp(H.polar(aL - 3.8, 34.8, WY + 3.4), S.ease(k))
+  local pp = H.polar(aL, 39.9, WY)
   local boop = sm(31.35, 31.5, t) * (1 - sm(31.5, 31.75, t))
-  local turn = sm(32.22, 32.45, t)
-  local yaw = H.yaw(pp, V3(lp.X, 0, lp.Z)) + rad(18)
-  yaw = yaw + (H.yaw(pp, cam) - yaw) * turn
-  H.pebbleAt(S, pp + out * 0.45 * boop, yaw, {look = 0, tilt = -0.25 * boop})
+  local yaw = H.yaw(pp, cam)
+  H.pebbleAt(S, pp + out * 0.45 * boop + V3(0, 0.12 * boop, 0), yaw, {look = 0.35 * sm(31.6, 32.0, t) * (1 - sm(32.25, 32.4, t))})
   local f = sm(31.55, 32.2, t); local th = rad(88) * f * f
   if S._wl then
     local foot = V3(lp.X, GY, lp.Z) + out * 0.8
@@ -83,7 +82,7 @@ update = function(t, k, S)
     for _, p in ipairs(S._wl) do p.CFrame = R * p:GetAttribute("RestCF") end
     if t > 32.2 and once(S, "whump") then H.burst(S, "Dust", foot + out * 9 + V3(0, 1, 0), 70) end
   end
-  return look(cam, H.polar(aL - 0.5, 40.6, WY + 2.6)), 64, 0.012 * sm(32.2, 32.23, t) * (1 - sm(32.25, 32.5, t))
+  return look(cam, H.polar(aL - 0.4, 40.8, WY + 2.7)), 70, 0.012 * sm(32.2, 32.23, t) * (1 - sm(32.25, 32.5, t))
 end, focus = function() return 9 end, focusR = 5, far = 0.3}
 -- 20  32.56-35.26  "And tonight, five hundred skeleton warriors are coming."  telephoto over the wall to the ridge, storm
 L[20] = {t0 = 32.56, t1 = 35.26, light = "storm",
