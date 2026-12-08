@@ -127,13 +127,13 @@ L[7] = {t0 = 12.06, t1 = 14.29, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local h = S.act("Hero")
-  local cam = V3(7991.6, 1.2, 36.4):Lerp(V3(7991.2, 1.1, 37.2), S.ease(k))
-  common(S, t, cam, {hero = {V3(7988, 0, 37.6), rad(180)}, heroAnim = true, tagShow = sm(13.2, 13.32, t), tagPop = sm(13.3, 13.42, t) * (1 - sm(13.42, 13.75, t)), glitch = 1.2})
-  if h then M.idle(h, t, 0.3); H.arm(h, 138, 12); S.hface(h, "overlooked"); M.lookAt(h, (H.tip(h) or V3(7988, 8, 37)), 1) end
-  if t > 13.24 and once(S, "spk") and h then H.burst(S, "Spark", (H.tip(h) or V3(7988, 8, 37)) + V3(0, 1.4, 0), 40) end
-  local g = S.act("Grandma"); if g then H.place(g, V3(7988, 0, 41.2), 0); S.face(g, "smile") end
-  return look(cam, (h and H.tip(h) or V3(7988, 8, 37)) + V3(0, 0.6, 0)), 62
-end, focus = function() return 6 end, focusR = 5, far = 0.35}
+  local cam = V3(7988.6, 3.0, 30.2):Lerp(V3(7988.4, 3.2, 31.2), S.ease(k))
+  common(S, t, cam, {hero = {V3(7988, 0, 37.0), 0}, heroAnim = true, tagShow = sm(13.2, 13.32, t), tagPop = sm(13.3, 13.42, t) * (1 - sm(13.42, 13.75, t)), glitch = 1.2, tagLift = 1.0})
+  if h then M.idle(h, t, 0.3); H.arm(h, 138, 12); S.hface(h, t < 13.3 and "determined" or "shocked"); M.lookAt(h, (H.tip(h) or V3(7988, 8, 37)) + V3(0, 1, 0), 1) end
+  if t > 13.24 and once(S, "spk") and h then H.burst(S, "Spark", (H.tip(h) or V3(7988, 8, 37)) + V3(0, 1.0, 0), 40) end
+  local g = S.act("Grandma"); if g then H.place(g, V3(7988.6, 0, 41.2), 0); S.face(g, "smile"); M.lookAt(g, V3(7988, 5, 37), 0.8) end
+  return look(cam, V3(7988.2, 5.6, 37.4)), 56
+end, focus = function() return 7.2 end, focusR = 4, far = 0.3}
 -- 8  14.29-16.06  "Not one in anything."  high wide: one red -1 alone in the middle of a whole arena of numbers
 L[8] = {t0 = 14.29, t1 = 16.06, light = "golden",
 init = function(S) H.prepAll(S) end,
@@ -150,15 +150,15 @@ end, focus = function() return 45 end, focusR = 30, far = 0.05}
 L[9] = {t0 = 16.06, t1 = 17.82, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8028.5, 4.6, -27.0):Lerp(V3(8029.4, 4.8, -27.6), S.ease(k))
+  local cam = V3(8042.4, 5.0, -31.6):Lerp(V3(8041.8, 4.8, -31.0), S.ease(k))
+  common(S, t, cam, {heroAnim = true, tagLift = 1.1})
   local h = S.act("Hero")
-  local pos = M.walk(h, t, 15.6, 16.8, V3(8037, 0, -18), V3(8037, 0, -26.8), {y = (h and (h:GetAttribute("Hip") or 3) or 3)})
-  common(S, t, cam, {heroAnim = true, tagLift = 1.3})
+  M.walk(h, t, 15.4, 17.0, V3(8033.5, 0, -13), V3(8036.4, 0, -24.4), {y = (h and (h:GetAttribute("Hip") or 3) or 3)})
   if h then H.arm(h, 35, 20); S.hface(h, "determined") end
   local hd = S.act("Herald")
-  if hd then H.place(hd, V3(8037, 0, -33.6), rad(0) + math.pi); M.idle(hd, t, 0.4); S.face(hd, sm(16.9, 17.1, t) > 0.5 and "shock" or "deadpan"); M.lookAt(hd, V3(8037, 4, -26), 1, sm(16.8, 17.0, t) * 0.4) end
-  return look(cam, V3(8037, 4.2, -29.5)), 50
-end, focus = function() return 7 end, focusR = 5, far = 0.3}
+  if hd then H.place(hd, V3(8038.6, 0, -27.6), rad(180) + rad(-15)); M.idle(hd, t, 0.4); S.face(hd, sm(16.9, 17.1, t) > 0.5 and "shock" or "deadpan"); M.lookAt(hd, V3(8036.4, 4, -24.4), 1) end
+  return look(cam, V3(8036.6, 3.6, -22)), 50
+end, focus = function() return 9 end, focusR = 6, far = 0.3}
 -- 10  17.82-19.41  "the whole arena laughed."  the fence crowd doubles over, swords waving
 L[10] = {t0 = 17.82, t1 = 19.41, light = "golden",
 init = function(S) H.prepAll(S) end,
@@ -197,14 +197,14 @@ end, focus = function() return 9 end, focusR = 5, far = 0.35}
 L[13] = {t0 = 23.44, t1 = 24.57, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(7996.6, 2.6, -1.6):Lerp(V3(7997.4, 2.8, -0.9), S.ease(k))
-  common(S, t, cam, {hero = {HP, W90}, tag = false})
+  local cam = V3(7997.6, 3.2, 4.8):Lerp(V3(7998.4, 3.3, 4.6), S.ease(k))
+  common(S, t, cam, {hero = {V3(7990, 0, 6), W90}, tag = false})
   local h = S.act("Hero"); if h then H.guard(h, 75) end
   local b = boyAt(S)
   if b then M.idle(b, t, 0.2); H.guard(b, 78 + 6 * sm(23.5, 23.9, t)); S.face(b, "smug")
-    H.swordTag(S, "BTag", b, cam, sm(23.47, 23.6, t), sm(23.58, 23.7, t) * (1 - sm(23.7, 24.0, t)), 1.3) end
+    H.tag(S, "BTag", b.Head.Position + V3(0, 2.2, 0), cam, sm(23.47, 23.6, t), sm(23.58, 23.7, t) * (1 - sm(23.7, 24.0, t))) end
   if t > 23.5 and once(S, "spk") and b then H.burst(S, "Spark", (H.tip(b) or V3(8001, 5, 4)) + V3(0, 1.2, 0), 30) end
-  return look(cam, V3(8001.8, 5.0, 4)), 50
+  return look(cam, V3(8001.8, 4.6, 4)), 52
 end, focus = function() return 4.5 end, focusR = 3, far = 0.45}
 -- 14  24.57-25.30  "He swung."  side, low: the overhead chop comes down
 L[14] = {t0 = 24.57, t1 = 25.30, light = "golden",
