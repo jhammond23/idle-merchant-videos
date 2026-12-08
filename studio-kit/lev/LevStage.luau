@@ -225,11 +225,11 @@ local function base(full, opts)
   if opts.slab then G.slab() end
 end
 -- 1 frame 0: coins in the air over the jetty
-S[1] = function() base(true, {clear = true}); G.hero(); G.kids(); G.prince(); G.crowd(); G.lev()
+S[1] = function() base(true); G.hero(); G.kids(); G.prince(); G.crowd()
   for i = 1, 7 do local c = G.coin("Coin" .. i); c.Size = V3(0.22, 1.7, 1.7); G.ring("Ring" .. i) end end
 -- 2 the sea gives you a creature: a turtle pops up for Nell
 S[2] = function() base(true); G.kids(); G.crowd(5); G.coin("Coin1"); G.ring("Ring1")
-  local t = G.creature("Turtle", ycf(14029, -7.5, -24, 180), "LittleTurtle"); t:ScaleTo(t:GetScale() * 2.2); t:PivotTo(ycf(14029, -7.5, -24, 180))
+  local t = G.creature("Turtle", ycf(14013.5, -7.5, -24, 180), "LittleTurtle"); t:ScaleTo(t:GetScale() * 2.2); t:PivotTo(ycf(14013.5, -7.5, -24, 180))
   G.tag("TagT", "1 IN 3", "grey", 4.2, 1.3) end
 -- 3 you throw one coin
 S[3] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5); G.coin("Coin1"); G.ring("Ring1") end

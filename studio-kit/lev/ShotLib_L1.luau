@@ -36,46 +36,40 @@ local function common(S, t)
   local p = S.act("Prince"); if p then M.idle(p, t, 1.9) end
 end
 -- 1  0.00-1.33  FRAME 0: a line of kids throws coins at once, crash push down onto them
-L[1] = {t0 = 0.00, t1 = 1.33, light = "golden", need = {"Hero", "Coin7", "Leviathan"}, settle = 4,
+L[1] = {t0 = 0.00, t1 = 1.33, light = "golden", need = {"Hero", "Coin7"}, settle = 4,
 init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t)
-  local lv = S.act("Leviathan")
-  if lv then
-    local sw = 1.2 * sin(t * 2.4)
-    H.K.pose(lv, {V3(13925, -70, -118), V3(13938, -34, -96), V3(13962 + sw, -27, -74), V3(13984, -25, -57), V3(13999 - sw, -23.5, -45), V3(14009, -21.5, -36 + 1.5 * t)},
-      {headDir = V3(0.28, 0.04, 1).Unit, dorsal = Vector3.yAxis, jaw = 0})
-  end
   local names = {"Hero", "TownKidBea", "Prince", "TownKidFinn", "TownKidPip", "TownKidNell", "Mira"}
   for i, n in ipairs(names) do
     local m = S.act(n); local ta = -0.25 + i * 0.07
     throw(m, t, ta)
     local hp = m and V3(m:GetPivot().X + 0.6, 3.2, -19.6) or V3()
-    local land = V3(hp.X + (i % 3 - 1) * 2.5, H.WFULL, -27 - (i % 4) * 2.2)
+    local land = V3(hp.X + (i % 3 - 1) * 1.5 + (14018 - hp.X) * 0.35, H.WFULL, -26 - (i % 4) * 1.4)
     local cp = H.coin(S, "Coin" .. i, t, ta + 0.3, 1.15, hp, land, 7)
     H.ring(S, "Ring" .. i, t, ta + 1.45, land + V3(0, 0.05, 0), 3)
   end
   local e = S.ease(k)
-  return look(V3(14018, 23, -57):Lerp(V3(14017, 12.5, -42), e), V3(14011, -8, -31):Lerp(V3(14014, -1.5, -22), e)), S.lerp(64, 54, e), 0.003
-end, focus = function() return 30 end, focusR = 20, far = 0.08}
+  return look(V3(14017, 9, -38):Lerp(V3(14018, 4.2, -30.5), e), V3(14018, 1.5, -19.5)), S.lerp(64, 56, e), 0.003
+end, focus = function() return 12 end, focusR = 8, far = 0.15}
 -- 2  1.33-3.31  "the sea gives you a creature": a little turtle pops up for Nell
-L[2] = {t0 = 1.33, t1 = 3.31, light = "golden", need = {"LittleTurtle", "TownKidNell"},
+L[2] = {t0 = 1.33, t1 = 3.31, light = "golden", need = {"LittleTurtle", "TownKidBea"},
 init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t)
-  local nell = S.act("TownKidNell")
-  H.ring(S, "Ring1", t, 1.55, V3(14029, H.WFULL + 0.05, -24.5), 4)
+  local nell = S.act("TownKidBea")
+  H.ring(S, "Ring1", t, 1.55, V3(14013.5, H.WFULL + 0.05, -24.5), 4)
   local tu = S.act("LittleTurtle")
   local up = H.sm(1.95, 2.35, t)
-  if tu then tu:PivotTo(CF(14029, -10 + 3.6 * up + 0.25 * sin(t * 3), -24.2) * CFrame.Angles(rad(-18) * up, rad(180), 0)) end
+  if tu then tu:PivotTo(CF(14013.5, -10 + 3.6 * up + 0.25 * sin(t * 3), -24.2) * CFrame.Angles(rad(-18) * up, rad(180), 0)) end
   local show = H.sm(2.4, 2.55, t)
-  H.tag(S, "TagT", V3(14029, -1.0 + 0.2 * sin(t * 2), -24.4), show, 1 - H.sm(2.55, 2.75, t))
+  H.tag(S, "TagT", V3(14013.5, -1.0 + 0.2 * sin(t * 2), -24.4), show, 1 - H.sm(2.55, 2.75, t))
   if nell then
     local ch = H.sm(2.45, 2.7, t)
     M.over(nell, {ls = {rad(150) * ch, 0, rad(-14)}, rs = {rad(150) * ch, 0, rad(14)}, neck = {rad(-22) * (1 - ch) + rad(8) * ch, 0, 0}})
     S.face(nell, ch > 0.4 and "laugh" or "open")
   end
-  return look(V3(14029.5, -3.0, -34):Lerp(V3(14029.3, -2.8, -32.8), S.ease(k)), V3(14029, -0.8, -22)), 50, 0.002
+  return look(V3(14012.5, -3.0, -34):Lerp(V3(14012.8, -2.8, -32.8), S.ease(k)), V3(14013.5, -0.8, -22)), 50, 0.002
 end, focus = function() return 9 end, focusR = 5, far = 0.3}
 -- 3  3.31-4.50  "You throw one coin." Pip throws, the coin flies over the camera
 L[3] = {t0 = 3.31, t1 = 4.50, light = "golden", need = {"TownKidPip", "Coin1"},
