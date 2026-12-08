@@ -172,7 +172,7 @@ function G.crowdTags(maxN)
   stage():SetAttribute("CTags", n)
 end
 -- ===== cast =====
-local HERO_P, OPP_P = V3(7997, 0, 4), V3(8003.6, 0, 4)
+local HERO_P, OPP_P = V3(7997, 0, 4), V3(8002.4, 0, 4)
 G.HERO_P, G.OPP_P = HERO_P, OPP_P
 local FENCE = {{"Baker", 7974}, {"Farmer", 7979}, {"Merchant", 7983.5}, {"Blacksmith", 7996}, {"Bard", 8001}, {"TownKidBea", 8005}, {"Mira", 8017}, {"Bandit", 8022}, {"TownKidNell", 8026.5}, {"OldSage", 8031}}
 local function fenceCrowd(sw)
@@ -190,7 +190,7 @@ local function knight(x, z) local k = castAt("KnightCrimson", "Knight", x or OPP
 local function champion(x, z, yaw)
   local c = castAt("KnightCaptain", "Champion", x or OPP_P.X + 1.2, z or OPP_P.Z, yaw or 90)
   c:ScaleTo(1.35); c:PivotTo(c:GetPivot()); hip(c)
-  G.sword(c, "gold", 1.35); G.stag("CTagGold", "1 IN 10,000,000", "rainbow", 7.2, 1.6)
+  G.sword(c, "gold", 1.35); G.stag("CTagGold", "1 IN 10,000,000", "rainbow", 5.4, 1.25)
   return c
 end
 local function goldRain(n) G.shards("Gold", n or 70, C(255, 205, 70), M.Foil, 0.8, 4) end
@@ -228,7 +228,7 @@ S[6] = function() arena({hx = 7988, hz = 37.2, hyaw = 0}) end
 S[7] = function() arena({hx = 7988, hz = 37.2, hyaw = 0}) end
 S[8] = function() arena({swords = true}); G.crowdTags(60) end
 S[9] = function() arena({hx = 8037, hz = -26.5, hyaw = 0}); herald(); G.ledger() end
-S[10] = function() arena({swords = true, hx = 8037, hz = -26.5, hyaw = 0}); herald(); G.ledger() end
+S[10] = function() arena({swords = false, hx = 8037, hz = -26.5, hyaw = 0}); herald(); G.ledger() end
 S[11] = function() arena({swords = true}) end
 for n = 12, 17 do S[n] = function() arena({swords = n == 17}); boy() end end
 S[18] = function() arena() end

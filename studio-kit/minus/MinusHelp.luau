@@ -9,7 +9,7 @@ local function lerp(a, b, x) return a + (b - a) * x end
 local function eout(x) x = clamp(x, 0, 1); return 1 - (1 - x) ^ 2.4 end
 local function hash(i, k) local v = sin(i * 12.9898 + k * 78.233) * 43758.5453; return v - math.floor(v) end
 H.sm, H.lerp, H.eout, H.hash, H.M = sm, lerp, eout, hash, M
-H.HERO_P, H.OPP_P = V3(7997, 0, 4), V3(8003.6, 0, 4)
+H.HERO_P, H.OPP_P = V3(7997, 0, 4), V3(8002.4, 0, 4)
 H.LOGE = V3(8000.4, 8.94, -57.1)
 H.GRAN = V3(7988, 0, 41.5)
 H.EAST = V3(8084, 0, 2)
