@@ -47,48 +47,46 @@ function K.build(parent, name, cf0)
   local H = K.H
   local function hp(off, size, col, mat, shape, nm, ex) local o = off - off.Position + off.Position * H; return mk(m, 0, o, size * H, col, mat, shape, nm, ex) end
   local function jp(off, size, col, mat, shape, nm, ex) local o = off - off.Position + off.Position * H; return mk(m, -1, o, size * H, col, mat, shape, nm, ex) end
-  hp(CF(0, 0.9, -2.2), V3(6.4, 6.4, 6.4), C.body, nil, Enum.PartType.Ball, "Skull")
-  hp(CF(0, 0.6, -4.0), V3(6.0, 4.6, 5.6), C.body, nil, nil, "Cranium")
-  hp(CF(0, 0.1, -8.6), V3(4.6, 2.8, 7.6), C.body, nil, nil, "Snout")
-  hp(CF(0, 1.75, -8.4) * CFrame.Angles(rad(-11), 0, 0), V3(4.3, 1.6, 8.0), C.plate, nil, nil, "SnoutTop")
-  hp(CF(0, 0.35, -12.3), V3(4.2, 4.2, 4.2), C.body, nil, Enum.PartType.Ball, "NoseTip")
+  local CYZ = CFrame.Angles(0, rad(90), 0)
+  hp(CF(0, 1.0, -3.0), V3(6.2, 6.2, 6.2), C.body, nil, Enum.PartType.Ball, "Skull")
+  hp(CF(0, 0.35, -8.4) * CYZ, V3(8.6, 4.2, 4.2), C.body, nil, Enum.PartType.Cylinder, "Snout")
+  hp(CF(0, 0.25, -12.4) * CYZ, V3(3.6, 3.3, 3.3), C.body, nil, Enum.PartType.Cylinder, "Snout2")
+  hp(CF(0, 0.25, -14.0), V3(3.3, 3.3, 3.3), C.body, nil, Enum.PartType.Ball, "NoseTip")
+  hp(CF(0, 2.15, -9.2) * CFrame.Angles(rad(-9), 0, 0), V3(2.0, 0.7, 9.0), C.plate, nil, nil, "NoseRidge")
   for s = -1, 1, 2 do
-    hp(CF(s * 1.2, 1.55, -13.4), V3(0.8, 0.8, 0.8), C.nose, nil, Enum.PartType.Ball, "Nostril")
-    hp(CF(s * 2.35, 3.25, -5.6) * CFrame.Angles(rad(-12), s * rad(-10), s * rad(-14)), V3(1.5, 1.2, 5.6), C.spike, nil, nil, "Brow")
-    hp(CF(s * 2.8, 2.3, -6.2), V3(1.75, 1.75, 1.75), C.eye, Enum.Material.Neon, Enum.PartType.Ball, "Eye", function(p) p.CastShadow = false
-      local l = Instance.new("PointLight"); l.Color = C.eye; l.Brightness = 1.6; l.Range = 10; l.Shadows = false; l.Parent = p end)
-    hp(CF(s * 3.62, 2.3, -6.2), V3(0.12, 1.3, 0.38), C.nose, nil, nil, "Pupil", function(p) p.CastShadow = false end)
-    -- horns: 4 pieces sweeping back and up
-    local pos = V3(s * 2.1, 3.4, -2.2); local dir = V3(s * 0.32, 0.62, 0.72).Unit
-    local L, R = {3.2, 2.8, 2.4, 2.0}, {1.1, 0.85, 0.62, 0.4}
+    hp(CF(s * 2.0, 0.1, -5.4), V3(4.2, 4.2, 4.2), C.body, nil, Enum.PartType.Ball, "Cheek")
+    hp(CF(s * 1.0, 1.6, -15.0), V3(0.7, 0.7, 0.7), C.nose, nil, Enum.PartType.Ball, "Nostril")
+    hp(CF(s * 2.05, 3.05, -6.4) * CFrame.Angles(rad(-6), s * rad(-12), s * rad(22)), V3(2.0, 0.95, 4.8), C.spike, nil, nil, "Brow")
+    hp(CF(s * 2.35, 2.25, -6.7), V3(1.45, 1.45, 1.45), C.eye, Enum.Material.Neon, Enum.PartType.Ball, "Eye", function(p) p.CastShadow = false
+      local l = Instance.new("PointLight"); l.Color = C.eye; l.Brightness = 1.4; l.Range = 9; l.Shadows = false; l.Parent = p end)
+    hp(CF(s * 3.02, 2.25, -6.75), V3(0.12, 1.1, 0.32), C.nose, nil, nil, "Pupil", function(p) p.CastShadow = false end)
+    local pos = V3(s * 2.0, 3.3, -2.6); local dir = V3(s * 0.38, 0.33, 0.86).Unit
+    local L, R = {3.4, 3.0, 2.6, 2.2}, {1.05, 0.82, 0.6, 0.38}
     for k = 1, 4 do
       local c = pos + dir * L[k] / 2
-      hp(CFrame.lookAt(c, c + dir) * CFrame.Angles(0, rad(90), 0), V3(L[k], 2 * R[k], 2 * R[k]), C.horn, nil, Enum.PartType.Cylinder, "Horn")
+      hp(CFrame.lookAt(c, c + dir) * CYZ, V3(L[k], 2 * R[k], 2 * R[k]), C.horn, nil, Enum.PartType.Cylinder, "Horn")
       pos = pos + dir * L[k] * 0.92
-      dir = (dir + V3(0, 0.18, 0.12)).Unit
+      dir = (dir + V3(0, 0.16, 0.05)).Unit
     end
-    hp(CFrame.new(pos), V3(0.8, 0.8, 0.8), C.horn, nil, Enum.PartType.Ball, "HornTip")
-    -- frill fan behind the cheek
+    hp(CFrame.new(pos), V3(0.76, 0.76, 0.76), C.horn, nil, Enum.PartType.Ball, "HornTip")
     for f = 0, 4 do
       local a = rad(-50 + f * 28)
-      hp(CF(s * 3.0, 0.8, -1.2) * CFrame.Angles(0, s * rad(-30), 0) * CFrame.Angles(a, 0, 0) * CF(0, 0, 2.2), V3(0.22, 0.9, 4.6), C.frill, nil, nil, "Frill", function(p) p.Transparency = 0.08 end)
+      hp(CF(s * 2.9, 0.6, -1.6) * CFrame.Angles(0, s * rad(-28), 0) * CFrame.Angles(a, 0, 0) * CF(0, 0, 2.3), V3(0.22, 0.9, 4.8), C.frill, nil, nil, "Frill", function(p) p.Transparency = 0.08 end)
     end
-    -- upper teeth
     for z = 0, 5 do
-      hp(CF(s * 1.95, -1.55, -6.2 - z * 1.15) * CFrame.Angles(0, rad(45), 0), V3(0.5, 1.1, 0.5), C.tooth, nil, nil, "Tooth", function(p) p.CastShadow = false end)
+      hp(CF(s * 1.55, -1.55, -6.6 - z * 1.15) * CFrame.Angles(0, rad(45), 0), V3(0.5, 1.1, 0.5), C.tooth, nil, nil, "Tooth", function(p) p.CastShadow = false end)
     end
-    hp(CF(s * 1.55, -1.6, -12.8) * CFrame.Angles(0, rad(45), 0), V3(0.65, 1.6, 0.65), C.tooth, nil, nil, "Fang", function(p) p.CastShadow = false end)
+    hp(CF(s * 1.15, -1.45, -13.4) * CFrame.Angles(0, rad(45), 0), V3(0.6, 1.7, 0.6), C.tooth, nil, nil, "Fang", function(p) p.CastShadow = false end)
   end
-  for k = 0, 2 do hp(CF(0, 4.0 - k * 0.2, -1.0 + k * 1.6) * CFrame.Angles(rad(-35), 0, 0), V3(0.5, 2.4 - k * 0.5, 1.5), C.spike, nil, nil, "Crest") end
-  hp(CF(0, -1.15, -8.4), V3(3.8, 0.4, 8.6), C.mouth, nil, nil, "MouthRoof")
-  -- jaw (seg -1), jaw-local origin = hinge
-  jp(CF(0, -0.85, -5.0), V3(4.1, 1.5, 9.6), C.body, nil, nil, "Jaw")
-  jp(CF(0, -0.55, -9.4), V3(3.4, 3.0, 3.4), C.body, nil, Enum.PartType.Ball, "Chin")
-  jp(CF(0, -1.62, -4.8), V3(3.2, 0.3, 8.2), C.belly, nil, nil, "JawBelly")
-  jp(CF(0, 0.02, -4.6), V3(2.6, 0.3, 6.2), C.mouth, nil, nil, "Tongue")
+  for k = 0, 3 do hp(CF(0, 4.0 - k * 0.35, -1.4 + k * 1.5) * CFrame.Angles(rad(-35), 0, 0), V3(0.5, 2.4 - k * 0.45, 1.4), C.spike, nil, nil, "Crest") end
+  hp(CF(0, -1.25, -8.8), V3(3.0, 0.4, 9.0), C.mouth, nil, nil, "MouthRoof")
+  jp(CF(0, -0.75, -5.6) * CYZ, V3(9.4, 2.6, 2.6), C.body, nil, Enum.PartType.Cylinder, "Jaw")
+  jp(CF(0, -0.75, -10.4), V3(2.6, 2.6, 2.6), C.body, nil, Enum.PartType.Ball, "Chin")
+  jp(CF(0, -1.55, -5.6), V3(2.2, 0.3, 8.6), C.belly, nil, nil, "JawBelly")
+  jp(CF(0, 0.2, -5.4), V3(1.8, 0.3, 7.0), C.mouth, nil, nil, "Tongue")
   for s = -1, 1, 2 do
-    for z = 0, 5 do jp(CF(s * 1.75, 0.3, -2.4 - z * 1.15) * CFrame.Angles(0, rad(45), 0), V3(0.5, 1.0, 0.5), C.tooth, nil, nil, "Tooth", function(p) p.CastShadow = false end) end
-    jp(CF(s * 1.2, -1.9, -9.0) * CFrame.Angles(rad(20), 0, s * rad(12)), V3(0.3, 2.2, 0.3), C.spike, nil, nil, "Barbel")
+    for z = 0, 5 do jp(CF(s * 1.1, 0.55, -3.2 - z * 1.15) * CFrame.Angles(0, rad(45), 0), V3(0.45, 0.95, 0.45), C.tooth, nil, nil, "Tooth", function(p) p.CastShadow = false end) end
+    jp(CF(s * 0.9, -1.8, -9.6) * CFrame.Angles(rad(20), 0, s * rad(12)), V3(0.3, 2.2, 0.3), C.spike, nil, nil, "Barbel")
   end
   m:SetAttribute("Lev", true)
   m.Parent = parent
@@ -159,7 +157,7 @@ function K.pose(m, ctrl, opts)
   hup = (hup - fwd * fwd:Dot(hup)).Unit
   local head = CFrame.fromMatrix(hpos, hup:Cross(-fwd), hup, -fwd)
   if opts.headTilt then head = head * opts.headTilt end
-  local jaw = head * CF(0, -1.0 * K.H, -2.6 * K.H) * CFrame.Angles(rad(38 * (opts.jaw or 0)), 0, 0)
+  local jaw = head * CF(0, -0.6 * K.H, -2.8 * K.H) * CFrame.Angles(rad(38 * (opts.jaw or 0)), 0, 0)
   local cfs = c.cfs
   for k, p in ipairs(c.parts) do
     local sg = c.seg[k]
