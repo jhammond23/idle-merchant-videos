@@ -20,11 +20,11 @@ local function common(S, t)
 end
 local function heroIdle(S, t) local h = S.act("Hero"); if h then M.idle(h, t, 0.3) end; return h end
 -- serpent on the seabed beside the jetty, head up at deck height
-local function serpentSeabed(S, t, bow, hide)
+local function serpentSeabed(S, t, bow, hide, dn, dh, lean)
   local s = S.act("Serpent"); if not s then return end
-  s:PivotTo(CF(14030.2, (s:GetAttribute("SeabedY") or -13), -29.4) * CFrame.Angles(0, rad(180), 0))
-  S.cj(s, "Neck", CFrame.Angles(rad(28) * (bow or 0) + rad(14) * (hide or 0) + rad(2) * sin(t * 2), 0, 0))
-  S.cj(s, "Head", CFrame.Angles(rad(30) * (bow or 0) + rad(10) * (hide or 0), 0, 0))
+  s:PivotTo(CF(14030.2, (s:GetAttribute("SeabedY") or -13), -29.4) * CFrame.Angles(0, rad(180), 0) * CFrame.Angles(-rad(lean or 0) * (bow or 0), 0, 0))
+  S.cj(s, "Neck", CFrame.Angles(rad(28) * (dn or 1) * (bow or 0) + rad(14) * (hide or 0) + rad(2) * sin(t * 2), 0, 0))
+  S.cj(s, "Head", CFrame.Angles(rad(30) * (dh or 1) * (bow or 0) + rad(10) * (hide or 0), 0, 0))
   return s
 end
 -- 20  31.51-33.50  "In front of the whole town, the Leviathan..." wide from the quay crowd
@@ -66,10 +66,11 @@ L[24] = {t0 = 38.13, t1 = 39.56, light = "golden", need = {"Serpent", "Prince"},
 init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t); heroIdle(S, t)
-  serpentSeabed(S, t, H.sm(38.25, 38.9, t))
-  local p = S.act("Prince"); if p then S.face(p, "shock"); M.lookAt(p, V3(14031, 0, -22), 0.8) end
-  return look(V3(14041, 7, -12.5):Lerp(V3(14040.5, 6.6, -13.2), S.ease(k)), V3(14028, 0, -22)), 60, 0.0015
-end, focus = function() return 16 end, focusR = 9, far = 0.12}
+  serpentSeabed(S, t, H.sm(38.2, 39.0, t), nil, 2.1, 1.2, 12)
+  local p = S.act("Prince"); if p then S.face(p, "shock"); M.lookAt(p, V3(14031, 8, -26), 0.8) end
+  local e = S.ease(k)
+  return look(V3(14050, 16, -20.5):Lerp(V3(14049, 15, -21.5), e), V3(14029, 9, -27):Lerp(V3(14029, 6, -26), e)), 60, 0.0015
+end, focus = function() return 22 end, focusR = 12, far = 0.08}
 -- 25  39.56-42.59  the duke's son: "My father will buy that monster!"
 L[25] = {t0 = 39.56, t1 = 42.59, light = "golden", need = {"Prince", "Leviathan"},
 init = function(S) prepAll(S) end,
@@ -183,9 +184,10 @@ update = function(t, k, S)
   local h = ride(S, t, head)
   if h then S.hface(h, "grin2") end
   local hp = h and h:GetPivot().Position or head.Position
-  local from = hp + V3(16, -9 + 5 * S.ease(k), 15)
-  return look(from, hp + V3(0, 0.5, 0)), 62, 0.0025
-end, focus = function() return 26 end, focusR = 14, far = 0.08}
+  local e = S.ease(k)
+  local from = hp + V3(-13 - 1.2 * e, 6 - 2 * e, 7 + 1 * e)
+  return look(from, hp + V3(0, 0.5, 0)), 56, 0.0025
+end, focus = function() return 16 end, focusR = 8, far = 0.08}
 -- 32  53.64-55.49  "The sea rushed back in under us." aerial looking up the bay
 L[32] = {t0 = 53.64, t1 = 55.49, light = "golden", need = {"Leviathan", "WaterSlab", "WaveFront"},
 init = function(S) prepAll(S) end,
@@ -200,8 +202,11 @@ update = function(t, k, S)
   local head = common(S, t); local h = ride(S, t, head)
   if h then M.lookAt(h, V3(14002, -6, 22), 0.9) end
   local hc = h and h:GetPivot() or head
-  local from = hc.Position + hc.LookVector * 0.8 + V3(0, 5.2, 0)
-  return look(from, V3(14004, -6, 18):Lerp(V3(14004, -6, 24), S.ease(k))), 62, 0.002
+  local fw = V3(hc.LookVector.X, 0, hc.LookVector.Z).Unit
+  local rt = V3(hc.RightVector.X, 0, hc.RightVector.Z).Unit
+  local e = S.ease(k)
+  local from = hc.Position + fw * 1.0 + rt * (5.5 + 0.9 * e) + V3(0, 5.5 + 0.9 * e, 0)
+  return look(from, V3(14001, 2, 18)), 64, 0.002
 end, focus = function() return 110 end, focusR = 60, far = 0.02}
 -- 34  57.61-60.62  the captain: "The king will hear about this!"
 L[34] = {t0 = 57.61, t1 = 60.62, light = "golden", need = {"Captain"},
@@ -215,8 +220,9 @@ update = function(t, k, S)
     local sh = sin(t * 18) * H.sm(58.9, 59.1, t)
     M.over(c, {rs = {rad(150 + 12 * sh), 0, rad(8)}, re = {rad(30), 0, 0}})
   end
-  return look(V3(14014.2, 0.9, -13.2):Lerp(V3(14014.6, 0.7, -13.6), S.ease(k)), V3(14018.6, 4.3, -16.1)), 50, 0.0015
-end, focus = function() return 5.5 end, focusR = 3, far = 0.4}
+  local e = S.ease(k)
+  return look(V3(14024.6, 0.8, -16.2):Lerp(V3(14023.6, 1.3, -16.9), e), V3(14009, 16, -22):Lerp(V3(14006, 22, -24), e)), 66, 0.0015
+end, focus = function() return 12 end, focusR = 30, far = 0.05}
 -- 35  60.62-63.05  me: "Good. Let's go tell him." on the crown, pointing north
 L[35] = {t0 = 60.62, t1 = 63.05, light = "golden", need = {"Leviathan", "Hero"},
 init = function(S) prepAll(S) end,
