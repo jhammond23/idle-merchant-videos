@@ -25,7 +25,7 @@ local function handPos(m) local h = m and m:FindFirstChild("RightHand"); return 
 local GRP = RaycastParams.new(); GRP.FilterType = Enum.RaycastFilterType.Exclude
 local function groundAt(S, x, z)
   GRP.FilterDescendantsInstances = {S.stage}
-  local r = workspace:Raycast(V3(x, 60, z), V3(0, -120, 0), GRP)
+  local r = workspace:Raycast(V3(x, 16, z), V3(0, -60, 0), GRP)
   return r and r.Position.Y or -1
 end
 local function common(S, t)
@@ -166,7 +166,7 @@ update = function(t, k, S)
   local c = S.act("Coin1"); if c then c.Size = V3(0.2, 1.5, 1.5) end
   H.coin(S, "Coin1", t, 13.64, 0.78, V3(14010.6, 3.4, -18.2), V3(14004, H.WFULL, -31), 5.5)
   H.ring(S, "Ring1", t, 14.42, V3(14004, H.WFULL + 0.05, -31), 9)
-  return look(V3(14004.5, 3.6, -11.5):Lerp(V3(14005, 3.2, -12.5), S.ease(k)), V3(14007, 0, -27)), 58, 0.002
+  return look(V3(14012.8, 4.2, -10.8):Lerp(V3(14012.4, 3.9, -11.6), S.ease(k)), V3(14007, 0.5, -27)), 58, 0.002
 end, focus = function() return 9.5 end, focusR = 5, far = 0.3}
 -- 10  14.48-16.57  "...and the whole sea drained out of the harbor." high wide
 L[10] = {t0 = 14.48, t1 = 16.57, light = "golden", need = {"WaterSlab", "Hero"},
@@ -244,7 +244,7 @@ update = function(t, k, S)
   common(S, t)
   lev(S, t)
   local e = S.ease(k)
-  return look(V3(13952, 32, -52):Lerp(V3(13946, 31, -62), e), V3(13880, 12, -205)), 42, 0.002
+  return look(V3(13990, 56, -38):Lerp(V3(13984, 54, -48), e), V3(13880, 14, -205)), 40, 0.002
 end, focus = function() return 90 end, focusR = 60, far = 0.04}
 -- soldiers: two rows running west along the jetty, front stops near the hero
 local function soldiers(S, t)
