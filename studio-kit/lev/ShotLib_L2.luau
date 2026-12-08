@@ -251,6 +251,7 @@ update = function(t, k, S)
   local w = S.act("Wake"); if w then w.CFrame = CF(head.Position.X, -6.4, head.Position.Z) end
   local hp = head.Position
   local side = head.RightVector; side = V3(side.X, 0, side.Z).Unit
-  return look(hp + side * 30 + V3(0, 3, 0) + head.LookVector * 6, hp + V3(0, 2, 0)), 56, 0.004
+  local fw = V3(head.LookVector.X, 0, head.LookVector.Z).Unit
+  return look(hp + side * 40 + V3(0, 9, 0) + fw * (16 - 4 * k), hp + V3(0, 5.5, 0) + fw * 3), 50, 0.004
 end, focus = function() return 30 end, focusR = 16, far = 0.06}
 return L
