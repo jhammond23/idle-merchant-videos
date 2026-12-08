@@ -184,7 +184,7 @@ function H.tag(S, name, pos, show, pop)
     local base = p:GetAttribute("W") or 6
     local hgt = p:GetAttribute("Hh") or 1.6
     local s = show * (1 + 0.35 * (pop or 0))
-    bb.Size = UDim2.fromScale(base * s, hgt * s)
+    bb.Size = UDim2.fromScale(hgt * s, base * s)
   end
 end
 -- ===== kids, crowd, fish, coins =====

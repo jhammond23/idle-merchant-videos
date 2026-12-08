@@ -95,8 +95,10 @@ function G.tag(name, text, style, w, h, pos)
   local p = G.part(name, V3(0.2, 0.2, 0.2), CF(pos or V3(0, -200, 0)), C(0, 0, 0)); p.Transparency = 1
   p:SetAttribute("W", w or 6); p:SetAttribute("Hh", h or 1.6)
   local st = TAGSTYLE[style] or TAGSTYLE.grey
-  local bb = Instance.new("BillboardGui"); bb.Size = UDim2.fromScale(w or 6, h or 1.6); bb.LightInfluence = 0; bb.AlwaysOnTop = false; bb.MaxDistance = 2000; bb.Enabled = false
-  local fr = Instance.new("Frame"); fr.Size = UDim2.fromScale(1, 1); fr.BackgroundColor3 = C(255, 255, 255); fr.BorderSizePixel = 0; fr.Parent = bb
+  local W0, H0 = w or 6, h or 1.6
+  local bb = Instance.new("BillboardGui"); bb.Size = UDim2.fromScale(H0, W0); bb.LightInfluence = 0; bb.AlwaysOnTop = false; bb.MaxDistance = 2000; bb.Enabled = false
+  local fr = Instance.new("Frame"); fr.AnchorPoint = Vector2.new(0.5, 0.5); fr.Position = UDim2.fromScale(0.5, 0.5); fr.Size = UDim2.fromScale(W0 / H0, H0 / W0); fr.Rotation = 90
+  fr.BackgroundColor3 = C(255, 255, 255); fr.BorderSizePixel = 0; fr.Parent = bb
   local cr = Instance.new("UICorner"); cr.CornerRadius = UDim.new(0.28, 0); cr.Parent = fr
   local us = Instance.new("UIStroke"); us.Thickness = 3; us.Color = st.st; us.ApplyStrokeMode = Enum.ApplyStrokeMode.Border; us.Parent = fr
   local gr = Instance.new("UIGradient"); gr.Rotation = 90
@@ -218,12 +220,13 @@ end
 local function base(full, opts)
   G.water(full)
   opts = opts or {}
+  workspace.Terrain.WaterTransparency = opts.clear and 0.82 or 0.34
   if not full then G.seabed() end
   if opts.slab then G.slab() end
 end
 -- 1 frame 0: coins in the air over the jetty
-S[1] = function() base(true); G.hero(); G.kids(); G.prince(); G.crowd()
-  for i = 1, 7 do G.coin("Coin" .. i); G.ring("Ring" .. i) end end
+S[1] = function() base(true, {clear = true}); G.hero(); G.kids(); G.prince(); G.crowd(); G.lev()
+  for i = 1, 7 do local c = G.coin("Coin" .. i); c.Size = V3(0.22, 1.7, 1.7); G.ring("Ring" .. i) end end
 -- 2 the sea gives you a creature: a turtle pops up for Nell
 S[2] = function() base(true); G.kids(); G.crowd(5); G.coin("Coin1"); G.ring("Ring1")
   local t = G.creature("Turtle", ycf(14029, -7.5, -24, 180), "LittleTurtle"); t:ScaleTo(t:GetScale() * 2.2); t:PivotTo(ycf(14029, -7.5, -24, 180))
