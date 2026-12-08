@@ -215,7 +215,7 @@ init = function(S) prepAll(S) end,
 update = function(t, k, S)
   throne(S, t, {tags = 0})
   local kg = king(S, t, "smug")
-  if kg then M.talk(kg, t, "King", 1.15); M.gesture(kg, t, "point", 76.3, {holdAt = 0.55}) end
+  if kg then M.talk(kg, t, "King", 1.15); M.lookAt(kg, kingHead(kg) + V3(0, 1.5 + 0.6 * sin(t * 1.4), 12), 0.5) end
   local kh = kingHead(kg)
   local e = S.ease(k)
   return look(kh + V3(-4.4, -1.3, 9.4):Lerp(V3(-3.5, -1.1, 8.0), e), kh + V3(0, 0.1, 0)), 40, 0.0012
@@ -276,7 +276,7 @@ update = function(t, k, S)
   local hp = heroHeadPos(h)
   local gl = H.sm(83.3, 83.4, t) * (1 - H.sm(83.5, 83.8, t))
   local e = S.ease(k)
-  return look(V3(6007, 9, 8):Lerp(V3(6005.5, 12, 14), e), hp + V3(0, 2.4, 0)), S.lerp(58, 50, e), 0.0015 + 0.008 * gl
+  return look(hp + V3(-8, 3.5, -19):Lerp(V3(-6, 3.8, -15), e), hp + V3(0, 2.6, 0)), S.lerp(56, 50, e), 0.0015 + 0.008 * gl
 end, focus = function() return 30 end, focusR = 20, far = 0.05}
 -- 46  85.11-86.83  "One of one." gold tag, a ring of light bursts out, low and wide
 L[46] = {t0 = 85.11, t1 = 86.83, light = "golden", need = {"Hero", "TagO", "HeroRing"},
@@ -292,7 +292,8 @@ update = function(t, k, S)
   H.ring(S, "HeroRing", t, 85.15, fp, 26)
   local imp = H.sm(85.11, 85.16, t) * (1 - H.sm(85.2, 85.7, t))
   local e = S.ease(k)
-  return look(V3(5993, 1.6, 6):Lerp(V3(5994, 2.2, 10.5), e), heroHeadPos(h) + V3(0, 1.4, 0)), 64, 0.002 + 0.01 * imp
+  local hp = heroHeadPos(h)
+  return look(hp + V3(16, -4, -14):Lerp(V3(13, -3, -11), e), hp + V3(0, 2.2, 0)), 62, 0.002 + 0.01 * imp
 end, focus = function() return 26 end, focusR = 26, far = 0.04}
 -- 47  86.83-89.45  "Every creature in his cages bowed. To me." the east cages, one after another
 L[47] = {t0 = 86.83, t1 = 89.45, light = "golden", need = {"C_WarBear", "C_Griffin"},
@@ -328,18 +329,18 @@ update = function(t, k, S)
     local stomp = H.sm(91.24, 91.32, t) * (1 - H.sm(91.5, 91.85, t))
     M.over(kg, {rh = {rad(48) * lift, 0, 0}, rk = {rad(-62) * lift, 0, 0}, waist = {rad(-6) * stomp, 0, 0}, root = CF(0, -0.25 * stomp, 0)})
   end
-  if t >= 91.3 and not S._st then S._st = true; S.emit("StampDust", 70) end
+  if t >= 91.3 and not S._st then S._st = true; S.emit("StampDust", 22) end
   H.ring(S, "StampRing", t, 91.3, V3(6000, 2.75, -28), 14)
   local imp = H.sm(91.28, 91.32, t) * (1 - H.sm(91.36, 91.85, t))
   local e = S.ease(k)
-  return look(V3(6011, 3.4, -18.5):Lerp(V3(6010.2, 3.1, -20), e), V3(6000, 4.4, -28.5)), 56, 0.0015 + 0.02 * imp
+  return look(V3(6008, 3.2, -17):Lerp(V3(6007.5, 3.0, -18.5), e), V3(6000, 4.4, -28.5)), 56, 0.0015 + 0.02 * imp
 end, focus = function() return 14 end, focusR = 8, far = 0.1}
 
 -- ======================= 50-54: the black rock =======================
 local function turtle(S, t)
   local tt = S.act("BigTurtle"); if not tt then return end
   local base = tt:GetAttribute("Base"); if not base then return end
-  local r = 30 * eout((t - 94.84) / 1.7) + 0.8 * sin(t * 1.2) * H.sm(95.5, 96.7, t)
+  local r = 14 * eout((t - 94.84) / 1.7) + 0.8 * sin(t * 1.2) * H.sm(95.5, 96.7, t)
   local tilt = rad(3) * H.sm(94.84, 95.6, t) * (1 - H.sm(95.8, 96.8, t))
   local cf = base * CFrame.Angles(tilt, 0, 0) + V3(0, r, 0)
   tt:PivotTo(cf)
@@ -370,7 +371,7 @@ local function extLev(S, t, hy, jaw)
   local m = S.act("Leviathan"); if not m then return end
   local sw = 1.2 * sin(t * 1.1)
   local c = extCtrl(hy, sw)
-  local tgt = THEAD + V3(0, 30 + 10, 0)
+  local tgt = THEAD + V3(0, 14 + 10, 0)
   local hd = (tgt - c[6]).Unit
   local head = K.pose(m, c, {headDir = hd, dorsal = V3(0.3, 1, 0.3).Unit, jaw = jaw or 0.05})
   S._levHead = head
@@ -415,7 +416,7 @@ update = function(t, k, S)
   local head = extLev(S, t, hy)
   local hp = head and head.Position or V3(13967, hy, -118)
   local e = S.ease(k)
-  return look(V3(14002, -1.5, -92):Lerp(V3(14000, -0.5, -96), e), hp:Lerp(THEAD + V3(0, 40, 0), 0.35)), 60, 0.002
+  return look(V3(14002, 4, -92):Lerp(V3(14000, 4.5, -96), e), hp:Lerp(THEAD + V3(0, 24, 0), 0.35)), 60, 0.002
 end, focus = function() return 60 end, focusR = 50, far = 0.03}
 -- 54  100.97-102.10  "It showed its teeth." close on the jaw opening, push in
 L[54] = {t0 = 100.97, t1 = 102.10, light = "golden", need = {"Leviathan", "RoarSpray2"},
@@ -430,8 +431,8 @@ update = function(t, k, S)
   end
   local hc = head or CF(13967, 56, -118)
   local e = S.ease(k)
-  local from = hc.Position + hc.LookVector * S.lerp(46, 36, e) + hc.RightVector * S.lerp(16, 13, e) + V3(0, S.lerp(4, 2, e), 0)
+  local from = hc.Position + hc.LookVector * S.lerp(40, 30, e) + hc.RightVector * S.lerp(12, 9, e) + V3(0, S.lerp(-6, -8, e), 0)
   local imp = H.sm(101.3, 101.4, t)
-  return look(from, hc.Position + hc.LookVector * 6 + V3(0, -2, 0)), 50, 0.002 + 0.004 * imp
+  return look(from, hc.Position + hc.LookVector * 7 + V3(0, -4.5, 0)), 52, 0.002 + 0.004 * imp
 end, focus = function() return 24 end, focusR = 12, far = 0.08}
 return L

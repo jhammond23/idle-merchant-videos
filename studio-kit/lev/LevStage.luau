@@ -372,7 +372,7 @@ local function throneAll()
   G.ring("HeroRing")
   local gl = G.part("HeroGlow", V3(0.2, 0.2, 0.2), CF(0, -200, 0), C(0, 0, 0)); gl.Transparency = 1
   local l = Instance.new("PointLight"); l.Color = C(255, 205, 90); l.Range = 40; l.Brightness = 0; l.Shadows = false; l.Parent = gl
-  G.emitter("StampDust", CF(6000, 2.8, -27.5), {rate = 0, col = C(210, 196, 170), s0 = 2, s1 = 6, a0 = 0.3, l0 = 0.6, l1 = 1.3, v0 = 10, v1 = 18, spread = 90, dir = Enum.NormalId.Top, acc = V3(0, -6, 0)})
+  G.emitter("StampDust", CF(6000, 2.8, -27.5), {rate = 0, col = C(140, 120, 100), s0 = 1.5, s1 = 4, a0 = 0.5, l0 = 0.6, l1 = 1.3, v0 = 10, v1 = 18, spread = 90, dir = Enum.NormalId.Top, acc = V3(0, -6, 0)})
   G.ring("StampRing")
 end
 for n = 39, 49 do S[n] = throneAll end
