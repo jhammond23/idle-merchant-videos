@@ -163,6 +163,9 @@ local function rider(S, t, head)
 end
 local function throne(S, t, opts)
   opts = opts or {}
+  local LG = game.Lighting
+  LG.ExposureCompensation = -0.55
+  local bl = LG:FindFirstChildOfClass("BloomEffect"); if bl then bl.Intensity = 0.3 end
   doors(t)
   local head = thrLev(S, t, opts.lev)
   local h = rider(S, t, head)
@@ -202,8 +205,8 @@ update = function(t, k, S)
   local kg = king(S, t, "smug")
   local kh = kingHead(kg)
   local e = S.ease(k)
-  return look(kh + V3(4.6, -0.6, 8.5):Lerp(V3(3.6, -0.4, 6.6), e), kh + V3(0, -0.3, 0)), 44, 0.0012
-end, focus = function() return 8 end, focusR = 4, far = 0.25}
+  return look(V3(6006.5, 2.4, -13):Lerp(V3(6005, 2.8, -16), e), V3(6000, 6.2, -29)), 50, 0.0012
+end, focus = function() return 15 end, focusR = 6, far = 0.15}
 -- 42  75.17-78.87  the king: "A Leviathan only bows to something rarer than it is."
 L[42] = {t0 = 75.17, t1 = 78.87, light = "golden", need = {"King"},
 init = function(S) prepAll(S) end,
@@ -213,8 +216,8 @@ update = function(t, k, S)
   if kg then M.talk(kg, t, "King", 1.15); M.gesture(kg, t, "point", 76.3, {holdAt = 0.55}) end
   local kh = kingHead(kg)
   local e = S.ease(k)
-  return look(kh + V3(-3.1, -1.4, 6.4):Lerp(V3(-2.3, -1.1, 5.4), e), kh + V3(0, 0.1, 0)), 42, 0.0012
-end, focus = function() return 6.5 end, focusR = 3, far = 0.3}
+  return look(kh + V3(-4.4, -1.3, 9.4):Lerp(V3(-3.5, -1.1, 8.0), e), kh + V3(0, 0.1, 0)), 40, 0.0012
+end, focus = function() return 9 end, focusR = 3, far = 0.3}
 -- 43  78.87-80.68  "So, boy. What are you?" over the king's shoulder, up at me on the Leviathan
 L[43] = {t0 = 78.87, t1 = 80.68, light = "golden", need = {"King", "Hero"},
 init = function(S) prepAll(S) end,
