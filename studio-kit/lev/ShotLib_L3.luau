@@ -75,7 +75,7 @@ update = function(t, k, S)
   if t >= 67.3 and not S._dust then S._dust = true; S.emit("GateDust", 90) end
   local imp = H.sm(67.28, 67.32, t) * (1 - H.sm(67.36, 67.9, t)) + 0.5 * H.sm(67.03, 67.06, t) * (1 - H.sm(67.08, 67.3, t))
   local e = S.ease(k)
-  return look(V3(7012, 16, 46):Lerp(V3(7009, 13, 36), e), V3(7000, 14, -22):Lerp(V3(7000, 13, -30), e)), 56, 0.002 + 0.012 * imp
+  return look(V3(7021, 18, 48):Lerp(V3(7017, 15, 38), e), V3(7000, 14, -22):Lerp(V3(7000, 13, -30), e)), 56, 0.002 + 0.012 * imp
 end, focus = function() return 60 end, focusR = 40, far = 0.03}
 
 -- ======================= throne room =======================
@@ -172,6 +172,8 @@ local function throne(S, t, opts)
   cages(S, t, opts.bowAt)
   cageTags(S, t, opts.tags)
   debris(S, "Plank", 12, t, DOOR_T, V3(0, 5, -24), 18, true)
+  local gfill = S.act("HeroGlow")
+  if gfill and h then gfill.CFrame = CF(heroHeadPos(h) + V3(0, 2, -6)); local l = gfill:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 1.6 end end
   if t >= DOOR_T and not S._dd then S._dd = true; S.emit("DoorDust", 80) end
   for _, n in ipairs({"TagQ", "TagM", "TagB", "TagO"}) do if not (opts.keepTags and opts.keepTags[n]) then H.tag(S, n, V3(0, -200, 0), 0, 0) end end
   return head, h
@@ -195,7 +197,7 @@ update = function(t, k, S)
   throne(S, t, {tags = 0})
   king(S, t, "smug")
   local e = S.ease(k)
-  return look(V3(6001.5, 4.8, -25):Lerp(V3(6001, 5.2, -15), e), V3(5989, 5.2, -6):Lerp(V3(5989, 5.6, 4), e)), 56, 0.0015
+  return look(V3(6003.5, 5.2, -27):Lerp(V3(6003, 5.6, -17), e), V3(5989, 8, -6):Lerp(V3(5989, 8.4, 4), e)), 56, 0.0015
 end, focus = function() return 16 end, focusR = 12, far = 0.06}
 -- 41  73.05-75.17  "The king wasn't scared. He was smiling."
 L[41] = {t0 = 73.05, t1 = 75.17, light = "golden", need = {"King"},
@@ -228,7 +230,7 @@ update = function(t, k, S)
   if h then S.hface(h, "grin0") end
   local kh = kingHead(kg)
   local e = S.ease(k)
-  return look(kh + V3(2.6, -0.9, -4.6):Lerp(V3(2.2, -1.2, -4.0), e), heroHeadPos(h):Lerp(kh, 0.12)), 44, 0.0012
+  return look(kh + V3(4.4, -0.4, -1.4):Lerp(V3(4.0, -0.5, -1.7), e), heroHeadPos(h):Lerp(kh, 0.16)), 40, 0.0012
 end, focus = function() return 30 end, focusR = 30, far = 0.04}
 -- hero tag sequence over my head
 local function heroTags(S, t, h, cam)
@@ -247,8 +249,8 @@ local function heroTags(S, t, h, cam)
 end
 local function glow(S, t, h, amt)
   local g = S.act("HeroGlow"); if not g then return end
-  g.CFrame = CF(heroHeadPos(h) + V3(0, 1, -3))
-  local l = g:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 6 * amt end
+  g.CFrame = CF(heroHeadPos(h) + V3(0, 1.5, -4))
+  local l = g:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 1.6 + 6 * amt end
 end
 -- 44  80.68-82.27  "A number lit up over my head."
 L[44] = {t0 = 80.68, t1 = 82.27, light = "golden", need = {"Hero", "TagQ"},
@@ -260,7 +262,7 @@ update = function(t, k, S)
   heroTags(S, t, h)
   local hp = heroHeadPos(h)
   local e = S.ease(k)
-  return look(hp + V3(3.2, -1.6, -9.5):Lerp(V3(2.6, -1.2, -8.2), e), hp + V3(0, 1.9, 0)), 52, 0.0015
+  return look(hp + V3(4.6, -2.6, -15):Lerp(V3(3.7, -2.1, -13), e), hp + V3(0, 2.4, 0)), 52, 0.0015
 end, focus = function() return 9 end, focusR = 5, far = 0.15}
 -- 45  82.27-85.11  "Not one in a million. Not one in a billion."
 L[45] = {t0 = 82.27, t1 = 85.11, light = "golden", need = {"Hero", "TagM"},
