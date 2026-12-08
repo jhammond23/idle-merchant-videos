@@ -92,7 +92,7 @@ update = function(t, k, S)
   crowd(S, t); kids(S, t)
   heroFace(S, "grin1")
   local e = S.ease(k)
-  return look(V3(5007, 3.6, -2.4):Lerp(V3(5005, 3.4, -2.6), e), V3(5045, 5.5, -5)), 56, 0.004
+  return look(V3(5004, 7, 6):Lerp(V3(5004.5, 6.6, 4), e), V3(5040, 5, -5)), 56, 0.004
 end, focus = function() return 30 end, focusR = 20, far = 0.08}
 -- 20  33.71-35.70  "The dragon lowered its chin to the street." side: the head comes down, soldiers stop dead
 L[20] = {t0 = 33.71, t1 = 35.70, light = "day", need = {"IceDragon", "Soldier10"}, settle = 4,
@@ -245,7 +245,7 @@ update = function(t, k, S)
   kids(S, t, "cheer"); crowd(S, t)
   local h = S.act("Hero"); if h then local y = h:GetPivot().Y; h:PivotTo(CF(5000, y, -12) * CFrame.Angles(0, 0, 0)); S.hface(h, "grin2"); M.lookAt(h, V3(5000, 14, -56), 1) end
   local e = S.ease(k)
-  return look(V3(4974, 9, -28):Lerp(V3(4975, 9.5, -30), e), V3(5000, 13, -52)), 60, 0.002
+  return look(V3(4986, 10, -10):Lerp(V3(4987, 10.5, -12), e), V3(5002, 12, -55)), 60, 0.002
 end, focus = function() return 40 end, focusR = 30, far = 0.05}
 -- hero climbing onto the head: snout, then the crown
 local function climb(S, t, head)
@@ -285,8 +285,8 @@ update = function(t, k, S)
   if h and head then local cf = H.heroOn(S, h, head, rad(-20)); hp = cf.Position; M.idle(h, t, 0.3)
     M.over(h, {ls = {rad(150), 0, rad(-20)}, rs = {rad(40), 0, rad(30)}}); S.hface(h, "grin2") end
   local e = S.ease(k)
-  local cam = hp + V3(14, 1 + 2 * e, 16)
-  return look(cam, hp + V3(-4, 0, -6)), 58, 0.003
+  local cam = hp + V3(7, 2 + 1 * e, 9)
+  return look(cam, hp + V3(0, 1, 0)), 54, 0.003
 end, focus = function() return 24 end, focusR = 14, far = 0.1}
 -- 32  56.30-58.33  "The whole town looked like a snow globe." over his shoulder, straight down at the market
 L[32] = {t0 = 56.30, t1 = 58.33, light = "day", need = {"IceDragon", "Hero", "Globe"},

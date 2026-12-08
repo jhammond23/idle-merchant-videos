@@ -342,7 +342,7 @@ update = function(t, k, S)
   local from = V3(7000, 62, -38)
   local tr = S.act("MoonTrail"); if tr and t > 93.3 then tr.CFrame = CF(mp + (from - mp).Unit * 120 + V3(0, -150, 0)); if once(S, "mt") then S.rate("MoonTrail", 30) end end
   local e = S.ease(k)
-  return look(from, mp), lerp(10.5, 8.2, e), 0.0008 + 0.002 * sm(93.2, 93.3, t)
+  return look(from, mp), lerp(26, 21, e), 0.0008 + 0.002 * sm(93.2, 93.3, t)
 end, focus = function() return 1500 end, focusR = 900, far = 0}
 -- 50  95.03-96.91  "And it started rolling down the sky." guards on the walls watch it roll toward them
 L[50] = {t0 = 95.03, t1 = 96.91, light = "sunset", need = {"Moon", "WallGuard8"},
@@ -353,7 +353,7 @@ update = function(t, k, S)
   for i = 1, 8 do local g = S.act("WallGuard" .. i); if g then M.lookAt(g, mp, 1, 0.5); S.face(g, "shock"); local a = sm(95.3 + i * 0.05, 95.6 + i * 0.05, t); M.over(g, {waist = {rad(10) * a, 0, 0}}) end end
   local tr = S.act("MoonTrail"); if tr then tr.CFrame = CF(mp + V3(0, 160, 0)); if once(S, "mt") then S.rate("MoonTrail", 40) end end
   local e = S.ease(k)
-  return look(V3(6948, 50, -12):Lerp(V3(6947, 49.5, -14), e), V3(6952, 62, -30):Lerp(mp, 0.04)), 58, 0.002
+  return look(V3(7004, 60, -36):Lerp(V3(7003.5, 60.2, -37), e), mp + V3(0, -60, 0)), 46, 0.002
 end, focus = function() return 20 end, focusR = 15, far = 0.03}
 -- 51  96.91-100.39  She said, "Whatever stands up at the bottom is mine." moonlight growing on her face
 L[51] = {t0 = 96.91, t1 = 100.39, light = "sunset", need = {"Queen", "Moon"},
@@ -390,6 +390,6 @@ update = function(t, k, S)
   local g = sm(101.8, 102.6, t)
   for _, d in ipairs(S._glows or {}) do d.Color = Color3.fromRGB(120, 228, 255):Lerp(Color3.fromRGB(230, 252, 255), g) end
   local e = S.ease(k)
-  return look(V3(7001.6, 58.2, -17.5):Lerp(V3(7001.4, 58.0, -18.8), e), V3(7000, 74, -46)), 68, 0.002 + 0.008 * sm(100.9, 100.97, t) * (1 - sm(101.0, 101.3, t))
+  return look(V3(7008, 58, -18):Lerp(V3(7007.5, 58.2, -19.5), e), V3(6994, 84, -52)), 70, 0.002 + 0.008 * sm(100.9, 100.97, t) * (1 - sm(101.0, 101.3, t))
 end, focus = function() return 20 end, focusR = 16, far = 0.05}
 return L

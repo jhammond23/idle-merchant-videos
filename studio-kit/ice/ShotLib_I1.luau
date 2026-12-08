@@ -141,7 +141,7 @@ update = function(t, k, S)
   end
   local f = S.act("TownKidFinn"); if f then M.lookAt(f, V3(16020, 13, -62), 1); S.face(f, t > 10.05 and "deadpan" or "open") end
   local e = S.ease(k)
-  return look(V3(16020.9, 11.8, -57.4):Lerp(V3(16020.6, 11.9, -58.2), e), V3(16020, 12.6, -62)), 46, 0.0015
+  return look(V3(16021.6, 12.6, -54.5):Lerp(V3(16021.2, 12.6, -55.8), e), V3(16020, 13.8, -62)), 48, 0.0015
 end, focus = function() return 11 end, focusR = 5, far = 0.35}
 -- 6  10.51-12.74  "The mayor's son got a frost wolf." the ball bursts, a frost wolf leaps out and howls
 L[6] = {t0 = 10.51, t1 = 12.74, light = "day", need = {"FrostWolf", "Prince"}, settle = 3,
