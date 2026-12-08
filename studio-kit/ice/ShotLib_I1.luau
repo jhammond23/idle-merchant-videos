@@ -67,6 +67,11 @@ local function wolfAt(S, t, base, leapT)
   S.cj(w, "Tail", CFrame.Angles(rad(20), rad(25) * sin(t * 9), 0))
   return pos
 end
+local function mtLook(S)
+  local au = workspace.Bank.Worlds.FrozenPeak.Life:FindFirstChild("Aurora borealis")
+  if au then for _, d in ipairs(au:GetDescendants()) do if d:IsA("BasePart") or d:IsA("Decal") or d:IsA("Texture") then d.LocalTransparencyModifier = 1 elseif d:IsA("Beam") or d:IsA("ParticleEmitter") then d.Enabled = false end end end
+  game.Lighting.ExposureCompensation = -0.7
+end
 local function mtCommon(S, t)
   S._M = M
   idleAll(S, t)
@@ -74,7 +79,7 @@ local function mtCommon(S, t)
 end
 -- 1  0.00-1.84  FRAME 0: a row of kids on the mountainside push their snowballs at once
 L[1] = {t0 = 0.00, t1 = 1.84, light = "day", need = {"Ball6", "Mira", "Hero"}, settle = 3,
-init = function(S) prepAll(S) end,
+init = function(S) prepAll(S); mtLook(S) end,
 update = function(t, k, S)
   mtCommon(S, t)
   for i, kd in ipairs(MTK) do
@@ -85,11 +90,11 @@ update = function(t, k, S)
   end
   local h = S.act("Hero"); if h then M.over(h, {neck = {rad(-14), rad(-20), 0}}); S.hface(h, "grin1") end
   local e = S.ease(k)
-  return look(V3(16027, 21, -86):Lerp(V3(16029, 23, -90), e), V3(16033, 34.5, -106)), 58, 0.0025
+  return look(V3(16027, 22.5, -86):Lerp(V3(16028, 25, -89), e), V3(16034, 35, -107)), 58, 0.0025
 end, focus = function() return 20 end, focusR = 12, far = 0.15}
 -- 2  1.84-3.99  "and one roll down the mountain." side tracking: snowballs bound down the slope
 L[2] = {t0 = 1.84, t1 = 3.99, light = "day", need = {"Ball6"},
-init = function(S) prepAll(S) end,
+init = function(S) prepAll(S); mtLook(S) end,
 update = function(t, k, S)
   mtCommon(S, t)
   for i, kd in ipairs(MTK) do local m = S.act(kd[1]); if m and i ~= 4 then S.face(m, "laugh"); M.over(m, {ls = {rad(140), 0, rad(-15)}, rs = {rad(140), 0, rad(15)}}) end end
@@ -99,7 +104,7 @@ update = function(t, k, S)
 end, focus = function() return 24 end, focusR = 14, far = 0.15}
 -- 3  3.99-6.09  "Whatever stands up at the bottom is yours." Bea's ball stops, shudders, bursts; ears pop up
 L[3] = {t0 = 3.99, t1 = 6.09, light = "day", need = {"Bunny1", "TownKidBea"},
-init = function(S) prepAll(S) end,
+init = function(S) prepAll(S); mtLook(S) end,
 update = function(t, k, S)
   mtCommon(S, t)
   local bea = S.act("TownKidBea")
@@ -110,7 +115,7 @@ update = function(t, k, S)
 end, focus = function() return 12 end, focusR = 6, far = 0.3}
 -- 4  6.09-8.40  "Most snowballs become a snow bunny," pop pop pop down the line
 L[4] = {t0 = 6.09, t1 = 8.40, light = "day", need = {"Bunny6"},
-init = function(S) prepAll(S) end,
+init = function(S) prepAll(S); mtLook(S) end,
 update = function(t, k, S)
   mtCommon(S, t)
   for _, i in ipairs({2, 5, 6}) do local m = S.act(MTK[i][1]); if m then S.face(m, t > BURST[i] + 0.2 and "laugh" or "open") end end
@@ -119,7 +124,7 @@ update = function(t, k, S)
 end, focus = function() return 34 end, focusR = 20, far = 0.15}
 -- 5  8.40-10.51  "with a number over its ears. One in two." Finn's bunny gets its grey tag
 L[5] = {t0 = 8.40, t1 = 10.51, light = "day", need = {"Bunny2", "TagB2"},
-init = function(S) prepAll(S) end,
+init = function(S) prepAll(S); mtLook(S) end,
 update = function(t, k, S)
   mtCommon(S, t)
   for _, i in ipairs({1, 2, 5, 6}) do
@@ -137,7 +142,7 @@ update = function(t, k, S)
 end, focus = function() return 11 end, focusR = 5, far = 0.35}
 -- 6  10.51-12.74  "The mayor's son got a frost wolf." the ball bursts, a frost wolf leaps out and howls
 L[6] = {t0 = 10.51, t1 = 12.74, light = "day", need = {"FrostWolf", "Prince"}, settle = 3,
-init = function(S) prepAll(S) end,
+init = function(S) prepAll(S); mtLook(S) end,
 update = function(t, k, S)
   mtCommon(S, t)
   local gy = H.terrain(16028, -62)
@@ -152,7 +157,7 @@ update = function(t, k, S)
 end, focus = function() return 14 end, focusR = 8, far = 0.25}
 -- 7  12.74-13.99  "One in a thousand." blue tag over the wolf, the prince smirks and points
 L[7] = {t0 = 12.74, t1 = 13.99, light = "day", need = {"FrostWolf", "TagW"},
-init = function(S) prepAll(S) end,
+init = function(S) prepAll(S); mtLook(S) end,
 update = function(t, k, S)
   mtCommon(S, t)
   local gy = H.terrain(16028, -62)
@@ -184,7 +189,7 @@ local function heroBall(S, t)
 end
 -- 8  13.99-15.55  "I rolled mine, and it did not" OTS: the hero pushes his ball down at everyone
 L[8] = {t0 = 13.99, t1 = 15.55, light = "day", need = {"HeroBall", "Hero"},
-init = function(S) prepAll(S) end,
+init = function(S) prepAll(S); mtLook(S) end,
 update = function(t, k, S)
   mtCommon(S, t)
   local h = S.act("Hero")
@@ -199,7 +204,7 @@ update = function(t, k, S)
 end, focus = function() return 9 end, focusR = 7, far = 0.12}
 -- 9  15.55-16.11  "stop." it whooshes past the bunnies, kids leap aside
 L[9] = {t0 = 15.55, t1 = 16.11, light = "day", need = {"HeroBall", "Bunny2"},
-init = function(S) prepAll(S) end,
+init = function(S) prepAll(S); mtLook(S) end,
 update = function(t, k, S)
   mtCommon(S, t)
   local bp, r = heroBall(S, t)
@@ -212,7 +217,7 @@ update = function(t, k, S)
 end, focus = function() return 12 end, focusR = 8, far = 0.2}
 -- 10  16.11-17.66  "It took the snow off the mountain." the ball crosses the tarn, swelling, snow pouring into it
 L[10] = {t0 = 16.11, t1 = 17.66, light = "day", need = {"HeroBall", "Stream1"},
-init = function(S) prepAll(S) end,
+init = function(S) prepAll(S); mtLook(S) end,
 update = function(t, k, S)
   local bp, r = heroBall(S, t)
   local wk = S.act("Wake"); if wk then wk.CFrame = CF(bp.X, bp.Y - r + 1, bp.Z); if once(S, "wk") then S.rate("Wake", 140) end end
