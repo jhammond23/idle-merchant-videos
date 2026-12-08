@@ -148,11 +148,11 @@ update = function(t, k, S)
   local s = serpent(S, t, -6 + 0.6 * sin(t * 2), 1)
   local hd = s and s:FindFirstChild("Head", true)
   local hp = hd and hd.Position or V3(14021, 8, -25)
-  H.tag(S, "TagS", hp + V3(0, 5.5, 0), H.sm(11.75, 11.9, t), 1 - H.sm(11.9, 12.15, t))
+  H.tag(S, "TagS", hp + V3(1.5, 5.2, 1.5), H.sm(11.75, 11.9, t), 1 - H.sm(11.9, 12.15, t))
   local p = S.act("Prince")
   if p then M.gesture(p, t, "point", 12.2, {holdAt = 0.85}); M.lookAt(p, V3(14010, 3, -17.5), 0.8); S.face(p, "smug") end
   local h = S.act("Hero"); if h then S.hface(h, "overlooked") end
-  return look(V3(14010, 3, -33.5):Lerp(V3(14010.8, 3.2, -32.6), S.ease(k)), V3(14019.5, 5, -22.5)), 56, 0.0015
+  return look(V3(14008, 3.5, -35):Lerp(V3(14008.8, 3.6, -34), S.ease(k)), V3(14020.5, 6.5, -24)), 60, 0.0015
 end, focus = function() return 13 end, focusR = 7, far = 0.2}
 -- 9  13.28-14.48  "I threw my coin," gold glint
 L[9] = {t0 = 13.28, t1 = 14.48, light = "golden", need = {"Hero", "Coin1"},
@@ -166,7 +166,7 @@ update = function(t, k, S)
   local c = S.act("Coin1"); if c then c.Size = V3(0.2, 1.5, 1.5) end
   H.coin(S, "Coin1", t, 13.64, 0.78, V3(14010.6, 3.4, -18.2), V3(14004, H.WFULL, -31), 5.5)
   H.ring(S, "Ring1", t, 14.42, V3(14004, H.WFULL + 0.05, -31), 9)
-  return look(V3(14000.8, 1.4, -22.8):Lerp(V3(14001.6, 1.7, -23.6), S.ease(k)), V3(14009.5, 2.6, -18.5)), 50, 0.002
+  return look(V3(14004.5, 3.6, -11.5):Lerp(V3(14005, 3.2, -12.5), S.ease(k)), V3(14007, 0, -27)), 58, 0.002
 end, focus = function() return 9.5 end, focusR = 5, far = 0.3}
 -- 10  14.48-16.57  "...and the whole sea drained out of the harbor." high wide
 L[10] = {t0 = 14.48, t1 = 16.57, light = "golden", need = {"WaterSlab", "Hero"},
@@ -199,7 +199,7 @@ update = function(t, k, S)
   for i = 1, 6 do local c = S.act("Crack" .. i); if c then c.Transparency = 1 - 0.9 * H.sm(18.7 + i * 0.1, 19.2 + i * 0.1, t) end end
   local h = S.act("Hero"); if h then S.hface(h, "shocked"); M.lookAt(h, V3(13981, -20, -55), 0.7) end
   H.crowdPose(S, t, "look", 1)
-  return look(V3(14017, 7.5, -9):Lerp(V3(14016, 7.0, -10.5), S.ease(k)), V3(13983, -19, -55)), 50, 0.002 + 0.006 * x
+  return look(V3(14000, -19.5, -34):Lerp(V3(13999, -20, -35.5), S.ease(k)), V3(13983, -21, -55)), 62, 0.002 + 0.008 * x
 end, focus = function() return 50 end, focusR = 30, far = 0.08}
 -- 13  19.72-21.50  "...stood up, taller than the lighthouse." low angle from the jetty
 L[13] = {t0 = 19.72, t1 = 21.50, light = "golden", need = {"Hero", "Leviathan"},
@@ -222,8 +222,9 @@ update = function(t, k, S)
   local head = lev(S, t)
   if t > 21.7 and not S._r then S._r = true; S.emit("RoarSpray", 120) end
   local hp = head.Position
-  local from = hp + V3(26, -12, -22):Lerp(V3(23, -11, -19), S.ease(k))
-  return look(from, (head * CF(0, 0, -6 * H.K.H)).Position), 52, 0.003 + 0.006 * H.sm(21.6, 21.8, t)
+  local f = head.LookVector; local fh = V3(f.X, 0, f.Z).Unit; local rt = V3(-fh.Z, 0, fh.X)
+  local from = hp + fh * (46 - 4 * S.ease(k)) + rt * 12 + V3(0, -16, 0)
+  return look(from, (head * CF(0, -1, -8 * H.K.H)).Position), 50, 0.003 + 0.006 * H.sm(21.6, 21.8, t)
 end, focus = function() return 34 end, focusR = 14, far = 0.15}
 -- 15  22.59-24.51  "One in ten million." rainbow tag slams in; tiny kids in the foreground
 L[15] = {t0 = 22.59, t1 = 24.51, light = "golden", need = {"Leviathan", "TagL"},
@@ -231,7 +232,7 @@ init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t)
   local head = lev(S, t)
-  H.tag(S, "TagL", head.Position + V3(0, 20, 0), H.sm(22.62, 22.74, t), 1 - H.sm(22.74, 23.05, t))
+  H.tag(S, "TagL", head.Position + V3(0, 24, 0), H.sm(22.62, 22.74, t), 1 - H.sm(22.74, 23.05, t))
   H.crowdPose(S, t, "look", 1)
   local h = S.act("Hero"); if h then M.lookAt(h, head.Position, 0.9) end
   return look(V3(14028, 2.6, -7):Lerp(V3(14027, 3.2, -8.5), S.ease(k)), V3(13980, 52, -50)), 72, 0.002
@@ -243,7 +244,7 @@ update = function(t, k, S)
   common(S, t)
   lev(S, t)
   local e = S.ease(k)
-  return look(V3(13915, 14, -118):Lerp(V3(13911, 15, -126), e), V3(13878, 22, -205)), 48, 0.002
+  return look(V3(13952, 32, -52):Lerp(V3(13946, 31, -62), e), V3(13880, 12, -205)), 42, 0.002
 end, focus = function() return 90 end, focusR = 60, far = 0.04}
 -- soldiers: two rows running west along the jetty, front stops near the hero
 local function soldiers(S, t)

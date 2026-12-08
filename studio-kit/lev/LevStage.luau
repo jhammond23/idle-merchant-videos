@@ -267,7 +267,7 @@ S[13] = function() S[12]() end
 S[14] = function() base(false); G.lev(); G.hero(); G.kids(); G.prince(); G.crowd()
   G.emitter("RoarSpray", CF(13987, 86, -44), {rate = 0, col = C(230, 240, 255), s0 = 1, s1 = 4, a0 = 0.3, l0 = 0.5, l1 = 1, v0 = 20, v1 = 40, spread = 25, dir = Enum.NormalId.Back}) end
 -- 15 one in ten million
-S[15] = function() base(false); G.lev(); G.hero(); G.kids(); G.prince(); G.crowd(); G.tag("TagL", "1 IN 10,000,000", "rainbow", 26, 5) end
+S[15] = function() base(false); G.lev(); G.hero(); G.kids(); G.prince(); G.crowd(); G.tag("TagL", "1 IN 10,000,000", "rainbow", 60, 11) end
 -- 16 the king has one law: the black rock castle in the bay
 S[16] = function() base(false); G.lev(); G.rock() end
 -- 17 anything that rare belongs to him: soldiers pour onto the quay
