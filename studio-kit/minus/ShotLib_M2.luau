@@ -72,7 +72,7 @@ end, focus = function() return 12 end, focusR = 8, far = 0.15}
 L[28] = {t0 = 51.09, t1 = 52.40, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8013.5, 0.6, -6.5):Lerp(V3(8014.4, 0.7, -7.6), S.ease(k))
+  local cam = V3(8012.5, 0.8, 12.5):Lerp(V3(8013.4, 0.9, 13.6), S.ease(k))
   common(S, t, cam, {tag = false})
   local c = champ(S)
   local slam = sm(51.2, 51.42, t)
@@ -84,11 +84,11 @@ end, focus = function() return 13 end, focusR = 6, far = 0.25}
 L[29] = {t0 = 52.40, t1 = 53.57, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8000.6, 1.4, 15.0):Lerp(V3(8000.9, 1.5, 14.0), S.ease(k))
+  local cam = V3(8000.6, 2.0, 19.0):Lerp(V3(8000.9, 2.1, 18.0), S.ease(k))
   local h = common(S, t, cam, {tagLift = 1.2})
   if h then H.arm(h, 40, 25); S.hface(h, "determined"); M.lookAt(h, CP + V3(0, 7, 0), 1) end
   local c = champ(S, CP - V3(0.8, 0, 0)); if c then H.arm(c, 30, 10); S.face(c, "deadpan"); M.lookAt(c, V3(7960, 12, 4), 1) end
-  return look(cam, V3(8001.0, 4.2, 4)), 54
+  return look(cam, V3(8000.8, 4.6, 4)), 50
 end, focus = function() return 11 end, focusR = 6, far = 0.3}
 -- 30  53.57-56.02  "He looked at my tag, and he smiled."  past the red -1 to his face: the smirk
 L[30] = {t0 = 53.57, t1 = 56.02, light = "golden",
@@ -174,10 +174,10 @@ init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local c = champ(S)
   local head = c and c:FindFirstChild("Head") and c.Head.Position or CP + V3(0, 8, 0)
-  local cam = (head + V3(-6.5, -1.8, 2.4)):Lerp(head + V3(-5.6, -1.6, 2.0), S.ease(k))
+  local cam = (head + V3(-9.0, -3.4, 3.6)):Lerp(head + V3(-8.0, -3.0, 3.0), S.ease(k))
   common(S, t, cam, {tag = false})
   if c then H.arm(c, 95, 35); S.face(c, "shock"); H.breakBlade(c, true); M.lookAt(c, (H.bladeCF(c) or CF(CP)).Position, 1) end
-  return look(cam, head + V3(0, -1.4, 0)), 44
+  return look(cam, head + V3(0, -2.4, 0)), 50
 end, focus = function() return 6.5 end, focusR = 3, far = 0.4}
 -- 37  66.80-69.51  "Gold pieces rained down onto the sand."  high and wide: gold falling all over the arena, everyone looking up
 L[37] = {t0 = 66.80, t1 = 69.51, light = "golden",

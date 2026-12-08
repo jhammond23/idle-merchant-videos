@@ -282,12 +282,12 @@ update = function(t, k, S)
   local h = S.act("Hero")
   local a = rad(lerp(-30, 12, S.ease(k)))
   local c0 = HP + V3(0, 0, 0)
-  local cam = c0 + V3(3.4 * cos(a), 1.5, -3.4 * sin(a)) + V3(0, 0, 0)
+  local cam = c0 + V3(4.2 * cos(a), 2.4, -4.2 * sin(a))
   common(S, t, cam, {hero = {HP, W90}, heroAnim = true, glitch = 1.5, tagLift = 1.2})
   if h then M.idle(h, t, 0.3); H.arm(h, 135, 18); S.hface(h, t < 34.6 and "overlooked" or "determined"); M.lookAt(h, (H.tip(h) or HP + V3(1, 6, 0)) + V3(0, 1.2, 0), 1) end
   local p = S.act("HTag")
   if p and t > 34.3 and t < 35.7 then local f = math.floor(t * 12) % 2; if f == 0 then p.CFrame = p.CFrame * CF(0, 0, 0) end end
-  return look(cam, (h and (H.tip(h) or HP) or HP) + V3(0, -0.8, 0)), 58
+  return look(cam, HP + V3(0.6, 5.0, 0)), 64
 end, focus = function() return 4 end, focusR = 4, far = 0.4}
 -- ===================== ROUND TWO =====================
 local function knightAt(S, pos) local n = S.act("Knight"); if n then H.place(n, pos or V3(OP.X + 0.4, 0, OP.Z), E90) end; return n end
@@ -308,13 +308,13 @@ end, focus = function() return 11 end, focusR = 6, far = 0.3}
 L[21] = {t0 = 38.41, t1 = 40.01, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8000.6, 1.2, 0.3):Lerp(V3(8001.0, 1.3, 0.8), S.ease(k))
+  local cam = V3(7998.0, 1.3, 0.6):Lerp(V3(7998.6, 1.4, 1.0), S.ease(k))
   common(S, t, cam, {hero = {HP, W90}})
   local n = knightAt(S)
   if n then M.idle(n, t, 0.5); local sp = sm(38.45, 39.2, t); H.arm(n, 100 + 70 * sin(sp * math.pi), 20, {rw = {0, rad(360) * sp, 0}}); S.face(n, "smug")
     H.swordTag(S, "NTag", n, cam, sm(38.45, 38.6, t), sm(38.58, 38.7, t) * (1 - sm(38.7, 39.0, t)), 1.5) end
   if t > 38.48 and once(S, "spk") and n then H.burst(S, "Spark2", (H.tip(n) or V3(8004, 6, 4)) + V3(0, 1.2, 0), 50) end
-  return look(cam, V3(8004, 5.4, 4)), 56
+  return look(cam, V3(8002.8, 6.4, 4)), 64
 end, focus = function() return 5 end, focusR = 4, far = 0.4}
 -- 22  40.01-40.77  "Clang."  from the far side: impact
 L[22] = {t0 = 40.01, t1 = 40.77, light = "golden",
@@ -333,7 +333,7 @@ end, focus = function() return 9.5 end, focusR = 5, far = 0.3}
 L[23] = {t0 = 40.77, t1 = 42.86, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8008.0, 4.4, 9.4):Lerp(V3(8007.4, 4.0, 8.6), S.ease(k))
+  local cam = V3(7999.4, 4.2, 10.0):Lerp(V3(7999.8, 4.0, 9.2), S.ease(k))
   local h = common(S, t, cam, {hero = {HP, W90}})
   if h then H.guard(h, 100); S.hface(h, "shocked") end
   local n = knightAt(S)
@@ -342,19 +342,19 @@ update = function(t, k, S)
   if once(S, "o") then S._o = n and H.bladeMid(n) or V3(8002, 5, 4) end
   H.pieces(S, "PShard", 14, t, tb, S._o or V3(8002, 5, 4), {spread = 6, up = 7, g = 30, floor = 0.1})
   if t > tb and once(S, "spk") then H.burst(S, "Spark2", S._o or V3(8002, 5, 4), 80) end
-  return look(cam, V3(8003.6, 3.6, 4)), 56, 0.002
+  return look(cam, V3(8002.0, 3.6, 4)), 54, 0.002
 end, focus = function() return 7.5 end, focusR = 5, far = 0.3}
 -- 24  42.86-44.97  "I know what you're thinking. Lucky twice."  the kid looks at his own sword, then at us
 L[24] = {t0 = 42.86, t1 = 44.97, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(7999.6, 4.2, 6.6):Lerp(V3(7999.2, 4.1, 6.0), S.ease(k))
+  local cam = V3(8000.6, 3.8, 1.6):Lerp(V3(8000.2, 3.7, 2.0), S.ease(k))
   local h = common(S, t, cam, {hero = {HP, W90}, tagLift = 1.2})
   if h then H.arm(h, 95, 40); S.hface(h, "shocked")
     if t < 43.9 then M.lookAt(h, H.tip(h) or HP + V3(1, 5, 0), 1) else M.lookAt(h, cam, 1) end end
   local n = S.act("Knight"); if n then H.place(n, V3(8005, 0, 4.2), E90); H.breakBlade(n, true); S.face(n, "shock") end
-  return look(cam, HP + V3(0, 3.6, 0)), 40
-end, focus = function() return 3.5 end, focusR = 2.5, far = 0.5}
+  return look(cam, HP + V3(0, 3.7, 0)), 42
+end, focus = function() return 4.2 end, focusR = 2.5, far = 0.5}
 -- 25  44.97-46.46  "I was thinking it too."  Grandma at the fence, calm as tea, while everyone gasps
 L[25] = {t0 = 44.97, t1 = 46.46, light = "golden",
 init = function(S) H.prepAll(S) end,
