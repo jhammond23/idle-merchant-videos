@@ -238,6 +238,7 @@ for n = 26, 38 do S[n] = function() arena({swords = n == 37}); champion(n == 26 
 S[31] = function() arena({noFence = true}); champion(); herald(); G.bell() end
 for n = 39, 40 do S[n] = function() arena() end end
 for n = 41, 43 do S[n] = function() arena({swords = n == 43}); guards(20); if n == 43 then G.crowdTags(110) end end end
-for n = 44, 47 do S[n] = function() arena(); if n >= 46 then G.stag("HTagGold", "-1", "ancient", 3.2, 1.8) end end end
+for n = 44, 47 do S[n] = function() arena(); if n >= 46 then G.stag("HTagGold", "-1", "ancient", 3.2, 1.8); guards(20) end; if n == 46 then G.bfx("GodRay", "Ray", CF(7997, 30, 4)) end end end
+S[27] = function() arena(); champion(); G.flash("Star", C(255, 244, 200)); G.burst("StarTrail", C(255, 236, 160)) end
 for n = 48, 49 do S[n] = function() arena({kingDrawn = true}); G.bfx("GodRay", "Ray", CF(8000.4, 40, -57)) end end
 return G

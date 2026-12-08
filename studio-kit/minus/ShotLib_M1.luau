@@ -47,8 +47,8 @@ update = function(t, k, S)
   local h = common(S, t, cam, {hero = {HP, 0}, heroAnim = true, tagLift = 1.5})
   if h then M.idle(h, t, 0.3); H.arm(h, 62, 25); S.hface(h, "determined") end
   local c = champ(S, V3(7998.5, 0, -20), rad(180))
-  if c then M.idle(c, t, 0.9); H.arm(c, 168, 10); S.face(c, "smug"); H.swordTag(S, "CTagGold", c, cam, 1, 0, 2.2) end
-  fans(S, t, cam, nil, nil, V3(7997, 3, 4), 150, true)
+  if c then M.idle(c, t, 0.9); H.arm(c, 148, 10); S.face(c, "smug"); H.swordTag(S, "CTagGold", c, cam, 1, 0, 2.2) end
+  fans(S, t, cam, nil, nil, V3(7997, 3, 4), 138, true)
   H.crowdTags(S, cam, 1, nil, 0, t)
   local tgt = V3(7997.6, 4.2, 1.5):Lerp(V3(7997.8, 4.6, 0.6), sm(1.2, 2.89, t))
   return look(cam, V3(7999, 4, -14):Lerp(tgt, e)), lerp(74, 50, e), 0.004 * (1 - e)
@@ -63,7 +63,7 @@ update = function(t, k, S)
   H.fence(S, t, nil, nil, V3(7993, 4, 31), nil)
   for i = 1, 10 do local m = S.act("Fan" .. i); if m and i ~= 4 then H.arm(m, 40, 20) end end
   local draw = sm(3.0, 3.45, t)
-  if f then H.arm(f, lerp(20, 165, draw), lerp(60, 8, draw)); S.face(f, "smile") end
+  if f then H.arm(f, lerp(20, 140, draw), lerp(60, 8, draw)); S.face(f, "smile") end
   local pop = sm(3.4, 3.55, t) * (1 - sm(3.55, 3.85, t))
   if f then H.swordTag(S, "FTag4", f, cam, sm(3.38, 3.52, t), pop, 1.4, "1 IN 10") end
   for i = 1, 10 do if i ~= 4 then H.tag(S, "FTag" .. i, V3(0, -300, 0), cam, 0) end end
@@ -77,7 +77,7 @@ update = function(t, k, S)
   local cam = V3(7972, 3.6, 29.5):Lerp(V3(7988, 3.9, 29.8), S.ease(k))
   common(S, t, cam, {hero = {V3(8010, 0, 20), rad(180)}, tag = false})
   H.tag(S, "HTag", V3(0, -300, 0), cam, 0)
-  fans(S, t, cam, "cheer", 4.7, cam, 158, true)
+  fans(S, t, cam, "cheer", 4.7, cam, 140, true)
   return look(cam, cam + V3(9, 1.6, 9)), 58
 end, focus = function() return 11 end, focusR = 8, far = 0.3}
 -- 4  6.23-8.39  "The king's champion has a gold blade."  low hero angle, the gold blade up into a god ray
@@ -89,7 +89,7 @@ update = function(t, k, S)
   local h = S.act("Hero"); if h then H.place(h, V3(7970, 0, 30), 0) end
   H.tag(S, "HTag", V3(0, -300, 0), cam, 0)
   local c = champ(S, V3(7990, 0, -26), rad(160))
-  if c then M.idle(c, t, 0.9); local r = sm(6.3, 6.9, t); H.arm(c, lerp(60, 172, r), lerp(40, 6, r), {waist = {rad(4), 0, 0}}); S.face(c, "smug") end
+  if c then M.idle(c, t, 0.9); local r = sm(6.3, 6.9, t); H.arm(c, lerp(60, 148, r), lerp(40, 6, r), {waist = {rad(4), 0, 0}}); S.face(c, "smug") end
   local ray = S.act("Ray"); if ray then ray:PivotTo(CF(7990, 34, -27)) end
   return look(cam, V3(7990, 7.5, -26):Lerp(V3(7990, 9.5, -26), S.ease(k))), 60
 end, focus = function() return 12 end, focusR = 8, far = 0.25}
@@ -98,7 +98,7 @@ L[5] = {t0 = 8.39, t1 = 9.92, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local c = champ(S, V3(7990, 0, -26), rad(160))
-  if c then M.idle(c, t, 0.9); H.arm(c, 172 + 2 * sin(t * 2), 6); S.face(c, "smug") end
+  if c then M.idle(c, t, 0.9); H.arm(c, 148 + 2 * sin(t * 2), 6); S.face(c, "smug") end
   local tip = c and H.tip(c) or V3(7990, 14, -26)
   local cam = (tip + V3(4.5, -2.2, 9)):Lerp(tip + V3(3.2, -1.2, 6.2), S.ease(k))
   common(S, t, cam, {noHero = true, tag = false})
@@ -129,7 +129,7 @@ update = function(t, k, S)
   local h = S.act("Hero")
   local cam = V3(7985.2, 1.0, 34.2):Lerp(V3(7985.8, 0.9, 34.9), S.ease(k))
   common(S, t, cam, {hero = {V3(7988, 0, 37.6), rad(180)}, heroAnim = true, tagShow = sm(13.2, 13.32, t), tagPop = sm(13.3, 13.42, t) * (1 - sm(13.42, 13.75, t)), glitch = 1.2})
-  if h then M.idle(h, t, 0.3); H.arm(h, 158, 12); S.hface(h, "overlooked"); M.lookAt(h, (H.tip(h) or V3(7988, 8, 37)), 1) end
+  if h then M.idle(h, t, 0.3); H.arm(h, 138, 12); S.hface(h, "overlooked"); M.lookAt(h, (H.tip(h) or V3(7988, 8, 37)), 1) end
   if t > 13.24 and once(S, "spk") and h then H.burst(S, "Spark", (H.tip(h) or V3(7988, 8, 37)) + V3(0, 1.4, 0), 40) end
   local g = S.act("Grandma"); if g then H.place(g, V3(7988, 0, 41.2), 0); S.face(g, "smile") end
   return look(cam, (h and H.tip(h) or V3(7988, 8, 37)) + V3(0, 0.6, 0)), 62
@@ -142,7 +142,7 @@ update = function(t, k, S)
   local h = common(S, t, cam, {hero = {HP, rad(-60)}, tagLift = 1.6})
   if h then H.arm(h, 40, 25); S.hface(h, "overlooked") end
   local p = S.act("HTag"); if p and h then local tp = H.tip(h); if tp then H.tag(S, "HTag", tp + V3(0, 2.2, 0), cam, 2.2, 0) end end
-  fans(S, t, cam, nil, nil, V3(7997, 3, 4), 150, true)
+  fans(S, t, cam, nil, nil, V3(7997, 3, 4), 138, true)
   H.crowdTags(S, cam, 1, nil, 0, t)
   return look(cam, V3(7999, 1, 3)), 46
 end, focus = function() return 45 end, focusR = 30, far = 0.05}
@@ -189,8 +189,8 @@ init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local cam = V3(7993.2, 4.3, 7.0):Lerp(V3(7994.0, 4.2, 6.4), S.ease(k))
   local h = common(S, t, cam, {hero = {HP, W90}, tagLift = 1.3})
-  if h then H.guard(h, 55); S.hface(h, "determined") end
-  local b = boyAt(S); if b then M.idle(b, t, 0.2); H.guard(b, 60); S.face(b, "determined"); H.tag(S, "BTag", V3(0, -300, 0), cam, 0) end
+  if h then H.guard(h, 75); S.hface(h, "determined") end
+  local b = boyAt(S); if b then M.idle(b, t, 0.2); H.guard(b, 78); S.face(b, "determined"); H.tag(S, "BTag", V3(0, -300, 0), cam, 0) end
   return look(cam, V3(8002.6, 3.0, 4)), 48
 end, focus = function() return 9 end, focusR = 5, far = 0.35}
 -- 13  23.44-24.57  "One in a thousand."  push in, the blue tag pops
@@ -199,9 +199,9 @@ init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local cam = V3(7999.0, 3.3, 1.6):Lerp(V3(7999.9, 3.4, 2.1), S.ease(k))
   common(S, t, cam, {hero = {HP, W90}})
-  local h = S.act("Hero"); if h then H.guard(h, 55) end
+  local h = S.act("Hero"); if h then H.guard(h, 75) end
   local b = boyAt(S)
-  if b then M.idle(b, t, 0.2); H.guard(b, 62 + 6 * sm(23.5, 23.9, t)); S.face(b, "smug")
+  if b then M.idle(b, t, 0.2); H.guard(b, 78 + 6 * sm(23.5, 23.9, t)); S.face(b, "smug")
     H.swordTag(S, "BTag", b, cam, sm(23.47, 23.6, t), sm(23.58, 23.7, t) * (1 - sm(23.7, 24.0, t)), 1.3) end
   if t > 23.5 and once(S, "spk") and b then H.burst(S, "Spark", (H.tip(b) or V3(8001, 5, 4)) + V3(0, 1.2, 0), 30) end
   return look(cam, b and ((H.tip(b) or V3(8002, 4, 4)) + V3(0, 0.2, 0)) or V3(8002, 4, 4)), 42
@@ -212,7 +212,7 @@ init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local cam = V3(8000.2, 1.8, 13.5):Lerp(V3(8000.2, 1.9, 12.8), S.ease(k))
   local h = common(S, t, cam, {hero = {HP, W90}})
-  if h then H.guard(h, lerp(55, 120, sm(24.75, 25.05, t))); S.hface(h, "determined") end
+  if h then H.guard(h, lerp(75, 120, sm(24.75, 25.05, t))); S.hface(h, "determined") end
   local b = boyAt(S); if b then H.chop(b, t, 24.85, 25.25, {up = 205, down = 95}); S.face(b, "angry"); H.tag(S, "BTag", V3(0, -300, 0), cam, 0) end
   return look(cam, V3(8000.3, 3.4, 4)), 50, 0.004
 end, focus = function() return 9.5 end, focusR = 5, far = 0.3}
@@ -284,7 +284,7 @@ update = function(t, k, S)
   local c0 = HP + V3(0, 0, 0)
   local cam = c0 + V3(3.4 * cos(a), 1.5, -3.4 * sin(a)) + V3(0, 0, 0)
   common(S, t, cam, {hero = {HP, W90}, heroAnim = true, glitch = 1.5, tagLift = 1.2})
-  if h then M.idle(h, t, 0.3); H.arm(h, 142, 18); S.hface(h, t < 34.6 and "overlooked" or "determined"); M.lookAt(h, (H.tip(h) or HP + V3(1, 6, 0)) + V3(0, 1.2, 0), 1) end
+  if h then M.idle(h, t, 0.3); H.arm(h, 135, 18); S.hface(h, t < 34.6 and "overlooked" or "determined"); M.lookAt(h, (H.tip(h) or HP + V3(1, 6, 0)) + V3(0, 1.2, 0), 1) end
   local p = S.act("HTag")
   if p and t > 34.3 and t < 35.7 then local f = math.floor(t * 12) % 2; if f == 0 then p.CFrame = p.CFrame * CF(0, 0, 0) end end
   return look(cam, (h and (H.tip(h) or HP) or HP) + V3(0, -0.8, 0)), 58

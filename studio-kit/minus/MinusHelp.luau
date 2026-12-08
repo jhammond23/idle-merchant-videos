@@ -38,7 +38,7 @@ function H.chop(m, t, ta, tb, opts)
   H.arm(m, r, 15 + 25 * wind * (1 - hit), {waist = {lean, rad(10) * wind * (1 - hit), 0}, ls = {rad(30) * wind, 0, rad(-10)}})
   return hit
 end
-function H.guard(m, raise) H.arm(m, raise or 55, 25, {ls = {rad(20), 0, rad(-12)}}) end
+function H.guard(m, raise) H.arm(m, raise or 75, 25, {ls = {rad(20), 0, rad(-12)}}) end
 -- ===== swords =====
 function H.sword(m) return m and m:FindFirstChild("Sword") end
 function H.bladeCF(m)
