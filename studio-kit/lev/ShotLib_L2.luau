@@ -165,7 +165,7 @@ update = function(t, k, S)
   climb(S, t, h, head)
   if h then S.hface(h, t > 50.9 and "grin1" or "determined") end
   local hp = h and h:GetPivot().Position or V3(14010, 3, -20)
-  return look(V3(14031, 1.5, -33):Lerp(V3(14029, 4, -31), S.ease(k)), hp:Lerp(V3(14010, 6, -26), 0.5)), 56, 0.0015
+  return look(V3(14038, 7, -27):Lerp(V3(14036, 15, -31), S.ease(k)), hp:Lerp(V3(14010, 8, -30), 0.3)), 62, 0.0015
 end, focus = function() return 22 end, focusR = 10, far = 0.1}
 -- riding: stand on the crown
 local function ride(S, t, head, extraYaw)
