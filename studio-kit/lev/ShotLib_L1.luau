@@ -42,7 +42,7 @@ update = function(t, k, S)
   common(S, t)
   local names = {"Hero", "TownKidBea", "Prince", "TownKidFinn", "TownKidPip", "TownKidNell", "Mira"}
   for i, n in ipairs(names) do
-    local m = S.act(n); local ta = -0.25 + i * 0.07
+    local m = S.act(n); local ta = -0.62 + i * 0.07
     throw(m, t, ta)
     local hp = m and V3(m:GetPivot().X + 0.6, 3.2, -19.6) or V3()
     local land = V3(hp.X + (i % 3 - 1) * 1.5 + (14018 - hp.X) * 0.35, H.WFULL, -26 - (i % 4) * 1.4)
@@ -98,11 +98,11 @@ L[5] = {t0 = 6.83, t1 = 8.06, light = "golden", need = {"TownKidFinn", "Fish1"},
 init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t)
-  local fp = H.fish(S, "Fish1", t, 6.9, 0.95, V3(14021.5, -7.5, -27.5), V3(14020.8, -7.5, -22.6), 9.5)
+  local fp = H.fish(S, "Fish1", t, 6.9, 0.95, V3(14022.5, -7.5, -25.5), V3(14021.2, -7.5, -21.6), 8.5)
   if fp then H.tag(S, "Tag1", fp + V3(0, 2.6, 0), H.sm(7.15, 7.3, t), 1 - H.sm(7.3, 7.5, t)) end
   local f = S.act("TownKidFinn")
   if f then M.over(f, {neck = {rad(6), 0, 0}}); S.face(f, t > 7.35 and "deadpan" or "open") end
-  return look(V3(14018.6, 1.2, -27.6):Lerp(V3(14019.0, 1.6, -26.6), S.ease(k)), V3(14021, 2.2, -20.5)), 52, 0.002
+  return look(V3(14018.2, 1.6, -31.5):Lerp(V3(14018.6, 1.8, -30.3), S.ease(k)), V3(14021, 2.4, -20.5)), 52, 0.002
 end, focus = function() return 7.5 end, focusR = 4, far = 0.3}
 -- 6  8.06-9.89  "The number over it says one in two." fish after fish down the line
 L[6] = {t0 = 8.06, t1 = 9.89, light = "golden", need = {"Fish5", "Tag5"},
@@ -111,18 +111,18 @@ update = function(t, k, S)
   common(S, t)
   for i, n in ipairs(KIDS) do
     local x = KX[n]; local ta = 8.05 + (i - 1) * 0.34
-    local fp = H.fish(S, "Fish" .. i, t, ta, 0.85, V3(x + 0.5, -7.5, -27), V3(x - 0.3, -7.5, -22.5), 8.5)
+    local fp = H.fish(S, "Fish" .. i, t, ta, 0.85, V3(x + 0.5, -7.5, -25.5), V3(x - 0.3, -7.5, -21.6), 7.5)
     local pk = (t - ta) / 0.85
     H.tag(S, "Tag" .. i, (fp or V3(x, 6, -24.5)) + V3(0, 2.6, 0), H.sm(0.3, 0.42, pk), 1 - H.sm(0.42, 0.6, pk))
     local m = S.act(n); if m then S.face(m, pk > 0.4 and "deadpan" or "open") end
   end
   local e = S.ease(k)
-  return look(V3(14011, 2.8, -31):Lerp(V3(14031, 2.8, -31), e), V3(14013, 2, -21):Lerp(V3(14033, 2, -21), e)), 54, 0.0015
+  return look(V3(14010, 4.2, -39):Lerp(V3(14030, 4.2, -39), e), V3(14014, 2.5, -21):Lerp(V3(14032, 2.5, -21), e)), 52, 0.0015
 end, focus = function() return 10 end, focusR = 6, far = 0.2}
 -- serpent helper: base CF + head pose
 local function serpent(S, t, y, lean)
   local s = S.act("Serpent"); if not s then return end
-  s:PivotTo(CF(14022, y, -31) * CFrame.Angles(0, rad(180), 0))
+  s:PivotTo(CF(14024, y, -37) * CFrame.Angles(0, rad(180), 0))
   S.cj(s, "Neck", CFrame.Angles(rad(-12) * (lean or 0) + rad(3) * sin(t * 2.1), 0, rad(2) * sin(t * 1.3)))
   S.cj(s, "Head", CFrame.Angles(rad(8) * (lean or 0), rad(6) * sin(t * 1.7), 0))
   S.cj(s, "Tail", CFrame.Angles(0, rad(10) * sin(t * 2.4), 0))
@@ -134,11 +134,11 @@ init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t)
   local up = 1 - (1 - H.sm(9.95, 10.75, t)) ^ 2
-  serpent(S, t, -32 + 17.5 * up + 0.6 * sin(t * 2), 0)
+  serpent(S, t, -30 + 15 * up + 0.6 * sin(t * 2), 0)
   if t > 10.0 and not S._spr then S._spr = true; S.emit("Spray", 90) end
   local p = S.act("Prince")
   if p then local ch = H.sm(10.4, 10.7, t); M.over(p, {ls = {rad(155) * ch, 0, rad(-12)}, rs = {rad(155) * ch, 0, rad(12)}}); S.face(p, ch > 0.5 and "laugh" or "open") end
-  return look(V3(14011.5, 0.6, -13.5):Lerp(V3(14012.5, 0.9, -14.2), S.ease(k)), V3(14021, 4 + 6 * up, -30)), 54, 0.003 * (1 - H.sm(10.6, 11.3, t))
+  return look(V3(14003.5, 1.6, -21.5):Lerp(V3(14004.2, 1.8, -22.2), S.ease(k)), V3(14021, 3 + 5 * up, -34)), 56, 0.003 * (1 - H.sm(10.6, 11.3, t))
 end, focus = function() return 18 end, focusR = 10, far = 0.15}
 -- 8  11.69-13.28  "One in ten thousand." blue tag; the duke's son smug, points at me
 L[8] = {t0 = 11.69, t1 = 13.28, light = "golden", need = {"Serpent", "Prince", "TagS"},
@@ -152,7 +152,7 @@ update = function(t, k, S)
   local p = S.act("Prince")
   if p then M.gesture(p, t, "point", 12.2, {holdAt = 0.85}); M.lookAt(p, V3(14010, 3, -17.5), 0.8); S.face(p, "smug") end
   local h = S.act("Hero"); if h then S.hface(h, "overlooked") end
-  return look(V3(14030.5, 1.0, -27.5):Lerp(V3(14029.6, 1.2, -26.6), S.ease(k)), V3(14018, 5.5, -21.5)), 54, 0.0015
+  return look(V3(14014.5, 2.4, -31):Lerp(V3(14015.2, 2.6, -30), S.ease(k)), V3(14020, 6, -22)), 56, 0.0015
 end, focus = function() return 13 end, focusR = 7, far = 0.2}
 -- 9  13.28-14.48  "I threw my coin," gold glint
 L[9] = {t0 = 13.28, t1 = 14.48, light = "golden", need = {"Hero", "Coin1"},

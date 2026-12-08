@@ -244,12 +244,12 @@ S[6] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5)
   for i = 1, 5 do G.fishModel("Fish" .. i, cols[i], 1.6); G.tag("Tag" .. i, "1 IN 2", "grey", 4, 1.25) end end
 -- 7 the duke's son got a sea serpent
 S[7] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(8)
-  G.serpent(ycf(14022, -30, -31, 180), 2.2)
-  G.emitter("Spray", CF(14022, -6, -31), {rate = 0, col = C(235, 248, 255), s0 = 2, s1 = 5, a0 = 0.2, l0 = 0.6, l1 = 1.2, v0 = 14, v1 = 26, spread = 35, acc = V3(0, -30, 0)}) end
+  G.serpent(ycf(14024, -30, -37, 180), 1.6)
+  G.emitter("Spray", CF(14024, -6, -37), {rate = 0, col = C(235, 248, 255), s0 = 2, s1 = 5, a0 = 0.2, l0 = 0.6, l1 = 1.2, v0 = 14, v1 = 26, spread = 35, acc = V3(0, -30, 0)}) end
 -- 8 one in ten thousand
-S[8] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5); G.serpent(ycf(14022, -15, -31, 180), 2.2); G.tag("TagS", "1 IN 10,000", "blue", 7, 1.6) end
+S[8] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5); G.serpent(ycf(14024, -15, -37, 180), 1.6); G.tag("TagS", "1 IN 10,000", "blue", 7, 1.6) end
 -- 9 I threw my coin
-S[9] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5); G.serpent(ycf(14022, -15, -31, 180), 2.2); G.coin("Coin1"); G.ring("Ring1") end
+S[9] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5); G.serpent(ycf(14024, -15, -37, 180), 1.6); G.coin("Coin1"); G.ring("Ring1") end
 -- 10 the whole sea drained out of the harbor
 S[10] = function() base(false, {slab = true}); G.kids(); G.hero(); G.prince(); G.crowd()
   G.emitter("DrainFoam", CF(13940, -8, -120), {rate = 60, col = C(240, 250, 255), s0 = 4, s1 = 9, a0 = 0.3, l0 = 1, l1 = 2, v0 = 10, v1 = 20, spread = 40, dir = Enum.NormalId.Front, shape = Enum.ParticleEmitterShape.Box}) end
@@ -277,20 +277,20 @@ S[17] = function() base(false); G.lev(); G.hero(); G.kids(); G.crowd()
 S[18] = function() base(false); G.lev(); G.hero(); G.kids(); G.prince(); G.crowd(5); G.soldiers(14, 14034, -17.3, 3.0, 2); G.captain(14031, -17.3, 90) end
 -- 19 with chains (OTS behind the soldiers)
 S[19] = S[18]
-local function drained(extra) base(false); G.lev(); G.hero(); G.kids(); G.prince() end
+local function drained(extra) base(false); G.lev(); G.hero(); G.kids({TownKidPip = true, TownKidNell = true, Mira = true}); G.prince() end
 local function crew() G.soldiers(16, 14070, -17.0, 3.2, 2); G.captain(14067, -16, 90) end
-local SERP = ycf(14023, -13, -29, 180)
-S[20] = function() drained(); G.crowd(); crew(); G.serpent(SERP, 2.2) end
+local SERP = ycf(14031, 5, -17.2, 90)
+S[20] = function() drained(); G.crowd(); crew(); G.serpent(SERP, 1.25) end
 S[21] = function() drained(); G.crowd(5); crew() end
-S[22] = function() drained(); G.crowd(); crew(); G.serpent(SERP, 2.2) end
+S[22] = function() drained(); G.crowd(); crew(); G.serpent(SERP, 1.25) end
 S[23] = function() drained(); crew() end
-S[24] = function() drained(); G.serpent(SERP, 2.2) end
-S[25] = function() drained(); G.crowd(5); G.serpent(SERP, 2.2) end
+S[24] = function() drained(); G.serpent(SERP, 1.25) end
+S[25] = function() drained(); G.crowd(5); G.serpent(SERP, 1.25) end
 S[26] = function() drained() end
-S[27] = function() drained(); G.serpent(SERP, 2.2) end
-S[28] = function() drained(); G.serpent(SERP, 2.2) end
-S[29] = function() drained(); G.crowd(); crew(); G.serpent(SERP, 2.2) end
-S[30] = function() drained(); G.serpent(SERP, 2.2) end
+S[27] = function() drained(); G.serpent(SERP, 1.25) end
+S[28] = function() drained(); G.serpent(SERP, 1.25) end
+S[29] = function() drained(); G.crowd(); crew(); G.serpent(SERP, 1.25) end
+S[30] = function() drained(); G.serpent(SERP, 1.25) end
 S[31] = function() base(false); G.lev(); G.hero() end
 S[32] = function() base(false, {slab = true}); G.lev(); G.hero()
   local wf = G.part("WaveFront", V3(300, 7, 10), CF(13905, -200, -270), C(225, 245, 250), M.SmoothPlastic); wf.Transparency = 1; wf.CastShadow = false
