@@ -5,9 +5,9 @@ local K = {}
 local V3, CF = Vector3.new, CFrame.new
 local rad = math.rad
 K.N = 34; K.SEG = 4.0; K.H = 2.1
-K.COL = {body = Color3.fromRGB(24, 36, 62), plate = Color3.fromRGB(38, 62, 98), belly = Color3.fromRGB(186, 150, 86),
-  spike = Color3.fromRGB(14, 20, 34), glow = Color3.fromRGB(255, 186, 72), eye = Color3.fromRGB(255, 204, 72),
-  horn = Color3.fromRGB(176, 158, 120), frill = Color3.fromRGB(28, 96, 118), tooth = Color3.fromRGB(242, 236, 220),
+K.COL = {body = Color3.fromRGB(24, 36, 62), plate = Color3.fromRGB(40, 72, 112), belly = Color3.fromRGB(160, 124, 70),
+  spike = Color3.fromRGB(18, 44, 62), glow = Color3.fromRGB(255, 186, 72), eye = Color3.fromRGB(255, 204, 72),
+  horn = Color3.fromRGB(96, 102, 116), frill = Color3.fromRGB(28, 96, 118), tooth = Color3.fromRGB(242, 236, 220),
   mouth = Color3.fromRGB(110, 26, 34), nose = Color3.fromRGB(8, 10, 16)}
 function K.radius(i) local u = (i - 1) / (K.N - 1); return 4.4 + 4.3 * (1 - u) ^ 1.35 end
 local function mk(model, seg, off, size, col, mat, shape, name, extra)
@@ -28,10 +28,10 @@ function K.build(parent, name, cf0)
     local r = K.radius(i)
     mk(m, i, CFrame.Angles(0, rad(90), 0), V3(SG * 1.3, 2 * r, 2 * r), C.body, nil, Enum.PartType.Cylinder, "Core")
     mk(m, i, CF(0, 0, -SG * 0.5), V3(2 * r * 1.01, 2 * r * 1.01, 2 * r * 1.01), C.body, nil, Enum.PartType.Ball, "Joint")
-    mk(m, i, CF(0, -0.8 * r, 0), V3(1.25 * r, 0.42 * r, SG * 1.02), C.belly, nil, nil, "Belly")
-    mk(m, i, CF(0, 0.55 * r, 0) * CFrame.Angles(rad(-8), 0, 0), V3(1.1 * r, 0.5 * r, SG * 0.9), C.plate, nil, nil, "Plate")
+    mk(m, i, CF(0, -0.78 * r, 0), V3(1.05 * r, 0.4 * r, SG * 1.02), C.belly, nil, nil, "Belly")
+    mk(m, i, CF(0, 0.62 * r, 0) * CFrame.Angles(rad(-8), 0, 0), V3(1.2 * r, 0.5 * r, SG * 0.9), C.plate, nil, nil, "Plate")
     local sh = 0.75 + 0.35 * math.abs(math.sin(i * 0.9))
-    mk(m, i, CF(0, 1.0 * r, SG * 0.15) * CFrame.Angles(rad(-38), 0, 0), V3(0.22 * r, 1.0 * r * sh, 0.55 * r), C.spike, nil, nil, "Spike")
+    mk(m, i, CF(0, 1.0 * r, SG * 0.1) * CFrame.Angles(rad(-40), 0, 0), V3(0.28 * r, 1.5 * r * sh, 0.7 * r), C.spike, nil, nil, "Spike")
     if i % 2 == 0 then
       for s = -1, 1, 2 do
         mk(m, i, CF(s * 0.93 * r, 0.12 * r, 0), V3(0.3 * r, 0.3 * r, 0.3 * r), C.glow, Enum.Material.Neon, Enum.PartType.Ball, "Glow", function(p) p.CastShadow = false end)
@@ -48,13 +48,13 @@ function K.build(parent, name, cf0)
   local function hp(off, size, col, mat, shape, nm, ex) local o = off - off.Position + off.Position * H; return mk(m, 0, o, size * H, col, mat, shape, nm, ex) end
   local function jp(off, size, col, mat, shape, nm, ex) local o = off - off.Position + off.Position * H; return mk(m, -1, o, size * H, col, mat, shape, nm, ex) end
   local CYZ = CFrame.Angles(0, rad(90), 0)
-  hp(CF(0, 1.0, -3.0), V3(6.2, 6.2, 6.2), C.body, nil, Enum.PartType.Ball, "Skull")
+  hp(CF(0, 1.0, -3.0), V3(5.6, 5.6, 5.6), C.body, nil, Enum.PartType.Ball, "Skull")
   hp(CF(0, 0.35, -8.4) * CYZ, V3(8.6, 4.2, 4.2), C.body, nil, Enum.PartType.Cylinder, "Snout")
   hp(CF(0, 0.25, -12.4) * CYZ, V3(3.6, 3.3, 3.3), C.body, nil, Enum.PartType.Cylinder, "Snout2")
   hp(CF(0, 0.25, -14.0), V3(3.3, 3.3, 3.3), C.body, nil, Enum.PartType.Ball, "NoseTip")
   hp(CF(0, 2.15, -9.2) * CFrame.Angles(rad(-9), 0, 0), V3(2.0, 0.7, 9.0), C.plate, nil, nil, "NoseRidge")
   for s = -1, 1, 2 do
-    hp(CF(s * 2.0, 0.1, -5.4), V3(4.2, 4.2, 4.2), C.body, nil, Enum.PartType.Ball, "Cheek")
+    hp(CF(s * 1.85, 0.0, -5.7), V3(3.2, 3.2, 3.2), C.body, nil, Enum.PartType.Ball, "Cheek")
     hp(CF(s * 1.0, 1.6, -15.0), V3(0.7, 0.7, 0.7), C.nose, nil, Enum.PartType.Ball, "Nostril")
     hp(CF(s * 2.05, 3.05, -6.4) * CFrame.Angles(rad(-6), s * rad(-12), s * rad(22)), V3(2.0, 0.95, 4.8), C.spike, nil, nil, "Brow")
     hp(CF(s * 2.35, 2.25, -6.7), V3(1.45, 1.45, 1.45), C.eye, Enum.Material.Neon, Enum.PartType.Ball, "Eye", function(p) p.CastShadow = false
@@ -68,7 +68,7 @@ function K.build(parent, name, cf0)
       pos = pos + dir * L[k] * 0.92
       dir = (dir + V3(0, 0.16, 0.05)).Unit
     end
-    hp(CFrame.new(pos), V3(0.76, 0.76, 0.76), C.horn, nil, Enum.PartType.Ball, "HornTip")
+    hp(CFrame.new(pos), V3(0.76, 0.76, 0.76), Color3.fromRGB(210, 178, 110), nil, Enum.PartType.Ball, "HornTip")
     for f = 0, 4 do
       local a = rad(-50 + f * 28)
       hp(CF(s * 2.9, 0.6, -1.6) * CFrame.Angles(0, s * rad(-28), 0) * CFrame.Angles(a, 0, 0) * CF(0, 0, 2.3), V3(0.22, 0.9, 4.8), C.frill, nil, nil, "Frill", function(p) p.Transparency = 0.08 end)
