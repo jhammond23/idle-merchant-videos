@@ -36,7 +36,7 @@ function K.build(parent, name)
     mk(m, i, CFrame.Angles(0, rad(90), 0), V3(SG * 1.3, 2 * r, 2 * r), C.body, MAT.Glacier, Enum.PartType.Cylinder, "Core")
     mk(m, i, CF(0, 0, -SG * 0.5), V3(2 * r * 1.01, 2 * r * 1.01, 2 * r * 1.01), C.body, MAT.Glacier, Enum.PartType.Ball, "Joint")
     mk(m, i, CF(0, -0.8 * r, 0), V3(1.3 * r, 0.42 * r, SG * 1.02), C.belly, MAT.Snow, nil, "Belly")
-    mk(m, i, CF(0, 0.58 * r, 0) * CFrame.Angles(rad(-8), 0, 0), V3(1.25 * r, 0.5 * r, SG * 0.92), C.plate, MAT.Ice, nil, "Plate")
+    mk(m, i, CF(0, 0.6 * r, 0) * CFrame.Angles(rad(-8), 0, 0), V3(0.95 * r, 0.45 * r, SG * 0.9), C.plate, MAT.Glass, nil, "Plate", glass(0.35))
     local sh = 0.7 + 0.45 * math.abs(math.sin(i * 0.9))
     mk(m, i, CF(0, 1.0 * r, SG * 0.15) * CFrame.Angles(rad(-34), 0, 0), V3(0.3 * r, 1.25 * r * sh, 0.5 * r), C.spike, MAT.Glass, nil, "Spike", glass(0.12))
     if i % 2 == 0 then
@@ -46,7 +46,7 @@ function K.build(parent, name)
     end
     if i >= K.N - 7 then -- snow mane along the neck
       for s = -1, 1, 2 do
-        mk(m, i, CF(s * 0.7 * r, 0.75 * r, 0) * CFrame.Angles(rad(-20), 0, s * rad(-38)), V3(0.6 * r, 1.1 * r, 0.9 * r), C.mane, MAT.Snow, nil, "Mane")
+        mk(m, i, CF(s * 0.62 * r, 0.72 * r, SG * 0.1 * s), V3(0.8 * r, 0.8 * r, 0.8 * r), C.mane, MAT.Snow, Enum.PartType.Ball, "Mane")
       end
     end
   end
@@ -80,13 +80,13 @@ function K.build(parent, name)
   hp(CF(0, 2.35, -8.8) * CFrame.Angles(rad(-9), 0, 0), V3(2.6, 0.8, 8.4), C.plate, MAT.Ice, nil, "NoseRidge")
   for s = -1, 1, 2 do
     hp(CF(s * 1.95, 0.1, -5.6), V3(3.3, 3.3, 3.3), C.body, MAT.Glacier, Enum.PartType.Ball, "Cheek")
-    hp(CF(s * 1.1, 1.75, -14.3), V3(0.8, 0.8, 0.8), C.nose, nil, Enum.PartType.Ball, "Nostril")
-    hp(CF(s * 2.1, 3.15, -6.3) * CFrame.Angles(rad(-6), s * rad(-12), s * rad(22)), V3(2.1, 0.95, 4.8), C.plate, MAT.Ice, nil, "Brow")
-    hp(CF(s * 2.4, 2.25, -6.7), V3(1.55, 1.55, 1.55), C.eye, MAT.Neon, Enum.PartType.Ball, "Eye", function(p) p.CastShadow = false
+    hp(CF(s * 1.05, 1.6, -14.0), V3(0.5, 0.5, 0.5), C3(80, 130, 180), nil, Enum.PartType.Ball, "Nostril")
+    hp(CF(s * 2.15, 3.2, -6.3) * CFrame.Angles(rad(-6), s * rad(-12), s * rad(22)), V3(1.5, 0.6, 4.4), C.spike, MAT.Glass, nil, "Brow", glass(0.15))
+    hp(CF(s * 2.45, 2.3, -6.9), V3(1.9, 1.9, 1.9), C.eye, MAT.Neon, Enum.PartType.Ball, "Eye", function(p) p.CastShadow = false
       local l = Instance.new("PointLight"); l.Color = C.eye; l.Brightness = 1.6; l.Range = 12; l.Shadows = false; l.Parent = p end)
-    hp(CF(s * 3.1, 2.25, -6.75), V3(0.12, 1.1, 0.3), C.nose, nil, nil, "Pupil", function(p) p.CastShadow = false end)
+    hp(CF(s * 3.32, 2.3, -6.95), V3(0.12, 1.35, 0.34), C.nose, nil, nil, "Pupil", function(p) p.CastShadow = false end)
     -- antlers: a main beam with two tines
-    local pos = V3(s * 1.9, 3.4, -2.4); local dir = V3(s * 0.32, 0.55, 0.77).Unit
+    local pos = V3(s * 1.9, 3.4, -2.4); local dir = V3(s * 0.42, 0.42, 0.8).Unit
     local L, R = {3.0, 2.8, 2.4, 2.0}, {0.72, 0.6, 0.48, 0.34}
     for k = 1, 4 do
       local c = pos + dir * L[k] / 2
@@ -113,7 +113,7 @@ function K.build(parent, name)
     for k = 1, 4 do
       local len = 2.6 - k * 0.25
       local c = wp + wd * len / 2
-      hp(CFrame.lookAt(c, c + wd) * CYZ, V3(len, 0.22, 0.22), C.whisk, MAT.Neon, Enum.PartType.Cylinder, "Whisker", function(p) p.CastShadow = false end)
+      hp(CFrame.lookAt(c, c + wd) * CYZ, V3(len, 0.3, 0.3), C.whisk, MAT.Neon, Enum.PartType.Cylinder, "Whisker", function(p) p.CastShadow = false end)
       wp = wp + wd * len * 0.95; wd = (wd + V3(0, -0.16, 0.34)).Unit
     end
   end
