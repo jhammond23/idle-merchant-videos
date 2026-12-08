@@ -185,8 +185,8 @@ local function hero(x, z, yaw) local h = castAt("Hero", "Hero", x or HERO_P.X, z
 local function grandma(x, z, yaw) local g = castAt("Grandma", "Grandma", x or 7988, z or 41.5, yaw or 0); return g end
 local function king(drawn) local k = castAt("King", "King", 8000.4, -57.1, 180, 8.94); if drawn then G.sword(k, "void", 1.1); G.stag("KTag", "1 OF 1", "void", 6.4, 1.7) end; return k end
 local function prince() return castAt("Prince", "Prince", 8011, 39, 0) end
-local function boy() local b = castAt("TownKidFinn", "Boy", OPP_P.X - 0.6, OPP_P.Z, 90); G.sword(b, "blue", 0.9); G.stag("BTag", "1 IN 1,000", "blue", 4.4, 1.35); G.half("BlueTop", "blue", 1.4); return b end
-local function knight(x, z) local k = castAt("KnightCrimson", "Knight", x or OPP_P.X + 0.4, z or OPP_P.Z, 90); G.sword(k, "purple", 1); G.stag("NTag", "1 IN 100,000", "purple", 5.4, 1.4); G.shards("PShard", 14, C(170, 100, 245), M.Glass, 0.9, 3); return k end
+local function boy() local b = castAt("TownKidFinn", "Boy", OPP_P.X - 0.6, OPP_P.Z, 90); G.sword(b, "blue", 0.9); G.stag("BTag", "1 IN 1,000", "blue", 3.4, 1.05); G.half("BlueTop", "blue", 1.4); return b end
+local function knight(x, z) local k = castAt("KnightCrimson", "Knight", x or OPP_P.X + 0.4, z or OPP_P.Z, 90); G.sword(k, "purple", 1); G.stag("NTag", "1 IN 100,000", "purple", 4.4, 1.15); G.shards("PShard", 14, C(170, 100, 245), M.Glass, 0.9, 3); return k end
 local function champion(x, z, yaw)
   local c = castAt("KnightCaptain", "Champion", x or OPP_P.X + 1.2, z or OPP_P.Z, yaw or 90)
   c:ScaleTo(1.35); c:PivotTo(c:GetPivot()); hip(c)

@@ -42,16 +42,16 @@ L[1] = {t0 = 0.0, t1 = 2.89, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local e = H.eout(clamp(t / 1.15, 0, 1))
-  local camFrom, camTo = V3(7999, 34, 36), V3(7995.2, 4.6, 10.6)
+  local camFrom, camTo = V3(8004, 15, 30), V3(7994.0, 4.2, 9.8)
   local cam = camFrom:Lerp(camTo, e) + V3(0.6 * sm(1.2, 2.89, t), 0.3 * sm(1.2, 2.89, t), -0.8 * sm(1.2, 2.89, t))
   local h = common(S, t, cam, {hero = {HP, 0}, heroAnim = true, tagLift = 1.5})
   if h then M.idle(h, t, 0.3); H.arm(h, 62, 25); S.hface(h, "determined") end
   local c = champ(S, V3(7998.5, 0, -20), rad(180))
-  if c then M.idle(c, t, 0.9); H.arm(c, 148, 10); S.face(c, "smug"); H.swordTag(S, "CTagGold", c, cam, 1, 0, 2.2) end
+  if c then M.idle(c, t, 0.9); H.arm(c, 148, 10); S.face(c, "smug"); H.swordTag(S, "CTagGold", c, cam, 1, 0, 1.4) end
   fans(S, t, cam, nil, nil, V3(7997, 3, 4), 138, true)
   H.crowdTags(S, cam, 1, nil, 0, t)
-  local tgt = V3(7997.6, 4.2, 1.5):Lerp(V3(7997.8, 4.6, 0.6), sm(1.2, 2.89, t))
-  return look(cam, V3(7999, 4, -14):Lerp(tgt, e)), lerp(74, 50, e), 0.004 * (1 - e)
+  local tgt = V3(7998.0, 5.2, 0.5):Lerp(V3(7998.2, 5.6, -0.4), sm(1.2, 2.89, t))
+  return look(cam, V3(7999, 6, -30):Lerp(tgt, e)), lerp(66, 52, e), 0.004 * (1 - e)
 end, focus = function(t) return lerp(40, 9, H.eout(clamp(t / 1.15, 0, 1))) end, focusR = 12, far = 0.15}
 -- 2  2.89-4.78  "It shows how rare that sword is."  a fan at the fence draws his sword; the grey tag pops up over it
 L[2] = {t0 = 2.89, t1 = 4.78, light = "golden",
@@ -197,14 +197,14 @@ end, focus = function() return 9 end, focusR = 5, far = 0.35}
 L[13] = {t0 = 23.44, t1 = 24.57, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(7999.0, 3.3, 1.6):Lerp(V3(7999.9, 3.4, 2.1), S.ease(k))
+  local cam = V3(7997.4, 2.4, -1.2):Lerp(V3(7998.4, 2.6, -0.3), S.ease(k))
   common(S, t, cam, {hero = {HP, W90}})
   local h = S.act("Hero"); if h then H.guard(h, 75) end
   local b = boyAt(S)
   if b then M.idle(b, t, 0.2); H.guard(b, 78 + 6 * sm(23.5, 23.9, t)); S.face(b, "smug")
     H.swordTag(S, "BTag", b, cam, sm(23.47, 23.6, t), sm(23.58, 23.7, t) * (1 - sm(23.7, 24.0, t)), 1.3) end
   if t > 23.5 and once(S, "spk") and b then H.burst(S, "Spark", (H.tip(b) or V3(8001, 5, 4)) + V3(0, 1.2, 0), 30) end
-  return look(cam, b and ((H.tip(b) or V3(8002, 4, 4)) + V3(0, 0.2, 0)) or V3(8002, 4, 4)), 42
+  return look(cam, V3(8002.6, 4.0, 4)), 44
 end, focus = function() return 4.5 end, focusR = 3, far = 0.45}
 -- 14  24.57-25.30  "He swung."  side, low: the overhead chop comes down
 L[14] = {t0 = 24.57, t1 = 25.30, light = "golden",
