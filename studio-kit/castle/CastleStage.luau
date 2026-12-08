@@ -194,12 +194,17 @@ S[16] = function() G.burst("Spark", C(255, 230, 150)) end
 S[17] = function() pebble(); max(CX + 15.2, CZ + 11.5, 0); for i = 1, 8 do G.part("Crumb" .. i, V3(0.12, 0.08, 0.12), CF(0, -300, 0), C(214, 158, 88), M.SmoothPlastic) end
   local bl = G.part("BiteLoaf", V3(1.3, 0.65, 0.75), CF(0, -300, 0), C(205, 140, 70), M.SmoothPlastic); local mh = Instance.new("SpecialMesh"); mh.MeshType = Enum.MeshType.Sphere; mh.Parent = bl end
 S[18] = function() local x, z = polar(84, 37.6); max(x, z, 0, 0) end
-S[19] = function() pebble(); local x, z = polar(96, 40.3); local lg = G.part("FallLog", V3(14.5, 1.6, 1.6), CF(x, 9.2, z) * ANG(0, 0, rad(90)), C(118, 80, 48), M.Wood, Enum.PartType.Cylinder); lg:SetAttribute("Base", V3(x, 0, z)); G.burst("Dust", C(140, 110, 80), "dust") end
+S[19] = function() pebble(); G.burst("Dust", C(140, 110, 80), "dust") end
 S[20] = function() army(5, 22, -238, 4.2, 4.6, 1); banner("Banner1", CX - 22, -246); banner("Banner2", CX + 25, -250); banner("Banner3", CX + 2, -252) end
 S[21] = function() ghostWall(); for i = 1, 5 do villager(i, CX + 8 + i * 1.9, CZ + 22 + (i % 2) * 1.5, 0, 0) end; G.burst("Spark", C(255, 220, 120)) end
 S[22] = function() for i = 1, 9 do local row = math.floor((i - 1) / 3); skel(i, CX - 3.2 + ((i - 1) % 3) * 3.2 + row * 1.2, -118 - row * 3.4, 180, ground(CX, -118 - row * 3.4), true) end; fog("Fog", CF(CX, 2.5, -120), V3(30, 1, 20), C(150, 150, 170)) end
 S[23] = function() local x, z = polar(12, 39.4); max(x, z, 0, WY); pebble() end
-S[24] = function() for i = 1, 4 do villager(i, CX - 13 + i * 1.8, CZ - 10.5 + (i % 2) * 1.4, 0, 0) end end
+S[24] = function()
+  -- four villagers watching the tower, far enough from the lens to read as heads along the bottom edge
+  local ce, tw = V3(CX - 3.0, 0, CZ - 4.8), V3(CX - 23, 0, CZ - 22)
+  local f = (tw - ce).Unit; local r = V3(-f.Z, 0, f.X)
+  for i, o in ipairs({{-1.7, 0}, {-0.55, 0.8}, {0.6, 0.3}, {1.75, 1.0}}) do local p = ce + f * (11 + o[2]) + r * o[1]; villager(i, p.X, p.Z, 0, 0) end
+end
 S[25] = function() max(CX - 17, CZ - 6, 0) end
 S[26] = function() G.burst("Dust", C(160, 150, 150), "dust"); G.burst("Dust2", C(120, 110, 110), "dust")
   for i, d in ipairs({{0, 2.6, 3.2, 2.4, C(190, 150, 255)}, {2.5, 4.5, 6.5, 1.4, C(255, 200, 150)}}) do

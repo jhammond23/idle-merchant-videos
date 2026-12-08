@@ -125,17 +125,17 @@ L[8] = {t0 = 11.72, t1 = 12.79, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local mp = H.polar(25, 39.4, WY)
-  local cam = H.polar(17.5, 39.0, WY + 1.3):Lerp(H.polar(18.6, 39.1, WY + 1.45), S.ease(k))
+  local cam = H.polar(15.8, 38.8, WY + 2.3):Lerp(H.polar(16.9, 38.9, WY + 2.45), S.ease(k))
   local h = S.act("Max")
   if h then
-    H.place(h, mp, H.yaw(mp, cam)); M.idle(h, t, 0.3)
+    H.place(h, mp, H.yaw(mp, cam)); M.idle(h, t, 0.3); M.lookAt(h, cam, 0.9)
     local sal = sm(11.75, 11.95, t)
     H.arm(h, lerp(10, 132, sal), lerp(8, 128, sal), {waist = {rad(4), 0, 0}})
     H.helmet(h, sm(12.25, 12.38, t))
     if t < 12.3 then H.talk(S, h, t) else S.hface(h, "shocked") end
   end
   H.idleAll(S, t, {Max = true})
-  return look(cam, mp + V3(0, 4.4, 0)), 50
+  return look(cam, mp + V3(0, 4.7, 0)), 50
 end, focus = function() return 5.4 end, focusR = 6, far = 0.25}
 -- 9  12.79-14.34  "This is Pebble. He's a snail."  macro at Pebble's eye level on the walkway
 L[9] = {t0 = 12.79, t1 = 14.34, light = "sunset",
@@ -187,9 +187,9 @@ update = function(t, k, S)
   local cam = (mp + V3(3.6, 2.4, -8.5)):Lerp(mp + V3(3.0, 2.3, -7.4), S.ease(k))
   local h = S.act("Max")
   if h then
-    H.place(h, mp, H.yaw(mp, cam) + rad(32)); M.idle(h, t, 0.3)
+    H.place(h, mp, H.yaw(mp, cam) + rad(18)); M.idle(h, t, 0.3)
     local pt = sm(18.3, 18.55, t)
-    H.arm(h, lerp(10, 92, pt), lerp(8, 5, pt), {waist = {rad(-6 * pt), 0, 0}})
+    M.over(h, {rs = {rad(lerp(10, 72, pt)), 0, rad(-16 * pt)}, re = {rad(lerp(8, 4, pt)), 0, 0}, waist = {rad(-6 * pt), 0, 0}})
     H.talk(S, h, t); M.lookAt(h, cam, 0.8)
   end
   for i = 1, 3 do

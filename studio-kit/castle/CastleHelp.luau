@@ -46,7 +46,35 @@ function H.arms(m, rr, lr, elbow, spread)
   M.over(m, {rs = {rad(rr), 0, -s}, re = {rad(elbow or 10), 0, 0}, ls = {rad(lr), 0, s}, le = {rad(elbow or 10), 0, 0}})
 end
 function H.humans(S) local l = {} for _, m in ipairs(S.stage:GetChildren()) do if m:IsA("Model") and m:FindFirstChildOfClass("Humanoid") then l[#l + 1] = m end end return l end
-function H.prepAll(S) M.preload(H.humans(S), {"idle", "walk", "run", "point", "cheer", "laugh"}) end
+-- the stockade log nearest angle a, plus its pointed tips (shot 19 topples it; every shot's init stands it back up)
+function H.wallLog(a)
+  local St = WORLD.Set:FindFirstChild("Stockade"); if not St then return nil end
+  local want = H.polar(a, 41.7, 0)
+  local best, bd
+  for _, p in ipairs(St:GetChildren()) do
+    if p.Name == "Log" and p:IsA("BasePart") then
+      local q = p:GetAttribute("RestCF"); q = q and q.Position or p.Position
+      local d = (V3(q.X, 0, q.Z) - want).Magnitude
+      if not bd or d < bd then best, bd = p, d end
+    end
+  end
+  if not best then return nil end
+  local bp = (best:GetAttribute("RestCF") or best.CFrame).Position
+  local list = {best}
+  for _, p in ipairs(St:GetChildren()) do
+    if (p.Name == "Tip" or p.Name == "Tip2") and p:IsA("BasePart") then
+      local q = (p:GetAttribute("RestCF") or p.CFrame).Position
+      if (V3(q.X, 0, q.Z) - V3(bp.X, 0, bp.Z)).Magnitude < 0.3 then list[#list + 1] = p end
+    end
+  end
+  for _, p in ipairs(list) do if not p:GetAttribute("RestCF") then p:SetAttribute("RestCF", p.CFrame) end end
+  return list, bp
+end
+function H.resetWall()
+  local St = WORLD.Set:FindFirstChild("Stockade"); if not St then return end
+  for _, p in ipairs(St:GetChildren()) do local r = p:GetAttribute("RestCF"); if r then p.CFrame = r end end
+end
+function H.prepAll(S) H.resetWall(); M.preload(H.humans(S), {"idle", "walk", "run", "point", "cheer", "laugh"}) end
 function H.idleAll(S, t, skip)
   for i, m in ipairs(H.humans(S)) do if not (skip and skip[m.Name]) then M.idle(m, t, m:GetAttribute("Ph") or i * 0.77) end end
 end
