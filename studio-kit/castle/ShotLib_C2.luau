@@ -88,7 +88,7 @@ end, focus = function() return 9 end, focusR = 5, far = 0.3}
 L[20] = {t0 = 32.56, t1 = 35.26, light = "storm",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(CX + 3, 14.5, CZ - 36):Lerp(V3(CX + 2, 14.8, CZ - 40), S.ease(k))
+  local cam = V3(CX + 3, 17.2, CZ - 35):Lerp(V3(CX + 2, 17.4, CZ - 38.5), S.ease(k))
   for _, m in ipairs(S.stage:GetChildren()) do
     if m.Name:find("^Sk") then
       local ph = m:GetAttribute("Ph") or 0
@@ -131,7 +131,7 @@ L[22] = {t0 = 38.96, t1 = 40.63, light = "storm",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local gy = H.topAt(CX + 1.5, -107)
-  local cam = V3(CX + 1.5, gy + 1.3, -107):Lerp(V3(CX + 1.3, gy + 1.25, -108.2), S.ease(k))
+  local cam = V3(CX + 1.5, gy + 2.2, -107):Lerp(V3(CX + 1.3, gy + 2.1, -108.2), S.ease(k))
   for i = 1, 9 do
     local m = S.act("Sk" .. i)
     if m then
@@ -142,7 +142,7 @@ update = function(t, k, S)
     end
   end
   if once(S, "fog") then H.warmFog(S) end
-  return look(cam, V3(CX, gy + 4.6, -120)) * ANG(0, 0, rad(14)), 58
+  return look(cam, V3(CX, gy + 4.4, -120)) * ANG(0, 0, rad(14)), 58
 end, focus = function() return 12 end, focusR = 6, far = 0.25}
 -- 23  40.63-42.66  "Pebble's going to need a bigger shell."  Pebble pulls into his shell and trembles; Max glances down
 L[23] = {t0 = 40.63, t1 = 42.66, light = "sunset",
@@ -247,7 +247,7 @@ init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local m = S.act("Catapult")
   local face = m and m:GetAttribute("Face") or CF()
-  local cam = (face * CF(-5.5, 3.2, -2.5)).Position
+  local cam = (face * CF(-3.8, 2.0, 3.0)):Lerp(face * CF(-3.4, 1.9, 2.4), S.ease(k)).Position
   local fire = eout(sm(52.3, 52.48, t))
   if m then
     local arm = m.Arm; local rest = arm:GetAttribute("Rest")
@@ -259,43 +259,47 @@ update = function(t, k, S)
     end
   end
   for i = 1, 2 do local v = S.act("V" .. i); if v then M.gesture(v, t, "cheer", 52.5, {loop = true, seed = i}) end end
-  return look(cam, (face * CF(0, 3.2, -1.0)).Position), 56
+  return look(cam, (face * CF(0, 3.8, -1.2)).Position), 60
 end, focus = function() return 6 end, focusR = 3, far = 0.3}
--- 31  52.91-54.05  "A cabbage launcher?"  Pebble rides the launcher; a cabbage bonks a skeleton's helmet clean off
+-- 31  52.91-54.05  "A cabbage launcher?"  Pebble rides the launcher; a skeleton peeking over the wall gets its helmet bonked clean off
 L[31] = {t0 = 52.91, t1 = 54.05, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
+  -- Pebble rides the launcher on the walkway; a skeleton peeks over the wall top; the cabbage bonks its helmet off
   local m = S.act("Launcher")
   local face = m and m:GetAttribute("Face") or CF()
   local fire = eout(sm(52.98, 53.12, t))
   local target = S.act("Sk1")
-  local thead = target and target:FindFirstChild("Head") and target.Head.Position or (face * CF(0, 5, -18)).Position
-  local hit = 53.55
+  local hit = 53.5
+  local P0 = target and target:GetAttribute("P0")
+  if target and P0 then
+    local up, drop = sm(52.9, 53.12, t), sm(53.68, 53.95, t)
+    H.place(target, P0 + V3(0, -1.8 * (1 - up) - 4.5 * drop * drop, 0), H.yaw(V3(P0.X, 0, P0.Z), V3(CX, 0, CZ)))
+    M.idle(target, t, 2); if t > hit then M.over(target, {neck = {rad(-25), 0, rad(15)}}) end
+  end
+  local thead = target and target:FindFirstChild("Head") and target.Head.Position or H.polar(146, 43.4, 17.3)
   if m then
     local arm = m.Arm; local rest = arm:GetAttribute("Rest")
     arm:PivotTo(rest * ANG(rad(-110) * fire, 0, 0))
     local ammo = m:FindFirstChild("Ammo")
     if ammo then
-      local from = (face * CF(0, 3.5, 4.2)).Position
-      if t < 53.1 then ammo.CFrame = arm.Bucket.CFrame * CF(0, 0.6, 0)
-      elseif t < hit then local u = (t - 53.1) / (hit - 53.1); ammo.CFrame = CF(from:Lerp(thead + V3(0, 0.8, 0), u) + V3(0, 6 * u * (1 - u), 0)) * ANG(u * 9, u * 5, 0)
+      local from = arm.Bucket.Position
+      if t < 53.1 then ammo.CFrame = arm.Bucket.CFrame * CF(0, 0.6, 0); S._from = nil
+      elseif t < hit then S._from = S._from or from; local u = (t - 53.1) / (hit - 53.1); ammo.CFrame = CF(S._from:Lerp(thead + V3(0, 0.8, 0), u) + V3(0, 3 * u * (1 - u), 0)) * ANG(u * 9, u * 5, 0)
       else local u = t - hit; ammo.CFrame = CF(thead + V3(1.5 * u, 0.8 + 3 * u - 9 * u * u, 2 * u)) end
     end
-    H.pebbleAt(S, (face * CF(1.1, 0, 0.6)).Position, H.yaw((face * CF(1.1, 0, 0.6)).Position, thead), {look = 0, tilt = 0.2 * fire})
+    local pp = (face * CF(1.0, 0.6, 1.2)).Position
+    H.pebbleAt(S, pp, H.yaw(pp, thead), {look = 0, tilt = 0.2 * fire})
   end
   local helm = S.act("BonkHelm")
   if helm and target then
     if t < hit then helm.CFrame = target.Head.CFrame * CF(0, 0.55, 0)
-    else local u = t - hit; helm.CFrame = target.Head.CFrame * CF(0, 0.55 + 6 * u - 9 * u * u, 2.5 * u) * ANG(-u * 12, 0, u * 4) end
-  end
-  if target then
-    H.place(target, target:GetAttribute("P0") or target:GetPivot().Position, target:GetAttribute("Yaw") or 0)
-    M.idle(target, t, 2); if t > hit then M.over(target, {neck = {rad(-25), 0, rad(15)}}) end
+    else local u = t - hit; helm.CFrame = target.Head.CFrame * CF(0, 0.55 + 7 * u - 9 * u * u, 2.5 * u) * ANG(-u * 12, 0, u * 4) end
   end
   if t > hit and once(S, "bonk") then H.burst(S, "Spark", thead + V3(0, 0.8, 0), 30) end
-  local cam = (face * CF(-4.5, 4.5, 6.5)).Position
-  return look(cam, (face * CF(0, 2.5, -9)).Position), 58
-end, focus = function() return 10 end, focusR = 6, far = 0.25}
+  local cam = H.polar(136, 27, 13.5):Lerp(H.polar(136.4, 27.8, 13.4), S.ease(k))
+  return look(cam, H.polar(143, 41, 12.6)), 66
+end, focus = function() return 15 end, focusR = 8, far = 0.25}
 -- 32  54.05-56.87  "Most liked comment comes true, and your name goes on it."  Max taps the YOUR NAME HERE plank, points at you
 L[32] = {t0 = 54.05, t1 = 56.87, light = "sunset",
 init = function(S) H.prepAll(S) end,
