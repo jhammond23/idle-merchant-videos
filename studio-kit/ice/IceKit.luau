@@ -4,16 +4,16 @@
 local K = {}
 local V3, CF = Vector3.new, CFrame.new
 local rad = math.rad
-K.N = 36; K.SEG = 4.2; K.H = 2.0
+K.N = 36; K.SEG = 3.5; K.H = 1.65; K.RS = 0.82
 local C3 = Color3.fromRGB
 K.COL = {body = C3(178, 214, 240), plate = C3(214, 240, 255), belly = C3(242, 248, 255), spike = C3(168, 222, 255),
-  glow = C3(120, 228, 255), eye = C3(150, 246, 255), horn = C3(226, 246, 255), mane = C3(250, 252, 255),
+  glow = C3(120, 228, 255), eye = C3(70, 210, 255), horn = C3(226, 246, 255), mane = C3(250, 252, 255),
   mouth = C3(34, 62, 118), tooth = C3(246, 252, 255), nose = C3(40, 66, 110), claw = C3(205, 238, 255), whisk = C3(170, 240, 255)}
 local MAT = Enum.Material
 function K.radius(i)
   local u = (i - 1) / (K.N - 1)
-  if u < 0.42 then return 1.3 + 5.1 * math.min(1, u / 0.42) ^ 0.75 end
-  return 6.4 - 1.9 * (u - 0.42) / 0.58
+  if u < 0.42 then return K.RS * (1.3 + 5.1 * math.min(1, u / 0.42) ^ 0.75) end
+  return K.RS * (6.4 - 1.9 * (u - 0.42) / 0.58)
 end
 K.LEGS = {{K.N - 6, -1, true}, {K.N - 6, 1, true}, {K.N - 21, -1, false}, {K.N - 21, 1, false}}
 local function mk(model, seg, off, size, col, mat, shape, name, extra)
@@ -53,7 +53,8 @@ function K.build(parent, name)
   -- legs: seg = 100 + leg index, built in a hip frame (-Z = forward, +Y = up)
   for k, L in ipairs(K.LEGS) do
     local s = L[2]; local front = L[3]
-    local function lp(off, size, col, mat, shape, nm, ex) return mk(m, 100 + k, off, size, col, mat, shape, nm, ex) end
+    local LS = K.RS
+    local function lp(off, size, col, mat, shape, nm, ex) local o = off - off.Position + off.Position * LS; return mk(m, 100 + k, o, size * LS, col, mat, shape, nm, ex) end
     local up0 = CF(0, 0, 0) * CFrame.Angles(rad(front and 18 or -12), 0, s * rad(-28))
     lp(up0 * CF(0, -3.4, 0), V3(3.2, 7.4, 3.2), C.body, MAT.Glacier, nil, "Thigh")
     lp(up0 * CF(0, 0, 0), V3(4.2, 4.2, 4.2), C.body, MAT.Glacier, Enum.PartType.Ball, "Hip")
