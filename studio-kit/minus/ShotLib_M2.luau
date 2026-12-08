@@ -364,7 +364,7 @@ L[47] = {t0 = 90.60, t1 = 92.70, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local cam = V3(7997.4, 3.6, -2.6):Lerp(V3(7997.2, 3.7, -1.8), S.ease(k))
-  local h = common(S, t, cam, {tag = false, hero = {HP, rad(180) + rad(20)}})
+  local h = common(S, t, cam, {tag = false, hero = {HP, rad(20)}})
   if h then H.arm(h, 168, 70); S.hface(h, "winning"); H.kidGlow(h, 1) end
   local tp = h and H.tip(h) or HP + V3(0, 6, 0)
   H.tag(S, "HTagGold", tp + V3(0, 1.4, 0), cam, 1, 0)
