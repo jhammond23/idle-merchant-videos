@@ -12,7 +12,7 @@ local BM, SIGN = H.BELL_MAX, H.SIGN
 local CX, CZ, WY = H.CX, H.CZ, H.WY
 local function maxRope(S, t, hang, swingArms)
   local h = S.act("Max"); if not h then return end
-  H.place(h, BM + V3(0, hang or 0, 0), 0)
+  H.place(h, BM + V3(0, hang or 0, 0), math.pi)
   M.idle(h, t, 0.3)
   local s = swingArms or 0
   H.arms(h, 168 - 6 * s, 164 + 4 * s, 18, 4)
@@ -69,11 +69,11 @@ end, focus = function() return 10.4 end, focusR = 4, far = 0.4}
 L[4] = {t0 = 6.52, t1 = 7.84, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(20004.4, 1.2, 89.6):Lerp(V3(20004.0, 1.3, 90.2), S.ease(k))
+  local cam = V3(20003.4, 1.2, 95.6):Lerp(V3(20003.1, 1.3, 95.0), S.ease(k))
   local pull = sm(6.75, 7.0, t) - 0.6 * sm(7.0, 7.3, t) + 0.6 * sm(7.3, 7.55, t)
   local h = S.act("Max")
   if h then
-    H.place(h, BM, 0); M.idle(h, t, 0.3)
+    H.place(h, BM, math.pi); M.idle(h, t, 0.3)
     H.arms(h, lerp(110, 168, sm(6.55, 6.8, t)) - 30 * pull, lerp(100, 164, sm(6.6, 6.85, t)) - 30 * pull, 20 + 40 * pull, 4)
     M.over(h, {waist = {rad(-8 * pull), 0, 0}})
     S.hface(h, t < 6.75 and "grin1" or "grinO")
@@ -81,7 +81,7 @@ update = function(t, k, S)
   H.bell(0.32 * sin(clamp(t - 7.0, 0, 9) * 3.6) * sm(6.95, 7.1, t))
   H.leaf(S, 0, t)
   if t > 7.0 and once(S, "bong") then H.burst(S, "Spark", V3(20001, 10, 92), 20) end
-  return look(cam, BM + V3(-0.1, 5.4, -0.4)), 60, 0.006 * sm(7.0, 7.05, t) * (1 - sm(7.1, 7.6, t))
+  return look(cam, BM + V3(-0.1, 5.6, 0.3)), 60, 0.006 * sm(7.0, 7.05, t) * (1 - sm(7.1, 7.6, t))
 end, focus = function() return 4.3 end, focusR = 4, far = 0.3}
 -- 5  7.84-8.84  "Turns out,"  a gust blows the leaf off: DO NOT RING
 L[5] = {t0 = 7.84, t1 = 8.84, light = "sunset",
@@ -98,10 +98,10 @@ end, focus = function() return 4.8 end, focusR = 3, far = 0.4}
 L[6] = {t0 = 8.84, t1 = 9.95, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(20004.0, 4.3, 88.3)
+  local cam = V3(20004.0, 4.3, 96.6)
   local h = S.act("Max")
   if h then
-    H.place(h, BM, 0); M.idle(h, t, 0.3)
+    H.place(h, BM, math.pi); M.idle(h, t, 0.3)
     local off = sm(9.2, 9.8, t)
     H.arms(h, lerp(166, 15, off), lerp(162, 12, off), lerp(18, 8, off), 4)
     S.hface(h, "overlooked"); M.lookAt(h, cam, 0.9)

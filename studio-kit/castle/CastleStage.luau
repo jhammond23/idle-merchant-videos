@@ -151,13 +151,13 @@ local function catapult(name, a, r, cabbages)
 end
 local function fxCore() G.flash("Flash"); G.burst("Spark", C(255, 236, 170)); G.burst("Dust", nil, "dust"); G.burst("Dust2", C(110, 84, 60), "dust") end
 -- ===== shots =====
-local BELL_MAX = V3(20001.9, 0, 93.6)   -- where Max stands to pull the rope
-S[1] = function() local h = max(BELL_MAX.X, BELL_MAX.Z, 0); pebble(); hands(); fog("Fog", CF(CX, 0.5, 98), V3(44, 1, 34)); fxCore() end
+local BELL_MAX = V3(20001.9, 0, 91.7)   -- where Max stands to pull the rope
+S[1] = function() local h = max(BELL_MAX.X, BELL_MAX.Z, 180); pebble(); hands(); fog("Fog", CF(CX, 0.5, 98), V3(44, 1, 34)); fxCore() end
 S[2] = function() hands(); for i, p in ipairs({{19996, 98}, {19999.6, 101.5}, {19992.4, 100.5}, {20003.5, 104}, {19989, 104}}) do skel(i, p[1], p[2], 180 + (i - 3) * 12, 0, i > 3) end; fog("Fog", CF(CX, 0.5, 98), V3(44, 1, 34)); fxCore() end
 S[3] = function() pebble(); leaf() end
-S[4] = function() max(BELL_MAX.X, BELL_MAX.Z, 0); leaf(); fxCore() end
+S[4] = function() max(BELL_MAX.X, BELL_MAX.Z, 180); leaf(); fxCore() end
 S[5] = function() pebble(); leaf(); G.burst("Wind", C(220, 230, 200), "dust") end
-S[6] = function() max(BELL_MAX.X, BELL_MAX.Z, 0); hands(); fog("Fog", CF(CX, 0.5, 98), V3(44, 1, 34)) end
+S[6] = function() max(BELL_MAX.X, BELL_MAX.Z, 180); hands(); fog("Fog", CF(CX, 0.5, 98), V3(44, 1, 34)) end
 S[7] = function() crowd(24, CX + 2, CZ + 6, 13, 11, 4) end
 S[8] = function() local x, z = polar(25, 39.4); max(x, z, 0, WY); for i = 1, 6 do villager(i, CX + 6 + i * 1.8, CZ + 18 + (i % 2) * 2, 180, 0) end end
 S[9] = function() local x, z = polar(25, 39.4); max(x, z, 0, WY); pebble() end
