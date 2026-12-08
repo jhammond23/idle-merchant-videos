@@ -390,6 +390,6 @@ update = function(t, k, S)
   local g = sm(101.8, 102.6, t)
   for _, d in ipairs(S._glows or {}) do d.Color = Color3.fromRGB(120, 228, 255):Lerp(Color3.fromRGB(230, 252, 255), g) end
   local e = S.ease(k)
-  return look(V3(7008, 58, -18):Lerp(V3(7007.5, 58.2, -19.5), e), V3(6994, 84, -52)), 70, 0.002 + 0.008 * sm(100.9, 100.97, t) * (1 - sm(101.0, 101.3, t))
+  return look(V3(7016, 62, -21):Lerp(V3(7015.5, 62.5, -22), e), V3(6998, 82, -48)), 68, 0.002 + 0.008 * sm(100.9, 100.97, t) * (1 - sm(101.0, 101.3, t))
 end, focus = function() return 20 end, focusR = 16, far = 0.05}
 return L
