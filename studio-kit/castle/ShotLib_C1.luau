@@ -216,7 +216,7 @@ update = function(t, k, S)
     H.place(h, mp, H.yaw(mp, cam:Lerp(board, 0.5))); M.idle(h, t, 0.3)
     local slap = sm(20.62, 20.75, t) * (1 - 0.4 * sm(20.9, 21.2, t))
     H.arm(h, lerp(30, 95, slap), lerp(60, 10, slap), {waist = {0, rad(-25 * slap), 0}})
-    S.hface(h, "winning"); M.lookAt(h, cam, 0.7); M.talk(h, t, "Max", 1)
+    H.talk(S, h, t); M.lookAt(h, cam, 0.7)
   end
   H.crowd(S, t, nil, nil, board)
   return look(cam, tgt), 54, 0.004 * sm(20.72, 20.75, t) * (1 - sm(20.8, 21.0, t))
