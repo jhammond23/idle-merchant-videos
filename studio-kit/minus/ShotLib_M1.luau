@@ -320,7 +320,7 @@ end, focus = function() return 5 end, focusR = 4, far = 0.4}
 L[22] = {t0 = 40.01, t1 = 40.77, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8000.0, 3.4, -9.0):Lerp(V3(8000.0, 3.5, -8.4), S.ease(k))
+  local cam = V3(8000.0, 6.6, -9.0):Lerp(V3(8000.0, 6.8, -8.4), S.ease(k))
   local h = common(S, t, cam, {hero = {HP, W90}})
   if h then H.guard(h, 122); S.hface(h, "determined") end
   local n = knightAt(S); if n then H.chop(n, t, 39.9, 40.12, {up = 205, down = 100}); S.face(n, "angry"); H.tag(S, "NTag", V3(0, -300, 0), cam, 0) end

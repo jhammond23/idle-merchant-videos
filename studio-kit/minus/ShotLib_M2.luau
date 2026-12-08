@@ -122,7 +122,7 @@ end, focus = function() return 14 end, focusR = 8, far = 0.25}
 L[32] = {t0 = 56.89, t1 = 58.66, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(7994.6, 1.2, 5.6):Lerp(V3(7995.2, 1.1, 5.2), S.ease(k))
+  local cam = V3(7991.4, 1.4, 6.9):Lerp(V3(7991.9, 1.3, 6.5), S.ease(k))
   local h = common(S, t, cam, {tag = false})
   if h then H.guard(h, 80); S.hface(h, "determined") end
   local c = champ(S)
@@ -133,20 +133,20 @@ end, focus = function() return 9 end, focusR = 6, far = 0.25}
 L[33] = {t0 = 58.66, t1 = 61.15, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8001.6, 2.0, 3.0):Lerp(V3(8001.0, 1.9, 3.4), S.ease(k))
+  local cam = V3(7999.2, 1.0, 12.5):Lerp(V3(7999.4, 1.1, 11.6), S.ease(k))
   local h = common(S, t, cam, {tagLift = 1.3, glitch = 0.3})
   if h then H.arm(h, lerp(80, 118, sm(59.6, 60.5, t)), 25); S.hface(h, "hurt") end
   local c = champ(S)
   local d = sm(58.66, IMPACT, t)
   if c then H.arm(c, lerp(180, 112, d * d), 15, {waist = {rad(-12) * d, 0, 0}}); S.face(c, "angry") end
   local g = S.act("Grandma"); if g then S.face(g, "wise") end
-  return look(cam, HP + V3(0.4, 4.2, 0)), 52, 0.0015
+  return look(cam, HP + V3(3.2, 6.4, 0)), 60, 0.0015
 end, focus = function() return 4.6 end, focusR = 4, far = 0.35}
 -- 34  61.15-63.66  "It sounded like a window breaking."  IMPACT: the star blade bursts into gold
 L[34] = {t0 = 61.15, t1 = 63.66, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8000.4, 3.2, -8.0):Lerp(V3(8000.6, 3.4, -9.4), S.ease(k))
+  local cam = V3(8000.4, 7.0, -8.0):Lerp(V3(8000.6, 7.4, -9.4), S.ease(k))
   local h = common(S, t, cam, {tagLift = 1.3})
   if h then H.arm(h, 118, 25); S.hface(h, "hurt") end
   local c = champ(S)
@@ -234,12 +234,12 @@ end
 L[39] = {t0 = 71.67, t1 = 73.84, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8003.5, 4.2, -38):Lerp(V3(8002.8, 4.8, -41.5), S.ease(k))
+  local cam = V3(8003.0, 11.5, -45):Lerp(V3(8002.4, 12.0, -48), S.ease(k))
   common(S, t, cam, {tag = false, skip = {King = true}})
   local kg = kingAt(S, t, 71.95)
   if kg then S.face(kg, t > 72.4 and "shock" or "smug"); pale(kg, sm(72.6, 73.4, t)) end
-  return look(cam, H.LOGE + V3(0, 3.6, 0)), 44
-end, focus = function() return 22 end, focusR = 8, far = 0.3}
+  return look(cam, H.LOGE + V3(0, 4.0, 0)), 44
+end, focus = function() return 11 end, focusR = 8, far = 0.3}
 -- 40  73.84-75.13  "Break that sword!"  he points down at the kid and roars it
 L[40] = {t0 = 73.84, t1 = 75.13, light = "golden",
 init = function(S) H.prepAll(S) end,
@@ -291,7 +291,7 @@ end, focus = function() return 26 end, focusR = 14, far = 0.1}
 L[42] = {t0 = 77.76, t1 = 79.91, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(8006.6, 1.1, 9.4):Lerp(V3(8007.6, 1.0, 10.6), S.ease(k))
+  local cam = (HP + V3(5.5, 9.5, 5.5)):Lerp(HP + V3(6.2, 10.2, 6.2), S.ease(k))
   local h = common(S, t, cam, {tagLift = 1.6})
   if h then H.arm(h, 150, 20); S.hface(h, t > 78.6 and "powered" or "determined") end
   local TB = 78.48
@@ -300,27 +300,26 @@ update = function(t, k, S)
   H.flash(S, "Flash", t, TB, tp, 14, 0.5)
   H.pieces(S, "GShard", 60, t, TB, tp, {spread = 18, up = 12, g = 30, floor = 0.1})
   if t > TB and once(S, "spk") then H.burst(S, "Spark", tp, 160); H.burst(S, "Dust", HP + V3(0, 0.4, 0), 110) end
-  return look(cam, HP + V3(0, 4.4, 0)), 64, 0.003 + 0.05 * sm(TB, TB + 0.05, t) * (1 - sm(TB + 0.1, TB + 1.0, t))
+  return look(cam, HP + V3(0, 3.2, 0)), 62, 0.003 + 0.05 * sm(TB, TB + 0.05, t) * (1 - sm(TB + 0.1, TB + 1.0, t))
 end, focus = function() return 11 end, focusR = 7, far = 0.25}
 -- 43  79.91-83.35  "Then every tag in the arena turned to face my sword."  slow orbit: hundreds of tags swing round to the old blade
 L[43] = {t0 = 79.91, t1 = 83.35, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local a = rad(lerp(-60, -20, S.ease(k)))
-  local cam = HP + V3(34 * sin(a), 17, 34 * cos(a))
+  local cam = (HP + V3(-1.6, 9.0, -7.5)):Lerp(HP + V3(-1.0, 8.4, -5.6), S.ease(k))
   local h = common(S, t, cam, {tagLift = 1.8})
   if h then H.arm(h, 150, 20); S.hface(h, "powered") end
   guards(S, 90, nil, true)
   for i = 1, NG do local g = S.act("Guard" .. i); if g then H.arm(g, 40, 30); S.face(g, "shock"); M.lookAt(g, HP + V3(0, 7, 0), 1) end end
   local tip = h and H.tip(h) or HP + V3(0, 7, 0)
   local turn = sm(80.3, 82.3, t)
-  H.crowdTags(S, cam, 1, tip, turn, t)
+  H.crowdTags(S, cam, 1, tip, turn, t, H.LOGE)
   H.fence(S, t, nil, nil, tip, 140)
   for i = 1, 10 do local m = S.act("Fan" .. i); if m then local tp = H.tip(m); if tp then
-    local p = tp + V3(0, 1.3, 0); local f = cam:Lerp(V3(tip.X, p.Y, tip.Z), turn); H.tag(S, "FTag" .. i, p, f, 1, 0) end end end
+    local p = tp + V3(0, 1.3, 0); local f = H.LOGE:Lerp(V3(tip.X, p.Y, tip.Z), turn); H.tag(S, "FTag" .. i, p, f, 1, 0) end end end
   H.kidGlow(h, 0.25 * turn)
-  return look(cam, HP + V3(0, 3, 0)), 58
-end, focus = function() return 36 end, focusR = 25, far = 0.05}
+  return look(cam, V3(7999, 4, 40)), 62
+end, focus = function() return 38 end, focusR = 25, far = 0.05}
 -- ===================== GRANDMA =====================
 -- 44  83.35-85.42  "Grandma leaned over the rail and smiled."  low and close: she leans in
 L[44] = {t0 = 83.35, t1 = 85.42, light = "golden",
@@ -337,10 +336,10 @@ end, focus = function() return 5.2 end, focusR = 2.5, far = 0.45}
 L[45] = {t0 = 85.42, t1 = 87.91, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(7985.6, 4.6, 36.0):Lerp(V3(7986.4, 4.7, 37.4), S.ease(k))
+  local cam = V3(7988.8, 4.4, 36.2):Lerp(V3(7988.6, 4.5, 37.2), S.ease(k))
   common(S, t, cam, {tag = false, skip = {Grandma = true}})
   local g = S.act("Grandma")
-  if g then H.place(g, H.GRAN, rad(-15)); M.over(g, {waist = {rad(-20), 0, 0}}); S.face(g, "smile"); M.talk(g, t, "Grandma", 1.0); M.lookAt(g, HP + V3(0, 4, 0), 0.7) end
+  if g then H.place(g, H.GRAN, rad(-15)); M.over(g, {waist = {rad(-20), 0, 0}}); S.face(g, "smile"); M.talk(g, t, "Grandma", 1.0); M.lookAt(g, HP + V3(0, 4, 0), 0.25) end
   return look(cam, H.GRAN + V3(0, 4.4, -0.6)), 40
 end, focus = function() return 4.8 end, focusR = 2.5, far = 0.45}
 -- 46  87.91-90.60  "It means it came before number one."  the old blade wakes: gold light, an ancient -1, a beam to the sky
@@ -358,7 +357,6 @@ update = function(t, k, S)
   local ray = S.act("Ray"); if ray then ray:PivotTo(CF(tp + V3(0, 20, 0))) end
   H.flash(S, "Flash", t, 88.85, tp, 9, 0.5)
   if t > 88.85 and once(S, "spk") then H.burst(S, "Spark", tp, 140) end
-  guards(S, 90, nil, true)
   return look(cam, HP + V3(0.6, 5.2, 0)), 60, 0.002 + 0.02 * sm(88.85, 88.9, t) * (1 - sm(88.95, 89.5, t))
 end, focus = function() return 5 end, focusR = 5, far = 0.3}
 -- 47  90.60-92.70  "I didn't need a real number anymore."  the kid grins, glowing sword on his shoulder, the fence crowd cheering behind
@@ -370,7 +368,6 @@ update = function(t, k, S)
   if h then H.arm(h, 168, 70); S.hface(h, "winning"); H.kidGlow(h, 1) end
   local tp = h and H.tip(h) or HP + V3(0, 6, 0)
   H.tag(S, "HTagGold", tp + V3(0, 1.4, 0), cam, 1, 0)
-  guards(S, 90, nil, true)
   fansLook(S, t, cam, "cheer", 90.4, HP + V3(0, 4, 0), nil, false)
   return look(cam, HP + V3(0, 3.6, 0)), 46
 end, focus = function() return 6.4 end, focusR = 4, far = 0.35}
@@ -379,7 +376,7 @@ L[48] = {t0 = 92.70, t1 = 96.46, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   S.lerpLight("golden", "storm", sm(93.4, 95.6, t) * 0.75)
-  local cam = V3(8004.5, 3.4, -36):Lerp(V3(8002.6, 6.0, -44), S.ease(k))
+  local cam = V3(8004.5, 12.0, -40):Lerp(V3(8002.6, 12.5, -46), S.ease(k))
   common(S, t, cam, {tag = false, skip = {King = true}})
   local kg = S.act("King")
   if kg then H.place(kg, H.LOGE, rad(180)); pale(kg, 1); local d = sm(94.0, 95.3, t); H.arm(kg, lerp(25, 148, d), 15); S.face(kg, d > 0.6 and "smug" or "angry")
@@ -395,10 +392,10 @@ update = function(t, k, S)
   local kg = S.act("King")
   if kg then H.place(kg, H.LOGE, rad(180)); pale(kg, 1); H.arm(kg, 148 + 2 * sin(t * 2), 10); S.face(kg, "smug") end
   local tip = kg and H.tip(kg) or H.LOGE + V3(0, 14, 0)
-  local cam = (tip + V3(3.0, -3.0, 9.5)):Lerp(tip + V3(2.0, -2.2, 6.5), S.ease(k))
+  local cam = (tip + V3(3.0, -5.0, 12.5)):Lerp(tip + V3(2.4, -4.4, 10.5), S.ease(k))
   common(S, t, cam, {tag = false, skip = {King = true}})
   H.swordTag(S, "KTag", kg, cam, sm(97.55, 97.7, t), sm(97.68, 97.8, t) * (1 - sm(97.8, 98.2, t)), 2.0)
   if t > 97.6 and once(S, "spk") then H.burst(S, "Spark", tip + V3(0, 2, 0), 90) end
-  return look(cam, tip + V3(0, 0.8, 0)), 52, 0.002
+  return look(cam, tip + V3(0, -1.6, 0)), 56, 0.002
 end, focus = function() return 8 end, focusR = 4, far = 0.45}
 return L

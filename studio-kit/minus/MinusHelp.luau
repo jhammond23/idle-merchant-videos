@@ -97,7 +97,7 @@ function H.glitch(S, name, t, amt)
   p.CFrame = p.CFrame * CF(j, 0, 0)
 end
 -- crowd tags: all of them, facing the camera, or turning toward 'target' by k
-function H.crowdTags(S, camPos, show, target, k, t)
+function H.crowdTags(S, camPos, show, target, k, t, fromPt)
   local n = S.stage:GetAttribute("CTags") or 0
   for i = 1, n do
     local p = S.act("CTag" .. i)
@@ -109,7 +109,7 @@ function H.crowdTags(S, camPos, show, target, k, t)
         local kk = target and clamp((k - delay) / 0.65, 0, 1) or 0
         local f = camPos
         if target then
-          local a = (camPos - pos); local b = (target - pos)
+          local a = ((fromPt or camPos) - pos); local b = (target - pos)
           local ang = math.atan2(-a.X, -a.Z); local bng = math.atan2(-b.X, -b.Z)
           local d = (bng - ang + math.pi) % (2 * math.pi) - math.pi
           local yy = ang + d * (kk * kk * (3 - 2 * kk))
