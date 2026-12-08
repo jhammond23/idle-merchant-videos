@@ -120,9 +120,9 @@ update = function(t, k, S)
   return look(V3(14010, 4.2, -39):Lerp(V3(14030, 4.2, -39), e), V3(14014, 2.5, -21):Lerp(V3(14032, 2.5, -21), e)), 52, 0.0015
 end, focus = function() return 10 end, focusR = 6, far = 0.2}
 -- serpent helper: base CF + head pose
-local function serpent(S, t, y, lean)
+local function serpent(S, t, y, lean, x, z)
   local s = S.act("Serpent"); if not s then return end
-  s:PivotTo(CF(14024, y, -37) * CFrame.Angles(0, rad(180), 0))
+  s:PivotTo(CF(x or 14022, y, z or -31) * CFrame.Angles(0, rad(180), 0))
   S.cj(s, "Neck", CFrame.Angles(rad(-12) * (lean or 0) + rad(3) * sin(t * 2.1), 0, rad(2) * sin(t * 1.3)))
   S.cj(s, "Head", CFrame.Angles(rad(8) * (lean or 0), rad(6) * sin(t * 1.7), 0))
   S.cj(s, "Tail", CFrame.Angles(0, rad(10) * sin(t * 2.4), 0))
@@ -134,25 +134,25 @@ init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t)
   local up = 1 - (1 - H.sm(9.95, 10.75, t)) ^ 2
-  serpent(S, t, -30 + 15 * up + 0.6 * sin(t * 2), 0)
+  serpent(S, t, -26 + 20 * up + 0.6 * sin(t * 2), 0, 14024, -35)
   if t > 10.0 and not S._spr then S._spr = true; S.emit("Spray", 90) end
   local p = S.act("Prince")
   if p then local ch = H.sm(10.4, 10.7, t); M.over(p, {ls = {rad(155) * ch, 0, rad(-12)}, rs = {rad(155) * ch, 0, rad(12)}}); S.face(p, ch > 0.5 and "laugh" or "open") end
-  return look(V3(14003.5, 1.6, -21.5):Lerp(V3(14004.2, 1.8, -22.2), S.ease(k)), V3(14021, 3 + 5 * up, -34)), 56, 0.003 * (1 - H.sm(10.6, 11.3, t))
+  return look(V3(14017.5, -0.2, -20.5):Lerp(V3(14017.8, 0.6, -21.2), S.ease(k)), V3(14024.5, -2 + 7 * up, -30)), 60, 0.003 * (1 - H.sm(10.6, 11.3, t))
 end, focus = function() return 18 end, focusR = 10, far = 0.15}
 -- 8  11.69-13.28  "One in ten thousand." blue tag; the duke's son smug, points at me
 L[8] = {t0 = 11.69, t1 = 13.28, light = "golden", need = {"Serpent", "Prince", "TagS"},
 init = function(S) prepAll(S) end,
 update = function(t, k, S)
   common(S, t)
-  local s = serpent(S, t, -15 + 0.6 * sin(t * 2), 1)
+  local s = serpent(S, t, -6 + 0.6 * sin(t * 2), 1)
   local hd = s and s:FindFirstChild("Head", true)
   local hp = hd and hd.Position or V3(14021, 8, -25)
   H.tag(S, "TagS", hp + V3(0, 5.5, 0), H.sm(11.75, 11.9, t), 1 - H.sm(11.9, 12.15, t))
   local p = S.act("Prince")
   if p then M.gesture(p, t, "point", 12.2, {holdAt = 0.85}); M.lookAt(p, V3(14010, 3, -17.5), 0.8); S.face(p, "smug") end
   local h = S.act("Hero"); if h then S.hface(h, "overlooked") end
-  return look(V3(14014.5, 2.4, -31):Lerp(V3(14015.2, 2.6, -30), S.ease(k)), V3(14020, 6, -22)), 56, 0.0015
+  return look(V3(14010, 3, -33.5):Lerp(V3(14010.8, 3.2, -32.6), S.ease(k)), V3(14019.5, 5, -22.5)), 56, 0.0015
 end, focus = function() return 13 end, focusR = 7, far = 0.2}
 -- 9  13.28-14.48  "I threw my coin," gold glint
 L[9] = {t0 = 13.28, t1 = 14.48, light = "golden", need = {"Hero", "Coin1"},
@@ -162,7 +162,7 @@ update = function(t, k, S)
   local h = S.act("Hero")
   throw(h, t, 13.32)
   if h then S.hface(h, "determined") end
-  serpent(S, t, -15 + 0.6 * sin(t * 2), 1)
+  serpent(S, t, -6 + 0.6 * sin(t * 2), 1)
   local c = S.act("Coin1"); if c then c.Size = V3(0.2, 1.5, 1.5) end
   H.coin(S, "Coin1", t, 13.64, 0.78, V3(14010.6, 3.4, -18.2), V3(14004, H.WFULL, -31), 5.5)
   H.ring(S, "Ring1", t, 14.42, V3(14004, H.WFULL + 0.05, -31), 9)

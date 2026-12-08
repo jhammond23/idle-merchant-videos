@@ -244,12 +244,12 @@ S[6] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5)
   for i = 1, 5 do G.fishModel("Fish" .. i, cols[i], 1.6); G.tag("Tag" .. i, "1 IN 2", "grey", 4, 1.25) end end
 -- 7 the duke's son got a sea serpent
 S[7] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(8)
-  G.serpent(ycf(14024, -30, -37, 180), 1.6)
-  G.emitter("Spray", CF(14024, -6, -37), {rate = 0, col = C(235, 248, 255), s0 = 2, s1 = 5, a0 = 0.2, l0 = 0.6, l1 = 1.2, v0 = 14, v1 = 26, spread = 35, acc = V3(0, -30, 0)}) end
+  G.serpent(ycf(14024, -26, -35, 180), 1.6)
+  G.emitter("Spray", CF(14024.5, -6, -31), {rate = 0, col = C(235, 248, 255), s0 = 2, s1 = 5, a0 = 0.2, l0 = 0.6, l1 = 1.2, v0 = 14, v1 = 26, spread = 35, acc = V3(0, -30, 0)}) end
 -- 8 one in ten thousand
-S[8] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5); G.serpent(ycf(14024, -15, -37, 180), 1.6); G.tag("TagS", "1 IN 10,000", "blue", 7, 1.6) end
+S[8] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5); G.serpent(ycf(14022, -6, -31, 180), 1.6); G.tag("TagS", "1 IN 10,000", "blue", 7, 1.6) end
 -- 9 I threw my coin
-S[9] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5); G.serpent(ycf(14024, -15, -37, 180), 1.6); G.coin("Coin1"); G.ring("Ring1") end
+S[9] = function() base(true); G.kids(); G.hero(); G.prince(); G.crowd(5); G.serpent(ycf(14022, -6, -31, 180), 1.6); G.coin("Coin1"); G.ring("Ring1") end
 -- 10 the whole sea drained out of the harbor
 S[10] = function() base(false, {slab = true}); G.kids(); G.hero(); G.prince(); G.crowd()
   G.emitter("DrainFoam", CF(13940, -8, -120), {rate = 60, col = C(240, 250, 255), s0 = 4, s1 = 9, a0 = 0.3, l0 = 1, l1 = 2, v0 = 10, v1 = 20, spread = 40, dir = Enum.NormalId.Front, shape = Enum.ParticleEmitterShape.Box}) end
