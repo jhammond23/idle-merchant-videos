@@ -58,7 +58,7 @@ local function wolfAt(S, t, base, leapT)
   local _, sz = w:GetBoundingBox()
   if t < leapT then w:PivotTo(base * CF(0, -sz.Y - 4, 0)); return end
   local u = clamp((t - leapT) / 0.6, 0, 1)
-  local pos = base * CF(-1.0 * u, 4.2 * sin(math.pi * u), -3.5 * u)
+  local pos = base * CF(4.0 * u, 4.2 * sin(math.pi * u), -2.0 * u)
   w:PivotTo(pos * CFrame.Angles(rad(25) * cos(math.pi * u), 0, 0))
   local howl = sm(leapT + 0.75, leapT + 1.0, t) * (1 - sm(leapT + 1.9, leapT + 2.3, t))
   S.cj(w, "Neck", CFrame.Angles(rad(35) * howl, 0, 0))
@@ -71,6 +71,9 @@ local function mtLook(S)
   local au = workspace.Bank.Worlds.FrozenPeak.Life:FindFirstChild("Aurora borealis")
   if au then for _, d in ipairs(au:GetDescendants()) do if d:IsA("BasePart") or d:IsA("Decal") or d:IsA("Texture") then d.LocalTransparencyModifier = 1 elseif d:IsA("Beam") or d:IsA("ParticleEmitter") then d.Enabled = false end end end
   game.Lighting.ExposureCompensation = -0.7
+  for _, d in ipairs(workspace.Bank.Worlds.FrozenPeak.Dressing:GetDescendants()) do
+    if d:IsA("BasePart") then local p = d.Position; if p.X > 15998 and p.X < 16068 and p.Z > -80 and p.Z < -36 then d.LocalTransparencyModifier = 1 end end
+  end
 end
 local function mtCommon(S, t)
   S._M = M
@@ -153,7 +156,7 @@ update = function(t, k, S)
   if p then local ch = sm(11.5, 11.75, t); M.over(p, {ls = {rad(155) * ch, 0, rad(-12)}, rs = {rad(155) * ch, 0, rad(12)}}); S.face(p, ch > 0.4 and "laugh" or "shock") end
   for _, i in ipairs({1, 2, 5, 6}) do local m = S.act(MTK[i][1]); if m then M.lookAt(m, V3(16028, 12, -60), 1); S.face(m, t > 11.3 and "shock" or "open") end end
   local e = S.ease(k)
-  return look(V3(16028.6, 11.6, -50):Lerp(V3(16028.4, 11.4, -51.5), e), V3(16028, 12.8, -61)), 58, 0.003 + 0.01 * sm(11.1, 11.2, t) * (1 - sm(11.3, 11.6, t))
+  return look(V3(16030.5, 12, -45):Lerp(V3(16030, 11.6, -46.5), e), V3(16027, 12.8, -61)), 58, 0.003 + 0.01 * sm(11.1, 11.2, t) * (1 - sm(11.3, 11.6, t))
 end, focus = function() return 14 end, focusR = 8, far = 0.25}
 -- 7  12.74-13.99  "One in a thousand." blue tag over the wolf, the prince smirks and points
 L[7] = {t0 = 12.74, t1 = 13.99, light = "day", need = {"FrostWolf", "TagW"},

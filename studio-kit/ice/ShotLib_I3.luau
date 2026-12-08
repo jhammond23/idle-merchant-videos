@@ -122,7 +122,7 @@ update = function(t, k, S)
     local pt = sm(61.5, 61.8, t) * (1 - sm(62.4, 62.7, t)); M.over(h, {rs = {rad(90) * pt, 0, rad(10)}}) end
   bars(S, 0, false); soldiersGate(S, t)
   local e = S.ease(k)
-  return look(hp + V3(-7, 1.2, -9):Lerp(hp + V3(-6, 1.0, -7.5), e), hp + V3(0, 1.2, 0)), 46, 0.002
+  return look((hp + V3(-7, 1.2, -9)):Lerp(hp + V3(-6, 1.0, -7.5), e), hp + V3(0, 1.2, 0)), 46, 0.002
 end, focus = function() return 9 end, focusR = 5, far = 0.12}
 -- 35  63.67-65.87  "My dragon crossed the river in one step." from the moat: the body arcs over, a paw lands
 L[35] = {t0 = 63.67, t1 = 65.87, light = "sunset", need = {"IceDragon", "IceSheet"}, settle = 3,
@@ -179,7 +179,7 @@ end, focus = function() return 16 end, focusR = 12, far = 0.1}
 -- ===================== THE TERRACE (dusk) =====================
 local function terInit(S, frozen)
   prepAll(S); hideList(bankGate(), true); freeze(frozen and 1 or 0)
-  game.Lighting.ExposureCompensation = 0.35
+  game.Lighting.ExposureCompensation = 0.1
   local at = game.Lighting:FindFirstChildOfClass("Atmosphere"); if at then at.Density = 0.22; at.Haze = 1.0 end
   local f = S.act("Terrace"); if f then local fl = f:FindFirstChild("Floor"); if fl then fl.Color = frozen and Color3.fromRGB(200, 236, 255) or Color3.fromRGB(150, 150, 160); fl.Material = frozen and ICEM or Enum.Material.Slate end end
   if frozen then local fire = S.act("QFire"); if fire then for _, d in ipairs(fire:GetDescendants()) do if d:IsA("ParticleEmitter") then d.Enabled = false elseif d:IsA("PointLight") then d.Enabled = false end end end end
@@ -193,7 +193,7 @@ update = function(t, k, S)
   local q = queenSit(S, t); if q then S.face(q, "deadpan"); M.over(q, {rs = {rad(55), rad(30), rad(30)}, neck = {rad(-8), rad(28), 0}}) end
   local h = heroTer(S, t, 0); if h then S.hface(h, "grin1") end
   local e = S.ease(k)
-  return look(V3(7022, 63, -27):Lerp(V3(7020, 62.4, -28.5), e), V3(7000, 59.5, -35)), 56, 0.0015
+  return look(V3(7012, 64.5, -20):Lerp(V3(7011, 64, -21.5), e), V3(7000, 59.5, -37)), 56, 0.0015
 end, focus = function() return 24 end, focusR = 14, far = 0.12}
 -- 39  71.48-73.28  She said, "A snowball is only as rare
 L[39] = {t0 = 71.48, t1 = 73.28, light = "sunset", need = {"Queen", "QFire"},
@@ -213,7 +213,7 @@ update = function(t, k, S)
   local q = queenSit(S, t); if q then S.face(q, "wise"); M.talk(q, t, "Queen", 1.0) end
   local h = heroTer(S, t, 0); if h then S.hface(h, "grin1"); M.lookAt(h, V3(7000, 61, -42), 1) end
   local e = S.ease(k)
-  return look(V3(6997.5, 62.2, -46.5):Lerp(V3(6997.8, 62, -45.5), e), V3(7000, 61, -27)), 50, 0.0012
+  return look(V3(7002.8, 62, -46.5):Lerp(V3(7002.5, 61.8, -45.5), e), V3(7000, 61, -27)), 50, 0.0012
 end, focus = function() return 19 end, focusR = 8, far = 0.15}
 -- 41  75.08-77.59  "The dragon is not the rare one. You are." she points at him
 L[41] = {t0 = 75.08, t1 = 77.59, light = "sunset", need = {"Queen"},
@@ -244,8 +244,8 @@ update = function(t, k, S)
   local tg = S.act("TagN"); if tg then tg:SetAttribute("W", 9) end
   H.tag(S, "TagN", hp, sm(78.4, 78.6, t), 1 - sm(78.6, 78.9, t), t > 78.4 and txt or nil)
   local a = rad(lerp(35, 85, S.ease(k)))
-  local cam = H.HERO_TER + V3(sin(a) * 10, 6.5, -cos(a) * 10)
-  return look(cam, H.HERO_TER + V3(0, 5.6, 0)), 54, 0.0015
+  local cam = H.HERO_TER + V3(sin(a) * 8, 6.5, -cos(a) * 8)
+  return look(cam, H.HERO_TER + V3(0, 5.8, 0)), 50, 0.0015
 end, focus = function() return 10 end, focusR = 5, far = 0.2}
 -- 43  80.46-83.23  "Zeros. More zeros. Too many to count." the number grows wider than the sky; he glows
 L[43] = {t0 = 80.46, t1 = 83.23, light = "sunset", need = {"Hero", "TagN", "HeroGlow"},
@@ -279,7 +279,7 @@ update = function(t, k, S)
       if d:GetAttribute("OC") == nil then d:SetAttribute("OC", d.Color) end
       d.Color = d:GetAttribute("OC"):Lerp(Color3.fromRGB(200, 236, 255), u); if u > 0.5 then d.Material = ICEM end end end end
   local e = S.ease(k)
-  return look(V3(7002.2, 57.8, -20.5):Lerp(V3(7002, 58.2, -21.5), e), V3(7000, 61.5, -35)), 58, 0.002
+  return look(V3(7006, 59, -31):Lerp(V3(7005.5, 59.2, -32), e), V3(7000, 60.5, -26)), 58, 0.002
 end, focus = function() return 7 end, focusR = 6, far = 0.15}
 -- 45  84.80-85.94  "castle froze." wide: the whole castle turns to ice from the moat up
 L[45] = {t0 = 84.80, t1 = 85.94, light = "sunset", need = {"IceDragon", "Terrace"}, settle = 4,
@@ -301,7 +301,7 @@ update = function(t, k, S)
   local out = t > 86.6
   local fire = S.act("QFire")
   if fire then for _, d in ipairs(fire:GetDescendants()) do if d:IsA("ParticleEmitter") then d.Enabled = not out elseif d:IsA("PointLight") then d.Brightness = 2.2 * (1 - sm(86.5, 86.8, t)) end end end
-  if out and once(S, "sm") then S.emit("FireSmoke", 40) end
+  if out and once(S, "sm") then S.emit("FireSmoke", 10) end
   local f = S.act("Terrace")
   if f then local u = sm(86.0, 86.7, t) for _, d in ipairs(f:GetChildren()) do if d:IsA("BasePart") and (d.Name:sub(1, 7) == "Brazier" or d.Name == "Log") then
     if d:GetAttribute("OC") == nil then d:SetAttribute("OC", d.Color) end

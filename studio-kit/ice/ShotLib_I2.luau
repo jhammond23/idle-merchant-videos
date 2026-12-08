@@ -13,8 +13,8 @@ local function prepAll(S) M.preload(humans(S), {"idle", "walk", "run", "point", 
 local function once(S, key) if S["_" .. key] then return false end S["_" .. key] = true; return true end
 local TK = {"TownKidBea", "TownKidFinn", "TownKidPip", "TownKidNell", "Mira"}
 local function soldierStart(i) return V3(5040 + ((i - 1) // 2) * 3.4, 0, -6 + ((i - 1) % 2) * 2.6) end
-local function soldierEnd(i) return V3(5017 + ((i - 1) // 2) * 3.4, 0, -6 + ((i - 1) % 2) * 2.6) end
-local CAP0, CAP1 = V3(5036, 0, -4.7), V3(5013, 0, -4.7)
+local function soldierEnd(i) return V3(5019 + ((i - 1) // 2) * 3.4, 0, -6 + ((i - 1) % 2) * 2.6) end
+local CAP0, CAP1 = V3(5036, 0, -4.7), V3(5021, 0, -4.7)
 local function soldiers(S, t, mode, amt)
   for i = 1, 10 do
     local m = S.act("Soldier" .. i)
@@ -92,7 +92,7 @@ update = function(t, k, S)
   crowd(S, t); kids(S, t)
   heroFace(S, "grin1")
   local e = S.ease(k)
-  return look(V3(5009, 3.6, -2.6):Lerp(V3(5006.5, 3.4, -2.9), e), V3(5045, 5.5, -5)), 56, 0.004
+  return look(V3(5007, 3.6, -2.4):Lerp(V3(5005, 3.4, -2.6), e), V3(5045, 5.5, -5)), 56, 0.004
 end, focus = function() return 30 end, focusR = 20, far = 0.08}
 -- 20  33.71-35.70  "The dragon lowered its chin to the street." side: the head comes down, soldiers stop dead
 L[20] = {t0 = 33.71, t1 = 35.70, light = "day", need = {"IceDragon", "Soldier10"}, settle = 4,
@@ -142,7 +142,7 @@ update = function(t, k, S)
   if br and head then br.CFrame = CFrame.lookAt(K.mouth(head).Position, V3(5024, 3, -14)); local r = b > 0.2 and 140 or 0; S.rate("Breath", r); S.rate("BreathSpk", r * 0.6) end
   if S._fr == nil then S._fr = {} end
   local e = S.ease(k)
-  return look(V3(5029, 8.5, -24):Lerp(V3(5028, 8, -22.5), e), V3(5012, 5, -8)), 60, 0.003
+  return look(V3(5012, 12, -34):Lerp(V3(5013, 11, -32), e), V3(5022, 3, -6)), 62, 0.003
 end, focus = function() return 26 end, focusR = 18, far = 0.1}
 -- 24  39.92-41.48  "The frost wolf rolled over." belly up in front of the dragon
 L[24] = {t0 = 39.92, t1 = 41.48, light = "day", need = {"FrostWolf", "Prince"},
@@ -185,7 +185,7 @@ update = function(t, k, S)
   end
   local p = S.act("Prince"); if p then M.lookAt(p, V3(5000, 5, -12), 1); S.face(p, "angry") end
   local e = S.ease(k)
-  return look(V3(4993.5, 5.4, -8.5):Lerp(V3(4994, 5.3, -9.2), e), V3(5000, 5.4, -12.3)), 48, 0.0015
+  return look(V3(4995, 5.6, -5):Lerp(V3(4995.5, 5.5, -5.8), e), V3(5000.5, 5.6, -13)), 48, 0.0015
 end, focus = function() return 6.5 end, focusR = 4, far = 0.3}
 -- 27  45.60-47.41  "The ice dragon sneezed on him." wind-up... ACHOO, a blizzard over the prince
 L[27] = {t0 = 45.60, t1 = 47.41, light = "day", need = {"IceDragon", "Sneeze", "Prince"},
@@ -200,7 +200,7 @@ update = function(t, k, S)
     local cov = sm(46.4, 46.6, t); M.over(p, {ls = {rad(110) * cov, 0, rad(-20)}, rs = {rad(110) * cov, 0, rad(20)}}) end
   local h = S.act("Hero"); if h then M.lookAt(h, V3(4986, 4, -15), 1); S.hface(h, "grin2") end
   local e = S.ease(k)
-  return look(V3(5004, 7, 4):Lerp(V3(5003, 6.6, 2), e), V3(4991, 7, -22)), 58, 0.003 + 0.012 * sm(46.33, 46.4, t) * (1 - sm(46.5, 46.9, t))
+  return look(V3(4980, 6, -5):Lerp(V3(4981, 6, -6), e), V3(4994, 6.5, -24)), 58, 0.003 + 0.012 * sm(46.33, 46.4, t) * (1 - sm(46.5, 46.9, t))
 end, focus = function() return 22 end, focusR = 14, far = 0.15}
 -- snowman: the prince inside two snowballs, head poking out, arms flailing, hopping away
 local function snowman(S, t, hopFrom)
@@ -209,7 +209,7 @@ local function snowman(S, t, hopFrom)
   local hop = 0
   if hopFrom and t > hopFrom then
     local d = t - hopFrom
-    gx = 4986 - 4.5 * d; gz = -15 + 2.2 * d
+    gx = 4986 - 4.5 * d; gz = -15 - 0.8 * d
     hop = math.abs(sin(d * 9)) * 1.1
   end
   local y = p:GetAttribute("Hip") or 2
@@ -234,7 +234,7 @@ update = function(t, k, S)
   local h = S.act("Hero"); if h then M.gesture(h, t, "laugh", 48.2, {loop = true}); S.hface(h, "grin2") end
   if once(S, "sp") then local s = S.act("SnowmanSpk"); if s then s.CFrame = CF(4986, 4, -15); S.emit("SnowmanSpk", 40) end end
   local e = S.ease(k)
-  return look(V3(4984.5, 5.4, -5):Lerp(V3(4983.5, 5.2, -6.5), e), V3(4984, 4.6, -15)), 54, 0.002
+  return look(V3(4990, 5.4, -4):Lerp(V3(4989, 5.2, -5), e), V3(4982, 4.6, -16)), 54, 0.002
 end, focus = function() return 10 end, focusR = 6, far = 0.25}
 -- 29  50.53-52.86  "The dragon's neck came down like a sledding hill." side view of the long icy slope
 L[29] = {t0 = 50.53, t1 = 52.86, light = "day", need = {"IceDragon", "Hero"},
@@ -245,7 +245,7 @@ update = function(t, k, S)
   kids(S, t, "cheer"); crowd(S, t)
   local h = S.act("Hero"); if h then local y = h:GetPivot().Y; h:PivotTo(CF(5000, y, -12) * CFrame.Angles(0, 0, 0)); S.hface(h, "grin2"); M.lookAt(h, V3(5000, 14, -56), 1) end
   local e = S.ease(k)
-  return look(V3(5036, 7, -22):Lerp(V3(5035, 9, -26), e), V3(5000, 13, -52)), 60, 0.002
+  return look(V3(4974, 9, -28):Lerp(V3(4975, 9.5, -30), e), V3(5000, 13, -52)), 60, 0.002
 end, focus = function() return 40 end, focusR = 30, far = 0.05}
 -- hero climbing onto the head: snout, then the crown
 local function climb(S, t, head)
@@ -285,8 +285,8 @@ update = function(t, k, S)
   if h and head then local cf = H.heroOn(S, h, head, rad(-20)); hp = cf.Position; M.idle(h, t, 0.3)
     M.over(h, {ls = {rad(150), 0, rad(-20)}, rs = {rad(40), 0, rad(30)}}); S.hface(h, "grin2") end
   local e = S.ease(k)
-  local cam = hp + V3(22, -6 + 4 * e, 16)
-  return look(cam, hp + V3(-6, -1, -2)), 58, 0.003
+  local cam = hp + V3(14, 1 + 2 * e, 16)
+  return look(cam, hp + V3(-4, 0, -6)), 58, 0.003
 end, focus = function() return 24 end, focusR = 14, far = 0.1}
 -- 32  56.30-58.33  "The whole town looked like a snow globe." over his shoulder, straight down at the market
 L[32] = {t0 = 56.30, t1 = 58.33, light = "day", need = {"IceDragon", "Hero", "Globe"},
@@ -300,7 +300,7 @@ update = function(t, k, S)
   local g = S.act("Globe"); if g then g.Transparency = 0.9 end
   local sf = S.act("SnowFX"); if sf then sf:PivotTo(CF(hp + V3(0, 10, 0))) end
   local e = S.ease(k)
-  local cam = hp + V3(1.5, 7 + 3 * e, 6 + 2 * e)
-  return look(cam, V3(5000, 0, -12)), lerp(62, 56, e), 0.002
+  local cam = (hp + V3(14, 14, -8)):Lerp(hp + V3(12, 18, -6), e)
+  return look(cam, V3(5004, 0, -14)), 64, 0.002
 end, focus = function() return 12 end, focusR = 10, far = 0.02}
 return L
