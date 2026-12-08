@@ -340,8 +340,8 @@ update = function(t, k, S)
   local br = S.act("Breath")
   if br and head then br.CFrame = K.mouth(head); if t > 22.68 and once(S, "br") then S.rate("Breath", 90); S.rate("BreathSpk", 60) end; if t > 23.4 and once(S, "br2") then S.rate("Breath", 0); S.rate("BreathSpk", 0) end end
   if not head then return look(V3(5020, 80, 0), V3(5000, 80, -40)), 50 end
-  local cam = (head * CF(24, 1, -26)).Position
-  return look(cam:Lerp((head * CF(21, 1.5, -24)).Position, S.ease(k)), (head * CF(0, 0, -12)).Position), 52, 0.003 + 0.01 * sm(22.62, 22.75, t) * (1 - sm(23.2, 23.6, t))
+  local cam = (head * CF(15, -9, -40)).Position
+  return look(cam:Lerp((head * CF(13, -8, -36)).Position, S.ease(k)), (head * CF(0, 0, -11)).Position), 56, 0.003 + 0.01 * sm(22.62, 22.75, t) * (1 - sm(23.2, 23.6, t))
 end, focus = function(t, S) return 38 end, focusR = 20, far = 0.1}
 -- 15  23.69-25.61  "One in a billion." the crowd looks up; a rainbow tag slams beside the head
 L[15] = {t0 = 23.69, t1 = 25.61, light = "day", need = {"IceDragon", "TagD"},

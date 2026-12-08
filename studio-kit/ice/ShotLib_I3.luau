@@ -351,9 +351,9 @@ update = function(t, k, S)
   terraceCommon(S, t)
   local mp = moon(S, t)
   for i = 1, 8 do local g = S.act("WallGuard" .. i); if g then M.lookAt(g, mp, 1, 0.5); S.face(g, "shock"); local a = sm(95.3 + i * 0.05, 95.6 + i * 0.05, t); M.over(g, {waist = {rad(10) * a, 0, 0}}) end end
-  local tr = S.act("MoonTrail"); if tr then tr.CFrame = CF(mp + V3(0, 160, 0)); if once(S, "mt") then S.rate("MoonTrail", 40) end end
+  local tr = S.act("MoonTrail"); if tr then tr.CFrame = CF(mp + V3(10, 90, 20)); if once(S, "mt") then S.rate("MoonTrail", 60) end end
   local e = S.ease(k)
-  return look(V3(7004, 60, -36):Lerp(V3(7003.5, 60.2, -37), e), mp + V3(0, -60, 0)), 46, 0.002
+  return look(V3(7040, 6, 70):Lerp(V3(7038, 7, 66), e), V3(6890, 210, -230)), 62, 0.002
 end, focus = function() return 20 end, focusR = 15, far = 0.03}
 -- 51  96.91-100.39  She said, "Whatever stands up at the bottom is mine." moonlight growing on her face
 L[51] = {t0 = 96.91, t1 = 100.39, light = "sunset", need = {"Queen", "Moon"},
