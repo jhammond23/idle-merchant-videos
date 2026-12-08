@@ -67,7 +67,11 @@ update = function(t, k, S)
   local lg = S.act("FallLog")
   local base = lg and lg:GetAttribute("Base") or H.polar(96, 40.3, 0)
   local pp = H.polar(90, 37.2, 0)
-  local cam = H.polar(80, 30.5, GY + 2.8):Lerp(H.polar(81, 31.5, GY + 2.6), S.ease(k))
+  local mid = pp:Lerp(V3(base.X, 0, base.Z), 0.5)
+  local side = (V3(base.X, 0, base.Z) - pp).Unit:Cross(V3(0, 1, 0))
+  local inward0 = (V3(CX, 0, CZ) - mid).Unit
+  if side:Dot(inward0) < 0 then side = -side end
+  local cam = (mid + side * 8.2 + V3(0, GY + 3.0, 0)):Lerp(mid + side * 7.4 + V3(0, GY + 2.8, 0), S.ease(k))
   local boop = sm(31.35, 31.5, t) * (1 - sm(31.5, 31.75, t))
   local toLog = (V3(base.X, 0, base.Z) - pp).Unit
   H.pebbleAt(S, pp + toLog * 0.5 * boop, H.yaw(pp, base), {look = 0, tilt = -0.25 * boop})
@@ -81,7 +85,7 @@ update = function(t, k, S)
     lg.CFrame = CF(foot) * rot * CF(0, 7.2, 0) * ANG(0, 0, rad(90))
     if t > 32.15 and once(S, "whump") then H.burst(S, "Dust", foot + inward * 7, 70) end
   end
-  return look(cam, H.polar(92, 38.5, GY + 3.2)), 54, 0.012 * sm(32.15, 32.18, t) * (1 - sm(32.2, 32.5, t))
+  return look(cam, mid + V3(0, GY + 2.6, 0) + inward0 * 2), 60, 0.012 * sm(32.15, 32.18, t) * (1 - sm(32.2, 32.5, t))
 end, focus = function() return 8 end, focusR = 5, far = 0.3}
 -- 20  32.56-35.26  "And tonight, five hundred skeleton warriors are coming."  telephoto over the wall to the ridge, storm
 L[20] = {t0 = 32.56, t1 = 35.26, light = "storm",
@@ -149,13 +153,14 @@ init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   local mp = H.polar(12, 39.4, WY)
   local pp = H.polar(15.2, 39.6, WY)
-  local cam = (pp + V3(1.6, 1.5, -3.9)):Lerp(pp + V3(1.4, 1.4, -3.4), S.ease(k))
+  local toC = (V3(CX, 0, CZ) - V3(pp.X, 0, pp.Z)).Unit
+  local cam = (pp + toC * 6.0 + V3(0, 2.2, 0)):Lerp(pp + toC * 5.3 + V3(0, 2.0, 0), S.ease(k))
   local hide = eout(sm(41.55, 41.9, t))
-  H.pebbleAt(S, pp, H.yaw(pp, cam), {hide = hide, shake = sm(41.9, 42.0, t), look = -0.6 * (1 - hide)})
+  H.pebbleAt(S, pp, H.yaw(pp, cam) + rad(68), {hide = hide, shake = sm(41.9, 42.0, t), look = -0.9 * (1 - hide)})
   local h = S.act("Max")
   if h then H.place(h, mp, H.yaw(mp, cam) + rad(30)); M.idle(h, t, 0.3); M.lookAt(h, pp, 0.8 * sm(41.6, 41.9, t)); S.hface(h, "overlooked") end
-  return look(cam, pp + V3(-0.3, 1.2, 0)), 46
-end, focus = function() return 4.2 end, focusR = 2.5, far = 0.5}
+  return look(cam, pp + V3(0, 1.5, 0)), 48
+end, focus = function() return 6.2 end, focusR = 2.5, far = 0.5}
 -- ===================== THE MYSTERY =====================
 -- 24  42.66-44.37  "See that old tower? It's locked."  low push up at the leaning tower, storm light, purple windows
 L[24] = {t0 = 42.66, t1 = 44.37, light = "storm",

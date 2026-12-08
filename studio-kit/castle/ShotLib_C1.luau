@@ -205,21 +205,22 @@ end, focus = function() return 8.6 end, focusR = 4, far = 0.3}
 L[13] = {t0 = 20.25, t1 = 21.55, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local board = V3(CX - 9, 6.4, CZ + 33)
-  local cam = V3(CX - 7.4, GY + 5.0, CZ + 44.0)
+  local rb = H.WORLD.Dressing.RulesBoard:GetPivot()
+  local board = rb.Position
+  local cam = board + rb.LookVector * 12.6 + V3(0, 1.5, 0) - rb.RightVector * 0.6
   local whip = 1 - eout(sm(20.25, 20.5, t))
-  local tgt = board + V3(0.4, 0.2, 0):Lerp(V3(14, 0, 4), whip)
+  local tgt = board + V3(0, 0.5, 0) + rb.RightVector * (14 * whip)
   local h = S.act("Max")
   if h then
-    local mp = V3(CX - 4.9, GY, CZ + 34.6)
-    H.place(h, mp, H.yaw(mp, cam:Lerp(board, 0.55))); M.idle(h, t, 0.3)
+    local mp = (rb * CF(-4.3, 0, -1.6)).Position; mp = V3(mp.X, GY, mp.Z)
+    H.place(h, mp, H.yaw(mp, cam:Lerp(board, 0.5))); M.idle(h, t, 0.3)
     local slap = sm(20.62, 20.75, t) * (1 - 0.4 * sm(20.9, 21.2, t))
-    H.arm(h, lerp(30, 95, slap), lerp(60, 10, slap), {waist = {0, rad(-15 * slap), 0}})
+    H.arm(h, lerp(30, 95, slap), lerp(60, 10, slap), {waist = {0, rad(-25 * slap), 0}})
     S.hface(h, "winning"); M.lookAt(h, cam, 0.7); M.talk(h, t, "Max", 1)
   end
   H.crowd(S, t, nil, nil, board)
-  return look(cam, tgt + V3(0.9, 0, 0)), 54, 0.004 * sm(20.72, 20.75, t) * (1 - sm(20.8, 21.0, t))
-end, focus = function() return 10.5 end, focusR = 4, far = 0.3}
+  return look(cam, tgt), 54, 0.004 * sm(20.72, 20.75, t) * (1 - sm(20.8, 21.0, t))
+end, focus = function() return 12.6 end, focusR = 5, far = 0.3}
 -- 14  21.55-23.36  "One follow, one survivor."  a villager steps through the side door, "+1"
 L[14] = {t0 = 21.55, t1 = 23.36, light = "sunset",
 init = function(S) H.prepAll(S) end,
@@ -234,33 +235,31 @@ update = function(t, k, S)
   if plus then
     local u = sm(22.45, 22.65, t)
     local vp = v and v:GetPivot().Position or inside
-    if u > 0 then plus.CFrame = CF(vp + V3(0, 4.2 + 0.7 * sm(22.45, 23.3, t), 0), cam) * ANG(0, rad(180), 0); plus.Size = V3(3.0, 2.0, 0.05) * (0.4 + 0.6 * eout(u)) else plus.CFrame = CF(0, -300, 0) end
+    if u > 0 then plus.CFrame = CF(vp + V3(0, 3.0 + 0.5 * sm(22.45, 23.3, t), 0), cam) * ANG(0, rad(180), 0); plus.Size = V3(3.0, 2.0, 0.05) * (0.4 + 0.6 * eout(u)) else plus.CFrame = CF(0, -300, 0) end
   end
   if t > 22.45 and once(S, "pop") then H.burst(S, "Spark", (v and v:GetPivot().Position or inside) + V3(0, 3.6, 0), 30) end
-  return look(cam, (v and v:GetPivot().Position or inside):Lerp(door, 0.3) + V3(0, 2.6, 0)), 50
+  return look(cam, (v and v:GetPivot().Position or inside):Lerp(door, 0.3) + V3(0, 2.4, 0)), 54
 end, focus = function() return 8 end, focusR = 5, far = 0.3}
 -- 15  23.36-25.16  "Every share makes our wall stronger."  villagers hammer a new log in; a glow ripples along the wall
 L[15] = {t0 = 23.36, t1 = 25.16, light = "sunset",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = H.polar(59, 38.6, GY + 4.9):Lerp(H.polar(61, 38.3, GY + 4.6), S.ease(k))
-  local lg = S.act("NewLog")
-  if lg then local rest = lg:GetAttribute("Rest"); local d = 1 - eout(sm(23.4, 24.0, t)); lg.CFrame = rest * CF(0, 0, -2.5 * d) end
-  for i = 1, 3 do
-    local m = S.act("V" .. i)
-    if m then
-      local p = H.polar(68 + i * 4, 36.5, 0); H.place(m, p, H.yaw(p, H.polar(75, 42, 0))); M.idle(m, t, i)
-      local c = (t * 2.2 + i * 0.33) % 1
-      H.arm(m, lerp(150, 60, c < 0.3 and c / 0.3 or 0), 40)
-      local ml = S.act("Mallet" .. i); local hand = m:FindFirstChild("RightHand")
-      if ml and hand then ml:PivotTo(hand.CFrame * CF(0, -0.2, -0.75) * ANG(rad(90), 0, 0)) end
+  local cam = H.polar(47, 35.2, GY + 9.6):Lerp(H.polar(50, 35.0, GY + 9.2), S.ease(k))
+  local sweep = lerp(52, 114, sm(23.55, 24.85, t))
+  for _, b in ipairs(S.stage:GetChildren()) do
+    if b.Name == "Band" then
+      local a = b:GetAttribute("A")
+      local on = sm(a - 2, a, sweep)
+      b.Transparency = 1 - on; b.Size = V3(b:GetAttribute("W"), 0.5 * (0.4 + 0.6 * on), 0.24)
     end
   end
   local sh = S.act("Shine")
-  if sh then local u = sm(24.0, 24.9, t); local p = H.polar(lerp(40, 115, u), 41.2, 7.5); sh.CFrame = CF(p, H.polar(lerp(40, 115, u) + 1, 41.2, 7.5)); sh.Transparency = (u <= 0 or u >= 1) and 1 or 0.35 end
-  if t > 24.0 and once(S, "sp") then H.burst(S, "Spark", H.polar(75, 40, 8), 40) end
-  return look(cam, H.polar(76, 37.6, GY + 4.0)), 50
-end, focus = function() return 13 end, focusR = 6, far = 0.25}
+  if sh then local p = H.polar(sweep, 41.0, 9.0); sh.CFrame = CF(p, V3(H.CX, 9.0, H.CZ)); sh.Transparency = (sweep <= 52.5 or sweep >= 113.5) and 1 or 0.35 end
+  local i = math.floor((sweep - 52) / 9)
+  if t > 23.6 and i >= 0 and once(S, "sp" .. i) then H.burst(S, "Spark", H.polar(sweep, 40.6, 9.0), 26) end
+  H.crowd(S, t, "cheer", 23.9, cam, cam)
+  return look(cam, H.polar(84, 41, GY + 5.4)), 58
+end, focus = function() return 22 end, focusR = 12, far = 0.2}
 -- 16  25.16-27.57  "Every save is one loaf of bread."  top-down on the bread crate: a loaf pops in
 L[16] = {t0 = 25.16, t1 = 27.57, light = "sunset",
 init = function(S) H.prepAll(S) end,
