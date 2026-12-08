@@ -59,8 +59,8 @@ update = function(t, k, S)
   local u = clamp((t - 49.2) / 1.25, 0, 1)
   if st then
     if t < 49.2 or u >= 1 then st.Transparency = 1; st.CFrame = CF(0, -300, 0) else
-      local p = (tip + V3(-60, 90, -80)):Lerp(tip, u * u)
-      st.Transparency = 0; st.Size = V3(2.2, 2.2, 2.2); st.CFrame = CF(p)
+      local p = (tip + V3(-26, 44, -34)):Lerp(tip, u * u)
+      st.Transparency = 0; st.Size = V3(4.5, 4.5, 4.5) * (1 - 0.5 * u); st.CFrame = CF(p)
     end
   end
   local tr = S.act("StarTrail"); if tr and st then tr.CFrame = st.CFrame; if t > 49.2 and once(S, "tr") then S.rate("StarTrail", 160) end; if u >= 1 and once(S, "tr0") then S.rate("StarTrail", 0) end end
@@ -98,12 +98,13 @@ update = function(t, k, S)
   local tagPos = (h and H.tip(h) or HP + V3(1, 5, 0)) + V3(0, 1.4, 0)
   local c = champ(S, CP - V3(0.8, 0, 0))
   local face = c and c:FindFirstChild("Head") and c.Head.Position or CP + V3(0, 8, 0)
-  local cam = (tagPos + (tagPos - face).Unit * 2.8 + V3(0.5, -0.2, 0.8)):Lerp(tagPos + (tagPos - face).Unit * 2.0 + V3(0.4, -0.2, 0.6), S.ease(k))
+  local dir = (tagPos - face).Unit
+  local cam = (tagPos + dir * 7.5 + V3(0, -0.6, 2.2)):Lerp(tagPos + dir * 6.2 + V3(0, -0.5, 1.8), S.ease(k))
   common(S, t, cam, {tagLift = 1.4, glitch = 1})
   if h then H.arm(h, 70, 25) end
   if c then H.arm(c, 30, 10); M.lookAt(c, tagPos, sm(53.7, 54.3, t)); S.face(c, t > 54.85 and "smug" or "deadpan") end
-  return look(cam, face:Lerp(tagPos, 0.3)), 40
-end, focus = function(t, S) return 7.5 end, focusR = 3, far = 0.4}
+  return look(cam, face:Lerp(tagPos, 0.45)), 46
+end, focus = function(t, S) return 9 end, focusR = 3, far = 0.4}
 -- 31  56.02-56.89  "The bell rang."  the herald heaves the great bell
 L[31] = {t0 = 56.02, t1 = 56.89, light = "golden",
 init = function(S) H.prepAll(S) end,
