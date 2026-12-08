@@ -122,12 +122,12 @@ end, focus = function() return 14 end, focusR = 8, far = 0.25}
 L[32] = {t0 = 56.89, t1 = 58.66, light = "golden",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
-  local cam = V3(7991.4, 1.4, 6.9):Lerp(V3(7991.9, 1.3, 6.5), S.ease(k))
+  local cam = V3(7990.6, 1.4, 8.6):Lerp(V3(7991.2, 1.3, 8.2), S.ease(k))
   local h = common(S, t, cam, {tag = false})
   if h then H.guard(h, 80); S.hface(h, "determined") end
   local c = champ(S)
-  if c then local w = sm(56.95, 57.7, t); H.arm(c, lerp(40, 210, w) - 30 * sm(58.0, 58.66, t), 15, {waist = {rad(10) * w, rad(10) * w, 0}, ls = {rad(40) * w, 0, rad(-10)}}); S.face(c, "angry") end
-  return look(cam, CP + V3(-1.5, 9.5, 0)), 62, 0.003
+  if c then local w = sm(56.95, 57.7, t); H.arm(c, lerp(40, 165, w) - 25 * sm(58.0, 58.66, t), 15, {waist = {rad(10) * w, rad(10) * w, 0}, ls = {rad(40) * w, 0, rad(-10)}}); S.face(c, "angry") end
+  return look(cam, CP + V3(-1.0, 10.5, 0)), 62, 0.003
 end, focus = function() return 9 end, focusR = 6, far = 0.25}
 -- 33  58.66-61.15  "I closed my eyes and held Grandma's sword up."  the kid, eyes shut, sword up; the gold blade comes down on him slow
 L[33] = {t0 = 58.66, t1 = 61.15, light = "golden",
