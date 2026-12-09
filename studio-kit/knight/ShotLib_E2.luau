@@ -194,7 +194,9 @@ local function clearCam(S, cf)
   end
 end
 local function D(n, t0, t1, def)
-  def.t0 = t0; def.t1 = t1; def.light = "golden"; def.need = def.need or {}; def.settle = def.settle or 3
+  def.t0 = t0; def.t1 = t1; def.light = "golden"; def.need = def.need or {}
+  local big = false; for _, nm in ipairs(def.need) do if nm == "Knight" or nm == "KingKnight" or nm == "Arm" or nm == "DoorKnight" then big = true end end
+  def.settle = def.settle or (big and 2.5 or 1.2)
   if not def.focus then def.focus = WIDE.focus; def.focusR = WIDE.focusR; def.far = WIDE.far end
   local init, pre = def.init, def.pre or "k_noon"
   def.init = function(S) fxClear(); H.castleLift(0); squareSet(n); H.light(S, pre); prepAll(S); if init then init(S) end end
