@@ -44,7 +44,7 @@ local function D(n, t0, t1, def)
   L[n] = def
 end
 local function near(d, r, far) return function() return d end, r or 8, far or 0.12 end
-local function gtag(S, st, t, ta, scale) if st.gtop then H.slam(S, "TagXG", st.gtop + V3(0, 78, 0), t, ta, scale or 1) end end
+local function gtag(S, st, t, ta, scale) if st.gtop then H.slam(S, "TagXG", st.gtop + V3(0, 165, 0), t, ta, scale or 1) end end
 -- ReplicatedStorage.ShotLib_P2 (Claude, 12-09): shots 25-46 (the landings, the hand over the dock, Lil Haz, the coin, the sky, the star giant)
 local function hazHand(S) local z = S.act("LilHaz"); local h = z and (z:FindFirstChild("RightHand") or z:FindFirstChild("Right Arm")); return h and h.Position or (H.HAZ + V3(1, 3, 0)) end
 local function coinInHand(S, t, show)
@@ -56,7 +56,8 @@ D(25, 36.31, 37.58, {update = function(t, k, S)
   local st = H.w3(S, t)
   if t >= T3.turtLand and once(S, "td") then local e = S.act("LandDust"); if e then e.CFrame = CF(H.TFLIP + V3(0, -24, 0)) end; S.emit("LandDust", 70) end
   local imp = sm(T3.turtLand - 0.01, T3.turtLand + 0.04, t) * math.exp(-math.max(0, t - T3.turtLand - 0.04) * 5)
-  return look(V3(14010, -16, -112), st.T.Position + V3(0, 14, 0)), 70, 0.003 + 0.04 * imp
+  local tp = st.T.Position
+  return look(V3(14110, 34, -150), V3(13975, 10, -190):Lerp(tp, 0.5)), 62, 0.003 + 0.04 * imp
 end})
 -- 26  its legs kicking; its upside-down head pokes out
 D(26, 37.58, 38.88, {update = function(t, k, S)

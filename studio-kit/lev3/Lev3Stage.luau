@@ -585,28 +585,32 @@ end
 function G.crown3()
   local m = Instance.new("Model"); m.Name = "GCrown"
   for i = 1, 10 do
-    local b = ell("B" .. i, V3(42, 36, 42), CF(i * 50, -3000, 0), (i % 3 == 0) and C(226, 244, 252) or white3, M.SmoothPlastic, m); b.CastShadow = false
+    local b = ell("B" .. i, V3(42, 36, 42), CF(i * 50, -3000, 0), (i <= 8) and C(150, 226, 255) or white3, (i <= 8) and M.Neon or M.SmoothPlastic, m); b.CastShadow = false
   end
   m.Parent = stage()
   G.emitter("CrownPop", CF(0, -900, 0), {rate = 0, col = white3, s0 = 12, s1 = 34, a0 = 0.25, l0 = 0.8, l1 = 1.8, v0 = 20, v1 = 60, spread = 80, acc = V3(0, -40, 0)})
   local sm = Instance.new("Model"); sm.Name = "Ships"
+  local sl = Instance.new("Model"); sl.Name = "ShipSails"
   for i = 1, 3 do
     local s = Instance.new("Model"); s.Name = "Ship" .. i
     local wood, sail = C(120, 78, 44), C(244, 238, 222)
+    local s2 = Instance.new("Model"); s2.Name = "Sails" .. i
     local hull = G.part("Hull", V3(16, 10, 56), CF(i * 200, -3000, 0), wood, M.Wood, nil, s)
     local bow = Instance.new("WedgePart"); bow.Name = "Bow"; bow.Anchored = true; bow.CanCollide = false; bow.CanQuery = false; bow.Size = V3(16, 10, 16); bow.Color = wood; bow.Material = M.Wood
     bow.CFrame = hull.CFrame * CF(0, 0, -36) * CFrame.Angles(0, rad(180), 0); bow.Parent = s
     G.part("Deck", V3(18, 4, 20), hull.CFrame * CF(0, 6, 20), wood:Lerp(C(0, 0, 0), 0.2), M.Wood, nil, s)
     for k, z in ipairs({-12, 8}) do
       G.part("Mast", V3(2, 46 - k * 6, 2), hull.CFrame * CF(0, 26 - k * 3, z), wood, M.Wood, nil, s)
-      G.part("Sail", V3(26, 22, 1.4), hull.CFrame * CF(0, 30 - k * 3, z - 1.6), sail, M.Fabric, nil, s)
-      G.part("Sail2", V3(20, 12, 1.4), hull.CFrame * CF(0, 46 - k * 4, z - 1.6), sail, M.Fabric, nil, s)
+      G.part("Sail", V3(26, 22, 1.4), hull.CFrame * CF(0, 30 - k * 3, z - 1.6), sail, M.Fabric, nil, s2)
+      G.part("Sail2", V3(20, 12, 1.4), hull.CFrame * CF(0, 46 - k * 4, z - 1.6), sail, M.Fabric, nil, s2)
     end
     for _, d in ipairs(s:GetChildren()) do d.CastShadow = false end
-    s.PrimaryPart = hull; s.Parent = sm
+    for _, d in ipairs(s2:GetChildren()) do d.CastShadow = false end
+    s.PrimaryPart = hull; s.Parent = sm; s2.WorldPivot = hull.CFrame; s2.Parent = sl
   end
-  hlight(sm, "ShipGlow", C(206, 246, 255), 0.15, 0.45, true).Enabled = false
-  sm.Parent = stage()
+  hlight(sm, "ShipGlow", C(92, 58, 34), 0.5, 0.06, true).Enabled = false
+  hlight(sl, "SailGlow", C(250, 244, 226), 0.6, 0.04, true).Enabled = false
+  sm.Parent = stage(); sl.Parent = stage()
 end
 -- rain, rainbow, the sky's rings, the night disc, the stars
 function G.sky3()

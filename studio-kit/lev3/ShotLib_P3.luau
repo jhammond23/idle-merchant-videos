@@ -44,7 +44,7 @@ local function D(n, t0, t1, def)
   L[n] = def
 end
 local function near(d, r, far) return function() return d end, r or 8, far or 0.12 end
-local function gtag(S, st, t, ta, scale) if st.gtop then H.slam(S, "TagXG", st.gtop + V3(0, 78, 0), t, ta, scale or 1) end end
+local function gtag(S, st, t, ta, scale) if st.gtop then H.slam(S, "TagXG", st.gtop + V3(0, 165, 0), t, ta, scale or 1) end end
 -- ReplicatedStorage.ShotLib_P3 (Claude, 12-09): shots 47-68 (one in infinity, the second flick, the bay again, the coins, the king's throw, one star)
 local function stag(S, st, t) if st.stop then H.slam(S, "TagInf", st.stop + V3(0, 170, 0), t, T3.taginf, 1) end end
 local STARLOOK = H.BIGSTAR

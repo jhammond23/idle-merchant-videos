@@ -842,17 +842,20 @@ function H.crown3(S, t, st, o)
     local b = S._crown[i]
     if b then
       local a = (i - 1) / 8 * 6.283
-      local off = (i <= 8) and V3(cos(a) * 44, 6 + 6 * (i % 2), sin(a) * 44) or V3((i == 9) and -14 or 14, 22, (i == 9) and 6 or -8)
-      local sc = k * (0.9 + 0.2 * hash(i, 4)) * (1 + 0.04 * sin(t * 3 + i))
+      local spike = i <= 8
+      local hK = spike and ((i % 2 == 0) and 2.5 or 1.7) or ((i == 9) and 0.42 or 0.6)
+      local wK = spike and 0.56 or ((i == 9) and 2.75 or 2.4)
+      local sc = k * (spike and (0.94 + 0.12 * hash(i, 4)) or 1) * (1 + 0.03 * sin(t * 3 + i))
+      local off = spike and V3(cos(a) * 42, 8 + 21 * hK * math.max(sc, 0.02), sin(a) * 42) or V3(0, (i == 9) and 4 or 12, 0)
       local cf
-      if mouth then cf = mouth * CF(off * 0.22 * k)
+      if mouth then cf = mouth * CF(V3(cos(a) * 44, 6 + 6 * (i % 2), sin(a) * 44) * 0.22 * k)
       elseif pop then
         local v = (off.Unit * 60 + V3(0, 150, 0))
         cf = base * CF(off + v * pop + V3(0, -120 * pop * pop, 0)); sc = sc * (1 - sm(0.7, 1.4, pop))
         if pop > 1.0 then cf = base * CF(off); sc = k * sm(1.0, 1.5, pop) end
       else cf = base * CF(off) end
       local sz = (mouth and 13 or 42) * math.max(sc, 0.02)
-      b.Size = V3(sz, sz * 0.86, sz)
+      if mouth then b.Size = V3(sz, sz * 0.86, sz) else b.Size = V3(sz * wK, sz * hK, sz * wK) end
       parts[#parts + 1] = b; cfs[#cfs + 1] = cf
     end
   end
@@ -865,15 +868,17 @@ function H.ships3(S, t, st, o)
   local sm3 = S.act("Ships"); if not sm3 then return end
   local on = o.ships and st.gheart
   local h = sm3:FindFirstChild("ShipGlow"); if h and h.Enabled ~= (on and true or false) then h.Enabled = on and true or false end
+  local sl3 = S.act("ShipSails"); local h2 = sl3 and sl3:FindFirstChild("SailGlow"); if h2 and h2.Enabled ~= (on and true or false) then h2.Enabled = on and true or false end
   local OFF = {V3(-64, 40, -30), V3(58, -6, -40), V3(-10, -66, -20)}
   for i = 1, 3 do
     local s = sm3:FindFirstChild("Ship" .. i)
     if s then
       if on then
         local p = st.gheart + (st.gcf - st.gcf.Position) * OFF[i] + V3(0, 5 * sin(t * 0.9 + i * 2), 0)
-        s:PivotTo(CF(p) * CFrame.Angles(rad(6) * sin(t * 0.8 + i), rad(70 + i * 40 + 8 * t), rad(8) * sin(t * 0.7 + i * 1.3)))
+        local scf = CF(p) * CFrame.Angles(rad(6) * sin(t * 0.8 + i), rad(70 + i * 40 + 8 * t), rad(8) * sin(t * 0.7 + i * 1.3))
+        s:PivotTo(scf); local q = sl3 and sl3:FindFirstChild("Sails" .. i); if q then q:PivotTo(scf) end
         S._shipsOut = false
-      elseif not S._shipsOut then s:PivotTo(CF(i * 200, -3000, 0)) end
+      elseif not S._shipsOut then s:PivotTo(CF(i * 200, -3000, 0)); local q = sl3 and sl3:FindFirstChild("Sails" .. i); if q then q:PivotTo(CF(i * 200, -3000, 0)) end end
     end
   end
   if not on then S._shipsOut = true end
@@ -1279,7 +1284,7 @@ function H.aura3(S, t, st, o)
 end
 -- name and rarity tags that most shots want
 function H.tags3(S, t, st, o)
-  if st.hero then H.tag(S, "TagH", st.hero.Position + V3(0, 4.4, 0), (o.tagMe == false) and 0 or 1, 0) end
+  if st.hero then H.tag(S, "TagH", st.hero.Position + V3(0, 4.4, 0), (o.tagMe == true) and 1 or 0, 0) end
   if st.haz then H.tag(S, "TagHaz", st.haz.Position + V3(0, 5.6, 0), (o.tagHaz == false) and 0 or sm(47.9, 48.1, t) * (1 + 0.3 * math.exp(-math.max(0, t - 48.1) * 8)), 0) end
 end
 function H.reset3(S)
