@@ -70,18 +70,18 @@ D(49, 71.89, 73.20, {update = function(t, k, S)
 end})
 -- 50  Lil Haz: "I rolled the sky."
 D(50, 73.20, 74.54, {focus = function() return 5 end, focusR = 4, far = 0.3, update = function(t, k, S)
-  local st = H.w3(S, t, {tagHaz = true})
+  local st = H.w3(S, t, {tagHaz = true, tagHazY = 4.5})
   local z = hazDo(S, t, "smile", {neck = {rad(14), 0, 0}}); if z then M.talk(z, t, "LilHaz", 1.0) end
   local gl = S.act("HeroGlow"); if gl and z then gl.CFrame = CF(headOf(z) + V3(1.8, 0.2, -5.0)); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Color = Color3.fromRGB(214, 222, 255); l.Range = 24; l.Brightness = 1.3 end end
   heroDo(S, t, "grin2", nil, H.HAZ + V3(0, 5, 0), 0.6)
   local zh = headOf(z)
-  return look(zh + V3(1.5, -1.0, -5.6), zh + V3(0.1, 1.3, 0)), 44, 0.0008
+  return look(zh + V3(1.5, -1.0, -5.8), zh + V3(0.1, 1.4, 0)), 46, 0.0008
 end})
 -- 51  one night-blue finger in front of the sea giant's face
 D(51, 74.54, 75.80, {update = function(t, k, S)
   local st = H.w3(S, t)
   local hd = st.ghead or (R3 + V3(0, 566, -40))
-  return look(V3(14190, 620, -290):Lerp(V3(14180, 616, -296), k), hd + V3(0, 14, -44)), 46, 0.0008
+  return look(V3(14230, 600, -250):Lerp(V3(14220, 598, -256), k), hd + V3(0, 30, -70)), 58, 0.0008
 end})
 -- 52  FLICK
 D(52, 75.80, 76.71, {update = function(t, k, S)
@@ -89,7 +89,7 @@ D(52, 75.80, 76.71, {update = function(t, k, S)
   local imp = sm(T3.flick2 - 0.01, T3.flick2 + 0.04, t) * math.exp(-math.max(0, t - T3.flick2 - 0.04) * 4)
   local back = sm(T3.flick2, T3.flick2 + 0.2, t)
   local hd = st.ghead or (R3 + V3(0, 566, -40))
-  return look(V3(14180, 616, -296), hd + V3(0, 14, -44 * (1 - back))), lerp(46, 62, back), 0.002 + 0.02 * imp
+  return look(V3(14220, 598, -256), hd + V3(0, 30 - 16 * back, -70 * (1 - back))), lerp(58, 66, back), 0.002 + 0.02 * imp
 end})
 -- 53  the king's one of one flies backward over the bay
 D(53, 76.71, 78.25, {update = function(t, k, S)
@@ -199,7 +199,7 @@ D(67, 98.94, 100.20, {focus = function() return 8 end, focusR = 30, far = 0.04, 
   local st = H.w3(S, t, {heroYaw = 0, tagHaz = false})
   local h = heroDo(S, t, "determined", UP, STARLOOK, 0.5); hazDo(S, t, "shock", UP)
   local hh = headOf(h)
-  local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(hh + V3(2, 3, -6)); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 1.5 + 2 * k end end
+  local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(hh + V3(3, 6, -12)); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Color = Color3.fromRGB(255, 244, 214); l.Range = 34; l.Brightness = 0.5 + 0.7 * k end end
   return look(V3(14004.5, 2.4, -27.5), hh + V3(0.8, 0.2, 0)), 50, 0.001
 end})
 -- 68  the three of us under the growing star

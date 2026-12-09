@@ -195,7 +195,7 @@ D(44, 63.34, 64.88, {focus = function() return 8 end, focusR = 6, far = 0.25, up
   heroDo(S, t, "shocked", up); hazDo(S, t, "shock", up)
   local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(14011.7, 12, -30); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Color = Color3.fromRGB(255, 226, 150); l.Range = 30; l.Brightness = 1.1 * k end end
   local e = S.ease(k)
-  return look(V3(14011.9, 3.4, lerp(-27.0, -26.0, e)), V3(14011.7, 4.25, -18)), 36, 0.0008
+  return look(V3(14011.9, 2.5, lerp(-27.6, -26.8, e)), V3(14011.7, 3.0, -18)), 44, 0.0008
 end})
 -- 45  the clouds open on a circle of night; a leg comes down through it
 D(45, 64.88, 66.75, {update = function(t, k, S)

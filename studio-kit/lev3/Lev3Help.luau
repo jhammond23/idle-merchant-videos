@@ -1205,7 +1205,7 @@ function H.fx3(S, t, st, o)
   -- the thrown coin and its comet
   local zc = st.haz and (st.haz.Position + V3(0.9, 1.4, -0.6)) or H.HAZ
   if st.palm and t >= T3.throw - 0.05 and t < T3.palm + 0.05 then
-    local c = S.act("LastCoin"); if c then local tr = c:FindFirstChildOfClass("Trail"); if tr and not tr.Enabled then tr.Enabled = true; tr.WidthScale = NumberSequence.new(0.22) end end
+    local c = S.act("LastCoin"); if c then local tr = c:FindFirstChildOfClass("Trail"); if tr and not tr.Enabled then tr.Enabled = true; tr.WidthScale = NumberSequence.new(0.07) end end
     H.coin(S, "LastCoin", t, T3.throw, T3.palm - T3.throw, zc, st.palm, 10)
   else local c = S.act("LastCoin"); if c and c.Transparency < 1 then c.Transparency = 1 end end
   local cm = S.act("Comet")
@@ -1229,7 +1229,7 @@ function H.fx3(S, t, st, o)
   end
   -- the king's coin
   if st.king and st.sheart and t >= T3.kthrow - 0.05 and t < T3.khit + 0.1 then
-    local c = S.act("KCoin"); if c then local tr = c:FindFirstChildOfClass("Trail"); if tr and not tr.Enabled then tr.Enabled = true; tr.WidthScale = NumberSequence.new(0.22) end end
+    local c = S.act("KCoin"); if c then local tr = c:FindFirstChildOfClass("Trail"); if tr and not tr.Enabled then tr.Enabled = true; tr.WidthScale = NumberSequence.new(0.07) end end
     H.coin(S, "KCoin", t, T3.kthrow, T3.khit - T3.kthrow, st.king.Position + V3(0.6, 2.2, 0), st.sheart, 60)
   else local c = S.act("KCoin"); if c and c.Transparency < 1 then c.Transparency = 1 end end
   -- coins over the town
@@ -1287,7 +1287,7 @@ end
 -- name and rarity tags that most shots want
 function H.tags3(S, t, st, o)
   if st.hero then H.tag(S, "TagH", st.hero.Position + V3(0, 4.4, 0), (o.tagMe == true) and 1 or 0, 0) end
-  if st.haz then H.tag(S, "TagHaz", st.haz.Position + V3(0, 5.6, 0), (o.tagHaz ~= true) and 0 or sm(47.9, 48.1, t) * (1 + 0.3 * math.exp(-math.max(0, t - 48.1) * 8)), 0) end
+  if st.haz then H.tag(S, "TagHaz", st.haz.Position + V3(0, o.tagHazY or 5.6, 0), (o.tagHaz ~= true) and 0 or sm(47.9, 48.1, t) * (1 + 0.3 * math.exp(-math.max(0, t - 48.1) * 8)), 0) end
 end
 function H.reset3(S)
   H.reset(S)
