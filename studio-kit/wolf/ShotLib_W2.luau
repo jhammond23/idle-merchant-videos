@@ -299,7 +299,11 @@ update = function(t, k, S)
     local uu = math.min(1, (st + sm(0.15, 0.75, f)) / NS)
     local p = uu < 0.2 and start:Lerp(nose, uu / 0.2) or nose:Lerp(top, (uu - 0.2) / 0.8)
     local reach = (u < 1) and sin(math.pi * f) or 0
-    hero:PivotTo(CF(p + V3(0, hip, 0)) * CFrame.Angles(0, rad(180), 0))
+    -- keep my feet on the fur: drop onto the Titan's face/head surface under the path
+    local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = {w}
+    local hit = w and uu > 0.05 and workspace:Raycast(V3(p.X, p.Y + 40, p.Z), V3(0, -80, 0), rp)
+    local py = hit and math.max(hit.Position.Y, p.Y - 6) or p.Y
+    hero:PivotTo(CF(p.X, py + hip * 0.85, p.Z) * CFrame.Angles(0, rad(180), 0))
     local climb = (u < 1) and 1 or 0
     local alt = (st % 2 == 0) and 1 or -1
     M.over(hero, {ls = {rad(130 + 40 * reach * alt) * climb, 0, rad(-12) * climb}, rs = {rad(130 - 40 * reach * alt) * climb, 0, rad(12) * climb},
