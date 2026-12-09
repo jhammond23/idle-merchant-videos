@@ -137,7 +137,7 @@ update = function(t, k, S)
     end
   end
   local e = S.ease(k)
-  return look(V3(X0 + 0.5, lerp(7.0, 7.3, e), lerp(106, 108, e)), V3(X0, lerp(15, 17, e), 330)), lerp(46, 44, e), 0.002
+  return look(V3(X0 + 0.5, lerp(7.0, 7.3, e), lerp(106, 108, e)), V3(X0 - 4, lerp(14, 16, e), 330)), lerp(52, 49, e), 0.002
 end, focus = function() return 40 end, focusR = 30, far = 0.25}
 
 -- ===================== 4  6.30-8.40  "Most kids get a puppy." a puppy bounds along the lip into Pip's arms =====================
