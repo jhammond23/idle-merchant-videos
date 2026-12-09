@@ -366,6 +366,7 @@ D(28, 39.75, 41.40, {need = {"Knight", "Sol1", "Sol7"}, focus = function() retur
     M.over(m, {ls = {rad(-12 + 8 * sin(t * 13 + i)), 0, rad(-8)}, rs = {rad(-12 + 8 * sin(t * 11 + i)), 0, rad(8)}, waist = {rad(-6 + 5 * sin(t * 9 + i)), rad(8 * sin(t * 7 + i)), 0}})
     S.face(m, "shock")
   end)
+  stand(S, S.act("Bard"), 4968, 12, rad(40), GY); stand(S, S.act("Herald"), 4972, 52, rad(140), GY)
   local e = S.ease(k)
   return look(V3(4995.5 - e, 4.6, 29.5 - e), V3(4984, 1.8, 19)), 50, 0.001
 end})
@@ -495,7 +496,7 @@ D(36, 53.25, 54.55, {need = {"Knight", "Hero"}, update = function(t, k, S)
   if h then S.hface(h, "grin2") end
   town(S, t, "gasp", headOf(h))
   pos = pos or p0
-  return look(V3(pos.X + 6, 2.4, pos.Z + 1), V3(pos.X - 2, 3, pos.Z + 3)), 60, 0.002
+  return look(V3(pos.X + 11, 4.5, pos.Z - 3), V3(pos.X - 3, 3.5, pos.Z + 5)), 64, 0.002
 end})
 
 -- 37  54.55-55.40  "So did I."  me sitting on the palm, grinning
