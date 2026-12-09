@@ -182,7 +182,7 @@ local function helm()
   local h = src and src:FindFirstChild("Handle")
   if not h then return end
   local p = h:Clone(); p.Name = "Helm"; for _, d in ipairs(p:GetChildren()) do if d:IsA("Attachment") or d:IsA("JointInstance") or d:IsA("Constraint") then d:Destroy() end end
-  p.Size = p.Size * 1.5; p.Anchored = true; p.CanCollide = false; p.CFrame = CF(X0, -300, H.DZ); p.Parent = stage()
+  p.Size = p.Size * 1.5; p.Anchored = true; p.CanCollide = false; p.CFrame = CF(X0, H.GY + 1.2, H.DZ + 6); p.Parent = stage()
   return p
 end
 -- chains
@@ -241,7 +241,7 @@ local function king()
 end
 -- the knight's head in the heralds' doorway of the hall (everything but the head hidden)
 local function doorHead()
-  local m = knight("DoorKnight", HX, 70, 0, {y = -200})
+  local m = knight("DoorKnight", HX, 140, 0, {y = 0})
   for _, d in ipairs(m:GetDescendants()) do
     if d:IsA("BasePart") then
       local keep = d.Name == "Head" or d.Name:find("Visor") or (d.Parent:IsA("Accessory") and (d.Parent.Name:find("Helmet") or d.Parent.Name:find("Mask")))
@@ -253,7 +253,7 @@ end
 -- the king's knight: KnightCaptain in gold at H.GS, the castle as its helmet
 H.GS = 115
 local function kingKnight()
-  local m = G.cast("KnightCaptain", 7000, -95, 180, "KingKnight", -2000)
+  local m = G.cast("KnightCaptain", 7000, -95, 180, "KingKnight", 0)
   m:ScaleTo(H.GS)
   local hum = m:FindFirstChildOfClass("Humanoid")
   local hipH = hum.HipHeight + m.HumanoidRootPart.Size.Y / 2
@@ -371,14 +371,14 @@ end
 S[40] = function() hall({heroZ = 40, head = true}) end
 S[41] = S[40]
 for n = 42, 52 do S[n] = function() hall({heroZ = 8, head = true}); if n >= 47 then G.tag("HTag", "KNIGHT  1 OF 1", "gold", 9, 1.8) end end end
-S[53] = function() hall({heroZ = 8}); knight("Arm", HX, 76, 0, {y = -200}) end
+S[53] = function() hall({heroZ = 8}); knight("Arm", HX, 140, 0, {y = 0}) end
 
 -- ======================= THE KING'S KNIGHT (sunset) =======================
 local function finale(o)
   o = o or {}
   kingKnight(); castleVisor()
   local k = knight("Knight", o.kx or 7000, o.kz or 230, 0, {y = G.groundY(o.kx or 7000, o.kz or 230)})
-  castAt("Hero", "Hero", 7000, 400, 180, -300)
+  castAt("Hero", "Hero", 7000, 262, 180)
   if o.sword then sword("Sword") end
   bigDust("RiseDust", CF(7000, 0, -95), 1)
   bigDust("StompDust", CF(o.kx or 7000, 2, o.kz or 230), 0.25)
