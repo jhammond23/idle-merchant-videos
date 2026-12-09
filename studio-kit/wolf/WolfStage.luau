@@ -351,13 +351,13 @@ S[33] = function() bigTitan(CF(7000, 0, 120)) end
 H.THRONE = V3(6000, 0, -33)
 local CHAINED = {}
 for side = -1, 1, 2 do for row = 1, 2 do for i = 1, 7 do
-  table.insert(CHAINED, {6000 + side * (13 + row * 7.5), -18 + i * 7.2, side})
+  table.insert(CHAINED, {6000 + side * (10 + (row - 1) * 6.5), -12 + i * 6.4, side})
 end end end
 G.CHAINED = CHAINED
 local function chainedWolves(withChains)
   for i, c in ipairs(CHAINED) do
     local w = G.wolf("CW" .. i, CF(c[1], 0, c[2]), 0.95, "chained", true)
-    G.ground(w, c[1], c[2], c[3] < 0 and -90 or 90)
+    G.ground(w, c[1], c[2], c[3] < 0 and -90 or 90, 0.05)
     if withChains then
       local wallX = 6000 + c[3] * 31
       G.chain("Ch" .. i, V3(c[1] + c[3] * 1.5, 4.2, c[2] - 3.2), V3(wallX, 3.5, c[2] - 3.2), 0.55, C(120, 120, 130))
@@ -377,14 +377,14 @@ S[34] = function() chainedWolves(true); king(); doorTitan() end
 S[35] = S[34]
 S[36] = S[34]
 S[37] = S[34]
-S[38] = function() chainedWolves(true); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0) end
+S[38] = function() chainedWolves(true); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0, 0.1) end
 S[39] = S[38]
 S[40] = S[38]
-S[41] = function() chainedWolves(true); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0)
+S[41] = function() chainedWolves(true); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0, 0.1)
   for i = 1, 6 do G.emitter("Spark" .. i, CF(0, -300, 0), {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 220, 150), le = 1, s0 = 0.5, s1 = 0.1, a0 = 0, l0 = 0.3, l1 = 0.6, v0 = 10, v1 = 22, spread = 180}) end end
-S[42] = function() chainedWolves(false); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0) end
+S[42] = function() chainedWolves(false); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0, 0.1) end
 S[43] = S[42]
-S[44] = function() chainedWolves(false); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0); G.tag("Alpha", "ALPHA", "gold", 7, 2.2) end
+S[44] = function() chainedWolves(false); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0, 0.1); G.tag("Alpha", "ALPHA", "gold", 7, 2.2) end
 S[45] = S[42]
 S[46] = S[42]
 -- ======================= DUSK: the cliff, the dragon =======================

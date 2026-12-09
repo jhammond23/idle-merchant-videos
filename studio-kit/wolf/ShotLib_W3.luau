@@ -9,7 +9,7 @@ local sm, lerp, eout, hash = H.sm, H.lerp, H.eout, H.hash
 local X0 = H.X0
 local THRONE = V3(6000, 0, -33)
 local CHAINED = {}
-for side = -1, 1, 2 do for row = 1, 2 do for i = 1, 7 do table.insert(CHAINED, {6000 + side * (13 + row * 7.5), -18 + i * 7.2, side}) end end end
+for side = -1, 1, 2 do for row = 1, 2 do for i = 1, 7 do table.insert(CHAINED, {6000 + side * (10 + (row - 1) * 6.5), -12 + i * 6.4, side}) end end end
 local function look(a, b) return CFrame.lookAt(a, b) end
 local function humans(S) local l = {} for _, m in ipairs(S.stage:GetChildren()) do if m:IsA("Model") and m:FindFirstChildOfClass("Humanoid") then l[#l + 1] = m end end return l end
 local function prepAll(S) M.preload(humans(S), {"idle", "walk", "run", "point", "cheer", "laugh"}) end
@@ -71,6 +71,20 @@ local function wolvesState(S, t, mode, u)
         else
           w:PivotTo(CF(p) * CFrame.Angles(0, rad(180), 0)); sitWolf(S, w, t, i)
         end
+      end
+    end
+  end
+end
+local function throneLight(S, close)
+  H.light(S, close and "wolf_throne" or "wolf_hall")
+  local W = workspace.Bank.Worlds:FindFirstChild("ThroneRoom"); if not W then return end
+  for _, d in ipairs(W:GetDescendants()) do
+    if d:IsA("Light") then
+      local p = d.Parent; local pos = (p:IsA("BasePart") and p.Position) or (p:IsA("Attachment") and p.WorldPosition)
+      if pos then
+        if not d:GetAttribute("B0") then d:SetAttribute("B0", d.Brightness) end
+        local near = (pos - (THRONE + V3(0, 6, 0))).Magnitude < 34
+        d.Brightness = d:GetAttribute("B0") * ((close and near) and 0.25 or 1)
       end
     end
   end
@@ -138,7 +152,7 @@ end, focus = function() return 60 end, focusR = 30, far = 0.2}
 
 -- ===================== 34  67.60-71.00  "The king sat on his throne with ninety-nine chained wolves." =====================
 L[34] = {t0 = 67.60, t1 = 71.00, light = "golden", need = {"King", "CW28", "Ch28"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); kingSit(S, t)
   local kg = S.act("King"); if kg then S.face(kg, "smug") end
@@ -150,7 +164,7 @@ end, focus = function() return 40 end, focusR = 30, far = 0.1}
 
 -- ===================== 35  71.00-72.80  "He looked up at my Titan Wolf and said," OTS behind the throne to the door =====================
 L[35] = {t0 = 71.00, t1 = 72.80, light = "golden", need = {"King", "Titan"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t)
   local w, eye = doorEye(S)
@@ -163,7 +177,7 @@ end, focus = function() return 80 end, focusR = 40, far = 0.1}
 
 -- ===================== 36  72.80-74.15  "One hundred." low on the king =====================
 L[36] = {t0 = 72.80, t1 = 74.15, light = "golden", need = {"King"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, true); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t)
   if kg then M.lookAt(kg, V3(6000, 20, 60), 1); S.face(kg, "smug"); M.talk(kg, t, "King", 1.1) end
@@ -175,7 +189,7 @@ end, focus = function() return 6 end, focusR = 3, far = 0.4}
 
 -- ===================== 37  74.15-77.70  "Then he frowned. 'Titan Wolves don't kneel to kids. So what are you?'" Dutch =====================
 L[37] = {t0 = 74.15, t1 = 77.70, light = "golden", need = {"King"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, true); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t)
   if kg then
@@ -191,7 +205,7 @@ end, focus = function() return 8 end, focusR = 4, far = 0.4}
 
 -- ===================== 38  77.70-78.90  "I didn't know." close on me, silence =====================
 L[38] = {t0 = 77.70, t1 = 78.90, light = "golden", need = {"Hero"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); kingSit(S, t)
   local hero = S.act("Hero")
@@ -204,7 +218,7 @@ end, focus = function() return 4.5 end, focusR = 2, far = 0.6}
 
 -- ===================== 39  78.90-79.60  "So I howled." low, the giant eye behind me =====================
 L[39] = {t0 = 78.90, t1 = 79.60, light = "golden", need = {"Hero", "Titan"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); kingSit(S, t)
   local hero = S.act("Hero")
@@ -217,7 +231,7 @@ end, focus = function() return 5 end, focusR = 3, far = 0.3}
 
 -- ===================== 40  79.60-81.85  "All ninety-nine wolves howled back." high orbit =====================
 L[40] = {t0 = 79.60, t1 = 81.85, light = "golden", need = {"CW28", "King"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t); if kg then S.face(kg, "shock") end
   wolvesState(S, t, "howl", sm(79.65, 80.0, t))
@@ -229,7 +243,7 @@ end, focus = function() return 30 end, focusR = 20, far = 0.1}
 
 -- ===================== 41  81.85-83.75  "Their chains snapped like thread." low tracking along the row =====================
 L[41] = {t0 = 81.85, t1 = 83.75, light = "golden", need = {"CW28", "Ch1"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); kingSit(S, t)
   wolvesState(S, t, "howl", 1 - sm(82.5, 82.9, t))
@@ -252,7 +266,7 @@ end, focus = function() return 9 end, focusR = 6, far = 0.3}
 
 -- ===================== 42  83.75-85.70  "They crossed the hall and sat down behind me." bird's-eye =====================
 L[42] = {t0 = 83.75, t1 = 85.70, light = "golden", need = {"CW28", "Hero"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t); if kg then S.face(kg, "shock") end
   wolvesState(S, t, "cross", clamp((t - 83.8) / 1.7, 0, 1))
@@ -262,7 +276,7 @@ end, focus = function() return 60 end, focusR = 30, far = 0.05}
 
 -- ===================== 43  85.70-87.60  "I said, 'Count again.'" low on me, the pack behind =====================
 L[43] = {t0 = 85.70, t1 = 87.60, light = "golden", need = {"Hero", "CW28"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); kingSit(S, t)
   wolvesState(S, t, "cross", 1)
@@ -275,7 +289,7 @@ end, focus = function() return 6 end, focusR = 4, far = 0.3}
 
 -- ===================== 44  87.60-90.70  "Then a word lit up over my head. Not a number. Alpha." =====================
 L[44] = {t0 = 87.60, t1 = 90.70, light = "golden", need = {"Hero", "Alpha"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); kingSit(S, t)
   wolvesState(S, t, "cross", 1)
@@ -290,7 +304,7 @@ end, focus = function() return 7 end, focusR = 4, far = 0.4}
 
 -- ===================== 45  90.70-92.60  "The king didn't count. He smiled." high on the king =====================
 L[45] = {t0 = 90.70, t1 = 92.60, light = "golden", need = {"King"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, true); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t)
   if kg then M.lookAt(kg, V3(6000, 5, 20), 1); S.face(kg, t > 91.9 and "smile" or "neutral") end
@@ -302,7 +316,7 @@ end, focus = function() return 7 end, focusR = 3, far = 0.4}
 
 -- ===================== 46  92.60-95.35  "'I was ten once, too.' And he howled." low, the king stands and howls =====================
 L[46] = {t0 = 92.60, t1 = 95.35, light = "golden", need = {"King"}, settle = 6,
-init = function(S) H.light(S, "wolf_hall"); prepAll(S) end,
+init = function(S) throneLight(S, true); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t)
   local kg = S.act("King")
