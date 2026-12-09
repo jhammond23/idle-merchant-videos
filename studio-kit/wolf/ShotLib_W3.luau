@@ -136,7 +136,7 @@ update = function(t, k, S)
     end
   end
   local e = S.ease(k)
-  return look(V3(x - 70, 170, 14 + 20), V3(x - 50, 0, 14)), 50, 0.002
+  return look(V3(x - 118, 3.0, 9), V3(x - 40, 24, 14)), 60, 0.004
 end, focus = function() return 170 end, focusR = 80, far = 0.05}
 
 -- ===================== 32  64.00-66.20  "My Titan Wolf pushed the castle gate open with its nose" =====================
@@ -168,10 +168,15 @@ L[33] = {t0 = 66.20, t1 = 67.60, light = "golden", need = {"Titan"}, settle = 6,
 init = function(S) H.light(S, "wolf_day"); local p = portcullis(); if p then if not p:GetAttribute("P0") then p:SetAttribute("P0", p:GetPivot()) end; p:PivotTo(p:GetAttribute("P0") + V3(0, 24, 0)) end end,
 update = function(t, k, S)
   local w = S.act("Titan")
-  if w then w:PivotTo(CF(7000, 0, 110)); H.titanPose(S, w, {pitch = -16, neck = -44, head = 14, fl = 0.75, crouch = 34, tail = 8, turn = -24, tilt = 18}) end
-  local eye = H.eyePos(w, 1)
+  local eye = V3(7000, 14, -26)
+  if w then
+    local rel = S._gateRel; if not rel then rel = w:GetPivot():PointToObjectSpace(H.eyePos(w, 1)); S._gateRel = rel end
+    local rot = CFrame.Angles(0, rad(90), 0)
+    w:PivotTo(CF(eye + V3(0, 26 * (1 - eout(k * 2.2)), 0) - rot:VectorToWorldSpace(rel)) * rot)
+    H.blink(w, sm(67.0, 67.06, t) * (1 - sm(67.1, 67.2, t)))
+  end
   local e = S.ease(k)
-  return look(V3(7000, 26, -64):Lerp(V3(7000, 26.5, -52), e), eye), 46, 0.002
+  return look(V3(7000, 9, -66):Lerp(V3(7000, 10, -54), e), V3(7000, 13, -26)), lerp(50, 44, e), 0.002
 end, focus = function() return 60 end, focusR = 30, far = 0.2}
 
 -- ===================== 34  67.60-71.00  "The king sat on his throne with ninety-nine chained wolves." =====================
