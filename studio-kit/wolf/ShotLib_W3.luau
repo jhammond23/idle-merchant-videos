@@ -144,8 +144,8 @@ update = function(t, k, S)
   local kg = S.act("King"); if kg then S.face(kg, "smug") end
   wolvesState(S, t, "lie")
   local e = eout(k)
-  local cam = V3(6000, 34, 8):Lerp(V3(6000, 38, 30), e)
-  return look(cam, V3(6000, 2, -26):Lerp(V3(6000, 0, -18), e)), lerp(44, 58, e), 0.002
+  local cam = V3(5992, 15, -4):Lerp(V3(5990, 19.5, 34), e)
+  return look(cam, V3(5998, 3, -26):Lerp(V3(5998, 1, -16), e)), lerp(50, 64, e), 0.002
 end, focus = function() return 40 end, focusR = 30, far = 0.1}
 
 -- ===================== 35  71.00-72.80  "He looked up at my Titan Wolf and said," OTS behind the throne to the door =====================

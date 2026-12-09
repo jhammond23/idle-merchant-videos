@@ -114,6 +114,33 @@ function G.titan(cf, name)
       local wc = Instance.new("WeldConstraint"); wc.Part0 = e.Parent:IsA("BasePart") and e.Parent or w:FindFirstChild("Head"); wc.Part1 = brow; wc.Parent = brow
     end
   end
+  -- epic pass (12-09): slate-blue fur that catches light, a glowing spine ridge, a cyan rim outline, drifting frost motes
+  local piv = w:GetPivot()
+  for _, d in ipairs(w:GetDescendants()) do
+    if d:IsA("BasePart") and d.Material == M.Fabric then
+      local l = math.clamp((lum(d.Color) - 0.09) / 0.14, 0, 1)
+      local r = piv:PointToObjectSpace(d.Position)
+      local top = math.clamp((r.Y - 2.0) / 2.4, 0, 1)
+      local k = math.clamp(0.55 * l + 0.45 * top, 0, 1)
+      d.Color = C(26, 32, 52):Lerp(C(104, 124, 168), k)
+      if d.Name == "Wolf's lean back" and math.abs(r.X) < 0.12 and r.Y > 3.9 then d.Material = M.Neon; d.Color = C(120, 225, 255) end
+    end
+  end
+  local hl = Instance.new("Highlight"); hl.Name = "TitanRim"; hl.FillColor = C(60, 110, 190); hl.FillTransparency = 0.86; hl.OutlineColor = C(120, 230, 255); hl.OutlineTransparency = 0.2
+  hl.DepthMode = Enum.HighlightDepthMode.Occluded; hl.Parent = w
+  local body = w:FindFirstChild("Body")
+  if body then
+    local e = Instance.new("ParticleEmitter"); e.Name = "TitanAura"; e.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+    e.Rate = 26; e.Lifetime = NumberRange.new(1.6, 3.2); e.Speed = NumberRange.new(1.5, 4); e.SpreadAngle = Vector2.new(180, 180)
+    e.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(0.5, 0.9), NumberSequenceKeypoint.new(1, 0)})
+    e.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0.25), NumberSequenceKeypoint.new(1, 1)})
+    e.Color = ColorSequence.new(C(150, 235, 255)); e.LightEmission = 1; e.Acceleration = V3(0, 2.5, 0); e.Shape = Enum.ParticleEmitterShape.Sphere; e.Parent = body
+    e:SetAttribute("BaseRate", 26)
+  end
+  for _, sd in ipairs({"EyeL", "EyeR"}) do
+    local e = w:FindFirstChild(sd, true); local pl = e and e:FindFirstChildOfClass("PointLight")
+    if pl then pl.Range = 3.2; pl.Brightness = 3; pl.Color = C(120, 230, 255) end
+  end
   w:ScaleTo(H.TS)
   w:PivotTo(cf)
   w:SetAttribute("Base", cf)
