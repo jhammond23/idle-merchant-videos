@@ -149,7 +149,7 @@ D(14, 20.40, 21.30, {update = function(t, k, S)
   local st = H.w3(S, t)
   local top = st.gtop or (R3 + V3(0, 600, 40))
   local imp = sm(T3.chomp - 0.02, T3.chomp + 0.04, t) * math.exp(-math.max(0, t - T3.chomp - 0.04) * 5)
-  return look(top + V3(70, 96, 150), top + V3(0, 12, 0)), 44 - 10 * sm(T3.chomp - 0.05, T3.chomp + 0.05, t), 0.003 + 0.03 * imp
+  return look(top + V3(130, 150, 250), top + V3(0, 30, 0)), 46 - 8 * sm(T3.chomp - 0.05, T3.chomp + 0.05, t), 0.003 + 0.02 * imp
 end})
 -- 15  the crown grows right back; the Leviathan stares
 D(15, 21.30, 22.86, {update = function(t, k, S)
