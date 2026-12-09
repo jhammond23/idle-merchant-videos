@@ -503,7 +503,7 @@ D(17, 24.10, 25.50, {need = {"Knight"}, update = function(t, k, S)
   heroDo(S, t, "shocked", {neck = {rad(30), 0, 0}})
   town(S, t, "gasp", V3(X0, 60, KZ))
   local e = S.ease(k)
-  return look(V3(5262 - 6 * e, 72, -114 + 2 * e), V3(4982, 38, -12)), 40, 0.001
+  return look(V3(5262 - 6 * e, 72, -114 + 2 * e), V3(4986, 38, 6)), 42, 0.001
 end})
 
 -- 18  25.50-26.90  "Nobody was inside."  slow push into the dark visor: soft cyan glow, nothing inside, dust motes
