@@ -344,7 +344,7 @@ D(26, 37.35, 38.75, {need = {"Knight", "Sol4", "Sol5", "Sol6", "Sol8"}, update =
   kneeling(S, t); chains(S, 1)
   solAll(S, t, function(i, m) M.idle(m, t, i); M.over(m, {waist = {rad(9), 0, 0}, neck = {rad(10), 0, 0}, ls = {rad(-8), 0, rad(-10)}, rs = {rad(-8), 0, rad(10)}}); S.face(m, "smug") end)
   local e = S.ease(k)
-  return look(V3(5028, 1.3, 12 + 1.5 * e), V3(5018, 6, 30)), 56, 0.001
+  return look(V3(5009, 1.4, 21 + 1.5 * e), V3(5024, 5, 33)), 60, 0.001
 end})
 
 -- 27  38.75-39.75  "Their armor did."  every soldier yanked down to one knee at once (share moment)
@@ -355,7 +355,7 @@ D(27, 38.75, 39.75, {need = {"Knight", "Sol1", "Sol9"}, update = function(t, k, 
   heroDo(S, t, y > 0.5 and "grin1" or "determined")
   town(S, t, y > 0.5 and "gasp" or "neutral", V3(X0, 3, 22))
   local hit = imp(t, 39.05, 7)
-  return look(V3(X0 + 22, 44, -14), V3(X0, 0, 26)), 60 - 5 * hit, 0.001 + 0.03 * hit
+  return look(V3(X0 + 34, 13, 1), V3(X0, 2, 30)), 64 - 5 * hit, 0.001 + 0.03 * hit
 end})
 
 -- 28  39.75-41.40  "The soldiers were still inside it."  two soldiers stuck kneeling, shocked, arms pinned, wriggling
