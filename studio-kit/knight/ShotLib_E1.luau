@@ -240,8 +240,9 @@ local function hipOf(m, d) return m and m:GetAttribute("Hip") or d or 3 end
 -- the helmet rolling on its side (u 0..1 from the door crack to my boots)
 local HP0, HP1, HR = V3(X0 + 0.5, 0, DZ + 2), V3(X0 + 1.8, 0, DZ - 10.6), 1.15
 local function helmAt(S, u, wob)
-  local helm = S.act("Helm"); if not helm then return V3() end
+  local helm = S.act("Helm")
   local p = HP0:Lerp(HP1, u)
+  if not helm then return V3(p.X, GY + HR, p.Z) end
   local dist = (p - HP0).Magnitude
   helm.CFrame = CF(p.X, GY + HR, p.Z) * CFrame.Angles(-dist / HR + (wob or 0), 0, 0) * CFrame.Angles(0, 0, rad(90))
   return V3(p.X, GY + HR, p.Z)
