@@ -300,6 +300,7 @@ update = function(t, k, S)
     local p = uu < 0.2 and start:Lerp(nose, uu / 0.2) or nose:Lerp(top, (uu - 0.2) / 0.8)
     local reach = (u < 1) and sin(math.pi * f) or 0
     -- keep my feet on the fur: drop onto the Titan's face/head surface under the path
+    if w and once(S, "cq27") then for _, d in ipairs(w:GetDescendants()) do if d:IsA("BasePart") then d.CanQuery = true end end end
     local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = {w}
     local hit = w and uu > 0.05 and workspace:Raycast(V3(p.X, p.Y + 40, p.Z), V3(0, -80, 0), rp)
     local py = hit and math.max(hit.Position.Y, p.Y - 6) or p.Y
