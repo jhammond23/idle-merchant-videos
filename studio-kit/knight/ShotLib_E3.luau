@@ -400,16 +400,16 @@ D(49, 75.45, 77.45, {pre = "k_hall", need = {"Hero", "HTag", "Tro1", "Tro8", "Do
 end})
 
 -- 50  77.45-78.95  "The king stopped laughing."  high angle on the king, his face falling
-D(50, 77.45, 78.95, {pre = "k_hall", need = {"King"}, update = function(t, k, S)
+D(50, 77.45, 78.95, {pre = "k_hall2", need = {"King"}, update = function(t, k, S)
   hallBase(S, t, {kingFace = "shock"})
   local kg = S.act("King"); M.over(kg, {waist = {rad(-4), 0, 0}, neck = {rad(-10), 0, 0}})
   local hd = headOf(kg)
   local e = S.ease(k)
-  return look(hd + V3(1.2, 7 - e, 6.5 - e), hd), 46, 0.0008
+  return look(hd + V3(0.9, 3.4 - 0.7 * e, 6.4 - 1.4 * e), hd + V3(0, -0.3, 0)), 46, 0.0008
 end})
 
 -- 51  78.95-80.40  "You only get one knock."  slow tilted push on the king's hand over the arm of his throne
-D(51, 78.95, 80.40, {pre = "k_hall", need = {"King"}, focus = function() return 6 end, focusR = 4, far = 0.2, update = function(t, k, S)
+D(51, 78.95, 80.40, {pre = "k_hall2", need = {"King"}, focus = function() return 6 end, focusR = 4, far = 0.2, update = function(t, k, S)
   hallBase(S, t, {kingFace = "angry"})
   local kg = S.act("King"); M.over(kg, {rs = {rad(28), 0, rad(-6)}, re = {rad(50), 0, 0}})
   local hand = kg and kg:FindFirstChild("RightHand")
@@ -420,15 +420,18 @@ end})
 
 -- 52  80.40-82.80  "The king knocked twice, on his own throne."  two knocks; gold rings run out through the floor; dust falls from the vault
 local KNOCKS = {81.45, 81.95}
-D(52, 80.40, 82.80, {pre = "k_hall", need = {"King"}, init = function(S)
+D(52, 80.40, 82.80, {pre = "k_hall2", need = {"King"}, init = function(S)
   local f = fxf()
   local p = Instance.new("Part"); p.Name = "VaultDust"; p.Anchored = true; p.CanCollide = false; p.Transparency = 1; p.Size = V3(40, 1, 60); p.CFrame = CF(HX, 38, -8); p.Parent = f
   local pe = Instance.new("ParticleEmitter"); pe.Rate = 0; pe.Color = ColorSequence.new(C3(200, 186, 160)); pe.Size = NumberSequence.new(1.2, 3)
   pe.Transparency = NumberSequence.new(0.5, 1); pe.Lifetime = NumberRange.new(2, 3.5); pe.Speed = NumberRange.new(2, 5); pe.Acceleration = V3(0, -8, 0)
   pe.EmissionDirection = Enum.NormalId.Bottom; pe.SpreadAngle = Vector2.new(20, 20); pe.Parent = p
   for i = 1, 2 do
-    local r = Instance.new("Part"); r.Name = "Ring" .. i; r.Anchored = true; r.CanCollide = false; r.Shape = Enum.PartType.Cylinder
-    r.Material = Enum.Material.Neon; r.Color = GOLD; r.Transparency = 1; r.Size = V3(0.15, 1, 1); r.Parent = f
+    local r = Instance.new("Folder"); r.Name = "Ring" .. i; r.Parent = f
+    for j = 1, 36 do
+      local sgm = Instance.new("Part"); sgm.Name = "S" .. j; sgm.Anchored = true; sgm.CanCollide = false; sgm.CanQuery = false; sgm.CastShadow = false
+      sgm.Material = Enum.Material.Neon; sgm.Color = GOLD; sgm.Transparency = 1; sgm.Size = V3(0.45, 0.12, 1); sgm.Parent = r
+    end
   end
 end, update = function(t, k, S)
   hallBase(S, t, {kingFace = "angry"})
@@ -445,8 +448,14 @@ end, update = function(t, k, S)
     if r then
       local u = clamp((t - tk) / 0.9, 0, 1)
       local rr = 2 + 46 * eout(u)
-      r.Size = V3(0.15, rr * 2, rr * 2); r.CFrame = CF(HX, fy + 0.12, -31) * CFrame.Angles(0, 0, rad(90))
-      r.Transparency = (t < tk) and 1 or (0.15 + 0.85 * u)
+      local tr = (t < tk) and 1 or (0.3 + 0.7 * u)
+      for j, sgm in ipairs(r:GetChildren()) do
+        local a = (j - 1) / 36 * 2 * math.pi
+        local pos = V3(HX + math.cos(a) * rr, fy + 0.1, -31 + math.sin(a) * rr)
+        sgm.Size = V3(0.45, 0.12, 2 * math.pi * rr / 36 * 1.04)
+        sgm.CFrame = CFrame.lookAt(pos, pos + V3(-math.sin(a), 0, math.cos(a)))
+        sgm.Transparency = tr
+      end
     end
     sh += 0.04 * imp(t, tk, 7)
   end

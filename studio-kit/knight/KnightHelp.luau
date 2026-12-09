@@ -131,9 +131,10 @@ H.PRE = {
   k_noon = {ClockTime = 12.6, Brightness = 2.8, Exposure = 0.0, Ambient = C(78,76,82), Outdoor = C(138,134,140), AtmD = 0.2, AtmC = C(214,226,246), AtmDecay = C(130,150,190), Haze = 0.7, Glare = 0.2, Tint = C(255,250,242), Sat = 0.14, Con = 0.1, Bloom = 0.45, Diff = 1},
   k_after = {ClockTime = 15.6, Brightness = 2.6, Exposure = 0.05, Ambient = C(84,74,70), Outdoor = C(140,124,112), AtmD = 0.24, AtmC = C(240,214,180), AtmDecay = C(170,130,110), Haze = 1.0, Glare = 0.5, Tint = C(255,244,228), Sat = 0.14, Con = 0.12, Bloom = 0.5, Diff = 1},
   k_hall = {ClockTime = 14.0, Brightness = 1.6, Exposure = -0.1, Ambient = C(92,80,72), Outdoor = C(110,100,92), AtmD = 0.1, AtmC = C(220,200,180), AtmDecay = C(120,100,90), Haze = 0.2, Glare = 0, Tint = C(255,242,226), Sat = 0.1, Con = 0.14, Bloom = 0.35, Diff = 1},
+  k_hall2 = {ClockTime = 14.0, Brightness = 1.25, Exposure = -0.5, Ambient = C(92,80,72), Outdoor = C(110,100,92), AtmD = 0.1, AtmC = C(220,200,180), AtmDecay = C(120,100,90), Haze = 0.2, Glare = 0, Tint = C(255,242,226), Sat = 0.1, Con = 0.14, Bloom = 0.2, Diff = 1},
   k_sunset = {ClockTime = 17.85, Brightness = 2.4, Exposure = 0.25, Ambient = C(110,80,90), Outdoor = C(170,120,120), AtmD = 0.3, AtmC = C(255,170,120), AtmDecay = C(150,80,100), Haze = 1.8, Glare = 1.0, Tint = C(255,230,210), Sat = 0.18, Con = 0.16, Bloom = 0.7, Diff = 0.8},
 }
-H.SKY = {k_noon = {0.5, 0.7, C(255,255,255), 0}, k_after = {0.55, 0.72, C(255,236,214), 0}, k_hall = {0.5, 0.7, C(255,255,255), 0}, k_sunset = {0.62, 0.78, C(255,180,150), 0}}
+H.SKY = {k_noon = {0.5, 0.7, C(255,255,255), 0}, k_after = {0.55, 0.72, C(255,236,214), 0}, k_hall = {0.5, 0.7, C(255,255,255), 0}, k_hall2 = {0.5, 0.7, C(255,255,255), 0}, k_sunset = {0.62, 0.78, C(255,180,150), 0}}
 function H.light(S, name)
   for k, v in pairs(H.PRE) do S.presets[k] = v end
   for k, v in pairs(H.SKY) do S.sky[k] = v end
