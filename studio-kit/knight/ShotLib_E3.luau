@@ -243,7 +243,7 @@ local function heroGlow(S, h, a)
   local ut = h:FindFirstChild("UpperTorso"); if not ut then return end
   local pl = ut:FindFirstChild("KGlow")
   if not pl then pl = Instance.new("PointLight"); pl.Name = "KGlow"; pl.Color = GOLD; pl.Range = 16; pl.Shadows = false; pl.Parent = ut end
-  pl.Brightness = 3.5 * a
+  pl.Brightness = 1.0 * a
 end
 local function htag(S, h, t, ts)
   local show = sm(ts, ts + 0.12, t)

@@ -224,10 +224,15 @@ end
 local HX = 6000
 H.TROPHY = {{"KnightAzure", -13, 26}, {"KnightCrimson", 13, 26}, {"KnightSilver", -13, 14}, {"GuardEast", 13, 14},
   {"KnightCaptain", -13, 2}, {"DarkKnight", 13, 2}, {"GuardWest", -13, -10}, {"KnightAzure", 13, -10}}
+local function floorAt(x, z)
+  local p = RaycastParams.new(); p.FilterType = Enum.RaycastFilterType.Exclude; p.FilterDescendantsInstances = {stage()}
+  local r = workspace:Raycast(V3(x, 8, z), V3(0, -30, 0), p)
+  return r and r.Position.Y or 0
+end
 local function trophies()
   for i, t in ipairs(H.TROPHY) do
     local x, z = HX + t[2], t[3]
-    local gy = G.groundY(x, z)
+    local gy = floorAt(x, z)
     G.part("Ped" .. i, V3(6, 2.4, 6), CF(x, gy + 1.2, z), C(200, 190, 176), M.Marble, nil, nil)
     G.part("PedTrim" .. i, V3(6.4, 0.5, 6.4), CF(x, gy + 2.5, z), C(214, 170, 70), M.Metal, nil, nil)
     local m = castAt(t[1], "Tro" .. i, x, z, t[2] < 0 and -90 or 90, gy + 2.75)
