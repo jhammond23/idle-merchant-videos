@@ -811,10 +811,10 @@ function H.giant3(S, t, st, o)
       local dark = sm(T3.out, T3.out + 1.7, t)
       if S._sdark ~= math.floor(dark * 40) then
         S._sdark = math.floor(dark * 40)
-        local sk = s:FindFirstChild("Skin", true); if sk then sk.Color = C(64, 52, 170):Lerp(C(6, 6, 14), dark) end
+        local sk = s:FindFirstChild("Skin", true); if sk then sk.Color = C(42, 34, 124):Lerp(C(6, 6, 14), dark) end
         local h = s:FindFirstChild("Rim"); if h then h.OutlineTransparency = lerp(0.05, 0.9, dark); h.FillTransparency = lerp(0.66, 1, dark) end
       end
-      eyesOf(S, s, C(255, 252, 236), 46, (dark > 0.85) and 1 or 0)
+      eyesOf(S, s, C(255, 252, 236), 84, (dark > 0.85) and 1 or 0)
       if t >= T3.landed and not S._sland then S._sland = true; S.emit("StarDust", 60) end
       if dark > 0.05 and not S._sOff then S._sOff = true; for _, d in ipairs(s:GetDescendants()) do if d:IsA("ParticleEmitter") then d.Rate = 0 end end end
     else park(S, "SStand", -4000) end
