@@ -332,7 +332,7 @@ S[20] = function() square({kids = false, heroX = X0, heroZ = H.HERO.Z, heroYaw =
 
 -- ======================= THE KING'S CASTLE (afternoon): the king on the wall, soldiers out =======================
 S[21] = function()
-  castAt("King", "King", 7068, -104, 180, 41)
+  castAt("King", "King", 7007, -27, 180)
   for i = 1, 10 do
     local col = (i % 3 == 0) and "GuardEast" or ((i % 3 == 1) and "KnightSilver" or "GuardWest")
     castAt(col, "March" .. i, 7000 + ((i % 2 == 0) and 4 or -4), -10 + math.floor((i - 1) / 2) * 7, 180)

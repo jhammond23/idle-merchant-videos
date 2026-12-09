@@ -281,7 +281,7 @@ D(21, 30.50, 32.30, {pre = "k_after", need = {"King", "March1", "March10"}, upda
     end
   end
   local e = S.ease(k)
-  return dutch(look(V3(7040 - 3 * e, 1.2, 60), V3(7030, 26, -60)), 10), 66, 0.0015
+  return dutch(look(V3(7017 - 2 * e, 1.6, 36), V3(7005, 30, -26)), 10), 70, 0.0015
 end})
 
 -- 22  32.30-34.30  "A hundred soldiers ran in to chain it."  soldiers run into the square with chains, toward its legs
