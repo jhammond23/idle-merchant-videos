@@ -48,9 +48,31 @@ local function kingSit(S, t)
   S.sit(k)
   return k
 end
-local function doorEye(S) local w = S.act("Titan"); return w, H.eyePos(w, 1) end
+-- the titan lies along the outside of the end wall, facing -X, so its right eye fills the open doorway (door at z 45-48.5)
+local EYE_AT = V3(6000, 8.6, 54.5)
+local function doorEye(S)
+  local w = S.act("Titan"); if not w then return nil, EYE_AT end
+  local rel = S._eyeRel
+  if not rel then rel = w:GetPivot():PointToObjectSpace(H.eyePos(w, 1)); S._eyeRel = rel end
+  local rot = CFrame.Angles(0, rad(90), 0)
+  w:PivotTo(CF(EYE_AT - rot:VectorToWorldSpace(rel)) * rot)
+  return w, EYE_AT
+end
+local DOORS = {["Carved heralds' entrance"] = {"Bronze-bound oak door", "Heavy entry strap"}, ["Westleaf relief and the small wicket door"] = true, ["Vaulted stone envelope"] = {"Continuous end wall and gable"}}
+local function openDoors()
+  local W = workspace.Bank.Worlds:FindFirstChild("ThroneRoom"); if not W or W:GetAttribute("DoorsOpen") then return end
+  W:SetAttribute("DoorsOpen", true)
+  for _, d in ipairs(W:GetDescendants()) do
+    if d:IsA("BasePart") then
+      local rule = DOORS[d.Parent.Name]
+      local hit = rule == true or (type(rule) == "table" and table.find(rule, d.Name) ~= nil)
+      if hit and d.Position.Z > 40 then d.Transparency = 1; d.CastShadow = false end
+    end
+  end
+end
 local function wolvesState(S, t, mode, u)
   -- mode: "lie" (chained, resting), "howl", "cross" (u = 0..1 progress), "behind"
+  doorEye(S)
   for i, c in ipairs(CHAINED) do
     local w = S.act("CW" .. i)
     if w then
@@ -77,6 +99,7 @@ local function wolvesState(S, t, mode, u)
 end
 local function throneLight(S, close)
   H.light(S, close and "wolf_throne" or "wolf_hall")
+  openDoors()
   local W = workspace.Bank.Worlds:FindFirstChild("ThroneRoom"); if not W then return end
   for _, d in ipairs(W:GetDescendants()) do
     if d:IsA("Light") then
@@ -158,8 +181,8 @@ update = function(t, k, S)
   local kg = S.act("King"); if kg then S.face(kg, "smug") end
   wolvesState(S, t, "lie")
   local e = eout(k)
-  local cam = V3(5992, 15, -4):Lerp(V3(5990, 19.5, 34), e)
-  return look(cam, V3(5998, 3, -26):Lerp(V3(5998, 1, -16), e)), lerp(50, 64, e), 0.002
+  local cam = V3(6000, 4.6, 32):Lerp(V3(6000, 6.4, 4), e)
+  return look(cam, V3(6000, 7.4, -31.5)), lerp(70, 58, e), 0.002
 end, focus = function() return 40 end, focusR = 30, far = 0.1}
 
 -- ===================== 35  71.00-72.80  "He looked up at my Titan Wolf and said," OTS behind the throne to the door =====================
@@ -171,8 +194,8 @@ update = function(t, k, S)
   if w then H.blink(w, sm(72.0, 72.06, t) * (1 - sm(72.1, 72.2, t))) end
   if kg then M.lookAt(kg, eye, 1); S.face(kg, "neutral") end
   wolvesState(S, t, "lie")
-  local hp = kg and kg.Head.Position or V3(6000, 8, -33)
-  return look(hp + V3(2.6, 1.6, -4.5), eye), 52, 0.002
+  local e = S.ease(k)
+  return look(V3(6002.5, 9.5, -26):Lerp(V3(6001, 8.8, -8), e), eye + V3(0, -0.6, 0)), lerp(62, 54, e), 0.002
 end, focus = function() return 80 end, focusR = 40, far = 0.1}
 
 -- ===================== 36  72.80-74.15  "One hundred." low on the king =====================
@@ -236,9 +259,8 @@ update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t); if kg then S.face(kg, "shock") end
   wolvesState(S, t, "howl", sm(79.65, 80.0, t))
   local hero = S.act("Hero"); if hero then M.over(hero, {neck = {rad(30), 0, 0}}); S.face(hero, "open") end
-  local a = rad(lerp(-30, 25, S.ease(k)))
-  local cam = V3(6000 + sin(a) * 26, 30, 6 + cos(a) * 26)
-  return look(cam, V3(6000, 2, 4)), 60, 0.004
+  local e = S.ease(k)
+  return look(V3(6000, 11.5, 38):Lerp(V3(6000, 14, 40), e), V3(6000, 4, -20)), lerp(72, 76, e), 0.004
 end, focus = function() return 30 end, focusR = 20, far = 0.1}
 
 -- ===================== 41  81.85-83.75  "Their chains snapped like thread." low tracking along the row =====================
@@ -261,7 +283,7 @@ update = function(t, k, S)
   end
   local x = lerp(5992, 5992, k)
   local z = lerp(-14, 26, S.ease(k))
-  return look(V3(5993.5, 3.2, z), V3(5982, 4.2, z + 6)), 62, 0.004
+  return look(V3(5996.8, 2.6, z), V3(5984, 3.9, z + 5)), 64, 0.004
 end, focus = function() return 9 end, focusR = 6, far = 0.3}
 
 -- ===================== 42  83.75-85.70  "They crossed the hall and sat down behind me." bird's-eye =====================
@@ -271,7 +293,7 @@ update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t); if kg then S.face(kg, "shock") end
   wolvesState(S, t, "cross", clamp((t - 83.8) / 1.7, 0, 1))
   local hero = S.act("Hero"); if hero then S.face(hero, "smile") end
-  return look(V3(6000, 64, 6), V3(6000, 0, 5.9)) * CFrame.Angles(0, 0, 0), 66, 0.002
+  return look(V3(6000, 24, -5):Lerp(V3(6000, 21, -2), S.ease(k)), V3(6000, 0.5, 27)), 64, 0.002
 end, focus = function() return 60 end, focusR = 30, far = 0.05}
 
 -- ===================== 43  85.70-87.60  "I said, 'Count again.'" low on me, the pack behind =====================
