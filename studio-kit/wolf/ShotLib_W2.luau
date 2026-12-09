@@ -300,10 +300,13 @@ update = function(t, k, S)
     local p = uu < 0.2 and start:Lerp(nose, uu / 0.2) or nose:Lerp(top, (uu - 0.2) / 0.8)
     local reach = (u < 1) and sin(math.pi * f) or 0
     -- keep my feet on the fur: drop onto the Titan's face/head surface under the path
-    if w and once(S, "cq27") then for _, d in ipairs(w:GetDescendants()) do if d:IsA("BasePart") then d.CanQuery = true end end end
-    local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = {w}
-    local hit = w and uu > 0.05 and workspace:Raycast(V3(p.X, p.Y + 40, p.Z), V3(0, -80, 0), rp)
-    local py = hit and math.max(hit.Position.Y, p.Y - 6) or p.Y
+    if w and not S._fur27 then
+      S._fur27 = {}
+      for _, d in ipairs(w:GetDescendants()) do if d:IsA("BasePart") and d.Transparency < 0.3 and d.Size.Magnitude > 4 then d.CanQuery = true; table.insert(S._fur27, d) end end
+    end
+    local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = S._fur27 or {}
+    local hit = w and uu > 0.05 and workspace:Raycast(V3(p.X, p.Y + 12, p.Z), V3(0, -40, 0), rp)
+    local py = hit and math.clamp(hit.Position.Y, p.Y - 6, p.Y + 1.5) or p.Y
     hero:PivotTo(CF(p.X, py + hip * 0.85, p.Z) * CFrame.Angles(0, rad(180), 0))
     local climb = (u < 1) and 1 or 0
     local alt = (st % 2 == 0) and 1 or -1
