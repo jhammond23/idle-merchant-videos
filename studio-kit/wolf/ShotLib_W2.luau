@@ -139,7 +139,7 @@ update = function(t, k, S)
   local hero = S.act("Hero"); if hero then M.lookAt(hero, p or V3(), 1, -0.3); S.face(hero, "smile") end
   local pr = S.act("Prince"); if pr then M.lookAt(pr, p or V3(), 1); S.face(pr, "shock") end
   local cx = p and p.X or 26010
-  return look(V3(cx + 2.5, 50.6, 34.0), V3(cx - 1.0, 50.6, 16)), 62, 0.004
+  return look(V3(cx + 2.5, 50.2, 28.0), V3(cx - 1.0, 50.5, 16)), 68, 0.004
 end, focus = function() return 12 end, focusR = 6, far = 0.3}
 
 -- ===================== 21  39.45-41.85  "Now I had two wolves. He had none." high wide, the empty leash =====================
