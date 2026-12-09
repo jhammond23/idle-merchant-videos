@@ -424,7 +424,7 @@ D(53, 82.80, 84.55, {pre = "k_hall", need = {"Hero", "Arm", "King"}, update = fu
   local hd = V3(HX, 6.5, 64):Lerp(V3(HX, 4.2, hz + 3), eout(a)):Lerp(V3(HX, 7.5, 66), ein(b))
   if w then
     M.idle(w, t, 0.4)
-    M.over(w, {rs = {rad(88), 0, rad(-4)}, re = {rad(8), 0, 0}, ls = {rad(10), 0, rad(-8)}})
+    M.over(w, {rs = {rad(88), 0, rad(-4)}, re = {rad(8), 0, 0}, ls = {rad(10), 0, rad(-8)}, root = CFrame.new()})
     local hand = w:FindFirstChild("RightHand")
     if hand then w:PivotTo(w:GetPivot() + (hd - hand.Position)) end
     visor(w, t)

@@ -66,6 +66,7 @@ function H.kpose(M, w, P)
     lh = {rad(-12 * k), 0, rad(-3 * k)}, lk = {rad(-98 * k), 0, 0}, la = {rad(30 * k), 0, 0},
     waist = {rad(-(P.lean or 0) - 22 * b), rad(P.wy or 0), 0},
     neck = {rad(-28 * b + (P.nx or 0)), rad(P.ny or 0), 0},
+    root = P.root or CFrame.new(),
   }
   local la, ra = P.lArm, P.rArm
   if la then spec.ls = {rad(la[1] or 0), rad(la[2] or 0), rad(la[3] or 0)}; spec.le = {rad(la[4] or 0), 0, 0} else spec.ls = {rad(6 * k), 0, rad(-6)}; spec.le = {rad(10 + 20 * k), 0, 0} end
