@@ -446,7 +446,7 @@ D(34, 49.45, 50.90, {need = {"Knight", "Prince"}, init = function(S) gloveFrom(S
   local pp = V3(5015, 0, -14)
   for i, c in ipairs(H.CROWD) do
     local a = rad(-80 + (i - 1) * (160 / (#H.CROWD - 1)))
-    local q = pp + V3(math.sin(a) * 11, 0, -math.cos(a) * 11)
+    local q = pp + V3(math.sin(a) * 11, 0, math.cos(a) * 11)
     stand(S, S.act(c[1]), q.X, q.Z, yawTo(q, pp), GY)
   end
   local pr = S.act("Prince"); stand(S, pr, pp.X, pp.Z, yawTo(pp, V3(5026, 0, -26)), GY)
