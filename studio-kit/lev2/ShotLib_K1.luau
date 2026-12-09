@@ -55,7 +55,7 @@ local function near(d, r, far) return function() return d end, r or 8, far or 0.
 local JET = {caged = false, lev = levDown}
 local function rear(t, T, st)
   local c = table.clone(H.REAR); c[18] = c[18] + V3(0, 1.2 * sin(t * 2), 0)
-  return c, {headDir = (st.CC * V3(0, 14, -26) - c[18]).Unit, jaw = 0.5}
+  return c, {headDir = (st.CC * V3(0, 9, -27) - c[18]).Unit, jaw = 0.55}
 end
 -- 1  frame 0: the gold cages on the castle wall, the Leviathan rearing up at them, the town watching
 D(1, 0.00, 1.17, {update = function(t, k, S)
@@ -81,7 +81,7 @@ D(2, 1.17, 2.91, {update = function(t, k, S)
     local kid = S.act(({"TownKidFinn", "TownKidPip", "TownKidNell"})[i]); if kid then M.gesture(kid, t, "cheer", ta + 0.6, {holdAt = 0.5}); S.face(kid, "open") end
   end
   local e = S.ease(k)
-  return look(V3(14040, 19, -13):Lerp(V3(14037, 17, -12), e), V3(14022, -3, -23)), 56, 0.002
+  return look(V3(14031, 13, -39):Lerp(V3(14030, 11.5, -37), e), V3(14024.5, -1.5, -22)), 58, 0.002
 end})
 -- 3  Forever: Bea hugs her fish
 D(3, 2.91, 4.38, {focus = function() return 4.5 end, focusR = 5, far = 0.2, update = function(t, k, S)
@@ -93,7 +93,7 @@ D(3, 2.91, 4.38, {focus = function() return 4.5 end, focusR = 5, far = 0.2, upda
   if f then f:PivotTo(CF(fp) * CFrame.Angles(0, rad(90) + 0.3 * sin(t * 11), 0.25 * sin(t * 17))) end
   H.slam(S, "Tag1", fp + V3(1.8, 1.9, 0), t, 3.05, 0.55)
   local e = S.ease(k)
-  return look(V3(14012.0, 0.7, -23.2):Lerp(V3(14012.3, 0.9, -22.6), e), hp + V3(0, -0.5, 0)), 36, 0.0015
+  return look(V3(14010.4, 2.9, -24.6):Lerp(V3(14010.9, 2.8, -23.8), e), hp + V3(0, -0.7, 0)), 38, 0.0015
 end})
 -- 4  Unless it's rare: the sea serpent bursts up beside the duke's son
 local function serp(S, t, y) local s = S.act("Serpent"); if s then s:PivotTo(CF(14022, y, -31) * CFrame.Angles(0, rad(180), 0)) end end
