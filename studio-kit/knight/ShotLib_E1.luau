@@ -85,7 +85,7 @@ end
 local function glow(S, a)
   local d = S.act("IronDoor"); if not d then return end
   local g = d:FindFirstChild("GoldGlow")
-  if g then g.Transparency = 1 - 0.7 * a; local l = g:FindFirstChildOfClass("SurfaceLight"); if l then l.Brightness = 2.2 * a end end
+  if g then g.Transparency = 1 - 0.5 * a; local l = g:FindFirstChildOfClass("SurfaceLight"); if l then l.Brightness = 2.2 * a end end
   local ml = d:FindFirstChild("MouthLight"); local pl = ml and ml:FindFirstChildOfClass("PointLight"); if pl then pl.Brightness = 1.1 * a end
 end
 local RUNE_ON, RUNE_OFF = C3(255, 200, 90), C3(52, 46, 40)
@@ -269,6 +269,7 @@ end})
 D(4, 3.60, 5.20, {need = {"IronDoor", "TownKidFinn", "Squire1"}, update = function(t, k, S)
   doorSet(S, 72); glow(S, 0.85); runes(S, 0.6)
   local finn = S.act("TownKidFinn"); stand(S, finn, X0 + 1, DZ - 15, rad(180), GY)
+  stand(S, S.act("TownKidPip"), 5010.5, 47, rad(200), GY); stand(S, S.act("Mira"), 5014.5, 48.5, rad(200), GY)
   local sq = S.act("Squire1")
   local pos = M.walk(sq, t, 3.6, 4.75, V3(X0 + 1, 0, DZ + 9), V3(X0 + 1, 0, DZ - 11.5), {a0 = 0.1, a1 = 0.3, y = GY + hipOf(sq, 2.5)})
   local arrive = sm(4.55, 4.8, t)
