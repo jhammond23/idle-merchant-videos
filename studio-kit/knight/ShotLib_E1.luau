@@ -64,12 +64,12 @@ local function knock(m, t, ts, te)
   M.over(m, {rs = {rad(95 * a), 0, rad(-6 * a)}, re = {rad((45 + 35 * tap) * a), 0, 0}})
 end
 -- ===== the Iron Door =====
-local INNBOX = {CF(X0, 21, DZ + 27.5), V3(30, 42, 46)}
 local function doorSet(S, swing, fall)
   local d = S.act("IronDoor"); local lf = d and d:FindFirstChild("Leaf"); if not lf then return end
   local hinge = lf:GetAttribute("Base"); if not hinge then return end
   if once(S, "inn") then
-    for _, p in ipairs(workspace:GetPartBoundsInBox(INNBOX[1], INNBOX[2])) do if not p:IsDescendantOf(workspace.Stage) and p:IsDescendantOf(workspace.Bank) then p.LocalTransparencyModifier = 1 end end
+    local inn = workspace.Bank.Worlds.KingdomMarket.Set:FindFirstChild("Lane-end inn 5")
+    if inn then for _, p in ipairs(inn:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = 1 end end end
     local W = workspace.Bank.Worlds.KingdomMarket
     for _, fn in ipairs({"Dressing", "Life"}) do local f = W:FindFirstChild(fn); if f then for _, p in ipairs(f:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = 1 elseif p:IsA("ParticleEmitter") then p.Enabled = false end end end end
   end
@@ -281,7 +281,7 @@ D(3, 1.94, 3.60, {need = {"IronDoor", "TownKidFinn", "Squire1"}, update = functi
   local sq = S.act("Squire1"); stand(S, sq, X0 + 1, DZ + 14, 0, GY)
   town(S, t, "smile", V3(X0, 18, DZ), {TownKidFinn = true})
   local e = S.ease(k)
-  return look(V3(X0 + 10 - e, 3.4, DZ - 11 + 0.5 * e), V3(X0 + 0.5, 14, DZ)), 66, 0.001
+  return look(V3(X0 + 10 - e, 3.4, DZ - 13 + 0.5 * e), V3(X0 + 1, 8, DZ)), 66, 0.001
 end})
 
 -- 4  3.60-5.20  "Most kids get a tin squire."  a tin squire clanks out of the light to Finn; Finn cheers
@@ -384,7 +384,7 @@ D(11, 13.10, 13.90, {need = {"IronDoor", "Hero"}, update = function(t, k, S)
   heroDo(S, t, "determined"); knock(h, t, 13.15, 13.55)
   town(S, t, "neutral", V3(X0, 3, DZ - 4))
   local e = S.ease(k)
-  return look(V3(X0 - 6.5, 0.8, DZ - 15 + e), V3(X0 + 0.5, 19, DZ)), 74, 0.001
+  return look(V3(X0 - 6.5, 0.8, DZ - 15 + e), V3(X0 + 0.5, 10, DZ)), 74, 0.001
 end})
 
 -- 12  13.90-15.85  "One empty helmet rolled to my feet."  the door cracks; one helmet rolls out over the cobbles to my boots

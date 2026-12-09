@@ -64,12 +64,12 @@ local function knock(m, t, ts, te)
   M.over(m, {rs = {rad(95 * a), 0, rad(-6 * a)}, re = {rad((45 + 35 * tap) * a), 0, 0}})
 end
 -- ===== the Iron Door =====
-local INNBOX = {CF(X0, 21, DZ + 27.5), V3(30, 42, 46)}
 local function doorSet(S, swing, fall)
   local d = S.act("IronDoor"); local lf = d and d:FindFirstChild("Leaf"); if not lf then return end
   local hinge = lf:GetAttribute("Base"); if not hinge then return end
   if once(S, "inn") then
-    for _, p in ipairs(workspace:GetPartBoundsInBox(INNBOX[1], INNBOX[2])) do if not p:IsDescendantOf(workspace.Stage) and p:IsDescendantOf(workspace.Bank) then p.LocalTransparencyModifier = 1 end end
+    local inn = workspace.Bank.Worlds.KingdomMarket.Set:FindFirstChild("Lane-end inn 5")
+    if inn then for _, p in ipairs(inn:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = 1 end end end
     local W = workspace.Bank.Worlds.KingdomMarket
     for _, fn in ipairs({"Dressing", "Life"}) do local f = W:FindFirstChild(fn); if f then for _, p in ipairs(f:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = 1 elseif p:IsA("ParticleEmitter") then p.Enabled = false end end end end
   end
