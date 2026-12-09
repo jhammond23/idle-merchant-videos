@@ -24,7 +24,7 @@ H.PRINCE = V3(5017, 0, 44)
 H.PALADIN = V3(5021.5, 0, 47)
 H.CROWD = {{"Baker", 4979, 26}, {"Farmer", 4983, 33}, {"Merchant", 4977, 40}, {"Grandma", 5023, 27}, {"Blacksmith", 5027, 34},
   {"Bard", 4985, 22}, {"OldSage", 5016, 21}, {"FriendlyWitch", 4972, 30}, {"Queen", 5031, 41}, {"Herald", 4986, 46}}
-H.WAGON = V3(5022, 0, 30)
+H.WAGON = V3(5018, 0, 38)
 
 -- ===== ground =====
 local GRP = RaycastParams.new(); GRP.FilterType = Enum.RaycastFilterType.Exclude
@@ -56,13 +56,13 @@ end
 
 -- ===== the Empty Knight: poses (house-cast rig: shoulder/hip +X forward, elbow +X flex, knee -X flex, neck +X up, waist -X lean) =====
 -- P fields (degrees): kneel 0..1, bow 0..1, lArm/rArm = {sx, sy, sz, elbow}, head yaw, lean
-H.KNEEL_DROP = 17            -- pivot drop at full kneel (tuned by peek)
+H.KNEEL_DROP = 19            -- pivot drop at full kneel (tuned by peek)
 function H.kpose(M, w, P)
   if not w then return end
   P = P or {}
   local k = P.kneel or 0; local b = P.bow or 0
   local spec = {
-    rh = {rad(92 * k), 0, rad(4 * k)}, rk = {rad(-92 * k), 0, 0}, ra = {rad(0), 0, 0},
+    rh = {rad(96 * k), 0, rad(4 * k)}, rk = {rad(-96 * k), 0, 0}, ra = {rad(0), 0, 0},
     lh = {rad(-12 * k), 0, rad(-3 * k)}, lk = {rad(-98 * k), 0, 0}, la = {rad(30 * k), 0, 0},
     waist = {rad(-(P.lean or 0) - 22 * b), rad(P.wy or 0), 0},
     neck = {rad(-28 * b + (P.nx or 0)), rad(P.ny or 0), 0},

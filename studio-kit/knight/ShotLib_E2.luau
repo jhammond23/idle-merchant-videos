@@ -71,6 +71,8 @@ local function doorSet(S, swing, fall)
   local hinge = lf:GetAttribute("Base"); if not hinge then return end
   if once(S, "inn") then
     for _, p in ipairs(workspace:GetPartBoundsInBox(INNBOX[1], INNBOX[2])) do if not p:IsDescendantOf(workspace.Stage) and p:IsDescendantOf(workspace.Bank) then p.LocalTransparencyModifier = 1 end end
+    local W = workspace.Bank.Worlds.KingdomMarket
+    for _, fn in ipairs({"Dressing", "Life"}) do local f = W:FindFirstChild(fn); if f then for _, p in ipairs(f:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = 1 elseif p:IsA("ParticleEmitter") then p.Enabled = false end end end end
   end
   local cf = hinge * CFrame.Angles(rad(fall or 0), -rad(swing or 0), 0)
   for _, p in ipairs(lf:GetChildren()) do
@@ -205,7 +207,7 @@ local function heroHall(S, t, z, face, yaw)
 end
 -- ===== ShotLib_E2: shots 21-40 (the king sends soldiers, the kneel, the armor, the duke's son and the glove, the ride up, ten steps) =====
 local GY = H.GY
-local SOL = {{4980, 22}, {4975, 32}, {4978, 44}, {5020, 22}, {5025, 32}, {5022, 44}, {4988, 16}, {5012, 16}, {5000, 6}}
+local SOL = {{4980, 22}, {4975, 32}, {4978, 44}, {5020, 22}, {5025, 32}, {5022, 44}, {4988, 16}, {5012, 16}, {5006, 19}}
 local function chains(S, a) for i = 1, 8 do hideAll(S.act("Chain" .. i), a) end end
 local function haul(S, t, i, m)
   M.idle(m, t, i * 0.6)
@@ -219,8 +221,8 @@ local function kneeling(S, t, extra)
   kpose(S, w, P); visor(w, t)
   return w
 end
-local GLOVE = V3(5012, 0, 10)
-local GLOVEROT = CFrame.Angles(0, 0, rad(-90))
+local GLOVE = V3(5016, 0, 12)
+local GLOVEROT = CFrame.Angles(0, rad(90), 0) * CFrame.Angles(0, 0, rad(-90))
 local function gloveDown(S, wob)
   local g = fxf():FindFirstChild("GloveC")
   gloveAt(S, g, GLOVE.X, GLOVE.Z, GLOVEROT * CFrame.Angles(rad(wob or 0), 0, 0), 0, GY)
@@ -258,17 +260,16 @@ D(22, 32.30, 34.30, {need = {"Knight", "Sol1", "Sol9", "Chain1"}, update = funct
     local s = SOL[i]
     local p1 = V3(s[1], 0, s[2]); local out = (p1 - V3(X0, 0, KZ)).Unit
     if not m:GetAttribute("BaseCF") then m:SetAttribute("BaseCF", m:GetPivot()) end
-    local pos = M.walk(m, t, 32.1 + (i % 3) * 0.12, 34.0, p1 + out * 26, p1, {run = true, a0 = 0, a1 = 0.25, y = m:GetAttribute("BaseCF").Y, seed = i})
+    local p0 = V3(s[1] < X0 and 4984 - (i % 3) or 5016 + (i % 3), 0, -22 - (i % 3) * 3)
+    local pos = M.walk(m, t, 32.0 + (i % 3) * 0.1, 34.0, p0, p1, {run = true, a0 = 0, a1 = 0.2, y = m:GetAttribute("BaseCF").Y, seed = i})
     S.face(m, "angry")
     if i == 1 then track = pos end
     hideAll(S.act("Chain" .. i), t >= 34.0 and 0 or 1)
   end)
   heroDo(S, t, "shocked", nil, V3(X0 - 20, 3, 22), 0.5)
   town(S, t, "gasp", V3(X0, 10, KZ))
-  local fwd = (V3(X0, 0, KZ) - V3(SOL[1][1], 0, SOL[1][2])).Unit
-  local side = V3(fwd.Z, 0, -fwd.X)
   local p = track or V3(SOL[1][1], 0, SOL[1][2])
-  return look(p + side * 6 - fwd * 3 + V3(0, 2.6, 0), p + fwd * 18 + V3(0, 9, 0)), 62, 0.003
+  return look(p + V3(7, 2.6, -4), p + V3(4, 10, 22)), 62, 0.003
 end})
 
 -- 23  34.30-35.70  "In front of the whole town,"  high wide: chains looped round its legs, the town in a ring
@@ -292,7 +293,7 @@ D(24, 35.70, 36.70, {need = {"Knight", "Sol1", "KneelDust"}, update = function(t
   local hit = imp(t, 36.18, 5)
   solAll(S, t, function(i, m) if t < 36.18 then haul(S, t, i, m) else M.idle(m, t, i); M.over(m, {waist = {rad(-14), 0, 0}, ls = {rad(60), 0, rad(-30)}, rs = {rad(60), 0, rad(30)}}) end; S.face(m, t < 36.18 and "angry" or "shock") end)
   town(S, t, t > 36.2 and "gasp" or "neutral", V3(X0, 20, KZ))
-  return look(V3(X0 + 62, 4, 26), V3(X0, 30, KZ - 2)), 60, 0.001 + 0.05 * hit
+  return look(V3(X0 + 24, 3, 12), V3(X0, 30, KZ - 2)), 62, 0.001 + 0.05 * hit
 end})
 
 -- 25  36.70-37.35  "To me."  over my shoulder: the bowed visor in front of me
@@ -302,7 +303,7 @@ D(25, 36.70, 37.35, {need = {"Knight", "Hero"}, update = function(t, k, S)
   local hp = H.headPos(w)
   heroDo(S, t, "shocked", nil, hp, 0.9)
   local e = S.ease(k)
-  return look(V3(X0 + 1.9, 2.9, 6.6 + 0.6 * e), hp + V3(0, -2, 0)), 58, 0.001
+  return look(V3(X0 + 1.9, 2.9, 10.4 + 0.4 * e), hp + V3(0, -2, 0)), 58, 0.001
 end})
 
 -- 26  37.35-38.75  "The soldiers did not kneel."  low: the soldiers stand firm, chests out
@@ -310,7 +311,7 @@ D(26, 37.35, 38.75, {need = {"Knight", "Sol4", "Sol5", "Sol6", "Sol8"}, update =
   kneeling(S, t); chains(S, 1)
   solAll(S, t, function(i, m) M.idle(m, t, i); M.over(m, {waist = {rad(9), 0, 0}, neck = {rad(10), 0, 0}, ls = {rad(-8), 0, rad(-10)}, rs = {rad(-8), 0, rad(10)}}); S.face(m, "smug") end)
   local e = S.ease(k)
-  return look(V3(5033.5, 1.3, 12 + 1.5 * e), V3(5020, 6, 30)), 56, 0.001
+  return look(V3(5028, 1.3, 12 + 1.5 * e), V3(5018, 6, 30)), 56, 0.001
 end})
 
 -- 27  38.75-39.75  "Their armor did."  every soldier yanked down to one knee at once (share moment)
@@ -370,7 +371,7 @@ D(31, 44.30, 45.75, {need = {"Knight", "Hero"}, focus = function() return 7 end,
   kneeling(S, t)
   solAll(S, t, function(i, m) M.idle(m, t, i); personKneel(m, 1, nil, 1.6) end)
   local e = S.ease(k)
-  local cam = V3(4994.6, 1.0, 8.6):Lerp(V3(4995.3, 1.1, 9.3), e)
+  local cam = V3(4993, 1.0, 11.6):Lerp(V3(4993.6, 1.1, 12.0), e)
   local hp = V3(X0, 0, 13)
   local h = S.act("Hero"); stand(S, h, hp.X, hp.Z, yawTo(hp, cam) + rad(28), GY)
   M.idle(h, t, 0.3); M.over(h, {neck = {rad(6), rad(-14), 0}}); heroTalk(S, h, t)
@@ -385,12 +386,12 @@ D(32, 45.75, 48.55, {need = {"Knight", "Prince"}, init = function(S) gloveFrom(S
   local th = imp(t, 48.0, 5) * sin((t - 48.0) * 30)
   gloveDown(S, 3 * th)
   local pr = S.act("Prince")
-  local pos = M.walk(pr, t, 45.8, 47.7, V3(5047, 0, 10), V3(5027, 0, 10), {a0 = 0.15, a1 = 0.1, y = GY + (pr and pr:GetAttribute("Hip") or 2.2)})
+  local pos = M.walk(pr, t, 45.8, 47.7, V3(5012, 0, -26), V3(5016, 0, -4), {a0 = 0.15, a1 = 0.1, y = GY + (pr and pr:GetAttribute("Hip") or 2.2)})
   S.face(pr, "smug")
-  town(S, t, t > 47.3 and "smile" or "neutral", V3(5030, 3, 10), {Prince = true})
-  heroDo(S, t, "grin1", nil, V3(5030, 3, 10), 0.6)
+  town(S, t, t > 47.3 and "smile" or "neutral", V3(5016, 3, 0), {Prince = true})
+  heroDo(S, t, "grin1", nil, V3(5016, 3, 0), 0.6)
   local e = S.ease(k)
-  return look(V3(5042 + 2 * e, 21, -13), V3(5022, 3, 10)), 54, 0.001
+  return look(V3(5019 + 2 * e, 22, -30), V3(5016, 2, 1)), 54, 0.001
 end})
 
 -- 33  48.55-49.45  "He was fine."  he wobbles back out of the cuff, fine
@@ -398,9 +399,9 @@ D(33, 48.55, 49.45, {need = {"Knight", "Prince"}, focus = function() return 7 en
   kneeling(S, t, {rArm = {38, 0, 10, 40}})
   gloveDown(S, 0)
   local pr = S.act("Prince")
-  M.walk(pr, t, 48.5, 49.3, V3(5032, 0, 10), V3(5038.5, 0, 10.5), {a0 = 0.2, a1 = 0.4, y = GY + (pr and pr:GetAttribute("Hip") or 2.2)})
+  M.walk(pr, t, 48.5, 49.3, V3(5016, 0, -6), V3(5015, 0, -13.5), {a0 = 0.2, a1 = 0.4, y = GY + (pr and pr:GetAttribute("Hip") or 2.2)})
   M.over(pr, {waist = {rad(-6), rad(10 * sin(t * 7)), rad(6 * sin(t * 5))}, neck = {rad(-6), rad(14 * sin(t * 6)), 0}}); S.face(pr, "deadpan")
-  return look(V3(5044, 3.0, 4.2), V3(5036.5, 3.3, 10.2)), 46, 0.001
+  return look(V3(5009, 3.0, -20), V3(5015, 3.3, -12)), 46, 0.001
 end})
 
 -- 34  49.45-50.90  "Now the square laughed at him."  low wide: the whole square laughing at the duke's son by the glove
@@ -408,13 +409,13 @@ D(34, 49.45, 50.90, {need = {"Knight", "Prince"}, init = function(S) gloveFrom(S
   kneeling(S, t, {rArm = {38, 0, 10, 40}})
   solAll(S, t, function(i, m) M.idle(m, t, i); personKneel(m, 1, nil, 1.6); S.face(m, "laugh") end)
   gloveDown(S, 0)
-  local pp = V3(5039, 0, 11)
-  local pr = S.act("Prince"); stand(S, pr, pp.X, pp.Z, yawTo(pp, V3(5052, 0, 0)), GY)
+  local pp = V3(5015, 0, -14)
+  local pr = S.act("Prince"); stand(S, pr, pp.X, pp.Z, yawTo(pp, V3(5030, 0, -28)), GY)
   M.idle(pr, t, 0.7); M.over(pr, ARMSX); S.face(pr, "angry")
   town(S, t, "laugh", nil, {Prince = true})
   heroDo(S, t, "grin2", nil, headOf(pr), 0.6)
   local e = S.ease(k)
-  return look(V3(5053 - 2 * e, 1.6, -1), V3(5030, 7, 22)), 62, 0.001
+  return look(V3(5028 - 2 * e, 1.6, -27), V3(5008, 9, 18)), 62, 0.001
 end})
 
 -- 35  50.90-53.25  "The knight's other hand came down like a drawbridge."  worm's-eye: the left hand lowers flat in front of me
@@ -425,7 +426,7 @@ D(35, 50.90, 53.25, {need = {"Knight", "Hero"}, update = function(t, k, S)
   if t > 52.9 and once(S, "land35") then S.emit("KneelDust", 30) end
   heroDo(S, t, "shocked", nil, H.handPos(w, "L"), 0.8)
   town(S, t, "gasp", H.handPos(w, "L"))
-  return look(V3(X0 + 3, 0.6, 7), V3(X0 - 6, 22, 24)), 74, 0.001 + 0.02 * imp(t, 52.9, 7)
+  return look(V3(X0 + 4, 0.6, 10.6), V3(X0 - 6, 22, 24)), 74, 0.001 + 0.02 * imp(t, 52.9, 7)
 end})
 
 -- 36  53.25-54.55  "You would have climbed on too."  I run and hop onto the palm
@@ -450,7 +451,7 @@ D(36, 53.25, 54.55, {need = {"Knight", "Hero"}, update = function(t, k, S)
   if h then S.hface(h, "grin2") end
   town(S, t, "gasp", headOf(h))
   pos = pos or p0
-  return look(V3(pos.X + 5.5, 2.4, pos.Z - 4), V3(pos.X - 1, 3.4, pos.Z + 4)), 60, 0.002
+  return look(V3(pos.X + 6, 2.4, pos.Z + 1), V3(pos.X - 2, 3, pos.Z + 3)), 60, 0.002
 end})
 
 -- 37  54.55-55.40  "So did I."  me sitting on the palm, grinning

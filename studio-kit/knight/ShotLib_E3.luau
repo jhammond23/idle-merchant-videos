@@ -71,6 +71,8 @@ local function doorSet(S, swing, fall)
   local hinge = lf:GetAttribute("Base"); if not hinge then return end
   if once(S, "inn") then
     for _, p in ipairs(workspace:GetPartBoundsInBox(INNBOX[1], INNBOX[2])) do if not p:IsDescendantOf(workspace.Stage) and p:IsDescendantOf(workspace.Bank) then p.LocalTransparencyModifier = 1 end end
+    local W = workspace.Bank.Worlds.KingdomMarket
+    for _, fn in ipairs({"Dressing", "Life"}) do local f = W:FindFirstChild(fn); if f then for _, p in ipairs(f:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = 1 elseif p:IsA("ParticleEmitter") then p.Enabled = false end end end end
   end
   local cf = hinge * CFrame.Angles(rad(fall or 0), -rad(swing or 0), 0)
   for _, p in ipairs(lf:GetChildren()) do

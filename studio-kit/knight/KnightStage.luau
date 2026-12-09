@@ -207,7 +207,7 @@ function G.chain(name, p0, p1, sz, col)
 end
 -- soldiers: a ring round the knight's feet, each with a chain to the nearest shin
 H.SOL = {{"KnightSilver", 4980, 22}, {"GuardEast", 4975, 32}, {"GuardWest", 4978, 44}, {"KnightSilver", 5020, 22}, {"GuardWest", 5025, 32},
-  {"GuardEast", 5022, 44}, {"KnightSilver", 4988, 16}, {"GuardEast", 5012, 16}, {"KnightCaptain", 5000, 6}}
+  {"GuardEast", 5022, 44}, {"KnightSilver", 4988, 16}, {"GuardEast", 5012, 16}, {"KnightCaptain", 5006, 19}}
 local function soldiers(withChains, n)
   for i, s in ipairs(H.SOL) do
     if i > (n or 99) then break end

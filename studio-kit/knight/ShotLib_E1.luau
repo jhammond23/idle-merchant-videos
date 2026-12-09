@@ -71,6 +71,8 @@ local function doorSet(S, swing, fall)
   local hinge = lf:GetAttribute("Base"); if not hinge then return end
   if once(S, "inn") then
     for _, p in ipairs(workspace:GetPartBoundsInBox(INNBOX[1], INNBOX[2])) do if not p:IsDescendantOf(workspace.Stage) and p:IsDescendantOf(workspace.Bank) then p.LocalTransparencyModifier = 1 end end
+    local W = workspace.Bank.Worlds.KingdomMarket
+    for _, fn in ipairs({"Dressing", "Life"}) do local f = W:FindFirstChild(fn); if f then for _, p in ipairs(f:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = 1 elseif p:IsA("ParticleEmitter") then p.Enabled = false end end end end
   end
   local cf = hinge * CFrame.Angles(rad(fall or 0), -rad(swing or 0), 0)
   for _, p in ipairs(lf:GetChildren()) do
@@ -475,7 +477,7 @@ D(19, 26.90, 28.05, {need = {"Knight", "Hero"}, focus = function() return 7 end,
   heroDo(S, t, "shocked", nil, H.headPos(w), 0.9)
   town(S, t, "gasp", V3(X0, 60, KZ))
   local e = S.ease(k)
-  return look(V3(X0 + 2.4 - 0.4 * e, 1.7, 7.6 - 0.6 * e), V3(X0 - 0.6, 64, KZ)), 66, 0.001
+  return look(V3(X0 + 2.4 - 0.4 * e, 1.7, 10.8 - 0.3 * e), V3(X0 - 0.6, 64, KZ)), 66, 0.001
 end})
 
 -- 20  28.05-30.50  "The number over it said one in ten million."  the rainbow tag slams in over its head; the square gasps (TEN MILLION)
@@ -488,7 +490,7 @@ D(20, 28.05, 30.50, {need = {"Knight", "KTag", "Hero"}, update = function(t, k, 
   town(S, t, t > ts + 0.1 and "gasp" or "neutral", tp)
   heroDo(S, t, t > ts + 0.1 and "shocked" or "determined", nil, tp, 0.9)
   local e = S.ease(k)
-  local cam = V3(X0 + lerp(34, 22, e), lerp(14, 74, e), lerp(-48, -62, e))
+  local cam = V3(X0 + lerp(12, 10, e), lerp(10, 64, e), lerp(-24, -34, e))
   local tgt = hp:Lerp(tp, sm(0.35, 0.85, k)) + V3(0, -6, 0)
   local hit = imp(t, ts + 0.08, 6)
   return look(cam, tgt), 58 - 4 * hit, 0.001 + 0.02 * hit
