@@ -85,7 +85,7 @@ local function door(state)
   G.part("TunTop", V3(31.5, 1.5, 46), CF(X0, gy + 42.5, DZ + 27.5), tun, M.Slate, nil, m)
   G.part("TunFloor", V3(31.5, 1, 46), CF(X0, gy - 0.45, DZ + 27.5), C(44, 40, 44), M.Slate, nil, m)
   G.part("Gate", V3(31.5, 43, 1), CF(X0, gy + 21.5, DZ + 51), C(4, 4, 8), M.SmoothPlastic, nil, m)
-  local glow = G.part("GoldGlow", V3(28, 40, 0.4), CF(X0, gy + 20.5, DZ + 50.2), C(255, 190, 90), M.Neon, nil, m); glow.Transparency = 1
+  local glow = G.part("GoldGlow", V3(28, 40, 0.4), CF(X0, gy + 20.5, DZ + 50.2), C(255, 226, 168), M.Neon, nil, m); glow.Transparency = 1
   local gl = Instance.new("SurfaceLight"); gl.Face = Enum.NormalId.Front; gl.Range = 60; gl.Brightness = 0; gl.Angle = 90; gl.Color = C(255, 210, 140); gl.Parent = glow
   local mouth = G.part("MouthLight", V3(1, 1, 1), CF(X0, gy + 16, DZ + 2), C(0, 0, 0), M.SmoothPlastic, nil, m); mouth.Transparency = 1
   local ml = Instance.new("PointLight"); ml.Range = 26; ml.Brightness = 0; ml.Color = C(255, 205, 130); ml.Shadows = false; ml.Parent = mouth

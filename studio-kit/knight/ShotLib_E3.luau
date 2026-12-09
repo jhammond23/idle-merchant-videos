@@ -74,7 +74,7 @@ local function doorSet(S, swing, fall)
     local W = workspace.Bank.Worlds.KingdomMarket
     for _, fn in ipairs({"Dressing", "Life"}) do local f = W:FindFirstChild(fn); if f then for _, p in ipairs(f:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = 1 elseif p:IsA("ParticleEmitter") then p.Enabled = false end end end end
   end
-  local cf = hinge * CFrame.Angles(rad(fall or 0), -rad(swing or 0), 0)
+  local cf = hinge * CFrame.Angles(rad(fall or 0), rad(swing or 0), 0)
   for _, p in ipairs(lf:GetChildren()) do
     if p:IsA("BasePart") then
       local rel = LEAFREL[p]; if not rel then rel = hinge:ToObjectSpace(p.CFrame); LEAFREL[p] = rel end
@@ -85,7 +85,7 @@ end
 local function glow(S, a)
   local d = S.act("IronDoor"); if not d then return end
   local g = d:FindFirstChild("GoldGlow")
-  if g then g.Transparency = 1 - 0.95 * a; local l = g:FindFirstChildOfClass("SurfaceLight"); if l then l.Brightness = 2.2 * a end end
+  if g then g.Transparency = 1 - 0.7 * a; local l = g:FindFirstChildOfClass("SurfaceLight"); if l then l.Brightness = 2.2 * a end end
   local ml = d:FindFirstChild("MouthLight"); local pl = ml and ml:FindFirstChildOfClass("PointLight"); if pl then pl.Brightness = 1.1 * a end
 end
 local RUNE_ON, RUNE_OFF = C3(255, 200, 90), C3(52, 46, 40)
