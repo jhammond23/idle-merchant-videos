@@ -234,7 +234,7 @@ update = function(t, k, S)
   local pr = S.act("Prince")
   if pr then
     M.over(pr, {ls = {rad(60), rad(40), rad(-50)}, rs = {rad(60), rad(-40), rad(50)}, le = {rad(100), 0, 0}, re = {rad(100), 0, 0}, neck = {rad(14), rad(-10), 0}, waist = {rad(6), 0, 0}})
-    S.face(pr, "smirk")
+    S.face(pr, "smug")
   end
   local dp = d and d:GetPivot().Position or H.DIRE
   H.tag(S, "DTag", dp + V3(0, 11, 0), sm(13.0, 13.2, t), 1 - sm(13.2, 13.5, t))
