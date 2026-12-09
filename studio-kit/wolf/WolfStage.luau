@@ -109,14 +109,14 @@ local function hat(name, col)
   local brim = G.part("Brim", V3(0.25, 2.3, 2.3), CF() * CFrame.Angles(0, 0, rad(90)), col:Lerp(C(40, 30, 20), 0.25), M.Fabric, Enum.PartType.Cylinder, m)
   local crown = G.part("Crown", V3(1.2, 1.35, 1.35), CF(0, 0.6, 0) * CFrame.Angles(0, 0, rad(90)), col, M.Fabric, Enum.PartType.Cylinder, m)
   G.part("Band", V3(0.3, 1.4, 1.4), CF(0, 0.25, 0) * CFrame.Angles(0, 0, rad(90)), C(250, 240, 220), M.Fabric, Enum.PartType.Cylinder, m)
-  m.PrimaryPart = brim; m.WorldPivot = CF(); m:PivotTo(CF(0, -300, 0)); m.Parent = stage(); return m
+  m.WorldPivot = CF(); m:PivotTo(CF(0, -300, 0)); m.Parent = stage(); return m
 end
 local function lipKids(opts)
   opts = opts or {}
   for i, k in ipairs(H.KIDS) do
     if not (opts.skip and opts.skip[k[1]]) then
       castAt(k[1], k[1], k[2], H.LIPZ, 180)
-      if opts.hats then hat("Hat_" .. k[1], H.HATCOL[i]) end
+      if opts.hats and k[1] ~= "TownKidPip" then hat("Hat_" .. k[1], H.HATCOL[i]) end
     end
   end
 end
@@ -140,7 +140,7 @@ end
 local function puptags(list) for _, k in ipairs(list or {1, 2, 3, 5, 6}) do G.tag("PTag" .. k, "1 IN 2", "grey", 3.6, 1.2) end end
 -- ===== forest-edge wolves (shot 3) =====
 local function edgeWolves()
-  local spots = {{25986, 150, 12}, {25997, 142, -6}, {26010, 156, 18}, {26020, 170, -14}, {25976, 168, 8}}
+  local spots = {{25991, 146, 14}, {25999, 138, -4}, {26008, 150, -16}, {26016, 166, -10}, {25984, 162, 10}}
   for i, s in ipairs(spots) do local w = G.wolf("Edge" .. i, CF(s[1], 0, s[2]), 1.2, i % 2 == 0 and "dire" or nil, true); G.ground(w, s[1], s[2], s[3]) end
   local eyes = Instance.new("Model"); eyes.Name = "DeepEyes"
   for sd = -1, 1, 2 do
@@ -169,7 +169,7 @@ S[2] = function() lipKids({hats = true}); prince({hat = true}); crowd() end
 S[3] = function() edgeWolves() end
 S[4] = function() lipKids({hats = true}); G.ground(G.wolf("RunPup", CF(26030, 45, 9), 0.34, "pup", true), 26030, 9, 90); G.tag("RunTag", "1 IN 2", "grey", 3.6, 1.2) end
 S[5] = function() lipKids({hats = true}); pups(); puptags(); prince({hat = true}) end
-S[6] = function() lipKids({hats = true}); pups(); prince({hat = true}); dire(); dust("Land", CF(H.DIRE)) end
+S[6] = function() lipKids({hats = true}); pups(); prince({hat = true}); dire(); dust("Land", CF(H.DIRE), C(160, 140, 115), 1.2) end
 S[7] = function() lipKids({hats = true}); pups(); prince({hat = true}); dire(); G.tag("DTag", "1 IN 10,000", "blue", 6.5, 1.5) end
 S[8] = function() lipKids({hats = true}); pups(); prince({hat = true}); dire(); crowd(5) end
 S[9] = function() lipKids({hats = true}); pups(); prince({hat = true}); dire(); crowd(); wind("Gust", CF(X0, 50, 40)) end

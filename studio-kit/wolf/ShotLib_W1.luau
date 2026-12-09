@@ -44,7 +44,7 @@ local function pupsAll(S, t)
   for _, k in ipairs({1, 2, 3, 5, 6}) do
     local p = S.act("Pup" .. k); if p then pupSit(S, p, t, k) end
     local kd = kid(S, k)
-    if p and S.act("PTag" .. k) then H.tag(S, "PTag" .. k, p:GetPivot().Position + V3(0, 3.6, 0), 1, 0) end
+    if p and S.act("PTag" .. k) then H.tag(S, "PTag" .. k, p:GetPivot().Position + V3(0, 2.6, 0), 0.75, 0) end
   end
 end
 -- titan helpers
@@ -83,8 +83,9 @@ update = function(t, k, S)
   idleAll(S, t); hats(S, t); kidsHowl(S, t, -1)
   for _, c in ipairs(H.CROWD) do local m = S.act(c[1]); if m then M.lookAt(m, V3(X0, 60, 300), 0.7) end end
   local pr = S.act("Prince"); if pr then howl(pr, 0.8); S.face(pr, "open") end
-  local z = lerp(9.2, 12.4, eout(k * 2.2))
-  return look(V3(26000.2, 46.7, z), V3(26000.8, 56.5, 60)), lerp(64, 56, eout(k * 2)), 0.003
+  local e = eout(k * 2.2)
+  local cam = V3(26001.2, 43.4, 30.5):Lerp(V3(26000.9, 44.0, 26.8), e)
+  return look(cam, V3(26000.2, 50.6, 16.5)), lerp(62, 52, e), 0.003
 end, focus = function() return 7 end, focusR = 4, far = 0.15}
 
 -- ===================== 2  1.70-3.85  "every ten-year-old howls off Dragon Cliff." bird's-eye from over the valley =====================
@@ -106,7 +107,7 @@ update = function(t, k, S)
   -- a corridor through the pines toward the deep eyes
   H.bendForest(function(tr)
     local dx = tr.pos.X - X0
-    if math.abs(dx) < 26 and tr.pos.Z > 120 and tr.pos.Z < 360 then return rad(34) * (1 - math.abs(dx) / 30), V3(dx > 0 and 1 or -1, 0, 0) end
+    if math.abs(dx) < 36 and tr.pos.Z > 112 and tr.pos.Z < 360 then return rad(40) * (1 - math.abs(dx) / 40), V3(dx > 0 and 1 or -1, 0, 0) end
     return 0, V3(0, 0, -1)
   end, Vector3.new(X0, 400, 60))
   for i = 1, 5 do
@@ -134,7 +135,7 @@ update = function(t, k, S)
 end, focus = function() return 40 end, focusR = 30, far = 0.25}
 
 -- ===================== 4  6.30-8.40  "Most kids get a puppy." a puppy bounds along the lip into Pip's arms =====================
-local PUP0, PUP1 = V3(26030, 45, 9), V3(26006.2, 45, 18.2)
+local PUP0, PUP1 = V3(26030, 45, 21.6), V3(26005.0, 45, 21.0)
 local function pupRun(S, t)
   local p = S.act("RunPup"); if not p then return V3() end
   local u = clamp((t - 6.35) / (7.55 - 6.35), 0, 1)
@@ -143,12 +144,12 @@ local function pupRun(S, t)
   local hop = math.abs(sin(u * 9.4)) * 0.9 * (1 - u * 0.4)
   local pip = S.act("TownKidPip")
   if t < 7.55 then
-    p:PivotTo(CF(pos + V3(0, hop, 0)) * CFrame.Angles(0, rad(90 + 20 * (1 - u)), 0))
+    p:PivotTo(CF(pos + V3(0, hop, 0)) * CFrame.Angles(0, rad(-90), 0))
     M.quad(S, p, (pos - PUP0).Magnitude, 20, {gallop = true, stride = 2.6, size = 0.34})
   else
     -- leap into Pip's arms and wriggle
     local v = clamp((t - 7.55) / 0.3, 0, 1)
-    local chest = pip and (pip.HumanoidRootPart.CFrame * CF(0, 0.9, -1.1)).Position or PUP1
+    local chest = pip and (pip.HumanoidRootPart.CFrame * CF(0, 0.7, -1.0)).Position or PUP1
     local arc = PUP1:Lerp(chest, v) + V3(0, sin(v * math.pi) * 1.6, 0)
     p:PivotTo(CF(arc) * CFrame.Angles(rad(-25) * v, rad(180 - 10 * v), 0))
     M.quadIdle(S, p, t * 2, {neck = 20}); S.cj(p, "Tail", CFrame.Angles(0, rad(40) * sin(t * 20), 0))
@@ -169,9 +170,9 @@ update = function(t, k, S)
   end
   for _, n in ipairs({"TownKidNell", "Hero", "Mira"}) do local m = S.act(n); if m then M.lookAt(m, pp, 0.8); S.face(m, "smile") end end
   H.tag(S, "RunTag", pp + V3(0, 3.4, 0), sm(7.75, 7.95, t), 1 - sm(7.95, 8.2, t))
-  local cam = V3(pp.X - 1.0, 46.0, pp.Z - 5.2)
-  if t > 7.55 then cam = V3(26005.2, 46.4, 12.6):Lerp(V3(26005.4, 47.0, 13.6), sm(7.55, 8.4, t)) end
-  local tgt = (t > 7.55) and (pp + V3(0, 0.3, 0)) or (pp + V3(-1.2, 0.5, 0))
+  local cam = V3(math.max(pp.X, 26004.6) - 1.4, 45.6, 27.4)
+  if t > 7.55 then cam = cam:Lerp(V3(26004.4, 46.8, 25.6), sm(7.55, 8.2, t)) end
+  local tgt = (t > 7.55) and (pp + V3(0, 0.5, 0)) or (pp + V3(-1.6, 0.6, -0.6))
   if S._c4 then cam = S._c4:Lerp(cam, 0.25); tgt = S._t4:Lerp(tgt, 0.25) end
   S._c4, S._t4 = cam, tgt
   return look(cam, tgt), 58, 0.004
@@ -194,12 +195,12 @@ update = function(t, k, S)
   end
   local hero = S.act("Hero"); if hero then M.lookAt(hero, V3(X0, 40, 200), 0.6); S.face(hero, "neutral") end
   local e = S.ease(k)
-  local x = lerp(25987, 26011, e)
-  return look(V3(x, 53.5, 29.5), V3(x + 2.5, 45.2, 18.5)), 44, 0.002
+  local x = lerp(25985, 26010, e)
+  return look(V3(x - 4, 56.5, 33.5), V3(x + 1.5, 47.2, 18.5)), 54, 0.002
 end, focus = function() return 13 end, focusR = 8, far = 0.25}
 
 -- ===================== 6  11.00-12.90  "The duke's son got a dire wolf." worm's-eye: the dire wolf lands =====================
-local DJ0 = V3(26027, 22, 42)
+local DJ0 = V3(26034, 30, 38)
 local function direJump(S, t)
   local d = S.act("Dire"); if not d then return V3() end
   local u = clamp((t - 11.05) / (11.85 - 11.05), 0, 1)
@@ -223,8 +224,8 @@ update = function(t, k, S)
   local pr = S.act("Prince"); if pr then M.lookAt(pr, p + V3(0, 2, 0), 1); S.face(pr, t > 11.9 and "laugh" or "open")
     local c = sm(11.9, 12.2, t); M.over(pr, {ls = {rad(150) * c, 0, rad(-15)}, rs = {rad(150) * c, 0, rad(15)}}) end
   local zoom = sm(11.86, 12.0, t)
-  local cam = V3(26017.6, 45.7, 23.2)
-  return look(cam, V3(26022, 50.5, 15):Lerp(p + V3(0, 2, 0), 0.4 * (1 - zoom))), lerp(68, 50, zoom), 0.003 + 0.03 * zoom * (1 - sm(12.0, 12.3, t))
+  local cam = V3(26011.0, 46.1, 25.5)
+  return look(cam, V3(26019.5, 48.6, 15.5):Lerp(p + V3(0, 1.5, 0), 0.35 * (1 - zoom))), lerp(62, 50, zoom), 0.003 + 0.02 * zoom * (1 - sm(12.0, 12.3, t))
 end, focus = function() return 9 end, focusR = 6, far = 0.3}
 
 -- ===================== 7  12.90-14.70  "One in ten thousand." the duke's son, smug; blue tag over the dire wolf =====================
@@ -239,9 +240,9 @@ update = function(t, k, S)
     S.face(pr, "smug")
   end
   local dp = d and d:GetPivot().Position or H.DIRE
-  H.tag(S, "DTag", dp + V3(0, 11, 0), sm(13.0, 13.2, t), 1 - sm(13.2, 13.5, t))
+  H.tag(S, "DTag", dp + V3(0, 8.6, 0), sm(13.0, 13.2, t), 1 - sm(13.2, 13.5, t))
   local e = S.ease(k)
-  return look(V3(26012.2, 46.8, 23.5):Lerp(V3(26013.0, 47.1, 22.0), e), V3(26018.2, 51.6, 15.2)), 52, 0.002
+  return look(V3(26015.0, 47.0, 26.5):Lerp(V3(26015.4, 47.3, 24.8), e), V3(26019.0, 51.8, 15.5)), 56, 0.002
 end, focus = function() return 8 end, focusR = 5, far = 0.3}
 
 -- ===================== 8  14.70-16.35  "I howled," close from below, the want =====================
@@ -253,7 +254,7 @@ update = function(t, k, S)
   local a = sm(14.85, 15.15, t)
   if hero then howl(hero, a); S.face(hero, a > 0.4 and "open" or "neutral") end
   local e = S.ease(k)
-  return look(V3(26000.4, 46.9, 22.6):Lerp(V3(26000.45, 47.1, 22.1), e), V3(26000.5, 50.3, 19.0)), 50, 0.002
+  return look(V3(26001.9, 47.7, 23.6):Lerp(V3(26001.6, 47.9, 22.9), e), V3(26000.5, 50.4, 19.0)), 44, 0.002
 end, focus = function() return 4 end, focusR = 2, far = 0.5}
 
 -- ===================== 9  16.35-18.00  "...blew our hats off." frontal wide on the crowd, the hats fly =====================
