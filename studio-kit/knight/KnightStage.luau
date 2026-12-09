@@ -305,7 +305,7 @@ S[1] = function() square({paladin = true, hero = false}); G.tag("PTag", "1 IN 10
 S[2] = function() square({hero = false}) end
 S[3] = function() square({hero = false}); squire("Squire1", X0 + 1, H.DZ - 2, 0) end
 S[4] = function() square({hero = false}); squire("Squire1", X0 + 1, H.DZ - 2, 0) end
-S[5] = function() square({hero = false}); for i = 1, 4 do local k = H.KIDS[i == 4 and 5 or i]; squire("Squire" .. i, k[2] + 1.4, H.KIDZ - 3.2, 180); G.tag("STag" .. i, "1 IN 2", "grey", 4.6, 1.2) end end
+S[5] = function() square({hero = false}); for i = 1, 4 do local k = H.KIDS[i == 4 and 5 or i]; squire("Squire" .. i, k[2] + 1.7, H.KIDZ - 0.4, 180); G.tag("STag" .. i, "1 IN 2", "grey", 4.6, 1.2) end end
 S[6] = function() square({hero = false}); paladin(X0, H.DZ - 3, 0); G.tag("PTag", "1 IN 10,000", "blue", 6.5, 1.5) end
 S[7] = S[1]
 S[8] = function() square({hero = false}) end

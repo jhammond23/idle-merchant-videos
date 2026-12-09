@@ -64,7 +64,6 @@ local function knock(m, t, ts, te)
   M.over(m, {rs = {rad(95 * a), 0, rad(-6 * a)}, re = {rad((45 + 35 * tap) * a), 0, 0}})
 end
 -- ===== the Iron Door =====
-local LEAFREL = setmetatable({}, {__mode = "k"})
 local INNBOX = {CF(X0, 21, DZ + 27.5), V3(30, 42, 46)}
 local function doorSet(S, swing, fall)
   local d = S.act("IronDoor"); local lf = d and d:FindFirstChild("Leaf"); if not lf then return end
@@ -77,7 +76,7 @@ local function doorSet(S, swing, fall)
   local cf = hinge * CFrame.Angles(rad(fall or 0), rad(swing or 0), 0)
   for _, p in ipairs(lf:GetChildren()) do
     if p:IsA("BasePart") then
-      local rel = LEAFREL[p]; if not rel then rel = hinge:ToObjectSpace(p.CFrame); LEAFREL[p] = rel end
+      local rel = p:GetAttribute("Rel"); if not rel then rel = hinge:ToObjectSpace(p.CFrame); p:SetAttribute("Rel", rel) end
       p.CFrame = cf * rel
     end
   end

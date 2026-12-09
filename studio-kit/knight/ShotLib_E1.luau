@@ -64,7 +64,6 @@ local function knock(m, t, ts, te)
   M.over(m, {rs = {rad(95 * a), 0, rad(-6 * a)}, re = {rad((45 + 35 * tap) * a), 0, 0}})
 end
 -- ===== the Iron Door =====
-local LEAFREL = setmetatable({}, {__mode = "k"})
 local INNBOX = {CF(X0, 21, DZ + 27.5), V3(30, 42, 46)}
 local function doorSet(S, swing, fall)
   local d = S.act("IronDoor"); local lf = d and d:FindFirstChild("Leaf"); if not lf then return end
@@ -77,7 +76,7 @@ local function doorSet(S, swing, fall)
   local cf = hinge * CFrame.Angles(rad(fall or 0), rad(swing or 0), 0)
   for _, p in ipairs(lf:GetChildren()) do
     if p:IsA("BasePart") then
-      local rel = LEAFREL[p]; if not rel then rel = hinge:ToObjectSpace(p.CFrame); LEAFREL[p] = rel end
+      local rel = p:GetAttribute("Rel"); if not rel then rel = hinge:ToObjectSpace(p.CFrame); p:SetAttribute("Rel", rel) end
       p.CFrame = cf * rel
     end
   end
@@ -282,7 +281,7 @@ D(3, 1.94, 3.60, {need = {"IronDoor", "TownKidFinn", "Squire1"}, update = functi
   local sq = S.act("Squire1"); stand(S, sq, X0 + 1, DZ + 14, 0, GY)
   town(S, t, "smile", V3(X0, 18, DZ), {TownKidFinn = true})
   local e = S.ease(k)
-  return look(V3(X0 + 13 - e, 2.8, DZ - 19 + e), V3(X0 - 1, 15, DZ)), 64, 0.001
+  return look(V3(X0 + 10 - e, 3.4, DZ - 11 + 0.5 * e), V3(X0 + 0.5, 14, DZ)), 66, 0.001
 end})
 
 -- 4  3.60-5.20  "Most kids get a tin squire."  a tin squire clanks out of the light to Finn; Finn cheers
