@@ -85,10 +85,10 @@ local function door(state)
   G.part("TunTop", V3(31.5, 1.5, 46), CF(X0, gy + 42.5, DZ + 27.5), tun, M.Slate, nil, m)
   G.part("TunFloor", V3(31.5, 1, 46), CF(X0, gy - 0.45, DZ + 27.5), C(44, 40, 44), M.Slate, nil, m)
   G.part("Gate", V3(31.5, 43, 1), CF(X0, gy + 21.5, DZ + 51), C(4, 4, 8), M.SmoothPlastic, nil, m)
-  local glow = G.part("GoldGlow", V3(28, 40, 0.4), CF(X0, gy + 20.5, DZ + 50.2), C(255, 214, 140), M.Neon, nil, m); glow.Transparency = 1
+  local glow = G.part("GoldGlow", V3(28, 40, 0.4), CF(X0, gy + 20.5, DZ + 50.2), C(255, 190, 90), M.Neon, nil, m); glow.Transparency = 1
   local gl = Instance.new("SurfaceLight"); gl.Face = Enum.NormalId.Front; gl.Range = 60; gl.Brightness = 0; gl.Angle = 90; gl.Color = C(255, 210, 140); gl.Parent = glow
   local mouth = G.part("MouthLight", V3(1, 1, 1), CF(X0, gy + 16, DZ + 2), C(0, 0, 0), M.SmoothPlastic, nil, m); mouth.Transparency = 1
-  local ml = Instance.new("PointLight"); ml.Range = 40; ml.Brightness = 0; ml.Color = C(255, 205, 130); ml.Shadows = false; ml.Parent = mouth
+  local ml = Instance.new("PointLight"); ml.Range = 26; ml.Brightness = 0; ml.Color = C(255, 205, 130); ml.Shadows = false; ml.Parent = mouth
   -- the leaf (hinged at its left edge for the swing in, and at its bottom for the fall in)
   local leaf = Instance.new("Model"); leaf.Name = "Leaf"; leaf.Parent = m
   local iron = C(70, 72, 80)
@@ -96,7 +96,6 @@ local function door(state)
   for i = -2, 2 do G.part("Band", V3(28, 1.7, 0.7), CF(X0, gy + 20.5 + i * 7.8, DZ - 1.8), C(40, 40, 46), M.Metal, nil, leaf) end
   for i = -2, 2 do for j = -3, 3 do G.part("Rivet", V3(1, 1, 1), CF(X0 + j * 3.8, gy + 20.5 + i * 7.8, DZ - 2.2), C(120, 120, 128), M.Metal, Enum.PartType.Ball, leaf) end end
   G.part("RingPull", V3(0.7, 4.6, 4.6), CF(X0 + 7, gy + 16, DZ - 2.6) * CFrame.Angles(0, rad(90), 0), C(110, 92, 60), M.Metal, Enum.PartType.Cylinder, leaf)
-  leaf.PrimaryPart = slab
   leaf.WorldPivot = CF(X0 - 13.75, gy, DZ - 0.6)
   leaf:SetAttribute("Base", leaf.WorldPivot)
   -- the ring of runes on the arch
