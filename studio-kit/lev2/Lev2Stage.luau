@@ -182,7 +182,33 @@ local function weld(root, name, size, wcf, col, mat, shape, parent)
   p.CFrame = wcf; local wc = Instance.new("WeldConstraint"); wc.Part0 = root; wc.Part1 = p; wc.Parent = p; p.Parent = parent or root
   return p
 end
-function G.lev() return K.build(stage(), "Leviathan") end
+-- an always-on emitter: BaseRate is restored by the timeline's reset at the start of every shot
+local SPARK = "rbxasset://textures/particles/sparkles_main.dds"
+local function aura(part, name, props, rate)
+  local p = G.emitter(name, part.CFrame, props, part)
+  local e = part:FindFirstChild(name .. "PE"); if e then e.Rate = rate; e:SetAttribute("BaseRate", rate) end
+  return e
+end
+local function glow(model, col, outline, fill)
+  local h = Instance.new("Highlight"); h.Name = "Aura"; h.Adornee = model; h.DepthMode = Enum.HighlightDepthMode.Occluded
+  h.OutlineColor = col; h.OutlineTransparency = outline or 0.35; h.FillColor = col; h.FillTransparency = fill or 0.94; h.Parent = model
+  return h
+end
+function G.lev()
+  local m = K.build(stage(), "Leviathan")
+  local n = 0
+  for _, p in ipairs(m:GetChildren()) do
+    if p.Name == "Glow" then
+      n += 1
+      local l = Instance.new("PointLight"); l.Color = C(255, 200, 90); l.Range = 9; l.Brightness = 0.9; l.Shadows = false; l.Parent = p
+      if n % 3 == 0 then aura(p, "LevMote", {col = C(140, 236, 255), s0 = 1.5, s1 = 0.1, a0 = 0.1, l0 = 0.9, l1 = 1.7, v0 = 1, v1 = 4, spread = 180, le = 1, li = 0, tex = SPARK, acc = V3(0, 3, 0)}, 3) end
+    elseif p.Name == "Eye" then
+      aura(p, "EyeFire", {col = C(255, 214, 90), s0 = 1.6, s1 = 0.2, a0 = 0.2, l0 = 0.35, l1 = 0.7, v0 = 3, v1 = 7, spread = 25, le = 1, li = 0, acc = V3(0, 10, 0)}, 14)
+    end
+  end
+  glow(m, C(120, 226, 255), 0.3, 0.95)
+  return m
+end
 -- ===== the open sea beyond the harbor terrain, and the sand under it =====
 function G.farSea()
   for i, c in ipairs({V3(13880, -7.7, -1328), V3(12726, -7.7, 720)}) do
@@ -224,6 +250,12 @@ function G.turtle()
     end
   end
   local ne = G.part("NeckExt", V3(10, 17, 17), CF(0, -400, 0), C(88, 106, 94), M.Slate, Enum.PartType.Cylinder)
+  glow(t, C(196, 120, 255), 0.55, 0.97).Enabled = false
+  for i = 1, 6 do
+    local a = i / 6 * 6.283
+    local ap = weld(body, "AuraP" .. i, V3(14, 2, 14), TCF * CF(math.cos(a) * 40, 30, 2 + math.sin(a) * 46), C(0, 0, 0), M.SmoothPlastic, nil, t); ap.Transparency = 1
+    G.emitter("TurtleMote", ap.CFrame, {rate = 0, col = C(206, 150, 255), s0 = 3.2, s1 = 0.2, a0 = 0.15, l0 = 1.6, l1 = 3, v0 = 3, v1 = 9, spread = 40, le = 1, li = 0, tex = SPARK, acc = V3(0, 5, 0), shape = Enum.ParticleEmitterShape.Box}, ap)
+  end
   t:SetAttribute("Base", TCF)
   return t
 end
@@ -338,6 +370,13 @@ function G.cages()
     if p then
       local m = G.creature(p[1], CF(0, 300, i * 30), "Pet" .. i); strip(m, SADDLE)
       m:ScaleTo(m:GetScale() * p[2]); m:PivotTo(CF(0, 300, i * 30)); m:SetAttribute("Yaw", p[3])
+      local root = m.PrimaryPart or m:FindFirstChild("Root")
+      if root then
+        if p[1] == "Phoenix" then aura(root, "PhFire", {col = C(255, 150, 50), s0 = 1.4, s1 = 0.2, a0 = 0.2, l0 = 0.4, l1 = 0.9, v0 = 2, v1 = 5, spread = 40, le = 1, li = 0, acc = V3(0, 8, 0)}, 22); glow(m, C(255, 170, 60), 0.4, 0.9)
+        elseif p[1] == "Unicorn" then aura(root, "UnSpark", {col = C(255, 220, 255), s0 = 0.9, s1 = 0.1, a0 = 0, l0 = 0.6, l1 = 1.2, v0 = 1, v1 = 3, spread = 180, le = 1, li = 0, tex = SPARK}, 14); glow(m, C(236, 190, 255), 0.4, 0.92)
+        elseif p[1] == "Griffin" then aura(root, "GrSpark", {col = C(255, 226, 130), s0 = 0.8, s1 = 0.1, a0 = 0, l0 = 0.6, l1 = 1.1, v0 = 1, v1 = 3, spread = 180, le = 1, li = 0, tex = SPARK}, 8)
+        else aura(root, "BrSpark", {col = C(255, 120, 100), s0 = 0.8, s1 = 0.1, a0 = 0, l0 = 0.6, l1 = 1.1, v0 = 1, v1 = 3, spread = 180, le = 1, li = 0, tex = SPARK}, 6) end
+      end
     end
   end
   G.tag("TagP2", "1 IN 8,000,000", "rainbow", 5.6, 1.25); G.tag("TagP4", "1 IN 2,000,000", "purple", 5.6, 1.25); G.tag("TagH", "ONE OF ONE", "rainbow", 5.6, 1.35)
@@ -381,6 +420,8 @@ function G.shadow()
   for i = -3, 3 do local sp = G.part("Spine", V3(24, 100 - math.abs(i) * 14, 24), O * CF(i * 44, 372 - math.abs(i) * 20, -30), blk, M.SmoothPlastic, nil, m); sp.CastShadow = false end
   m.PrimaryPart = root; m.Parent = stage()
   m:SetAttribute("Base", O)
+  local sa = G.part("ShadowAura", V3(420, 30, 200), O * CF(0, 60, 120), blk, M.SmoothPlastic, nil, m); sa.Transparency = 1
+  G.emitter("ShadowMote", sa.CFrame, {rate = 0, col = C(255, 60, 40), s0 = 16, s1 = 2, a0 = 0.2, l0 = 2, l1 = 4, v0 = 20, v1 = 60, spread = 20, le = 1, li = 0, tex = SPARK, shape = Enum.ParticleEmitterShape.Box}, sa)
   G.tag("TagX", "ONE OF ONE", "dark", 300, 64)
   return m
 end
@@ -410,6 +451,11 @@ function G.fx()
   sr.PrimaryPart = sc; sr.Parent = stage()
   local gl = G.part("HeroGlow", V3(0.2, 0.2, 0.2), CF(0, 300, 0), C(0, 0, 0)); gl.Transparency = 1
   local l = Instance.new("PointLight"); l.Color = C(255, 205, 90); l.Range = 46; l.Brightness = 0; l.Shadows = false; l.Parent = gl
+  -- "one of one": rainbow motes around the hero (the timeline moves this to him and turns it on)
+  local ha = G.emitter("HeroAura", CF(0, 300, 0), {rate = 0, col = C(255, 255, 255), s0 = 0.9, s1 = 0.1, a0 = 0, l0 = 0.7, l1 = 1.3, v0 = 2, v1 = 5, spread = 30, le = 1, li = 0, tex = SPARK, acc = V3(0, 4, 0), shape = Enum.ParticleEmitterShape.Box}); ha.Size = V3(3.4, 0.4, 3.4)
+  local pe = ha:FindFirstChild("HeroAuraPE"); if pe then pe.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, C(255, 90, 110)), ColorSequenceKeypoint.new(0.25, C(255, 220, 80)), ColorSequenceKeypoint.new(0.5, C(90, 240, 130)), ColorSequenceKeypoint.new(0.75, C(80, 160, 255)), ColorSequenceKeypoint.new(1, C(210, 110, 255))}) end
+  local hl = Instance.new("PointLight"); hl.Color = C(255, 214, 120); hl.Range = 14; hl.Brightness = 0; hl.Shadows = false; hl.Parent = ha
+  local ts = G.emitter("TankSpark", CF(0, 300, 0), {rate = 0, col = C(255, 232, 140), s0 = 1.8, s1 = 0.1, a0 = 0, l0 = 0.8, l1 = 1.6, v0 = 2, v1 = 8, spread = 180, le = 1, li = 0, tex = SPARK, shape = Enum.ParticleEmitterShape.Box}); ts.Size = V3(16, 60, 16)
   -- the last coin, with a shooting-star trail
   local c = G.coin("LastCoin"); c.Size = V3(0.3, 2.2, 2.2)
   local a0 = Instance.new("Attachment"); a0.Position = V3(0, 1.1, 0); a0.Parent = c
@@ -441,7 +487,7 @@ local function all(drained)
   base(not drained)
   G.farSea(); G.turtle(); G.castle(); task.wait(); G.cages(); G.goldfish(); task.wait(); G.lev(); task.wait()
   G.fx(); G.tags(); G.shadow()
-  G.hero(14010, -17.5, 0, -1)
+  local hero = G.hero(14010, -17.5, 0, -1); glow(hero, C(255, 220, 120), 0.2, 1).Enabled = false
   hip(G.cast("King", 13886, -183, 0, "King", 46))
   G.kids(); G.prince(); G.crowd()
   G.serpent(ycf(14022, -30, -31, 180), 1.6)

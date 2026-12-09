@@ -546,6 +546,29 @@ function H.reset(S)
   local sh = S.act("Shadow"); if sh then sh:PivotTo(sh:GetAttribute("Base") or CF(13930, -700, -700)) end
   local sr = S.act("ShockRing"); if sr then for _, p in ipairs(sr:GetChildren()) do if p.Name == "Seg" then p.Transparency = 1 end end end
   local kd = S.act("KnockDust"); if kd then kd.Size = V3(1, 1, 1) end
+  for _, d in ipairs(S.stage:GetDescendants()) do if d:IsA("ParticleEmitter") then local r = d:GetAttribute("BaseRate"); if r then d.Rate = r end end end
+end
+-- auras: the hero's rainbow glow once he is "one of one", the turtle's purple glow once it stands, gold sparkle on the open tank, red on the shadow
+function H.aura(S, t, st, o)
+  local h = S.act("Hero")
+  local on = (o.caged or t >= 12.6) and 1 or 0
+  local ha = S.act("HeroAura")
+  if ha and st.hero then
+    ha.CFrame = CF(st.hero.Position + V3(0, -2.6, 0))
+    local l = ha:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 1.6 * on; l.Color = Color3.fromHSV((t * 0.45) % 1, 0.55, 1) end
+    if on > 0 and not S._haOn then S._haOn = true; S.rate("HeroAura", 16) end
+  end
+  if h then local a = h:FindFirstChild("Aura"); if a then a.Enabled = on > 0; a.OutlineColor = Color3.fromHSV((t * 0.45) % 1, 0.6, 1) end end
+  local tt = S.act("BigTurtle")
+  if tt then
+    local a = tt:FindFirstChild("Aura"); local up = t >= B.rise + 0.8
+    if a then a.Enabled = up; a.OutlineTransparency = 0.5 + 0.2 * sin(t * 3) end
+    if up and not S._tmOn then S._tmOn = true; S.rate("TurtleMote", 7) end
+  end
+  local ts = S.act("TankSpark")
+  if ts then ts.CFrame = st.CC * CF(K.TOWER + V3(0, 34, 0)); if t >= B.glass and t < B.burst and not S._tsOn then S._tsOn = true; S.rate("TankSpark", 26) end
+    if t >= B.burst and S._tsOn and not S._tsOff then S._tsOff = true; S.rate("TankSpark", 0) end end
+  if t >= B.rise2 + 0.5 and not S._smOn then S._smOn = true; S.rate("ShadowMote", 40) end
 end
 -- ===== everything, for story time t =====
 -- opts: lev = function(t, T) -> ctrl, opts (overrides the Leviathan), caged = true (the hero is already in his cage), noLev = true,
@@ -565,7 +588,7 @@ function H.world(S, t, o)
     if o.lev then c, op = o.lev(t, T, st) else c, op = H.levPose(t, T, st) end
     st.levHead = K.pose(lev, c, op); S._levHead = st.levHead
   end
-  H.cages(S, t, st, o); H.hero(S, t, st, o); H.king(S, t, st, o); H.sea(S, t, st)
+  H.cages(S, t, st, o); H.hero(S, t, st, o); H.king(S, t, st, o); H.sea(S, t, st); H.aura(S, t, st, o)
   return st
 end
 -- the Leviathan standing up by the jetty (Part 1's rise), for the opening
