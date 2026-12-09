@@ -357,6 +357,7 @@ function G.goldCage(name, scale)
   for i = 1, 4 do w("DBar", V3(0.2, Hh - 0.6, 0.2), CF(i / 5 * W, 0, 0), gold, nil, door) end
   w("DTop", V3(W, 0.3, 0.3), CF(W / 2, Hh / 2 - 0.4, 0), gold, nil, door); w("DBot", V3(W, 0.3, 0.3), CF(W / 2, -Hh / 2 + 0.4, 0), gold, nil, door)
   local l = Instance.new("PointLight"); l.Color = C(255, 214, 120); l.Range = 14; l.Brightness = 1.2; l.Shadows = false; l.Parent = base
+  if not scale then aura(base, "CageGlint", {col = C(255, 238, 160), s0 = 1.3, s1 = 0.1, a0 = 0, l0 = 0.4, l1 = 0.8, v0 = 0.5, v1 = 2, spread = 180, le = 1, li = 0, tex = SPARK, shape = Enum.ParticleEmitterShape.Box}, 5) end
   m.PrimaryPart = base
   if scale and scale ~= 1 then m:ScaleTo(scale); door:SetAttribute("Rel", CF(-W / 2 * scale, (Hh / 2 + 0.1) * scale, -D / 2 * scale)) end
   m:SetAttribute("Sc", scale or 1)
