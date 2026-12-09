@@ -505,9 +505,11 @@ D(37, 54.55, 55.40, {need = {"Knight", "Hero"}, focus = function() return 6 end,
   local h = S.act("Hero"); M.idle(h, t, 0.3)
   rideHand(S, h, w, "L", 0, true)
   if h then S.hface(h, "grin2") end
-  local hd = headOf(h)
+  local hc = h and h.Head.CFrame or CF(headOf(h))
   local e = S.ease(k)
-  return look(hd + V3(3.2 - 0.4 * e, -1.6, -5.2 + 0.4 * e), hd + V3(0, 0.3, 0)), 50, 0.0008
+  local lv = V3(hc.LookVector.X, 0, hc.LookVector.Z).Unit
+  local rv = V3(-lv.Z, 0, lv.X)
+  return look(hc.Position + lv * (5.6 - 0.5 * e) + rv * 1.8 - V3(0, 1.4, 0), hc.Position + V3(0, 0.4, 0)), 50, 0.0008
 end})
 
 -- 38  55.40-57.80  "From up there, my town looked like a toy."  the hand rises; the square far below like a toy
@@ -521,8 +523,10 @@ D(38, 55.40, 57.80, {need = {"Knight", "Hero"}, update = function(t, k, S)
   rideHand(S, h, w, "L", 0, true)
   if h then S.hface(h, "grin2") end
   town(S, t, "cheer", headOf(h))
-  local hd = headOf(h)
-  return look(hd + V3(2.2, 3.4, 4.5), hd + V3(-4, -30, -26)), 66, 0.0015
+  local hc = h and h.Head.CFrame or CF(headOf(h))
+  local lv = V3(hc.LookVector.X, 0, hc.LookVector.Z).Unit
+  local rv = V3(-lv.Z, 0, lv.X)
+  return look(hc.Position - lv * 4.5 + rv * 2 + V3(0, 3.4, 0), hc.Position + lv * 30 - V3(0, 30, 0)), 66, 0.0015
 end})
 
 -- 39  57.80-58.90  "Ten steps later,"  sunset: the knight striding across the valley toward the king's castle
