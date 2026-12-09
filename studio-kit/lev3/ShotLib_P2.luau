@@ -111,7 +111,7 @@ D(32, 45.56, 47.60, {update = function(t, k, S)
 end})
 -- 33  me and the new kid, side by side; his name tag pops in
 D(33, 47.60, 49.54, {focus = function() return 12 end, focusR = 10, far = 0.12, update = function(t, k, S)
-  local st = H.w3(S, t)
+  local st = H.w3(S, t, {tagHaz = true})
   heroDo(S, t, "determined", nil, H.HAZ + V3(0, 5, 0), 0.5 * sm(47.7, 48.2, t)); hazDo(S, t, "neutral", {rs = {rad(46), 0, rad(-14)}})
   coinInHand(S, t, true); town(S, t, "gasp")
   return look(V3(14013.2, 0.6, -30.6), V3(14012.4, 5.9, -18.4)), 50, 0.001
@@ -204,8 +204,8 @@ D(45, 64.88, 66.75, {update = function(t, k, S)
 end})
 -- 46  SHARE PICTURE: the star giant stands over the sea giant
 D(46, 66.75, 69.00, {update = function(t, k, S)
-  local st = H.w3(S, t); town(S, t, "gasp", SR + V3(0, 900, 0)); heroDo(S, t, "shocked", UP); hazDo(S, t, "shock", UP)
+  local st = H.w3(S, t, {tagHaz = false}); town(S, t, "gasp", SR + V3(0, 900, 0)); heroDo(S, t, "shocked", UP); hazDo(S, t, "shock", UP)
   local imp = sm(T3.landed - 0.01, T3.landed + 0.05, t) * math.exp(-math.max(0, t - T3.landed - 0.05) * 3)
-  return look(V3(14080, 120, 330), V3(13958, lerp(470, 500, S.ease(k)), -640)), 76, 0.0006 + 0.03 * imp
+  return look(V3(14080, 120, 330), V3(13958, lerp(560, 620, S.ease(k)), -600)), 86, 0.0006 + 0.01 * imp
 end})
 return L

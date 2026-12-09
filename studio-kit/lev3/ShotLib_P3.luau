@@ -50,27 +50,29 @@ local function stag(S, st, t) if st.stop then H.slam(S, "TagInf", st.stop + V3(0
 local STARLOOK = H.BIGSTAR
 -- 47  from beside its shoulder: stars in the foreground, the sea giant and the town far below
 D(47, 69.00, 70.45, {update = function(t, k, S)
-  local st = H.w3(S, t)
+  local st = H.w3(S, t, {tagHaz = false})
+  local hd = st.shead or (SR + V3(0, 1875, 13))
   local e = S.ease(k)
-  return look(V3(14190, lerp(1330, 1280, e), -700), V3(13945, 330, -420)), 62, 0.001
+  return look(V3(14110, lerp(1540, 1600, e), -330), hd + V3(0, -40, 0)), 46, 0.001
 end})
 -- 48  1 IN (infinity) slams in over its head
 D(48, 70.45, 71.89, {update = function(t, k, S)
-  local st = H.w3(S, t); stag(S, st, t)
+  local st = H.w3(S, t, {tagHaz = false}); stag(S, st, t)
   local imp = sm(T3.taginf - 0.01, T3.taginf + 0.05, t) * math.exp(-math.max(0, t - T3.taginf - 0.05) * 5)
-  local hd = st.shead or (SR + V3(0, 1410, 10))
-  return look(V3(14060, 330, -250), hd + V3(0, 110, 0)), 56 - 8 * sm(T3.taginf - 0.05, T3.taginf + 0.05, t), 0.002 + 0.03 * imp
+  local hd = st.shead or (SR + V3(0, 1875, 13))
+  return look(V3(14040, 900, -60), hd + V3(0, 130, 0)), 58 - 6 * sm(T3.taginf - 0.05, T3.taginf + 0.05, t), 0.002 + 0.012 * imp
 end})
 -- 49  two tiny kids on the jetty in front of two giants
 D(49, 71.89, 73.20, {update = function(t, k, S)
-  local st = H.w3(S, t); stag(S, st, t); town(S, t, "gasp", SR + V3(0, 900, 0))
+  local st = H.w3(S, t, {tagHaz = false}); stag(S, st, t); town(S, t, "gasp", SR + V3(0, 900, 0))
   heroDo(S, t, "grin1", UP); hazDo(S, t, "open", UP)
-  return look(V3(14014.2, 4.6, -4.5), V3(13963, 470, -600)), 94, 0.0008
+  return look(V3(14014.6, 3.4, -2.5), V3(13966, 720, -600)), 104, 0.0008
 end})
 -- 50  Lil Haz: "I rolled the sky."
 D(50, 73.20, 74.54, {focus = function() return 5 end, focusR = 4, far = 0.3, update = function(t, k, S)
-  local st = H.w3(S, t)
+  local st = H.w3(S, t, {tagHaz = true})
   local z = hazDo(S, t, "smile", {neck = {rad(14), 0, 0}}); if z then M.talk(z, t, "LilHaz", 1.0) end
+  local gl = S.act("HeroGlow"); if gl and z then gl.CFrame = CF(headOf(z) + V3(1.6, 0.4, -4.2)); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 2.4 end end
   heroDo(S, t, "grin2", nil, H.HAZ + V3(0, 5, 0), 0.6)
   local zh = headOf(z)
   return look(zh + V3(1.5, -1.3, -4.9), zh + V3(0.1, 0.5, 0)), 34, 0.0008
@@ -90,25 +92,25 @@ D(52, 75.80, 76.71, {update = function(t, k, S)
 end})
 -- 53  the king's one of one flies backward over the bay
 D(53, 76.71, 78.25, {update = function(t, k, S)
-  local st = H.w3(S, t); town(S, t, "flinch", st.ghead)
+  local st = H.w3(S, t, {tagHaz = false}); town(S, t, "flinch", st.ghead)
   heroDo(S, t, "grin2", UP); hazDo(S, t, "open", UP)
-  if st.gtop then H.tag(S, "TagXG", st.gtop + V3(40 * k, 80 + 60 * k, 60 * k), 1 - 0.5 * k, 0) end
-  return look(V3(14017, 6, -3), V3(13952, lerp(300, 230, k), -330)), 84, 0.003
+  local gp = st.gcf and (st.gcf * V3(0, 300, 0)) or V3(13950, 300, -440)
+  return look(V3(14030, 40, 40), gp:Lerp(V3(13760, 200, -380), 0.3)), 84, 0.003
 end})
 -- 54  it lands flat, and it is a wave
 D(54, 78.25, 79.50, {update = function(t, k, S)
-  local st = H.w3(S, t)
+  local st = H.w3(S, t, {tagHaz = false})
   local imp = sm(T3.flat - 0.01, T3.flat + 0.05, t) * math.exp(-math.max(0, t - T3.flat - 0.05) * 4)
-  return look(V3(14100, 270, 70), V3(13958, 0, -200)), 68, 0.002 + 0.04 * imp
+  return look(V3(14090, 190, 60), V3(13600, 10, -300)), 68, 0.002 + 0.012 * imp
 end})
 -- 55  it is just the bay again
 D(55, 79.50, 81.07, {update = function(t, k, S)
-  local st = H.w3(S, t); town(S, t, "cheer"); heroDo(S, t, "grin2"); hazDo(S, t, "open", {rs = {rad(150), 0, rad(12)}, ls = {rad(150), 0, rad(-12)}})
-  return look(V3(14017, 2.6, -5), V3(13985, 30, -160)), 66, 0.0015
+  local st = H.w3(S, t, {tagHaz = true}); town(S, t, "cheer"); heroDo(S, t, "grin2", {rs = {rad(160), 0, rad(10)}, ls = {rad(160), 0, rad(-10)}}); hazDo(S, t, "open", {rs = {rad(150), 0, rad(12)}, ls = {rad(150), 0, rad(-12)}})
+  return look(V3(14013.4, 4.2, -8.5), V3(13992, 26, -160)), 72, 0.0015
 end})
 -- 56  over my shoulder, down at the king
 D(56, 81.07, 82.08, {focus = function() return 26 end, focusR = 20, far = 0.06, update = function(t, k, S)
-  local st = H.w3(S, t, {heroYaw = -40})
+  local st = H.w3(S, t, {heroYaw = -40, tagHaz = false})
   local kg = kingDo(S, t, "angry", {ls = {rad(20), 0, rad(-20)}, rs = {rad(20), 0, rad(20)}}, H.JETTY + V3(0, 6, 0), 0.7)
   heroDo(S, t, "grin1"); hazDo(S, t, "smile")
   local kh = headOf(kg)
@@ -118,18 +120,19 @@ D(56, 81.07, 82.08, {focus = function() return 26 end, focusR = 20, far = 0.06, 
 end})
 -- 57  "Sixty years of coins. He needed one."
 D(57, 82.08, 84.55, {focus = function() return 5 end, focusR = 5, far = 0.25, update = function(t, k, S)
-  local st = H.w3(S, t, {heroYaw = -30})
+  local st = H.w3(S, t, {heroYaw = -30, tagHaz = false})
   local h = heroDo(S, t, false); if h then heroTalk(S, h, t) end
   hazDo(S, t, "smile")
   local hh = headOf(h)
-  return look(hh + V3(2.2, -2.3, 4.6), hh + V3(0.3, 0.3, 0)), 38, 0.0008
+  local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(hh + V3(2.4, 1.2, -4.4)); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 2.2 end end
+  return look(hh + V3(2.7, -0.9, -4.9), hh + V3(0.1, 0.25, 0)), 38, 0.0008
 end})
 -- 58  the star giant opens its hand over the town
 D(58, 84.55, 86.32, {update = function(t, k, S)
-  local st = H.w3(S, t)
+  local st = H.w3(S, t, {tagHaz = false})
   local sp = st.spalm or V3(14030, 240, -170)
   if t >= T3.sopen and once(S, "pg") then local e = S.act("PalmGold"); if e then e.CFrame = CF(sp + V3(0, -30, 20)) end; S.rate("PalmGold", 60) end
-  return look(V3(14062, 8, -2), sp + V3(-10, 30, -40)), 74, 0.001
+  return look(V3(14022, 5, -4), sp + V3(-10, 30, -40)), 80, 0.001
 end})
 -- 59  coins fall slowly over the rooftops and the dock
 D(59, 86.32, 87.72, {update = function(t, k, S)
@@ -139,9 +142,10 @@ D(59, 86.32, 87.72, {update = function(t, k, S)
   return look(V3(14118, lerp(104, 96, e), 82), V3(14010, 22, -30)), 62, 0.0008
 end})
 -- 60  the kids each catch one
-D(60, 87.72, 89.42, {focus = function() return 12 end, focusR = 12, far = 0.1, update = function(t, k, S)
-  local st = H.w3(S, t); town(S, t, "catch")
-  return look(V3(14037, 3.4, -12.6), V3(14024, 5.2, -17.2)), 42, 0.0008
+D(60, 87.72, 89.42, {focus = function() return 14 end, focusR = 12, far = 0.1, update = function(t, k, S)
+  local st = H.w3(S, t, {tagHaz = false}); town(S, t, "catch")
+  heroDo(S, t, "grin2", UP); hazDo(S, t, "open", UP)
+  return look(V3(14021, 2.6, -30):Lerp(V3(14022, 2.8, -29), k), V3(14024, 4.6, -15)), 50, 0.0008
 end})
 -- 61  the king catches one, and looks up
 D(61, 89.42, 91.19, {focus = function() return 7 end, focusR = 6, far = 0.2, update = function(t, k, S)
@@ -156,7 +160,7 @@ D(61, 89.42, 91.19, {focus = function() return 7 end, focusR = 6, far = 0.2, upd
     c.Transparency = 0; c.CFrame = CF(hand.Position + V3(0, 0.6 + 14 * (1 - u), 0)) * CFrame.Angles(t * 6 * (1 - u), 0, rad(90))
   end
   local e = S.ease(k)
-  return look(kh + V3(3.4, -0.8, 6.6 - 1.2 * e), kh + V3(0, 0.2 + 0.5 * up, 0)), 38, 0.0008
+  return look(kh + V3(-4.4 + 0.8 * e, -0.7, 4.4 - 0.8 * e), kh + V3(0, 0.2 + 0.5 * up, 0)), 38, 0.0008
 end})
 -- 62  he throws it into the star giant
 D(62, 91.19, 93.00, {update = function(t, k, S)
@@ -190,16 +194,17 @@ D(66, 97.76, 98.94, {update = function(t, k, S)
   return look(V3(14012, 3, -12), STARLOOK), lerp(40, 26, S.ease(k)), 0.0012
 end})
 -- 67  me in the growing light, my Leviathan beside me showing its teeth
-D(67, 98.94, 100.20, {focus = function() return 6 end, focusR = 30, far = 0.04, update = function(t, k, S)
-  local st = H.w3(S, t, {heroYaw = 0})
+D(67, 98.94, 100.20, {focus = function() return 8 end, focusR = 30, far = 0.04, update = function(t, k, S)
+  local st = H.w3(S, t, {heroYaw = 0, tagHaz = false})
   local h = heroDo(S, t, "determined", UP, STARLOOK, 0.5); hazDo(S, t, "shock", UP)
   local hh = headOf(h)
-  return look(hh + V3(4.4, -2.6, 5.4), hh + V3(-1.4, 1.0, -3)), 60, 0.001
+  local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(hh + V3(2, 3, -6)); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 1.5 + 2 * k end end
+  return look(V3(14004.5, 2.4, -27.5), hh + V3(0.8, 0.2, 0)), 50, 0.001
 end})
 -- 68  the three of us under the growing star
 D(68, 100.20, 103.00, {update = function(t, k, S)
-  local st = H.w3(S, t, {heroYaw = 0}); town(S, t, "gasp", STARLOOK)
+  local st = H.w3(S, t, {heroYaw = 0, tagHaz = false}); town(S, t, "gasp", STARLOOK)
   heroDo(S, t, "determined", UP); hazDo(S, t, "shock", UP)
-  return look(V3(14013, 7.4, 2.5):Lerp(V3(14013, 7.8, 3.4), k), V3(14040, 330, -420)), 80, 0.0008
+  return look(V3(14012.6, 3.4, -5):Lerp(V3(14012.6, 3.6, -4), k), V3(14046, 360, -420)), 88, 0.0008
 end})
 return L

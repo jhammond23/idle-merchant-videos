@@ -620,7 +620,7 @@ local T3 = {stood = 6.9, tagx = 9.2, send = 12.9, foot = 15.7, chest = 17.8, cho
   fly = 76.0, flat = 78.85, bay = 79.5, sopen = 85.3, coins = 86.3, kcatch = 90.0, kthrow = 91.5, khit = 93.0, out = 94.9, one = 96.9, grow = 97.8}
 H.T3 = T3
 H.ROOT3 = V3(13950, -30, -440)
-H.SROOT = V3(13950, -30, -780)
+H.SROOT = V3(13950, -30, -680)
 H.KING3 = V3(14035, -8, -150)
 H.HAZ = V3(14013.4, -1, -18.6)
 H.LAMP = V3(13932, 64, -77)
@@ -631,8 +631,8 @@ local T2 = 92                           -- Part 2's end state for the turtle, th
 -- ===== light =====
 H.PRE.lev3_day = {ClockTime = 14.2, Brightness = 2.9, Exposure = 0.02, Ambient = C(92, 96, 108), Outdoor = C(150, 154, 164), AtmD = 0.13, AtmC = C(208, 226, 246), AtmDecay = C(150, 178, 212), Haze = 0.5, Glare = 0.2, Tint = C(255, 252, 246), Sat = 0.2, Con = 0.1, Bloom = 0.45, Diff = 1}
 H.PRE.lev3_shade = {ClockTime = 14.2, Brightness = 1.5, Exposure = -0.22, Ambient = C(70, 90, 112), Outdoor = C(104, 130, 152), AtmD = 0.13, AtmC = C(190, 216, 240), AtmDecay = C(130, 164, 204), Haze = 0.5, Glare = 0, Tint = C(226, 240, 255), Sat = 0.14, Con = 0.14, Bloom = 0.5, Diff = 1}
-H.PRE.lev3_dusk = {ClockTime = 18.55, Brightness = 1.2, Exposure = 0.3, Ambient = C(74, 82, 132), Outdoor = C(96, 104, 166), AtmD = 0.14, AtmC = C(70, 78, 150), AtmDecay = C(24, 26, 66), Haze = 0.5, Glare = 0, Tint = C(224, 230, 255), Sat = 0.16, Con = 0.14, Bloom = 1.0, Diff = 0.8}
-H.PRE.lev3_dark = {ClockTime = 19.3, Brightness = 0.3, Exposure = -0.1, Ambient = C(30, 34, 62), Outdoor = C(40, 46, 86), AtmD = 0.18, AtmC = C(20, 22, 50), AtmDecay = C(6, 6, 20), Haze = 0.5, Glare = 0, Tint = C(214, 222, 255), Sat = 0.1, Con = 0.2, Bloom = 1.1, Diff = 0.6}
+H.PRE.lev3_dusk = {ClockTime = 18.55, Brightness = 1.6, Exposure = 0.8, Ambient = C(108, 114, 172), Outdoor = C(132, 140, 208), AtmD = 0.14, AtmC = C(70, 78, 150), AtmDecay = C(24, 26, 66), Haze = 0.5, Glare = 0, Tint = C(224, 230, 255), Sat = 0.16, Con = 0.14, Bloom = 1.0, Diff = 0.8}
+H.PRE.lev3_dark = {ClockTime = 19.3, Brightness = 0.3, Exposure = 0.25, Ambient = C(52, 56, 96), Outdoor = C(64, 70, 120), AtmD = 0.18, AtmC = C(20, 22, 50), AtmDecay = C(6, 6, 20), Haze = 0.5, Glare = 0, Tint = C(214, 222, 255), Sat = 0.1, Con = 0.2, Bloom = 1.1, Diff = 0.6}
 H.PRE.lev3_star = {ClockTime = 19.3, Brightness = 0.3, Exposure = 0.5, Ambient = C(126, 120, 104), Outdoor = C(150, 144, 124), AtmD = 0.16, AtmC = C(60, 56, 70), AtmDecay = C(10, 10, 24), Haze = 0.5, Glare = 0, Tint = C(255, 246, 226), Sat = 0.12, Con = 0.18, Bloom = 1.3, Diff = 0.6}
 H.SKY.lev3_day = {0.42, 0.62, C(255, 255, 255), 0}
 H.SKY.lev3_shade = {0.5, 0.66, C(250, 252, 255), 0}
@@ -645,7 +645,7 @@ function H.lightAt(S, t)
   elseif t < T3.hole then H.light(S, "lev3_shade", "lev3_day", sm(T3.arm, T3.arm + 1.6, t))
   elseif t < T3.out then H.light(S, "lev3_day", "lev3_dusk", sm(T3.hole, T3.hole + 2.2, t))
   elseif t < T3.grow then H.light(S, "lev3_dusk", "lev3_dark", sm(T3.out, T3.out + 1.8, t))
-  else H.light(S, "lev3_dark", "lev3_star", sm(T3.grow, T3.grow + 3.6, t)) end
+  else H.light(S, "lev3_dark", "lev3_star", sm(T3.grow - 0.4, T3.grow + 1.8, t)) end
 end
 
 -- ===== the sea (the bay is drained from the first frame; it comes back when the giant falls flat) =====
@@ -772,8 +772,9 @@ function H.giant3(S, t, st, o)
   if t >= T3.flick2 then
     local u = clamp((t - T3.flick2) / (T3.flat - T3.flick2), 0, 1)
     local q = eout(u)
-    lean = -5 - 68 * q
-    pos = H.ROOT3 + V3(0, 150 * sin(u * math.pi) + 30 * q, 230 * q)
+    lean = -5 - 72 * q
+    yaw = 180 - 72 * sm(0, 0.5, u)
+    pos = H.ROOT3 + V3(0, 150 * sin(u * math.pi) + 30 * q, 0) + V3(-0.95, 0, 0.31) * (170 * q)
   end
   if o.gyaw then yaw = o.gyaw end
   if o.lean then lean = o.lean end
@@ -802,7 +803,7 @@ function H.giant3(S, t, st, o)
     local son = o.star; if son == nil then son = t >= T3.hole end
     if son then
       unpark(S, "SStand")
-      local drop = (t < T3.landed) and lerp(1750, 0, eout((t - T3.hole) / (T3.landed - T3.hole))) or 0
+      local drop = (t < T3.landed) and lerp(2200, 0, eout((t - T3.hole) / (T3.landed - T3.hole))) or 0
       local settle = (t >= T3.landed) and 14 * math.exp(-(t - T3.landed) * 3) * sin((t - T3.landed) * 6) or 0
       local cf = CF(H.SROOT + V3(0, drop - math.abs(settle), 0)) * CFrame.Angles(rad(0.4 * sin(t * 0.4) + (o.slean or 0)), 0, 0)
       s:PivotTo(cf)
@@ -811,9 +812,9 @@ function H.giant3(S, t, st, o)
       if S._sdark ~= math.floor(dark * 40) then
         S._sdark = math.floor(dark * 40)
         local sk = s:FindFirstChild("Skin", true); if sk then sk.Color = C(255, 255, 255):Lerp(C(10, 10, 18), dark) end
-        local h = s:FindFirstChild("Rim"); if h then h.OutlineTransparency = lerp(0.25, 0.9, dark) end
+        local h = s:FindFirstChild("Rim"); if h then h.OutlineTransparency = lerp(0.05, 0.9, dark); h.FillTransparency = lerp(0.66, 1, dark) end
       end
-      eyesOf(S, s, C(255, 252, 236), 34, (dark > 0.85) and 1 or 0)
+      eyesOf(S, s, C(255, 252, 236), 46, (dark > 0.85) and 1 or 0)
       if t >= T3.landed and not S._sland then S._sland = true; S.emit("StarDust", 60) end
       if dark > 0.05 and not S._sOff then S._sOff = true; for _, d in ipairs(s:GetDescendants()) do if d:IsA("ParticleEmitter") then d.Rate = 0 end end end
     else park(S, "SStand", -4000) end
@@ -1173,12 +1174,12 @@ function H.fx3(S, t, st, o)
   if nd then
     local u = (t >= T3.hole - 0.1 and t < T3.landed + 5.5) and eout((t - T3.hole + 0.1) / 1.3) * (1 - sm(T3.landed + 4.2, T3.landed + 5.4, t)) or 0
     if o.disc then u = o.disc end
-    if u > 0.01 then nd.Size = V3(8, 1950 * u, 1950 * u); nd.CFrame = CF(13950, 1640, -780) * CFrame.Angles(0, 0, rad(90)) else nd.CFrame = CF(13950, -3000, -780) * CFrame.Angles(0, 0, rad(90)) end
+    if u > 0.01 then nd.Size = V3(8, 2040 * u, 2040 * u); nd.CFrame = CF(13950, 2120, -680) * CFrame.Angles(0, 0, rad(90)) else nd.CFrame = CF(13950, -3000, -680) * CFrame.Angles(0, 0, rad(90)) end
   end
   local shf = S.act("Shaft")
   if shf then
     local u = sm(T3.hole + 0.1, T3.hole + 0.7, t) * (1 - sm(T3.landed + 0.6, T3.landed + 1.8, t))
-    if u > 0.01 then shf.Size = V3(1680, 560, 560); shf.CFrame = CF(13950, 800, -780) * CFrame.Angles(0, 0, rad(90)); shf.Transparency = 1 - 0.2 * u else shf.CFrame = CF(13950, -3000, -780) * CFrame.Angles(0, 0, rad(90)) end
+    if u > 0.01 then shf.Size = V3(2040, 760, 760); shf.CFrame = CF(13950, 1000, -680) * CFrame.Angles(0, 0, rad(90)); shf.Transparency = 1 - 0.2 * u else shf.CFrame = CF(13950, -3000, -680) * CFrame.Angles(0, 0, rad(90)) end
   end
   -- the stars
   local dome = S.act("Dome")
@@ -1240,13 +1241,13 @@ function H.fx3(S, t, st, o)
       for i, c in ipairs(S._rain) do
         local x, z, t0, v = c:GetAttribute("X"), c:GetAttribute("Z"), c:GetAttribute("T"), c:GetAttribute("V")
         local u = t - T3.coins - t0
-        local y = 190 - v * u * 3
+        local y = 120 - v * u * 3
         local land = (x > 13996 and x < 14052 and z > -24 and z < 30) and 4.4 or 0
         if u < 0 or y < land - 0.2 then cfs[#cfs + 1] = CF(i, -3000, 0) else cfs[#cfs + 1] = CF(x + 2 * sin(t * 1.3 + i), y, z + 2 * cos(t * 1.1 + i)) * CFrame.Angles(t * 5 + i, t * 3, rad(90)) end
         parts[#parts + 1] = c
       end
       workspace:BulkMoveTo(parts, cfs, Enum.BulkMoveMode.FireCFrameChanged)
-      if not S._cgOn then S._cgOn = true; S.rate("CoinGlitter", 40) end
+      if not S._cgOn then S._cgOn = true; S.rate("CoinGlitter", 90) end
       S._crOut = false
     elseif not S._crOut then
       S._crOut = true; for i, c in ipairs(S._rain) do c.CFrame = CF(i, -3000, 0) end
@@ -1286,7 +1287,7 @@ end
 -- name and rarity tags that most shots want
 function H.tags3(S, t, st, o)
   if st.hero then H.tag(S, "TagH", st.hero.Position + V3(0, 4.4, 0), (o.tagMe == true) and 1 or 0, 0) end
-  if st.haz then H.tag(S, "TagHaz", st.haz.Position + V3(0, 5.6, 0), (o.tagHaz == false) and 0 or sm(47.9, 48.1, t) * (1 + 0.3 * math.exp(-math.max(0, t - 48.1) * 8)), 0) end
+  if st.haz then H.tag(S, "TagHaz", st.haz.Position + V3(0, 5.6, 0), (o.tagHaz ~= true) and 0 or sm(47.9, 48.1, t) * (1 + 0.3 * math.exp(-math.max(0, t - 48.1) * 8)), 0) end
 end
 function H.reset3(S)
   H.reset(S)

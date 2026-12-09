@@ -499,7 +499,7 @@ for n = 1, 60 do S[n] = function() all(false) end end
 for n = 61, 65 do S[n] = function() all(true) end end
 -- ===================== Part 3: I BEAT THE WHOLE SEA WITH ONE COIN =====================
 local ROOT3 = V3(13950, -30, -440)             -- between the sea giant's feet (its surf base sits in the sand)
-local SROOT = V3(13950, -30, -780)             -- the star giant
+local SROOT = V3(13950, -30, -680)             -- the star giant
 local KING3 = V3(14035, -8, -150)              -- the king's spot in the east shallows
 local white3 = C(240, 250, 255)
 local BOX = Enum.ParticleEmitterShape.Box
@@ -559,15 +559,19 @@ function G.giants3()
       m:PivotTo(CF(ROOT3 + V3(0, -3000, 0))); m.Parent = stage(); task.wait()
     end
   end
-  local s = take("SStand", "SStand")
+  local s, ssk = take("SStand", "SStand")
   if s then
+    local K = 1.33
+    s:ScaleTo(K)
+    for _, a in ipairs({"Top", "Head", "EyeA", "EyeB", "Heart", "HandA", "HandB", "ShA"}) do local v = s:GetAttribute(a); if v then s:SetAttribute(a, v * K) end end
+    if ssk then ssk:SetAttribute("Rel", s:GetPivot():ToObjectSpace(ssk.CFrame)); ssk:SetAttribute("Size0", ssk.Size) end
     local piv = s:GetPivot()
-    eyes(s, C(255, 252, 236), 34)
-    local bd = G.part("Body", V3(380, 1300, 300), CF(piv * V3(0, 700, 20)), white3, M.SmoothPlastic, nil, s); bd.Transparency = 1
+    eyes(s, C(255, 252, 236), 46)
+    local bd = G.part("Body", V3(500, 1700, 400), CF(piv * V3(0, 930, 26)), white3, M.SmoothPlastic, nil, s); bd.Transparency = 1
     aura(bd, "BodyStars", {col = C(255, 246, 220), s0 = 9, s1 = 0.6, a0 = 0, l0 = 1.2, l1 = 2.6, v0 = 1, v1 = 6, spread = 180, le = 1, li = 0, tex = SPARK, shape = BOX}, 60)
     local ft = G.part("Mist", V3(520, 8, 520), CF(piv.Position + V3(0, 16, 0)), white3, M.SmoothPlastic, nil, s); ft.Transparency = 1
     aura(ft, "FootMist", {col = C(196, 190, 255), s0 = 40, s1 = 90, a0 = 0.55, l0 = 2.4, l1 = 4, v0 = 3, v1 = 12, spread = 80, shape = BOX}, 16)
-    local h = s:FindFirstChild("Rim"); if h then h.Adornee = s end
+    local h = s:FindFirstChild("Rim"); if h then h.Adornee = s; h.OutlineColor = C(206, 214, 255); h.OutlineTransparency = 0.05; h.FillColor = C(150, 132, 255); h.FillTransparency = 0.66 end
     s:PivotTo(CF(SROOT + V3(0, -4000, 0))); s.Parent = stage(); task.wait()
   end
   -- the stretched arms that join a hand to its giant
@@ -641,8 +645,8 @@ function G.sky3()
     for i = 1, 36 do local p = G.part("S", V3(60, 8, 14), CF(0, -3000, 0), C(255, 244, 206), M.Neon, nil, m); p.Transparency = 1; p.CastShadow = false end
     m.Parent = stage()
   end
-  local nd = G.part("NightDisc", V3(8, 10, 10), CF(13950, -3000, -780) * CFrame.Angles(0, 0, rad(90)), C(8, 8, 34), M.SmoothPlastic, Enum.PartType.Cylinder); nd.CastShadow = false
-  local sh = G.part("Shaft", V3(1600, 10, 10), CF(13950, -3000, -780) * CFrame.Angles(0, 0, rad(90)), C(206, 196, 255), M.Neon, Enum.PartType.Cylinder); sh.Transparency = 1; sh.CastShadow = false
+  local nd = G.part("NightDisc", V3(8, 10, 10), CF(13950, -3000, -680) * CFrame.Angles(0, 0, rad(90)), C(8, 8, 34), M.SmoothPlastic, Enum.PartType.Cylinder); nd.CastShadow = false
+  local sh = G.part("Shaft", V3(1600, 10, 10), CF(13950, -3000, -680) * CFrame.Angles(0, 0, rad(90)), C(206, 196, 255), M.Neon, Enum.PartType.Cylinder); sh.Transparency = 1; sh.CastShadow = false
   local dome = Instance.new("Model"); dome.Name = "Dome"
   local rng = Random.new(31)
   for i = 1, 230 do
@@ -666,14 +670,14 @@ function G.coins3()
   local cr = Instance.new("Model"); cr.Name = "CoinRain"
   local rng = Random.new(12)
   for i = 1, 90 do
-    local c = Instance.new("Part"); c.Name = "R" .. i; c.Shape = Enum.PartType.Cylinder; c.Size = V3(0.22, 1.5, 1.5); c.Anchored = true; c.CanCollide = false; c.CanQuery = false; c.CanTouch = false; c.CastShadow = false
-    c.Material = M.Foil; c.Color = C(255, 208, 70); c.Reflectance = 0.2; c.CFrame = CF(i, -3000, 0)
-    c:SetAttribute("X", rng:NextNumber(13990, 14110)); c:SetAttribute("Z", rng:NextNumber(-60, 70)); c:SetAttribute("T", rng:NextNumber(0, 3.2)); c:SetAttribute("V", rng:NextNumber(20, 30))
+    local c = Instance.new("Part"); c.Name = "R" .. i; c.Shape = Enum.PartType.Cylinder; c.Size = V3(0.3, 2.4, 2.4); c.Anchored = true; c.CanCollide = false; c.CanQuery = false; c.CanTouch = false; c.CastShadow = false
+    c.Material = M.Neon; c.Color = C(255, 200, 60); c.CFrame = CF(i, -3000, 0)
+    c:SetAttribute("X", rng:NextNumber(13990, 14110)); c:SetAttribute("Z", rng:NextNumber(-60, 70)); c:SetAttribute("T", rng:NextNumber(0, 2.6)); c:SetAttribute("V", rng:NextNumber(13, 20))
     local pl = Instance.new("PointLight"); pl.Color = C(255, 214, 120); pl.Range = 8; pl.Brightness = 1.2; pl.Shadows = false; pl.Parent = c
     c.Parent = cr
   end
   cr.Parent = stage()
-  G.emitter("CoinGlitter", CF(14030, 60, -5), {rate = 0, col = C(255, 236, 160), s0 = 1.6, s1 = 0.2, a0 = 0, l0 = 0.6, l1 = 1.4, v0 = 0, v1 = 2, spread = 180, le = 1, li = 0, tex = SPARK, shape = BOX}).Size = V3(120, 90, 130)
+  G.emitter("CoinGlitter", CF(14030, 60, -5), {rate = 0, col = C(255, 236, 160), s0 = 3.4, s1 = 0.3, a0 = 0, l0 = 0.6, l1 = 1.4, v0 = 0, v1 = 2, spread = 180, le = 1, li = 0, tex = SPARK, shape = BOX}).Size = V3(120, 90, 130)
   G.emitter("PalmGold", CF(0, -900, 0), {rate = 0, col = C(255, 226, 130), s0 = 4, s1 = 0.4, a0 = 0, l0 = 0.6, l1 = 1.4, v0 = 2, v1 = 10, spread = 180, le = 1, li = 0, tex = SPARK})
   for i = 1, 3 do G.ring("PalmRing" .. i) end
   local c2 = G.coin("KCoin"); c2.Size = V3(0.3, 2.0, 2.0)
@@ -709,7 +713,7 @@ function G.props3()
   G.emitter("LandDust", CF(0, -900, 0), {rate = 0, col = C(226, 208, 164), s0 = 10, s1 = 34, a0 = 0.35, l0 = 1.0, l1 = 2.2, v0 = 20, v1 = 60, spread = 85, acc = V3(0, -20, 0)})
   G.emitter("LampSpark", CF(13932, 64, -77), {rate = 0, col = C(255, 240, 170), s0 = 3, s1 = 0.3, a0 = 0, l0 = 0.5, l1 = 1.0, v0 = 6, v1 = 20, spread = 180, le = 1, li = 0, tex = SPARK})
   G.emitter("ReturnFoam", CF(13930, -900, -300), {rate = 0, col = white3, s0 = 16, s1 = 40, a0 = 0.3, l0 = 1.4, l1 = 2.6, v0 = 8, v1 = 22, spread = 40, shape = BOX}).Size = V3(520, 4, 40)
-  G.emitter("FlatSplash", CF(13950, -10, -200), {rate = 0, col = white3, s0 = 30, s1 = 100, a0 = 0.25, l0 = 1.4, l1 = 3, v0 = 60, v1 = 180, spread = 80, acc = V3(0, -70, 0), shape = BOX}).Size = V3(360, 4, 300)
+  G.emitter("FlatSplash", CF(13540, -10, -300), {rate = 0, col = white3, s0 = 30, s1 = 100, a0 = 0.25, l0 = 1.4, l1 = 3, v0 = 60, v1 = 180, spread = 80, acc = V3(0, -70, 0), shape = BOX}).Size = V3(520, 4, 300)
   G.emitter("KingDrip", CF(0, -900, 0), {rate = 0, col = C(200, 236, 250), s0 = 0.5, s1 = 0.9, a0 = 0.2, l0 = 0.5, l1 = 0.9, v0 = 1, v1 = 3, spread = 40, dir = Enum.NormalId.Bottom, acc = V3(0, -30, 0)})
   G.emitter("HazAura", CF(0, -900, 0), {rate = 0, col = C(255, 244, 206), s0 = 0.8, s1 = 0.1, a0 = 0, l0 = 0.7, l1 = 1.3, v0 = 2, v1 = 5, spread = 30, le = 1, li = 0, tex = SPARK, acc = V3(0, 3, 0)})
   for i = 1, 2 do local r = G.part("FlickRing" .. i, V3(1, 20, 20), CF(0, -900, 0), white3, M.Neon, Enum.PartType.Cylinder); r.Transparency = 1; r.CastShadow = false end
