@@ -59,19 +59,20 @@ local function titanWalk(S, w, t, z0, z1, ta, tb, x)
   return z
 end
 -- trees near the titan lean away from its body; trees under it are pressed flat
-local function treesAround(w, extra)
+local function treesAround(w, extra, camPos)
   if not w then return end
   local piv = w:GetPivot()
   local c = piv.Position
   local fwd = piv.LookVector
   H.bendForest(function(tr)
+    if camPos and (Vector3.new(tr.pos.X, 0, tr.pos.Z) - Vector3.new(camPos.X, 0, camPos.Z)).Magnitude < 16 then return 0, fwd end
     local d = tr.pos - c
     local along = d:Dot(fwd)
     local side = d:Dot(piv.RightVector)
-    if math.abs(along) > 120 or math.abs(side) > 70 then return extra and extra(tr) end
-    local inside = math.abs(side) < 34 and along < 105 and along > -110
-    local away = V3(side, 0, 0).Magnitude > 0.1 and (piv.RightVector * (side > 0 and 1 or -1)) or fwd
-    local a = inside and rad(78) or rad(48) * (1 - clamp((math.abs(side) - 34) / 36, 0, 1))
+    if math.abs(along) > 112 or math.abs(side) > 46 then return extra and extra(tr) end
+    local inside = math.abs(side) < 30 and along < 100 and along > -105
+    local away = (piv.RightVector * (side > 0 and 1 or -1))
+    local a = inside and rad(72) or rad(26) * (1 - clamp((math.abs(side) - 30) / 16, 0, 1))
     return a, away
   end, Vector3.new(X0, 1200, 900))
 end
@@ -254,7 +255,7 @@ update = function(t, k, S)
   local a = sm(14.85, 15.15, t)
   if hero then howl(hero, a); S.face(hero, a > 0.4 and "open" or "neutral") end
   local e = S.ease(k)
-  return look(V3(26001.9, 47.7, 23.6):Lerp(V3(26001.6, 47.9, 22.9), e), V3(26000.5, 50.4, 19.0)), 44, 0.002
+  return look(V3(26004.6, 49.4, 21.4):Lerp(V3(26004.0, 49.5, 21.0), e), V3(26000.4, 50.2, 18.6)), 46, 0.002
 end, focus = function() return 4 end, focusR = 2, far = 0.5}
 
 -- ===================== 9  16.35-18.00  "...blew our hats off." frontal wide on the crowd, the hats fly =====================
@@ -273,7 +274,7 @@ update = function(t, k, S)
   pupsAll(S, t)
   local d = S.act("Dire"); if d then M.quadIdle(S, d, t, {neck = -10}) end
   local shake = 0.004 + 0.05 * f * (1 - sm(hit + 0.15, hit + 0.8, t))
-  return look(V3(26001, 50.5, 37.5), V3(26002, 48.5, 12)), 48, shake
+  return look(V3(26001, 52.2, 33.5), V3(26001.5, 48.6, 13)), 50, shake
 end, focus = function() return 22 end, focusR = 10, far = 0.25}
 
 -- ===================== 10  18.00-20.85  "Then the whole Dark Forest bent over like grass." the wave =====================
@@ -286,9 +287,9 @@ update = function(t, k, S)
     local behind = tr.pos.Z - zf
     if behind < -10 then return 0, V3(0, 0, -1) end
     local x = clamp((behind + 10) / 60, 0, 1)
-    local a = rad(62) * x * (1 - 0.45 * clamp((behind - 80) / 300, 0, 1))
+    local a = rad(55) * x * (1 - 0.45 * clamp((behind - 80) / 300, 0, 1))
     a = a + rad(4) * sin(t * 6 + tr.pos.X * 0.05)
-    return a, V3(0, 0, -1)
+    return a, V3(0, 0, 1)
   end, Vector3.new(X0, 1000, 1000))
   for i, m in ipairs(humans(S)) do M.over(m, {waist = {rad(-6), 0, 0}, ls = {rad(40), 0, 0}, rs = {rad(40), 0, 0}}); S.face(m, "shock") end
   local e = S.ease(k)
@@ -300,16 +301,16 @@ L[11] = {t0 = 20.85, t1 = 23.40, light = "golden", need = {"Titan"}, settle = 4,
 init = function(S) H.light(S, "wolf_gold"); H.restForest() end,
 update = function(t, k, S)
   local w = titan(S)
-  local z = titanWalk(S, w, t, 372, 300, 20.85, 23.4, X0 + 10)
-  treesAround(w)
+  local z = titanWalk(S, w, t, 380, 296, 20.85, 23.4, X0 + 10)
+  local cam = V3(X0 - 46, 5.5, 292)
+  treesAround(w, nil, cam)
   H.titanPose(S, w, {neck = 6, tail = 10})
   local foot = w and w:FindFirstChild("FrontLFoot", true)
   local fp = foot and foot.Position or V3(X0, 0, 330)
   local slam = 0
   for _, ts in ipairs({21.55, 22.75}) do slam = math.max(slam, sm(ts - 0.03, ts + 0.02, t) * (1 - sm(ts + 0.05, ts + 0.5, t))) end
   if t > 21.55 and once(S, "step11") then S.emit("Step", 40) end
-  local cam = V3(X0 - 26, 2.6, 318)
-  return look(cam, V3(X0 - 4, 44, 300):Lerp(fp + V3(0, 8, 0), 0.35)), 72, 0.003 + 0.06 * slam
+  return look(cam, V3(X0, 40, 318):Lerp(fp + V3(0, 10, 0), 0.4)), 70, 0.003 + 0.06 * slam
 end, focus = function() return 30 end, focusR = 25, far = 0.2}
 
 -- ===================== 12  23.40-24.80  "A Titan Wolf." pull-back reveal from the eye to the head over the trees =====================
@@ -331,13 +332,13 @@ init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); pupsAll(S, t)
   local w = titan(S)
-  if w then w:PivotTo(CF(X0, 0, 230 - 10 * k)); M.quadIdle(S, w, t, {neck = 8}) end
+  if w then w:PivotTo(CF(X0, 0, 176 - 8 * k)); M.quadIdle(S, w, t, {neck = 8}) end
   treesAround(w)
   local hp = H.headPos(w)
   for i, m in ipairs(humans(S)) do M.lookAt(m, hp, 1); local g = sm(24.95 + (i % 4) * 0.05, 25.2, t); M.over(m, {waist = {rad(8) * g, 0, 0}, ls = {rad(30) * g, 0, rad(-25) * g}, rs = {rad(30) * g, 0, rad(25) * g}}); S.face(m, g > 0.3 and "shock" or "open") end
   H.tag(S, "TTag", hp + V3(0, 44, 0), sm(24.95, 25.2, t), 1 - sm(25.2, 25.6, t))
   local z = sm(24.95, 25.15, t)
-  return look(V3(26004.2, 50.6, -1.5), hp + V3(0, 22, 0)), lerp(62, 44, z), 0.003 + 0.02 * z * (1 - sm(25.15, 25.5, t))
+  return look(V3(26003.2, 53.6, 5.5), hp + V3(0, 16, 0)), lerp(64, 50, z), 0.003 + 0.02 * z * (1 - sm(25.15, 25.5, t))
 end, focus = function() return 220 end, focusR = 120, far = 0.1}
 
 -- ===================== 14  26.25-29.00  "It walked right up to the cliff, in front of the whole town," high behind the wolf =====================
@@ -355,8 +356,8 @@ update = function(t, k, S)
     M.lookAt(m, H.headPos(w), 1); S.face(m, "shock")
   end
   local e = S.ease(k)
-  local cam = V3(X0 + 64, 176, (z or 200) + 150):Lerp(V3(X0 + 52, 160, 250), e * 0.4)
-  return look(cam, V3(X0, 40, 0)), 50, 0.003
+  local cam = V3(X0 + 120, 150, (z or 200) + 70):Lerp(V3(X0 + 110, 140, 190), e * 0.5)
+  return look(cam, V3(X0 - 6, 46, 30)), 52, 0.003
 end, focus = function() return 200 end, focusR = 150, far = 0.05}
 
 -- ===================== 15  29.00-30.30  "and laid its head down." side view at the lip as the chin lands =====================

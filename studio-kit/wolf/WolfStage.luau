@@ -97,6 +97,23 @@ function G.ground(m, x, z, yaw, y)
 end
 function G.titan(cf, name)
   local w = G.creature("TitanWolf", CF(0, -600, 0), name or "Titan")
+  -- a fiercer look: narrower almond eyes and brow ridges (still kid-friendly)
+  for _, d in ipairs(w:GetDescendants()) do
+    if d:IsA("BasePart") then
+      local n = d.Name
+      if n == "EyeL" or n == "EyeR" or n == "Eye catchlight" or n == "Dark eye socket" or n == "Warm sclera" or n == "Dark pupil" or n == "Secondary glint" then
+        d.Size = V3(d.Size.X, d.Size.Y * 0.58, d.Size.Z)
+      end
+    end
+  end
+  for _, sd in ipairs({"EyeL", "EyeR"}) do
+    local e = w:FindFirstChild(sd, true)
+    if e then
+      local brow = G.part("Brow", V3(e.Size.X * 1.5, e.Size.Y * 0.5, e.Size.Z * 1.2), e.CFrame * CF(0, e.Size.Y * 0.75, -e.Size.Z * 0.3) * CFrame.Angles(0, 0, rad(sd == "EyeL" and -14 or 14)), C(14, 14, 18), M.Fabric, nil, w)
+      brow.Anchored = false; brow.Massless = true
+      local wc = Instance.new("WeldConstraint"); wc.Part0 = e.Parent:IsA("BasePart") and e.Parent or w:FindFirstChild("Head"); wc.Part1 = brow; wc.Parent = brow
+    end
+  end
   w:ScaleTo(H.TS)
   w:PivotTo(cf)
   w:SetAttribute("Base", cf)
