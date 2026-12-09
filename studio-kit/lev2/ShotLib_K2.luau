@@ -12,6 +12,8 @@ local function prepAll(S) M.preload(humans(S), {"idle", "walk", "run", "point", 
 local function once(S, key) if S["_" .. key] then return false end S["_" .. key] = true; return true end
 local function headOf(m) local h = m and m:FindFirstChild("Head"); return (h and h.Position) or (m and (m:GetPivot().Position + V3(0, 2, 0))) or V3() end
 local CASTLE = V3(13886, 50, -186)
+local KIDCAM = V3(14017.2, 1.8, -16.6)      -- low between two kids on the jetty, looking out at the castle
+local function fishScale(S, name, sc) local f = S.act(name); if f and f:IsA("Model") then f:ScaleTo(sc) end end
 -- the town (kids, the prince, the quay crowd): idle, look somewhere, one mood
 local function town(S, t, mode, target)
   for i, m in ipairs(humans(S)) do
@@ -47,7 +49,7 @@ local function D(n, t0, t1, def)
   def.t0 = t0; def.t1 = t1; def.light = "golden"; def.need = def.need or {"BigTurtle", "Leviathan", "CastleRoot", "GoldFish", "Shadow"}; def.settle = def.settle or 3
   if not def.focus then def.focus = WIDE.focus; def.focusR = WIDE.focusR; def.far = WIDE.far end
   local init = def.init
-  def.init = function(S) H.light(S, def.sky or "lev_day"); prepAll(S); if init then init(S) end end
+  def.init = function(S) H.light(S, def.sky or "lev_day"); H.reset(S); prepAll(S); if init then init(S) end end
   L[n] = def
 end
 local function near(d, r, far) return function() return d end, r or 8, far or 0.12 end
@@ -61,56 +63,57 @@ D(23, 31.27, 33.57, {update = function(t, k, S)
   if t > 32.62 and once(S, "ft") then local e = S.act("FlopSplash"); if e then e.CFrame = CF(13926, -6.5, -176); e.Size = V3(16, 1, 16) end; S.emit("FlopSplash", 18) end
   local e = S.ease(k)
   local imp = sm(32.62, 32.68, t) * (1 - sm(32.75, 33.2, t))
-  return look(V3(13946, -5.6, -160):Lerp(V3(13943, -5.4, -163), e), V3(13925, lerp(6, 1, e), -177)), 64, 0.003 + 0.02 * imp
+  return look(V3(13910, -5.4, -160):Lerp(V3(13912, -5.2, -162), e), V3(13925, lerp(4, 0, e), -178)), 64, 0.003 + 0.02 * imp
 end})
 -- 24  That was the whole fight: it sighs
-D(24, 33.57, 34.65, {focus = function() return 30 end, focusR = 18, far = 0.1, update = function(t, k, S)
+D(24, 33.57, 34.65, {update = function(t, k, S)
   local st = H.world(S, t)
   local hd = st.levHead or CF(13992, -4, -96)
   local b = S.act("Bubbles"); if b then b.CFrame = CF(hd.Position + hd.LookVector * 30 + V3(0, -2.5, 0)) end
   if t > 33.75 and once(S, "bb") then S.rate("Bubbles", 26) end
   if t > 34.3 and once(S, "bb2") then S.rate("Bubbles", 0) end
   local e = S.ease(k)
-  return look(hd.Position + hd.LookVector * lerp(52, 47, e) + hd.RightVector * 6 + V3(0, 3.5, 0), hd.Position + hd.LookVector * 12 + V3(0, 1.2, 0)), 38, 0.002
+  return look(hd.Position + hd.LookVector * lerp(74, 68, e) + hd.RightVector * 22 + V3(0, 5, 0), hd.Position + hd.LookVector * 14 + V3(0, 1, 0)), 40, 0.002
 end})
 -- 25  The king said, "My collection is finished."
 D(25, 34.65, 37.42, {update = function(t, k, S)
   local st = H.world(S, t)
   local kg = kingIdle(S, t)
-  if kg then local a = sm(35.4, 35.9, t); M.over(kg, {ls = {rad(30) * a, 0, rad(-78) * a}, rs = {rad(30) * a, 0, rad(78) * a}, waist = {rad(-6) * a, 0, 0}}); S.face(kg, "smug"); M.talk(kg, t, "King", 1.15) end
+  if kg then local a = sm(35.4, 35.9, t); M.over(kg, {ls = {rad(30) * a, 0, rad(-78) * a}, rs = {rad(30) * a, 0, rad(78) * a}, waist = {rad(6) * a, 0, 0}}); S.face(kg, "smug"); M.talk(kg, t, "King", 1.15) end
   local h = S.act("Hero"); if h then bored(h, t); S.hface(h, "overlooked"); M.lookAt(h, headOf(kg), 0.5) end
   for i = 1, 5 do local p = S.act("Pet" .. i); if p then S.creatureWalk(p, t, 0.1, 3) end end
   local e = S.ease(k)
-  return look(st.CC * V3(lerp(6, 4, e), lerp(7, 9, e), lerp(-50, -46, e)), st.CC * V3(0, 20, -23)), 56, 0.002
+  return look(st.CC * V3(lerp(6, 4, e), lerp(6, 8, e), lerp(-56, -52, e)), st.CC * V3(0, 20, -26)), 52, 0.002
 end})
--- 26  So I asked him: the two of us
+-- 26  So I asked him: from behind me in the cage, the king leaning over his rail far above
+local function kingLean(S, t, h) local kg = S.act("King"); if kg then M.idle(kg, t, 0.5); M.over(kg, {waist = {rad(-34), 0, 0}, neck = {rad(-24), 0, 0}, ls = {rad(34), 0, rad(-10)}, rs = {rad(34), 0, rad(10)}}) end return kg end
 D(26, 37.42, 38.26, {update = function(t, k, S)
   local st = H.world(S, t)
-  local kg = kingIdle(S, t, "smug")
-  local h = S.act("Hero"); if h then M.idle(h, t, 0.3); S.hface(h, "determined"); M.lookAt(h, headOf(kg), 0.8); M.over(h, {ls = {rad(70), 0, rad(-6)}, rs = {rad(70), 0, rad(6)}}) end
-  if kg then M.lookAt(kg, headOf(h), 0.8) end
+  local kg = kingLean(S, t); if kg then S.face(kg, "smug") end
+  local h = S.act("Hero"); if h then M.idle(h, t, 0.3); S.hface(h, "determined"); M.over(h, {neck = {rad(34), 0, 0}, ls = {rad(70), 0, rad(-6)}, rs = {rad(70), 0, rad(6)}}) end
+  local c = st.cage3 or st.CC
   local e = S.ease(k)
-  return look(st.CC * V3(lerp(11, 10, e), 6.5, -35), st.CC * V3(0, 18, -23.5)), 54, 0.002
+  return look(c * V3(lerp(2.2, 1.9, e), 2.6, 2.7), headOf(kg) + V3(0, -1.5, 0)), 64, 0.002
 end})
 -- 27  "What did you roll?"
-D(27, 38.26, 39.26, {focus = function() return 6 end, focusR = 4, far = 0.25, update = function(t, k, S)
+D(27, 38.26, 39.26, {focus = function() return 3.6 end, focusR = 4, far = 0.25, update = function(t, k, S)
   local st = H.world(S, t)
-  local kg = S.act("King")
+  local kg = kingLean(S, t)
   local h = S.act("Hero"); local hp = headOf(h)
   if h then M.idle(h, t, 0.3); S.hface(h, "grin0"); M.over(h, {ls = {rad(72), 0, rad(-6)}, rs = {rad(72), 0, rad(6)}, neck = {rad(12), 0, rad(6)}}); M.talk(h, t, "Hero", 1.15) end
   local c = st.cage3 or st.CC
   local e = S.ease(k)
-  return look(c * V3(-1.3, lerp(4.2, 4.5, e), lerp(-6.4, -5.6, e)), hp + V3(0, 0.05, 0)), 30, 0.0015
+  return look(c * V3(-0.6, lerp(4.5, 4.6, e), lerp(-2.7, -2.5, e)), hp + V3(0, 0.05, 0)), 38, 0.0015
 end})
 -- 28  The king's smile fell off
 D(28, 39.26, 40.84, {focus = function() return 12 end, focusR = 6, far = 0.2, update = function(t, k, S)
   local st = H.world(S, t)
   local kg = kingIdle(S, t)
   local drop = sm(39.72, 39.8, t)
-  if kg then S.face(kg, drop > 0.5 and "shock" or "smug"); M.over(kg, {neck = {rad(-8) * drop, 0, 0}, waist = {rad(-5) * drop, 0, 0}, ls = {rad(20) * (1 - drop), 0, rad(-40) * (1 - drop)}, rs = {rad(20) * (1 - drop), 0, rad(40) * (1 - drop)}}) end
+  if kg then S.face(kg, drop > 0.5 and "neutral" or "smug"); M.over(kg, {neck = {rad(-10) * drop, 0, 0}, waist = {rad(-12) + rad(-5) * drop, 0, 0}, ls = {rad(20) * (1 - drop), 0, rad(-40) * (1 - drop)}, rs = {rad(20) * (1 - drop), 0, rad(40) * (1 - drop)}}) end
   local hp = headOf(kg)
   local z = eout((t - 39.74) / 0.22)
-  return look(st.CC * V3(2.2, 30.5, -36), hp + V3(0, 0.1, 0)), lerp(48, 24, z), 0.002 + 0.008 * sm(39.74, 39.8, t) * (1 - sm(39.9, 40.3, t))
+  return look(st.CC * V3(2.2, 30.5, -37.5), hp + V3(0, 0.1, 0)), lerp(48, 24, z), 0.002 + 0.008 * sm(39.74, 39.8, t) * (1 - sm(39.9, 40.3, t))
 end})
 -- 29  Nobody has ever seen the king's roll: the town, whispering
 D(29, 40.84, 42.84, {focus = function() return 14 end, focusR = 14, far = 0.08, update = function(t, k, S)
@@ -175,12 +178,12 @@ D(36, 52.55, 54.28, {focus = function(t) return (t > 53.45) and 8 or 24 end, foc
 end})
 -- 37  A coin every morning, for sixty years: coin out, goldfish back, the sun wheeling over
 local TOSS = {54.36, 55.12, 55.74, 56.22}
-D(37, 54.28, 56.80, {update = function(t, k, S)
+D(37, 54.28, 56.80, {init = function(S) fishScale(S, "Fish1", 0.7); fishScale(S, "Fish3", 0.7) end, update = function(t, k, S)
   S._rays = 0
   local st = H.world(S, t)
   Lg.ClockTime = 7.5 + ((t - 54.28) * 11.5) % 11
   local kg = kingIdle(S, t)
-  local hand = st.CC * V3(0.9, 27.4, -24.2)
+  local hand = st.CC * V3(0.9, 27.4, -25.5)
   local arm, got = 0, 0
   for i, ta in ipairs(TOSS) do
     local d = (i >= 3) and 0.32 or 0.45
@@ -201,7 +204,7 @@ D(37, 54.28, 56.80, {update = function(t, k, S)
     end
   end
   if kg then M.over(kg, {rs = {rad(60 + 80 * arm), 0, rad(10)}, neck = {rad(got * -10), 0, 0}}); S.face(kg, got > 0 and "angry" or "neutral") end
-  return look(st.CC * V3(9.5, 27.6, -38), st.CC * V3(0, 26.6, -23)), 50, 0.0015
+  return look(st.CC * V3(9.5, 27.6, -39), st.CC * V3(0, 26.6, -24.4)), 50, 0.0015
 end})
 -- 38  Twenty-two thousand goldfish: the whole town sees the tank (the counter is added in finishing)
 D(38, 56.80, 58.69, {init = function(S) S._ftScale = 6.5; S._ftWave = 56.9 end, update = function(t, k, S)
@@ -212,7 +215,7 @@ D(38, 56.80, 58.69, {init = function(S) S._ftScale = 6.5; S._ftWave = 56.9 end, 
   return look(V3(14035, 4.6, -13):Lerp(V3(14034.4, 4.7, -13.6), e), towerMid(st, lerp(20, 26, e)) + V3(-10, 0, 0)), lerp(40, 36, e), 0.002
 end})
 -- 39  The most common roll in the sea: Bea looks at her goldfish, then at the tower
-D(39, 58.69, 60.37, {focus = function() return 4.5 end, focusR = 5, far = 0.2, update = function(t, k, S)
+D(39, 58.69, 60.37, {init = function(S) fishScale(S, "Fish1", 0.6) end, focus = function() return 4.5 end, focusR = 5, far = 0.2, update = function(t, k, S)
   local st = H.world(S, t); town(S, t, "shock", CASTLE)
   hide(S, {"Fish2", "Fish3"}); H.hideTags(S, {"Tag2", "Tag3"})
   local b = S.act("TownKidBea"); local hp = headOf(b)
@@ -240,7 +243,7 @@ D(41, 62.22, 63.49, {focus = function() return 10 end, focusR = 8, far = 0.12, u
   if h then M.idle(h, t, 0.3); S.hface(h, "determined"); M.over(h, {rs = {rad(128), 0, rad(8)}, neck = {rad(14), 0, 0}}) end
   for i = 1, 5 do local p = S.act("Pet" .. i); if p then S.creatureWalk(p, t, 0.12, 4) end end
   local e = S.ease(k)
-  return look(st.CC * V3(lerp(3.5, 2.5, e), 4.2, lerp(-35, -33.5, e)), hp + V3(0, 1.5, 0)), 52, 0.002
+  return look(st.CC * V3(lerp(3.5, 2.5, e), 4.2, K.CAGEZ - lerp(10, 8.5, e)), hp + V3(0, 1.5, 0)), 52, 0.002
 end})
 -- 42  The king has never once been lucky
 D(42, 63.49, 65.37, {update = function(t, k, S)
@@ -262,7 +265,7 @@ D(44, 66.97, 69.02, {update = function(t, k, S)
   local st = H.world(S, t)
   local kg = kingIdle(S, t, "shock")
   local eye = H.turtleEye(st)
-  if kg then M.lookAt(kg, eye, 0.8 * sm(67.6, 68.2, t)); M.over(kg, {waist = {rad(-10) * sm(67.8, 68.4, t), 0, 0}}) end
+  if kg then M.lookAt(kg, eye, 0.8 * sm(67.6, 68.2, t)); M.over(kg, {waist = {rad(10) * sm(67.8, 68.4, t), 0, 0}}) end
   local e = S.ease(k)
   return look(st.CC * V3(lerp(3.4, 2.6, e), 25.3, lerp(-15.5, -17, e)), st.CC * V3(0, lerp(27, 31, e), -40)), 66, 0.003 + 0.008 * sm(67.2, 68.2, t) * (1 - sm(68.3, 68.9, t))
 end})
@@ -270,7 +273,7 @@ end})
 D(45, 69.02, 70.93, {focus = function() return 16 end, focusR = 14, far = 0.08, update = function(t, k, S)
   local st = H.world(S, t)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
-  if kg then M.lookAt(kg, eye, 0.9); M.over(kg, {waist = {rad(-10), 0, 0}, ls = {rad(30), 0, rad(-20)}, rs = {rad(30), 0, rad(20)}}) end
+  if kg then M.lookAt(kg, eye, 0.9); M.over(kg, {waist = {rad(10), 0, 0}, ls = {rad(30), 0, rad(-20)}, rs = {rad(30), 0, rad(20)}}) end
   local e = S.ease(k)
   return look(st.CC * V3(lerp(6.5, 5.5, e), 27.6, lerp(-17.5, -19, e)), eye:Lerp(headOf(kg), 0.12)), 50, 0.002
 end})
@@ -297,7 +300,7 @@ end})
 D(48, 73.89, 74.98, {update = function(t, k, S)
   local st = H.world(S, t)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
-  if kg then M.lookAt(kg, eye, 0.9); M.over(kg, {rs = {rad(150), 0, rad(18) * sin(t * 16)}, waist = {rad(-6), 0, 0}}) end
+  if kg then M.lookAt(kg, eye, 0.9); M.over(kg, {rs = {rad(150), 0, rad(18) * sin(t * 16)}, waist = {rad(6), 0, 0}}) end
   local w = eout(k * 3.4)
   local from = eye + st.CC:VectorToWorldSpace(V3(2, 3, 3))
   return look(from, towerMid(st, 30):Lerp(headOf(kg), w)), lerp(46, 26, w), 0.002

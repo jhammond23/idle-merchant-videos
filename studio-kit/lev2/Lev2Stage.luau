@@ -250,7 +250,7 @@ function G.castle()
   w("Keep", V3(22, 34, 20), CF(2, 17, 3), stone)
   w("KeepTop", V3(23.4, 1.6, 21.4), CF(2, 34.6, 3), dark)
   for k = 0, 4 do w("KRoof", V3(24 - k * 5, 2.4, 22 - k * 4.4), CF(2, 36.4 + k * 2.3, 3), roof, M.Slate) end
-  for i = -1, 1 do local wn = w("Window", V3(1.6, 3, 0.3), CF(2 + i * 6, 29, -7.1), C(255, 206, 120), M.Neon); wn.CastShadow = false end
+  for i = -1, 1 do local wn = w("Window", V3(1.6, 3, 0.3), CF(2 + i * 6, 29, -7.1), C(236, 178, 96), M.SmoothPlastic); wn.CastShadow = false end
   w("Door", V3(5, 7.5, 0.5), CF(0, 25.8, -7.2), C(52, 38, 30), M.Wood)
   -- the king's balcony
   w("Balc", V3(14, 1, 7.5), CF(0, 23.5, -21.6), dark)
@@ -261,8 +261,8 @@ function G.castle()
   -- beams and chains for the cages
   local top = K.CAGEY + K.CAGE.Y + 2.4
   for i, x in ipairs(K.CAGEX) do
-    if i ~= 3 then w("Beam", V3(1, 1, 9), CF(x, 20.6, -22), wood, M.Wood) end
-    local hi = (i == 3) and 21.7 or 20.2
+    if i ~= 3 then w("Beam", V3(1, 1, 14), CF(x, 20.6, -24.5), wood, M.Wood) else w("Beam", V3(1, 1, 7), CF(x, 22.4, -27.6), wood, M.Wood) end
+    local hi = (i == 3) and 22 or 20.2
     w("Chain", V3(0.35, hi - top, 0.35), CF(x, (hi + top) / 2, K.CAGEZ), C(60, 60, 68), M.Metal)
   end
   -- the tallest tower: a gold-rimmed glass tank; the stone shell around it is separate pieces
@@ -312,8 +312,10 @@ function G.goldCage(name, scale)
   local O = CF(0, 300, 0)
   local base = G.part("Base", V3(W + 0.5, 0.5, D + 0.5), O, dk, M.Metal, nil, m)
   local function w(nm, size, off, col, shape, root) root = root or base; return weld(root, nm, size, root.CFrame * off, col or gold, M.Metal, shape, m) end
-  w("Top", V3(W + 0.5, 0.5, D + 0.5), CF(0, Hh, 0), dk)
-  local dm = w("Dome", V3(W * 0.72, 2.4, D * 0.72), CF(0, Hh + 0.7, 0), gold); local mh = Instance.new("SpecialMesh"); mh.MeshType = Enum.MeshType.Sphere; mh.Parent = dm
+  for s = -1, 1, 2 do w("TopX", V3(W + 0.5, 0.45, 0.5), CF(0, Hh, s * D / 2), dk); w("TopZ", V3(0.5, 0.45, D + 0.5), CF(s * W / 2, Hh, 0), dk) end
+  for i = -1, 1 do w("TopBar", V3(0.2, 0.2, D), CF(i * W / 4, Hh, 0)) end
+  w("TopMid", V3(W, 0.2, 0.2), CF(0, Hh, 0))
+  local dm = w("Dome", V3(1.9, 1.3, 1.9), CF(0, Hh + 0.5, 0), gold); local mh = Instance.new("SpecialMesh"); mh.MeshType = Enum.MeshType.Sphere; mh.Parent = dm
   w("Ring", V3(0.4, 1.5, 1.5), CF(0, Hh + 2.1, 0), gold, Enum.PartType.Cylinder)
   for _, sd in ipairs({{1, 1}, {1, -1}, {-1, 1}, {-1, -1}}) do w("Post", V3(0.5, Hh, 0.5), CF(sd[1] * W / 2, Hh / 2, sd[2] * D / 2)) end
   for i = 1, 4 do w("Bar", V3(0.2, Hh, 0.2), CF((i / 5 - 0.5) * W, Hh / 2, D / 2)) end
@@ -399,8 +401,13 @@ function G.fx()
   for i = 1, 5 do G.emitter("Pop" .. i, CF(0, 300, 0), {rate = 0, col = C(255, 226, 130), s0 = 0.8, s1 = 0.2, a0 = 0, l0 = 0.4, l1 = 0.8, v0 = 10, v1 = 22, spread = 180, le = 1, tex = "rbxasset://textures/particles/sparkles_main.dds", acc = V3(0, -20, 0)}) end
   G.emitter("Glint", CF(0, 300, 0), {rate = 0, col = C(255, 240, 170), s0 = 2.4, s1 = 0.4, a0 = 0, l0 = 0.3, l1 = 0.6, v0 = 0, v1 = 1, spread = 180, le = 1, tex = "rbxasset://textures/particles/sparkles_main.dds"})
   local sw = G.part("SitWave", V3(0.6, 20, 20), CF(0, 300, 0), white, M.SmoothPlastic, Enum.PartType.Cylinder); sw.Transparency = 1; sw.CastShadow = false
-  local sk = G.part("Shock", V3(0.5, 10, 10), CF(0, 300, 0), C(255, 214, 110), M.Neon, Enum.PartType.Cylinder); sk.Transparency = 1; sk.CastShadow = false
-  local sk2 = G.part("ShockIn", V3(0.7, 10, 10), CF(0, 300, 0), C(60, 130, 150), M.SmoothPlastic, Enum.PartType.Cylinder); sk2.Transparency = 1; sk2.CastShadow = false
+  local sr = Instance.new("Model"); sr.Name = "ShockRing"
+  local sc = G.part("Center", V3(0.2, 0.2, 0.2), CF(0, 300, 0), C(0, 0, 0), M.SmoothPlastic, nil, sr); sc.Transparency = 1
+  for i = 1, 48 do
+    local a = i / 48 * 6.2832
+    local sp = G.part("Seg", V3(1.45, 0.25, 0.55), CF(0, 300, 0) * CFrame.Angles(0, a, 0) * CF(0, 0, -10), C(255, 220, 120), M.Neon, nil, sr); sp.CastShadow = false; sp.Transparency = 1
+  end
+  sr.PrimaryPart = sc; sr.Parent = stage()
   local gl = G.part("HeroGlow", V3(0.2, 0.2, 0.2), CF(0, 300, 0), C(0, 0, 0)); gl.Transparency = 1
   local l = Instance.new("PointLight"); l.Color = C(255, 205, 90); l.Range = 46; l.Brightness = 0; l.Shadows = false; l.Parent = gl
   -- the last coin, with a shooting-star trail

@@ -12,6 +12,8 @@ local function prepAll(S) M.preload(humans(S), {"idle", "walk", "run", "point", 
 local function once(S, key) if S["_" .. key] then return false end S["_" .. key] = true; return true end
 local function headOf(m) local h = m and m:FindFirstChild("Head"); return (h and h.Position) or (m and (m:GetPivot().Position + V3(0, 2, 0))) or V3() end
 local CASTLE = V3(13886, 50, -186)
+local KIDCAM = V3(14017.2, 1.8, -16.6)      -- low between two kids on the jetty, looking out at the castle
+local function fishScale(S, name, sc) local f = S.act(name); if f and f:IsA("Model") then f:ScaleTo(sc) end end
 -- the town (kids, the prince, the quay crowd): idle, look somewhere, one mood
 local function town(S, t, mode, target)
   for i, m in ipairs(humans(S)) do
@@ -47,7 +49,7 @@ local function D(n, t0, t1, def)
   def.t0 = t0; def.t1 = t1; def.light = "golden"; def.need = def.need or {"BigTurtle", "Leviathan", "CastleRoot", "GoldFish", "Shadow"}; def.settle = def.settle or 3
   if not def.focus then def.focus = WIDE.focus; def.focusR = WIDE.focusR; def.far = WIDE.far end
   local init = def.init
-  def.init = function(S) H.light(S, def.sky or "lev_day"); prepAll(S); if init then init(S) end end
+  def.init = function(S) H.light(S, def.sky or "lev_day"); H.reset(S); prepAll(S); if init then init(S) end end
   L[n] = def
 end
 local function near(d, r, far) return function() return d end, r or 8, far or 0.12 end
@@ -66,7 +68,7 @@ end
 D(49, 74.98, 76.12, {update = function(t, k, S)
   local st = H.world(S, t); town(S, t, t > B.hit and "flinch" or "gasp", CASTLE)
   local imp = sm(B.hit - 0.01, B.hit + 0.03, t) * math.exp(-math.max(0, t - B.hit) * 5)
-  return look(V3(14032, 1.4, -11.5), V3(13890, 30, -197)), 56, 0.0006 + 0.05 * imp
+  return look(KIDCAM, V3(13890, 30, -197)), 52, 0.0006 + 0.05 * imp
 end})
 -- 50  The castle tipped, and the glass split
 D(50, 76.12, 78.25, {update = function(t, k, S)
@@ -100,7 +102,7 @@ D(53, 82.32, 83.82, {update = function(t, k, S)
   local st = H.world(S, t)
   local h = heroUp(S, t, "grin2")
   local x = lerp(-19, 19, clamp((t - 82.36) / 1.1, 0, 1))
-  return look(st.CC * V3(x * 0.8, 12, -45), st.CC * V3(x, 11, -24.5)), 46, 0.004
+  return look(st.CC * V3(x * 0.8, 12, K.CAGEZ - 20), st.CC * V3(x, 11, K.CAGEZ)), 46, 0.004
 end})
 -- 54  My Leviathan slid free
 D(54, 83.82, 85.15, {update = function(t, k, S)
@@ -163,7 +165,7 @@ D(59, 92.42, 94.92, {update = function(t, k, S)
   local st = H.world(S, t, {kingLook = (H.COIN1 - H.KW) * V3(1, 0, 1)})
   local kg = S.act("King")
   local wind = sm(92.9, 93.45, t) * (1 - sm(B.throw - 0.02, B.throw + 0.12, t)); local thr = sm(B.throw - 0.02, B.throw + 0.12, t)
-  if kg then M.over(kg, {rs = {rad(60 + 110 * wind + 70 * thr), 0, rad(-20) * wind}, waist = {rad(-14) * wind + rad(16) * thr, 0, 0}, ls = {rad(30), 0, rad(-40)}}); S.face(kg, "angry") end
+  if kg then M.over(kg, {rs = {rad(60 + 110 * wind + 70 * thr), 0, rad(-20) * wind}, waist = {rad(14) * wind - rad(16) * thr, 0, 0}, ls = {rad(30), 0, rad(-40)}}); S.face(kg, "angry") end
   local pos = lastCoin(S, t)
   local e = sm(B.throw, B.throw + 0.25, t)
   local tgt = (H.KW + V3(0, 1.2, 0)):Lerp(pos or (H.KW + V3(0, 3, 0)), e)

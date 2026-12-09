@@ -317,14 +317,14 @@ function H.cage3CF(t, st, o)
   local hang = st.CC * CF(0, K.CAGEY, K.CAGEZ)
   if o.caged then return hang end
   if t < 15.72 then return nil end
-  if t < 16.79 then
+  if t < 16.74 then
     local u = (t - 15.72) / 0.3
     local y = (u < 1) and lerp(24, 0, u * u) or (1.2 * math.exp(-(u - 1) * 3) * math.abs(sin((u - 1) * 5)))
     return CF(H.JETTY.X, H.JETTY.Y + 0.3 + y, H.JETTY.Z)
   end
   if t < 19.14 then
-    local e = eout((t - 16.79) / 2.2)
-    return st.CC * CF(0.8 * sin(t * 3) * (1 - e), lerp(-30, K.CAGEY, e), K.CAGEZ - 1.5 * (1 - e))
+    local e = eout((t - 16.74) / 2.2)
+    return st.CC * CF(0.8 * sin(t * 3) * (1 - e), lerp(-30, K.CAGEY, e), lerp(-62, K.CAGEZ, e ^ 2.5))
   end
   if t < B.drop then return hang * CFrame.Angles(0, 0, rad(1.2) * sin(t * 1.3)) end
   if t < B.catch then
@@ -381,7 +381,7 @@ function H.hero(S, t, st, o)
   local h = S.act("Hero"); if not h then return end
   local hip = h:GetAttribute("Hip") or 3
   local cf
-  if st.cage3 and (o.caged or (t >= 16.79 and t < B.hold)) then cf = st.cage3 * CF(0, 0.25 + hip, 0.4)
+  if st.cage3 and (o.caged or (t >= 16.74 and t < B.hold)) then cf = st.cage3 * CF(0, 0.25 + hip, 1.0)
   elseif t >= B.hold and st.levHead then cf = H.heroOnHead(h, st.levHead, o.heroYaw or 0); st.hero = cf; return cf
   else cf = CF(H.JETTY.X, H.JETTY.Y + hip, H.JETTY.Z) end
   h:PivotTo(cf); st.hero = cf
@@ -536,6 +536,17 @@ function H.ring(S, name, t, ta, pos, maxR, dur)
   r.Size = V3(0.15, rr * 2, rr * 2); r.CFrame = CF(pos) * CFrame.Angles(0, 0, rad(90)); r.Transparency = 0.2 + 0.8 * u
 end
 
+-- put shot-only props away (quick stages keep the same objects from shot to shot)
+function H.reset(S)
+  H.hideTags(S, {"TagL", "TagT", "TagO", "TagS", "Tag1", "Tag2", "Tag3", "TagP2", "TagP4", "TagH", "TagG", "TagX"})
+  for i = 1, 24 do H.tag(S, "FT" .. i, V3(0, -400, 0), 0, 0) end
+  local gl = S.act("HeroGlow"); if gl then local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 0 end end
+  for _, n in ipairs({"Fish1", "Fish2", "Fish3", "Serpent", "StareFish", "CrownFish", "ShockRing"}) do local m = S.act(n); if m then m:PivotTo(CF(0, -400, 0)) end end
+  for _, n in ipairs({"Coin1", "Coin2", "Coin3", "Coin4", "LastCoin", "Ring1", "Ring2", "Ring3", "Ring4", "LastRing"}) do local p = S.act(n); if p then p.Transparency = 1 end end
+  local sh = S.act("Shadow"); if sh then sh:PivotTo(sh:GetAttribute("Base") or CF(13930, -700, -700)) end
+  local sr = S.act("ShockRing"); if sr then for _, p in ipairs(sr:GetChildren()) do if p.Name == "Seg" then p.Transparency = 1 end end end
+  local kd = S.act("KnockDust"); if kd then kd.Size = V3(1, 1, 1) end
+end
 -- ===== everything, for story time t =====
 -- opts: lev = function(t, T) -> ctrl, opts (overrides the Leviathan), caged = true (the hero is already in his cage), noLev = true,
 --       serp = true (the shot places the serpent cage itself), heroYaw, kingLook
