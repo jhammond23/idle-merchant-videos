@@ -413,12 +413,19 @@ D(13, 15.85, 17.40, {need = {"IronDoor", "Hero", "Helm", "Prince"}, update = fun
   local hp = V3(X0 + 2, 0, DZ - 12)
   local h = S.act("Hero"); stand(S, h, hp.X, hp.Z, rad(180), GY)
   heroDo(S, t, "overlooked", {neck = {rad(-24), 0, 0}})
-  local pp = V3(5013, 0, 42)
+  -- the town gathers round me in a half ring and laughs
+  for i, c in ipairs(H.CROWD) do
+    local a = rad(-70 + (i - 1) * (140 / (#H.CROWD - 1)))
+    local r = 10 + (i % 3) * 2.5
+    local q = hp + V3(math.sin(a) * r, 0, -math.cos(a) * r)
+    stand(S, S.act(c[1]), q.X, q.Z, yawTo(q, hp), GY)
+  end
+  local pp = hp + V3(-3.5, 0, -7)
   local pr = S.act("Prince"); stand(S, pr, pp.X, pp.Z, yawTo(pp, hp), GY)
   M.gesture(pr, t, "point", 15.9, {holdEnd = true}); M.over(pr, {waist = {rad(-8 + 6 * sin(t * 14)), 0, 0}}); S.face(pr, "laugh")
   town(S, t, "laugh", nil, {Prince = true})
   local e = S.ease(k)
-  return look(V3(X0 - 4 + e, 8.5, DZ - 5), V3(X0 + 5, 2.5, 30)), 64, 0.001
+  return look(V3(X0 + 1 + e, 7.5, DZ - 4), V3(X0 + 2, 2, 34)), 66, 0.001
 end})
 
 -- 14  17.40-19.75  "Then the Iron Door crashed down."  a rumble, then the door falls in, dust bursts out, the square flinches
@@ -496,7 +503,7 @@ D(17, 24.10, 25.50, {need = {"Knight"}, update = function(t, k, S)
   heroDo(S, t, "shocked", {neck = {rad(30), 0, 0}})
   town(S, t, "gasp", V3(X0, 60, KZ))
   local e = S.ease(k)
-  return look(V3(5150 - 6 * e, 46, -76 + 4 * e), V3(4982, 40, -12)), 66, 0.001
+  return look(V3(5262 - 6 * e, 72, -114 + 2 * e), V3(4982, 38, -12)), 40, 0.001
 end})
 
 -- 18  25.50-26.90  "Nobody was inside."  slow push into the dark visor: soft cyan glow, nothing inside, dust motes
