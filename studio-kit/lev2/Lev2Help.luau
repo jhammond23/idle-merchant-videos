@@ -392,7 +392,7 @@ function H.hero(S, t, st, o)
   local h = S.act("Hero"); if not h then return end
   local hip = h:GetAttribute("Hip") or 3
   local cf
-  if st.cage3 and (o.caged or (t >= 15.95 and t < B.hold)) then cf = st.cage3 * CF(0, 0.25 + hip, 1.0)
+  if st.cage3 and (o.caged or (t >= 16.05 and t < B.hold)) then cf = st.cage3 * CF(0, 0.25 + hip, 1.0)
   elseif t >= B.hold and st.levHead then cf = H.heroOnHead(h, st.levHead, o.heroYaw or 0); st.hero = cf; return cf
   else cf = CF(H.JETTY.X, H.JETTY.Y + hip, H.JETTY.Z) end
   h:PivotTo(cf); st.hero = cf

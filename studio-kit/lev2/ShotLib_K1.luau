@@ -148,7 +148,7 @@ D(6, 6.72, 9.04, {update = function(t, k, S)
   local h = S.act("Hero"); if h then M.idle(h, t, 0.3); S.hface(h, t > 7.6 and "grin2" or "shocked"); M.lookAt(h, V3(13986, 40, -46), 0.6) end
   local _, x = rise(t)
   local e = sm(7.0, 8.5, t)
-  return look(V3(14015.6, -0.6, -16.9), V3(14010, 2.4, -17.5):Lerp(V3(13992, 62, -42), e)), lerp(62, 74, e), 0.002 + 0.02 * sm(6.95, 7.3, t) * (1 - sm(8.2, 9, t))
+  return look(V3(14013, 6.2, -11.5), V3(14010, 3.2, -17.5):Lerp(V3(13992, 62, -42), e)), lerp(58, 74, e), 0.002 + 0.02 * sm(6.95, 7.3, t) * (1 - sm(8.2, 9, t))
 end})
 -- 7  One in ten million: the tag slams on, it roars
 D(7, 9.04, 10.58, {update = function(t, k, S)
