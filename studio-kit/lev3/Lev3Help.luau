@@ -1287,6 +1287,7 @@ end
 -- name and rarity tags that most shots want
 function H.tags3(S, t, st, o)
   if st.hero then H.tag(S, "TagH", st.hero.Position + V3(0, 4.4, 0), (o.tagMe == true) and 1 or 0, 0) end
+  local tz = S.act("TagHaz"); local bz = tz and tz:FindFirstChildOfClass("BillboardGui"); if bz then bz.Brightness = (t >= T3.hole) and 0.42 or 1 end
   if st.haz then H.tag(S, "TagHaz", st.haz.Position + V3(0, o.tagHazY or 5.6, 0), (o.tagHaz ~= true) and 0 or sm(47.9, 48.1, t) * (1 + 0.3 * math.exp(-math.max(0, t - 48.1) * 8)), 0) end
 end
 function H.reset3(S)

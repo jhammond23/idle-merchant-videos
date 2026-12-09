@@ -169,7 +169,7 @@ D(62, 91.19, 93.00, {update = function(t, k, S)
   local w = sm(91.19, 91.4, t); local r = sm(T3.kthrow - 0.04, T3.kthrow + 0.08, t)
   local kg = kingDo(S, t, "angry", {rs = {rad(lerp(40, 200, r) - 70 * w * (1 - r)), 0, rad(-10)}, waist = {rad(lerp(10, -16, r)), 0, 0}, neck = {rad(24), 0, 0}})
   local kh = headOf(kg)
-  return look(kh + V3(3.2, -2.6, 8.5), kh + V3(-8, lerp(10, 46, sm(T3.kthrow, 93.0, t)), -40)), 82, 0.0015
+  return look(kh + V3(3.2, -0.6, 8.5), kh + V3(-8, lerp(12, 48, sm(T3.kthrow, 93.0, t)), -40)), 84, 0.0015
 end})
 -- 63  my face: I had just shown him how
 D(63, 93.00, 94.56, {focus = function() return 5 end, focusR = 4, far = 0.3, update = function(t, k, S)
