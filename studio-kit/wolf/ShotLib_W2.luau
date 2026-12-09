@@ -73,8 +73,8 @@ update = function(t, k, S)
   local d = S.act("Dire"); if d then M.quadIdle(S, d, t, {neck = 6, turn = -20}) end
   if hero then M.lookAt(hero, pr and pr.Head.Position or V3(), 0.8); S.face(hero, "neutral") end
   local e = S.ease(k)
-  local cam = V3(26009.6, 49.6, 21.2):Lerp(V3(26010.6, 49.8, 20.4), e)
-  return look(cam, V3(26016.0, 50.4, 16.0)) * CFrame.Angles(0, 0, rad(-11)), 56, 0.006
+  local cam = V3(26008.9, 50.6, 19.9):Lerp(V3(26009.7, 50.7, 19.3), e)
+  return look(cam, V3(26016.0, 50.9, 16.2)) * CFrame.Angles(0, 0, rad(-8)), 44, 0.006
 end, focus = function() return 7 end, focusR = 4, far = 0.4}
 
 -- ===================== 18  34.80-35.90  "So I howled again." low on me, the giant face beside =====================
@@ -93,7 +93,7 @@ update = function(t, k, S)
   end
   lipCrowd(S, t, hero and hero.Head.Position or V3())
   local e = S.ease(k)
-  return look(V3(25968, 49.5, 22.5):Lerp(V3(25971, 49.6, 22.8), e), V3(26003, 52.5, 26)), 50, 0.003
+  return look(V3(25997.2, 49.1, 24.2):Lerp(V3(25997.6, 49.3, 23.6), e), V3(26000.5, 50.8, 19.0)), 36, 0.003
 end, focus = function() return 7 end, focusR = 5, far = 0.3}
 
 -- ===================== 19  35.90-38.55  "And the duke's son's own dire wolf howled back." =====================
@@ -113,7 +113,7 @@ update = function(t, k, S)
   if pr then M.lookAt(pr, d and d:GetPivot().Position + V3(0, 6, 0) or V3(), 1, -0.3); S.face(pr, t > 36.9 and "shock" or "angry")
     local g = sm(36.9, 37.2, t); M.over(pr, {ls = {rad(40) * g, 0, rad(-30) * g}, rs = {rad(40) * g, 0, rad(30) * g}}) end
   local e = S.ease(k)
-  return look(V3(26028.5, 47.4, 32.0):Lerp(V3(26028.0, 47.6, 30.6), e), V3(26021.5, 53.0, 18.0)), 60, 0.003
+  return look(V3(26028.0, 48.8, 22.5):Lerp(V3(26027.4, 49.0, 21.6), e), V3(26021.0, 49.8, 15.6)), 50, 0.003
 end, focus = function() return 8 end, focusR = 5, far = 0.3}
 
 -- ===================== 20  38.55-39.45  "To me." the dire wolf trots over and sits by me =====================
@@ -199,7 +199,7 @@ update = function(t, k, S)
   local p = ride(S, t, 41.85, 43.75, 0, 44)
   local cap = S.act("Captain"); if cap then S.face(cap, "determined") end
   local c = p[1] or V3(X0, 48, -40)
-  return look(V3(c.X + 12, c.Y + 3.5, c.Z + 6), V3(c.X + 1, c.Y + 6.5, c.Z - 4)), 60, 0.008
+  return look(V3(c.X + 4.5, c.Y + 2.2, c.Z + 12), V3(c.X + 0.3, c.Y + 5.2, c.Z - 1)) * CFrame.Angles(0, 0, rad(-5)), 54, 0.008
 end, focus = function() return 13 end, focusR = 8, far = 0.35}
 
 -- ===================== 23  43.75-47.45  "The king keeps every rare wolf on a chain. He has ninety-nine." the decree =====================
@@ -224,7 +224,7 @@ update = function(t, k, S)
     end
   end
   local snap = sm(45.6, 45.8, t)
-  local cam = (c + V3(-2.4, -1.6, 8.5)):Lerp(c + V3(-0.9, 0.2, 5.2), snap)
+  local cam = (c + V3(-2.6, -1.4, 9.5)):Lerp(c + V3(-0.5, 0.7, 8.4), snap)
   local tgt = (c + V3(0, 2.0, 0)):Lerp(c + V3(0, 0.9, -1.9), snap)
   return look(cam, tgt) * CFrame.Angles(0, 0, rad(9) * (1 - snap)), lerp(56, 44, snap), 0.003
 end, focus = function() return 7 end, focusR = 4, far = 0.35}
@@ -262,7 +262,7 @@ update = function(t, k, S)
   for i = 1, 4 do local m = S.act("Puller" .. i); if m and t > 50.1 then S.face(m, "shock") end end
   local up = sm(50.25, 50.9, t)
   local toe = H.TOE
-  return look(V3(toe.X + 11, 2.8, toe.Z - 10):Lerp(V3(toe.X + 13, 3.6, toe.Z - 12), up), (toe + V3(-2, 1.6, 0)):Lerp(V3(26004, 50, 50), up)), lerp(56, 64, up), 0.003
+  return look(V3(26016.5, 4.8, 49.0):Lerp(V3(26015.5, 5.4, 51.5), up), V3(26007, 6.5, 72):Lerp(V3(26007, 14, 72), up)), 62, 0.003
 end, focus = function() return 10 end, focusR = 8, far = 0.3}
 
 -- ===================== 26  50.95-52.65  "The Titan Wolf lowered its head." side wide =====================
@@ -293,8 +293,9 @@ update = function(t, k, S)
     local hip = hero:GetAttribute("Hip") or 3
     local u = clamp((t - 52.7) / 1.5, 0, 1)
     local start = V3(26000.5, 45, 19)
-    local top = crown.Position
-    local p = start:Lerp(top, eout(u)) + V3(0, sin(u * math.pi) * 3, 0)
+    local nose, top = V3(26000.2, 50.5, 23.0), V3(26000, 66.0, 43.5)
+    local uu = eout(u)
+    local p = uu < 0.2 and start:Lerp(nose, uu / 0.2) or nose:Lerp(top, (uu - 0.2) / 0.8)
     hero:PivotTo(CF(p + V3(0, hip, 0)) * CFrame.Angles(0, rad(180), 0))
     local climb = (u < 1) and 1 or 0
     M.over(hero, {ls = {rad(150) * climb + rad(20) * sin(t * 12) * climb, 0, 0}, rs = {rad(150) * climb - rad(20) * sin(t * 12) * climb, 0, 0},
@@ -302,18 +303,16 @@ update = function(t, k, S)
     if u >= 1 then M.over(hero, {ls = {rad(20), 0, rad(-30)}, rs = {rad(20), 0, rad(30)}, lh = {rad(80), 0, 0}, rh = {rad(80), 0, 0}}) end
     S.face(hero, u >= 1 and "laugh" or "determined")
   end
-  local c = crown.Position
-  local a = rad(lerp(-38, -16, S.ease(k)))
-  local cam = c + V3(sin(a) * 15, 5.5, cos(a) * 15)
-  return look(cam, c + V3(0, 2.2, -2)), 56, 0.002
-end, focus = function() return 22 end, focusR = 10, far = 0.2}
+  local e = S.ease(k)
+  return look(V3(25980.5, 65.5, 3.0):Lerp(V3(25983.5, 67.0, 6.0), e), V3(26000, lerp(60.5, 64, e), 37)), 50, 0.002
+end, focus = function() return 40 end, focusR = 30, far = 0.1}
 
 -- ===================== 28  54.80-57.70  "It stood up, and the castle towers looked like candles." =====================
 local function rideHero(S, w, t)
   local hero = S.act("Hero"); if not (hero and w) then return end
   local c = H.crown(w)
   local hip = hero:GetAttribute("Hip") or 3
-  hero:PivotTo(CF(c.Position + V3(0, hip - 1.2, 0)) * CFrame.Angles(0, math.atan2(-c.LookVector.X, -c.LookVector.Z), 0))
+  hero:PivotTo(CF(c.Position + V3(0, hip - 1.2 + 6.6, 0)) * CFrame.Angles(0, math.atan2(-c.LookVector.X, -c.LookVector.Z), 0))
   M.over(hero, {lh = {rad(80), 0, rad(-12)}, rh = {rad(80), 0, rad(12)}, lk = {rad(-70), 0, 0}, rk = {rad(-70), 0, 0}, ls = {rad(30), 0, rad(-25)}, rs = {rad(30), 0, rad(25)}})
   return hero
 end
@@ -327,7 +326,7 @@ update = function(t, k, S)
   local hero = rideHero(S, w, t)
   if hero then S.face(hero, "laugh"); M.lookAt(hero, V3(26200, 80, -470), 0.6) end
   local c = H.crown(w).Position
-  local cam = c + V3(-1.2, 7.5, 3.2)
+  local cam = c + V3(-5, 17.5, 15)
   return look(cam, c:Lerp(V3(26200, 70, -470), 0.92)), 60, 0.003
 end, focus = function() return 300 end, focusR = 300, far = 0.05}
 
@@ -358,7 +357,7 @@ update = function(t, k, S)
   local z = w and bigWalk(S, w, t, -60, -150, 59.5, 61.7) or -60
   local hero = rideHero(S, w, t); if hero then S.face(hero, "determined"); M.lookAt(hero, V3(26200, 60, -470), 0.8) end
   local slam = sm(60.55, 60.6, t) * (1 - sm(60.65, 61.0, t))
-  return look(V3(X0 - 30, 50.5, -196), V3(X0 - 8, 68, -132)), 72, 0.004 + 0.05 * slam
+  return look(V3(X0 - 38, 56, -214), V3(X0 - 4, 110, -140)), 78, 0.004 + 0.05 * slam
 end, focus = function() return 60 end, focusR = 40, far = 0.2}
 
 return L

@@ -271,8 +271,8 @@ local function hunters(onFoot)
   cart.WorldPivot = CF(); cart:PivotTo(CF(X0 + 2, 45, onFoot and -44 or -95)); cart.Parent = stage()
   local scroll = Instance.new("Model"); scroll.Name = "Decree"
   local paper = G.part("Paper", V3(3.2, 4.4, 0.1), CF(), C(240, 226, 190), M.SmoothPlastic, nil, scroll)
-  G.part("RollT", V3(3.6, 0.35, 0.35), CF(0, 2.2, 0) * CFrame.Angles(0, 0, rad(90)), C(200, 170, 120), M.Wood, Enum.PartType.Cylinder, scroll)
-  G.part("RollB", V3(3.6, 0.35, 0.35), CF(0, -2.2, 0) * CFrame.Angles(0, 0, rad(90)), C(200, 170, 120), M.Wood, Enum.PartType.Cylinder, scroll)
+  G.part("RollT", V3(3.6, 0.35, 0.35), CF(0, 2.2, 0), C(200, 170, 120), M.Wood, Enum.PartType.Cylinder, scroll)
+  G.part("RollB", V3(3.6, 0.35, 0.35), CF(0, -2.2, 0), C(200, 170, 120), M.Wood, Enum.PartType.Cylinder, scroll)
   local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.CanvasSize = Vector2.new(320, 440); sg.LightInfluence = 0.4; sg.Parent = paper
   local t1 = Instance.new("TextLabel"); t1.Size = UDim2.fromScale(1, 0.25); t1.BackgroundTransparency = 1; t1.Text = "BY ORDER OF THE KING"; t1.TextScaled = true; t1.Font = Enum.Font.Garamond; t1.TextColor3 = C(80, 40, 20); t1.Parent = sg
   local t2 = Instance.new("TextLabel"); t2.Size = UDim2.fromScale(1, 0.5); t2.Position = UDim2.fromScale(0, 0.25); t2.BackgroundTransparency = 1; t2.Text = "99"; t2.TextScaled = true; t2.Font = Enum.Font.Fondamento; t2.TextColor3 = C(150, 30, 30); t2.Parent = sg

@@ -21,7 +21,7 @@ end
 -- a kid howling: head back, chest out, arms a little out
 local function howl(m, a)
   if not m then return end
-  M.over(m, {neck = {rad(42) * a, 0, 0}, waist = {rad(10) * a, 0, 0}, ls = {rad(25) * a, 0, rad(-20) * a}, rs = {rad(25) * a, 0, rad(20) * a}})
+  M.over(m, {neck = {rad(32) * a, 0, 0}, waist = {rad(7) * a, 0, 0}, ls = {rad(-14) * a, 0, rad(-15) * a}, rs = {rad(-14) * a, 0, rad(15) * a}})
 end
 local function kidsHowl(S, t, ts)
   for i, k in ipairs(H.KIDS) do
@@ -90,8 +90,8 @@ update = function(t, k, S)
   for _, c in ipairs(H.CROWD) do local m = S.act(c[1]); if m then M.lookAt(m, V3(X0, 60, 300), 0.7) end end
   local pr = S.act("Prince"); if pr then howl(pr, 0.8); S.face(pr, "open") end
   local e = eout(k * 2.2)
-  local cam = V3(26001.0, 47.0, 31.0):Lerp(V3(26000.8, 47.3, 27.0), e)
-  return look(cam, V3(26000.4, 50.4, 17.5)), lerp(62, 50, e), 0.003
+  local cam = V3(25985.0, 55.0, 36.0):Lerp(V3(25989.5, 52.6, 29.5), e)
+  return look(cam, V3(26000.5, 50.6, 18.8)), lerp(64, 49, e), 0.003
 end, focus = function() return 7 end, focusR = 4, far = 0.15}
 
 -- ===================== 2  1.70-3.85  "every ten-year-old howls off Dragon Cliff." bird's-eye from over the valley =====================
@@ -258,9 +258,9 @@ update = function(t, k, S)
   idleAll(S, t); hats(S, t)
   local hero = S.act("Hero")
   local a = sm(14.85, 15.15, t)
-  if hero then howl(hero, a); M.over(hero, {ls = {rad(-6), 0, rad(-10)}, rs = {rad(-6), 0, rad(10)}}); S.face(hero, a > 0.4 and "open" or "neutral") end
+  if hero then howl(hero, a); S.face(hero, a > 0.4 and "open" or "neutral") end
   local e = S.ease(k)
-  return look(V3(26003.4, 49.6, 23.2):Lerp(V3(26003.0, 49.7, 22.6), e), V3(26000.5, 50.5, 19.0)), 46, 0.002
+  return look(V3(26004.8, 49.3, 25.4):Lerp(V3(26004.3, 49.5, 24.6), e), V3(26000.5, 50.6, 19.0)), 40, 0.002
 end, focus = function() return 4 end, focusR = 2, far = 0.5}
 
 -- ===================== 9  16.35-18.00  "...blew our hats off." frontal wide on the crowd, the hats fly =====================
@@ -398,8 +398,8 @@ update = function(t, k, S)
   local e = S.ease(k)
   local hp = hero and hero.Head.Position or V3(26000.5, 50, 19)
   local eye = H.eyePos(w, 1)
-  local cam = hp + V3(3.4, 1.1, -6.4):Lerp(V3(3.0, 1.0, -5.4), e)
-  return look(cam, eye:Lerp(hp, 0.12)), 50, 0.002
-end, focus = function() return 30 end, focusR = 20, far = 0.15}
+  local cam = V3(26004.5, 62.0, -22.0):Lerp(V3(26003.5, 59.5, -15.0), e)
+  return look(cam, V3(26000, 52, 30)), 60, 0.002
+end, focus = function() return 50 end, focusR = 40, far = 0.08}
 
 return L
