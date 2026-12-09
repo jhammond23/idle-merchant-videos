@@ -225,8 +225,13 @@ local function rider(horseAs, castName, as, cf)
   G.seat(r, h)
   return h, r
 end
-local function hunters()
-  rider("Horse1", "KnightCaptain", "Captain", ycf(X0 - 4, 45, -60, 180))
+local function hunters(onFoot)
+  if onFoot then
+    G.creature("Warhorse", ycf(X0 + 4, 45, -24, 180), "Horse1")
+    castAt("KnightCaptain", "Captain", X0 + 10, -14, 180)
+  else
+    rider("Horse1", "KnightCaptain", "Captain", ycf(X0 - 4, 45, -60, 180))
+  end
   rider("Horse2", "GuardEast", "Guard1", ycf(X0 + 8, 45, -72, 180))
   rider("Horse3", "GuardWest", "Guard2", ycf(X0 - 14, 45, -76, 180))
   -- the cart with chain number one hundred
@@ -236,7 +241,7 @@ local function hunters()
     G.part("Wheel", V3(0.8, 5, 5), CF(sx * 5, 2.5, sz2 * 4.5), C(80, 58, 40), M.Wood, Enum.PartType.Cylinder, cart)
   end end
   for i = 1, 5 do chainLink("Coil" .. i, CF(math.sin(i) * 2, 4.8 + i * 0.5, math.cos(i * 1.3) * 3) * CFrame.Angles(rad(80), rad(i * 37), 0), 2.2, C(140, 140, 150), cart) end
-  cart.WorldPivot = CF(); cart:PivotTo(CF(X0 + 2, 45, -95)); cart.Parent = stage()
+  cart.WorldPivot = CF(); cart:PivotTo(CF(X0 + 2, 45, onFoot and -44 or -95)); cart.Parent = stage()
   local scroll = Instance.new("Model"); scroll.Name = "Decree"
   local paper = G.part("Paper", V3(3.2, 4.4, 0.1), CF(), C(240, 226, 190), M.SmoothPlastic, nil, scroll)
   G.part("RollT", V3(3.6, 0.35, 0.35), CF(0, 2.2, 0) * CFrame.Angles(0, 0, rad(90)), C(200, 170, 120), M.Wood, Enum.PartType.Cylinder, scroll)
@@ -278,9 +283,19 @@ S[21] = function() lipKids(); pups(); prince(); dire(); crowd(6); titanAt(H.KNEE
   local leash = G.part("Leash", V3(0.15, 0.15, 3.2), CF(0, -300, 0), C(120, 70, 40), M.Fabric); leash.Name = "Leash"
   local col = G.part("Collar", V3(1.2, 1.2, 0.3), CF(0, -300, 0), C(150, 40, 40), M.Fabric, Enum.PartType.Cylinder); col.Name = "Collar" end
 S[22] = function() hunters(); crowd(6) end
-S[23] = function() hunters(); crowd(6); lipKids() end
-S[24] = function() lipKids(); crowd(4); titanAt(H.KNEEL); bigPaw(CF(26030, 45.5, 8) * CFrame.Angles(0, rad(10), 0)); G.chain("BigChain", V3(26006, 45.6, -4), V3(26024, 45.6, 4), 1.4)
-  for i, n in ipairs({"GuardEast", "GuardWest", "KnightCaptain", "KnightSilver"}) do castAt(n, "Puller" .. i, 26004 - i * 2.6, -6 + i * 0.6, 120) end
+S[23] = function() hunters(true); crowd(6); lipKids() end
+S[24] = function() titanAt(H.KNEEL)
+  local toe = H.TOE
+  for i, n in ipairs({"GuardEast", "GuardWest", "KnightCaptain", "KnightSilver"}) do castAt(n, "Puller" .. i, toe.X - 4.5 - i * 3.0, toe.Z - 3.0 - i * 1.2, -72) end
+  G.chain("BigChain", V3(toe.X - 18, 3.4, toe.Z - 8.5), V3(toe.X - 2.4, 4.0, toe.Z - 0.8), 1.3)
+  -- half a loop round the toe: it does not close
+  local loop = Instance.new("Model"); loop.Name = "Loop"
+  for i = 0, 4 do
+    local a = rad(200 - i * 32)
+    local p = toe + V3(math.cos(a) * 2.6, 0.2, math.sin(a) * 2.6)
+    chainLink("LL" .. i, CFrame.lookAt(p, toe + V3(0, 0.2, 0)) * CFrame.Angles(0, rad(90), 0) * CFrame.Angles(rad(90) * (i % 2), 0, 0), 1.3, C(150, 150, 160), loop)
+  end
+  loop.Parent = stage()
   G.tag("ChainTag", "No. 100", "gold", 6, 1.6) end
 S[25] = S[24]
 S[26] = function() lipKids(); pups(); prince(); dire(); crowd(6); titanAt(H.KNEEL) end

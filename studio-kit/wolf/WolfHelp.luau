@@ -21,6 +21,7 @@ H.HATCOL = {Color3.fromRGB(220, 70, 60), Color3.fromRGB(60, 120, 220), Color3.fr
 H.TS = 18            -- titan scale
 -- titan pivot positions (pivot = ground under the body, facing -Z)
 H.KNEEL = V3(26000, 0, 104)
+H.TOE = V3(26014, 4.0, 73.5)   -- front-right inner toe in the kneel pose
 
 -- ===== ground =====
 local GRP = RaycastParams.new(); GRP.FilterType = Enum.RaycastFilterType.Exclude
