@@ -276,7 +276,7 @@ update = function(t, k, S)
   stillTrees(S, w)
   local hero = S.act("Hero"); if hero then M.lookAt(hero, H.headPos(w), 1); S.face(hero, "smile") end
   lipCrowd(S, t, H.headPos(w))
-  return look(V3(X0 - 52, 54, 34), V3(X0 + 4, 50, 26)), 52, 0.002
+  return look(V3(X0 - 78, 56, 40), V3(X0 + 2, 49, 24)), 50, 0.002
 end, focus = function() return 54 end, focusR = 20, far = 0.15}
 
 -- ===================== 27  52.65-54.80  "I climbed on, right behind its ears." high over the head =====================
@@ -303,9 +303,9 @@ update = function(t, k, S)
     S.face(hero, u >= 1 and "laugh" or "determined")
   end
   local c = crown.Position
-  local a = rad(lerp(-30, 10, S.ease(k)))
-  local cam = c + V3(sin(a) * 18, 16, -cos(a) * 18)
-  return look(cam, c + V3(0, 1, 2)), 52, 0.002
+  local a = rad(lerp(-38, -16, S.ease(k)))
+  local cam = c + V3(sin(a) * 15, 5.5, cos(a) * 15)
+  return look(cam, c + V3(0, 2.2, -2)), 56, 0.002
 end, focus = function() return 22 end, focusR = 10, far = 0.2}
 
 -- ===================== 28  54.80-57.70  "It stood up, and the castle towers looked like candles." =====================
@@ -327,8 +327,8 @@ update = function(t, k, S)
   local hero = rideHero(S, w, t)
   if hero then S.face(hero, "laugh"); M.lookAt(hero, V3(26200, 80, -470), 0.6) end
   local c = H.crown(w).Position
-  local cam = c + V3(-3.5, 4.8, 7.5)
-  return look(cam, c:Lerp(V3(26200, 70, -470), 0.92)), 54, 0.003
+  local cam = c + V3(-1.2, 7.5, 3.2)
+  return look(cam, c:Lerp(V3(26200, 70, -470), 0.92)), 60, 0.003
 end, focus = function() return 300 end, focusR = 300, far = 0.05}
 
 -- ===================== 29  57.70-59.50  "The king wanted my wolf on a chain." tracking low at its legs =====================
@@ -358,7 +358,7 @@ update = function(t, k, S)
   local z = w and bigWalk(S, w, t, -60, -150, 59.5, 61.7) or -60
   local hero = rideHero(S, w, t); if hero then S.face(hero, "determined"); M.lookAt(hero, V3(26200, 60, -470), 0.8) end
   local slam = sm(60.55, 60.6, t) * (1 - sm(60.65, 61.0, t))
-  return look(V3(X0 - 26, 46.4, -170), V3(X0 - 6, 70, -110)), 74, 0.004 + 0.05 * slam
+  return look(V3(X0 - 30, 50.5, -196), V3(X0 - 8, 68, -132)), 72, 0.004 + 0.05 * slam
 end, focus = function() return 60 end, focusR = 40, far = 0.2}
 
 return L

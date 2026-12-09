@@ -307,4 +307,76 @@ local function bigTitan(cf) local w = G.titan(cf, "Titan"); w:ScaleTo(24); w:Piv
 S[28] = function() bigTitan(CF(X0, 45, -30)); castAt("Hero", "Hero", X0, -300, 180, -300); crowd(8) end
 S[29] = function() bigTitan(CF(X0, 45, -60)); castAt("Hero", "Hero", X0, -300, 180, -300) end
 S[30] = S[29]
+
+-- ======================= MARKET, GATE =======================
+S[31] = function()
+  local w = bigTitan(CF(4930, 0, 14) * CFrame.Angles(0, rad(-90), 0)); castAt("Hero", "Hero", 0, -300, 180, -300)
+  for i = 1, 12 do
+    local d = G.wolf("Dog" .. i, CF(0, -300, 0), 0.32 + (i % 3) * 0.05, "dog", true, i)
+    d:SetAttribute("Lane", (i % 4) - 1.5); d:SetAttribute("Lag", 10 + i * 5.5)
+  end
+end
+S[32] = function() local w = bigTitan(CF(7000, 0, 120)); castAt("Hero", "Hero", 0, -300, 180, -300)
+  for i, n in ipairs({"GuardEast", "GuardWest"}) do castAt(n, "GateGuard" .. i, 7000 + (i == 1 and 7 or -7), -40, 180) end
+  dust("GateDust", CF(7000, 16, -26), C(150, 135, 115), 3) end
+S[33] = function() bigTitan(CF(7000, 0, 120)) end
+-- ======================= THRONE ROOM (x 6000) =======================
+H.THRONE = V3(6000, 0, -33)
+local CHAINED = {}
+for side = -1, 1, 2 do for row = 1, 2 do for i = 1, 7 do
+  table.insert(CHAINED, {6000 + side * (13 + row * 7.5), -18 + i * 7.2, side})
+end end end
+G.CHAINED = CHAINED
+local function chainedWolves(withChains)
+  for i, c in ipairs(CHAINED) do
+    local w = G.wolf("CW" .. i, CF(c[1], 0, c[2]), 0.95, "chained", true)
+    G.ground(w, c[1], c[2], c[3] < 0 and -90 or 90)
+    if withChains then
+      local wallX = 6000 + c[3] * 31
+      G.chain("Ch" .. i, V3(c[1] + c[3] * 1.5, 4.2, c[2] - 3.2), V3(wallX, 3.5, c[2] - 3.2), 0.55, C(120, 120, 130))
+    end
+  end
+end
+local function king()
+  local k = castAt("King", "King", H.THRONE.X, H.THRONE.Z + 1.5, 180, 3.2)
+  return k
+end
+local function doorTitan()
+  -- the titan's head at the great doors, its right eye in the doorway; its body is outside, below the floor line
+  local w = bigTitan(CF(5983, -92, 138))
+  return w
+end
+S[34] = function() chainedWolves(true); king(); doorTitan() end
+S[35] = S[34]
+S[36] = S[34]
+S[37] = S[34]
+S[38] = function() chainedWolves(true); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0) end
+S[39] = S[38]
+S[40] = S[38]
+S[41] = function() chainedWolves(true); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0)
+  for i = 1, 6 do G.emitter("Spark" .. i, CF(0, -300, 0), {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 220, 150), le = 1, s0 = 0.5, s1 = 0.1, a0 = 0, l0 = 0.3, l1 = 0.6, v0 = 10, v1 = 22, spread = 180}) end end
+S[42] = function() chainedWolves(false); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0) end
+S[43] = S[42]
+S[44] = function() chainedWolves(false); king(); doorTitan(); castAt("Hero", "Hero", 6000, 20, 0); G.tag("Alpha", "ALPHA", "gold", 7, 2.2) end
+S[45] = S[42]
+S[46] = S[42]
+-- ======================= DUSK: the cliff, the dragon =======================
+local function dragon()
+  local d = G.creature("BabyDragonPurple", CF(0, -600, 0), "Dragon")
+  d:ScaleTo(d:GetScale() * 26)
+  for _, p in ipairs(d:GetDescendants()) do
+    if p:IsA("BasePart") then
+      local n = p.Name:lower()
+      if n:find("eye") and not n:find("lid") and not n:find("brow") then p.Color = C(255, 140, 40); p.Material = M.Neon
+      else p.Color = C(16, 12, 20); p.Material = M.SmoothPlastic end
+    elseif p:IsA("Decal") or p:IsA("Texture") then p:Destroy() end
+  end
+  d:PivotTo(CF(X0, -200, -150) * CFrame.Angles(0, rad(180), 0))
+  return d
+end
+S[47] = function() hat("Hat_Fall1", H.HATCOL[2]); hat("Hat_Fall2", H.HATCOL[5]); hat("Hat_Fall3", H.HATCOL[1]) end
+S[48] = function() dragon() end
+S[49] = function() bigTitan(CF(X0, 45, -190) * CFrame.Angles(0, rad(180), 0)); castAt("Hero", "Hero", 0, -300, 180, -300) end
+S[50] = S[49]
+S[51] = function() dragon() end
 return G

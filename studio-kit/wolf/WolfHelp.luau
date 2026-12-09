@@ -144,7 +144,9 @@ function H.bendForest(fn, region)
       local ang, dir = fn(tr, i)
       if ang then
         local axis = V3(0, 1, 0):Cross(dir)
-        local cf = (axis.Magnitude > 1e-3) and (CF(p) * CFrame.fromAxisAngle(axis.Unit, ang) * CF(-p) * tr.p0) or tr.p0
+        local cf
+        if ang >= 3 then cf = tr.p0 - V3(0, 300, 0)   -- hidden
+        else cf = (axis.Magnitude > 1e-3) and (CF(p) * CFrame.fromAxisAngle(axis.Unit, ang) * CF(-p) * tr.p0) or tr.p0 end
         for j, pt in ipairs(tr.parts) do table.insert(parts, pt); table.insert(cfs, cf * tr.offs[j]) end
       end
     end
