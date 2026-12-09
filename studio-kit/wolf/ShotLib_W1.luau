@@ -122,8 +122,8 @@ update = function(t, k, S)
       local ts = 4.0 + i * 0.13
       local a = sm(ts, ts + 0.35, t) * (1 - sm(5.9, 6.3, t) * 0.3)
       M.quadIdle(S, w, t + i, {neck = 0})
-      S.cj(w, "Neck", CFrame.Angles(rad(55) * a, 0, 0)); S.cj(w, "Head", CFrame.Angles(rad(20) * a, 0, 0)); S.cj(w, "Jaw", CFrame.Angles(rad(28) * a * (0.7 + 0.3 * sin(t * 9 + i)), 0, 0))
-      S.cj(w, "Body", CFrame.Angles(rad(-8) * a, 0, 0))
+      S.cj(w, "Neck", CFrame.Angles(rad(30) * a, 0, 0)); S.cj(w, "Head", CFrame.Angles(rad(10) * a, 0, 0)); S.cj(w, "Jaw", CFrame.Angles(rad(30) * a * (0.7 + 0.3 * sin(t * 9 + i)), 0, 0))
+      S.cj(w, "Body", CFrame.Angles(rad(-5) * a, 0, 0))
     end
   end
   -- the deep eyes blink once at ~5.5
@@ -137,21 +137,21 @@ update = function(t, k, S)
     end
   end
   local e = S.ease(k)
-  return look(V3(X0 + 0.5, lerp(7.0, 7.6, e), lerp(106, 113, e)), V3(X0, lerp(15, 19, e), 330)), lerp(46, 38, e), 0.002
+  return look(V3(X0 + 0.5, lerp(9.0, 9.4, e), lerp(107, 109, e)), V3(X0, lerp(15, 17, e), 330)), lerp(46, 44, e), 0.002
 end, focus = function() return 40 end, focusR = 30, far = 0.25}
 
 -- ===================== 4  6.30-8.40  "Most kids get a puppy." a puppy bounds along the lip into Pip's arms =====================
-local PUP0, PUP1 = V3(26030, 45, 21.6), V3(26005.0, 45, 21.0)
+local PUP0, PUP1 = V3(26019, 45, 21.6), V3(26005.0, 45, 21.0)
 local function pupRun(S, t)
   local p = S.act("RunPup"); if not p then return V3() end
-  local u = clamp((t - 6.35) / (7.55 - 6.35), 0, 1)
+  local u = clamp((t - 6.30) / (7.55 - 6.30), 0, 1)
   local oy = p:GetAttribute("Base").Y - 45
   local pos = PUP0:Lerp(PUP1, u) + V3(0, oy, 0)
-  local hop = math.abs(sin(u * 9.4)) * 0.9 * (1 - u * 0.4)
+  local hop = math.abs(sin(u * math.pi * 3.5)) * 0.7 * (1 - u * 0.4)
   local pip = S.act("TownKidPip")
   if t < 7.55 then
     p:PivotTo(CF(pos + V3(0, hop, 0)) * CFrame.Angles(0, rad(90), 0))
-    M.quad(S, p, (pos - PUP0).Magnitude, 20, {gallop = true, stride = 2.6, size = 0.34})
+    M.quad(S, p, (pos - PUP0).Magnitude, 12, {gallop = true, stride = 4.0, size = 0.34})
   else
     -- leap into Pip's arms and wriggle
     local v = clamp((t - 7.55) / 0.3, 0, 1)
@@ -176,12 +176,11 @@ update = function(t, k, S)
   end
   for _, n in ipairs({"TownKidNell", "Hero", "Mira"}) do local m = S.act(n); if m then M.lookAt(m, pp, 0.8); S.face(m, "smile") end end
   H.tag(S, "RunTag", pp + V3(0, 3.4, 0), sm(7.75, 7.95, t), 1 - sm(7.95, 8.2, t))
-  local cam = V3(math.max(pp.X, 26004.6) - 1.4, 46.7, 27.8)
-  if t > 7.55 then cam = cam:Lerp(V3(26004.4, 46.8, 25.6), sm(7.55, 8.2, t)) end
-  local tgt = (t > 7.55) and (pp + V3(0, 0.5, 0)) or (pp + V3(-1.6, 0.6, -0.6))
-  if S._c4 then cam = S._c4:Lerp(cam, 0.25); tgt = S._t4:Lerp(tgt, 0.25) end
-  S._c4, S._t4 = cam, tgt
-  return look(cam, tgt), 58, 0.004
+  local px = (t < 7.55) and pp.X or PUP1.X
+  local cam = V3(px + 1.2, 46.9, 28.6)
+  local tgt = V3(px - 1.4, 45.6, 21.0)
+  if t > 7.55 then local f = sm(7.55, 8.2, t); cam = cam:Lerp(V3(26004.4, 46.8, 25.6), f); tgt = tgt:Lerp(pp + V3(0, 0.5, 0), f) end
+  return look(cam, tgt), 62, 0.003
 end, focus = function() return 5 end, focusR = 3, far = 0.4}
 
 -- ===================== 5  8.40-11.00  "Every pet gets a number... one in two." high side dolly along the row =====================
@@ -309,7 +308,6 @@ update = function(t, k, S)
   local z = titanWalk(S, w, t, 380, 296, 20.85, 23.4, X0 + 10)
   local cam = V3(X0 - 46, 5.5, 292)
   treesAround(w, nil, cam)
-  H.titanPose(S, w, {neck = 6, tail = 10})
   local foot = w and w:FindFirstChild("FrontLFoot", true)
   local fp = foot and foot.Position or V3(X0, 0, 330)
   local slam = 0

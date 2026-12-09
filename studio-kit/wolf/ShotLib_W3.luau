@@ -40,7 +40,7 @@ end
 local function howlWolf(S, w, t, a, ph)
   if not w then return end
   sitWolf(S, w, t, ph)
-  S.cj(w, "Neck", CFrame.Angles(rad(60) * a, 0, 0)); S.cj(w, "Head", CFrame.Angles(rad(18) * a, 0, 0))
+  S.cj(w, "Neck", CFrame.Angles(rad(34) * a, 0, 0)); S.cj(w, "Head", CFrame.Angles(rad(10) * a, 0, 0))
   S.cj(w, "Jaw", CFrame.Angles(rad(26) * a * (0.75 + 0.25 * sin(t * 11 + (ph or 0))), 0, 0))
 end
 local function kingSit(S, t)
@@ -124,7 +124,7 @@ update = function(t, k, S)
   local w = S.act("Titan")
   local u = clamp((t - 61.7) / 2.3, 0, 1)
   local x = lerp(4930, 4990, u)
-  if w then w:PivotTo(CF(x, 0, 14) * CFrame.Angles(0, rad(-90), 0)); M.quad(S, w, x - 4930, 26, {gallop = false, stride = 95, A = 24, size = 24}) end
+  if w then w:PivotTo(CF(x, 0, 14) * CFrame.Angles(0, rad(-90), 0)); M.quad(S, w, x - 4930, 26, {gallop = false, stride = 42, A = 24, size = 24}) end
   rideHero(S, w)
   for i = 1, 12 do
     local d = S.act("Dog" .. i)
@@ -136,7 +136,7 @@ update = function(t, k, S)
     end
   end
   local e = S.ease(k)
-  return look(V3(x - 118, 3.0, 9), V3(x - 40, 24, 14)), 60, 0.004
+  return look(V3(x - 150, 64, -58), V3(x - 36, 16, 14)), 60, 0.003
 end, focus = function() return 170 end, focusR = 80, far = 0.05}
 
 -- ===================== 32  64.00-66.20  "My Titan Wolf pushed the castle gate open with its nose" =====================
@@ -252,7 +252,7 @@ update = function(t, k, S)
   idleAll(S, t); kingSit(S, t)
   local hero = S.act("Hero")
   local a = sm(78.95, 79.15, t)
-  if hero then M.over(hero, {neck = {rad(42) * a, 0, 0}, waist = {rad(10) * a, 0, 0}}); S.face(hero, a > 0.3 and "open" or "neutral") end
+  if hero then M.over(hero, {neck = {rad(13) * a, 0, 0}, waist = {rad(5) * a, 0, 0}, ls = {rad(-10) * a, 0, rad(-14) * a}, rs = {rad(-10) * a, 0, rad(14) * a}}); S.face(hero, a > 0.3 and "open" or "neutral") end
   wolvesState(S, t, "lie")
   local hp = hero and hero.Head.Position or V3(6000, 5, 20)
   return look(hp + V3(2.4, -1.6, -9), hp + V3(0, 1.2, 3)), 52, 0.003
@@ -289,7 +289,7 @@ update = function(t, k, S)
   end
   local x = lerp(5992, 5992, k)
   local z = lerp(-14, 26, S.ease(k))
-  return look(V3(5996.8, 2.6, z), V3(5984, 3.9, z + 5)), 64, 0.004
+  return look(V3(5997.5, 3.2, z - 4), V3(5987, 4.2, z + 9)), 62, 0.004
 end, focus = function() return 9 end, focusR = 6, far = 0.3}
 
 -- ===================== 42  83.75-85.70  "They crossed the hall and sat down behind me." bird's-eye =====================

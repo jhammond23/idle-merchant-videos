@@ -87,7 +87,7 @@ update = function(t, k, S)
   if hero then
     local sh = sm(34.85, 35.0, t) * (1 - sm(35.05, 35.2, t))
     local a = sm(35.15, 35.4, t)
-    howl(hero, a)
+    M.over(hero, {neck = {rad(13) * a, 0, 0}, waist = {rad(4) * a, 0, 0}, ls = {rad(-10) * a, 0, rad(-14) * a}, rs = {rad(-10) * a, 0, rad(14) * a}})
     if a < 0.1 then M.over(hero, {ls = {0, 0, rad(-40) * sh}, rs = {0, 0, rad(40) * sh}, le = {rad(60) * sh, 0, 0}, re = {rad(60) * sh, 0, 0}}) end
     S.face(hero, a > 0.3 and "open" or "smug")
   end
@@ -106,7 +106,7 @@ update = function(t, k, S)
   local a = sm(36.7, 37.0, t) * (1 - sm(38.2, 38.5, t))
   if d then
     M.quadIdle(S, d, t, {neck = 0})
-    S.cj(d, "Neck", CFrame.Angles(rad(58) * a, rad(-25) * (1 - a), 0)); S.cj(d, "Head", CFrame.Angles(rad(20) * a, 0, 0))
+    S.cj(d, "Neck", CFrame.Angles(rad(36) * a, rad(-25) * (1 - a), 0)); S.cj(d, "Head", CFrame.Angles(rad(12) * a, 0, 0))
     S.cj(d, "Jaw", CFrame.Angles(rad(26) * a * (0.75 + 0.25 * sin(t * 10)), 0, 0)); S.cj(d, "Body", CFrame.Angles(rad(-6) * a, 0, 0))
   end
   local pr = S.act("Prince")
@@ -294,12 +294,18 @@ update = function(t, k, S)
     local u = clamp((t - 52.7) / 1.5, 0, 1)
     local start = V3(26000.5, 45, 19)
     local nose, top = V3(26000.2, 50.5, 23.0), V3(26000, 66.0, 43.5)
-    local uu = eout(u)
+    local NS = 6
+    local s = u * NS; local st = math.floor(s); local f = s - st
+    local uu = math.min(1, (st + sm(0.15, 0.75, f)) / NS)
     local p = uu < 0.2 and start:Lerp(nose, uu / 0.2) or nose:Lerp(top, (uu - 0.2) / 0.8)
+    local reach = (u < 1) and sin(math.pi * f) or 0
     hero:PivotTo(CF(p + V3(0, hip, 0)) * CFrame.Angles(0, rad(180), 0))
     local climb = (u < 1) and 1 or 0
-    M.over(hero, {ls = {rad(150) * climb + rad(20) * sin(t * 12) * climb, 0, 0}, rs = {rad(150) * climb - rad(20) * sin(t * 12) * climb, 0, 0},
-      lh = {rad(40) * climb * sin(t * 12), 0, 0}, rh = {rad(-40) * climb * sin(t * 12), 0, 0}})
+    local alt = (st % 2 == 0) and 1 or -1
+    M.over(hero, {ls = {rad(130 + 40 * reach * alt) * climb, 0, rad(-12) * climb}, rs = {rad(130 - 40 * reach * alt) * climb, 0, rad(12) * climb},
+      le = {rad(40 * (1 - reach)) * climb, 0, 0}, re = {rad(40 * (1 - reach)) * climb, 0, 0},
+      lh = {rad(50 * reach * alt) * climb, 0, 0}, rh = {rad(-50 * reach * alt) * climb, 0, 0}, lk = {rad(-60 * reach) * climb, 0, 0}, rk = {rad(-60 * reach) * climb, 0, 0},
+      waist = {rad(-14) * climb, 0, 0}})
     if u >= 1 then M.over(hero, {ls = {rad(20), 0, rad(-30)}, rs = {rad(20), 0, rad(30)}, lh = {rad(80), 0, 0}, rh = {rad(80), 0, 0}}) end
     S.face(hero, u >= 1 and "laugh" or "determined")
   end
