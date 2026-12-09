@@ -229,8 +229,10 @@ local function gloveDown(S, wob)
   return g
 end
 -- the drawbridge hand: the left arm lowers flat in front of me (u 0..1)
+-- (solved by FK search: the gauntlet lies palm up on the cobbles at about (4991.6, 5.6, 21.4), fingers toward me)
 local function bridgeP(u)
-  return {kneel = 1, bow = 1, lean = 18 * u, lArm = {lerp(6, 62, u), 0, lerp(-6, 6, u), lerp(10, 8, u)}, extra = {lw = {0, rad(-80 * u), 0}}}
+  return {kneel = 1, bow = 1, lean = 43 * u, drop = 2 * u, nx = 38 * u,
+    lArm = {lerp(6, 116, u), lerp(0, 112, u), lerp(-6, -53, u), lerp(30, 13, u)}, extra = {lw = {0, rad(-13 * u), rad(84 * u)}}}
 end
 
 -- 21  30.50-32.30  "The king takes knights that rare."  the king on his castle wall points; soldiers stream out over the drawbridge
@@ -293,7 +295,7 @@ D(24, 35.70, 36.70, {need = {"Knight", "Sol1", "KneelDust"}, update = function(t
   local hit = imp(t, 36.18, 5)
   solAll(S, t, function(i, m) if t < 36.18 then haul(S, t, i, m) else M.idle(m, t, i); M.over(m, {waist = {rad(-14), 0, 0}, ls = {rad(60), 0, rad(-30)}, rs = {rad(60), 0, rad(30)}}) end; S.face(m, t < 36.18 and "angry" or "shock") end)
   town(S, t, t > 36.2 and "gasp" or "neutral", V3(X0, 20, KZ))
-  return look(V3(X0 + 24, 3, 12), V3(X0, 30, KZ - 2)), 62, 0.001 + 0.05 * hit
+  return look(V3(X0 + 16, 3, -4), V3(X0, 28, KZ - 4)), 66, 0.001 + 0.05 * hit
 end})
 
 -- 25  36.70-37.35  "To me."  over my shoulder: the bowed visor in front of me
@@ -436,17 +438,22 @@ D(36, 53.25, 54.55, {need = {"Knight", "Hero"}, update = function(t, k, S)
   local h = S.act("Hero"); local hip = h and h:GetAttribute("Hip") or 2.2
   local hpos = hand and hand.Position or V3(X0 - 8, 4, 20)
   local top = hand and topOf(hand) or 4
-  local p0, p1 = V3(X0, 0, 13), V3(hpos.X + 1.5, 0, hpos.Z - 8)
+  local p0, p1 = V3(X0, 0, 13), V3(hpos.X + 1, 0, hpos.Z - 9.5)
   local yaw = yawTo(p0, V3(hpos.X, 0, hpos.Z))
   local pos
-  if t < 54.05 then
-    pos = M.walk(h, t, 53.3, 54.05, p0, p1, {run = true, a0 = 0.15, a1 = 0.05, y = GY + hip})
+  if t < 53.95 then
+    pos = M.walk(h, t, 53.3, 53.95, p0, p1, {run = true, a0 = 0.15, a1 = 0.1, y = GY + hip})
   else
-    local u = sm(54.05, 54.42, t)
-    local q = p1:Lerp(V3(hpos.X, 0, hpos.Z - 1), u)
+    -- scramble up the fingers in pulls, then stand on the palm
+    local u = clamp((t - 53.95) / 0.55, 0, 1)
+    local s = u * 3; local st = math.floor(s); local f = s - st
+    local v = math.min(1, (st + sm(0.1, 0.8, f)) / 3)
+    local q = p1:Lerp(V3(hpos.X, 0, hpos.Z - 1.5), v)
     pos = q
-    h:PivotTo(CF(q.X, lerp(GY + hip, top + hip - 0.3, u) + 2.4 * sin(math.pi * u), q.Z) * CFrame.Angles(0, yaw, 0))
-    M.idle(h, t, 0.3); M.over(h, {lh = {rad(50 * sin(math.pi * u)), 0, 0}, lk = {rad(-70 * sin(math.pi * u)), 0, 0}, rh = {rad(30 * sin(math.pi * u)), 0, 0}, rk = {rad(-60 * sin(math.pi * u)), 0, 0}})
+    h:PivotTo(CF(q.X, lerp(GY + hip, top + hip - 0.3, v), q.Z) * CFrame.Angles(0, yaw, 0))
+    local r = (u < 1) and sin(math.pi * f) or 0
+    local alt = (st % 2 == 0) and 1 or -1
+    M.idle(h, t, 0.3); M.over(h, {ls = {rad(130 + 30 * r * alt), 0, 0}, rs = {rad(130 - 30 * r * alt), 0, 0}, lh = {rad(50 * r), 0, 0}, lk = {rad(-60 * r), 0, 0}, rh = {rad(20 * r), 0, 0}, waist = {rad(-18 * (1 - v * 0.6)), 0, 0}})
   end
   if h then S.hface(h, "grin2") end
   town(S, t, "gasp", headOf(h))
@@ -469,7 +476,9 @@ end})
 D(38, 55.40, 57.80, {need = {"Knight", "Hero"}, update = function(t, k, S)
   local w = kn(S); M.idle(w, t, 0.2)
   local u = S.ease(sm(55.4, 57.5, t))
-  kpose(S, w, {kneel = 1 - u, bow = 1 - u, lean = 18 * (1 - u), lArm = {lerp(62, 78, u), 0, lerp(6, 14, u), lerp(8, 70, u)}, extra = {lw = {0, rad(-80), 0}}}); visor(w, t)
+  local B = bridgeP(1)
+  kpose(S, w, {kneel = 1 - u, bow = 1 - u, lean = B.lean * (1 - u), drop = B.drop * (1 - u), nx = B.nx * (1 - u),
+    lArm = {lerp(116, 78, u), lerp(112, 0, u), lerp(-53, 14, u), lerp(13, 70, u)}, extra = {lw = {0, rad(-13 * (1 - u)), rad(84 * (1 - u))}}}); visor(w, t)
   local h = S.act("Hero"); M.idle(h, t, 0.3)
   rideHand(S, h, w, "L", rad(180), true)
   if h then S.hface(h, "winning") end

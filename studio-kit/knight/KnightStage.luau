@@ -261,7 +261,7 @@ local function kingKnight()
   for _, d in ipairs(m:GetDescendants()) do
     if d:IsA("Accessory") and d.Name:find("Helmet") then d:Destroy() end
   end
-  local hl = Instance.new("Highlight"); hl.Name = "Gold"; hl.FillColor = C(255, 190, 70); hl.FillTransparency = 0.6; hl.OutlineColor = C(255, 220, 140); hl.OutlineTransparency = 0.4
+  local hl = Instance.new("Highlight"); hl.Name = "Gold"; hl.FillColor = C(255, 190, 70); hl.FillTransparency = 0.82; hl.OutlineColor = C(255, 220, 140); hl.OutlineTransparency = 0.4
   hl.DepthMode = Enum.HighlightDepthMode.Occluded; hl.Parent = m
   return m
 end

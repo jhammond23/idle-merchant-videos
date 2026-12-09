@@ -236,9 +236,14 @@ local function giant(S, e)
   local stand = hip - 0.3
   local py = stand - 690 * (1 - e)
   g:PivotTo(CF(7000, py, -95) * CFrame.Angles(0, rad(180), 0))
+  -- the castle IS its helmet: hide the bare head and seat the castle on the neck
   local hd = g:FindFirstChild("Head")
-  local top = (hd and hd.Position.Y + hd.Size.Y / 2) or (py + 279)
-  local dy = max(0, top - 26)
+  if hd and hd.LocalTransparencyModifier < 1 then
+    hd.LocalTransparencyModifier = 1
+    for _, d in ipairs(hd:GetDescendants()) do if d:IsA("Decal") then d.Transparency = 1 end end
+  end
+  local neck = (hd and hd.Position.Y - hd.Size.Y / 2) or (py + 143)
+  local dy = max(0, neck - 6)
   H.castleLift(dy)
   local ride = S.act("CastleRide")
   if ride then
