@@ -90,7 +90,8 @@ L[20] = {t0 = 32.56, t1 = 35.26, light = "storm",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   -- pull back and rise from over the south wall: the fort shrinks while the horde fills the far ridge
-  local cam = V3(CX + 3, 26, CZ + 58):Lerp(V3(CX + 5, 70, CZ + 150), S.ease(k))
+  -- long lens from behind the fort: our wall in the bottom of frame, the horde stacked on the ridge right above it
+  local cam = V3(CX - 6, 46, CZ + 212):Lerp(V3(CX - 5, 42, CZ + 186), S.ease(k))
   for _, m in ipairs(S.stage:GetChildren()) do
     if m.Name:find("^Sk") then
       local ph = m:GetAttribute("Ph") or 0
@@ -103,8 +104,8 @@ update = function(t, k, S)
       m:PivotTo(base * CF(0, 0.15 * math.abs(sin(t * 5 + i)), -(t - 32.56) * 1.1))
     end
   end
-  return look(cam, V3(CX, 12, -80):Lerp(V3(CX, 8, -120), S.ease(k))), 62
-end, focus = function() return 220 end, focusR = 200, far = 0.02}
+  return look(cam, V3(CX - 6, 16, -120)), 32
+end, focus = function() return 300 end, focusR = 260, far = 0.02}
 -- 21  35.26-38.96  "Three hundred shares, and we build a giant stone wall before dark."  a golden ghost wall rises around the fort
 L[21] = {t0 = 35.26, t1 = 38.96, light = "sunset",
 init = function(S) H.prepAll(S) end,
@@ -133,8 +134,7 @@ L[22] = {t0 = 38.96, t1 = 40.63, light = "storm",
 init = function(S) H.prepAll(S) end,
 update = function(t, k, S)
   -- the army's point of view: over the front line's shoulders, the vanguard marching ahead, our tiny fort far away
-  local gy = H.topAt(CX + 2, -134)
-  local cam = V3(CX + 2.2, gy + 4.2, -133):Lerp(V3(CX + 1.8, gy + 3.9, -130.5), S.ease(k))
+  local cam = V3(CX + 1.5, 14, -137):Lerp(V3(CX + 1.2, 13.5, -134), S.ease(k))
   for i = 1, 9 do
     local m = S.act("Sk" .. i)
     if m then
@@ -145,7 +145,7 @@ update = function(t, k, S)
     end
   end
   if once(S, "fog") then H.warmFog(S) end
-  return look(cam, V3(CX, 9, -20)) * ANG(0, 0, rad(10)), 56
+  return look(cam, V3(CX, 5, 0)) * ANG(0, 0, rad(10)), 66
 end, focus = function() return 60 end, focusR = 80, far = 0.05}
 -- 23  40.63-42.66  "Pebble's going to need a bigger shell."  Pebble pulls into his shell and trembles; Max glances down
 L[23] = {t0 = 40.63, t1 = 42.66, light = "sunset",
@@ -203,7 +203,7 @@ end, focus = function() return 6.5 end, focusR = 3, far = 0.35}
 -- ===================== THE ASK =====================
 -- 27  47.32-50.19  "The more you share, the more of the castle opens up tomorrow."  very high orbit: fort, ruins, the horde on the ridge
 L[27] = {t0 = 47.32, t1 = 50.19, light = "sunset",
-init = function(S) H.prepAll(S) end,
+init = function(S) H.prepAll(S); H.clearAir() end,
 update = function(t, k, S)
   -- high orbit: the fort a small ring on the plain, ruins smoking, the horde camped on the far ridge
   local a = lerp(8, 34, S.ease(k))

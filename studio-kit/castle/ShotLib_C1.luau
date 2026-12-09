@@ -114,7 +114,7 @@ end, focus = function() return 6.6 end, focusR = 3, far = 0.35}
 -- ===================== THE CASTLE =====================
 -- 7  9.95-11.72  "Welcome to the last castle standing."  extreme wide: the fort alone on the plain among smoking ruins of fallen castles
 L[7] = {t0 = 9.95, t1 = 11.72, light = "sunset",
-init = function(S) H.prepAll(S) end,
+init = function(S) H.prepAll(S); H.clearAir() end,
 update = function(t, k, S)
   -- world-building wide: the little fort alone on the plain, the smoking ruins of the castles that already fell, mountains all round
   local cam = V3(20330, 230, 420):Lerp(V3(20296, 212, 382), S.ease(k))

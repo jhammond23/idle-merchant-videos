@@ -74,6 +74,11 @@ function H.resetWall()
   local St = WORLD.Set:FindFirstChild("Stockade"); if not St then return end
   for _, p in ipairs(St:GetChildren()) do local r = p:GetAttribute("RestCF"); if r then p.CFrame = r end end
 end
+-- thin the sunset haze for the big world-building wides (the next shot's staging puts the preset back)
+function H.clearAir(d)
+  local a = game:GetService("Lighting"):FindFirstChildOfClass("Atmosphere")
+  if a then a.Density = d or 0.22; a.Haze = 0.6; a.Offset = 0.1 end
+end
 function H.prepAll(S) H.resetWall(); M.preload(H.humans(S), {"idle", "walk", "run", "point", "cheer", "laugh"}) end
 function H.idleAll(S, t, skip)
   for i, m in ipairs(H.humans(S)) do if not (skip and skip[m.Name]) then M.idle(m, t, m:GetAttribute("Ph") or i * 0.77) end end
