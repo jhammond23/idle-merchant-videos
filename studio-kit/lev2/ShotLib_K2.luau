@@ -279,6 +279,12 @@ D(45, 69.02, 70.93, {focus = function() return 16 end, focusR = 14, far = 0.08, 
   local e = S.ease(k)
   return look(st.CC * V3(lerp(3.2, 2.6, e), 26.9, lerp(-19, -19.8, e)), eye:Lerp(headOf(kg), 0.2)), 56, 0.002
 end})
+local function eyeCam(eye, kg)
+  local kh = headOf(kg); local d = (kh - eye) * V3(1, 0, 1)
+  d = d.Magnitude > 0.1 and d.Unit or V3(0, 0, -1)
+  return eye + d * 4.6 + V3(0, 1.2, 0)
+end
+
 -- 46  It thought he'd rolled something bigger: from the eye, a tiny king and a tank of goldfish
 D(46, 70.93, 72.57, {update = function(t, k, S)
   S._ftScale = 2
@@ -286,8 +292,8 @@ D(46, 70.93, 72.57, {update = function(t, k, S)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
   if kg then M.lookAt(kg, eye, 0.9) end
   local e = S.ease(k)
-  local from = eye + V3(0, 24, 0) + st.CC:VectorToWorldSpace(V3(5, 0, -20))
-  return look(from, (st.CC * V3(-9, 27, -16)):Lerp(st.CC * V3(-10, 29, -15), e)), lerp(58, 52, e), 0.002
+  local from = eyeCam(eye, kg)
+  return look(from, headOf(kg):Lerp(towerMid(st, 30), lerp(0.3, 0.2, e))), lerp(84, 74, e), 0.002
 end})
 -- 47  It looked at the goldfish
 D(47, 72.57, 73.89, {update = function(t, k, S)
@@ -295,8 +301,8 @@ D(47, 72.57, 73.89, {update = function(t, k, S)
   local st = H.world(S, t)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
   local w = eout(k * 3.4)
-  local from = eye + V3(0, 24, 0) + st.CC:VectorToWorldSpace(V3(5, 0, -20))
-  return look(from, headOf(kg):Lerp(towerMid(st, 30), w)), lerp(50, 44, w), 0.002
+  local from = eyeCam(eye, kg)
+  return look(from, headOf(kg):Lerp(towerMid(st, 30), w)), lerp(70, 54, w), 0.002
 end})
 -- 48  It looked at the king
 D(48, 73.89, 74.98, {update = function(t, k, S)
@@ -304,7 +310,7 @@ D(48, 73.89, 74.98, {update = function(t, k, S)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
   if kg then M.lookAt(kg, eye, 0.9); M.over(kg, {rs = {rad(150), 0, rad(18) * sin(t * 16)}, waist = {rad(6), 0, 0}}) end
   local w = eout(k * 3.4)
-  local from = eye + V3(0, 24, 0) + st.CC:VectorToWorldSpace(V3(5, 0, -20))
-  return look(from, towerMid(st, 30):Lerp(headOf(kg), w)), lerp(46, 26, w), 0.002
+  local from = eyeCam(eye, kg)
+  return look(from, towerMid(st, 30):Lerp(headOf(kg) + V3(0, -0.6, 0), w)), lerp(54, 40, w), 0.002
 end})
 return L
