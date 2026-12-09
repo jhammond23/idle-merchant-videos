@@ -418,7 +418,7 @@ D(13, 15.85, 17.40, {need = {"IronDoor", "Hero", "Helm", "Prince"}, update = fun
   M.gesture(pr, t, "point", 15.9, {holdEnd = true}); M.over(pr, {waist = {rad(-8 + 6 * sin(t * 14)), 0, 0}}); S.face(pr, "laugh")
   town(S, t, "laugh", nil, {Prince = true})
   local e = S.ease(k)
-  return look(V3(X0 + 30 - 3 * e, 27, DZ - 48), V3(X0 + 4, 1, DZ - 14)), 52, 0.001
+  return look(V3(X0 - 4 + e, 8.5, DZ - 5), V3(X0 + 5, 2.5, 30)), 64, 0.001
 end})
 
 -- 14  17.40-19.75  "Then the Iron Door crashed down."  a rumble, then the door falls in, dust bursts out, the square flinches
