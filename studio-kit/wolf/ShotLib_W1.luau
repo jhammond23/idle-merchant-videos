@@ -84,7 +84,7 @@ update = function(t, k, S)
   for _, c in ipairs(H.CROWD) do local m = S.act(c[1]); if m then M.lookAt(m, V3(X0, 60, 300), 0.7) end end
   local pr = S.act("Prince"); if pr then howl(pr, 0.8); S.face(pr, "open") end
   local z = lerp(9.2, 12.4, eout(k * 2.2))
-  return look(V3(26000.2, 47.7, z), V3(26000.8, 57.5, 60)), lerp(64, 56, eout(k * 2)), 0.003
+  return look(V3(26000.2, 46.7, z), V3(26000.8, 56.5, 60)), lerp(64, 56, eout(k * 2)), 0.003
 end, focus = function() return 7 end, focusR = 4, far = 0.15}
 
 -- ===================== 2  1.70-3.85  "every ten-year-old howls off Dragon Cliff." bird's-eye from over the valley =====================

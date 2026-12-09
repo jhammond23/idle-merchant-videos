@@ -147,12 +147,12 @@ end
 -- ===== wolf light presets (thin air so the valley reads; warm morning; dusk; throne hall) =====
 local C = Color3.fromRGB
 H.PRE = {
-  wolf_gold = {ClockTime = 6.9, Brightness = 2.6, Exposure = 0.05, Ambient = C(78,66,60), Outdoor = C(140,122,108), AtmD = 0.2, AtmC = C(255,214,172), AtmDecay = C(150,128,138), Haze = 0.9, Glare = 0.6, Tint = C(255,242,228), Sat = 0.12, Con = 0.12, Bloom = 0.55, Diff = 1},
+  wolf_gold = {ClockTime = 6.45, Brightness = 2.4, Exposure = 0.1, Ambient = C(84,66,58), Outdoor = C(150,120,100), AtmD = 0.26, AtmC = C(255,198,150), AtmDecay = C(190,120,110), Haze = 1.5, Glare = 0.9, Tint = C(255,236,214), Sat = 0.16, Con = 0.13, Bloom = 0.6, Diff = 1},
   wolf_day = {ClockTime = 9.0, Brightness = 2.6, Exposure = 0.02, Ambient = C(74,72,78), Outdoor = C(132,130,136), AtmD = 0.18, AtmC = C(220,226,240), AtmDecay = C(140,156,186), Haze = 0.6, Glare = 0.3, Tint = C(255,250,244), Sat = 0.12, Con = 0.1, Bloom = 0.45, Diff = 1},
   wolf_dusk = {ClockTime = 18.35, Brightness = 0.9, Exposure = 0.35, Ambient = C(52,42,70), Outdoor = C(80,66,110), AtmD = 0.3, AtmC = C(150,100,140), AtmDecay = C(60,40,80), Haze = 1.6, Glare = 0.4, Tint = C(240,232,255), Sat = 0.1, Con = 0.2, Bloom = 0.8, Diff = 0.5},
   wolf_hall = {ClockTime = 14.0, Brightness = 2.0, Exposure = 0.0, Ambient = C(70,62,58), Outdoor = C(110,100,92), AtmD = 0.1, AtmC = C(220,200,180), AtmDecay = C(120,100,90), Haze = 0.2, Glare = 0, Tint = C(255,244,232), Sat = 0.1, Con = 0.14, Bloom = 0.6, Diff = 1},
 }
-H.SKY = {wolf_gold = {0.55, 0.72, C(255,214,190), 0}, wolf_day = {0.5, 0.7, C(255,255,255), 0}, wolf_dusk = {0.6, 0.8, C(150,110,160), 400}, wolf_hall = {0.5, 0.7, C(255,255,255), 0}}
+H.SKY = {wolf_gold = {0.6, 0.78, C(255,200,170), 0}, wolf_day = {0.5, 0.7, C(255,255,255), 0}, wolf_dusk = {0.6, 0.8, C(150,110,160), 400}, wolf_hall = {0.5, 0.7, C(255,255,255), 0}}
 function H.light(S, name)
   for k, v in pairs(H.PRE) do S.presets[k] = v end
   for k, v in pairs(H.SKY) do S.sky[k] = v end
