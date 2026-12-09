@@ -340,7 +340,7 @@ S[21] = function()
 end
 
 -- ======================= THE SQUARE: soldiers, the kneel, the duke's son =======================
-S[22] = function() square({kids = false, prince = true}); knight("Knight", X0, H.KZ, 0); soldiers(true) end
+S[22] = function() square({kids = false, prince = true}); knight("Knight", X0, H.KZ, 0); soldiers(true); bigDust("KneelDust", CF(X0 + 4, 1, 22), 0.3) end
 S[23] = S[22]
 S[24] = S[22]
 S[25] = S[22]
@@ -353,7 +353,7 @@ S[31] = S[29]
 S[32] = function() square({kids = false, paladin = true}); knight("Knight", X0, H.KZ, 0); soldiers(false, 6) end
 S[33] = S[32]
 S[34] = S[32]
-S[35] = function() square({kids = false}); knight("Knight", X0, H.KZ, 0) end
+S[35] = function() square({kids = false}); knight("Knight", X0, H.KZ, 0); bigDust("KneelDust", CF(X0 - 8, 1, 21), 0.2) end
 S[36] = S[35]
 S[37] = S[35]
 S[38] = S[35]
