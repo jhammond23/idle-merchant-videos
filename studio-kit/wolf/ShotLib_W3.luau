@@ -52,6 +52,7 @@ end
 local EYE_AT = V3(6000, 8.6, 54.5)
 local function doorEye(S)
   local w = S.act("Titan"); if not w then return nil, EYE_AT end
+  if S._noTitan then w:PivotTo(CF(6000, -600, 400)); return w, EYE_AT end
   local rel = S._eyeRel
   if not rel then rel = w:GetPivot():PointToObjectSpace(H.eyePos(w, 1)); S._eyeRel = rel end
   local rot = CFrame.Angles(0, rad(90), 0)
@@ -175,7 +176,7 @@ end, focus = function() return 60 end, focusR = 30, far = 0.2}
 
 -- ===================== 34  67.60-71.00  "The king sat on his throne with ninety-nine chained wolves." =====================
 L[34] = {t0 = 67.60, t1 = 71.00, light = "golden", need = {"King", "CW28", "Ch28"}, settle = 6,
-init = function(S) throneLight(S, false); prepAll(S) end,
+init = function(S) S._noTitan = true; throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); kingSit(S, t)
   local kg = S.act("King"); if kg then S.face(kg, "smug") end
@@ -200,7 +201,7 @@ end, focus = function() return 80 end, focusR = 40, far = 0.1}
 
 -- ===================== 36  72.80-74.15  "One hundred." low on the king =====================
 L[36] = {t0 = 72.80, t1 = 74.15, light = "golden", need = {"King"}, settle = 6,
-init = function(S) throneLight(S, true); prepAll(S) end,
+init = function(S) S._noTitan = true; throneLight(S, true); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t)
   if kg then M.lookAt(kg, V3(6000, 20, 60), 1); S.face(kg, "smug"); M.talk(kg, t, "King", 1.1) end
@@ -212,7 +213,7 @@ end, focus = function() return 6 end, focusR = 3, far = 0.4}
 
 -- ===================== 37  74.15-77.70  "Then he frowned. 'Titan Wolves don't kneel to kids. So what are you?'" Dutch =====================
 L[37] = {t0 = 74.15, t1 = 77.70, light = "golden", need = {"King"}, settle = 6,
-init = function(S) throneLight(S, true); prepAll(S) end,
+init = function(S) S._noTitan = true; throneLight(S, true); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t)
   if kg then
@@ -249,12 +250,12 @@ update = function(t, k, S)
   if hero then M.over(hero, {neck = {rad(42) * a, 0, 0}, waist = {rad(10) * a, 0, 0}}); S.face(hero, a > 0.3 and "open" or "neutral") end
   wolvesState(S, t, "lie")
   local hp = hero and hero.Head.Position or V3(6000, 5, 20)
-  return look(hp + V3(1.5, -3.2, -4.6), hp + V3(0, 1.5, 4)), 62, 0.003
+  return look(hp + V3(2.4, -1.6, -9), hp + V3(0, 1.2, 3)), 52, 0.003
 end, focus = function() return 5 end, focusR = 3, far = 0.3}
 
 -- ===================== 40  79.60-81.85  "All ninety-nine wolves howled back." high orbit =====================
 L[40] = {t0 = 79.60, t1 = 81.85, light = "golden", need = {"CW28", "King"}, settle = 6,
-init = function(S) throneLight(S, false); prepAll(S) end,
+init = function(S) S._noTitan = true; throneLight(S, false); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t); if kg then S.face(kg, "shock") end
   wolvesState(S, t, "howl", sm(79.65, 80.0, t))
@@ -326,7 +327,7 @@ end, focus = function() return 7 end, focusR = 4, far = 0.4}
 
 -- ===================== 45  90.70-92.60  "The king didn't count. He smiled." high on the king =====================
 L[45] = {t0 = 90.70, t1 = 92.60, light = "golden", need = {"King"}, settle = 6,
-init = function(S) throneLight(S, true); prepAll(S) end,
+init = function(S) S._noTitan = true; throneLight(S, true); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t)
   if kg then M.lookAt(kg, V3(6000, 5, 20), 1); S.face(kg, t > 91.9 and "smile" or "neutral") end
@@ -338,7 +339,7 @@ end, focus = function() return 7 end, focusR = 3, far = 0.4}
 
 -- ===================== 46  92.60-95.35  "'I was ten once, too.' And he howled." low, the king stands and howls =====================
 L[46] = {t0 = 92.60, t1 = 95.35, light = "golden", need = {"King"}, settle = 6,
-init = function(S) throneLight(S, true); prepAll(S) end,
+init = function(S) S._noTitan = true; throneLight(S, true); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t)
   local kg = S.act("King")
