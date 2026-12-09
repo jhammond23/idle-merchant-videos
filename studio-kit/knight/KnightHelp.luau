@@ -84,7 +84,7 @@ end
 function H.visor(w, a)
   for _, n in ipairs({"VisorLightL", "VisorLightR"}) do
     local v = w and w:FindFirstChild(n, true)
-    if v then v.Transparency = 1 - 0.95 * a; local pl = v:FindFirstChildOfClass("PointLight"); if pl then pl.Brightness = 4 * a end end
+    if v then v.Transparency = 1 - 0.95 * a; local pl = v:FindFirstChildOfClass("PointLight"); if pl then pl.Brightness = 1.2 * a; pl.Range = 16 end end
   end
 end
 function H.headPos(w) local h = w and w:FindFirstChild("Head"); return h and h.Position or V3() end

@@ -315,7 +315,7 @@ D(41, 60.15, 62.55, {pre = "k_hall", need = {"Hero", "King", "Tro8"}, update = f
   M.walk(h, t, 59.4, 62.9, V3(HX, 0, 40), V3(HX, 0, 14), {a0 = 0, a1 = 0.2, y = floorY(S, HX, 30) + hip})
   if h then S.hface(h, "determined") end
   local e = S.ease(k)
-  return look(V3(HX, 30, 20):Lerp(V3(HX, 33, 36), e), V3(HX, 2, -16)), 64, 0.001
+  return look(V3(HX + 7, 21, 22):Lerp(V3(HX + 7, 23, 34), e), V3(HX, 2, -14)), 64, 0.001
 end})
 
 -- 42  62.55-63.55  "The king laughed."  low and tilted: the king laughing on his throne
