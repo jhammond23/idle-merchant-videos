@@ -547,7 +547,7 @@ function G.giants3()
     if m then
       local h = m:FindFirstChild("Rim")
       if nm == "SHand" then
-        if sk then sk.Color = C(42, 34, 124); sk.Material = M.Neon; sk.Reflectance = 0 end
+        if sk then sk.Color = C(92, 82, 214); sk.Material = M.Neon; sk.Reflectance = 0 end
         if h then h.Adornee = m; h.OutlineColor = C(214, 200, 255); h.OutlineTransparency = 0.25; h.FillColor = C(70, 50, 170); h.FillTransparency = 0.88 end
         local pm = G.part("Motes", V3(110, 30, 130), m:GetPivot() * CF(0, 60, 10), white3, M.SmoothPlastic, nil, m); pm.Transparency = 1
         aura(pm, "HandStars", {col = C(255, 244, 210), s0 = 4, s1 = 0.4, a0 = 0, l0 = 0.8, l1 = 1.8, v0 = 1, v1 = 6, spread = 180, le = 1, li = 0, tex = SPARK, shape = BOX}, 30)
@@ -579,7 +579,7 @@ function G.giants3()
   for _, nm in ipairs({"GArm", "SArm"}) do
     local m = Instance.new("Model"); m.Name = nm
     for i = 1, 2 do
-      local p = ell("A" .. i, V3(70, 200, 70), CF(0, -3000, i * 100), nm == "GArm" and C(18, 128, 164) or C(42, 34, 124), nm == "GArm" and M.Glass or M.Neon, m)
+      local p = ell("A" .. i, V3(70, 200, 70), CF(0, -3000, i * 100), nm == "GArm" and C(18, 128, 164) or C(70, 60, 176), nm == "GArm" and M.Glass or M.Neon, m)
       p.CastShadow = false; p.Reflectance = (nm == "GArm") and 0.12 or 0
     end
     if nm == "GArm" then hlight(m, "Rim", C(200, 248, 255), 0.2, 0.9) else hlight(m, "Rim", C(214, 200, 255), 0.25, 0.88) end

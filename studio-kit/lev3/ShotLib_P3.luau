@@ -46,7 +46,7 @@ end
 local function near(d, r, far) return function() return d end, r or 8, far or 0.12 end
 local function gtag(S, st, t, ta, scale) if st.gtop then H.slam(S, "TagXG", st.gtop + V3(0, 235, 0), t, ta, scale or 1.7) end end
 -- ReplicatedStorage.ShotLib_P3 (Claude, 12-09): shots 47-68 (one in infinity, the second flick, the bay again, the coins, the king's throw, one star)
-local function stag(S, st, t) if st.stop then H.slam(S, "TagInf", st.stop + V3(0, 170, 0), t, T3.taginf, 1) end end
+local function stag(S, st, t) if st.stop then H.slam(S, "TagInf", st.stop + V3(0, 190, 0), t, T3.taginf, 1.25) end end
 local STARLOOK = H.BIGSTAR
 -- 47  from beside its shoulder: stars in the foreground, the sea giant and the town far below
 D(47, 69.00, 70.45, {update = function(t, k, S)
@@ -57,10 +57,10 @@ D(47, 69.00, 70.45, {update = function(t, k, S)
 end})
 -- 48  1 IN (infinity) slams in over its head
 D(48, 70.45, 71.89, {update = function(t, k, S)
-  local st = H.w3(S, t, {tagHaz = false}); stag(S, st, t)
+  local st = H.w3(S, t); stag(S, st, t)
   local imp = sm(T3.taginf - 0.01, T3.taginf + 0.05, t) * math.exp(-math.max(0, t - T3.taginf - 0.05) * 5)
   local hd = st.shead or (SR + V3(0, 1875, 13))
-  return look(V3(14040, 900, -60), hd + V3(0, 130, 0)), 58 - 6 * sm(T3.taginf - 0.05, T3.taginf + 0.05, t), 0.002 + 0.012 * imp
+  return look(V3(14050, 1820, 430), hd + V3(0, 120, 0)), 56 - 5 * sm(T3.taginf - 0.05, T3.taginf + 0.05, t), 0.002 + 0.01 * imp
 end})
 -- 49  two tiny kids on the jetty in front of two giants
 D(49, 71.89, 73.20, {update = function(t, k, S)
@@ -72,23 +72,24 @@ end})
 D(50, 73.20, 74.54, {focus = function() return 5 end, focusR = 4, far = 0.3, update = function(t, k, S)
   local st = H.w3(S, t, {tagHaz = true})
   local z = hazDo(S, t, "smile", {neck = {rad(14), 0, 0}}); if z then M.talk(z, t, "LilHaz", 1.0) end
-  local gl = S.act("HeroGlow"); if gl and z then gl.CFrame = CF(headOf(z) + V3(1.6, 0.4, -4.2)); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 2.4 end end
+  local gl = S.act("HeroGlow"); if gl and z then gl.CFrame = CF(headOf(z) + V3(1.8, 0.2, -5.0)); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Color = Color3.fromRGB(214, 222, 255); l.Range = 24; l.Brightness = 1.3 end end
   heroDo(S, t, "grin2", nil, H.HAZ + V3(0, 5, 0), 0.6)
   local zh = headOf(z)
-  return look(zh + V3(1.5, -1.3, -4.9), zh + V3(0.1, 0.5, 0)), 34, 0.0008
+  return look(zh + V3(1.5, -1.0, -5.6), zh + V3(0.1, 1.3, 0)), 44, 0.0008
 end})
 -- 51  one night-blue finger in front of the sea giant's face
 D(51, 74.54, 75.80, {update = function(t, k, S)
   local st = H.w3(S, t)
   local hd = st.ghead or (R3 + V3(0, 566, -40))
-  return look(V3(13640, 600, -470), hd + V3(0, 10, -50)), 46, 0.0008
+  return look(V3(14190, 620, -290):Lerp(V3(14180, 616, -296), k), hd + V3(0, 14, -44)), 46, 0.0008
 end})
 -- 52  FLICK
 D(52, 75.80, 76.71, {update = function(t, k, S)
   local st = H.w3(S, t)
   local imp = sm(T3.flick2 - 0.01, T3.flick2 + 0.04, t) * math.exp(-math.max(0, t - T3.flick2 - 0.04) * 4)
-  local back = sm(T3.flick2, T3.flick2 + 0.16, t)
-  return look(V3(13640, 600, -470), V3(13950, 560, lerp(-490, -420, back))), lerp(46, 78, back), 0.002 + 0.05 * imp
+  local back = sm(T3.flick2, T3.flick2 + 0.2, t)
+  local hd = st.ghead or (R3 + V3(0, 566, -40))
+  return look(V3(14180, 616, -296), hd + V3(0, 14, -44 * (1 - back))), lerp(46, 62, back), 0.002 + 0.02 * imp
 end})
 -- 53  the king's one of one flies backward over the bay
 D(53, 76.71, 78.25, {update = function(t, k, S)
@@ -124,7 +125,7 @@ D(57, 82.08, 84.55, {focus = function() return 5 end, focusR = 5, far = 0.25, up
   local h = heroDo(S, t, false); if h then heroTalk(S, h, t) end
   hazDo(S, t, "smile")
   local hh = headOf(h)
-  local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(hh + V3(2.4, 1.2, -4.4)); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 2.2 end end
+  local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(hh + V3(2.4, 1.2, -4.4)); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Color = Color3.fromRGB(214, 222, 255); l.Range = 24; l.Brightness = 0.9 end end
   return look(hh + V3(2.7, -0.9, -4.9), hh + V3(0.1, 0.25, 0)), 38, 0.0008
 end})
 -- 58  the star giant opens its hand over the town

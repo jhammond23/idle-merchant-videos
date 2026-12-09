@@ -723,7 +723,7 @@ function H.back3(S, t, st, o)
 end
 
 -- ===== the giants =====
-local function gput(S, m, cf, melt)
+local function gput(S, m, cf, melt, wide)
   m:PivotTo(cf)
   S._sk = S._sk or {}
   local sk = S._sk[m]; if sk == nil then sk = m:FindFirstChild("Skin", true) or false; S._sk[m] = sk end
@@ -731,7 +731,7 @@ local function gput(S, m, cf, melt)
     local rel, s0 = sk:GetAttribute("Rel"), sk:GetAttribute("Size0")
     if rel and s0 then
       if melt and melt > 0.001 then
-        local ky, kx = 1 - 0.96 * melt, 1 + 1.3 * melt
+        local ky, kx = 1 - 0.96 * melt, 1 + (wide or 1.3) * melt
         sk.Size = V3(s0.X * kx, s0.Y * ky, s0.Z * kx)
         sk.CFrame = cf * CF(rel.Position.X * kx, rel.Position.Y * ky, rel.Position.Z * kx) * (rel - rel.Position)
       elseif sk.Size ~= s0 then sk.Size = s0; sk.CFrame = cf * rel end
@@ -786,7 +786,7 @@ function H.giant3(S, t, st, o)
       if nm == which then
         unpark(S, nm)
         local cf = CF(pos) * CFrame.Angles(0, rad(yaw), 0) * CFrame.Angles(rad(lean), 0, 0)
-        gput(S, m, cf, melt)
+        gput(S, m, cf, melt, (t >= T3.flick2) and 0.25 or nil)
         eyesOf(S, m, C(255, 70, 48), eyeS * (o.eyeK or 1), (melt > 0.4) and 1 or eyeA)
         st.g = m; st.gname = nm; st.gcf = cf
         st.gtop = cf * (m:GetAttribute("Top") or V3(0, 600, 40))
@@ -1172,7 +1172,7 @@ function H.fx3(S, t, st, o)
   -- the night opening over the bay, the shaft of light
   local nd = S.act("NightDisc")
   if nd then
-    local u = (t >= T3.hole - 0.1 and t < T3.landed + 5.5) and eout((t - T3.hole + 0.1) / 1.3) * (1 - sm(T3.landed + 4.2, T3.landed + 5.4, t)) or 0
+    local u = (t >= T3.hole - 0.1 and t < T3.landed + 1.7) and eout((t - T3.hole + 0.1) / 1.3) * (1 - sm(T3.landed + 0.5, T3.landed + 1.6, t)) or 0
     if o.disc then u = o.disc end
     if u > 0.01 then nd.Size = V3(8, 2040 * u, 2040 * u); nd.CFrame = CF(13950, 2120, -680) * CFrame.Angles(0, 0, rad(90)) else nd.CFrame = CF(13950, -3000, -680) * CFrame.Angles(0, 0, rad(90)) end
   end
@@ -1258,9 +1258,9 @@ function H.fx3(S, t, st, o)
   for i, tf in ipairs({T3.flick1, T3.flick2}) do
     local r = S.act("FlickRing" .. i)
     if r then
-      local u = (t - tf) / 0.7
+      local u = (t - tf) / 0.45
       local at = (i == 1) and (st.hand and st.hand * V3(0, 0, 100)) or (st.shandCF and st.shandCF * V3(0, 0, 100))
-      if u > 0 and u < 1 and at then local R = 30 + ((i == 1) and 260 or 520) * eout(u); r.Size = V3(2, R * 2, R * 2); r.CFrame = CF(at) * CFrame.Angles(0, rad(90), 0); r.Transparency = 0.3 + 0.7 * u
+      if u > 0 and u < 1 and at then local R = 30 + ((i == 1) and 220 or 190) * eout(u); r.Size = V3(2, R * 2, R * 2); r.CFrame = CF(at) * CFrame.Angles(0, rad(90), 0); r.Transparency = 0.4 + 0.6 * u
       else r.CFrame = CF(0, -900, 0); r.Transparency = 1 end
     end
   end
