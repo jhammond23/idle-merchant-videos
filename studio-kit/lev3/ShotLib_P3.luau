@@ -28,7 +28,7 @@ local function town(S, t, mode, target)
     end
   end
 end
-local function heroDo(S, t, face, over, at, amt) local h = S.act("Hero"); if h then M.idle(h, t, 0.3); if over then M.over(h, over) end; S.hface(h, face or "determined"); if at then M.lookAt(h, at, amt or 0.6) end end return h end
+local function heroDo(S, t, face, over, at, amt) local h = S.act("Hero"); if h then M.idle(h, t, 0.3); if over then M.over(h, over) end; if face ~= false then S.hface(h, face or "determined") end; if at then M.lookAt(h, at, amt or 0.6) end end return h end
 local function hazDo(S, t, face, over, at, amt) local z = S.act("LilHaz"); if z then M.idle(z, t, 1.3); if over then M.over(z, over) end; S.face(z, face or "neutral"); if at then M.lookAt(z, at, amt or 0.6) end end return z end
 local function kingDo(S, t, face, over, at, amt) local k = S.act("King"); if k then M.idle(k, t, 0.5); if over then M.over(k, over) end; if face then S.face(k, face) end; if at then M.lookAt(k, at, amt or 0.6) end end return k end
 -- the hero speaking: his grin opens with the recorded line
@@ -119,7 +119,7 @@ end})
 -- 57  "Sixty years of coins. He needed one."
 D(57, 82.08, 84.55, {focus = function() return 5 end, focusR = 5, far = 0.25, update = function(t, k, S)
   local st = H.w3(S, t, {heroYaw = -30})
-  local h = heroDo(S, t, "grin1"); if h then heroTalk(S, h, t) end
+  local h = heroDo(S, t, false); if h then heroTalk(S, h, t) end
   hazDo(S, t, "smile")
   local hh = headOf(h)
   return look(hh + V3(2.2, -2.3, 4.6), hh + V3(0.3, 0.3, 0)), 38, 0.0008

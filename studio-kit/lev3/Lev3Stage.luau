@@ -607,9 +607,10 @@ function G.crown3()
     for _, d in ipairs(s:GetChildren()) do d.CastShadow = false end
     for _, d in ipairs(s2:GetChildren()) do d.CastShadow = false end
     s.PrimaryPart = hull; s.Parent = sm; s2.WorldPivot = hull.CFrame; s2.Parent = sl
+    s:ScaleTo(0.3); s2:ScaleTo(0.3)
   end
-  hlight(sm, "ShipGlow", C(92, 58, 34), 0.5, 0.06, true).Enabled = false
-  hlight(sl, "SailGlow", C(250, 244, 226), 0.6, 0.04, true).Enabled = false
+  hlight(sm, "ShipGlow", C(60, 180, 232), 0.25, 0.5, false).Enabled = false
+  hlight(sl, "SailGlow", C(60, 180, 232), 0.25, 0.62, false).Enabled = false
   sm.Parent = stage(); sl.Parent = stage()
 end
 -- rain, rainbow, the sky's rings, the night disc, the stars

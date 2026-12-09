@@ -28,7 +28,7 @@ local function town(S, t, mode, target)
     end
   end
 end
-local function heroDo(S, t, face, over, at, amt) local h = S.act("Hero"); if h then M.idle(h, t, 0.3); if over then M.over(h, over) end; S.hface(h, face or "determined"); if at then M.lookAt(h, at, amt or 0.6) end end return h end
+local function heroDo(S, t, face, over, at, amt) local h = S.act("Hero"); if h then M.idle(h, t, 0.3); if over then M.over(h, over) end; if face ~= false then S.hface(h, face or "determined") end; if at then M.lookAt(h, at, amt or 0.6) end end return h end
 local function hazDo(S, t, face, over, at, amt) local z = S.act("LilHaz"); if z then M.idle(z, t, 1.3); if over then M.over(z, over) end; S.face(z, face or "neutral"); if at then M.lookAt(z, at, amt or 0.6) end end return z end
 local function kingDo(S, t, face, over, at, amt) local k = S.act("King"); if k then M.idle(k, t, 0.5); if over then M.over(k, over) end; if face then S.face(k, face) end; if at then M.lookAt(k, at, amt or 0.6) end end return k end
 -- the hero speaking: his grin opens with the recorded line
@@ -49,7 +49,8 @@ local function gtag(S, st, t, ta, scale) if st.gtop then H.slam(S, "TagXG", st.g
 local function hazHand(S) local z = S.act("LilHaz"); local h = z and (z:FindFirstChild("RightHand") or z:FindFirstChild("Right Arm")); return h and h.Position or (H.HAZ + V3(1, 3, 0)) end
 local function coinInHand(S, t, show)
   local c = S.act("Coin1"); if not c then return end
-  if show then c.Transparency = 0; c.CFrame = CF(hazHand(S) + V3(0, 0.55, -0.1)) * CFrame.Angles(0, t * 2.2, rad(90)) else c.Transparency = 1 end
+  if c.Size.Y > 0.6 then c.Size = V3(0.1, 0.55, 0.55) end
+  if show then c.Transparency = 0; c.CFrame = CF(hazHand(S) + V3(0, 0.4, -0.1)) * CFrame.Angles(0, t * 2.2, rad(90)) else c.Transparency = 1 end
 end
 -- 25  the turtle thumps down on its back
 D(25, 36.31, 37.58, {update = function(t, k, S)
@@ -63,12 +64,12 @@ end})
 D(26, 37.58, 38.88, {update = function(t, k, S)
   local st = H.w3(S, t)
   local tp = st.T.Position
-  return look(tp + V3(70, 10, 96), tp + V3(-4, 24, 20)), 56, 0.0015
+  return look(V3(14046, 62, -104):Lerp(V3(14040, 58, -110), k), tp + V3(0, 8, 0)), 58, 0.0015
 end})
 -- 27  the Leviathan on the lighthouse lifts its tail in a weak wave
 D(27, 38.88, 39.82, {update = function(t, k, S)
   local st = H.w3(S, t)
-  return look(V3(14008, 6, -12), V3(13938, 46, -74)), 30, 0.001
+  return look(V3(13852, 54, -122), V3(13936, 50, -76)), 46, 0.001
 end})
 -- 28  me, alone at the end of the jetty
 D(28, 39.82, 40.85, {focus = function() return 9 end, focusR = 7, far = 0.2, update = function(t, k, S)
@@ -84,8 +85,8 @@ D(29, 40.85, 42.15, {update = function(t, k, S)
   local st = H.w3(S, t)
   local kg = kingDo(S, t, "smug", {ls = {rad(150), 0, rad(-26) + rad(8) * sin(t * 12)}, rs = {rad(150), 0, rad(26) - rad(8) * sin(t * 12)}, waist = {rad(-12) + rad(4) * sin(t * 12), 0, 0}})
   local kh = headOf(kg)
-  local dir = V3(0.28, 0, 0.96)
-  return look(kh + dir * 24 + V3(0, -4.5, 0), kh + V3(-2, 14, -10)), 74, 0.002
+  local dir = V3(0.5, 0, 0.87)
+  return look(kh + dir * 13 + V3(0, -1.6, 0), kh + V3(-1, 4.5, -5)), 72, 0.002
 end})
 -- 30  "Now take the boy."
 D(30, 42.15, 43.43, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
@@ -99,26 +100,26 @@ end})
 D(31, 43.43, 45.56, {update = function(t, k, S)
   local st = H.w3(S, t); town(S, t, "gasp", st.palm)
   heroDo(S, t, "shocked", UP, st.palm, 0.6); hazDo(S, t, "shock", UP, st.palm, 0.6)
-  return look(V3(14012.5, 5.2, -10.5), V3(14008, lerp(150, 110, S.ease(k)), -130)), 84, 0.0012
+  return look(V3(14010.5, 5.2, -9.5), V3(14024, lerp(170, 120, S.ease(k)), -130)), 86, 0.0012
 end})
 -- 32  everyone steps back; two small figures stay
 D(32, 45.56, 47.60, {update = function(t, k, S)
   local st = H.w3(S, t); town(S, t, "gasp", st.palm)
   heroDo(S, t, "determined", UP, st.palm, 0.5); hazDo(S, t, "shock", UP, st.palm, 0.5)
   local e = S.ease(k)
-  return look(V3(14014, lerp(70, 58, e), -46), V3(14018, 0, -13)), 60, 0.001
+  return look(V3(14002, lerp(10, 8, e), lerp(-33, -31, e)), V3(14017, 2.5, -16)), 60, 0.001
 end})
 -- 33  me and the new kid, side by side; his name tag pops in
-D(33, 47.60, 49.54, {focus = function() return 10 end, focusR = 10, far = 0.12, update = function(t, k, S)
+D(33, 47.60, 49.54, {focus = function() return 12 end, focusR = 10, far = 0.12, update = function(t, k, S)
   local st = H.w3(S, t)
-  heroDo(S, t, "determined", nil, H.HAZ + V3(0, 5, 0), 0.5 * sm(47.7, 48.2, t)); hazDo(S, t, "neutral", {rs = {rad(70), 0, rad(-14)}})
+  heroDo(S, t, "determined", nil, H.HAZ + V3(0, 5, 0), 0.5 * sm(47.7, 48.2, t)); hazDo(S, t, "neutral", {rs = {rad(46), 0, rad(-14)}})
   coinInHand(S, t, true); town(S, t, "gasp")
-  return look(V3(14012.4, 0.2, -28.6), V3(14011.9, 5.6, -18)), 50, 0.001
+  return look(V3(14013.2, 0.6, -30.6), V3(14012.4, 5.9, -18.4)), 50, 0.001
 end})
 -- 34  Lil Haz looks at his one coin
 D(34, 49.54, 50.90, {focus = function() return 5 end, focusR = 4, far = 0.3, update = function(t, k, S)
   local st = H.w3(S, t, {tagHaz = false})
-  local z = hazDo(S, t, "neutral", {rs = {rad(84), 0, rad(-18)}, neck = {rad(-10) + rad(22) * sm(50.2, 50.6, t), 0, 0}})
+  local z = hazDo(S, t, "neutral", {rs = {rad(58), 0, rad(-18)}, neck = {rad(-14) + rad(22) * sm(50.2, 50.6, t), 0, 0}})
   heroDo(S, t, "determined"); coinInHand(S, t, true)
   local zh = headOf(z)
   if once(S, "gl") then local g = S.act("Glint"); if g then g.CFrame = CF(hazHand(S) + V3(0, 0.6, -0.2)) end; S.emit("Glint", 4) end
@@ -133,27 +134,29 @@ end})
 -- 36  "The sea is right there."
 D(36, 52.80, 53.92, {focus = function() return 5 end, focusR = 4, far = 0.3, update = function(t, k, S)
   local st = H.w3(S, t)
-  local h = heroDo(S, t, "determined", POINTUP); if h then heroTalk(S, h, t) end
+  local h = heroDo(S, t, false, POINTUP); if h then heroTalk(S, h, t) end
   hazDo(S, t, "neutral", UP); coinInHand(S, t, true)
   local hh = headOf(h)
-  return look(hh + V3(-1.9, -2.3, -4.6), hh + V3(0, 0.2, 0)), 36, 0.0008
+  return look(hh + V3(-1.9, -1.6, -4.8), hh + V3(0, 0.3, 0)), 36, 0.0008
 end})
 -- 37  "Throw it at the hand."  (the two of us from below, the palm overhead)
 D(37, 53.92, 55.12, {update = function(t, k, S)
-  local st = H.w3(S, t)
-  local h = heroDo(S, t, "determined", POINTUP); if h then heroTalk(S, h, t) end
+  local st = H.w3(S, t, {tagHaz = false})
+  local h = heroDo(S, t, false, {rs = {rad(150), 0, rad(-14)}, neck = {rad(20), 0, 0}}); if h then heroTalk(S, h, t) end
   hazDo(S, t, "open", UP, st.palm, 0.6); coinInHand(S, t, true)
-  return look(V3(14012, 0.8, -13.6), V3(14009, 110, -112)), 90, 0.001
+  local pl = st.palm or V3(14052, 180, -126)
+  return look(V3(14007.5, 0.8, -12.6), V3(14030, 130, -100)), 92, 0.001
 end})
 -- 38  he throws
 D(38, 55.12, 56.30, {update = function(t, k, S)
-  local st = H.w3(S, t)
+  local st = H.w3(S, t, {tagHaz = false})
   heroDo(S, t, "grin1", UP, st.palm, 0.6)
   local w = sm(55.12, 55.3, t); local r = sm(T3.throw - 0.04, T3.throw + 0.08, t)
   hazDo(S, t, "open", {rs = {rad(lerp(40, 200, r) - 70 * w * (1 - r)), 0, rad(-10)}, waist = {rad(lerp(10, -16, r)), 0, 0}, ls = {rad(40), 0, rad(-30)}}, st.palm, 0.5)
   coinInHand(S, t, t < T3.throw)
-  local up = sm(T3.throw, 56.3, t)
-  return look(V3(14026, 3.4, -18), V3(14013, lerp(4, 40, up), lerp(-18.6, -34, up))), lerp(52, 70, up), 0.002
+  local up = sm(T3.throw, 56.25, t)
+  local pl = st.palm or V3(14052, 180, -126)
+  return look(V3(14004, 2.2, -8.5), V3(14013, 4.5, -18.6):Lerp(pl, up * 0.8)), lerp(58, 76, up), 0.002
 end})
 -- 39  the coin sinks into the palm and keeps going
 D(39, 56.30, 58.19, {update = function(t, k, S)
@@ -181,23 +184,23 @@ D(42, 60.50, 61.60, {update = function(t, k, S)
 end})
 -- 43  rings spread across the whole sky like a pond
 D(43, 61.60, 63.34, {update = function(t, k, S)
-  local st = H.w3(S, t, {hand = false}); town(S, t, "gasp", V3(13950, 1300, -420))
+  local st = H.w3(S, t, {hand = false, tagHaz = false}); town(S, t, "gasp", V3(13950, 1300, -420))
   heroDo(S, t, "shocked", UP); hazDo(S, t, "shock", UP)
   return look(V3(14012, 2.4, -9), V3(13968, 1500, -430)), 100, 0.0008
 end})
 -- 44  the two of us looking up, gold light on our faces
-D(44, 63.34, 64.88, {focus = function() return 6 end, focusR = 6, far = 0.25, update = function(t, k, S)
-  local st = H.w3(S, t, {heroYaw = 0})
-  local up = {neck = {rad(34), 0, 0}}
+D(44, 63.34, 64.88, {focus = function() return 8 end, focusR = 6, far = 0.25, update = function(t, k, S)
+  local st = H.w3(S, t, {heroYaw = 0, tagHaz = false})
+  local up = {neck = {rad(22), 0, 0}}
   heroDo(S, t, "shocked", up); hazDo(S, t, "shock", up)
-  local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(14011.7, 12, -24); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 3 * k end end
+  local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(14011.7, 9, -25); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 3 * k end end
   local e = S.ease(k)
-  return look(V3(14011.6, lerp(10.4, 9.2, e), -24.2), V3(14011.7, 5.0, -18)), 36, 0.0008
+  return look(V3(14011.9, 3.2, lerp(-27.4, -26.4, e)), V3(14011.7, 5.3, -18)), 38, 0.0008
 end})
 -- 45  the clouds open on a circle of night; a leg comes down through it
 D(45, 64.88, 66.75, {update = function(t, k, S)
-  local st = H.w3(S, t)
-  return look(V3(13978, -16, -318), V3(13950, lerp(900, 560, S.ease(k)), -780)), 92, 0.002 + 0.012 * sm(66.2, 66.75, t)
+  local st = H.w3(S, t, {tagHaz = false}); town(S, t, "gasp", SR + V3(0, 900, 0)); heroDo(S, t, "shocked", UP); hazDo(S, t, "shock", UP)
+  return look(V3(14038, 10, 16), V3(13952, lerp(820, 640, S.ease(k)), -700)), 98, 0.002 + 0.012 * sm(66.2, 66.75, t)
 end})
 -- 46  SHARE PICTURE: the star giant stands over the sea giant
 D(46, 66.75, 69.00, {update = function(t, k, S)

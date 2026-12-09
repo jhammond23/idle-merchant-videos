@@ -875,6 +875,7 @@ function H.ships3(S, t, st, o)
     if s then
       if on then
         local p = st.gheart + (st.gcf - st.gcf.Position) * OFF[i] + V3(0, 5 * sin(t * 0.9 + i * 2), 0)
+        if typeof(o.ships) == "Vector3" then p = o.ships + (p - o.ships) * 0.3 end
         local scf = CF(p) * CFrame.Angles(rad(6) * sin(t * 0.8 + i), rad(70 + i * 40 + 8 * t), rad(8) * sin(t * 0.7 + i * 1.3))
         s:PivotTo(scf); local q = sl3 and sl3:FindFirstChild("Sails" .. i); if q then q:PivotTo(scf) end
         S._shipsOut = false
@@ -914,7 +915,7 @@ function H.handCF(t)                                   -- the sea giant's hand, 
     local d = sm(T3.hand0 - 0.2, T3.hand0 + 2.6, t)
     local d2 = sm(T3.back, T3.throw, t)
     local up = sm(T3.arm, T3.arm + 2.2, t)
-    local p = V3(14006, 330, -260):Lerp(V3(14008, 196, -150), d):Lerp(V3(14008, 172, -132), d2) + V3(0, 140 * up + 2 * sin(t * 1.2), -60 * up)
+    local p = V3(14006, 330, -260):Lerp(V3(14040, 200, -150), d):Lerp(V3(14052, 182, -126), d2) + V3(0, 140 * up + 2 * sin(t * 1.2), -60 * up)
     return CF(p) * CFrame.Angles(rad(38), 0, 0) * DOWN, "dock"
   end
   return nil

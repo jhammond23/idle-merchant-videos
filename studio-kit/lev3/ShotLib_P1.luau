@@ -28,7 +28,7 @@ local function town(S, t, mode, target)
     end
   end
 end
-local function heroDo(S, t, face, over, at, amt) local h = S.act("Hero"); if h then M.idle(h, t, 0.3); if over then M.over(h, over) end; S.hface(h, face or "determined"); if at then M.lookAt(h, at, amt or 0.6) end end return h end
+local function heroDo(S, t, face, over, at, amt) local h = S.act("Hero"); if h then M.idle(h, t, 0.3); if over then M.over(h, over) end; if face ~= false then S.hface(h, face or "determined") end; if at then M.lookAt(h, at, amt or 0.6) end end return h end
 local function hazDo(S, t, face, over, at, amt) local z = S.act("LilHaz"); if z then M.idle(z, t, 1.3); if over then M.over(z, over) end; S.face(z, face or "neutral"); if at then M.lookAt(z, at, amt or 0.6) end end return z end
 local function kingDo(S, t, face, over, at, amt) local k = S.act("King"); if k then M.idle(k, t, 0.5); if over then M.over(k, over) end; if face then S.face(k, face) end; if at then M.lookAt(k, at, amt or 0.6) end end return k end
 -- the hero speaking: his grin opens with the recorded line
@@ -84,10 +84,11 @@ D(5, 5.40, 7.30, {update = function(t, k, S)
 end})
 -- 6  three ships hang in its chest like toys in a bottle
 D(6, 7.30, 9.12, {update = function(t, k, S)
-  local st = H.w3(S, t, {ships = true})
   local e = S.ease(k)
-  local c = st.gheart or (R3 + V3(0, 430, 30))
-  return look(c + V3(lerp(50, 24, e), lerp(-70, -50, e), lerp(440, 380, e)), c + V3(0, 46, 0)), 56, 0.001
+  local c = R3 + V3(0, 430, 30)
+  local from = c + V3(lerp(50, 24, e), lerp(-70, -50, e), lerp(440, 380, e))
+  local st = H.w3(S, t, {ships = from})
+  return look(from, c + V3(0, 46, 0)), 56, 0.001
 end})
 -- 7  ONE OF ONE slams in over its head
 D(7, 9.12, 10.58, {update = function(t, k, S)
@@ -120,7 +121,7 @@ D(10, 13.95, 15.68, {update = function(t, k, S)
   local e = S.act("SandRush"); if e then e.CFrame = CF(hp + V3(0, -3, 40)) end
   if once(S, "sand") then S.rate("SandRush", 90) end
   H.tag(S, "TagL", hp + V3(0, 30, 0), 0.5 * sm(14.0, 14.2, t), 0)
-  return look(hp + V3(46, 14, 52), hp + V3(0, 12, -6)), 62, 0.006
+  return look(hp + V3(50, 44, 64), hp + V3(0, 8, -10)), 60, 0.006
 end})
 -- 11  a glowing serpent races up inside the giant's leg
 D(11, 15.68, 17.77, {update = function(t, k, S)
@@ -166,7 +167,8 @@ end})
 D(17, 24.20, 25.87, {update = function(t, k, S)
   local st = H.w3(S, t)
   local tp = st.T.Position
-  return look(tp + V3(26, 210, 150), V3(13950, 520, -404)), 74, 0.004 + 0.006 * k
+  local hd = st.ghead or V3(13950, 566, -400)
+  return look(V3(14040, 470, -270), tp:Lerp(hd, 0.3)), 86, 0.004 + 0.008 * k
 end})
 -- 18  impact: the whole giant bursts like a water balloon
 D(18, 25.87, 27.92, {update = function(t, k, S)
