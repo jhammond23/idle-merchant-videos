@@ -418,12 +418,14 @@ D(32, 45.75, 48.55, {need = {"Knight", "Prince"}, init = function(S) gloveFrom(S
   local th = imp(t, 48.0, 5) * sin((t - 48.0) * 30)
   gloveDown(S, 3 * th)
   local pr = S.act("Prince")
-  local pos = M.walk(pr, t, 45.8, 47.7, V3(5012, 0, -26), V3(5016, 0, -4), {a0 = 0.15, a1 = 0.1, y = GY + (pr and pr:GetAttribute("Hip") or 2.2)})
+  local pos = M.walk(pr, t, 45.8, 48.1, V3(5014, 0, -18), V3(5016, 0, 9), {a0 = 0.15, a1 = 0.0, y = GY + (pr and pr:GetAttribute("Hip") or 2.2)})
   S.face(pr, "smug")
+  local inside = pos and sm(4, 8, pos.Z) or 0
+  if pr then for _, d in ipairs(pr:GetDescendants()) do if d:IsA("BasePart") then d.LocalTransparencyModifier = inside end end end
   town(S, t, t > 47.3 and "smile" or "neutral", V3(5016, 3, 0), {Prince = true})
   heroDo(S, t, "grin1", nil, V3(5016, 3, 0), 0.6)
   local e = S.ease(k)
-  return look(V3(5019 + 2 * e, 22, -30), V3(5016, 2, 1)), 54, 0.001
+  return look(V3(5010 + e, 4.5, -16), V3(5016, 4, 10)), 58, 0.001
 end})
 
 -- 33  48.55-49.45  "He was fine."  he wobbles back out of the cuff, fine
@@ -442,12 +444,17 @@ D(34, 49.45, 50.90, {need = {"Knight", "Prince"}, init = function(S) gloveFrom(S
   solAll(S, t, function(i, m) M.idle(m, t, i); personKneel(m, 1, nil, 1.6); S.face(m, "laugh") end)
   gloveDown(S, 0)
   local pp = V3(5015, 0, -14)
-  local pr = S.act("Prince"); stand(S, pr, pp.X, pp.Z, yawTo(pp, V3(5030, 0, -28)), GY)
+  for i, c in ipairs(H.CROWD) do
+    local a = rad(-80 + (i - 1) * (160 / (#H.CROWD - 1)))
+    local q = pp + V3(math.sin(a) * 11, 0, -math.cos(a) * 11)
+    stand(S, S.act(c[1]), q.X, q.Z, yawTo(q, pp), GY)
+  end
+  local pr = S.act("Prince"); stand(S, pr, pp.X, pp.Z, yawTo(pp, V3(5026, 0, -26)), GY)
   M.idle(pr, t, 0.7); M.over(pr, ARMSX); S.face(pr, "angry")
   town(S, t, "laugh", nil, {Prince = true})
   heroDo(S, t, "grin2", nil, headOf(pr), 0.6)
   local e = S.ease(k)
-  return look(V3(5028 - 2 * e, 1.6, -27), V3(5008, 9, 18)), 62, 0.001
+  return look(V3(5025 - e, 3.2, -24), V3(5014, 3.5, -10)), 62, 0.001
 end})
 
 -- 35  50.90-53.25  "The knight's other hand came down like a drawbridge."  worm's-eye: the left hand lowers flat in front of me
