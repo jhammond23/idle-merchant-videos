@@ -355,7 +355,7 @@ D(27, 38.75, 39.75, {need = {"Knight", "Sol1", "Sol9"}, update = function(t, k, 
   heroDo(S, t, y > 0.5 and "grin1" or "determined")
   town(S, t, y > 0.5 and "gasp" or "neutral", V3(X0, 3, 22))
   local hit = imp(t, 39.05, 7)
-  return look(V3(X0 + 34, 13, 1), V3(X0, 2, 30)), 64 - 5 * hit, 0.001 + 0.03 * hit
+  return look(V3(X0 - 36, 12, 2), V3(X0 - 2, 2, 30)), 66 - 5 * hit, 0.001 + 0.03 * hit
 end})
 
 -- 28  39.75-41.40  "The soldiers were still inside it."  two soldiers stuck kneeling, shocked, arms pinned, wriggling

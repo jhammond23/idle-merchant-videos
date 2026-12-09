@@ -158,7 +158,7 @@ local function crowd(n, yawFn)
   for i, c in ipairs(H.CROWD) do
     if i > (n or 99) then break end
     local yaw = yawFn and yawFn(c) or math.deg(math.atan2(-(X0 - c[2]), -(H.KZ - c[3])))
-    castAt(c[1], c[1], c[2], c[3], yaw)
+    castAt(c[1], c[1], c[2], c[3], yaw, H.GY)
   end
 end
 local function prince(x, z, yaw) return castAt("Prince", "Prince", x or H.PRINCE.X, z or H.PRINCE.Z, yaw or 140) end
@@ -212,7 +212,7 @@ local function soldiers(withChains, n)
   for i, s in ipairs(H.SOL) do
     if i > (n or 99) then break end
     local yaw = math.deg(math.atan2(-(X0 - s[2]), -(H.KZ - s[3])))
-    local m = castAt(s[1], "Sol" .. i, s[2], s[3], yaw)
+    local m = castAt(s[1], "Sol" .. i, s[2], s[3], yaw, H.GY)
     if withChains and s[1] ~= "KnightCaptain" then
       local hp = m.HumanoidRootPart.Position
       local tgt = V3(X0 + (s[2] < X0 and -6 or 6), hp.Y + 8, H.KZ)
