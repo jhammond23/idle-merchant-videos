@@ -98,8 +98,18 @@ function H.headPos(w) local h = w and w:FindFirstChild("Head"); return h and h.P
 function H.eyePos(w, side) local e = w and w:FindFirstChild(side == 1 and "EyeR" or "EyeL", true); return e and e.Position or H.headPos(w) end
 -- the top of the titan's head between the ears (where the kid rides)
 function H.crown(w)
+  local ears = w:GetAttribute("_ears")
+  local list = {}
+  for _, d in ipairs(w:GetDescendants()) do if d:IsA("BasePart") and d.Name == "Base of ear" then table.insert(list, d) end end
   local h = w:FindFirstChild("Head")
-  return h.CFrame * CF(0, 13 * H.TS / 18, 4 * H.TS / 18)
+  if #list == 0 then return h.CFrame end
+  local sum = V3()
+  for _, d in ipairs(list) do sum += d.Position end
+  local mid = sum / #list
+  local up = h.CFrame.UpVector
+  local fwd = w:GetPivot().LookVector
+  local s = w:GetScale()
+  return CFrame.lookAt(mid + up * (0.5 * s / 18) - fwd * (3 * s / 18), mid + up * (0.5 * s / 18) - fwd * (3 * s / 18) + fwd)
 end
 -- ===== forest =====
 -- trees keep their rest pivot in attribute "P0" (set on the server); bendAll tips them about their base

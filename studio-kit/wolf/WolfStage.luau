@@ -157,7 +157,7 @@ end
 local function puptags(list) for _, k in ipairs(list or {1, 2, 3, 5, 6}) do G.tag("PTag" .. k, "1 IN 2", "grey", 3.6, 1.2) end end
 -- ===== forest-edge wolves (shot 3) =====
 local function edgeWolves()
-  local spots = {{25991, 146, 14}, {25999, 138, -4}, {26008, 150, -16}, {26016, 166, -10}, {25984, 162, 10}}
+  local spots = {{25987, 150, -40}, {25993, 140, -30}, {26007, 144, 30}, {26013, 156, 40}, {25979, 164, -45}}
   for i, s in ipairs(spots) do local w = G.wolf("Edge" .. i, CF(s[1], 0, s[2]), 1.2, i % 2 == 0 and "dire" or nil, true); G.ground(w, s[1], s[2], s[3]) end
   local eyes = Instance.new("Model"); eyes.Name = "DeepEyes"
   for sd = -1, 1, 2 do
@@ -197,4 +197,97 @@ S[13] = function() lipKids({hats = false}); pups(); prince(); dire(); crowd(); t
 S[14] = function() lipKids({hats = false}); pups(); prince(); dire(); crowd(); titanAt(V3(X0, 0, 200)) end
 S[15] = function() lipKids({hats = false}); pups(); prince(); dire(); crowd(); titanAt(H.KNEEL); dust("Chin", CF(X0, 46, 26), C(150, 130, 110), 3); hat("Hat_Fall1", H.HATCOL[2]); hat("Hat_Fall2", H.HATCOL[5]) end
 S[16] = function() lipKids({hats = false}); pups(); prince(); dire(); crowd(); titanAt(H.KNEEL) end
+
+-- ======================= HUNTERS, THE CHAIN, THE RIDE =======================
+local function chainLink(name, cf, sz, col, parent)
+  -- one oval link from 4 bars
+  local m = Instance.new("Model"); m.Name = name
+  local L, W, T = sz * 1.6, sz, sz * 0.28
+  G.part("A", V3(T, L, T), cf * CF(-W / 2, 0, 0), col, M.Metal, nil, m)
+  G.part("B", V3(T, L, T), cf * CF(W / 2, 0, 0), col, M.Metal, nil, m)
+  G.part("C", V3(W + T, T, T), cf * CF(0, L / 2, 0), col, M.Metal, nil, m)
+  G.part("D", V3(W + T, T, T), cf * CF(0, -L / 2, 0), col, M.Metal, nil, m)
+  m.Parent = parent or stage(); return m
+end
+function G.chain(name, p0, p1, sz, col)
+  local m = Instance.new("Model"); m.Name = name
+  local d = (p1 - p0); local n = math.max(2, math.floor(d.Magnitude / (sz * 1.25)))
+  for i = 0, n do
+    local p = p0 + d * (i / n)
+    local cf = CFrame.lookAt(p, p + d) * CFrame.Angles(rad(90), 0, 0) * CFrame.Angles(0, (i % 2) * rad(90), 0)
+    chainLink("L" .. i, cf, sz, col or C(150, 150, 160), m)
+  end
+  m.Parent = stage(); return m
+end
+local function rider(horseAs, castName, as, cf)
+  local h = G.creature("Warhorse", cf, horseAs)
+  local r = G.cast(castName, 0, 0, 0, as, 50); hip(r)
+  G.seat(r, h)
+  return h, r
+end
+local function hunters()
+  rider("Horse1", "KnightCaptain", "Captain", ycf(X0 - 4, 45, -60, 180))
+  rider("Horse2", "GuardEast", "Guard1", ycf(X0 + 8, 45, -72, 180))
+  rider("Horse3", "GuardWest", "Guard2", ycf(X0 - 14, 45, -76, 180))
+  -- the cart with chain number one hundred
+  local cart = Instance.new("Model"); cart.Name = "Cart"
+  G.part("Bed", V3(9, 1.2, 14), CF(0, 3, 0), C(110, 78, 50), M.Wood, nil, cart)
+  for sx = -1, 1, 2 do for sz2 = -1, 1, 2 do
+    G.part("Wheel", V3(0.8, 5, 5), CF(sx * 5, 2.5, sz2 * 4.5), C(80, 58, 40), M.Wood, Enum.PartType.Cylinder, cart)
+  end end
+  for i = 1, 5 do chainLink("Coil" .. i, CF(math.sin(i) * 2, 4.8 + i * 0.5, math.cos(i * 1.3) * 3) * CFrame.Angles(rad(80), rad(i * 37), 0), 2.2, C(140, 140, 150), cart) end
+  cart.WorldPivot = CF(); cart:PivotTo(CF(X0 + 2, 45, -95)); cart.Parent = stage()
+  local scroll = Instance.new("Model"); scroll.Name = "Decree"
+  local paper = G.part("Paper", V3(3.2, 4.4, 0.1), CF(), C(240, 226, 190), M.SmoothPlastic, nil, scroll)
+  G.part("RollT", V3(3.6, 0.35, 0.35), CF(0, 2.2, 0) * CFrame.Angles(0, 0, rad(90)), C(200, 170, 120), M.Wood, Enum.PartType.Cylinder, scroll)
+  G.part("RollB", V3(3.6, 0.35, 0.35), CF(0, -2.2, 0) * CFrame.Angles(0, 0, rad(90)), C(200, 170, 120), M.Wood, Enum.PartType.Cylinder, scroll)
+  local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.CanvasSize = Vector2.new(320, 440); sg.LightInfluence = 0.4; sg.Parent = paper
+  local t1 = Instance.new("TextLabel"); t1.Size = UDim2.fromScale(1, 0.25); t1.BackgroundTransparency = 1; t1.Text = "BY ORDER OF THE KING"; t1.TextScaled = true; t1.Font = Enum.Font.Garamond; t1.TextColor3 = C(80, 40, 20); t1.Parent = sg
+  local t2 = Instance.new("TextLabel"); t2.Size = UDim2.fromScale(1, 0.5); t2.Position = UDim2.fromScale(0, 0.25); t2.BackgroundTransparency = 1; t2.Text = "99"; t2.TextScaled = true; t2.Font = Enum.Font.Fondamento; t2.TextColor3 = C(150, 30, 30); t2.Parent = sg
+  local t3 = Instance.new("TextLabel"); t3.Size = UDim2.fromScale(1, 0.22); t3.Position = UDim2.fromScale(0, 0.76); t3.BackgroundTransparency = 1; t3.Text = "RARE WOLVES"; t3.TextScaled = true; t3.Font = Enum.Font.Garamond; t3.TextColor3 = C(80, 40, 20); t3.Parent = sg
+  scroll.WorldPivot = CF(); scroll:PivotTo(CF(0, -300, 0)); scroll.Parent = stage()
+end
+-- a giant paw prop resting on the lip (the titan's front paw), with its lower leg going down over the edge
+local function bigPaw(cf)
+  local w = G.titan(CF(0, -900, 0), "PawSrc")
+  local foot = w:FindFirstChild("FrontLFoot", true)
+  local knee = w:FindFirstChild("FrontLKnee", true)
+  local m = Instance.new("Model"); m.Name = "Paw"
+  local ref = foot.CFrame
+  for _, d in ipairs(w:GetDescendants()) do
+    if d:IsA("BasePart") and d ~= w.PrimaryPart then
+      local own = d
+      for _, j in ipairs({foot, knee}) do
+        if d == j or ((d.Position - j.Position).Magnitude < 10 and j == foot) then
+          local c = d:Clone(); c.Anchored = true; c.CanCollide = false
+          for _, k in ipairs(c:GetChildren()) do if not k:IsA("DataModelMesh") and not k:IsA("Decal") and not k:IsA("SurfaceAppearance") then k:Destroy() end end
+          c.CFrame = cf * ref:ToObjectSpace(d.CFrame); c.Parent = m; break
+        end
+      end
+    end
+  end
+  w:Destroy()
+  m.Parent = stage(); return m
+end
+S[17] = function() lipKids(); pups(); prince(); dire(); crowd(6); titanAt(H.KNEEL) end
+S[18] = S[17]
+S[19] = S[17]
+S[20] = S[17]
+S[21] = function() lipKids(); pups(); prince(); dire(); crowd(6); titanAt(H.KNEEL)
+  local pr = stage():FindFirstChild("Prince")
+  local leash = G.part("Leash", V3(0.15, 0.15, 3.2), CF(0, -300, 0), C(120, 70, 40), M.Fabric); leash.Name = "Leash"
+  local col = G.part("Collar", V3(1.2, 1.2, 0.3), CF(0, -300, 0), C(150, 40, 40), M.Fabric, Enum.PartType.Cylinder); col.Name = "Collar" end
+S[22] = function() hunters(); crowd(6) end
+S[23] = function() hunters(); crowd(6); lipKids() end
+S[24] = function() lipKids(); crowd(4); titanAt(H.KNEEL); bigPaw(CF(26030, 45.5, 8) * CFrame.Angles(0, rad(10), 0)); G.chain("BigChain", V3(26006, 45.6, -4), V3(26024, 45.6, 4), 1.4)
+  for i, n in ipairs({"GuardEast", "GuardWest", "KnightCaptain", "KnightSilver"}) do castAt(n, "Puller" .. i, 26004 - i * 2.6, -6 + i * 0.6, 120) end
+  G.tag("ChainTag", "No. 100", "gold", 6, 1.6) end
+S[25] = S[24]
+S[26] = function() lipKids(); pups(); prince(); dire(); crowd(6); titanAt(H.KNEEL) end
+S[27] = S[26]
+-- the ride (titan grows to 24x once it stands: "the castle towers looked like candles")
+local function bigTitan(cf) local w = G.titan(cf, "Titan"); w:ScaleTo(24); w:PivotTo(cf); w:SetAttribute("Big", true); mist(w); return w end
+S[28] = function() bigTitan(CF(X0, 45, -30)); castAt("Hero", "Hero", X0, -300, 180, -300); crowd(8) end
+S[29] = function() bigTitan(CF(X0, 45, -60)); castAt("Hero", "Hero", X0, -300, 180, -300) end
+S[30] = S[29]
 return G

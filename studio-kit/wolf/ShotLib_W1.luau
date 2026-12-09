@@ -90,8 +90,8 @@ update = function(t, k, S)
   for _, c in ipairs(H.CROWD) do local m = S.act(c[1]); if m then M.lookAt(m, V3(X0, 60, 300), 0.7) end end
   local pr = S.act("Prince"); if pr then howl(pr, 0.8); S.face(pr, "open") end
   local e = eout(k * 2.2)
-  local cam = V3(26001.2, 43.4, 30.5):Lerp(V3(26000.9, 44.0, 26.8), e)
-  return look(cam, V3(26000.2, 50.6, 16.5)), lerp(62, 52, e), 0.003
+  local cam = V3(26001.0, 47.0, 31.0):Lerp(V3(26000.8, 47.3, 27.0), e)
+  return look(cam, V3(26000.4, 50.4, 17.5)), lerp(62, 50, e), 0.003
 end, focus = function() return 7 end, focusR = 4, far = 0.15}
 
 -- ===================== 2  1.70-3.85  "every ten-year-old howls off Dragon Cliff." bird's-eye from over the valley =====================
@@ -137,7 +137,7 @@ update = function(t, k, S)
     end
   end
   local e = S.ease(k)
-  return look(V3(X0 + 0.5, lerp(5.2, 6.4, e), lerp(108, 122, e)), V3(X0, lerp(15, 21, e), 330)), lerp(44, 32, e), 0.002
+  return look(V3(X0 + 0.5, lerp(7.0, 7.6, e), lerp(106, 113, e)), V3(X0, lerp(15, 19, e), 330)), lerp(46, 38, e), 0.002
 end, focus = function() return 40 end, focusR = 30, far = 0.25}
 
 -- ===================== 4  6.30-8.40  "Most kids get a puppy." a puppy bounds along the lip into Pip's arms =====================
@@ -150,12 +150,12 @@ local function pupRun(S, t)
   local hop = math.abs(sin(u * 9.4)) * 0.9 * (1 - u * 0.4)
   local pip = S.act("TownKidPip")
   if t < 7.55 then
-    p:PivotTo(CF(pos + V3(0, hop, 0)) * CFrame.Angles(0, rad(-90), 0))
+    p:PivotTo(CF(pos + V3(0, hop, 0)) * CFrame.Angles(0, rad(90), 0))
     M.quad(S, p, (pos - PUP0).Magnitude, 20, {gallop = true, stride = 2.6, size = 0.34})
   else
     -- leap into Pip's arms and wriggle
     local v = clamp((t - 7.55) / 0.3, 0, 1)
-    local chest = pip and (pip.HumanoidRootPart.CFrame * CF(0, 0.7, -1.0)).Position or PUP1
+    local chest = pip and (pip.HumanoidRootPart.CFrame * CF(0, 0.05, -1.3)).Position or PUP1
     local arc = PUP1:Lerp(chest, v) + V3(0, sin(v * math.pi) * 1.6, 0)
     p:PivotTo(CF(arc) * CFrame.Angles(rad(-25) * v, rad(180 - 10 * v), 0))
     M.quadIdle(S, p, t * 2, {neck = 20}); S.cj(p, "Tail", CFrame.Angles(0, rad(40) * sin(t * 20), 0))
@@ -176,7 +176,7 @@ update = function(t, k, S)
   end
   for _, n in ipairs({"TownKidNell", "Hero", "Mira"}) do local m = S.act(n); if m then M.lookAt(m, pp, 0.8); S.face(m, "smile") end end
   H.tag(S, "RunTag", pp + V3(0, 3.4, 0), sm(7.75, 7.95, t), 1 - sm(7.95, 8.2, t))
-  local cam = V3(math.max(pp.X, 26004.6) - 1.4, 45.6, 27.4)
+  local cam = V3(math.max(pp.X, 26004.6) - 1.4, 46.7, 27.8)
   if t > 7.55 then cam = cam:Lerp(V3(26004.4, 46.8, 25.6), sm(7.55, 8.2, t)) end
   local tgt = (t > 7.55) and (pp + V3(0, 0.5, 0)) or (pp + V3(-1.6, 0.6, -0.6))
   if S._c4 then cam = S._c4:Lerp(cam, 0.25); tgt = S._t4:Lerp(tgt, 0.25) end
@@ -195,14 +195,14 @@ update = function(t, k, S)
       local p = S.act("Pup" .. i)
       if p then M.lookAt(m, p:GetPivot().Position, 1, -0.4) end
       local c = 0.7 + 0.3 * sin(t * 3 + i)
-      M.over(m, {waist = {rad(-18), 0, 0}, ls = {rad(40) * c, 0, 0}, rs = {rad(40) * c, 0, 0}})
+      M.over(m, {waist = {rad(-8), 0, 0}, ls = {rad(30) * c, 0, 0}, rs = {rad(30) * c, 0, 0}})
       S.face(m, (i % 2 == 0) and "laugh" or "smile")
     end
   end
   local hero = S.act("Hero"); if hero then M.lookAt(hero, V3(X0, 40, 200), 0.6); S.face(hero, "neutral") end
   local e = S.ease(k)
   local x = lerp(25985, 26010, e)
-  return look(V3(x - 4, 56.5, 33.5), V3(x + 1.5, 47.2, 18.5)), 54, 0.002
+  return look(V3(x - 3.5, 51.2, 30.5), V3(x + 1.5, 47.6, 18.5)), 54, 0.002
 end, focus = function() return 13 end, focusR = 8, far = 0.25}
 
 -- ===================== 6  11.00-12.90  "The duke's son got a dire wolf." worm's-eye: the dire wolf lands =====================
@@ -242,13 +242,13 @@ update = function(t, k, S)
   local d = S.act("Dire"); if d then M.quadIdle(S, d, t, {neck = 14, turn = -10}) end
   local pr = S.act("Prince")
   if pr then
-    M.over(pr, {ls = {rad(60), rad(40), rad(-50)}, rs = {rad(60), rad(-40), rad(50)}, le = {rad(100), 0, 0}, re = {rad(100), 0, 0}, neck = {rad(14), rad(-10), 0}, waist = {rad(6), 0, 0}})
+    M.over(pr, {ls = {rad(-10), 0, rad(-28)}, rs = {rad(-10), 0, rad(28)}, le = {rad(40), 0, 0}, re = {rad(40), 0, 0}, neck = {rad(16), rad(-12), 0}, waist = {rad(8), 0, 0}})
     S.face(pr, "smug")
   end
   local dp = d and d:GetPivot().Position or H.DIRE
   H.tag(S, "DTag", dp + V3(0, 8.6, 0), sm(13.0, 13.2, t), 1 - sm(13.2, 13.5, t))
   local e = S.ease(k)
-  return look(V3(26015.0, 47.0, 26.5):Lerp(V3(26015.4, 47.3, 24.8), e), V3(26019.0, 51.8, 15.5)), 56, 0.002
+  return look(V3(26016.2, 47.0, 27.5):Lerp(V3(26016.6, 47.3, 25.8), e), V3(26020.4, 52.0, 15.5)), 60, 0.002
 end, focus = function() return 8 end, focusR = 5, far = 0.3}
 
 -- ===================== 8  14.70-16.35  "I howled," close from below, the want =====================
@@ -258,9 +258,9 @@ update = function(t, k, S)
   idleAll(S, t); hats(S, t)
   local hero = S.act("Hero")
   local a = sm(14.85, 15.15, t)
-  if hero then howl(hero, a); S.face(hero, a > 0.4 and "open" or "neutral") end
+  if hero then howl(hero, a); M.over(hero, {ls = {rad(-6), 0, rad(-10)}, rs = {rad(-6), 0, rad(10)}}); S.face(hero, a > 0.4 and "open" or "neutral") end
   local e = S.ease(k)
-  return look(V3(26004.6, 49.4, 21.4):Lerp(V3(26004.0, 49.5, 21.0), e), V3(26000.4, 50.2, 18.6)), 46, 0.002
+  return look(V3(26003.4, 49.6, 23.2):Lerp(V3(26003.0, 49.7, 22.6), e), V3(26000.5, 50.5, 19.0)), 46, 0.002
 end, focus = function() return 4 end, focusR = 2, far = 0.5}
 
 -- ===================== 9  16.35-18.00  "...blew our hats off." frontal wide on the crowd, the hats fly =====================
@@ -398,7 +398,7 @@ update = function(t, k, S)
   local e = S.ease(k)
   local hp = hero and hero.Head.Position or V3(26000.5, 50, 19)
   local eye = H.eyePos(w, 1)
-  local cam = hp + V3(-2.6, 0.9, -6.2):Lerp(V3(-2.2, 0.8, -5.2), e)
+  local cam = hp + V3(3.4, 1.1, -6.4):Lerp(V3(3.0, 1.0, -5.4), e)
   return look(cam, eye:Lerp(hp, 0.12)), 50, 0.002
 end, focus = function() return 30 end, focusR = 20, far = 0.15}
 
