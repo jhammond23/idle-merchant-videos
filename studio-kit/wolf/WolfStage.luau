@@ -296,7 +296,9 @@ S[24] = function() titanAt(H.KNEEL)
     chainLink("LL" .. i, CFrame.lookAt(p, toe + V3(0, 0.2, 0)) * CFrame.Angles(0, rad(90), 0) * CFrame.Angles(rad(90) * (i % 2), 0, 0), 1.3, C(150, 150, 160), loop)
   end
   loop.Parent = stage()
-  G.tag("ChainTag", "No. 100", "gold", 6, 1.6) end
+  G.tag("ChainTag", "No. 100", "gold", 6, 1.6)
+  local fill = G.part("Fill", V3(1, 1, 1), CF(toe + V3(8, 12, -10)), C(0, 0, 0)); fill.Transparency = 1
+  local pl = Instance.new("PointLight"); pl.Range = 40; pl.Brightness = 2.5; pl.Color = C(255, 226, 190); pl.Parent = fill end
 S[25] = S[24]
 S[26] = function() lipKids(); pups(); prince(); dire(); crowd(6); titanAt(H.KNEEL) end
 S[27] = S[26]

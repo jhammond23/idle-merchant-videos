@@ -35,14 +35,15 @@ local function titanKneel(S, t, extra)
   if w then w:PivotTo(CF(H.KNEEL)); H.titanPose(S, w, kneelPose(1, extra)) end
   return w
 end
-local function stillTrees(S, w)
-  -- trees under the kneeling titan lie flat; the rest stand
+local function stillTrees(S, w, hide)
+  -- trees under the kneeling titan lie flat (or are hidden); the rest stand
   if not w then return end
   local piv = w:GetPivot()
   H.bendForest(function(tr)
     local d = tr.pos - piv.Position
     local side = d:Dot(piv.RightVector); local along = d:Dot(piv.LookVector)
-    if math.abs(side) < 30 and along < 100 and along > -105 then return rad(72), piv.RightVector * (side > 0 and 1 or -1) end
+    if math.abs(side) < 30 and along < 100 and along > -105 then return hide and rad(180) or rad(72), piv.RightVector * (side > 0 and 1 or -1) end
+    if hide and math.abs(side) < 60 and along < 140 and along > -60 and d:Dot(piv.RightVector) > 0 then return rad(180), piv.RightVector end
     return 0, V3(0, 0, 1)
   end, Vector3.new(X0, 400, 200))
 end
@@ -240,28 +241,28 @@ local function pullers(S, t, pull)
     end
   end
 end
-L[24] = {t0 = 47.45, t1 = 49.00, light = "golden", need = {"Paw", "BigChain", "ChainTag"}, settle = 4,
+L[24] = {t0 = 47.45, t1 = 49.00, light = "golden", need = {"BigChain", "ChainTag", "Loop"}, settle = 4,
 init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t)
-  local w = titanKneel(S, t); stillTrees(S, w)
+  local w = titanKneel(S, t); stillTrees(S, w, true)
   pullers(S, t, 1)
   H.tag(S, "ChainTag", H.TOE + V3(-9, 6.5, -5), 1, 0)
   local e = S.ease(k)
-  return look(V3(25990, 36, 50):Lerp(V3(25993, 32, 53), e), V3(26008, 3, 71)), 54, 0.002
+  return look(V3(26046, 26, 58):Lerp(V3(26042, 23, 60), e), V3(26010, 3, 70)), 52, 0.002
 end, focus = function() return 40 end, focusR = 20, far = 0.15}
 
 -- ===================== 25  49.00-50.95  "It didn't even fit around one toe." low by the toe =====================
-L[25] = {t0 = 49.00, t1 = 50.95, light = "golden", need = {"Paw", "BigChain"}, settle = 4,
+L[25] = {t0 = 49.00, t1 = 50.95, light = "golden", need = {"BigChain", "Loop"}, settle = 4,
 init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t)
-  local w = titanKneel(S, t, {head = 8 - 6 * sm(50.2, 50.7, t), turn = -8 * sm(50.2, 50.7, t)}); stillTrees(S, w)
+  local w = titanKneel(S, t, {head = 8 - 6 * sm(50.2, 50.7, t), turn = -8 * sm(50.2, 50.7, t)}); stillTrees(S, w, true)
   pullers(S, t, 1 - sm(50.0, 50.4, t))
   for i = 1, 4 do local m = S.act("Puller" .. i); if m and t > 50.1 then S.face(m, "shock") end end
   local up = sm(50.25, 50.9, t)
   local toe = H.TOE
-  return look(V3(toe.X - 9.5, 2.6, toe.Z - 9.5):Lerp(V3(toe.X - 10.5, 3.4, toe.Z - 11), up), (toe + V3(-1, 1.6, 0)):Lerp(V3(26004, 50, 50), up)), lerp(56, 64, up), 0.003
+  return look(V3(toe.X + 11, 2.8, toe.Z - 10):Lerp(V3(toe.X + 13, 3.6, toe.Z - 12), up), (toe + V3(-2, 1.6, 0)):Lerp(V3(26004, 50, 50), up)), lerp(56, 64, up), 0.003
 end, focus = function() return 10 end, focusR = 8, far = 0.3}
 
 -- ===================== 26  50.95-52.65  "The Titan Wolf lowered its head." side wide =====================
