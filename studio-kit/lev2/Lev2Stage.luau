@@ -390,6 +390,8 @@ function G.fx()
   local wv = G.part("RWave", V3(190, 6, 9), CF(0, 300, 0), C(196, 232, 240), M.SmoothPlastic); wv.Transparency = 1; wv.CastShadow = false
   G.emitter("RWaveFoam", CF(0, 300, 0), {rate = 0, col = white, s0 = 3, s1 = 8, a0 = 0.25, l0 = 0.5, l1 = 1.1, v0 = 4, v1 = 12, spread = 50, shape = Enum.ParticleEmitterShape.Box}, nil)
   local qs = G.emitter("QuaySplash", CF(14022, -3, -40), {rate = 0, col = white, s0 = 4, s1 = 11, a0 = 0.25, l0 = 0.8, l1 = 1.6, v0 = 22, v1 = 44, spread = 40, acc = V3(0, -60, 0), shape = Enum.ParticleEmitterShape.Box}); qs.Size = V3(60, 1, 6)
+  local rs = G.emitter("RiseSpray", CF(13981, -6, -55), {rate = 0, col = white, s0 = 5, s1 = 14, a0 = 0.25, l0 = 1.0, l1 = 2.2, v0 = 16, v1 = 38, spread = 45, acc = V3(0, -40, 0), shape = Enum.ParticleEmitterShape.Box}); rs.Size = V3(22, 1, 22)
+  local fs = G.emitter("FlopSplash", CF(13968, -6, -160), {rate = 0, col = white, s0 = 7, s1 = 18, a0 = 0.25, l0 = 1.0, l1 = 2.4, v0 = 20, v1 = 46, spread = 50, acc = V3(0, -50, 0), shape = Enum.ParticleEmitterShape.Box}); fs.Size = V3(60, 1, 50)
   G.emitter("KnockDust", CF(0, 300, 0), {rate = 0, col = C(210, 205, 195), s0 = 2, s1 = 7, a0 = 0.3, l0 = 0.7, l1 = 1.6, v0 = 8, v1 = 22, spread = 70, acc = V3(0, -8, 0)})
   for i = 1, 3 do local p = G.emitter("FallFoam" .. i, CF(0, 300, 0), {rate = 0, col = foam, s0 = 4, s1 = 10, a0 = 0.2, l0 = 0.9, l1 = 1.6, v0 = 6, v1 = 18, spread = 30, dir = Enum.NormalId.Bottom, acc = V3(0, -50, 0), shape = Enum.ParticleEmitterShape.Box}); p.Size = V3(10, 2, 6) end
   for i = 1, 3 do local sh = G.part("FallSheet" .. i, V3(9, 1, 1), CF(0, 300, 0), C(120, 206, 224), M.SmoothPlastic); sh.Transparency = 1; sh.CastShadow = false; sh.Reflectance = 0.1 end

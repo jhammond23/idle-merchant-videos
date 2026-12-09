@@ -12,8 +12,8 @@ K.COL = {body = Color3.fromRGB(24, 36, 62), plate = Color3.fromRGB(40, 72, 112),
 -- i = 1 is the tail tip, i = N is the neck behind the head
 function K.radius(i)
   local u = (i - 1) / (K.N - 1)
-  if u < 0.3 then local x = u / 0.3; x = x * x * (3 - 2 * x); return 1.1 + 6.7 * x end
-  return 7.8 - 3.3 * ((u - 0.3) / 0.7) ^ 1.3
+  if u < 0.5 then local x = u / 0.5; x = x * x * (3 - 2 * x); return 1.0 + 6.8 * x end
+  return 7.8 - 3.3 * ((u - 0.5) / 0.5) ^ 1.3
 end
 local function mk(model, seg, off, size, col, mat, shape, name, extra)
   local p = Instance.new("Part")
