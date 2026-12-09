@@ -32,6 +32,8 @@ local function town(S, t, mode, target)
 end
 local function bored(h, t) M.idle(h, t, 0.3); M.over(h, {ls = {rad(58), 0, rad(46)}, rs = {rad(58), 0, rad(-46)}, neck = {rad(-3), rad(7) * sin(t * 0.7), 0}}) end
 local function levDown() return H.jettyLev(-110, 0) end
+-- the hero speaking: his grin opens with the recorded line
+local function heroTalk(S, h, t) local j = select(1, M.lipAt("Hero", t)) or 0; S.hface(h, j > 0.5 and "grin2" or (j > 0.14 and "grin1" or "grin0")) end
 -- a model fish (or the little turtle) leaping out of the sea and back
 local function leap(S, name, t, ta, dur, p0, p1, apex)
   local f = S.act(name); if not f then return nil end
@@ -137,14 +139,14 @@ D(57, 88.38, 90.33, {focus = function() return 9 end, focusR = 6, far = 0.2, upd
   if once(S, "ks") then local e = S.act("FlopSplash"); if e then e.CFrame = CF(H.KW + V3(0, 0.5, 0)); e.Size = V3(5, 1, 5) end; S.emit("FlopSplash", 12) end
   local hp = headOf(kg)
   local e = S.ease(k)
-  return look(H.KW + V3(lerp(5.6, 5.0, e), 1.6, lerp(7.2, 6.4, e)), V3(H.KW.X, hp.Y + 0.7, H.KW.Z)), 36, 0.002
+  return look(H.KW + V3(lerp(6.4, 5.8, e), 2.0, lerp(8.2, 7.4, e)), V3(H.KW.X, hp.Y + 1.3, H.KW.Z)), 38, 0.002
 end})
 -- 58  I said, "Whatever comes up is yours."
 D(58, 90.33, 92.42, {focus = function() return 40 end, focusR = 26, far = 0.06, update = function(t, k, S)
   local st = H.world(S, t, {kingLook = V3(0.4, 0, 0.9)})
   local kg = S.act("King"); if kg then S.face(kg, "angry") end
   local h = S.act("Hero"); local hp = headOf(h)
-  if h then M.idle(h, t, 0.3); S.hface(h, "grin1"); M.over(h, {neck = {rad(-22), 0, 0}, ls = {rad(20), 0, rad(-30)}, rs = {rad(20), 0, rad(30)}}); M.talk(h, t, "Hero", 1.15) end
+  if h then M.idle(h, t, 0.3); M.over(h, {neck = {rad(-22), 0, 0}, ls = {rad(20), 0, rad(-30)}, rs = {rad(20), 0, rad(30)}}); heroTalk(S, h, t) end
   local e = S.ease(k)
   local dir = (hp - H.KW); local flat = V3(dir.X, 0, dir.Z).Unit
   return look(hp - flat * lerp(26, 22, e) + V3(0, lerp(-17, -15, e), 0), hp + V3(0, -1, 0)), 44, 0.002
@@ -233,7 +235,7 @@ D(65, 103.64, 104.76, {update = function(t, k, S)
   local kg = kingIdle(S, t, "smug"); if kg then M.over(kg, {neck = {rad(24), 0, 0}, ls = {rad(150), 0, rad(-20)}, rs = {rad(150), 0, rad(20)}}) end
   local h = heroUp(S, t, "shocked"); local hp = headOf(h)
   local eye = shadow(S, t)
-  H.slam(S, "TagX", V3(H.SHADOW.X, 330, H.SHADOW.Z + 190), t, 103.7, 1)
+  H.slam(S, "TagX", V3(H.SHADOW.X - 6, 360, H.SHADOW.Z + 190), t, 103.7, 0.72)
   H.tag(S, "TagO", hp + V3(0, 4.6, 0), 0.75, 0)
   local kp = st.king and st.king.Position or V3(H.KW.X, H.BED + 3, H.KW.Z)
   return look(kp + V3(9, 2.5, 25), V3(H.SHADOW.X - 16, 170, H.SHADOW.Z)), 70, 0.002

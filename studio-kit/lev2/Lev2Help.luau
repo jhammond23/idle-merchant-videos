@@ -131,7 +131,7 @@ function H.tower(S, t, CC)
     local a = root:FindFirstChild("SCrack" .. i); if a then a.Transparency = 1 - clamp(sg * 6 - (i - 1) * 0.8, 0, 1) end
     local b = root:FindFirstChild("GCrack" .. i); if b then b.Transparency = 1 - clamp(gg * 6 - (i - 1) * 0.8, 0, 1) end
   end
-  local gl = root:FindFirstChild("Glass"); if gl then gl.Transparency = lerp(0.72, 1, sm(B.burst, B.burst + 0.2, t)) end
+  local gl = root:FindFirstChild("Glass"); if gl then gl.Transparency = lerp(0.72, 0.9, sm(B.burst, B.burst + 0.2, t)) end
   -- gold rays out of the tank at the reveal (S._rays: 0..1 set by the shot, default from the timeline)
   local ra = S._rays or (sm(B.glass - 0.1, B.glass + 0.25, t) * (1 - sm(53.0, 54.2, t)))
   local c0 = CC * (tw + V3(0, 34, 0))
@@ -328,13 +328,13 @@ function H.cage3CF(t, st, o)
   local hang = st.CC * CF(0, K.CAGEY, K.CAGEZ)
   if o.caged then return hang end
   if t < 15.72 then return nil end
-  if t < 16.74 then
+  if t < 16.785 then
     local u = (t - 15.72) / 0.3
     local y = (u < 1) and lerp(24, 0, u * u) or (1.2 * math.exp(-(u - 1) * 3) * math.abs(sin((u - 1) * 5)))
     return CF(H.JETTY.X, H.JETTY.Y + 0.3 + y, H.JETTY.Z)
   end
   if t < 19.14 then
-    local e = eout((t - 16.74) / 2.2)
+    local e = eout((t - 16.785) / 2.2)
     return st.CC * CF(0.8 * sin(t * 3) * (1 - e), lerp(-30, K.CAGEY, e), lerp(-62, K.CAGEZ, e ^ 2.5))
   end
   if t < B.drop then return hang * CFrame.Angles(0, 0, rad(1.2) * sin(t * 1.3)) end
@@ -392,7 +392,7 @@ function H.hero(S, t, st, o)
   local h = S.act("Hero"); if not h then return end
   local hip = h:GetAttribute("Hip") or 3
   local cf
-  if st.cage3 and (o.caged or (t >= 16.74 and t < B.hold)) then cf = st.cage3 * CF(0, 0.25 + hip, 1.0)
+  if st.cage3 and (o.caged or (t >= 15.95 and t < B.hold)) then cf = st.cage3 * CF(0, 0.25 + hip, 1.0)
   elseif t >= B.hold and st.levHead then cf = H.heroOnHead(h, st.levHead, o.heroYaw or 0); st.hero = cf; return cf
   else cf = CF(H.JETTY.X, H.JETTY.Y + hip, H.JETTY.Z) end
   h:PivotTo(cf); st.hero = cf
@@ -428,7 +428,7 @@ function H.king(S, t, st, o)
       local hop = (t - B.drain) / 0.7
       if hop > 0 then p = p + V3(-6, 0, -8) * hop + V3(0, 5 * 4 * hop * (1 - hop) - 6 * hop, 0) end
       f:PivotTo(CFrame.lookAt(p, p + V3(sin(t * 2), 0, cos(t * 2))) * CFrame.Angles(0, 0, 0.35 * sin(t * 14)))
-      H.tag(S, "TagG", p + V3(1.9, 0.9, 0), 0.7 * sm(89.25, 89.4, t) * (1 - sm(B.throw - 1.2, B.throw - 1, t)), 0)
+      H.tag(S, "TagG", p + V3(0, 1.5, 0), 0.55 * sm(89.25, 89.4, t) * (1 - sm(B.throw - 1.2, B.throw - 1, t)), 0)
     else f:PivotTo(CF(0, -400, 30)); H.tag(S, "TagG", V3(0, -400, 0), 0, 0) end
   end
   return cf

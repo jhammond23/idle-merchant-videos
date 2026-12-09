@@ -32,6 +32,8 @@ local function town(S, t, mode, target)
 end
 local function bored(h, t) M.idle(h, t, 0.3); M.over(h, {ls = {rad(58), 0, rad(46)}, rs = {rad(58), 0, rad(-46)}, neck = {rad(-3), rad(7) * sin(t * 0.7), 0}}) end
 local function levDown() return H.jettyLev(-110, 0) end
+-- the hero speaking: his grin opens with the recorded line
+local function heroTalk(S, h, t) local j = select(1, M.lipAt("Hero", t)) or 0; S.hface(h, j > 0.5 and "grin2" or (j > 0.14 and "grin1" or "grin0")) end
 -- a model fish (or the little turtle) leaping out of the sea and back
 local function leap(S, name, t, ta, dur, p0, p1, apex)
   local f = S.act(name); if not f then return nil end
@@ -93,7 +95,7 @@ D(3, 2.91, 4.38, {init = function(S) fishScale(S, "Fish1", 0.6) end, focus = fun
   if b then M.over(b, {ls = {rad(66), 0, rad(38)}, rs = {rad(66), 0, rad(-38)}, neck = {rad(8) + rad(3) * sin(t * 5), 0, rad(8)}, waist = {0, rad(8) * sin(t * 4), 0}}); S.face(b, "laugh") end
   local f = S.act("Fish1"); local fp = hp + V3(0, -1.5, -0.9)
   if f then f:PivotTo(CF(fp) * CFrame.Angles(0, rad(90) + 0.3 * sin(t * 11), 0.25 * sin(t * 17))) end
-  H.slam(S, "Tag1", fp + V3(1.9, 1.2, 0), t, 3.05, 0.5)
+  H.slam(S, "Tag1", hp + V3(0, 1.9, -1.6), t, 3.05, 0.4)
   local e = S.ease(k)
   return look(hp + V3(lerp(-4.4, -3.8, e), 0.2, -2.4), hp + V3(0, -0.5, -0.5)), 36, 0.0015
 end})
@@ -104,11 +106,11 @@ D(4, 4.38, 5.43, {update = function(t, k, S)
   hide(S, {"Fish1", "Fish2", "Fish3"}); H.hideTags(S, {"Tag1", "Tag2", "Tag3"})
   local up = eout((t - 4.4) / 0.4)
   serp(S, t, lerp(-30, -6, up) + 0.5 * sin(t * 5))
-  if once(S, "sp") then local e = S.act("RiseSpray"); if e then e.CFrame = CF(14022, -6, -31); e.Size = V3(10, 1, 10) end; S.emit("RiseSpray", 40) end
+  if once(S, "sp") then local e = S.act("RiseSpray"); if e then e.CFrame = CF(14022, -6, -31); e.Size = V3(10, 1, 10) end; S.emit("RiseSpray", 16) end
   local p = S.act("Prince"); if p then M.over(p, {ls = {rad(58), 0, rad(46)}, rs = {rad(58), 0, rad(-46)}}); S.face(p, "smug") end
   H.slam(S, "TagS", V3(14022, 13.5, -31), t, 4.85, 1)
   local w = eout(k * 3.2)
-  return look(V3(14012.6, 0.3, -22.8), V3(14017, 3, -19.4):Lerp(V3(14022, 5, -31), w)), 62, 0.003
+  return look(V3(14005.5, 1.6, -17.5), V3(14014, 3, -19.4):Lerp(V3(14021.5, 5.5, -30.5), w)), 62, 0.003
 end})
 -- 5  Then it belongs to the king: a gold cage comes down over it, the castle far behind
 D(5, 5.43, 6.72, {update = function(t, k, S)
@@ -146,7 +148,7 @@ D(6, 6.72, 9.04, {update = function(t, k, S)
   local h = S.act("Hero"); if h then M.idle(h, t, 0.3); S.hface(h, t > 7.6 and "grin2" or "shocked"); M.lookAt(h, V3(13986, 40, -46), 0.6) end
   local _, x = rise(t)
   local e = sm(7.0, 8.5, t)
-  return look(V3(14011.4, -0.7, -16.1), V3(14010, 2.2, -17.5):Lerp(V3(13992, 62, -42), e)), lerp(62, 74, e), 0.002 + 0.02 * sm(6.95, 7.3, t) * (1 - sm(8.2, 9, t))
+  return look(V3(14015.6, -0.6, -16.9), V3(14010, 2.4, -17.5):Lerp(V3(13992, 62, -42), e)), lerp(62, 74, e), 0.002 + 0.02 * sm(6.95, 7.3, t) * (1 - sm(8.2, 9, t))
 end})
 -- 7  One in ten million: the tag slams on, it roars
 D(7, 9.04, 10.58, {update = function(t, k, S)
@@ -216,7 +218,7 @@ D(12, 16.79, 19.14, {update = function(t, k, S)
   local h = S.act("Hero"); if h then bored(h, t); S.hface(h, "overlooked") end
   local c = st.cage3 or st.CC
   local e = S.ease(k)
-  return look(st.CC * V3(lerp(9, 7.5, e), lerp(17, 14, e), K.CAGEZ - lerp(12, 9, e)), c * V3(0, 4.4, 0)), 60, 0.003
+  return look(st.CC * V3(lerp(13, 11, e), lerp(18, 14, e), K.CAGEZ - lerp(14, 11, e)), c * V3(0, 4.4, 0)), 60, 0.003
 end})
 -- 13  between a phoenix and a unicorn: three cages, three plaques
 D(13, 19.14, 20.98, {update = function(t, k, S)
@@ -278,7 +280,7 @@ D(20, 28.42, 29.58, {update = function(t, k, S)
   local st = H.world(S, t)
   local hd = st.levHead or CF(st.T * V3(-6, 95, -50))
   local e = S.ease(k)
-  return look(hd.Position + hd.LookVector * lerp(70, 62, e) + hd.RightVector * 30 + V3(0, 9, 0), hd.Position + hd.LookVector * 14), 44, 0.003
+  return look(hd.Position + hd.RightVector * lerp(52, 46, e) + hd.LookVector * 20 + V3(0, 7, 0), hd.Position + hd.LookVector * 12), 44, 0.003
 end})
 -- 21  like a noodle off a spoon: side-on, the whole slide (smears and the snap are added in finishing)
 D(21, 29.58, 30.46, {update = function(t, k, S)

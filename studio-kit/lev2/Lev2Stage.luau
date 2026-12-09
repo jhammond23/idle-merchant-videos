@@ -463,7 +463,7 @@ function G.fx()
   local a1 = Instance.new("Attachment"); a1.Position = V3(0, -1.1, 0); a1.Parent = c
   local tr = Instance.new("Trail"); tr.Attachment0 = a0; tr.Attachment1 = a1; tr.Lifetime = 1.1; tr.LightEmission = 1; tr.FaceCamera = true; tr.Enabled = false
   tr.Color = ColorSequence.new(C(255, 244, 190), C(255, 170, 60)); tr.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1)})
-  tr.WidthScale = NumberSequence.new({NumberSequenceKeypoint.new(0, 1.6), NumberSequenceKeypoint.new(1, 0.1)}); tr.Parent = c
+  tr.WidthScale = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.8), NumberSequenceKeypoint.new(1, 0.05)}); tr.Parent = c
   G.emitter("CoinSpark", CF(0, 300, 0), {rate = 0, col = C(255, 236, 150), s0 = 1.2, s1 = 0.1, a0 = 0, l0 = 0.3, l1 = 0.7, v0 = 1, v1 = 5, spread = 180, le = 1, tex = "rbxasset://textures/particles/sparkles_main.dds"})
   for i = 1, 4 do G.coin("Coin" .. i); G.ring("Ring" .. i) end
   G.ring("LastRing")

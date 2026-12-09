@@ -32,6 +32,8 @@ local function town(S, t, mode, target)
 end
 local function bored(h, t) M.idle(h, t, 0.3); M.over(h, {ls = {rad(58), 0, rad(46)}, rs = {rad(58), 0, rad(-46)}, neck = {rad(-3), rad(7) * sin(t * 0.7), 0}}) end
 local function levDown() return H.jettyLev(-110, 0) end
+-- the hero speaking: his grin opens with the recorded line
+local function heroTalk(S, h, t) local j = select(1, M.lipAt("Hero", t)) or 0; S.hface(h, j > 0.5 and "grin2" or (j > 0.14 and "grin1" or "grin0")) end
 -- a model fish (or the little turtle) leaping out of the sea and back
 local function leap(S, name, t, ta, dur, p0, p1, apex)
   local f = S.act(name); if not f then return nil end
@@ -93,14 +95,14 @@ D(26, 37.42, 38.26, {update = function(t, k, S)
   local h = S.act("Hero"); if h then M.idle(h, t, 0.3); S.hface(h, "determined"); M.over(h, {neck = {rad(34), 0, 0}, ls = {rad(70), 0, rad(-6)}, rs = {rad(70), 0, rad(6)}}) end
   local c = st.cage3 or st.CC
   local e = S.ease(k)
-  return look(c * V3(lerp(2.2, 1.9, e), 2.6, 2.7), headOf(kg) + V3(0, -1.5, 0)), 64, 0.002
+  return look(st.CC * V3(lerp(12, 11, e), 5, K.CAGEZ - 9.5), st.CC * V3(1.2, 17, K.CAGEZ + 3)), 58, 0.002
 end})
 -- 27  "What did you roll?"
 D(27, 38.26, 39.26, {focus = function() return 3.6 end, focusR = 4, far = 0.25, update = function(t, k, S)
   local st = H.world(S, t)
   local kg = kingLean(S, t)
   local h = S.act("Hero"); local hp = headOf(h)
-  if h then M.idle(h, t, 0.3); S.hface(h, "grin0"); M.over(h, {ls = {rad(72), 0, rad(-6)}, rs = {rad(72), 0, rad(6)}, neck = {rad(12), 0, rad(6)}}); M.talk(h, t, "Hero", 1.15) end
+  if h then M.idle(h, t, 0.3); M.over(h, {ls = {rad(72), 0, rad(-6)}, rs = {rad(72), 0, rad(6)}, neck = {rad(12), 0, rad(6)}}); heroTalk(S, h, t) end
   local c = st.cage3 or st.CC
   local e = S.ease(k)
   return look(c * V3(-0.6, lerp(4.5, 4.6, e), lerp(-2.7, -2.5, e)), hp + V3(0, 0.05, 0)), 38, 0.0015
@@ -223,9 +225,9 @@ D(39, 58.69, 60.37, {init = function(S) fishScale(S, "Fish1", 0.6) end, focus = 
   local up = sm(59.45, 59.75, t)
   if b then M.over(b, {ls = {rad(84), 0, rad(26)}, rs = {rad(84), 0, rad(-26)}}); M.lookAt(b, fp:Lerp(CASTLE + V3(0, 40, 0), up), 0.9); S.face(b, up > 0.5 and "shock" or "neutral") end
   local f = S.act("Fish1"); if f then f:PivotTo(CF(fp) * CFrame.Angles(0, rad(90) + 0.2 * sin(t * 9), 0.2 * sin(t * 13))) end
-  H.tag(S, "Tag1", fp + V3(0, 1.5, 0), 0.5, 0)
+  H.tag(S, "Tag1", fp + V3(0, 1.3, 0), 0.34, 0)
   local e = S.ease(k)
-  return look(hp + V3(lerp(-4.6, -4.0, e), 0.3, -2.2), hp + V3(0, -0.3, -0.6)), 36, 0.0015
+  return look(hp + V3(lerp(-4.8, -4.2, e), 0.3, -2.6), hp + V3(0, -0.4, -1.1)), 38, 0.0015
 end})
 -- 40  And he has to keep every one: the king in front of his tank
 D(40, 60.37, 62.22, {update = function(t, k, S)
@@ -275,7 +277,7 @@ D(45, 69.02, 70.93, {focus = function() return 16 end, focusR = 14, far = 0.08, 
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
   if kg then M.lookAt(kg, eye, 0.9); M.over(kg, {waist = {rad(10), 0, 0}, ls = {rad(30), 0, rad(-20)}, rs = {rad(30), 0, rad(20)}}) end
   local e = S.ease(k)
-  return look(st.CC * V3(lerp(6.5, 5.5, e), 27.6, lerp(-17.5, -19, e)), eye:Lerp(headOf(kg), 0.12)), 50, 0.002
+  return look(st.CC * V3(lerp(3.2, 2.6, e), 26.9, lerp(-19, -19.8, e)), eye:Lerp(headOf(kg), 0.2)), 56, 0.002
 end})
 -- 46  It thought he'd rolled something bigger: from the eye, a tiny king and a tank of goldfish
 D(46, 70.93, 72.57, {update = function(t, k, S)
@@ -284,7 +286,7 @@ D(46, 70.93, 72.57, {update = function(t, k, S)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
   if kg then M.lookAt(kg, eye, 0.9) end
   local e = S.ease(k)
-  local from = st.CC * V3(-38, 21, -60)
+  local from = eye + V3(0, 24, 0) + st.CC:VectorToWorldSpace(V3(5, 0, -20))
   return look(from, (st.CC * V3(-9, 27, -16)):Lerp(st.CC * V3(-10, 29, -15), e)), lerp(58, 52, e), 0.002
 end})
 -- 47  It looked at the goldfish
@@ -293,7 +295,7 @@ D(47, 72.57, 73.89, {update = function(t, k, S)
   local st = H.world(S, t)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
   local w = eout(k * 3.4)
-  local from = st.CC * V3(-38, 21, -60)
+  local from = eye + V3(0, 24, 0) + st.CC:VectorToWorldSpace(V3(5, 0, -20))
   return look(from, headOf(kg):Lerp(towerMid(st, 30), w)), lerp(50, 44, w), 0.002
 end})
 -- 48  It looked at the king
@@ -302,7 +304,7 @@ D(48, 73.89, 74.98, {update = function(t, k, S)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
   if kg then M.lookAt(kg, eye, 0.9); M.over(kg, {rs = {rad(150), 0, rad(18) * sin(t * 16)}, waist = {rad(6), 0, 0}}) end
   local w = eout(k * 3.4)
-  local from = st.CC * V3(-38, 21, -60)
+  local from = eye + V3(0, 24, 0) + st.CC:VectorToWorldSpace(V3(5, 0, -20))
   return look(from, towerMid(st, 30):Lerp(headOf(kg), w)), lerp(46, 26, w), 0.002
 end})
 return L
