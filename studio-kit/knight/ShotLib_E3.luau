@@ -166,11 +166,21 @@ local function rideHand(S, h, w, side, yaw, sit, dx, dz)
 end
 local WIDE = {focus = function() return 160 end, focusR = 160, far = 0.02}
 local function near(d, r, far) return function() return d end, r or 8, far or 0.12 end
+-- square clean-up on the client: no frozen market extras or bunting; the fountain is gone once the giant is in the square
+local function squareSet(n)
+  local W = workspace.Bank.Worlds:FindFirstChild("KingdomMarket"); if not W then return end
+  if not _G.KnightDressHidden then
+    _G.KnightDressHidden = true
+    for _, fn in ipairs({"Dressing", "Life"}) do local f = W:FindFirstChild(fn); if f then for _, p in ipairs(f:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = 1 elseif p:IsA("ParticleEmitter") then p.Enabled = false end end end end
+  end
+  local fo = W.Set:FindFirstChild("Saint Orin fountain")
+  if fo then local a = (n >= 16) and 1 or 0; for _, p in ipairs(fo:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = a elseif p:IsA("ParticleEmitter") or p:IsA("Beam") then p.Enabled = a == 0 end end end
+end
 local function D(n, t0, t1, def)
   def.t0 = t0; def.t1 = t1; def.light = "golden"; def.need = def.need or {}; def.settle = def.settle or 3
   if not def.focus then def.focus = WIDE.focus; def.focusR = WIDE.focusR; def.far = WIDE.far end
   local init, pre = def.init, def.pre or "k_noon"
-  def.init = function(S) fxClear(); H.castleLift(0); H.light(S, pre); prepAll(S); if init then init(S) end end
+  def.init = function(S) fxClear(); H.castleLift(0); squareSet(n); H.light(S, pre); prepAll(S); if init then init(S) end end
   L[n] = def
 end
 -- ===== the king's hall =====
