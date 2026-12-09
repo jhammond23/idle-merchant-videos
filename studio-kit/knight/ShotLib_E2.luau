@@ -504,7 +504,7 @@ D(37, 54.55, 55.40, {need = {"Knight", "Hero"}, focus = function() return 6 end,
   local w = kn(S); M.idle(w, t, 0.2); kpose(S, w, bridgeP(1)); visor(w, t)
   local h = S.act("Hero"); M.idle(h, t, 0.3)
   rideHand(S, h, w, "L", 0, true)
-  if h then S.hface(h, "winning") end
+  if h then S.hface(h, "grin2") end
   local hd = headOf(h)
   local e = S.ease(k)
   return look(hd + V3(3.2 - 0.4 * e, -1.6, -5.2 + 0.4 * e), hd + V3(0, 0.3, 0)), 50, 0.0008
@@ -519,7 +519,7 @@ D(38, 55.40, 57.80, {need = {"Knight", "Hero"}, update = function(t, k, S)
     lArm = {lerp(116, 78, u), lerp(112, 0, u), lerp(-53, 14, u), lerp(13, 70, u)}, extra = {lw = {0, rad(-13 * (1 - u)), rad(84 * (1 - u))}}}); visor(w, t)
   local h = S.act("Hero"); M.idle(h, t, 0.3)
   rideHand(S, h, w, "L", 0, true)
-  if h then S.hface(h, "winning") end
+  if h then S.hface(h, "grin2") end
   town(S, t, "cheer", headOf(h))
   local hd = headOf(h)
   return look(hd + V3(2.2, 3.4, 4.5), hd + V3(-4, -30, -26)), 66, 0.0015

@@ -390,7 +390,7 @@ end})
 -- 49  75.45-77.45  "Every trophy knelt. To me."  high orbit: every trophy knight drops to one knee at once
 D(49, 75.45, 77.45, {pre = "k_hall", need = {"Hero", "HTag", "Tro1", "Tro8", "DoorKnight"}, update = function(t, k, S)
   hallBase(S, t, {head = DOORHEAD, kingFace = "shock"})
-  local h = heroHall(S, t, 8, "winning")
+  local h = heroHall(S, t, 8, "grin2")
   trophyTurn(S, t, nil, headOf(h), true, 75.6)
   htag(S, h, t, -1); heroGlow(S, h, 1)
   local e = S.ease(k)
@@ -471,7 +471,7 @@ D(53, 82.80, 84.55, {pre = "k_hall", need = {"Hero", "Arm", "King"}, update = fu
   if t < 83.55 then
     heroHall(S, t, hz, t < 83.0 and "shocked" or "grin1", rad(180))
   else
-    M.idle(h, t, 0.3); rideHand(S, h, w, "R", rad(180), true); S.hface(h, "winning")
+    M.idle(h, t, 0.3); rideHand(S, h, w, "R", rad(180), true); S.hface(h, "grin2")
   end
   trophyTurn(S, t, nil, headOf(h))
   return look(V3(HX + 7, 1.6, -4), V3(HX + 0.5, 5, 22)), 58, 0.002
