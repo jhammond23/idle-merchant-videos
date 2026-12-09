@@ -6,7 +6,7 @@ local C = Color3.fromRGB
 local rad, sin, cos, clamp = math.rad, math.sin, math.cos, math.clamp
 GK.SC = 0.75                                   -- 600 studs tall
 GK.ROOT = V3(13950, -22.6, -440)               -- between its feet, on the seabed; it faces the town (+Z)
-GK.WATER = C(34, 128, 150)
+GK.WATER = C(22, 112, 142)
 GK.DEEP = C(16, 64, 92)
 GK.LIT = C(150, 255, 236)
 local SIDES = {"A", "B"}                       -- A = +X (the scooping arm, the Leviathan's side), B = -X
@@ -69,7 +69,7 @@ end
 -- ===== build =====
 local function shell(m, name, shape)
   local p = Instance.new("Part"); p.Name = name; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
-  p.Material = Enum.Material.Glass; p.Color = GK.WATER; p.Transparency = 0.3; p.Reflectance = 0.12
+  p.Material = Enum.Material.Glass; p.Color = GK.WATER; p.Transparency = 0.12; p.Reflectance = 0.2
   p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
   p.Size = V3(4, 4, 4); p.CFrame = CF(GK.ROOT + V3(0, -900, 0))
   if shape == "ball" then p.Shape = Enum.PartType.Ball elseif shape == "cyl" then p.Shape = Enum.PartType.Cylinder
@@ -93,13 +93,20 @@ local function emitter(part, name, pr)
   e.Shape = Enum.ParticleEmitterShape.Box; e.Rate = 0; e:SetAttribute("BaseRate", pr.rate or 0); e.Parent = part
   return e
 end
-GK.BONES = {"Pelvis", "Belly", "Chest", "Neck", "Head"}
+-- water running down the skin: {size at birth, size at the end, rate} (800-stud figure)
+local FLOW = {Chest = {26, 46, 18}, Belly = {22, 40, 11}, Pelvis = {22, 40, 9}, Head = {12, 24, 8}, UArm = {12, 24, 8}, FArm = {11, 22, 8}, Thigh = {16, 32, 10}, Shin = {14, 28, 9}}
+local function flow(p, key)
+  local f = FLOW[key]; if not f then return end
+  local e = emitter(p, "Flow", {s0 = f[1] * GK.SC, s1 = f[2] * GK.SC, a0 = 0.5, l0 = 1.8, l1 = 3.2, v0 = 1, v1 = 5, spread = 10, acc = V3(0, -20, 0), rate = f[3], le = 0.3, li = 0.7})
+  e.Shape = Enum.ParticleEmitterShape.Sphere; e.ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface; e.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward
+  e.Color = ColorSequence.new(C(214, 244, 252), C(120, 204, 226))
+end
 function GK.build(parent, name)
   local m = Instance.new("Model"); m.Name = name or "Giant"
-  for _, n in ipairs({"Pelvis", "Belly", "Chest", "Neck", "Head"}) do shell(m, n) end
+  for _, n in ipairs({"Pelvis", "Belly", "Chest", "Neck", "Head"}) do flow(shell(m, n), n) end
   for _, n in ipairs({"cBelly", "cChest", "cHead"}) do core(m, n) end
   for _, s in ipairs(SIDES) do
-    for _, n in ipairs({"UArm", "FArm", "Palm", "Thigh", "Shin", "Foot"}) do shell(m, n .. s) end
+    for _, n in ipairs({"UArm", "FArm", "Palm", "Thigh", "Shin", "Foot"}) do flow(shell(m, n .. s), n) end
     for _, n in ipairs({"Shoulder", "Elbow", "Knee"}) do shell(m, n .. s, "ball") end
     for _, n in ipairs({"cUArm", "cFArm", "cThigh", "cShin"}) do core(m, n .. s) end
     for f = 1, 5 do shell(m, "F" .. f .. "a" .. s); shell(m, "F" .. f .. "b" .. s) end
@@ -221,7 +228,7 @@ function GK.pose(m, J, o)
   local key = math.floor(lit * 50) * 1000 + math.floor(fade * 50) + (o.eye or 0) * 1e6
   if c._key ~= key then
     c._key = key
-    local tr = 0.3 + 0.2 * lit
+    local tr = 0.12 + 0.3 * lit
     tr = tr + (1 - tr) * fade
     local col = GK.WATER:Lerp(C(70, 190, 196), lit)
     local cc = GK.DEEP:Lerp(GK.LIT, lit)
