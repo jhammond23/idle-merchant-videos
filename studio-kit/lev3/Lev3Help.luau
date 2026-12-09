@@ -811,7 +811,7 @@ function H.giant3(S, t, st, o)
       local dark = sm(T3.out, T3.out + 1.7, t)
       if S._sdark ~= math.floor(dark * 40) then
         S._sdark = math.floor(dark * 40)
-        local sk = s:FindFirstChild("Skin", true); if sk then sk.Color = C(255, 255, 255):Lerp(C(10, 10, 18), dark) end
+        local sk = s:FindFirstChild("Skin", true); if sk then sk.Color = C(64, 52, 170):Lerp(C(6, 6, 14), dark) end
         local h = s:FindFirstChild("Rim"); if h then h.OutlineTransparency = lerp(0.05, 0.9, dark); h.FillTransparency = lerp(0.66, 1, dark) end
       end
       eyesOf(S, s, C(255, 252, 236), 46, (dark > 0.85) and 1 or 0)
@@ -1205,7 +1205,7 @@ function H.fx3(S, t, st, o)
   -- the thrown coin and its comet
   local zc = st.haz and (st.haz.Position + V3(0.9, 1.4, -0.6)) or H.HAZ
   if st.palm and t >= T3.throw - 0.05 and t < T3.palm + 0.05 then
-    local c = S.act("LastCoin"); if c then local tr = c:FindFirstChildOfClass("Trail"); if tr and not tr.Enabled then tr.Enabled = true end end
+    local c = S.act("LastCoin"); if c then local tr = c:FindFirstChildOfClass("Trail"); if tr and not tr.Enabled then tr.Enabled = true; tr.WidthScale = NumberSequence.new(0.22) end end
     H.coin(S, "LastCoin", t, T3.throw, T3.palm - T3.throw, zc, st.palm, 10)
   else local c = S.act("LastCoin"); if c and c.Transparency < 1 then c.Transparency = 1 end end
   local cm = S.act("Comet")
@@ -1229,7 +1229,7 @@ function H.fx3(S, t, st, o)
   end
   -- the king's coin
   if st.king and st.sheart and t >= T3.kthrow - 0.05 and t < T3.khit + 0.1 then
-    local c = S.act("KCoin"); if c then local tr = c:FindFirstChildOfClass("Trail"); if tr and not tr.Enabled then tr.Enabled = true end end
+    local c = S.act("KCoin"); if c then local tr = c:FindFirstChildOfClass("Trail"); if tr and not tr.Enabled then tr.Enabled = true; tr.WidthScale = NumberSequence.new(0.22) end end
     H.coin(S, "KCoin", t, T3.kthrow, T3.khit - T3.kthrow, st.king.Position + V3(0.6, 2.2, 0), st.sheart, 60)
   else local c = S.act("KCoin"); if c and c.Transparency < 1 then c.Transparency = 1 end end
   -- coins over the town

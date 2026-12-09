@@ -547,7 +547,7 @@ function G.giants3()
     if m then
       local h = m:FindFirstChild("Rim")
       if nm == "SHand" then
-        if sk then sk.Color = C(20, 18, 74); sk.Material = M.SmoothPlastic; sk.Reflectance = 0 end
+        if sk then sk.Color = C(64, 52, 170); sk.Material = M.Neon; sk.Reflectance = 0 end
         if h then h.Adornee = m; h.OutlineColor = C(214, 200, 255); h.OutlineTransparency = 0.25; h.FillColor = C(70, 50, 170); h.FillTransparency = 0.88 end
         local pm = G.part("Motes", V3(110, 30, 130), m:GetPivot() * CF(0, 60, 10), white3, M.SmoothPlastic, nil, m); pm.Transparency = 1
         aura(pm, "HandStars", {col = C(255, 244, 210), s0 = 4, s1 = 0.4, a0 = 0, l0 = 0.8, l1 = 1.8, v0 = 1, v1 = 6, spread = 180, le = 1, li = 0, tex = SPARK, shape = BOX}, 30)
@@ -563,6 +563,7 @@ function G.giants3()
   if s then
     local K = 1.33
     s:ScaleTo(K)
+    if ssk then ssk.TextureID = ""; ssk.Material = M.Neon; ssk.Color = C(64, 52, 170); ssk.Reflectance = 0 end
     for _, a in ipairs({"Top", "Head", "EyeA", "EyeB", "Heart", "HandA", "HandB", "ShA"}) do local v = s:GetAttribute(a); if v then s:SetAttribute(a, v * K) end end
     if ssk then ssk:SetAttribute("Rel", s:GetPivot():ToObjectSpace(ssk.CFrame)); ssk:SetAttribute("Size0", ssk.Size) end
     local piv = s:GetPivot()
@@ -578,7 +579,7 @@ function G.giants3()
   for _, nm in ipairs({"GArm", "SArm"}) do
     local m = Instance.new("Model"); m.Name = nm
     for i = 1, 2 do
-      local p = ell("A" .. i, V3(70, 200, 70), CF(0, -3000, i * 100), nm == "GArm" and C(18, 128, 164) or C(20, 18, 74), nm == "GArm" and M.Glass or M.SmoothPlastic, m)
+      local p = ell("A" .. i, V3(70, 200, 70), CF(0, -3000, i * 100), nm == "GArm" and C(18, 128, 164) or C(64, 52, 170), nm == "GArm" and M.Glass or M.Neon, m)
       p.CastShadow = false; p.Reflectance = (nm == "GArm") and 0.12 or 0
     end
     if nm == "GArm" then hlight(m, "Rim", C(200, 248, 255), 0.2, 0.9) else hlight(m, "Rim", C(214, 200, 255), 0.25, 0.88) end
@@ -622,10 +623,10 @@ function G.sky3()
   for i = 1, 5 do G.emitter("Burst" .. i, CF(0, -900, i * 40), {rate = 0, col = white3, s0 = 40, s1 = 130, a0 = 0.2, l0 = 1.2, l1 = 2.6, v0 = 80, v1 = 250, spread = 180, acc = V3(0, -90, 0)}) end
   local rs = G.emitter("RainSheet", CF(13950, 560, -380), {rate = 0, col = C(206, 238, 252), s0 = 2.6, s1 = 2.6, a0 = 0.15, l0 = 3.2, l1 = 4.2, v0 = 130, v1 = 170, spread = 4, dir = Enum.NormalId.Bottom, le = 0.3, li = 0.6, drag = 0, shape = BOX})
   rs.Size = V3(820, 12, 640)
-  local e = pe(rs, "RainSheet"); if e then e.Squash = NumberSequence.new(3.2); e.Orientation = Enum.ParticleOrientation.VelocityParallel; e.RotSpeed = NumberRange.new(0); e.Rotation = NumberRange.new(0) end
+  local e = pe(rs, "RainSheet"); if e then e.Squash = NumberSequence.new(-2.4); e.Orientation = Enum.ParticleOrientation.VelocityParallel; e.RotSpeed = NumberRange.new(0); e.Rotation = NumberRange.new(0) end
   local dk = G.emitter("DockRain", CF(14022, 34, -16), {rate = 0, col = C(206, 238, 252), s0 = 0.5, s1 = 0.5, a0 = 0.2, l0 = 1.0, l1 = 1.4, v0 = 34, v1 = 44, spread = 3, dir = Enum.NormalId.Bottom, le = 0.3, li = 0.6, drag = 0, shape = BOX})
   dk.Size = V3(60, 2, 30)
-  local e2 = pe(dk, "DockRain"); if e2 then e2.Squash = NumberSequence.new(2.6); e2.Orientation = Enum.ParticleOrientation.VelocityParallel; e2.RotSpeed = NumberRange.new(0); e2.Rotation = NumberRange.new(0) end
+  local e2 = pe(dk, "DockRain"); if e2 then e2.Squash = NumberSequence.new(-2.2); e2.Orientation = Enum.ParticleOrientation.VelocityParallel; e2.RotSpeed = NumberRange.new(0); e2.Rotation = NumberRange.new(0) end
   -- a rainbow in the mist west of the dock
   local rb = Instance.new("Model"); rb.Name = "Rainbow"
   local cols = {C(255, 70, 90), C(255, 160, 50), C(255, 236, 80), C(80, 226, 120), C(70, 150, 255), C(180, 90, 255)}

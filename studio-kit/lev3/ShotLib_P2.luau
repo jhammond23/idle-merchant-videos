@@ -44,7 +44,7 @@ local function D(n, t0, t1, def)
   L[n] = def
 end
 local function near(d, r, far) return function() return d end, r or 8, far or 0.12 end
-local function gtag(S, st, t, ta, scale) if st.gtop then H.slam(S, "TagXG", st.gtop + V3(0, 165, 0), t, ta, scale or 1) end end
+local function gtag(S, st, t, ta, scale) if st.gtop then H.slam(S, "TagXG", st.gtop + V3(0, 235, 0), t, ta, scale or 1.7) end end
 -- ReplicatedStorage.ShotLib_P2 (Claude, 12-09): shots 25-46 (the landings, the hand over the dock, Lil Haz, the coin, the sky, the star giant)
 local function hazHand(S) local z = S.act("LilHaz"); local h = z and (z:FindFirstChild("RightHand") or z:FindFirstChild("Right Arm")); return h and h.Position or (H.HAZ + V3(1, 3, 0)) end
 local function coinInHand(S, t, show)
@@ -114,7 +114,7 @@ D(33, 47.60, 49.54, {focus = function() return 12 end, focusR = 10, far = 0.12, 
   local st = H.w3(S, t, {tagHaz = true})
   heroDo(S, t, "determined", nil, H.HAZ + V3(0, 5, 0), 0.5 * sm(47.7, 48.2, t)); hazDo(S, t, "neutral", {rs = {rad(46), 0, rad(-14)}})
   coinInHand(S, t, true); town(S, t, "gasp")
-  return look(V3(14013.2, 0.6, -30.6), V3(14012.4, 5.9, -18.4)), 50, 0.001
+  return look(V3(14014.2, 0.6, -30.6), V3(14012.8, 5.9, -18.4)), 50, 0.001
 end})
 -- 34  Lil Haz looks at his one coin
 D(34, 49.54, 50.90, {focus = function() return 5 end, focusR = 4, far = 0.3, update = function(t, k, S)
@@ -193,9 +193,9 @@ D(44, 63.34, 64.88, {focus = function() return 8 end, focusR = 6, far = 0.25, up
   local st = H.w3(S, t, {heroYaw = 0, tagHaz = false})
   local up = {neck = {rad(22), 0, 0}}
   heroDo(S, t, "shocked", up); hazDo(S, t, "shock", up)
-  local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(14011.7, 9, -25); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 3 * k end end
+  local gl = S.act("HeroGlow"); if gl then gl.CFrame = CF(14011.7, 12, -30); local l = gl:FindFirstChildOfClass("PointLight"); if l then l.Color = Color3.fromRGB(255, 226, 150); l.Range = 30; l.Brightness = 1.1 * k end end
   local e = S.ease(k)
-  return look(V3(14011.9, 3.2, lerp(-27.4, -26.4, e)), V3(14011.7, 5.3, -18)), 38, 0.0008
+  return look(V3(14011.9, 3.4, lerp(-27.0, -26.0, e)), V3(14011.7, 4.25, -18)), 36, 0.0008
 end})
 -- 45  the clouds open on a circle of night; a leg comes down through it
 D(45, 64.88, 66.75, {update = function(t, k, S)

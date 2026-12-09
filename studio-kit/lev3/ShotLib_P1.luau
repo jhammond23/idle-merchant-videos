@@ -44,7 +44,7 @@ local function D(n, t0, t1, def)
   L[n] = def
 end
 local function near(d, r, far) return function() return d end, r or 8, far or 0.12 end
-local function gtag(S, st, t, ta, scale) if st.gtop then H.slam(S, "TagXG", st.gtop + V3(0, 165, 0), t, ta, scale or 1) end end
+local function gtag(S, st, t, ta, scale) if st.gtop then H.slam(S, "TagXG", st.gtop + V3(0, 235, 0), t, ta, scale or 1.7) end end
 -- ReplicatedStorage.ShotLib_P1 (Claude, 12-09): shots 1-24 of "I BEAT THE WHOLE SEA WITH ONE COIN." (the stand-up, the Leviathan, the turtle, the burst, the flick)
 local DOCKCAM = V3(14017, 4.2, -7)
 local TOWNCAM = V3(14075, 60, 150)
@@ -59,7 +59,7 @@ end})
 D(2, 1.35, 3.05, {update = function(t, k, S)
   local st = H.w3(S, t); town(S, t, "gasp", R3 + V3(0, 300, 0)); heroDo(S, t, "shocked", UP)
   local e = S.ease(k)
-  return look(V3(13770, 600, -500):Lerp(V3(13780, 560, -480), e), V3(14010, 0, -20)), 56, 0.002
+  return look(V3(13770, 600, -500):Lerp(V3(13780, 560, -480), e), V3(14000, 0, -40)), 46, 0.002
 end})
 -- 3  the king, soaked and smug, the giant's legs behind him like towers
 D(3, 3.05, 4.30, {focus = function() return 12 end, focusR = 30, far = 0.05, update = function(t, k, S)
@@ -112,7 +112,7 @@ D(9, 12.37, 13.95, {focus = function() return 9 end, focusR = 12, far = 0.1, upd
   hazDo(S, t, "shock", nil, st.levHead and st.levHead.Position)
   town(S, t, "gasp", st.levHead and st.levHead.Position)
   local hh = headOf(h)
-  return look(hh + V3(-3.8, -3.9, -7.6), hh + V3(0.2, 0.8, 0)), 56, 0.002 + 0.01 * sm(T3.send, T3.send + 0.2, t) * (1 - sm(T3.send + 0.2, T3.send + 0.7, t))
+  return look(hh + V3(-3.4, -3.0, -7.0), hh + V3(0.3, -0.5, 0)), 46, 0.002 + 0.01 * sm(T3.send, T3.send + 0.2, t) * (1 - sm(T3.send + 0.2, T3.send + 0.7, t))
 end})
 -- 10  it tears across the dry seabed toward the giant's feet
 D(10, 13.95, 15.68, {update = function(t, k, S)
@@ -121,7 +121,8 @@ D(10, 13.95, 15.68, {update = function(t, k, S)
   local e = S.act("SandRush"); if e then e.CFrame = CF(hp + V3(0, -3, 40)) end
   if once(S, "sand") then S.rate("SandRush", 90) end
   H.tag(S, "TagL", hp + V3(0, 30, 0), 0.5 * sm(14.0, 14.2, t), 0)
-  return look(hp + V3(50, 44, 64), hp + V3(0, 8, -10)), 60, 0.006
+  local e = sm(13.95, 14.8, t)
+  return look(hp + V3(50, lerp(120, 44, e), lerp(120, 64, e)), hp + V3(0, 8, -10)), 60, 0.006
 end})
 -- 11  a glowing serpent races up inside the giant's leg
 D(11, 15.68, 17.77, {update = function(t, k, S)
@@ -160,15 +161,16 @@ end})
 D(16, 22.86, 24.20, {update = function(t, k, S)
   local st = H.w3(S, t)
   local tp = st.T.Position
-  H.tag(S, "TagT", tp + V3(0, 80, 0), 0.9 * sm(22.95, 23.1, t), 0)
-  return look(tp + V3(150, -20 - 90 * k, 230), tp + V3(-10, 10, -30)), 62, 0.004
+  H.tag(S, "TagT", tp + V3(0, 112, 0), 0.9 * sm(22.95, 23.1, t), 0)
+  local from = tp + V3(150, -20 - 90 * k, 230)
+  return look(V3(from.X, math.max(from.Y, 10), from.Z), tp + V3(-10, 20, -30)), 62, 0.004
 end})
 -- 17  from above the falling turtle: the giant below, looking up
 D(17, 24.20, 25.87, {update = function(t, k, S)
   local st = H.w3(S, t)
   local tp = st.T.Position
   local hd = st.ghead or V3(13950, 566, -400)
-  return look(V3(14040, 470, -270), tp:Lerp(hd, 0.3)), 86, 0.004 + 0.008 * k
+  return look(tp + V3(60, 260, 170), tp:Lerp(hd, 0.6)), 42, 0.004 + 0.008 * k
 end})
 -- 18  impact: the whole giant bursts like a water balloon
 D(18, 25.87, 27.92, {update = function(t, k, S)
@@ -181,7 +183,7 @@ end})
 D(19, 27.92, 29.33, {focus = function() return 16 end, focusR = 30, far = 0.04, update = function(t, k, S)
   local st = H.w3(S, t, {heroYaw = 0}); town(S, t, "cheer")
   heroDo(S, t, "grin2", {rs = {rad(160), 0, rad(10)}, ls = {rad(160), 0, rad(-10)}}); hazDo(S, t, "open", {rs = {rad(150), 0, rad(12)}, ls = {rad(150), 0, rad(-12)}})
-  return look(V3(14005, 1.6, -31):Lerp(V3(14006, 1.8, -30), k), V3(14016, 4.6, -17)), 64, 0.002
+  return look(V3(14005, 2.2, -31):Lerp(V3(14006, 2.4, -30), k), V3(14016, 3.4, -17)), 54, 0.002
 end})
 -- 20  every raindrop stops; then the rain stands back up
 D(20, 29.33, 31.00, {update = function(t, k, S)
@@ -191,7 +193,7 @@ end})
 -- 21  my Leviathan and the turtle, small on the sand, under one huge finger
 D(21, 31.00, 32.45, {update = function(t, k, S)
   local st = H.w3(S, t)
-  return look(V3(14120, -12, -215):Lerp(V3(14112, -13, -222), k), V3(13955, 46, -342)), 72, 0.0015
+  return look(V3(13846, 54, -196):Lerp(V3(13852, 50, -202), k), V3(13956, 34, -342)), 66, 0.0015
 end})
 -- 22  FLICK: two streaks arc away over the town
 D(22, 32.45, 33.50, {update = function(t, k, S)
