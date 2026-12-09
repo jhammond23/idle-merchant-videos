@@ -366,9 +366,8 @@ D(28, 39.75, 41.40, {need = {"Knight", "Sol1", "Sol7"}, focus = function() retur
     M.over(m, {ls = {rad(-12 + 8 * sin(t * 13 + i)), 0, rad(-8)}, rs = {rad(-12 + 8 * sin(t * 11 + i)), 0, rad(8)}, waist = {rad(-6 + 5 * sin(t * 9 + i)), rad(8 * sin(t * 7 + i)), 0}})
     S.face(m, "shock")
   end)
-  local mid = V3(4984, 0, 19); local dir = (V3(X0, 0, KZ) - mid).Unit
   local e = S.ease(k)
-  return look(mid + dir * (8.8 - 0.8 * e) + V3(0, 2.4, 0), mid + V3(0, 2.0, 0)), 46, 0.001
+  return look(V3(4995.5 - e, 4.6, 29.5 - e), V3(4984, 1.8, 19)), 50, 0.001
 end})
 
 -- 29  41.40-42.65  "The duke's son shouted,"  the duke's son stamps and points at the knight
@@ -404,12 +403,12 @@ D(31, 44.30, 45.75, {need = {"Knight", "Hero"}, focus = function() return 7 end,
   kneeling(S, t)
   solAll(S, t, function(i, m) M.idle(m, t, i); personKneel(m, 1, nil, 1.6) end)
   local e = S.ease(k)
-  local cam = V3(4993, 1.0, 11.6):Lerp(V3(4993.6, 1.1, 12.0), e)
+  local cam = V3(4994, 1.2, 8.6):Lerp(V3(4994.6, 1.3, 9.2), e)
   local hp = V3(X0, 0, 13)
   local h = S.act("Hero"); stand(S, h, hp.X, hp.Z, yawTo(hp, cam) + rad(28), GY)
   M.idle(h, t, 0.3); M.over(h, {neck = {rad(6), rad(-14), 0}}); heroTalk(S, h, t)
   town(S, t, "neutral", headOf(h))
-  return look(cam, V3(5000.6, 7.5, 19)), 58, 0.0008
+  return look(cam, headOf(h) + V3(0.5, 2.2, 3)), 58, 0.0008
 end})
 
 -- 32  45.75-48.55  "He climbed into the giant glove and got lost in the thumb."  the gauntlet lies palm up; he walks in at the cuff
