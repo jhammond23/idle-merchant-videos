@@ -489,11 +489,12 @@ end})
 -- 54  84.55-86.40  "The hill under his castle stood up."  extreme wide at sunset: the ground bursts and the castle rises
 D(54, 84.55, 86.40, {pre = "k_sunset", need = {"KingKnight", "CastleRide", "Knight", "RiseDust"}, settle = 5, update = function(t, k, S)
   local e = S.ease(sm(84.7, 86.25, t))
-  giant(S, e)
+  local dy = giant(S, e)
+  local A = game.Lighting:FindFirstChildOfClass("Atmosphere"); if A then A.Density = 0.16 end
   if t >= 84.7 and once(S, "rise") then S.emit("RiseDust", 220); S.rate("RiseDust", 40) end
   mine(S, t)
   local rum = sm(84.6, 84.8, t)
-  return look(V3(7560, 50, 520), V3(7000, 300, 0)), 62, 0.002 + 0.008 * rum * (1 - 0.6 * e)
+  return look(V3(7090 - 8 * e, 300, 330 + 12 * e), V3(7000, 40 + 0.8 * dy, -40)), 62, 0.002 + 0.008 * rum * (1 - 0.6 * e)
 end})
 
 -- 55  86.40-87.85  "His castle was a helmet,"  low, pulling back from its chest: the castle sits on a giant gold head
@@ -553,7 +554,7 @@ D(60, 94.60, 95.60, {pre = "k_sunset", need = {"Knight", "Sword"}, settle = 4, f
   swordTo(S, w)
   local hd = H.headPos(w)
   local e = S.ease(k)
-  return look(hd + V3(lerp(1.0, 0.6, e), -0.5, -lerp(21, 17, e)), hd), 36, 0.0006
+  return look(hd + V3(lerp(4, 2, e), -3, -lerp(50, 42, e)), hd + V3(0, -2, 0)), 36, 0.0006
 end})
 
 -- 61  95.60-96.54  "His wasn't."  crash zoom: two gold eyes open inside the gate. Hard cut.
@@ -561,6 +562,6 @@ D(61, 95.60, 96.54, {pre = "k_sunset", need = {"KingKnight", "CastleRide"}, sett
   local dy = giant(S, 1)
   visorOpen(S, 1, dy); eyes(S, sm(95.78, 95.95, t))
   local z = eout(sm(95.62, 96.0, t))
-  return look(V3(7000, 27 + dy, lerp(120, 32, z)), V3(7000, 26 + dy, -27.5)), lerp(46, 22, z), 0.001 + 0.01 * imp(t, 95.85, 6)
+  return look(V3(7000, 20 + dy, lerp(120, 34, z)), V3(7000, 18 + dy, -27.5)), lerp(46, 26, z), 0.001 + 0.01 * imp(t, 95.85, 6)
 end})
 return L

@@ -279,7 +279,7 @@ local function castleVisor()
   for i = -2, 2 do G.part("Bar", V3(28.4, 1.4, 0.8), CF(7000, 22 + i * 8, -20.2), C(40, 34, 30), M.Metal, nil, plate) end
   for j = -3, 3 do G.part("Slat", V3(1.2, 44.4, 0.8), CF(7000 + j * 3.9, 22, -20.0), C(48, 42, 36), M.Metal, nil, plate) end
   for _, sx in ipairs({-1, 1}) do
-    local e = G.part("Eye" .. (sx < 0 and "L" or "R"), V3(7, 2.6, 1), CF(7000 + sx * 6.5, 26, -27.5) * CFrame.Angles(0, 0, rad(-sx * 10)), C(255, 196, 70), M.Neon, Enum.PartType.Ball, m)
+    local e = G.part("Eye" .. (sx < 0 and "L" or "R"), V3(3.4, 1.5, 0.6), CF(7000 + sx * 2.9, 18, -27.5) * CFrame.Angles(0, 0, rad(-sx * 12)), C(255, 196, 70), M.Neon, Enum.PartType.Ball, m)
     e.Transparency = 1
     local pl = Instance.new("PointLight"); pl.Color = C(255, 190, 80); pl.Range = 22; pl.Brightness = 0; pl.Parent = e
   end

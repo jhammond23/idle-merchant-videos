@@ -526,7 +526,14 @@ D(38, 55.40, 57.80, {need = {"Knight", "Hero"}, update = function(t, k, S)
   local hc = h and h.Head.CFrame or CF(headOf(h))
   local lv = V3(hc.LookVector.X, 0, hc.LookVector.Z).Unit
   local rv = V3(-lv.Z, 0, lv.X)
-  return look(hc.Position - lv * 4.5 + rv * 2 + V3(0, 3.4, 0), hc.Position + lv * 30 - V3(0, 30, 0)), 66, 0.0015
+  local cam = hc.Position - lv * 4.5 + rv * 2 + V3(0, 3.4, 0)
+  if w then
+    local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = {w}
+    local o = hc.Position + V3(0, 1.2, 0)
+    local hit = workspace:Raycast(o, cam - o, rp)
+    if hit then cam = o + (hit.Position - o) * 0.85 end
+  end
+  return look(cam, hc.Position + lv * 30 - V3(0, 30, 0)), 66, 0.0015
 end})
 
 -- 39  57.80-58.90  "Ten steps later,"  sunset: the knight striding across the valley toward the king's castle
