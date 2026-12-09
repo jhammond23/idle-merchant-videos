@@ -327,6 +327,7 @@ D(6, 6.05, 8.15, {need = {"IronDoor", "Paladin", "Prince"}, update = function(t,
   local pal = S.act("Paladin")
   M.walk(pal, t, 6.05, 7.55, V3(X0, 0, DZ + 8), V3(X0, 0, DZ - 7), {a0 = 0.15, a1 = 0.35, y = GY + hipOf(pal, 3.5)})
   H.tag(S, "PTag", V3(0, -500, 0), 0)
+  for i, xz in ipairs({{4985, 47}, {4989, 48}, {5013, 47.5}, {5016.5, 48}, {5020, 47}}) do stand(S, S.act(H.KIDS[i][1]), xz[1], xz[2], rad(180), GY) end
   local pp = V3(X0 + 9, 0, DZ - 9)
   local pr = S.act("Prince"); stand(S, pr, pp.X, pp.Z, yawTo(pp, V3(X0, 0, DZ - 6)), GY)
   M.idle(pr, t, 0.7); M.over(pr, {neck = {rad(16), 0, 0}, waist = {rad(5), 0, 0}}); S.face(pr, "smug")
