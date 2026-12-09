@@ -77,31 +77,31 @@ local function treesAround(w, extra)
 end
 
 -- ===================== 1  0.00-1.70  "In this town," frame 0: the row of kids howling at a gold sky =====================
-L[1] = {t0 = 0.00, t1 = 1.70, light = "sunrise_gold", need = {"Hero", "Hat_Hero"}, settle = 3,
-init = function(S) prepAll(S); H.restForest() end,
+L[1] = {t0 = 0.00, t1 = 1.70, light = "golden", need = {"Hero", "Hat_Hero"}, settle = 3,
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); hats(S, t); kidsHowl(S, t, -1)
   for _, c in ipairs(H.CROWD) do local m = S.act(c[1]); if m then M.lookAt(m, V3(X0, 60, 300), 0.7) end end
   local pr = S.act("Prince"); if pr then howl(pr, 0.8); S.face(pr, "open") end
   local z = lerp(9.2, 12.4, eout(k * 2.2))
-  return look(V3(26000.2, 46.1, z), V3(26000.8, 55.5, 60)), lerp(64, 56, eout(k * 2)), 0.003
+  return look(V3(26000.2, 47.7, z), V3(26000.8, 57.5, 60)), lerp(64, 56, eout(k * 2)), 0.003
 end, focus = function() return 7 end, focusR = 4, far = 0.15}
 
 -- ===================== 2  1.70-3.85  "every ten-year-old howls off Dragon Cliff." bird's-eye from over the valley =====================
-L[2] = {t0 = 1.70, t1 = 3.85, light = "sunrise_gold", need = {"Hero"},
-init = function(S) prepAll(S); H.restForest() end,
+L[2] = {t0 = 1.70, t1 = 3.85, light = "golden", need = {"Hero"},
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); hats(S, t); kidsHowl(S, t, 1.5)
   local e = eout(k * 1.6)
   local yaw = rad(lerp(-24, 0, e))
-  local d = lerp(118, 104, k)
-  local cam = V3(X0 + sin(yaw) * d, lerp(148, 140, k), 18 + cos(yaw) * d)
-  return look(cam, V3(X0, 40, 8)), 46, 0.002
+  local d = lerp(170, 150, k)
+  local cam = V3(X0 + sin(yaw) * d, lerp(118, 108, k), 18 + cos(yaw) * d)
+  return look(cam, V3(X0, 30, 18)), 50, 0.002
 end, focus = function() return 120 end, focusR = 60, far = 0.1}
 
 -- ===================== 3  3.85-6.30  "Whatever howls back is yours. Forever." wolves at the tree line howl up; deep eyes =====================
-L[3] = {t0 = 3.85, t1 = 6.30, light = "sunrise_gold", need = {"Edge1", "DeepEyes"}, settle = 3,
-init = function(S) H.restForest() end,
+L[3] = {t0 = 3.85, t1 = 6.30, light = "golden", need = {"Edge1", "DeepEyes"}, settle = 3,
+init = function(S) H.light(S, "wolf_gold"); H.restForest() end,
 update = function(t, k, S)
   -- a corridor through the pines toward the deep eyes
   H.bendForest(function(tr)
@@ -154,8 +154,8 @@ local function pupRun(S, t)
   end
   return p:GetPivot().Position
 end
-L[4] = {t0 = 6.30, t1 = 8.40, light = "sunrise_gold", need = {"RunPup", "TownKidPip"},
-init = function(S) prepAll(S); H.restForest() end,
+L[4] = {t0 = 6.30, t1 = 8.40, light = "golden", need = {"RunPup", "TownKidPip"},
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); hats(S, t)
   local pip = S.act("TownKidPip")
@@ -177,8 +177,8 @@ update = function(t, k, S)
 end, focus = function() return 5 end, focusR = 3, far = 0.4}
 
 -- ===================== 5  8.40-11.00  "Every pet gets a number... one in two." high side dolly along the row =====================
-L[5] = {t0 = 8.40, t1 = 11.00, light = "sunrise_gold", need = {"Pup1", "PTag1"},
-init = function(S) prepAll(S); H.restForest() end,
+L[5] = {t0 = 8.40, t1 = 11.00, light = "golden", need = {"Pup1", "PTag1"},
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); hats(S, t); pupsAll(S, t)
   for i, kk in ipairs(H.KIDS) do
@@ -213,8 +213,8 @@ local function direJump(S, t)
   if t >= 11.85 and once(S, "land6") then S.emit("Land", 30) end
   return p
 end
-L[6] = {t0 = 11.00, t1 = 12.90, light = "sunrise_gold", need = {"Dire", "Prince", "Land"},
-init = function(S) prepAll(S); H.restForest() end,
+L[6] = {t0 = 11.00, t1 = 12.90, light = "golden", need = {"Dire", "Prince", "Land"},
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); hats(S, t); pupsAll(S, t)
   local p = direJump(S, t)
@@ -226,8 +226,8 @@ update = function(t, k, S)
 end, focus = function() return 9 end, focusR = 6, far = 0.3}
 
 -- ===================== 7  12.90-14.70  "One in ten thousand." the duke's son, smug; blue tag over the dire wolf =====================
-L[7] = {t0 = 12.90, t1 = 14.70, light = "sunrise_gold", need = {"Dire", "DTag", "Prince"},
-init = function(S) prepAll(S); H.restForest() end,
+L[7] = {t0 = 12.90, t1 = 14.70, light = "golden", need = {"Dire", "DTag", "Prince"},
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); hats(S, t); pupsAll(S, t)
   local d = S.act("Dire"); if d then M.quadIdle(S, d, t, {neck = 14, turn = -10}) end
@@ -243,8 +243,8 @@ update = function(t, k, S)
 end, focus = function() return 8 end, focusR = 5, far = 0.3}
 
 -- ===================== 8  14.70-16.35  "I howled," close from below, the want =====================
-L[8] = {t0 = 14.70, t1 = 16.35, light = "sunrise_gold", need = {"Hero"},
-init = function(S) prepAll(S); H.restForest() end,
+L[8] = {t0 = 14.70, t1 = 16.35, light = "golden", need = {"Hero"},
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); hats(S, t)
   local hero = S.act("Hero")
@@ -255,8 +255,8 @@ update = function(t, k, S)
 end, focus = function() return 4 end, focusR = 2, far = 0.5}
 
 -- ===================== 9  16.35-18.00  "...blew our hats off." frontal wide on the crowd, the hats fly =====================
-L[9] = {t0 = 16.35, t1 = 18.00, light = "sunrise_gold", need = {"Hero", "Gust", "Hat_Hero"},
-init = function(S) prepAll(S); H.restForest() end,
+L[9] = {t0 = 16.35, t1 = 18.00, light = "golden", need = {"Hero", "Gust", "Hat_Hero"},
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t)
   local hit = 17.05
@@ -274,8 +274,8 @@ update = function(t, k, S)
 end, focus = function() return 22 end, focusR = 10, far = 0.25}
 
 -- ===================== 10  18.00-20.85  "Then the whole Dark Forest bent over like grass." the wave =====================
-L[10] = {t0 = 18.00, t1 = 20.85, light = "sunrise_gold", need = {"Hero"},
-init = function(S) prepAll(S); H.restForest() end,
+L[10] = {t0 = 18.00, t1 = 20.85, light = "golden", need = {"Hero"},
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t)
   local zf = lerp(980, 30, sm(18.05, 20.55, t))
@@ -293,8 +293,8 @@ update = function(t, k, S)
 end, focus = function() return 300 end, focusR = 200, far = 0.05}
 
 -- ===================== 11  20.85-23.40  "Something taller than the castle was walking through it." paw slams past =====================
-L[11] = {t0 = 20.85, t1 = 23.40, light = "sunrise_gold", need = {"Titan"}, settle = 4,
-init = function(S) H.restForest() end,
+L[11] = {t0 = 20.85, t1 = 23.40, light = "golden", need = {"Titan"}, settle = 4,
+init = function(S) H.light(S, "wolf_gold"); H.restForest() end,
 update = function(t, k, S)
   local w = titan(S)
   local z = titanWalk(S, w, t, 372, 300, 20.85, 23.4, X0 + 10)
@@ -310,8 +310,8 @@ update = function(t, k, S)
 end, focus = function() return 30 end, focusR = 25, far = 0.2}
 
 -- ===================== 12  23.40-24.80  "A Titan Wolf." pull-back reveal from the eye to the head over the trees =====================
-L[12] = {t0 = 23.40, t1 = 24.80, light = "sunrise_gold", need = {"Titan"}, settle = 4,
-init = function(S) H.restForest() end,
+L[12] = {t0 = 23.40, t1 = 24.80, light = "golden", need = {"Titan"}, settle = 4,
+init = function(S) H.light(S, "wolf_gold"); H.restForest() end,
 update = function(t, k, S)
   local w = titan(S)
   if w then w:PivotTo(CF(X0, 0, 250 - 8 * k)); M.quadIdle(S, w, t, {neck = lerp(-6, 8, eout(k))}) end
@@ -323,8 +323,8 @@ update = function(t, k, S)
 end, focus = function() return 60 end, focusR = 60, far = 0.15}
 
 -- ===================== 13  24.80-26.25  "One in ten million." OTS from the crowd, the rainbow plaque =====================
-L[13] = {t0 = 24.80, t1 = 26.25, light = "sunrise_gold", need = {"Titan", "TTag", "Hero"}, settle = 4,
-init = function(S) prepAll(S); H.restForest() end,
+L[13] = {t0 = 24.80, t1 = 26.25, light = "golden", need = {"Titan", "TTag", "Hero"}, settle = 4,
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); pupsAll(S, t)
   local w = titan(S)
@@ -338,8 +338,8 @@ update = function(t, k, S)
 end, focus = function() return 220 end, focusR = 120, far = 0.1}
 
 -- ===================== 14  26.25-29.00  "It walked right up to the cliff, in front of the whole town," high behind the wolf =====================
-L[14] = {t0 = 26.25, t1 = 29.00, light = "sunrise_gold", need = {"Titan", "Hero"}, settle = 4,
-init = function(S) prepAll(S); H.restForest() end,
+L[14] = {t0 = 26.25, t1 = 29.00, light = "golden", need = {"Titan", "Hero"}, settle = 4,
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); pupsAll(S, t)
   local w = titan(S)
@@ -358,8 +358,8 @@ end, focus = function() return 200 end, focusR = 150, far = 0.05}
 
 -- ===================== 15  29.00-30.30  "and laid its head down." side view at the lip as the chin lands =====================
 local function kneelPose(u) return {pitch = -12 * u, neck = -30 * u, head = 8 * u, fl = 0.55 * u, crouch = 10 * u, tail = 5} end
-L[15] = {t0 = 29.00, t1 = 30.30, light = "sunrise_gold", need = {"Titan", "Hero", "Chin"}, settle = 4,
-init = function(S) prepAll(S); H.restForest() end,
+L[15] = {t0 = 29.00, t1 = 30.30, light = "golden", need = {"Titan", "Hero", "Chin"}, settle = 4,
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); pupsAll(S, t)
   local w = titan(S)
@@ -376,8 +376,8 @@ update = function(t, k, S)
 end, focus = function() return 44 end, focusR = 20, far = 0.2}
 
 -- ===================== 16  30.30-31.70  "It knelt. To me." OTS behind me into the giant face; it blinks =====================
-L[16] = {t0 = 30.30, t1 = 31.70, light = "sunrise_gold", need = {"Titan", "Hero"}, settle = 4,
-init = function(S) prepAll(S); H.restForest() end,
+L[16] = {t0 = 30.30, t1 = 31.70, light = "golden", need = {"Titan", "Hero"}, settle = 4,
+init = function(S) H.light(S, "wolf_gold"); prepAll(S); H.restForest() end,
 update = function(t, k, S)
   idleAll(S, t); pupsAll(S, t)
   local w = titan(S)

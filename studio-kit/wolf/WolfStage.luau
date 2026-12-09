@@ -86,6 +86,15 @@ function G.wolf(name, cf, sc, kind, low, seed)
   w:PivotTo(cf)
   return w
 end
+-- stand a model on the ground at x,z (pivot offset measured from its bounding box)
+function G.ground(m, x, z, yaw, y)
+  local cf, sz = m:GetBoundingBox()
+  local off = m:GetPivot().Y - (cf.Y - sz.Y / 2)
+  local gy = y or G.groundY(x, z)
+  m:PivotTo(CF(x, gy + off, z) * CFrame.Angles(0, rad(yaw or 0), 0))
+  m:SetAttribute("Base", m:GetPivot())
+  return m
+end
 function G.titan(cf, name)
   local w = G.creature("TitanWolf", CF(0, -600, 0), name or "Titan")
   w:ScaleTo(H.TS)
@@ -131,11 +140,11 @@ end
 local function puptags(list) for _, k in ipairs(list or {1, 2, 3, 5, 6}) do G.tag("PTag" .. k, "1 IN 2", "grey", 3.6, 1.2) end end
 -- ===== forest-edge wolves (shot 3) =====
 local function edgeWolves()
-  local spots = {{25984, 52, 160}, {25996, 48, 190}, {26009, 56, 175}, {26021, 50, 200}, {25972, 60, 150}}
-  for i, s in ipairs(spots) do G.wolf("Edge" .. i, CF(s[1], 0, s[2]) * CFrame.Angles(0, rad(s[3]), 0), 1.2, i % 2 == 0 and "dire" or nil, true) end
+  local spots = {{25986, 150, 12}, {25997, 142, -6}, {26010, 156, 18}, {26020, 170, -14}, {25976, 168, 8}}
+  for i, s in ipairs(spots) do local w = G.wolf("Edge" .. i, CF(s[1], 0, s[2]), 1.2, i % 2 == 0 and "dire" or nil, true); G.ground(w, s[1], s[2], s[3]) end
   local eyes = Instance.new("Model"); eyes.Name = "DeepEyes"
   for sd = -1, 1, 2 do
-    local e = G.part("Eye", V3(3.2, 2.0, 0.6), CF(X0 + sd * 4.5, 26, 430), C(140, 235, 255), M.Neon, nil, eyes)
+    local e = G.part("Eye", V3(3.2, 2.0, 0.6), CF(X0 + sd * 4.5, 24, 330), C(140, 235, 255), M.Neon, nil, eyes)
     local l = Instance.new("PointLight"); l.Color = C(120, 220, 255); l.Range = 18; l.Brightness = 3; l.Parent = e
   end
   eyes.Parent = stage()
