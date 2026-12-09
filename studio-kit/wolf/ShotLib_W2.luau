@@ -113,7 +113,7 @@ update = function(t, k, S)
   if pr then M.lookAt(pr, d and d:GetPivot().Position + V3(0, 6, 0) or V3(), 1, -0.3); S.face(pr, t > 36.9 and "shock" or "angry")
     local g = sm(36.9, 37.2, t); M.over(pr, {ls = {rad(40) * g, 0, rad(-30) * g}, rs = {rad(40) * g, 0, rad(30) * g}}) end
   local e = S.ease(k)
-  return look(V3(26028.0, 48.8, 22.5):Lerp(V3(26027.4, 49.0, 21.6), e), V3(26021.0, 49.8, 15.6)), 50, 0.003
+  return look(V3(26032.0, 50.0, 28.5):Lerp(V3(26031.0, 50.3, 27.0), e), V3(26021.3, 52.6, 15.6)), 58, 0.003
 end, focus = function() return 8 end, focusR = 5, far = 0.3}
 
 -- ===================== 20  38.55-39.45  "To me." the dire wolf trots over and sits by me =====================
@@ -139,7 +139,7 @@ update = function(t, k, S)
   local hero = S.act("Hero"); if hero then M.lookAt(hero, p or V3(), 1, -0.3); S.face(hero, "smile") end
   local pr = S.act("Prince"); if pr then M.lookAt(pr, p or V3(), 1); S.face(pr, "shock") end
   local cx = p and p.X or 26010
-  return look(V3(cx + 1.5, 49.2, 29.5), V3(cx - 1.5, 47.6, 16)), 58, 0.004
+  return look(V3(cx + 2.5, 50.6, 34.0), V3(cx - 1.0, 50.6, 16)), 62, 0.004
 end, focus = function() return 12 end, focusR = 6, far = 0.3}
 
 -- ===================== 21  39.45-41.85  "Now I had two wolves. He had none." high wide, the empty leash =====================
@@ -199,7 +199,7 @@ update = function(t, k, S)
   local p = ride(S, t, 41.85, 43.75, 0, 44)
   local cap = S.act("Captain"); if cap then S.face(cap, "determined") end
   local c = p[1] or V3(X0, 48, -40)
-  return look(V3(c.X + 4.5, c.Y + 2.2, c.Z + 12), V3(c.X + 0.3, c.Y + 5.2, c.Z - 1)) * CFrame.Angles(0, 0, rad(-5)), 54, 0.008
+  return look(V3(c.X + 4.5, c.Y + 3.6, c.Z + 12), V3(c.X + 0.3, c.Y + 5.4, c.Z - 1)) * CFrame.Angles(0, 0, rad(-5)), 54, 0.008
 end, focus = function() return 13 end, focusR = 8, far = 0.35}
 
 -- ===================== 23  43.75-47.45  "The king keeps every rare wolf on a chain. He has ninety-nine." the decree =====================
