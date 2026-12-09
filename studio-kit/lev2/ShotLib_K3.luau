@@ -12,7 +12,7 @@ local function prepAll(S) M.preload(humans(S), {"idle", "walk", "run", "point", 
 local function once(S, key) if S["_" .. key] then return false end S["_" .. key] = true; return true end
 local function headOf(m) local h = m and m:FindFirstChild("Head"); return (h and h.Position) or (m and (m:GetPivot().Position + V3(0, 2, 0))) or V3() end
 local CASTLE = V3(13886, 50, -186)
-local KIDCAM = V3(14017.2, 1.8, -16.6)      -- low between two kids on the jetty, looking out at the castle
+local KIDCAM = V3(14015.5, -3.2, -24)        -- just off the jetty, down at the water, looking out at the castle
 local function fishScale(S, name, sc) local f = S.act(name); if f and f:IsA("Model") then f:ScaleTo(sc) end end
 -- the town (kids, the prince, the quay crowd): idle, look somewhere, one mood
 local function town(S, t, mode, target)
@@ -85,7 +85,7 @@ D(51, 78.25, 80.47, {update = function(t, k, S)
   local st = H.world(S, t)
   local kg = kingIdle(S, t, "shock")
   local e = S.ease(k)
-  return look(V3(13966, 5, -134):Lerp(V3(13962, 7, -138), e), V3(13918, lerp(24, 16, e), -196)), 66, 0.005
+  return look(V3(13962, 24, -126):Lerp(V3(13958, 22, -130), e), V3(13918, lerp(20, 10, e), -197)), 62, 0.005
 end})
 -- 52  and the king slid down behind them
 D(52, 80.47, 82.32, {focus = function() return 16 end, focusR = 14, far = 0.08, update = function(t, k, S)
@@ -94,7 +94,8 @@ D(52, 80.47, 82.32, {focus = function() return 16 end, focusR = 14, far = 0.08, 
   local kg = S.act("King"); if kg then M.over(kg, {ls = {rad(150), 0, rad(-30) + rad(20) * sin(t * 20)}, rs = {rad(150), 0, rad(30) - rad(20) * sin(t * 20)}, lh = {rad(40), 0, 0}, rh = {rad(-20), 0, 0}}); S.face(kg, "shock") end
   local kp = st.king and st.king.Position or V3(13920, 20, -196)
   local e = S.ease(k)
-  return look(kp + V3(lerp(13, 10, e), 4, lerp(12, 9, e)), kp), 52, 0.006
+  local cp = kp + V3(lerp(13, 10, e), 4, lerp(12, 9, e))
+  return look(V3(cp.X, math.max(cp.Y, -2), cp.Z), kp), 52, 0.006
 end})
 -- 53  Every cage popped open
 D(53, 82.32, 83.82, {update = function(t, k, S)
@@ -110,7 +111,7 @@ D(54, 83.82, 85.15, {update = function(t, k, S)
   local st = H.world(S, t)
   if t > 84.2 and once(S, "fr") then local e = S.act("FlopSplash"); if e then e.CFrame = CF(13934, -6.5, -170); e.Size = V3(18, 1, 18) end; S.emit("FlopSplash", 26) end
   local e = S.ease(k)
-  return look(V3(13958, -5.6, -152):Lerp(V3(13955, -5.2, -155), e), V3(13934, lerp(-5, -2, e), -170)), 60, 0.004
+  return look(V3(13950, 26, -140):Lerp(V3(13948, 22, -143), e), V3(13934, -6, -171)), 56, 0.004
 end})
 -- 55  and caught my cage like a ball
 D(55, 85.15, 86.95, {update = function(t, k, S)
@@ -146,7 +147,7 @@ D(58, 90.33, 92.42, {focus = function() return 40 end, focusR = 26, far = 0.06, 
   if h then M.idle(h, t, 0.3); S.hface(h, "grin1"); M.over(h, {neck = {rad(-22), 0, 0}, ls = {rad(20), 0, rad(-30)}, rs = {rad(20), 0, rad(30)}}); M.talk(h, t, "Hero", 1.15) end
   local e = S.ease(k)
   local dir = (hp - H.KW); local flat = V3(dir.X, 0, dir.Z).Unit
-  return look(hp - flat * lerp(17, 14, e) + V3(0, lerp(-9, -8, e), 0), hp + V3(0, 0.6, 0)), 38, 0.002
+  return look(hp - flat * lerp(26, 22, e) + V3(0, lerp(-17, -15, e), 0), hp + V3(0, -1, 0)), 44, 0.002
 end})
 -- 59  He was so angry, he threw one more coin (FX6: the shooting-star trail)
 local function lastCoin(S, t)
@@ -169,28 +170,29 @@ D(59, 92.42, 94.92, {update = function(t, k, S)
   local pos = lastCoin(S, t)
   local e = sm(B.throw, B.throw + 0.25, t)
   local tgt = (H.KW + V3(0, 1.2, 0)):Lerp(pos or (H.KW + V3(0, 3, 0)), e)
-  return look(V3(13960, -4.6, -194):Lerp(V3(13957, -3, -190), e), tgt), lerp(46, 58, e), 0.003
+  return look((H.KW + V3(9, 2.2, 5)):Lerp(H.KW + V3(7, 4, 12), e), tgt), lerp(46, 60, e), 0.003
 end})
 -- 60  The bay went quiet: one small ring, nobody moves
 D(60, 94.92, 96.07, {update = function(t, k, S)
   local st = H.world(S, t, {kingLook = (H.COIN1 - H.KW) * V3(1, 0, 1)})
   lastCoin(S, t)
   H.ring(S, "LastRing", t, B.plip, H.COIN1 + V3(0, 0.3, 0), 10, 1.3)
-  return look(V3(13958, 9, -182), V3(13980, -4, -246)), 62, 0.0004
+  return look(H.KW + V3(-3, 14, 26), H.COIN1 + V3(0, 2, 0)), 60, 0.0004
 end})
 -- 61  Then the sea drained (FX6: the sky turns, the water rips back)
 D(61, 96.07, 97.60, {update = function(t, k, S)
   storm(S, t, sm(96.07, 96.9, t))
   local st = H.world(S, t, {kingLook = V3(0, 0, -1)})
   local e = S.ease(k)
-  return look(st.CC * V3(lerp(30, 26, e), lerp(70, 76, e), lerp(60, 66, e)), V3(13900, -16, lerp(-330, -380, e))), 72, 0.006 + 0.02 * sm(96.1, 96.5, t)
+  town(S, t, "gasp", CASTLE)
+  return look(V3(14022, 7, -13):Lerp(V3(14021, 8, -14), e), V3(13925, lerp(-4, -12, e), -150)), 66, 0.006 + 0.02 * sm(96.1, 96.5, t)
 end})
 -- 62  All of it
 D(62, 97.60, 98.51, {update = function(t, k, S)
   storm(S, t, 1)
   local st = H.world(S, t, {kingLook = V3(0, 0, -1)})
   local e = S.ease(k)
-  return look(V3(14004, 136, -74):Lerp(V3(14000, 144, -70), e), V3(13925, -20, -214)), 64, 0.003
+  return look(V3(14040, 124, -84):Lerp(V3(14038, 132, -80), e), V3(13950, -20, -204)), 64, 0.003
 end})
 -- 63  Sixty years of goldfish: the king, small, looking up
 D(63, 98.51, 100.28, {focus = function() return 9 end, focusR = 7, far = 0.18, update = function(t, k, S)
@@ -222,7 +224,7 @@ D(64, 100.28, 103.64, {update = function(t, k, S)
   local eye = shadow(S, t)
   local kp = st.king and st.king.Position or V3(H.KW.X, H.BED + 3, H.KW.Z)
   local e = S.ease(k)
-  return look(kp + V3(lerp(5, 3.5, e), lerp(-1.6, -1.2, e), lerp(13, 10, e)), V3(H.SHADOW.X, lerp(10, 150, e), H.SHADOW.Z)), 72, 0.003 + 0.012 * sm(100.4, 101.5, t)
+  return look(kp + V3(lerp(5, 3.5, e), lerp(-0.6, -0.2, e), lerp(13, 10, e)), V3(H.SHADOW.X, lerp(10, 150, e), H.SHADOW.Z)), 72, 0.003 + 0.012 * sm(100.4, 101.5, t)
 end})
 -- 65  One of one
 D(65, 103.64, 104.76, {update = function(t, k, S)
@@ -233,6 +235,7 @@ D(65, 103.64, 104.76, {update = function(t, k, S)
   local eye = shadow(S, t)
   H.slam(S, "TagX", V3(H.SHADOW.X, 330, H.SHADOW.Z + 190), t, 103.7, 1)
   H.tag(S, "TagO", hp + V3(0, 4.6, 0), 0.75, 0)
-  return look(V3(13984, H.BED + 7, -150), V3(H.SHADOW.X, 190, H.SHADOW.Z)), 70, 0.002
+  local kp = st.king and st.king.Position or V3(H.KW.X, H.BED + 3, H.KW.Z)
+  return look(kp + V3(9, 2.5, 25), V3(H.SHADOW.X - 16, 170, H.SHADOW.Z)), 70, 0.002
 end})
 return L

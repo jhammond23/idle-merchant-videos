@@ -18,9 +18,9 @@ H.sm, H.lerp, H.eout, H.ein, H.hash = sm, lerp, eout, ein, hash
 H.WATER, H.BED = -7, -22.6
 H.JETTY = V3(14010, -1, -17.5)          -- the hero's spot on the jetty (faces north, out to sea)
 H.QUAY = V3(14030, 3, -22)              -- where the town watches from
-H.KW = V3(13950, -7, -204)              -- where the king comes up
-H.COIN1 = V3(13990, -7, -262)           -- where the last coin lands
-H.SHADOW = V3(13930, 0, -700)
+H.KW = V3(14008, -7, -196)              -- where the king comes up (the channel east of the islet, open water to the north)
+H.COIN1 = V3(14010, -7, -268)           -- where the last coin lands
+H.SHADOW = V3(14010, 0, -720)
 -- beats
 H.T = {rise = 23.88, slip = 28.42, slide = 29.58, flop = 30.4, foot = 31.27, reach = 46.37, knock = 48.45, crack = 48.95, glass = 50.99,
   turn = 66.97, sit = 75.45, hit = 75.75, tip = 76.12, burst = 78.25, kslide = 80.47, pop = 82.4, free = 83.82, drop = 85.15, catch = 86.05, hold = 86.95,
@@ -30,7 +30,7 @@ local B = H.T
 -- ===== light =====
 H.PRE = {
   lev_day = {ClockTime = 14.2, Brightness = 2.9, Exposure = 0.02, Ambient = C(92, 96, 108), Outdoor = C(150, 154, 164), AtmD = 0.2, AtmC = C(208, 226, 246), AtmDecay = C(150, 178, 212), Haze = 0.9, Glare = 0.25, Tint = C(255, 252, 246), Sat = 0.2, Con = 0.1, Bloom = 0.45, Diff = 1},
-  lev_storm = {ClockTime = 16.9, Brightness = 0.7, Exposure = 0.0, Ambient = C(48, 52, 68), Outdoor = C(68, 76, 98), AtmD = 0.3, AtmC = C(98, 106, 130), AtmDecay = C(40, 46, 66), Haze = 2.0, Glare = 0, Tint = C(214, 224, 246), Sat = -0.05, Con = 0.22, Bloom = 0.9, Diff = 0.5},
+  lev_storm = {ClockTime = 16.2, Brightness = 1.3, Exposure = 0.3, Ambient = C(84, 90, 110), Outdoor = C(112, 122, 148), AtmD = 0.28, AtmC = C(98, 106, 130), AtmDecay = C(40, 46, 66), Haze = 2.0, Glare = 0, Tint = C(214, 224, 246), Sat = -0.05, Con = 0.22, Bloom = 0.9, Diff = 0.5},
 }
 H.SKY = {lev_day = {0.42, 0.62, C(255, 255, 255), 0}, lev_storm = {0.96, 0.95, C(64, 68, 84), 0}}
 function H.light(S, name, b, x)
@@ -59,9 +59,10 @@ function H.turtlePose(S, tt, t, T, st)
   local back = sm(B.turn, B.turn + 1.5, t) * (1 - sm(75.2, 75.7, t))
   local tuck = sm(75.3, B.hit, t) * 0.5 + sm(101.3, 102.4, t) * 0.35
   local ret = clamp((1 - out) + tuck, 0, 1)
-  local np = rad(39 * back + 8 * out * (1 - back))
-  local neck = CF(0, -10 * ret, 36 * ret) * CFrame.Angles(0, rad(-12) * back, 0) * CFrame.Angles(np, 0, 0) * CF(0, 0, -56 * back)
-  local head = neck * CFrame.Angles(-rad(39) * back, 0, 0) * CFrame.Angles(0, rad(102) * back, 0)
+  -- looking back: the neck swings out to the turtle's right and up, and the head lies across the front of the castle with one eye on the king
+  local np = rad(55 * back + 8 * out * (1 - back))
+  local neck = CF(0, -10 * ret, 36 * ret) * CFrame.Angles(0, rad(-67) * back, 0) * CFrame.Angles(np, 0, 0) * CF(0, 0, -69.5 * back)
+  local head = neck * CFrame.Angles(-rad(55) * back, 0, 0) * CFrame.Angles(0, rad(157) * back, 0)
   S.cj(tt, "Head", head)
   local ne = S.act("NeckExt")
   if ne then
@@ -186,7 +187,7 @@ function H.fish(S, t, CC, st)
       elseif t < B.drain + 0.4 then
         local u = t - leave
         if u < ft then
-          local p, d = H.fallPos(CC, u, (hash(i, 5) - 0.5) * 7)
+          local p, d = H.fallPos(CC, u, (hash(i, 5) - 0.5) * 12)
           cf = CFrame.lookAt(p, p + d * 15 + V3(0, -64 * u, 0)) * CFrame.Angles(0, 0, u * 6 + i)
         else cf = swim(26 * (u - ft), (hash(i, 6) - 0.5) * 22, t, i) end
       else cf = CF(i, -400, 0) end
@@ -280,9 +281,9 @@ function H.levPose(t, T, st)
   local CP = H.catchPoint(T)
   local d = V3(-0.97, 0, 0.23)
   local JC = CP - d * 6.3 - V3(0, 8.1, 0)
-  local JH = V3(13968, 26, -196)
+  local JH = V3(14000, 26, -226)
   local catch = neckTo(FREE, JC, V3(13972, 26, -150))
-  local hold = neckTo(FREE, JH, V3(13992, 24, -164))
+  local hold = neckTo(FREE, JH, V3(13988, 36, -186))
   local c, look
   if t < B.hold then
     local x = sm(B.free, B.catch - 0.05, t)
@@ -291,15 +292,15 @@ function H.levPose(t, T, st)
     c[18] = c[18] + V3(0, dip, 0)
     local y = sm(B.catch + 0.15, B.hold, t)
     c = mix(c, hold, y)
-    look = d:Lerp(V3(-0.75, -0.2, -0.5).Unit, y).Unit
+    look = d:Lerp(V3(0.18, -0.6, 0.66).Unit, y).Unit
   else
     c = table.clone(hold)
     local dr = sm(B.drain, B.drain + 1.6, t)
     for i = 1, 13 do c[i] = c[i] + V3(0, -10.5 * dr, 0) end
-    c[18] = c[18] + V3(0, 0.8 * sin(t * 1.1) - 6 * dr, 0) - V3(0, 0, -1) * 0 + V3(6, 3, 6) * sm(101.2, 102.3, t)
-    look = V3(-0.75, -0.2, -0.5).Unit
+    c[18] = c[18] + V3(0, 0.8 * sin(t * 1.1) - 4 * dr, 0) + V3(0, 3, 7) * sm(101.2, 102.3, t)
+    look = V3(0.18, -0.6, 0.66).Unit
     local coin = sm(B.throw, B.throw + 0.5, t) * (1 - sm(B.drain, B.drain + 0.5, t))
-    look = look:Lerp(V3(0.3, 0.25, -0.9).Unit, coin):Lerp(V3(-0.1, 0.35, -0.93).Unit, sm(B.rise2, B.rise2 + 1, t)).Unit
+    look = look:Lerp(V3(0.1, 0.3, -0.95).Unit, coin):Lerp(V3(0.05, 0.4, -0.92).Unit, sm(B.drain + 0.6, B.drain + 1.6, t)).Unit
   end
   return c, {headDir = look, jaw = 0.05}
 end
@@ -312,6 +313,16 @@ function H.heroOnHead(h, head, yawOff)
   h:PivotTo(cf); return cf
 end
 
+local gcache = {}
+function H.groundAt(x, z)
+  local k = math.floor(x) .. "_" .. math.floor(z)
+  if gcache[k] == nil then
+    local rp = RaycastParams.new(); rp.IgnoreWater = true; rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = {workspace.Terrain}
+    local r = workspace:Raycast(V3(x, 200, z), V3(0, -400, 0), rp)
+    gcache[k] = r and r.Position.Y or H.BED
+  end
+  return gcache[k]
+end
 -- ===== cages, pets, the hero and the king =====
 function H.cage3CF(t, st, o)
   local hang = st.CC * CF(0, K.CAGEY, K.CAGEZ)
@@ -396,7 +407,7 @@ function H.king(S, t, st, o)
     if t > 22.42 and t < B.rise then cf = cf * CFrame.Angles(rad(5) * sin(t * 13), 0, rad(6) * sin(t * 11)) end
   elseif t < 82.3 then
     local u = (t - B.kslide) / (82.3 - B.kslide)
-    local P0 = (st.CC * CF(K.BALC + V3(0, hip, 0))).Position; local b = H.breach(st.CC); local P2 = V3(13936, H.WATER - 2, -191)
+    local P0 = (st.CC * CF(K.BALC + V3(0, hip, 0))).Position; local b = H.breach(st.CC); local P2 = V3(13936, H.WATER + 1, -191)
     local q = u * u * 0.6 + u * 0.4
     local p = P0:Lerp(b + V3(0, 9, 0), q):Lerp((b + V3(0, 9, 0)):Lerp(P2, q), q)
     cf = CFrame.lookAt(p, p + V3(0.9, 0, 0.43)) * CFrame.Angles(rad(70), 0, 0) * CFrame.Angles(0, u * 5, 0)
@@ -404,7 +415,7 @@ function H.king(S, t, st, o)
   else
     local wy = H.waterY(t)
     local rise = eout((t - B.up) / 0.4)
-    local y = math.max(H.BED + hip, lerp(wy - 9, wy - 0.4, rise) + 0.25 * sin(t * 3.2))
+    local y = math.max(H.groundAt(H.KW.X, H.KW.Z) + hip, lerp(wy - 9, wy - 0.4, rise) + 0.25 * sin(t * 3.2))
     cf = CFrame.lookAt(V3(H.KW.X, y, H.KW.Z), V3(H.KW.X, y, H.KW.Z) + (o.kingLook or V3(0.6, 0, 0.8)))
   end
   k:PivotTo(cf); st.king = cf
@@ -417,7 +428,7 @@ function H.king(S, t, st, o)
       local hop = (t - B.drain) / 0.7
       if hop > 0 then p = p + V3(-6, 0, -8) * hop + V3(0, 5 * 4 * hop * (1 - hop) - 6 * hop, 0) end
       f:PivotTo(CFrame.lookAt(p, p + V3(sin(t * 2), 0, cos(t * 2))) * CFrame.Angles(0, 0, 0.35 * sin(t * 14)))
-      H.tag(S, "TagG", p + V3(0, 1.9, 0), sm(89.25, 89.4, t) * (1 - sm(B.throw - 1.2, B.throw - 1, t)), 0)
+      H.tag(S, "TagG", p + V3(1.9, 0.9, 0), 0.7 * sm(89.25, 89.4, t) * (1 - sm(B.throw - 1.2, B.throw - 1, t)), 0)
     else f:PivotTo(CF(0, -400, 30)); H.tag(S, "TagG", V3(0, -400, 0), 0, 0) end
   end
   return cf
@@ -482,7 +493,7 @@ function H.sea(S, t, st)
     local u0, u1 = ft * (i - 1) / 3, ft * i / 3
     local p0 = H.fallPos(st.CC, u0); local p1 = H.fallPos(st.CC, u1)
     if sh then
-      if wf > 0.01 then sh.Size = V3(8 + i, 1.4, (p1 - p0).Magnitude + 1); sh.CFrame = CFrame.lookAt((p0 + p1) / 2, p1); sh.Transparency = 1 - 0.55 * wf else sh.CFrame = CF(0, -400, 0) end
+      if wf > 0.01 then sh.Size = V3(13 + 3 * i, 1.6, (p1 - p0).Magnitude + 1); sh.CFrame = CFrame.lookAt((p0 + p1) / 2, p1); sh.Transparency = 1 - 0.55 * wf else sh.CFrame = CF(0, -400, 0) end
     end
     if fo then fo.CFrame = CF(p1) end
   end
@@ -555,7 +566,7 @@ function H.aura(S, t, st, o)
   local ha = S.act("HeroAura")
   if ha and st.hero then
     ha.CFrame = CF(st.hero.Position + V3(0, -2.6, 0))
-    local l = ha:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 1.6 * on; l.Color = Color3.fromHSV((t * 0.45) % 1, 0.55, 1) end
+    local l = ha:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 0.9 * on; l.Color = Color3.fromHSV((t * 0.45) % 1, 0.25, 1) end
     if on > 0 and not S._haOn then S._haOn = true; S.rate("HeroAura", 16) end
   end
   if h then local a = h:FindFirstChild("Aura"); if a then a.Enabled = on > 0; a.OutlineColor = Color3.fromHSV((t * 0.45) % 1, 0.6, 1) end end

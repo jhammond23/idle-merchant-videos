@@ -12,7 +12,7 @@ local function prepAll(S) M.preload(humans(S), {"idle", "walk", "run", "point", 
 local function once(S, key) if S["_" .. key] then return false end S["_" .. key] = true; return true end
 local function headOf(m) local h = m and m:FindFirstChild("Head"); return (h and h.Position) or (m and (m:GetPivot().Position + V3(0, 2, 0))) or V3() end
 local CASTLE = V3(13886, 50, -186)
-local KIDCAM = V3(14017.2, 1.8, -16.6)      -- low between two kids on the jetty, looking out at the castle
+local KIDCAM = V3(14015.5, -3.2, -24)        -- just off the jetty, down at the water, looking out at the castle
 local function fishScale(S, name, sc) local f = S.act(name); if f and f:IsA("Model") then f:ScaleTo(sc) end end
 -- the town (kids, the prince, the quay crowd): idle, look somewhere, one mood
 local function town(S, t, mode, target)
@@ -95,7 +95,7 @@ D(3, 2.91, 4.38, {init = function(S) fishScale(S, "Fish1", 0.6) end, focus = fun
   if f then f:PivotTo(CF(fp) * CFrame.Angles(0, rad(90) + 0.3 * sin(t * 11), 0.25 * sin(t * 17))) end
   H.slam(S, "Tag1", fp + V3(1.9, 1.2, 0), t, 3.05, 0.5)
   local e = S.ease(k)
-  return look(V3(14010.4, 3.3, -24.6):Lerp(V3(14010.9, 3.2, -23.9), e), hp + V3(0, -0.6, 0)), 36, 0.0015
+  return look(hp + V3(lerp(-4.4, -3.8, e), 0.2, -2.4), hp + V3(0, -0.5, -0.5)), 36, 0.0015
 end})
 -- 4  Unless it's rare: the sea serpent bursts up beside the duke's son
 local function serp(S, t, y) local s = S.act("Serpent"); if s then s:PivotTo(CF(14022, y, -31) * CFrame.Angles(0, rad(180), 0)) end end

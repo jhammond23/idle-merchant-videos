@@ -12,7 +12,7 @@ local function prepAll(S) M.preload(humans(S), {"idle", "walk", "run", "point", 
 local function once(S, key) if S["_" .. key] then return false end S["_" .. key] = true; return true end
 local function headOf(m) local h = m and m:FindFirstChild("Head"); return (h and h.Position) or (m and (m:GetPivot().Position + V3(0, 2, 0))) or V3() end
 local CASTLE = V3(13886, 50, -186)
-local KIDCAM = V3(14017.2, 1.8, -16.6)      -- low between two kids on the jetty, looking out at the castle
+local KIDCAM = V3(14015.5, -3.2, -24)        -- just off the jetty, down at the water, looking out at the castle
 local function fishScale(S, name, sc) local f = S.act(name); if f and f:IsA("Model") then f:ScaleTo(sc) end end
 -- the town (kids, the prince, the quay crowd): idle, look somewhere, one mood
 local function town(S, t, mode, target)
@@ -110,7 +110,7 @@ D(28, 39.26, 40.84, {focus = function() return 12 end, focusR = 6, far = 0.2, up
   local st = H.world(S, t)
   local kg = kingIdle(S, t)
   local drop = sm(39.72, 39.8, t)
-  if kg then S.face(kg, drop > 0.5 and "neutral" or "smug"); M.over(kg, {neck = {rad(-10) * drop, 0, 0}, waist = {rad(-12) + rad(-5) * drop, 0, 0}, ls = {rad(20) * (1 - drop), 0, rad(-40) * (1 - drop)}, rs = {rad(20) * (1 - drop), 0, rad(40) * (1 - drop)}}) end
+  if kg then S.face(kg, drop > 0.5 and "angry" or "smug"); M.over(kg, {neck = {rad(-10) * drop, 0, 0}, waist = {rad(-12) + rad(-5) * drop, 0, 0}, ls = {rad(20) * (1 - drop), 0, rad(-40) * (1 - drop)}, rs = {rad(20) * (1 - drop), 0, rad(40) * (1 - drop)}}) end
   local hp = headOf(kg)
   local z = eout((t - 39.74) / 0.22)
   return look(st.CC * V3(2.2, 30.5, -37.5), hp + V3(0, 0.1, 0)), lerp(48, 24, z), 0.002 + 0.008 * sm(39.74, 39.8, t) * (1 - sm(39.9, 40.3, t))
@@ -133,7 +133,7 @@ end})
 D(31, 44.86, 46.37, {update = function(t, k, S)
   local st = H.world(S, t)
   local e = S.ease(k)
-  return look(V3(13936, 34, -158):Lerp(V3(13940, 30, -156), e), V3(13946, -6, -174)), 64, 0.004
+  return look(V3(13944, 40, -152):Lerp(V3(13946, 36, -150), e), V3(13934, -6, -175)), 66, 0.004
 end})
 -- 32  But its nose could reach that tower
 D(32, 46.37, 48.21, {update = function(t, k, S)
@@ -148,7 +148,7 @@ D(33, 48.21, 48.91, {update = function(t, k, S)
   local st = H.world(S, t)
   if t >= B.knock and once(S, "kn") then local e = S.act("KnockDust"); if e then e.CFrame = CF(towerOut(st, K.TOWR + 0.5, 36)) end; S.emit("KnockDust", 14) end
   local imp = sm(B.knock, B.knock + 0.03, t) * (1 - sm(B.knock + 0.06, B.knock + 0.3, t))
-  return look(towerOut(st, 16, 33, 40), towerOut(st, 15, 36, 0)), 40, 0.0006 + 0.02 * imp
+  return look(towerOut(st, 14, 33, 40), towerOut(st, 10, 36, 0)), 40, 0.0006 + 0.02 * imp
 end})
 -- 34  and the stone cracked off like an eggshell (FX4: cracks, the shell falling past the lens)
 D(34, 48.91, 50.99, {update = function(t, k, S)
@@ -174,7 +174,7 @@ D(36, 52.55, 54.28, {focus = function(t) return (t > 53.45) and 8 or 24 end, foc
   if f then f:PivotTo(CFrame.lookAt(fp, towerOut(st, 20, 30, 0)) * CFrame.Angles(0, 0, rad(3) * sin(t * 5))) end
   local z = eout((t - 53.42) / 0.2)
   local e = S.ease(clamp(k / 0.5, 0, 1))
-  return look(towerOut(st, lerp(30, 20, e) - 9 * z, 30.4, lerp(5, 0.6, z)), fp:Lerp(towerMid(st, 30), 0.4 * (1 - z))), lerp(52, 30, z), 0.002 + 0.006 * sm(53.42, 53.5, t) * (1 - sm(53.6, 53.9, t))
+  return look(towerOut(st, lerp(30, 22, e) - 8 * z, 30.3, lerp(5, 0.4, z)), fp:Lerp(towerMid(st, 30), 0.4 * (1 - z))), lerp(52, 26, z), 0.002 + 0.006 * sm(53.42, 53.5, t) * (1 - sm(53.6, 53.9, t))
 end})
 -- 37  A coin every morning, for sixty years: coin out, goldfish back, the sun wheeling over
 local TOSS = {54.36, 55.12, 55.74, 56.22}
@@ -207,7 +207,7 @@ D(37, 54.28, 56.80, {init = function(S) fishScale(S, "Fish1", 0.7); fishScale(S,
   return look(st.CC * V3(9.5, 27.6, -39), st.CC * V3(0, 26.6, -24.4)), 50, 0.0015
 end})
 -- 38  Twenty-two thousand goldfish: the whole town sees the tank (the counter is added in finishing)
-D(38, 56.80, 58.69, {init = function(S) S._ftScale = 6.5; S._ftWave = 56.9 end, update = function(t, k, S)
+D(38, 56.80, 58.69, {init = function(S) S._ftScale = 3.0; S._ftWave = 56.9 end, update = function(t, k, S)
   S._rays = 0.35
   local st = H.world(S, t)
   town(S, t, "gasp", CASTLE)
@@ -225,7 +225,7 @@ D(39, 58.69, 60.37, {init = function(S) fishScale(S, "Fish1", 0.6) end, focus = 
   local f = S.act("Fish1"); if f then f:PivotTo(CF(fp) * CFrame.Angles(0, rad(90) + 0.2 * sin(t * 9), 0.2 * sin(t * 13))) end
   H.tag(S, "Tag1", fp + V3(0, 1.5, 0), 0.5, 0)
   local e = S.ease(k)
-  return look(V3(14011.6, 1.4, -22.9):Lerp(V3(14011.9, 1.5, -22.5), e), hp + V3(0, -0.3, -0.4)), 36, 0.0015
+  return look(hp + V3(lerp(-4.6, -4.0, e), 0.3, -2.2), hp + V3(0, -0.3, -0.6)), 36, 0.0015
 end})
 -- 40  And he has to keep every one: the king in front of his tank
 D(40, 60.37, 62.22, {update = function(t, k, S)
@@ -284,7 +284,7 @@ D(46, 70.93, 72.57, {update = function(t, k, S)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
   if kg then M.lookAt(kg, eye, 0.9) end
   local e = S.ease(k)
-  local from = eye + st.CC:VectorToWorldSpace(V3(2, 3, 3))
+  local from = st.CC * V3(-38, 21, -60)
   return look(from, (st.CC * V3(-9, 27, -16)):Lerp(st.CC * V3(-10, 29, -15), e)), lerp(58, 52, e), 0.002
 end})
 -- 47  It looked at the goldfish
@@ -293,7 +293,7 @@ D(47, 72.57, 73.89, {update = function(t, k, S)
   local st = H.world(S, t)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
   local w = eout(k * 3.4)
-  local from = eye + st.CC:VectorToWorldSpace(V3(2, 3, 3))
+  local from = st.CC * V3(-38, 21, -60)
   return look(from, headOf(kg):Lerp(towerMid(st, 30), w)), lerp(50, 44, w), 0.002
 end})
 -- 48  It looked at the king
@@ -302,7 +302,7 @@ D(48, 73.89, 74.98, {update = function(t, k, S)
   local kg = kingIdle(S, t, "shock"); local eye = H.turtleEye(st)
   if kg then M.lookAt(kg, eye, 0.9); M.over(kg, {rs = {rad(150), 0, rad(18) * sin(t * 16)}, waist = {rad(6), 0, 0}}) end
   local w = eout(k * 3.4)
-  local from = eye + st.CC:VectorToWorldSpace(V3(2, 3, 3))
+  local from = st.CC * V3(-38, 21, -60)
   return look(from, towerMid(st, 30):Lerp(headOf(kg), w)), lerp(46, 26, w), 0.002
 end})
 return L

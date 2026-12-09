@@ -211,7 +211,7 @@ function G.lev()
 end
 -- ===== the open sea beyond the harbor terrain, and the sand under it =====
 function G.farSea()
-  for i, c in ipairs({V3(13880, -7.7, -1328), V3(12726, -7.7, 720)}) do
+  for i, c in ipairs({V3(13880, -7.7, -1310), V3(12726, -7.7, 738)}) do
     local p = G.part("FarSea" .. i, V3(2048, 1, 2048), CF(c), C(52, 104, 112), M.SmoothPlastic); p.Reflectance = 0.1; p.CastShadow = false; p:SetAttribute("B", CF(c))
     local b = G.part("FarBed" .. i, V3(2048, 1, 2048), CF(c.X, -23.3, c.Z), C(196, 178, 136), M.Sand); b.CastShadow = false
   end
