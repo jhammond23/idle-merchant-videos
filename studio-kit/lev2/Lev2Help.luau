@@ -563,12 +563,12 @@ function H.aura(S, t, st, o)
   if tt then
     local a = tt:FindFirstChild("Aura"); local up = t >= B.rise + 0.8
     if a then a.Enabled = up; a.OutlineTransparency = 0.5 + 0.2 * sin(t * 3) end
-    if up and not S._tmOn then S._tmOn = true; S.rate("TurtleMote", 7) end
+    if up and not S._tmOn then S._tmOn = true; for _, d in ipairs(tt:GetChildren()) do if d.Name:sub(1, 5) == "AuraP" then local e = d:FindFirstChildOfClass("ParticleEmitter"); if e then e.Rate = 7 end end end end
   end
   local ts = S.act("TankSpark")
   if ts then ts.CFrame = st.CC * CF(K.TOWER + V3(0, 34, 0)); if t >= B.glass and t < B.burst and not S._tsOn then S._tsOn = true; S.rate("TankSpark", 26) end
     if t >= B.burst and S._tsOn and not S._tsOff then S._tsOff = true; S.rate("TankSpark", 0) end end
-  if t >= B.rise2 + 0.5 and not S._smOn then S._smOn = true; S.rate("ShadowMote", 40) end
+  if t >= B.rise2 + 0.5 and not S._smOn then S._smOn = true; S.rate("ShadowAura", 40) end
 end
 -- ===== everything, for story time t =====
 -- opts: lev = function(t, T) -> ctrl, opts (overrides the Leviathan), caged = true (the hero is already in his cage), noLev = true,
