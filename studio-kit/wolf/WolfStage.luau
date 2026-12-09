@@ -130,11 +130,11 @@ local function prince(opts)
   castAt("Prince", "Prince", H.PRINCE.X, H.PRINCE.Z, 180 - 20)
   if opts and opts.hat then hat("Hat_Prince", C(120, 40, 160)) end
 end
-local function dire(cf) return G.wolf("Dire", cf or (CF(H.DIRE) * CFrame.Angles(0, rad(180 - 15), 0)), 1.4, "dire") end
+local function dire() local w = G.wolf("Dire", CF(H.DIRE), 1.4, "dire"); return G.ground(w, H.DIRE.X, H.DIRE.Z, 165) end
 local function pups(list)
   for i, k in ipairs(list or {1, 2, 3, 5, 6}) do
     local kid = H.KIDS[k]
-    G.wolf("Pup" .. k, CF(kid[2] + 0.6, 45, H.LIPZ + 1.6) * CFrame.Angles(0, rad(180), 0), 0.34, "pup", true)
+    local w = G.wolf("Pup" .. k, CF(kid[2] + 0.6, 45, H.LIPZ + 1.6), 0.34, "pup", true); G.ground(w, kid[2] + 0.6, H.LIPZ + 1.8, 180)
   end
 end
 local function puptags(list) for _, k in ipairs(list or {1, 2, 3, 5, 6}) do G.tag("PTag" .. k, "1 IN 2", "grey", 3.6, 1.2) end end
@@ -167,9 +167,9 @@ local function titanAt(pos, yaw) local w = G.titan(CF(pos) * CFrame.Angles(0, ra
 S[1] = function() lipKids({hats = true}); prince({hat = true}); crowd(6) end
 S[2] = function() lipKids({hats = true}); prince({hat = true}); crowd() end
 S[3] = function() edgeWolves() end
-S[4] = function() lipKids({hats = true}); G.wolf("RunPup", CF(26040, 45, 12), 0.34, "pup", true); G.tag("RunTag", "1 IN 2", "grey", 3.6, 1.2) end
+S[4] = function() lipKids({hats = true}); G.ground(G.wolf("RunPup", CF(26030, 45, 9), 0.34, "pup", true), 26030, 9, 90); G.tag("RunTag", "1 IN 2", "grey", 3.6, 1.2) end
 S[5] = function() lipKids({hats = true}); pups(); puptags(); prince({hat = true}) end
-S[6] = function() lipKids({hats = true}); pups(); prince({hat = true}); dire(CF(26026, 20, 40)); dust("Land", CF(H.DIRE)) end
+S[6] = function() lipKids({hats = true}); pups(); prince({hat = true}); dire(); dust("Land", CF(H.DIRE)) end
 S[7] = function() lipKids({hats = true}); pups(); prince({hat = true}); dire(); G.tag("DTag", "1 IN 10,000", "blue", 6.5, 1.5) end
 S[8] = function() lipKids({hats = true}); pups(); prince({hat = true}); dire(); crowd(5) end
 S[9] = function() lipKids({hats = true}); pups(); prince({hat = true}); dire(); crowd(); wind("Gust", CF(X0, 50, 40)) end

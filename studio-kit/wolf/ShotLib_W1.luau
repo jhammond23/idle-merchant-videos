@@ -138,7 +138,8 @@ local PUP0, PUP1 = V3(26030, 45, 9), V3(26006.2, 45, 18.2)
 local function pupRun(S, t)
   local p = S.act("RunPup"); if not p then return V3() end
   local u = clamp((t - 6.35) / (7.55 - 6.35), 0, 1)
-  local pos = PUP0:Lerp(PUP1, u)
+  local oy = p:GetAttribute("Base").Y - 45
+  local pos = PUP0:Lerp(PUP1, u) + V3(0, oy, 0)
   local hop = math.abs(sin(u * 9.4)) * 0.9 * (1 - u * 0.4)
   local pip = S.act("TownKidPip")
   if t < 7.55 then
@@ -202,10 +203,11 @@ local DJ0 = V3(26027, 22, 42)
 local function direJump(S, t)
   local d = S.act("Dire"); if not d then return V3() end
   local u = clamp((t - 11.05) / (11.85 - 11.05), 0, 1)
-  local p = DJ0:Lerp(H.DIRE, eout(u)) + V3(0, sin(u * math.pi) * 9, 0)
+  local land = d:GetAttribute("Base").Position
+  local p = DJ0:Lerp(land, eout(u)) + V3(0, sin(u * math.pi) * 9, 0)
   local yaw = rad(180 - 15)
-  local land = sm(11.85, 12.0, t) * (1 - sm(12.0, 12.4, t))
-  d:PivotTo(CF(p) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(rad(-28) * (1 - u) + rad(10) * land, 0, 0))
+  local lk = sm(11.85, 12.0, t) * (1 - sm(12.0, 12.4, t))
+  d:PivotTo(CF(p) * CFrame.Angles(0, yaw, 0) * CFrame.Angles(rad(-28) * (1 - u) + rad(10) * lk, 0, 0))
   if t < 11.85 then
     S.cj(d, "FrontL", CFrame.Angles(rad(-50), 0, 0)); S.cj(d, "FrontR", CFrame.Angles(rad(-50), 0, 0))
     S.cj(d, "HindL", CFrame.Angles(rad(45), 0, 0)); S.cj(d, "HindR", CFrame.Angles(rad(45), 0, 0))
