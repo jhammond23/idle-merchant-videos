@@ -273,6 +273,7 @@ end})
 -- 3  1.94-3.60  "the Iron Door gives you a knight."  Finn knocks; runes run round the ring; the door opens a crack, gold light
 D(3, 1.94, 3.60, {need = {"IronDoor", "TownKidFinn", "Squire1"}, update = function(t, k, S)
   local finn = S.act("TownKidFinn"); stand(S, finn, X0 + 3, DZ - 4.5, rad(180), GY)
+  stand(S, S.act("TownKidPip"), 4988, 46, rad(160), GY); stand(S, S.act("Mira"), 4984.5, 47.5, rad(160), GY)
   M.idle(finn, t, 0.4); knock(finn, t, 2.15, 2.7); S.face(finn, t < 3.0 and "determined" or "open")
   local wv = sm(2.5, 3.2, t)
   runes(S, 0.5, wv, (wv > 0 and wv < 1) and 1 or 0)
@@ -281,14 +282,15 @@ D(3, 1.94, 3.60, {need = {"IronDoor", "TownKidFinn", "Squire1"}, update = functi
   local sq = S.act("Squire1"); stand(S, sq, X0 + 1, DZ + 14, 0, GY)
   town(S, t, "smile", V3(X0, 18, DZ), {TownKidFinn = true})
   local e = S.ease(k)
-  return look(V3(X0 + 10 - e, 3.4, DZ - 13 + 0.5 * e), V3(X0 + 1, 8, DZ)), 66, 0.001
+  return look(V3(X0 + 12 - e, 3.2, DZ - 18 + 0.5 * e), V3(X0 + 1, 11, DZ)), 70, 0.001
 end})
 
 -- 4  3.60-5.20  "Most kids get a tin squire."  a tin squire clanks out of the light to Finn; Finn cheers
 D(4, 3.60, 5.20, {need = {"IronDoor", "TownKidFinn", "Squire1"}, update = function(t, k, S)
   doorSet(S, 72); glow(S, 0.85); runes(S, 0.6)
-  local finn = S.act("TownKidFinn"); stand(S, finn, X0 + 1, DZ - 15, rad(180), GY)
+  local finn = S.act("TownKidFinn"); stand(S, finn, X0 - 2.5, DZ - 12.5, rad(150), GY)
   stand(S, S.act("TownKidPip"), 5010.5, 47, rad(200), GY); stand(S, S.act("Mira"), 5014.5, 48.5, rad(200), GY)
+  stand(S, S.act("TownKidNell"), 4993, 48, rad(170), GY)
   local sq = S.act("Squire1")
   local pos = M.walk(sq, t, 3.6, 4.75, V3(X0 + 1, 0, DZ + 9), V3(X0 + 1, 0, DZ - 11.5), {a0 = 0.1, a1 = 0.3, y = GY + hipOf(sq, 2.5)})
   local arrive = sm(4.55, 4.8, t)
@@ -297,8 +299,8 @@ D(4, 3.60, 5.20, {need = {"IronDoor", "TownKidFinn", "Squire1"}, update = functi
   S.face(finn, arrive > 0.3 and "open" or "smile")
   town(S, t, "smile", V3(X0 + 1, 3, DZ - 8), {TownKidFinn = true})
   local sz = pos and pos.Z or DZ
-  local cz = math.min(sz - 8, DZ - 8)
-  return look(V3(X0 + 7.5, 3.0, cz), V3(X0 + 1, 2.6, sz)), 58, 0.002
+  local e = S.ease(k)
+  return look(V3(X0 + 4, 2.2, 39 + 2 * e), V3(X0 + 0.5, 3.4, DZ + 4)), 56, 0.002
 end})
 
 -- 5  5.20-6.05  "One in two."  the row of kids with their squires, grey 1 IN 2 tags popping down the line
@@ -352,7 +354,7 @@ D(8, 9.70, 10.65, {need = {"IronDoor", "TownKidNell"}, update = function(t, k, S
   local wv = sm(9.95, 10.6, t); runes(S, 0.5, wv, (wv > 0 and wv < 1) and 1 or 0)
   town(S, t, "smile", V3(X0, 18, DZ), {TownKidNell = true})
   local e = S.ease(k)
-  return look(V3(X0 + 1.5, 4.2, DZ - 27 + 2 * e), V3(X0, 21, DZ)), 80, 0.001
+  return look(V3(X0 + 2.5, 3.4, DZ - 21 + 2 * e), V3(X0, 14, DZ)), 76, 0.001
 end})
 
 -- 9  10.65-12.25  "Whatever walks out is yours."  from the dark inside the doorway: a squire walks out toward Nell and the crowd
