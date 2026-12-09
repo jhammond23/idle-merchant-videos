@@ -108,7 +108,7 @@ local function throneLight(S, close)
       if pos then
         if not d:GetAttribute("B0") then d:SetAttribute("B0", d.Brightness) end
         local near = (pos - (THRONE + V3(0, 6, 0))).Magnitude < 34
-        d.Brightness = d:GetAttribute("B0") * ((close and near) and 0.25 or 1)
+        d.Brightness = d:GetAttribute("B0") * ((close and near) and 0.12 or 1)
       end
     end
   end
@@ -299,7 +299,7 @@ update = function(t, k, S)
   idleAll(S, t); local kg = kingSit(S, t); if kg then S.face(kg, "shock") end
   wolvesState(S, t, "cross", clamp((t - 83.8) / 1.7, 0, 1))
   local hero = S.act("Hero"); if hero then S.face(hero, "smile") end
-  return look(V3(6000, 24, -5):Lerp(V3(6000, 21, -2), S.ease(k)), V3(6000, 0.5, 27)), 64, 0.002
+  return look(V3(6000, 13.5, -8):Lerp(V3(6000, 12.5, -4), S.ease(k)), V3(6000, 3, 30)), 66, 0.002
 end, focus = function() return 60 end, focusR = 30, far = 0.05}
 
 -- ===================== 43  85.70-87.60  "I said, 'Count again.'" low on me, the pack behind =====================
@@ -385,7 +385,7 @@ init = function(S) H.light(S, "wolf_dusk"); H.restForest() end,
 update = function(t, k, S)
   dragonAt(S, t, sm(98.2, 99.2, t), 0.2 * sm(98.8, 99.3, t), 0)
   local zoom = sm(98.3, 98.5, t)
-  return look(V3(X0, 6, 210), V3(X0, 70, -40)), lerp(40, 30, zoom), 0.003 + 0.04 * zoom * (1 - sm(98.5, 99.0, t))
+  return look(V3(X0 + 10, 44, 150), V3(X0, 64, -150)), lerp(44, 30, zoom), 0.003 + 0.04 * zoom * (1 - sm(98.5, 99.0, t))
 end, focus = function() return 200 end, focusR = 100, far = 0.05}
 
 -- ===================== 49  99.35-101.70  "My Titan Wolf's ears went flat." close 3/4 on the wolf's face =====================
@@ -399,7 +399,7 @@ update = function(t, k, S)
   local hero = rideHero(S, w); if hero then S.face(hero, "shock"); M.lookAt(hero, V3(X0, 80, 300), 0.8) end
   local hp = H.headPos(w)
   local e = S.ease(k)
-  return look(hp + V3(34, 6, 40):Lerp(V3(30, 5, 34), e), hp + V3(0, 6, 8)), 48, 0.003
+  return look(hp + V3(64, 10, 80):Lerp(V3(56, 9, 70), e), hp + V3(0, 4, 6)), 44, 0.003
 end, focus = function() return 50 end, focusR = 20, far = 0.15}
 
 -- ===================== 50  101.70-102.35  "But it did not run." low front: it plants its paws and growls =====================
@@ -419,7 +419,7 @@ init = function(S) H.light(S, "wolf_dusk"); H.restForest() end,
 update = function(t, k, S)
   dragonAt(S, t, 1, sm(102.5, 103.8, t), 0.15 * sin(t * 3) * sm(103.6, 104.0, t))
   local e = S.ease(k)
-  return look(V3(X0 + 40, 14, 420):Lerp(V3(X0 + 34, 16, 380), e), V3(X0, 80, -60)), 50, 0.002
+  return look(V3(X0 + 34, 40, 170):Lerp(V3(X0 + 26, 46, 140), e), V3(X0, 66, -150)), lerp(42, 36, e), 0.002
 end, focus = function() return 400 end, focusR = 200, far = 0.05}
 
 return L

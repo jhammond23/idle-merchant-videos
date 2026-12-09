@@ -398,6 +398,8 @@ local function dragon()
       else p.Color = C(16, 12, 20); p.Material = M.SmoothPlastic end
     elseif p:IsA("Decal") or p:IsA("Texture") then p:Destroy() end
   end
+  local hl = Instance.new("Highlight"); hl.Name = "DragonRim"; hl.FillColor = C(255, 90, 40); hl.FillTransparency = 0.82; hl.OutlineColor = C(255, 150, 60); hl.OutlineTransparency = 0.1
+  hl.DepthMode = Enum.HighlightDepthMode.Occluded; hl.Parent = d
   d:PivotTo(CF(X0, -200, -150) * CFrame.Angles(0, rad(180), 0))
   return d
 end
