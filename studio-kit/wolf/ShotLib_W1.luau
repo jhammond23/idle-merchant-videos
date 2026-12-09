@@ -65,7 +65,12 @@ local function treesAround(w, extra, camPos)
   local c = piv.Position
   local fwd = piv.LookVector
   H.bendForest(function(tr)
-    if camPos and (Vector3.new(tr.pos.X, 0, tr.pos.Z) - Vector3.new(camPos.X, 0, camPos.Z)).Magnitude < 16 then return 0, fwd end
+    if camPos then
+      local dc = (Vector3.new(tr.pos.X, 0, tr.pos.Z) - Vector3.new(camPos.X, 0, camPos.Z))
+      if dc.Magnitude < 20 then return rad(180), fwd end
+      -- keep the line of sight to the legs clear
+      if dc.Magnitude < 60 and math.abs((tr.pos - camPos):Dot(piv.RightVector)) < 40 and (tr.pos - camPos):Dot(piv.RightVector) > 0 and math.abs(tr.pos.Z - camPos.Z) < 22 then return rad(180), fwd end
+    end
     local d = tr.pos - c
     local along = d:Dot(fwd)
     local side = d:Dot(piv.RightVector)
@@ -388,12 +393,13 @@ update = function(t, k, S)
   if w then w:PivotTo(CF(H.KNEEL)); H.titanPose(S, w, kneelPose(1)); H.blink(w, sm(30.85, 30.92, t) * (1 - sm(30.96, 31.06, t))) end
   treesAround(w)
   local hero = S.act("Hero")
-  if hero then M.lookAt(hero, H.eyePos(w, 0), 1); S.face(hero, t > 31.0 and "smile" or "open") end
+  if hero then M.lookAt(hero, H.eyePos(w, 1), 1); S.face(hero, t > 31.0 and "smile" or "open") end
   for _, m in ipairs(humans(S)) do if m ~= hero then M.lookAt(m, H.headPos(w), 1); S.face(m, "shock") end end
   local e = S.ease(k)
   local hp = hero and hero.Head.Position or V3(26000.5, 50, 19)
-  local cam = hp + V3(1.6, 0.6, -6.5):Lerp(V3(1.3, 0.5, -5.4), e)
-  return look(cam, H.headPos(w):Lerp(hp, 0.15) + V3(0, -6, 0)), 54, 0.002
+  local eye = H.eyePos(w, 1)
+  local cam = hp + V3(-2.6, 0.9, -6.2):Lerp(V3(-2.2, 0.8, -5.2), e)
+  return look(cam, eye:Lerp(hp, 0.12)), 50, 0.002
 end, focus = function() return 30 end, focusR = 20, far = 0.15}
 
 return L
