@@ -176,11 +176,31 @@ local function squareSet(n)
   local fo = W.Set:FindFirstChild("Saint Orin fountain")
   if fo then local a = (n >= 16) and 1 or 0; for _, p in ipairs(fo:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = a elseif p:IsA("ParticleEmitter") or p:IsA("Beam") then p.Enabled = a == 0 end end end
 end
+-- camera clearance: people (and the wagon) the camera would sit inside or brush against are hidden for that frame
+local function clearCam(S, cf)
+  if not cf then return end
+  local cp = cf.Position
+  for _, m in ipairs(S.stage:GetChildren()) do
+    if m:IsA("Model") and (m:FindFirstChildOfClass("Humanoid") or m.Name == "Wagon") and m.Name ~= "Knight" and m.Name ~= "Arm" and m.Name ~= "DoorKnight" and m.Name ~= "Glove" and m.Name ~= "KingKnight" then
+      local bcf, sz = m:GetBoundingBox()
+      local lp = bcf:PointToObjectSpace(cp)
+      local pad = 1.6
+      local inside = math.abs(lp.X) < sz.X / 2 + pad and math.abs(lp.Y) < sz.Y / 2 + pad and math.abs(lp.Z) < sz.Z / 2 + pad
+      local want = inside and 1 or 0
+      if (m:GetAttribute("CamHid") or 0) ~= want then
+        m:SetAttribute("CamHid", want)
+        for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") then d.LocalTransparencyModifier = want end end
+      end
+    end
+  end
+end
 local function D(n, t0, t1, def)
   def.t0 = t0; def.t1 = t1; def.light = "golden"; def.need = def.need or {}; def.settle = def.settle or 3
   if not def.focus then def.focus = WIDE.focus; def.focusR = WIDE.focusR; def.far = WIDE.far end
   local init, pre = def.init, def.pre or "k_noon"
   def.init = function(S) fxClear(); H.castleLift(0); squareSet(n); H.light(S, pre); prepAll(S); if init then init(S) end end
+  local upd = def.update
+  def.update = function(t, k, S) local cf, v, sh = upd(t, k, S); clearCam(S, cf); return cf, v, sh end
   L[n] = def
 end
 -- ===== the king's hall =====
