@@ -562,7 +562,7 @@ function G.giants3()
   local s, ssk = take("SStand", "SStand")
   if s then
     local K = 1.33
-    s:ScaleTo(K)
+    s:ScaleTo(s:GetScale() * K)
     if ssk then ssk.TextureID = ""; ssk.Material = M.Neon; ssk.Color = C(64, 52, 170); ssk.Reflectance = 0 end
     for _, a in ipairs({"Top", "Head", "EyeA", "EyeB", "Heart", "HandA", "HandB", "ShA"}) do local v = s:GetAttribute(a); if v then s:SetAttribute(a, v * K) end end
     if ssk then ssk:SetAttribute("Rel", s:GetPivot():ToObjectSpace(ssk.CFrame)); ssk:SetAttribute("Size0", ssk.Size) end
