@@ -1,0 +1,7 @@
+Studio StudioBank-v2 (id cc097487-f1f0-4c43-872b-80a2bc3a31d9) -- changes by KD builder (12-10)
+ORIGINAL (castle3) state:
+  RS.ShotLib_E1, RS.ShotLib_E2 (castle day 3)
+  Workspace attrs: StageModule=CastleStage3, FocusPos=(14010,20,-120), Slow=3.5, Seq=1, Preroll=2, T0=-0.12, T1=1.48
+  (others untouched: GolemSha, StudioBankBuild, WolfSha, KitSha, PrevEditCam)
+CHANGES:
+ 1. renamed RS.ShotLib_E1 -> RS.Castle_ShotLib_E1 ; RS.ShotLib_E2 -> RS.Castle_ShotLib_E2   (REVERT: rename back)
