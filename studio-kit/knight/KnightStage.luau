@@ -73,7 +73,7 @@ local function door(state)
   local m = Instance.new("Model"); m.Name = "IronDoor"
   local gy = G.groundY(X0, H.DZ - 8)
   local DZ = H.DZ
-  local stone, dark, tun = C(170, 156, 136), C(112, 100, 90), C(120, 86, 52)
+  local stone, dark, tun = C(170, 156, 136), C(112, 100, 90), C(90, 62, 38)
   G.part("PierL", V3(8, 42, 11), CF(X0 - 18, gy + 21, DZ), stone, M.Slate, nil, m)
   G.part("PierR", V3(8, 42, 11), CF(X0 + 18, gy + 21, DZ), stone, M.Slate, nil, m)
   G.part("Lintel", V3(44, 9, 12), CF(X0, gy + 46, DZ), stone, M.Slate, nil, m)
@@ -93,10 +93,10 @@ local function door(state)
   local ml = Instance.new("PointLight"); ml.Range = 40; ml.Brightness = 0; ml.Color = C(255, 205, 130); ml.Shadows = false; ml.Parent = mouth
   -- the leaf (hinged at its left edge for the swing in, and at its bottom for the fall in)
   local leaf = Instance.new("Model"); leaf.Name = "Leaf"; leaf.Parent = m
-  local iron = C(64, 56, 52)
+  local iron = C(120, 104, 92)
   local slab = G.part("Slab", V3(27.5, 41, 1.8), CF(X0, gy + 20.5, DZ - 0.6), iron, M.CorrodedMetal, nil, leaf)
-  for i = -2, 2 do G.part("Band", V3(28, 1.7, 0.7), CF(X0, gy + 20.5 + i * 7.8, DZ - 1.8), C(26, 24, 24), M.Metal, nil, leaf) end
-  G.part("Frame", V3(28.4, 41.4, 0.5), CF(X0, gy + 20.5, DZ - 1.55), C(26, 24, 24), M.Metal, nil, leaf)
+  for i = -2, 2 do G.part("Band", V3(28, 1.7, 0.7), CF(X0, gy + 20.5 + i * 7.8, DZ - 1.8), C(60, 54, 50), M.Metal, nil, leaf) end
+  G.part("Frame", V3(28.4, 41.4, 0.5), CF(X0, gy + 20.5, DZ - 1.55), C(60, 54, 50), M.Metal, nil, leaf)
   for i = -2, 2 do for j = -3, 3 do G.part("Rivet", V3(1, 1, 1), CF(X0 + j * 3.8, gy + 20.5 + i * 7.8, DZ - 2.2), C(196, 150, 72), M.Metal, Enum.PartType.Ball, leaf) end end
   G.part("Crest", V3(0.6, 9, 9), CF(X0, gy + 24.4, DZ - 2.4) * CFrame.Angles(0, rad(90), 0), C(214, 162, 60), M.Metal, Enum.PartType.Cylinder, leaf)
   G.part("CrestIn", V3(0.7, 6.4, 6.4), CF(X0, gy + 24.4, DZ - 2.5) * CFrame.Angles(0, rad(90), 0), C(40, 30, 24), M.Metal, Enum.PartType.Cylinder, leaf)
@@ -114,7 +114,7 @@ local function door(state)
     end
   end
   local key = G.part("DoorKey", V3(1, 1, 1), CF(X0 + 6, gy + 30, DZ - 30) * CFrame.lookAt(V3(), V3(-6, -12, 30).Unit).Rotation, C(0, 0, 0), M.SmoothPlastic, nil, m); key.Transparency = 1
-  local sl = Instance.new("SpotLight"); sl.Face = Enum.NormalId.Front; sl.Range = 60; sl.Angle = 70; sl.Brightness = 1.6; sl.Color = C(255, 222, 180); sl.Shadows = true; sl.Parent = key
+  local sl = Instance.new("SpotLight"); sl.Face = Enum.NormalId.Front; sl.Range = 70; sl.Angle = 70; sl.Brightness = 5; sl.Color = C(255, 222, 180); sl.Shadows = true; sl.Parent = key
   m.Parent = stage()
   G.emitter("DoorMotes", CF(X0, gy + 18, DZ + 4), {tex = "rbxasset://textures/particles/sparkles_main.dds", rate = 0, col = C(255, 190, 90), le = 1, s0 = 0.5, s1 = 0, l0 = 1.5, l1 = 3, v0 = 1, v1 = 4, spread = 60, a0 = 0.2})
   G.emitter("DoorDust", CF(X0, gy + 2, DZ - 6), {rate = 0, col = C(190, 176, 156), s0 = 3, s1 = 10, l0 = 1.2, l1 = 2.6, v0 = 6, v1 = 18, spread = 70, a0 = 0.35})
