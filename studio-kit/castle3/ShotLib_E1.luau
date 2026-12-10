@@ -14,10 +14,12 @@ local function cache(S, key, fn) local c = S["_c" .. key]; if c == nil then c = 
 local function hide(p) if p then p.CFrame = CF(0, -300, 0) end end
 local CX, CZ, GY, A, R = K.CX, K.CZ, K.GY, K.GIANT_A, K.GIANT_R
 local PA = K.PEB_A
+local PAD = 0.5   -- extra head and tail around every shot so it can be retimed to the real voice; fn still gets the ORIGINAL local seconds (lt runs -PAD .. dur+PAD)
 local function mk(n, t0, t1, light, fn)
-  L[n] = {t0 = t0, t1 = t1, light = light, settle = 1.0,
+  local h = (t0 > 0.01) and PAD or 0
+  L[n] = {t0 = t0 - h, t1 = t1 + PAD, light = light, settle = 1.0,
     init = function(S) pcall(function() workspace.Terrain.Decoration = false end) end,
-    update = function(t, k, S) if workspace.Terrain.Decoration then workspace.Terrain.Decoration = false end return fn(t - t0, t1 - t0, k, S) end}
+    update = function(t, k, S) if workspace.Terrain.Decoration then workspace.Terrain.Decoration = false end return fn(t - t0, t1 - t0, clamp((t - t0) / (t1 - t0), 0, 1), S) end}
 end
 local function stonesNear(S, pos, rad2) return cache(S, "sn" .. floor(pos.X) .. floor(pos.Z), function() local a = {}; local w = S.stage:FindFirstChild("StoneWall")
   if w then for _, p in ipairs(w:GetChildren()) do if (p.Position - pos).Magnitude < rad2 then a[#a + 1] = p end end end; return a end) end

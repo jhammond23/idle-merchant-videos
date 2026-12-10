@@ -17,10 +17,12 @@ local PA = K.PEB_A
 local DROP = K.KNEEL_DROP
 local OUT, TAN = K.out(PA), K.tan(PA)
 local DAWN = "sunset"
+local PAD = 0.5   -- extra head and tail around every shot so it can be retimed to the real voice; fn still gets the ORIGINAL local seconds (lt runs -PAD .. dur+PAD)
 local function mk(n, t0, t1, light, fn)
-  L[n] = {t0 = t0, t1 = t1, light = light, settle = 1.0,
+  local h = (t0 > 0.01) and PAD or 0
+  L[n] = {t0 = t0 - h, t1 = t1 + PAD, light = light, settle = 1.0,
     init = function(S) pcall(function() workspace.Terrain.Decoration = false end) end,
-    update = function(t, k, S) if workspace.Terrain.Decoration then workspace.Terrain.Decoration = false end return fn(t - t0, t1 - t0, k, S) end}
+    update = function(t, k, S) if workspace.Terrain.Decoration then workspace.Terrain.Decoration = false end return fn(t - t0, t1 - t0, clamp((t - t0) / (t1 - t0), 0, 1), S) end}
 end
 local P0 = K.pebblePost
 local function stonesNear(S, pos, rr) return cache(S, "sn" .. floor(pos.X) .. floor(pos.Z), function() local a = {}; local w = S.stage:FindFirstChild("StoneWall")

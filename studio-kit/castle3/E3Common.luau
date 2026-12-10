@@ -33,6 +33,12 @@ local function bones(g)
   end end
   C._bones = t; C._bonesG = g; return t
 end
+function C.syncEyes(g)   -- the eye parts are physics-constrained (they fall); anchor them and put them exactly where the head bone's attachment says
+  for _, n in ipairs({"EyeL", "EyeR"}) do
+    local e = g:FindFirstChild(n); local rc = e and e:FindFirstChildOfClass("RigidConstraint")
+    if e and rc and rc.Attachment0 and rc.Attachment1 then e.Anchored = true; e.CFrame = rc.Attachment0.WorldCFrame * rc.Attachment1.CFrame:Inverse() end
+  end
+end
 -- POSE: degrees {x,y,z} per bone, added to the rest CFrame. SIGN GUESS (to verify first in Studio): spine/neck/head forward = -X, arms and thighs swing forward = +X, shin folds back = -X.
 local ZERO = {0, 0, 0}
 function C.pose(g, spec)   -- spec: table bone -> {x,y,z}; every other bone returns to rest
@@ -41,6 +47,7 @@ function C.pose(g, spec)   -- spec: table bone -> {x,y,z}; every other bone retu
     local s = spec[n] or ZERO
     bone.CFrame = bone:GetAttribute("BaseCF") * ANG(rad(s[1]), rad(s[2]), rad(s[3]))
   end
+  C.syncEyes(g)
 end
 local function mix(a, b, u)   -- blend two pose specs
   local o = {}
@@ -61,7 +68,7 @@ C.COLLAPSE = {Spine = {-30, 0, 0}, Spine1 = {-35, 0, 0}, Spine2 = {-30, 0, 0}, R
 function C.place(g, a, r, dy, extraYaw)   -- feet at (polar a, r), height GY+dy, facing the castle centre
   local p = C.polar(a, r); local f = -C.out(a)
   local yaw = math.atan2(-f.X, -f.Z) + (extraYaw or 0)
-  g:PivotTo(CF(p.X, GY + (dy or 0), p.Z) * ANG(0, yaw, 0)); return p, yaw
+  g:PivotTo(CF(p.X, GY + (dy or 0), p.Z) * ANG(0, yaw, 0)); C.syncEyes(g); return p, yaw
 end
 local function bonePos(bone) return bone.TransformedWorldCFrame.Position end
 function C.bonePos(g, name) return bonePos(bones(g)[name]) end
@@ -83,6 +90,7 @@ function C.hideHead(g, u)   -- call AFTER pose(): drops the real head into the c
     local d = (p1 - p0).Magnitude; C._sinkK = d > 0.001 and (14 / d) or 14
   end
   if u > 0 then h.CFrame = cur * CF(0, -C._sinkK * u, 0) end
+  C.syncEyes(g)
   for _, n in ipairs({"EyeL", "EyeR"}) do local e = g:FindFirstChild(n); if e then e.Transparency = u > 0.02 and 1 or 0; local l = e:FindFirstChildOfClass("PointLight"); if l then l.Enabled = u <= 0.02 end
     for _, pe in ipairs(e:GetChildren()) do if pe:IsA("ParticleEmitter") then pe.Enabled = u <= 0.02 end end end end
 end
@@ -217,10 +225,10 @@ function C.tan(a) return V3(cos(rad(a)), 0, -sin(rad(a))) end
 function C.snapTo(g, name, target, mask, maxd)   -- move the whole giant so a bone lands on a world point (clamped)
   local d = (target - C.bonePos(g, name)) * (mask or V3(1, 1, 1)); local m = maxd or 14
   if d.Magnitude > m then d = d.Unit * m end
-  g:PivotTo(g:GetPivot() + d); return d
+  g:PivotTo(g:GetPivot() + d); C.syncEyes(g); return d
 end
 function C.alignKnee(g, a)   -- slide the giant sideways so the shot knee is on Pebble's radial line
-  local P = C.pebblePost(); local t = C.tan(a); local dt = (C.kneePos(g) - P):Dot(t); g:PivotTo(g:GetPivot() - t * dt)
+  local P = C.pebblePost(); local t = C.tan(a); local dt = (C.kneePos(g) - P):Dot(t); g:PivotTo(g:GetPivot() - t * dt); C.syncEyes(g)
 end
 function C.kneelSolve(g)   -- g posed KNEEL, placed at GIANT_R with dy = -KNEEL_DROP, knee aligned. Returns the radial shift dr and vertical shift dy that put the chin on the wall top
   local chin = C.chinPos(g); local o = C.out(C.GIANT_A)
