@@ -170,39 +170,41 @@ mk(216, 29.04, 30.80, function(t, k, S)
           local nx = V3(pos.X, WY + 3.2, pos.Z) + outDir * ((u + 0.02) * 70) + V3(0, 16 * sin((u + 0.02) * math.pi), 0); arrow.CFrame = CFrame.lookAt(sp, nx) else hide(arrow) end end
     end
   end
-  local cam = polar(40, 28)
-  cam = cam:Lerp(polar(38, 26), S.ease(k)) + V3(0, 3.8, 0)
-  return look(cam, polar(38, 40) + V3(0, 12, 0)), 62
+  local cam = polar(12, 52):Lerp(polar(16, 50), S.ease(k)) + V3(0, 12.5, 0)
+  return look(cam, polar(34, 41) + V3(0, 11.2, 0)), 58
 end)
 -- helper: where Pebble stands on the wall walkway and the cannon on its shell
 local PEB_A = -26
 local function pebbleOnWall(S, t, o)
   local pos = polar(PEB_A, 40.2); local camp = o.cam
   local yaw = H.yaw(V3(pos.X, 0, pos.Z), o.faceTo or camp)
+  S._dir = o.dir
   H.pebbleAt(S, V3(pos.X, WY, pos.Z), yaw, {look = 0.2 * sin(t * 2), shake = o.shake or 0})
   local p = S.act("Pebble"); local cf, sz = p:GetBoundingBox(); return V3(pos.X, cf.Y + sz.Y / 2, pos.Z), pos
 end
 -- 17  30.80-32.59  cannon clicks onto Pebble's shell
 mk(217, 30.80, 32.59, function(t, k, S)
-  local cam = polar(-18, 27) + V3(0, 12.0, 0); cam = cam:Lerp(polar(-19, 29) + V3(0, 11.6, 0), S.ease(k))
-  local top, pos = pebbleOnWall(S, t, {cam = cam})
+  local out = V3(sin(rad(PEB_A)), 0, cos(rad(PEB_A))); local tan = V3(cos(rad(PEB_A)), 0, -sin(rad(PEB_A))); local pos0 = polar(PEB_A, 40.2)
+  local cam = pos0 - out * 9 + V3(0, WY + 2.2, 0); cam = cam:Lerp(pos0 - out * 8 + V3(0, WY + 2.0, 0), S.ease(k))
+  local top, pos = pebbleOnWall(S, t, {cam = cam, faceTo = pos0 + tan * 10})
   local c = S.act("Cannon")
-  if c then local u = sm(31.0, 31.45, t); local y = lerp(4.0, 0.45, u * u); local out = V3(sin(rad(PEB_A)), 0, cos(rad(PEB_A)))
-    c.CFrame = CFrame.lookAt(top + V3(0, y, 0), top + V3(0, y, 0) - (cam - pos) * V3(1, 0, 1)) end
+  if c then local u = sm(31.0, 31.45, t); local y = lerp(4.0, 0.7, u * u)
+    c.Size = V3(1.2, 1.2, 4.0); c.CFrame = CFrame.lookAt(top + V3(0, y, 0), top + V3(0, y, 0) + tan * 5) end
   if t > 31.45 and once(S, "click") then H.burst(S, "Spark", top + V3(0, 0.6, 0), 30) end
-  return look(cam, top + V3(0, -0.5, 0)), 44
+  return look(cam, top + V3(0, -0.3, 0)), 44
 end)
 -- 18  32.74-34.50  KING HURLEY plates on wall and shell
 mk(218, 32.74, 34.50, function(t, k, S)
   mobStep(S, t, "stand", 32)
-  local cam = polar(-33, 22) + V3(0, 12.0, 0); cam = cam:Lerp(polar(-33, 25) + V3(0, 12.4, 0), S.ease(k))
-  local top, pos = pebbleOnWall(S, t, {cam = cam})
-  local c = S.act("Cannon"); if c then c.CFrame = CFrame.lookAt(top + V3(0, 0.45, 0), top + V3(0, 0.45, 0) - (cam - pos) * V3(1, 0, 1)) end
+  local out = V3(sin(rad(PEB_A)), 0, cos(rad(PEB_A))); local tan = V3(cos(rad(PEB_A)), 0, -sin(rad(PEB_A))); local pos0 = polar(PEB_A, 40.2)
+  local cam = polar(-33, 26) + V3(0, WY + 3.0, 0); cam = cam:Lerp(polar(-33, 28) + V3(0, WY + 3.2, 0), S.ease(k))
+  local top, pos = pebbleOnWall(S, t, {cam = cam, faceTo = pos0 + tan * 10})
+  local c = S.act("Cannon"); if c then c.Size = V3(1.2, 1.2, 4.0); c.CFrame = CFrame.lookAt(top + V3(0, 0.7, 0), top + V3(0, 0.7, 0) + tan * 5) end
   local kg = S.act("King"); if kg then face(kg, cam); M.idle(kg, t, 3) end
   local kp = S.act("KingPlate"); local sp = S.act("ShellPlate")
   if kp and kg then local u = sm(33.3, 33.6, t); if u > 0 then kp.CFrame = CF(kg:GetPivot().Position + V3(0, 6.6, 0), cam) * ANG(0, rad(180), 0); kp.Size = V3(9, 2.0, 0.25) * (0.5 + 0.5 * eout(u)) else hide(kp) end end
   if sp then local u = sm(33.9, 34.2, t); if u > 0 then sp.CFrame = CF(top + V3(0, 2.6, 0), cam) * ANG(0, rad(180), 0); sp.Size = V3(4.6, 1.2, 0.25) * (0.5 + 0.5 * eout(u)) else hide(sp) end end
-  return look(cam, (top + kg:GetPivot().Position) / 2 + V3(0, 1.6, 0)), 60
+  return look(cam, (top + kg:GetPivot().Position) / 2 + V3(0, 1.8, 0)), 56
 end)
 -- 19  34.89-36.40  cannon fires, misses
 mk(219, 34.89, 36.40, function(t, k, S)
@@ -212,8 +214,8 @@ mk(219, 34.89, 36.40, function(t, k, S)
   local cam = pos0 + out * 5 + tan * 11 + V3(0, 13, 0)
   local fire = 35.25; local recoil = (t > fire and t < fire + 0.25) and 1 or 0
   local top = pebbleOnWall(S, t, {cam = pos0 + out * 80 + tan * 100, faceTo = pos0 + out * 100, shake = recoil})
-  local c = S.act("Cannon"); local muzzle = top + V3(0, 0.45, 0) + out * 1.6
-  if c then c.CFrame = CFrame.lookAt(top + V3(0, 0.45, 0) - out * recoil * 0.3, top + V3(0, 0.45, 0) + out * 5) end
+  local c = S.act("Cannon"); local muzzle = top + V3(0, 0.7, 0) + out * 2.2
+  if c then c.Size = V3(1.2, 1.2, 4.0); c.CFrame = CFrame.lookAt(top + V3(0, 0.7, 0) - out * recoil * 0.3, top + V3(0, 0.7, 0) + out * 5) end
   local b = S.act("Ball")
   if b then local u = (t - fire) / 1.0; if u > 0 and u < 1.25 then b.CFrame = CF(muzzle + out * (u * 80) + V3(0, 3 * u - 6 * u * u, 0)) else hide(b) end end
   if t > fire and once(S, "fire") then H.burst(S, "Spark", muzzle, 40); H.burst(S, "Dust", muzzle, 30); H.flash(S, "Flash", t, fire, muzzle, 6, 0.2) end

@@ -126,7 +126,7 @@ end
 
 -- ===== Day 2 shots 6-32: keys 200 + plan shot number =====
 local function polar(a, r) return CX + math.sin(rad(a)) * r, CZ + math.cos(rad(a)) * r end
-local BONE = C(188, 182, 160)
+local BONE = C(150, 145, 128)
 local function dark(name, size, cf, col, mat) local p = G.part(name, size, cf, col, mat or M.SmoothPlastic); p.CanCollide = false; p.CastShadow = false; return p end
 function G.giantBury()   -- the giant waits under the graveyard, facing the castle
   local g = workspace:FindFirstChild("BoneGiant"); if not g then return end
@@ -176,9 +176,12 @@ local function mob(n, zmin, zmax, seed)
 end
 local function plate(name, text, w, h, col, bg)
   local p = dark(name, V3(w, h, 0.25), CF(0, -300, 0), bg or C(30, 24, 18), M.SmoothPlastic)
-  local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.CanvasSize = Vector2.new(100 * w / h, 100); sg.LightInfluence = 0
-  local tl = Instance.new("TextLabel"); tl.Size = UDim2.fromScale(1, 1); tl.BackgroundTransparency = 1; tl.Text = text; tl.TextScaled = true; tl.Font = Enum.Font.FredokaOne; tl.TextColor3 = col or C(255, 225, 120)
-  local st = Instance.new("UIStroke"); st.Thickness = 3; st.Color = C(20, 10, 0); st.Parent = tl; tl.Parent = sg; sg.Parent = p; return p
+  for _, face in ipairs({Enum.NormalId.Front, Enum.NormalId.Back}) do
+    local sg = Instance.new("SurfaceGui"); sg.Face = face; sg.CanvasSize = Vector2.new(100 * w / h, 100); sg.LightInfluence = 0
+    local tl = Instance.new("TextLabel"); tl.Size = UDim2.fromScale(1, 1); tl.BackgroundTransparency = 1; tl.Text = text; tl.TextScaled = true; tl.Font = Enum.Font.FredokaOne; tl.TextColor3 = col or C(255, 225, 120)
+    local st = Instance.new("UIStroke"); st.Thickness = 3; st.Color = C(20, 10, 0); st.Parent = tl; tl.Parent = sg; sg.Parent = p
+  end
+  return p
 end
 local function crateAt(x, z)
   local w = C(190, 138, 82)
@@ -211,7 +214,6 @@ S[214] = function() base(); mob(500, 50, 105, 5) end
 S[215] = function() base(); villager(1, CX - 6, 18, 0); castAt("Skeleton", "Sk1", CX - 18, 52, 0) end
 S[216] = function()
   base(); for i = 1, 6 do local x, z = polar(22 + i * 4.2, 40.0); local v = villager(i, x, z, 0, WY); bowFor("Bow" .. i); local a = dark("Arrow" .. i, V3(0.08, 0.08, 2.4), CF(0, -300, 0), C(235, 220, 170)); end
-  mob(300, 60, 110, 8)
 end
 S[217] = function() base(); local x, z = polar(8, 40.2); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(0.9, 0.9, 3.0), CF(0, -300, 0), C(40, 42, 48), M.Metal) end
 S[218] = function()
