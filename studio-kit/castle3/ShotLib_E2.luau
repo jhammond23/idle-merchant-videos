@@ -283,7 +283,7 @@ mk(332, 80.00, 84.00, DAWN, function(lt, dur, k, S)
   local pos = V3(CX + 10, 74, CZ + 30); local p = S.act("YourName"); if p then p.CFrame = CF(V3(CX + 1, GY + 5.6, CZ + 20.6), V3(CX + 1, GY + 5.6, CZ + 21.6)) * ANG(0, rad(180), 0) end
   local u = clamp(lt / dur, 0, 1)
   K.wyrm(S, "flap", lt + 0.6, 0.8, CFrame.lookAt(pos, V3(CX, 70, CZ)))
-  local cam = V3(CX + 5, GY + 4.6, CZ + 4):Lerp(V3(CX + 2.6, GY + 5.2, CZ + 10), S.ease(k))
+  local cam = V3(CX + 3.5, GY + 5.0, CZ - 3.5):Lerp(V3(CX + 2.4, GY + 5.4, CZ + 2.5), S.ease(k))
   return look(cam, V3(CX + 1, GY + 5.4, CZ + 21)), 46, 0.002
 end)
 -- 33 AND THE DRAGON IS LOOKING STRAIGHT AT PEBBLE: its skull turns, the cyan eye fills the frame with Pebble reflected in it; he hides in his shell. Cut to black.
