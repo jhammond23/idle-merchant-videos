@@ -26,7 +26,7 @@ local function glowWall(S, sweep, col, width)   -- stones light up in a wave (sw
   end
 end
 local function mk(base, night, t0, t1, fn, fov0, fov1)
-  local light = night and "night_blue" or "sunset"
+  local light = night and "storm" or "sunset"
   L[base + (night and 10 or 0)] = {t0 = t0, t1 = t1, light = light, init = function(S) end, update = function(t, k, S) return fn(t, k, S, night) end, focus = function() return 60 end, focusR = 60, far = 0.2}
 end
 local GOLD, CYAN = Color3.fromRGB(255, 205, 90), Color3.fromRGB(110, 255, 235)
@@ -38,6 +38,7 @@ mk(101, false, 0.00, 1.40, function(t, k, S, night)
 end)
 mk(101, true, 0.00, 1.40, function(t, k, S, night)
   local z = eout(clamp(t / 1.2, 0, 1))
+  S.flashLevel = (t > 0.52 and t < 0.60) and 0.2 or ((t > 0.66 and t < 0.70) and 0.12 or nil)   -- lightning flicker, kept mild
   local cam = V3(19972, 4.5, 112):Lerp(V3(19977, 6.0, 99), z)
   return look(cam, V3(20000, 43, -48)), lerp(60, 46, z), 0.006 * (1 - z)
 end)
