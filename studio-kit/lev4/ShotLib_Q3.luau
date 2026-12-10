@@ -152,9 +152,9 @@ local function plate(n, t0, t1, camFn, fov, o)
     return cam, fov(k), 0.003
   end})
 end
-plate(51, 84.33, 85.65, function(t, k, st) return look(V3(14060, 14, 40), st.seHead + V3(0, -80, 0)) end, function(k) return 74 end)
+plate(51, 84.33, 85.65, function(t, k, st) return look(V3(14011, 6, 6), V3(14010, 370, -400)) end, function(k) return 84 end)
 plate(52, 85.65, 87.26, function(t, k, st) return look(V3(14040, 10, 24), V3(14000, 300, -500)) end, function(k) return 70 end)
-plate(53, 87.26, 89.46, function(t, k, st) return look(V3(14030, -4.5, 10), V3(14010, 200, -400)) end, function(k) return 76 end, {fishK = 3.4})
-plate(54, 89.46, 91.29, function(t, k, st) return look(V3(14060, 14, 40):Lerp(V3(14030, 30, -80), k * 0.5), st.seMouth:Lerp(st.seHead, 0.3)) end, function(k) return lerp(74, 50, k) end)
-plate(55, 91.29, 93.32, function(t, k, st) return look(V3(14060, 14, 40), st.seHead + V3(0, -80, 0)) end, function(k) return 74 end)
+plate(53, 87.26, 89.46, function(t, k, st) return look(V3(14011, 4.5, 5), V3(14010, 200, -400)) end, function(k) return 76 end, {fishK = 3.4})
+plate(54, 89.46, 91.29, function(t, k, st) return look(V3(14011, 6, 6):Lerp(V3(14015, 8, -4), k), st.seMouth:Lerp(st.seHead, 0.3)) end, function(k) return lerp(74, 50, k) end)
+plate(55, 91.29, 93.32, function(t, k, st) return look(V3(14011, 6, 6):Lerp(V3(14011, 7, 2), k), V3(14010, 370, -400)) end, function(k) return 84 end)
 return L
