@@ -1838,7 +1838,7 @@ end
 function H.tags4t(S, t, st, o)
   if st.seHead then
     local topP = st.seTop or (st.seHead + V3(0, 330, 0))
-    if t < T4.tagx then H.tag(S, "TagNone", topP + V3(0, 90, 0), (o.tagNone ~= false) and 0.8 or 0, 0)
+    if t < T4.tagx then H.tag(S, "TagNone", topP + ((t < 3) and V3(150, 30, 0) or V3(0, 90, 0)), (o.tagNone ~= false) and ((t < 3) and 3.0 or 0.8) or 0, 0)
     elseif t < 22 then
       local fade = 1 - sm(21.2, 22.0, t)
       local sl = H.slam(S, "TagNone", topP + V3(0, 90, 0), t, T4.tagx, 1.7 * fade)

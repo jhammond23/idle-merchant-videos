@@ -60,7 +60,7 @@ local KS = V3(0.15, 0, 1)                                           -- the king 
 D(1, 0.00, 2.50, {update = function(t, k, S)
   local st = H.w4(S, t, {tagMe = true, heroYaw = 0}); town(S, t, "gasp", st.seEye); heroDo(S, t, "shocked", {neck = {rad(30), 0, 0}}); hazDo(S, t, "shock", nil, st.seEye)
   local e = eout(k * 1.1)
-  return look(V3(14011.6, 1.3, -8.6), st.seHead + V3(0, lerp(-150, 15, e), 0)), lerp(76, 44, e), 0.004 + 0.012 * (1 - e)
+  return look(V3(14010.2, 1.3, -8.6), st.seHead + V3(0, lerp(-150, 15, e), 0)), lerp(76, 44, e), 0.004 + 0.012 * (1 - e)
 end})
 -- 2  the king in the shallows, arms up, smug; goldfish glint around his knees
 D(2, 2.50, 4.01, {focus = function() return 12 end, focusR = 30, far = 0.05, update = function(t, k, S)
