@@ -257,8 +257,8 @@ mk(316, 36.40, 37.60, DAWN, function(lt, dur, k, S)
   local g = giantStand(S, K.REACH, R - 8, 0); roofLift(S, 1)
   local pulse = sm(0.05, 0.2, lt) * (1 - sm(0.5, 0.9, lt))
   rig.Model:ScaleTo(K.PEBS * (1 + 0.1 * pulse))
-  local cam = P + OUT * 3.3 + TAN * 1.7 + V3(0, 3.0, 0); cam = cam:Lerp(cam + OUT * -0.5, S.ease(k))
-  return look(cam, P + V3(0, 1.9, 0) + OUT * 0.8), lerp(30, 26, S.ease(k)), 0.003
+  local cam = (P - TAN * 8.5 + OUT * 4.0 + V3(0, 6.2, 0)):Lerp(P - TAN * 7.5 + OUT * 4.2 + V3(0, 6.2, 0), S.ease(k))
+  return look(cam, P + OUT * 3.6 + V3(0, 5.7, 0)), lerp(28, 23, S.ease(k)), 0.003
 end)
 -- 17 PEBBLE COULD NOT REACH ITS CHIN: side profile on the wall top, chin tiny and far, the barrel tilts down to the knee
 mk(317, 37.60, 40.00, DAWN, function(lt, dur, k, S)
@@ -267,9 +267,8 @@ mk(317, 37.60, 40.00, DAWN, function(lt, dur, k, S)
   local kp = K.kneePos(g) + (-OUT) * 3.6; local trun = P + V3(0, 3.2, 0)
   local pitchKnee = math.deg(math.atan2(kp.Y - trun.Y, (V3(kp.X, 0, kp.Z) - V3(trun.X, 0, trun.Z)).Magnitude))
   rig.aim(lerp(58, pitchKnee, sm(0.3, 0.8, lt / dur)), 0)
-  local cam = P - TAN * 9.5 + OUT * 0.5 + V3(0, 2.2, 0); cam = cam:Lerp(cam + OUT * 1.5 + V3(0, 0.3, 0), S.ease(k))
-  local chin = K.chinPos(g)
-  return look(cam, P + OUT * 9 + V3(0, lerp(18, 3, sm(0.2, 0.85, lt / dur)), 0)), 56, 0.003
+  local cam = (P - OUT * 10 - TAN * 3 + V3(0, 4.4, 0)):Lerp(P - OUT * 8 - TAN * 3 + V3(0, 4.2, 0), S.ease(k))
+  return look(cam, K.rt(62, -2, lerp(27, 15, sm(0.3, 0.9, lt / dur)), PA)), 56, 0.003
 end)
 -- 18 THE KNEECAP POPPED OFF LIKE A BOTTLE CAP: slow-mo, low beside the knee; the ball arrives, the kneecap spins away, the leg wobbles
 mk(318, 40.00, 42.00, DAWN, function(lt, dur, k, S)
