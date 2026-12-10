@@ -262,8 +262,8 @@ D(1, 0.00, 0.87, {need = {"Knight", "KTag", "Hero"}, update = function(t, k, S)
   heroDo(S, t, "determined", nil, hp, 0.9)
   town(S, t, "gasp", hp)
   local e = eout(k)
-  local cam = V3(X0 + 7, 8, -46):Lerp(V3(X0 + 5, 9, -38), e)
-  return look(cam, V3(X0, 56, KZ)), lerp(110, 104, e), 0.002
+  local cam = V3(X0 + 5, 15, -25):Lerp(V3(X0 + 3, 16, -19), e)
+  return look(cam, V3(X0, 63, KZ)), lerp(100, 96, e), 0.002
 end})
 
 -- 2  0.87-1.94  "when you turn ten,"  bird's-eye whip down from over the fountain: the line of kids at the door
@@ -404,7 +404,7 @@ D(12, 13.90, 15.85, {need = {"IronDoor", "Hero", "Helm"}, update = function(t, k
   local h = S.act("Hero"); stand(S, h, X0 + 2, DZ - 12, rad(180), GY)
   heroDo(S, t, t < 15.1 and "determined" or "overlooked", nil, p, 0.9)
   town(S, t, "neutral", p)
-  local cam = V3(X0 + 9, 1.5, DZ - 5 - 2 * u)
+  local cam = V3(X0 + 12, 1.6, DZ - 6 - 2 * u)
   return look(cam, V3(p.X - 1.5, 1.4, p.Z - 3)), 60, 0.001
 end, focus = function() return 5 end, focusR = 14, far = 0.08})
 
