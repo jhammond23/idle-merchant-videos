@@ -283,7 +283,7 @@ end)
 local MAXA = 24
 local function maxCam()
   local mp = polar(MAXA, 42.3); local out = V3(sin(rad(MAXA)), 0, cos(rad(MAXA))); local tan = V3(cos(rad(MAXA)), 0, -sin(rad(MAXA)))
-  return V3(mp.X, 15, mp.Z) - out * 10 + tan * 4.5 + V3(0, 4.2, 0), V3(mp.X, 15, mp.Z)
+  return V3(mp.X, 15, mp.Z) - out * 22 + tan * 7 + V3(0, 1.9, 0), V3(mp.X, 15, mp.Z)
 end
 local function maxAct(S, t)
   local mx = S.act("Max"); local cam, mp = maxCam(); if mx then H.place(mx, V3(mp.X, 15, mp.Z), H.yaw(mp, V3(CX, 15, 100))); M.idle(mx, t, 2) end

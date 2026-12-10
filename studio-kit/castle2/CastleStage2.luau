@@ -200,7 +200,7 @@ local function crateAt(x, z)
   for i = 1, 3 do loafPart("In" .. i, CF(x - 0.9 + i * 0.7, GY + 0.75, z + (i % 2) * 0.5 - 0.3) * ANG(0, i * 1.7, 0)) end
 end
 local function warmAt(pos, br, rng) local f = dark("Warm", V3(0.5, 0.5, 0.5), CF(pos), C(0, 0, 0)); f.Transparency = 1; local l = Instance.new("PointLight"); l.Color = C(255, 195, 120); l.Brightness = br; l.Range = rng; l.Parent = f end
-S[206] = function() base(); warmAt(V3(CX + 14, 9, 27), 4, 32); warmAt(V3(CX + 14, 6, 19), 2.5, 20); crateAt(CX + 14, 22); villager(1, CX + 17.8, 22.2, 0); loafPart("FlyLoaf"); tag("Plus1", "+1 BREAD", 6.0, 2.0) end
+S[206] = function() base(); warmAt(V3(CX + 14, 9, 27), 1.1, 32); warmAt(V3(CX + 14, 6, 19), 0.7, 20); crateAt(CX + 14, 22); villager(1, CX + 17.8, 22.2, 0); loafPart("FlyLoaf"); tag("Plus1", "+1 BREAD", 6.0, 2.0) end
 S[207] = function() base() end
 S[208] = function() base() end
 local function pile(n)
@@ -245,7 +245,7 @@ local function cracks()
   for i = 1, 24 do local r = dark("Rock" .. i, V3(rng:NextNumber(0.8, 2.4), rng:NextNumber(0.8, 2.0), rng:NextNumber(0.8, 2.4)), CF(0, -300, 0), C(90, 86, 82), M.Slate); r:SetAttribute("X", rng:NextNumber(-14, 14)); r:SetAttribute("Z", rng:NextNumber(-12, 12)); r:SetAttribute("T0", rng:NextNumber(0, 1)); r.Parent = f end
   f.Parent = stage()
 end
-S[221] = function() base(); cracks() end
+S[221] = function() base(); cracks(); giantLights() end
 S[222] = function() base(); cracks(); giantLights() end
 S[223] = function() base(); cracks(); giantLights() end
 S[224] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15) end
