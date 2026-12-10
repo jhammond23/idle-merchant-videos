@@ -5,3 +5,6 @@ ORIGINAL (castle3) state:
   (others untouched: GolemSha, StudioBankBuild, WolfSha, KitSha, PrevEditCam)
 CHANGES:
  1. renamed RS.ShotLib_E1 -> RS.Castle_ShotLib_E1 ; RS.ShotLib_E2 -> RS.Castle_ShotLib_E2   (REVERT: rename back)
+ 2. ADDED (harmless, not matching ^ShotLib_): SS.KDInstall (loader), RS.KDCommon, RS.KD_LipSync, RS.KDLocations, RS.KDFilmVFX, RS.KDHouseAnimation  (REVERT: delete)
+ 3. Lighting values were changed by S.light("kd_throne") in Edit (castle shots re-apply their own light, so no action needed)
+ 4. 12-10 ~16:10 CT: BLOCKED on white capture; renames in (1) were REVERSED (RS.ShotLib_E1/E2 restored), StageModule never changed (=CastleStage3), Stage cleared. Studio is in Edit mode.
