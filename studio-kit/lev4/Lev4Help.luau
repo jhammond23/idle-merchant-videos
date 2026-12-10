@@ -1329,8 +1329,8 @@ H.PRE.lev4_dark = {ClockTime = 19.6, Brightness = 0.9, Exposure = 1.0, Ambient =
 H.PRE.lev4_night = {ClockTime = 21.5, Brightness = 1.0, Exposure = 1.0, Ambient = C(100, 108, 160), Outdoor = C(120, 128, 190), AtmD = 0.05, AtmC = C(34, 38, 86), AtmDecay = C(8, 10, 30), Haze = 0.5, Glare = 0, Tint = C(255, 242, 230), Sat = 0.22, Con = 0.2, Bloom = 0.9, Diff = 0.7}
 H.SKY.lev4_gold = {1, 1, C(255, 178, 66), 0}
 H.SKY.lev4_dim = {0.9, 0.9, C(140, 98, 74), 0}
-H.SKY.lev4_dark = {0.18, 0.5, C(36, 38, 70), 0}
-H.SKY.lev4_night = {0.2, 0.5, C(60, 66, 120), 0}
+H.SKY.lev4_dark = {0, 0, C(36, 38, 70), 0}
+H.SKY.lev4_night = {0, 0, C(60, 66, 120), 0}
 local light3 = H.light
 function H.light(S, name, b, x)
   light3(S, name, b, x)
