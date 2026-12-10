@@ -73,7 +73,7 @@ local function door(state)
   local m = Instance.new("Model"); m.Name = "IronDoor"
   local gy = G.groundY(X0, H.DZ - 8)
   local DZ = H.DZ
-  local stone, dark, tun = C(156, 146, 132), C(118, 110, 102), C(30, 26, 32)
+  local stone, dark, tun = C(170, 156, 136), C(112, 100, 90), C(40, 30, 24)
   G.part("PierL", V3(8, 42, 11), CF(X0 - 18, gy + 21, DZ), stone, M.Slate, nil, m)
   G.part("PierR", V3(8, 42, 11), CF(X0 + 18, gy + 21, DZ), stone, M.Slate, nil, m)
   G.part("Lintel", V3(44, 9, 12), CF(X0, gy + 46, DZ), stone, M.Slate, nil, m)
@@ -84,18 +84,21 @@ local function door(state)
   G.part("TunR", V3(1.5, 43, 46), CF(X0 + 15, gy + 21.5, DZ + 27.5), tun, M.Slate, nil, m)
   G.part("TunTop", V3(31.5, 1.5, 46), CF(X0, gy + 42.5, DZ + 27.5), tun, M.Slate, nil, m)
   G.part("TunFloor", V3(31.5, 1, 46), CF(X0, gy - 0.45, DZ + 27.5), C(44, 40, 44), M.Slate, nil, m)
-  G.part("Gate", V3(31.5, 43, 1), CF(X0, gy + 21.5, DZ + 51), C(4, 4, 8), M.SmoothPlastic, nil, m)
-  local glow = G.part("GoldGlow", V3(28, 40, 0.4), CF(X0, gy + 20.5, DZ + 50.2), C(255, 226, 168), M.Neon, nil, m); glow.Transparency = 1
+  G.part("Gate", V3(31.5, 43, 1), CF(X0, gy + 21.5, DZ + 51), C(14, 8, 4), M.SmoothPlastic, nil, m)
+  local glow = G.part("GoldGlow", V3(28, 40, 0.4), CF(X0, gy + 20.5, DZ + 50.2), C(255, 150, 40), M.Neon, nil, m); glow.Transparency = 1
   local gl = Instance.new("SurfaceLight"); gl.Face = Enum.NormalId.Front; gl.Range = 60; gl.Brightness = 0; gl.Angle = 90; gl.Color = C(255, 210, 140); gl.Parent = glow
   local mouth = G.part("MouthLight", V3(1, 1, 1), CF(X0, gy + 16, DZ + 2), C(0, 0, 0), M.SmoothPlastic, nil, m); mouth.Transparency = 1
   local ml = Instance.new("PointLight"); ml.Range = 26; ml.Brightness = 0; ml.Color = C(255, 205, 130); ml.Shadows = false; ml.Parent = mouth
   -- the leaf (hinged at its left edge for the swing in, and at its bottom for the fall in)
   local leaf = Instance.new("Model"); leaf.Name = "Leaf"; leaf.Parent = m
-  local iron = C(70, 72, 80)
-  local slab = G.part("Slab", V3(27.5, 41, 1.8), CF(X0, gy + 20.5, DZ - 0.6), iron, M.DiamondPlate, nil, leaf)
-  for i = -2, 2 do G.part("Band", V3(28, 1.7, 0.7), CF(X0, gy + 20.5 + i * 7.8, DZ - 1.8), C(40, 40, 46), M.Metal, nil, leaf) end
-  for i = -2, 2 do for j = -3, 3 do G.part("Rivet", V3(1, 1, 1), CF(X0 + j * 3.8, gy + 20.5 + i * 7.8, DZ - 2.2), C(120, 120, 128), M.Metal, Enum.PartType.Ball, leaf) end end
-  G.part("RingPull", V3(0.7, 4.6, 4.6), CF(X0 + 7, gy + 16, DZ - 2.6) * CFrame.Angles(0, rad(90), 0), C(110, 92, 60), M.Metal, Enum.PartType.Cylinder, leaf)
+  local iron = C(64, 56, 52)
+  local slab = G.part("Slab", V3(27.5, 41, 1.8), CF(X0, gy + 20.5, DZ - 0.6), iron, M.CorrodedMetal, nil, leaf)
+  for i = -2, 2 do G.part("Band", V3(28, 1.7, 0.7), CF(X0, gy + 20.5 + i * 7.8, DZ - 1.8), C(26, 24, 24), M.Metal, nil, leaf) end
+  G.part("Frame", V3(28.4, 41.4, 0.5), CF(X0, gy + 20.5, DZ - 1.55), C(26, 24, 24), M.Metal, nil, leaf)
+  for i = -2, 2 do for j = -3, 3 do G.part("Rivet", V3(1, 1, 1), CF(X0 + j * 3.8, gy + 20.5 + i * 7.8, DZ - 2.2), C(196, 150, 72), M.Metal, Enum.PartType.Ball, leaf) end end
+  G.part("Crest", V3(0.6, 9, 9), CF(X0, gy + 24.4, DZ - 2.4) * CFrame.Angles(0, rad(90), 0), C(214, 162, 60), M.Metal, Enum.PartType.Cylinder, leaf)
+  G.part("CrestIn", V3(0.7, 6.4, 6.4), CF(X0, gy + 24.4, DZ - 2.5) * CFrame.Angles(0, rad(90), 0), C(40, 30, 24), M.Metal, Enum.PartType.Cylinder, leaf)
+  G.part("RingPull", V3(0.7, 4.6, 4.6), CF(X0 + 7, gy + 16, DZ - 2.6) * CFrame.Angles(0, rad(90), 0), C(214, 162, 60), M.Metal, Enum.PartType.Cylinder, leaf)
   leaf.WorldPivot = CF(X0 - 13.75, gy, DZ - 0.6)
   leaf:SetAttribute("Base", leaf.WorldPivot)
   -- the ring of runes on the arch
@@ -108,7 +111,10 @@ local function door(state)
       r:SetAttribute("K", k); r.Transparency = 0.15
     end
   end
+  local key = G.part("DoorKey", V3(1, 1, 1), CF(X0 + 6, gy + 30, DZ - 30) * CFrame.lookAt(V3(), V3(-6, -12, 30).Unit).Rotation, C(0, 0, 0), M.SmoothPlastic, nil, m); key.Transparency = 1
+  local sl = Instance.new("SpotLight"); sl.Face = Enum.NormalId.Front; sl.Range = 60; sl.Angle = 70; sl.Brightness = 1.6; sl.Color = C(255, 222, 180); sl.Shadows = true; sl.Parent = key
   m.Parent = stage()
+  G.emitter("DoorMotes", CF(X0, gy + 18, DZ + 4), {tex = "rbxasset://textures/particles/sparkles_main.dds", rate = 0, col = C(255, 190, 90), le = 1, s0 = 0.5, s1 = 0, l0 = 1.5, l1 = 3, v0 = 1, v1 = 4, spread = 60, a0 = 0.2})
   G.emitter("DoorDust", CF(X0, gy + 2, DZ - 6), {rate = 0, col = C(190, 176, 156), s0 = 3, s1 = 10, l0 = 1.2, l1 = 2.6, v0 = 6, v1 = 18, spread = 70, a0 = 0.35})
   G.emitter("DoorFlash", CF(X0, gy + 22, DZ - 4), {tex = "rbxasset://textures/particles/sparkles_main.dds", rate = 0, col = C(255, 220, 140), le = 1, s0 = 1.5, s1 = 0, l0 = 0.5, l1 = 1.1, v0 = 8, v1 = 22, a0 = 0})
   return m
@@ -307,13 +313,13 @@ local function square(o)
   if o.hero ~= false then hero(o.heroX, o.heroZ, o.heroYaw) end
   if o.wagon then wagon() end
 end
-S[1] = function() square({paladin = true, hero = false}); G.tag("PTag", "1 IN 10,000", "blue", 6.5, 1.5) end
+S[1] = function() square({kids = false, prince = false, heroX = X0, heroZ = H.HERO.Z, heroYaw = 180}); knight("Knight", X0, H.KZ, 0, {tag = true}) end
 S[2] = function() square({hero = false}) end
 S[3] = function() square({hero = false}); squire("Squire1", X0 + 1, H.DZ - 2, 0) end
 S[4] = function() square({hero = false}); squire("Squire1", X0 + 1, H.DZ - 2, 0) end
 S[5] = function() square({hero = false}); for i = 1, 4 do local k = H.KIDS[i == 4 and 5 or i]; squire("Squire" .. i, k[2] + 1.7, H.KIDZ - 0.4, 180); G.tag("STag" .. i, "1 IN 2", "grey", 4.6, 1.2) end end
 S[6] = function() square({hero = false}); paladin(X0, H.DZ - 3, 0); G.tag("PTag", "1 IN 10,000", "blue", 6.5, 1.5) end
-S[7] = S[1]
+S[7] = function() square({paladin = true, hero = false}); G.tag("PTag", "1 IN 10,000", "blue", 6.5, 1.5) end
 S[8] = function() square({hero = false}) end
 S[9] = function() square({hero = false}); squire("Squire1", X0, H.DZ - 2, 0) end
 S[10] = function() square({hero = false}) end

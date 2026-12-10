@@ -84,7 +84,8 @@ end
 local function glow(S, a)
   local d = S.act("IronDoor"); if not d then return end
   local g = d:FindFirstChild("GoldGlow")
-  if g then g.Transparency = 1 - 0.5 * a; local l = g:FindFirstChildOfClass("SurfaceLight"); if l then l.Brightness = 2.2 * a end end
+  if g then g.Transparency = 1 - 0.62 * a; local l = g:FindFirstChildOfClass("SurfaceLight"); if l then l.Brightness = 2.6 * a end end
+  local dm = workspace:FindFirstChild("Stage") and workspace.Stage:FindFirstChild("DoorMotes", true); if dm and dm:IsA("ParticleEmitter") then dm.Rate = 30 * a end
   local ml = d:FindFirstChild("MouthLight"); local pl = ml and ml:FindFirstChildOfClass("PointLight"); if pl then pl.Brightness = 1.1 * a end
 end
 local RUNE_ON, RUNE_OFF = C3(255, 200, 90), C3(52, 46, 40)

@@ -84,7 +84,8 @@ end
 local function glow(S, a)
   local d = S.act("IronDoor"); if not d then return end
   local g = d:FindFirstChild("GoldGlow")
-  if g then g.Transparency = 1 - 0.5 * a; local l = g:FindFirstChildOfClass("SurfaceLight"); if l then l.Brightness = 2.2 * a end end
+  if g then g.Transparency = 1 - 0.62 * a; local l = g:FindFirstChildOfClass("SurfaceLight"); if l then l.Brightness = 2.6 * a end end
+  local dm = workspace:FindFirstChild("Stage") and workspace.Stage:FindFirstChild("DoorMotes", true); if dm and dm:IsA("ParticleEmitter") then dm.Rate = 30 * a end
   local ml = d:FindFirstChild("MouthLight"); local pl = ml and ml:FindFirstChildOfClass("PointLight"); if pl then pl.Brightness = 1.1 * a end
 end
 local RUNE_ON, RUNE_OFF = C3(255, 200, 90), C3(52, 46, 40)
@@ -250,18 +251,17 @@ local function helmAt(S, u, wob)
   return V3(p.X, GY + HR, p.Z)
 end
 
--- 1  0.00-0.87  "In this town,"  FRAME 0: the Iron Door wide open, gold light, the golden paladin striding out, kids cheering
-D(1, 0.00, 0.87, {need = {"IronDoor", "Paladin", "Prince", "Mira"}, update = function(t, k, S)
-  doorSet(S, 82); glow(S, 1); runes(S, 1)
-  local pal = S.act("Paladin")
-  M.walk(pal, t, -0.9, 1.4, V3(X0, 0, DZ + 8), V3(X0, 0, DZ - 9), {a0 = 0, a1 = 0.3, y = GY + hipOf(pal, 3.5)})
-  H.tag(S, "PTag", V3(0, -500, 0), 0)
-  local pr = S.act("Prince"); stand(S, pr, X0 + 9, DZ - 9, rad(180), GY)
-  M.idle(pr, t, 0.7); M.over(pr, {neck = {rad(14), 0, 0}}); S.face(pr, "smug")
-  town(S, t, "cheer", V3(X0, 8, DZ - 2), {Prince = true})
-  local e = eout(k * 1.5)
-  local cam = V3(X0 + 3.5, 2.6, 34):Lerp(V3(X0 + 2, 4.0, 40.5), e)
-  return look(cam, V3(X0, 12, DZ)), lerp(72, 52, e), 0.003 + 0.01 * (1 - e)
+-- 1  0.00-0.87  "In this town,"  FRAME 0 (flash-forward): the Empty Knight towering over the square, rainbow 1 IN 10,000,000 over it, me tiny at its feet
+D(1, 0.00, 0.87, {need = {"Knight", "KTag", "Hero"}, update = function(t, k, S)
+  local w = kn(S); M.idle(w, t, 0.2); kpose(S, w, {}); visor(w, t)
+  local hp = H.headPos(w)
+  local tp = hp + V3(0, 21, 0)
+  H.tag(S, "KTag", tp, 1, 0)
+  heroDo(S, t, "determined", nil, hp, 0.9)
+  town(S, t, "gasp", hp)
+  local e = eout(k)
+  local cam = V3(X0 + 7, 1.2, -6):Lerp(V3(X0 + 5, 1.6, 0), e)
+  return look(cam, V3(X0, 44, KZ)), lerp(78, 70, e), 0.002
 end})
 
 -- 2  0.87-1.94  "when you turn ten,"  bird's-eye whip down from over the fountain: the line of kids at the door
@@ -269,8 +269,8 @@ D(2, 0.87, 1.94, {need = {"IronDoor", "Mira"}, update = function(t, k, S)
   doorSet(S, 0); glow(S, 0); runes(S, 0.55)
   town(S, t, "smile", V3(X0, 18, DZ))
   local e = eout(k * 1.8)
-  local cam = V3(X0 - 22 * (1 - e), lerp(118, 96, e), lerp(-8, 4, e))
-  return look(cam, V3(X0, 0, 38)), 52, 0.002
+  local cam = V3(X0 - 9 * (1 - e), lerp(34, 26, e), lerp(18, 24, e))
+  return look(cam, V3(X0, 6, DZ - 6)), 58, 0.002
 end})
 
 -- 3  1.94-3.60  "the Iron Door gives you a knight."  Finn knocks; runes run round the ring; the door opens a crack, gold light
@@ -358,7 +358,7 @@ D(8, 9.70, 10.65, {need = {"IronDoor", "TownKidNell"}, update = function(t, k, S
   local wv = sm(9.95, 10.6, t); runes(S, 0.5, wv, (wv > 0 and wv < 1) and 1 or 0)
   town(S, t, "smile", V3(X0, 18, DZ), {TownKidNell = true})
   local e = S.ease(k)
-  return look(V3(X0 + 2.5, 3.4, DZ - 21 + 2 * e), V3(X0, 14, DZ)), 76, 0.001
+  return look(V3(X0 - 7 + e, 3.0, DZ - 9 + 0.5 * e), V3(X0 + 4, 9, DZ - 2)), 66, 0.001
 end})
 
 -- 9  10.65-12.25  "Whatever walks out is yours."  from the dark inside the doorway: a squire walks out toward Nell and the crowd
@@ -390,7 +390,7 @@ D(11, 13.10, 13.90, {need = {"IronDoor", "Hero"}, update = function(t, k, S)
   heroDo(S, t, "determined"); knock(h, t, 13.15, 13.55)
   town(S, t, "neutral", V3(X0, 3, DZ - 4))
   local e = S.ease(k)
-  return look(V3(X0 - 6.5, 0.8, DZ - 15 + e), V3(X0 + 0.5, 10, DZ)), 74, 0.001
+  return look(V3(X0 - 4.5 + 0.5 * e, 2.4, DZ - 9.5 + e), V3(X0 + 1, 4.2, DZ - 3)), 62, 0.001
 end})
 
 -- 12  13.90-15.85  "One empty helmet rolled to my feet."  the door cracks; one helmet rolls out over the cobbles to my boots
