@@ -93,7 +93,7 @@ function G.giantAt(z, x, yaw)   -- feet on the ground at (x, z). nil z = back ho
 end
 -- ===== opening (both looks share the staging; the lib differs in light and camera) =====
 local function open1(night)
-  G.giantAt(20, CX, math.pi); G.wall(); if night then G.torches(stage().StoneWall, 8) end
+  local gx, gz = CX + (night and -8 or 8), -5; G.giantAt(gz, gx, math.atan2(-(CX + (night and -42 or 42) - gx), -(52 - gz))); G.wall(); if night then G.torches(stage().StoneWall, 8) end
   fxCore()
 end
 local function open2(night)

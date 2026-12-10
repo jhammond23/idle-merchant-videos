@@ -33,14 +33,14 @@ local GOLD, CYAN = Color3.fromRGB(255, 205, 90), Color3.fromRGB(110, 255, 235)
 -- 1  0.00-1.40  FRAME 0: the Bone Giant towering over the wall, eyes lit; crash zoom in
 mk(101, false, 0.00, 1.40, function(t, k, S, night)   -- hold: low behind the wall top, giant fills the frame, slow push
   local z = sm(0, 1.4, t)
-  local cam = V3(20014, 6.5, 63):Lerp(V3(20011, 7.2, 56), z)
-  return look(cam, V3(20000, 62, 20)), lerp(52, 46, z), 0.003
+  local cam = V3(20042, 7.0, 52):Lerp(V3(20038, 8.0, 47), z)
+  return look(cam, V3(20008, 54, -5)), lerp(48, 42, z), 0.003
 end)
 mk(101, true, 0.00, 1.40, function(t, k, S, night)
   S.flashLevel = (t > 0.52 and t < 0.60) and 0.2 or ((t > 0.66 and t < 0.70) and 0.12 or nil)
   local z = sm(0, 1.4, t)
-  local cam = V3(19986, 6.5, 63):Lerp(V3(19989, 7.2, 56), z)
-  return look(cam, V3(20000, 62, 20)), lerp(52, 46, z), 0.003
+  local cam = V3(19958, 7.0, 52):Lerp(V3(19962, 8.0, 47), z)
+  return look(cam, V3(19992, 54, -5)), lerp(48, 42, z), 0.003
 end)
 -- 2  1.40-2.80  a villager runs in through the gate, +1 pops
 local function gateShot(t, k, S, night)
