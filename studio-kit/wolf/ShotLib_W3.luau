@@ -98,7 +98,7 @@ local function wolvesState(S, t, mode, u)
     end
   end
 end
-local function throneLight(S, close)
+local function throneLight(S, close, keep)
   H.light(S, close and "wolf_throne" or "wolf_hall")
   openDoors()
   local W = workspace.Bank.Worlds:FindFirstChild("ThroneRoom"); if not W then return end
@@ -109,6 +109,9 @@ local function throneLight(S, close)
         if not d:GetAttribute("B0") then d:SetAttribute("B0", d.Brightness) end
         local near = (pos - (THRONE + V3(0, 6, 0))).Magnitude < 34
         d.Brightness = d:GetAttribute("B0") * ((close and near) and 0.12 or 1)
+        -- optional light cull (shot 39): lights outside keep = {center, radius} are switched off so the renderer's light budget cannot flip mid-shot
+        if d:GetAttribute("En0") == nil then d:SetAttribute("En0", d.Enabled) end
+        d.Enabled = d:GetAttribute("En0") and not (keep and (pos - keep[1]).Magnitude > keep[2])
       end
     end
   end
@@ -247,7 +250,7 @@ end, focus = function() return 4.5 end, focusR = 2, far = 0.6}
 
 -- ===================== 39  78.90-79.60  "So I howled." low, the giant eye behind me =====================
 L[39] = {t0 = 78.90, t1 = 79.60, light = "golden", need = {"Hero", "Titan"}, settle = 6,
-init = function(S) throneLight(S, false); prepAll(S) end,
+init = function(S) throneLight(S, false, {V3(6000, 6, 22), 30}); prepAll(S) end,
 update = function(t, k, S)
   idleAll(S, t); kingSit(S, t)
   local hero = S.act("Hero")
