@@ -184,7 +184,9 @@ local function rigOnWall(S)
   local pos = polar(PEB_A, 42.3); local out = outV(PEB_A)
   return cache(S, "pc", function()
     local r = PC.new(S.stage, CFrame.lookAt(V3(pos.X, WT, pos.Z), V3(pos.X, WT, pos.Z) + out))
-    r.Model:ScaleTo(PSC); r.aim(14, 0); return r
+    r.Model:ScaleTo(PSC); r.aim(14, 0)
+    for _, p in ipairs(r.Model:GetDescendants()) do if p:IsA("BasePart") and p.Material ~= Enum.Material.Neon then p.Color = p.Color:Lerp(Color3.new(0, 0, 0), 0.3) end end
+    return r
   end), V3(pos.X, WT, pos.Z), pos
 end
 local function saddleParts(S, r) return cache(S, "sp", function() local a = {}
@@ -207,7 +209,7 @@ mk(218, 32.74, 34.50, function(t, k, S)
   local kg = S.act("King"); if kg then H.place(kg, V3(kpos.X, WT, kpos.Z), H.yaw(kpos, kpos + out * 10)); M.idle(kg, t, 3) end
   local kp = S.act("KingPlate")
   if kp and kg then local u = sm(33.3, 33.6, t); if u > 0 then kp.CFrame = CF(V3(kpos.X, WT + 8.0, kpos.Z), cam) * ANG(0, rad(180), 0); kp.Size = V3(8, 1.8, 0.25) * (0.5 + 0.5 * eout(u)) else hide(kp) end end
-  return look(cam, foot:Lerp(V3(kpos.X, WT, kpos.Z), 0.3) + V3(0, 2.8, 0)), 50
+  return look(cam, foot:Lerp(V3(kpos.X, WT, kpos.Z), 0.3) + V3(0, 4.6, 0)), 54
 end)
 -- 19  34.89-36.40  cannon fires, misses
 mk(219, 34.89, 36.40, function(t, k, S)
@@ -222,9 +224,9 @@ mk(219, 34.89, 36.40, function(t, k, S)
   end
   local muzzle = foot + out * 2.7 * PSC + V3(0, 4.8 * PSC, 0)
   if t > fire and once(S, "fire") then H.burst(S, "Dust", muzzle, 24) end
-  local cam = foot + tan * 9.5 + out * 3.2 + V3(0, 4.4, 0)
+  local cam = foot + tan * 15 + out * 5 + V3(0, 5.0, 0)
   popTag(S, "Miss", muzzle + out * 14 + V3(0, 6, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
-  return look(cam, foot + out * 3.4 + V3(0, 3.6, 0)), 52
+  return look(cam, foot + out * 6 + V3(0, 3.8, 0)), 52
 end)
 -- 20  36.40-38.30  ball ricochets off three skulls
 mk(220, 36.40, 38.30, function(t, k, S)
