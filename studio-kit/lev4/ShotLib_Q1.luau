@@ -99,13 +99,13 @@ end})
 -- 8  my Leviathan, 1 IN 10,000,000
 D(8, 11.54, 13.59, {focus = function() return 30 end, focusR = 40, far = 0.05, update = function(t, k, S)
   local st = H.w4(S, t, {tagLK = 0.2}); town(S, t, "gasp", st.seEye); heroDo(S, t, "determined", UP)
-  local lh = st.levHead
+  local lh = st.levHead.Position
   return look(lh + V3(22, 6, 26), lh + V3(0, 3, 0)), 52, 0.002
 end})
 -- 9  it bows: its head goes down
 D(9, 13.59, 14.84, {focus = function() return 30 end, focusR = 40, far = 0.05, update = function(t, k, S)
   local st = H.w4(S, t, {}); town(S, t, "gasp", st.seEye); heroDo(S, t, "determined", UP)
-  local lh = st.levHead
+  local lh = st.levHead.Position
   return look(lh + V3(lerp(20, 14, k), lerp(10, 4, k), lerp(24, 18, k)), lh + V3(0, 1, 0)), 50, 0.002
 end})
 -- 10  Lil Haz and me; far behind us his star giant, still lit
