@@ -84,11 +84,11 @@ end
 local function glow(S, a, noHaze)
   local d = S.act("IronDoor"); if not d then return end
   local g = d:FindFirstChild("GoldGlow")
-  if g then g.Transparency = 1 - 0.5 * a; local l = g:FindFirstChildOfClass("SurfaceLight"); if l then l.Brightness = 1.4 * a end end
+  if g then g.Transparency = 1 - 0.32 * a; local l = g:FindFirstChildOfClass("SurfaceLight"); if l then l.Brightness = 0.9 * a end end
   local dm = workspace:FindFirstChild("Stage") and workspace.Stage:FindFirstChild("DoorMotes", true); if dm and dm:IsA("ParticleEmitter") then dm.Rate = 30 * a end
-  local ml = d:FindFirstChild("MouthLight"); local pl = ml and ml:FindFirstChildOfClass("PointLight"); if pl then pl.Brightness = 1.8 * a end
+  local ml = d:FindFirstChild("MouthLight"); local pl = ml and ml:FindFirstChildOfClass("PointLight"); if pl then pl.Brightness = 1.0 * a end
   local hz = d:FindFirstChild("Haze"); if hz then hz.Transparency = noHaze and 1 or (1 - 0.08 * a) end
-  local hz2 = d:FindFirstChild("Haze2"); if hz2 then hz2.Transparency = noHaze and 1 or (1 - 0.25 * a) end
+  local hz2 = d:FindFirstChild("Haze2"); if hz2 then hz2.Transparency = noHaze and 1 or (1 - 0.12 * a) end
 end
 local RUNE_ON, RUNE_OFF = C3(255, 200, 90), C3(52, 46, 40)
 local function runes(S, a, wave, w)
@@ -263,7 +263,7 @@ D(1, 0.00, 0.87, {need = {"Knight", "KTag", "Hero"}, update = function(t, k, S)
   town(S, t, "gasp", hp)
   local e = eout(k)
   local cam = V3(X0 + 5, 15, -25):Lerp(V3(X0 + 3, 16, -19), e)
-  return look(cam, V3(X0, 63, KZ)), lerp(100, 96, e), 0.002
+  return look(cam, V3(X0, 57, KZ)), lerp(100, 96, e), 0.002
 end})
 
 -- 2  0.87-1.94  "when you turn ten,"  bird's-eye whip down from over the fountain: the line of kids at the door

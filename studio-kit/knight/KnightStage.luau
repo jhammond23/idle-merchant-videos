@@ -73,7 +73,7 @@ local function door(state)
   local m = Instance.new("Model"); m.Name = "IronDoor"
   local gy = G.groundY(X0, H.DZ - 8)
   local DZ = H.DZ
-  local stone, dark, tun = C(170, 156, 136), C(112, 100, 90), C(90, 62, 38)
+  local stone, dark, tun = C(170, 156, 136), C(112, 100, 90), C(72, 52, 36)
   G.part("PierL", V3(8, 42, 11), CF(X0 - 18, gy + 21, DZ), stone, M.Slate, nil, m)
   G.part("PierR", V3(8, 42, 11), CF(X0 + 18, gy + 21, DZ), stone, M.Slate, nil, m)
   G.part("Lintel", V3(44, 9, 12), CF(X0, gy + 46, DZ), stone, M.Slate, nil, m)
@@ -84,8 +84,14 @@ local function door(state)
   G.part("TunR", V3(1.5, 43, 46), CF(X0 + 15, gy + 21.5, DZ + 27.5), tun, M.Slate, nil, m)
   G.part("TunTop", V3(31.5, 1.5, 46), CF(X0, gy + 42.5, DZ + 27.5), tun, M.Slate, nil, m)
   G.part("TunFloor", V3(31.5, 1, 46), CF(X0, gy - 0.45, DZ + 27.5), C(44, 40, 44), M.Slate, nil, m)
+  for _, dz in ipairs({9, 19, 29, 39}) do
+    local rc = C(44, 32, 24)
+    G.part("RibL", V3(2.4, 43, 2.4), CF(X0 - 14.2, gy + 21.5, DZ + dz), rc, M.Slate, nil, m)
+    G.part("RibR", V3(2.4, 43, 2.4), CF(X0 + 14.2, gy + 21.5, DZ + dz), rc, M.Slate, nil, m)
+    G.part("RibT", V3(31.5, 2.4, 2.4), CF(X0, gy + 41.6, DZ + dz), rc, M.Slate, nil, m)
+  end
   G.part("Gate", V3(31.5, 43, 1), CF(X0, gy + 21.5, DZ + 51), C(14, 8, 4), M.SmoothPlastic, nil, m)
-  local glow = G.part("GoldGlow", V3(28, 40, 0.4), CF(X0, gy + 20.5, DZ + 50.2), C(255, 130, 40), M.Neon, nil, m); glow.Transparency = 1
+  local glow = G.part("GoldGlow", V3(28, 40, 0.4), CF(X0, gy + 20.5, DZ + 50.2), C(255, 160, 60), M.Neon, nil, m); glow.Transparency = 1
   local gl = Instance.new("SurfaceLight"); gl.Face = Enum.NormalId.Front; gl.Range = 60; gl.Brightness = 0; gl.Angle = 90; gl.Color = C(255, 210, 140); gl.Parent = glow
   local haze = G.part("Haze", V3(28.5, 41, 0.2), CF(X0, gy + 20.5, DZ + 2.2), C(255, 150, 60), M.Neon, nil, m); haze.Transparency = 1; haze.CastShadow = false
   local haze2 = G.part("Haze2", V3(29, 42, 0.2), CF(X0, gy + 21, DZ + 18), C(255, 140, 50), M.Neon, nil, m); haze2.Transparency = 1; haze2.CastShadow = false
