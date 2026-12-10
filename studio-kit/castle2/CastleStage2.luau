@@ -180,7 +180,7 @@ local function plate(name, text, w, h, col, bg)
   local tl = Instance.new("TextLabel"); tl.Size = UDim2.fromScale(1, 1); tl.BackgroundTransparency = 1; tl.Text = text; tl.TextScaled = true; tl.Font = Enum.Font.FredokaOne; tl.TextColor3 = col or C(255, 225, 120)
   local st = Instance.new("UIStroke"); st.Thickness = 3; st.Color = C(20, 10, 0); st.Parent = tl; tl.Parent = sg; sg.Parent = p; return p
 end
-S[206] = function() base(); villager(1, CX + 16.2, 16.2, 0); loafPart("FlyLoaf"); tag("Plus1", "+1 BREAD", 6.0, 2.0) end
+S[206] = function() base(); villager(1, CX + 17.2, 13.8, 0); loafPart("FlyLoaf"); tag("Plus1", "+1 BREAD", 6.0, 2.0) end
 S[207] = function() base() end
 S[208] = function() base() end
 local function pile(n)

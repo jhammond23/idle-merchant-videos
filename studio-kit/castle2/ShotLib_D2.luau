@@ -11,7 +11,7 @@ local function once(S, key) if S["_" .. key] then return false end S["_" .. key]
 local CX, CZ, GY, WY = H.CX, H.CZ, H.GY, 9.0
 local GOLD, CYAN = Color3.fromRGB(255, 205, 90), Color3.fromRGB(110, 255, 235)
 local function polar(a, r) return V3(CX + sin(rad(a)) * r, 0, CZ + cos(rad(a)) * r) end
-local function mk(n, t0, t1, fn) L[n] = {t0 = t0, t1 = t1, light = "storm", init = function(S) pcall(function() workspace.Terrain.Decoration = false end) end, update = function(t, k, S) return fn(t, k, S) end, focus = function() return 60 end, focusR = 60, far = 0.2} end
+local function mk(n, t0, t1, fn) L[n] = {t0 = t0, t1 = t1, light = "storm", init = function(S) pcall(function() workspace.Terrain.Decoration = false end) end, settle = 1.0, update = function(t, k, S) if workspace.Terrain.Decoration then workspace.Terrain.Decoration = false end return fn(t, k, S) end, focus = function() return 60 end, focusR = 60, far = 0.2} end
 local function face(m, target) if not m then return end local p = m:GetPivot().Position; local hip = m:GetAttribute("Hip") or 3; H.place(m, V3(p.X, p.Y - hip, p.Z), H.yaw(p, target)) end
 local function hide(p) if p then p.CFrame = CF(0, -300, 0) end end
 local function cache(S, key, fn) local c = S["_c" .. key]; if not c then c = fn(); S["_c" .. key] = c end; return c end
@@ -50,7 +50,7 @@ mk(206, 6.44, 8.32, function(t, k, S)
   H.loaves(5)
   local v = S.act("V1"); local crate = V3(CX + 12.5, 4.9, 13.5)
   if v then face(v, crate); M.idle(v, t, 1); if t > 7.45 then S.face(v, "smile") end end
-  local vp = v and v:GetPivot().Position or V3(CX + 16.2, 5, 16.2)
+  local vp = v and v:GetPivot().Position or V3(CX + 17.2, 5, 13.8)
   local dir = (crate - vp) * V3(1, 0, 1); dir = dir.Magnitude > 0 and dir.Unit or V3(1, 0, 0)
   local hand = vp + dir * 1.5 + V3(0, 1.1, 0)
   local loaf = S.act("FlyLoaf")
@@ -60,9 +60,9 @@ mk(206, 6.44, 8.32, function(t, k, S)
     if t < 7.45 then loaf.CFrame = CF(pos, pos + dir) * ANG(u * 4, 0, 0) else loaf.CFrame = CF(crate + V3(0, 0.2, 0), crate + dir) end
   end
   if t > 7.45 and once(S, "thud") then H.burst(S, "Dust", crate, 5); H.burst(S, "Spark", crate + V3(0, 1, 0), 22) end
-  local cam = V3(CX + 22, 6.2, 27):Lerp(V3(CX + 20.5, 5.8, 25.5), S.ease(k))
+  local cam = V3(CX + 12.8, 5.0, 24.5):Lerp(V3(CX + 12.9, 4.8, 23.0), S.ease(k))
   popTag(S, "Plus1", crate + V3(0, 3.0, 0), cam, t, 7.5, V3(4.8, 1.6, 0.05))
-  return look(cam, V3(CX + 12.2, 4.6, 13.4)), 50
+  return look(cam, V3(CX + 14.2, 4.8, 13.5)), 50
 end)
 -- 7  8.39-10.40  shares race to 836: stones fly into the wall
 mk(207, 8.39, 10.40, function(t, k, S)
@@ -70,8 +70,8 @@ mk(207, 8.39, 10.40, function(t, k, S)
   for i = 1, 836 do local p = st[i]; if p then
     if i > n then p.Transparency = 1 else p.Transparency = 0; local hot = i > n - 55 and t < 10.2
       p.Material = hot and Enum.Material.Neon or Enum.Material.Slate; p.Color = hot and CYAN or (p:GetAttribute("Base") or p.Color); if not p:GetAttribute("Base") and not hot then p:SetAttribute("Base", p.Color) end end end end
-  local cam = V3(CX + 36, 15, 74):Lerp(V3(CX + 28, 17, 70), S.ease(k))
-  return look(cam, V3(CX + 2, 8, 38)), 62
+  local cam = V3(CX + 6, 14, 104):Lerp(V3(CX - 2, 15, 98), S.ease(k))
+  return look(cam, V3(CX, 8, 42)), 74
 end)
 -- 8  10.40-12.58  finished wall, torches
 mk(208, 10.40, 12.58, function(t, k, S)
