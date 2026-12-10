@@ -1317,7 +1317,7 @@ local T4 = {tagx = 8.59, bow = 13.59, knee = 17.19, laugh = 17.82, knelt = 22.34
   kneelSE = 59.02, spit = 64.76, pour = 66.73, hazOn = 68.92, coinBack = 69.4, kingBay = 70.82, fin = 79.11, endT = 84.33, mouthEnd = 89.46, likeT = 91.29}
 H.T4 = T4
 H.SE_ROOT = V3(14010, -30, -900)                  -- the Star Eater's feet (it faces +Z, toward the town); it kneels 260 studs closer
-H.HAZG = V3(13660, -30, -620)                     -- Lil Haz's star giant (left of the Star Eater from the jetty)
+H.HAZG = V3(13430, -30, -980)                     -- Lil Haz's star giant (left of the Star Eater from the jetty)
 H.BAYPT = V3(14030, -8, -70)                      -- where the bay glitters (the pupil drops here)
 H.DAWN = V3(16400, 6, -150)                       -- the thin line of dawn on the east horizon
 local LEGH, TORH, HEADD, RIMPAD, SE_RIMBACK = 520, 680, 400, V3(14, 14, 14), 40
@@ -1645,24 +1645,24 @@ function H.coins4(S, t, st, o)
     local p = C4.p[i]
     if p then
       local a, s0 = C4.a[i], C4.st[i]
-      local cf, sz = FARC, 3
+      local cf, sz = FARC, 1.4
       local ground = (i > 100) and s0 or s0
       if t >= T4.coinBack - 0.02 then                                  -- the rain back: from the mouth down to where each coin came from
         local u = (t - (T4.coinBack + hash(i, 12) * 0.9)) / 1.7
         if u > 0 and u < 1 then
           local pos = mouth:Lerp(s0, eout(u)) + V3(0, 120 * sin(u * 3.14159) * (1 - u), 0)
           cf = CF(pos) * CFrame.Angles(t * 7 + i, t * 4, rad(90)); sz = 3 + 9 * (1 - u)
-        elseif u >= 1 and u < 1.9 then cf = CF(s0) * CFrame.Angles(0, i, rad(90)); sz = 3        -- they lie where they fell, then are gone from the frame
+        elseif u >= 1 and u < 1.9 then cf = CF(s0) * CFrame.Angles(0, i, rad(90)); sz = 1.4        -- they lie where they fell, then are gone from the frame
         end
       else
         local u1 = (t - a.t0) / a.up
         local u2 = (t - (a.t0 + a.up)) / a.fly
         if u1 > 0 and u2 < 1 then
           local p1 = s0 + V3(sin(i) * 0.6, a.rise * (math.min(u1, 1) ^ 2), cos(i) * 0.6)
-          if u2 <= 0 then cf = CF(p1) * CFrame.Angles(t * 6 + i, t * 3, rad(90)); sz = 3
+          if u2 <= 0 then cf = CF(p1) * CFrame.Angles(t * 6 + i, t * 3, rad(90)); sz = 1.4
           else
             local pos = p1:Lerp(mouth, ein(u2)) + V3(sin(i * 3 + u2 * 6) * 40 * (1 - u2), 80 * sin(u2 * 3.14159), cos(i * 3 + u2 * 6) * 40 * (1 - u2))
-            cf = CF(pos) * CFrame.Angles(t * 8 + i, t * 5, rad(90)); sz = 3 + 14 * u2
+            cf = CF(pos) * CFrame.Angles(t * 8 + i, t * 5, rad(90)); sz = 1.4 + 14 * u2
           end
         elseif u1 <= 0 then cf = FARC end
       end
@@ -1743,7 +1743,8 @@ function H.crownT(S, t, st, o)
   local N = S._cr
   if not N then N = {}; for _, c in ipairs(cm:GetChildren()) do N[c.Name] = c end; S._cr = N end
   local kingHead = st.king and (st.king.Position + V3(0, 2.7, 0)) or V3(14027, -2, -36)
-  local kp = S.act("King"); if kp then kingHead = headOf4(kp) + V3(0, 1.3, 0) end
+  local kp = S.act("King"); if kp then kingHead = headOf4(kp) + V3(0, 0.75, 0) end
+  if kp and not S._kcHide then S._kcHide = true; local ac = kp:FindFirstChild("Golden Crown", true); if ac then for _, d in ipairs(ac:GetDescendants()) do if d:IsA("BasePart") then d.Transparency = 1 end end end end
   local hh = st.hero and heroHand(st.hero) or V3(14011, 0, -19)
   local cf, inWater = CF(kingHead), false
   local WP = V3(14012.5, H.WATER + 0.9, -25)
@@ -1763,7 +1764,7 @@ function H.crownT(S, t, st, o)
   end
   if o.crownWater ~= nil then inWater = o.crownWater end
   local g = 1 - sm(T4.wipe + 0.1, T4.frost + 0.3, t)                 -- 1 = gold, 0 = plain grey
-  local CR = o.crownScale or 0.5
+  local CR = o.crownScale or 0.42
   local col = C(150, 150, 158):Lerp(C(255, 206, 70), g)
   local ps, cfs = {}, {}
   for i = 1, 12 do
@@ -1774,7 +1775,7 @@ function H.crownT(S, t, st, o)
     local p = N["P" .. i]; local a = i / 8 * 6.283
     if p then p.Color = col; p.Size = V3(0.5, 2.4, 0.8) * CR; ps[#ps + 1] = p; cfs[#cfs + 1] = cf * CF(cos(a) * 2.6 * CR, 2.4 * CR, sin(a) * 2.6 * CR) * CFrame.Angles(0, -a, 0) end
   end
-  local fl = N.Floor; if fl then fl.Color = col; fl.Size = V3(0.4, 4.6, 4.6) * CR; ps[#ps + 1] = fl; cfs[#cfs + 1] = cf * CF(0, 0.2 * CR, 0) * CFrame.Angles(0, 0, rad(90)) end
+  local fl = N.Floor; if fl then fl.Transparency = inWater and 0 or 1; fl.Color = col; fl.Size = V3(0.4, 4.6, 4.6) * CR; ps[#ps + 1] = fl; cfs[#cfs + 1] = cf * CF(0, 0.2 * CR, 0) * CFrame.Angles(0, 0, rad(90)) end
   local w = N.Water; if w then w.Size = V3(0.3, 4.3, 4.3) * CR; w.Transparency = inWater and 0.35 or 1; ps[#ps + 1] = w; cfs[#cfs + 1] = cf * CF(0, 1.1 * CR, 0) * CFrame.Angles(0, 0, rad(90)) end
   workspace:BulkMoveTo(ps, cfs, Enum.BulkMoveMode.FireCFrameChanged)
   local fish = S.act("CrownFish4")

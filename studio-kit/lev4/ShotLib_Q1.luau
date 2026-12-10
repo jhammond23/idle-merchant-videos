@@ -111,7 +111,7 @@ end})
 -- 10  Lil Haz and me; far behind us his star giant, still lit
 D(10, 14.84, 16.06, {focus = function() return 14 end, focusR = 30, far = 0.04, update = function(t, k, S)
   local st = H.w4(S, t, {heroYaw = 0, tagMe = true}); town(S, t, "gasp", st.hhead); heroDo(S, t, "determined", UP); hazDo(S, t, "smile", UP)
-  return look(V3(14024, 3.5, -6), V3(13960, 70, -190):Lerp(st.hhead, 0.3)), 55, 0.002
+  return look(V3(14014, 2.4, -2), V3(14011, 7, -18):Lerp(st.hhead, 0.22)), 60, 0.002
 end})
 -- 11  1 IN INFINITY slams over Lil Haz's giant; it drops to one knee
 D(11, 16.06, 17.82, {update = function(t, k, S)
@@ -123,7 +123,7 @@ D(12, 17.82, 18.83, {focus = function() return 14 end, focusR = 30, far = 0.05, 
   local st = H.w4(S, t, {kingLook = KS})
   local kg = kingDo(S, t, "open", {ls = {rad(70), 0, rad(-40)}, rs = {rad(70), 0, rad(40)}, waist = {rad(-14), 0, 0}, neck = {rad(-18), 0, 0}}); town(S, t, "gasp", st.seEye)
   local kh = headOf(kg)
-  return look(kh + V3(0.15, 0, 1) * 15 + V3(0, -4, 0), kh + V3(0, 3, 0)) * CFrame.Angles(0, 0, rad(-6)), 60, 0.002
+  return look(kh + V3(0.15, 0, 1) * 15 + V3(0, -2.4, 0), kh + V3(0, 3, 0)) * CFrame.Angles(0, 0, rad(-6)), 60, 0.002
 end})
 -- 13  the king shouts: "Nothing is rarer than none."
 D(13, 18.83, 20.63, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
@@ -143,21 +143,21 @@ D(14, 20.63, 21.66, {focus = function() return 7 end, focusR = 6, far = 0.25, up
 end})
 -- 15  the whole dock kneels in a wave; only I am still standing
 D(15, 21.66, 23.06, {update = function(t, k, S)
-  local st = H.w4(S, t, {tagMe = true}); town(S, t, "neutral", nil); heroDo(S, t, "determined"); hazDo(S, t, "neutral")
-  return look(V3(14070, 3.5, -14) + V3(-60 * k, 0, 0), V3(14010, 1, -18)), 60, 0.002
+  local st = H.w4(S, t, {tagMe = false}); town(S, t, "neutral", nil); heroDo(S, t, "determined"); hazDo(S, t, "neutral")
+  return look(V3(14014 + 6 * k, 3.4, 7), V3(14027, 2.6, -21)), 64, 0.002
 end})
 -- 16  I stand alone, lit gold, the black giant over me; push to my face on "nothing"
 D(16, 23.06, 24.94, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
-  local st = H.w4(S, t, {tagMe = true}); town(S, t, "neutral", nil)
+  local st = H.w4(S, t, {tagMe = false}); town(S, t, "neutral", nil)
   local h = heroDo(S, t, "grin1", {neck = {rad(-4), 0, 0}}); if h then heroTalk(S, h, t) end
   local e = S.ease(k)
-  return look(V3(14008.6, 3.2, -21.5):Lerp(V3(14010, 3.9, -19.6), e), V3(14010.2, 5.2, -17.5)), lerp(52, 32, e), 0.001
+  return look(V3(14008.6, 3.6, -22.5):Lerp(V3(14010, 4.0, -20.6), e), V3(14010.2, 4.7, -17.5)), lerp(52, 32, e), 0.001
 end})
 -- 17  a market stall's coins lift off, one by one
 D(17, 24.94, 26.22, {focus = function() return 9 end, focusR = 14, far = 0.1, update = function(t, k, S)
   local st = H.w4(S, t, {}); town(S, t, "gasp", st.seEye); heroDo(S, t, "shocked", UP)
   local stl = S.act("Stall4"); local top = stl and stl:GetAttribute("Top") or V3(14043, 6.5, 8)
-  return look(top + V3(3, 1.6, 8), top + V3(0, 2.4 + 4 * k, 0)), 50, 0.002
+  return look(top + V3(4, 2.4, 11), top + V3(0, 1.8 + 3.5 * k, 0)), 46, 0.002
 end})
 -- 18  coins float out of a kid's pocket and stream up past his face
 D(18, 26.22, 27.44, {focus = function() return 5 end, focusR = 6, far = 0.2, update = function(t, k, S)
