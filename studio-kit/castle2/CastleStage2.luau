@@ -225,14 +225,14 @@ S[215] = function() base(); villager(1, CX - 6, 18, 0); castAt("Skeleton", "Sk1"
 S[216] = function()
   base(); for i = 1, 6 do local x, z = polar(24 + i * 4.4, 42.3); local v = villager(i, x, z, 0, 15); bowFor("Bow" .. i); local a = dark("Arrow" .. i, V3(0.08, 0.08, 2.4), CF(0, -300, 0), C(235, 220, 170)); end
 end
-S[217] = function() base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(4.2, 1.3, 1.3), CF(0, -300, 0), C(40, 42, 48), M.Metal); c.Shape = Enum.PartType.Cylinder end
+S[217] = function() base();  end
 S[218] = function()
-  base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(4.2, 1.3, 1.3), CF(0, -300, 0), C(40, 42, 48), M.Metal); c.Shape = Enum.PartType.Cylinder
-  castAt("King", "King", select(1, polar(-32, 42.3)), select(2, polar(-32, 42.3)), 0, 15); plate("KingPlate", "KING HURLEY", 9, 2.0); plate("ShellPlate", "KING HURLEY", 4.6, 1.2)
+  base(); 
+  castAt("King", "King", select(1, polar(-32, 42.3)), select(2, polar(-32, 42.3)), 0, 15); plate("KingPlate", "KING HURLEY", 9, 2.0)
   mob(260, 62, 110, 4)
 end
 S[219] = function()
-  base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(4.2, 1.3, 1.3), CF(0, -300, 0), C(40, 42, 48), M.Metal); c.Shape = Enum.PartType.Cylinder
+  base(); 
   local b = dark("Ball", V3(0.9, 0.9, 0.9), CF(0, -300, 0), C(30, 30, 34), M.Metal); b.Shape = Enum.PartType.Ball; mob(260, 62, 130, 4); tag("Miss", "MISS!", 5, 1.8, C(255, 120, 90))
 end
 S[220] = function() base(); local b = dark("Ball", V3(0.9, 0.9, 0.9), CF(0, -300, 0), C(30, 30, 34), M.Metal); b.Shape = Enum.PartType.Ball; mob(200, 62, 110, 4) end

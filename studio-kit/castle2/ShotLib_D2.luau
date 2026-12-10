@@ -174,57 +174,57 @@ mk(216, 29.04, 30.80, function(t, k, S)
   local cam = polar(18, 56):Lerp(polar(22, 53), S.ease(k)) + V3(0, 17.5, 0)
   return look(cam, polar(34, 42.3) + V3(0, WT + 2.2, 0)), 58
 end)
--- helper: Pebble stands on the wall top; returns shell-top point and ground point
+-- helper: Pebble (Astra's snail + cannon rig, PebbleCannon module) stands on the wall top
+local PC = require(RS:WaitForChild("PebbleCannon"))
 local PEB_A = -26
+local PSC = 1.0
 local function outV(a) return V3(sin(rad(a)), 0, cos(rad(a))) end
 local function tanV(a) return V3(cos(rad(a)), 0, -sin(rad(a))) end
-local function pebbleOnWall(S, t, o)
-  local bl = S.act("Ball"); if bl then bl.Size = V3(1.5, 1.5, 1.5) end
-  local pos = polar(PEB_A, 42.3)
-  local yaw = H.yaw(V3(pos.X, 0, pos.Z), o.faceTo)
-  H.pebbleAt(S, V3(pos.X, WT, pos.Z), yaw, {look = 0.2 * sin(t * 2), shake = o.shake or 0})
-  local p = S.act("Pebble"); local cf, sz = p:GetBoundingBox(); return V3(pos.X, cf.Y + sz.Y / 2 - 0.8, pos.Z), pos
+local function rigOnWall(S)
+  local pos = polar(PEB_A, 42.3); local out = outV(PEB_A)
+  return cache(S, "pc", function()
+    local r = PC.new(S.stage, CFrame.lookAt(V3(pos.X, WT, pos.Z), V3(pos.X, WT, pos.Z) + out))
+    r.Model:ScaleTo(PSC); r.aim(14, 0); return r
+  end), V3(pos.X, WT, pos.Z), pos
 end
-local function cannonCF(p, dir) return CFrame.lookAt(p, p + dir) * ANG(0, rad(90), 0) end
-local function cannonSize(c) c.Size = V3(3.4, 1.1, 1.1); c.Color = Color3.fromRGB(70, 74, 86) end
+local function saddleParts(S, r) return cache(S, "sp", function() local a = {}
+  for _, n in ipairs({"Saddle carriage", "Swivel", "Recoil barrel"}) do local g = r.Model:FindFirstChild(n); if g then for _, p in ipairs(g:GetDescendants()) do if p:IsA("BasePart") then a[#a + 1] = {p, p.CFrame} end end end end
+  return a end) end
 -- 17  30.80-32.59  cannon clicks onto Pebble's shell
 mk(217, 30.80, 32.59, function(t, k, S)
-  local pos0 = polar(PEB_A, 42.3); local out, tan = outV(PEB_A), tanV(PEB_A)
-  local cam = (pos0 + out * 12 + V3(0, 17.2, 0)):Lerp(pos0 + out * 10.5 + V3(0, 16.9, 0), S.ease(k))
-  local top, pos = pebbleOnWall(S, t, {faceTo = pos0 + out * 10})
-  local c = S.act("Cannon")
-  if c then local u = sm(31.0, 31.45, t); local y = lerp(4.0, 0.0, u * u); cannonSize(c); c.CFrame = cannonCF(top + V3(0, y, 0), tan) end
-  if t > 31.45 and once(S, "click") then H.burst(S, "Spark", top + V3(0, 0.6, 0), 30) end
-  return look(cam, V3(pos0.X, WT + 1.3, pos0.Z)), 44
+  local r, foot, pos0 = rigOnWall(S); local out, tan = outV(PEB_A), tanV(PEB_A)
+  local u = sm(31.0, 31.45, t); local y = lerp(4.5, 0.0, u * u) * PSC
+  for _, it in ipairs(saddleParts(S, r)) do it[1].CFrame = it[2] + V3(0, y, 0) end
+  if t > 31.45 and once(S, "click") then H.burst(S, "Spark", foot + V3(0, 3.4 * PSC, 0), 30) end
+  local cam = (foot + out * 6.5 + tan * 8.5 + V3(0, 4.6, 0)):Lerp(foot + out * 5.5 + tan * 7.5 + V3(0, 4.3, 0), S.ease(k))
+  return look(cam, foot + V3(0, 2.9 * PSC, 0)), 46
 end)
--- 18  32.74-34.50  KING HURLEY plates on wall and shell
+-- 18  32.74-34.50  KING HURLEY plates on wall and on Pebble's saddle
 mk(218, 32.74, 34.50, function(t, k, S)
-  local pos0 = polar(PEB_A, 42.3); local out, tan = outV(PEB_A), tanV(PEB_A)
-  local kpos = polar(PEB_A - 6, 42.3); local mid = (pos0 + kpos) / 2
-  local cam = (mid + out * 15 + V3(0, 18.0, 0)):Lerp(mid + out * 13 + V3(0, 17.6, 0), S.ease(k))
-  local top, pos = pebbleOnWall(S, t, {faceTo = pos0 + out * 10})
-  local c = S.act("Cannon"); if c then cannonSize(c); c.CFrame = cannonCF(top, tan) end
+  local r, foot, pos0 = rigOnWall(S); local out, tan = outV(PEB_A), tanV(PEB_A)
+  local kpos = polar(PEB_A - 6, 42.3); local mid = (foot + V3(kpos.X, WT, kpos.Z)) / 2
+  local cam = (mid + out * 10 + tan * 8 + V3(0, 5.5, 0)):Lerp(mid + out * 9 + tan * 7 + V3(0, 5.2, 0), S.ease(k))
   local kg = S.act("King"); if kg then H.place(kg, V3(kpos.X, WT, kpos.Z), H.yaw(kpos, kpos + out * 10)); M.idle(kg, t, 3) end
-  local kp = S.act("KingPlate"); local sp = S.act("ShellPlate")
+  local kp = S.act("KingPlate")
   if kp and kg then local u = sm(33.3, 33.6, t); if u > 0 then kp.CFrame = CF(V3(kpos.X, WT + 8.0, kpos.Z), cam) * ANG(0, rad(180), 0); kp.Size = V3(8, 1.8, 0.25) * (0.5 + 0.5 * eout(u)) else hide(kp) end end
-  if sp then local u = sm(33.9, 34.2, t); if u > 0 then sp.CFrame = CF(top + V3(0, 3.2, 0), cam) * ANG(0, rad(180), 0); sp.Size = V3(4.6, 1.2, 0.25) * (0.5 + 0.5 * eout(u)) else hide(sp) end end
-  return look(cam, mid + V3(0, WT + 2.8, 0)), 54
+  return look(cam, foot:Lerp(V3(kpos.X, WT, kpos.Z), 0.3) + V3(0, 2.8, 0)), 50
 end)
 -- 19  34.89-36.40  cannon fires, misses
 mk(219, 34.89, 36.40, function(t, k, S)
   mobStep(S, t, "stand", 34)
-  local out, tan = outV(PEB_A), tanV(PEB_A); local pos0 = polar(PEB_A, 42.3)
-  local cam = pos0 - tan * 15 + out * 2 + V3(0, 18.0, 0)
-  local fire = 35.25; local recoil = (t > fire and t < fire + 0.25) and 1 or 0
-  local top = pebbleOnWall(S, t, {faceTo = pos0 + out * 100, shake = recoil})
-  local c = S.act("Cannon"); local muzzle = top + out * 2.4
-  if c then cannonSize(c); c.CFrame = cannonCF(top - out * recoil * 0.3, out) end
-  local b = S.act("Ball")
-  if b then local u = (t - fire) / 1.0; if u > 0 and u < 1.25 then b.CFrame = CF(muzzle + out * (u * 80) + V3(0, 3 * u - 6 * u * u, 0)) else hide(b) end end
-  if t > fire and once(S, "fire") then H.burst(S, "Spark", muzzle, 40); H.burst(S, "Dust", muzzle, 30) end
-  if t >= fire then H.flash(S, "Flash", t, fire, muzzle, 6, 0.2) end
-  popTag(S, "Miss", muzzle + out * 28 + V3(0, 7, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
-  return look(cam, pos0 + out * 6 + V3(0, WT + 0.5, 0)), 52
+  local out, tan = outV(PEB_A), tanV(PEB_A)
+  local r, foot, pos0 = rigOnWall(S)
+  local fire = 35.25
+  local b = S.act("Ball"); hide(b)
+  if t >= fire then
+    local shot = cache(S, "shot", function() return r.fire(foot + out * 95 + V3(0, 14, 0)) end)
+    shot:seek(clamp(t - fire, 0, shot.duration))
+  end
+  local muzzle = foot + out * 2.7 * PSC + V3(0, 4.8 * PSC, 0)
+  if t > fire and once(S, "fire") then H.burst(S, "Dust", muzzle, 24) end
+  local cam = foot + tan * 9.5 + out * 3.2 + V3(0, 4.4, 0)
+  popTag(S, "Miss", muzzle + out * 14 + V3(0, 6, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
+  return look(cam, foot + out * 3.4 + V3(0, 3.6, 0)), 52
 end)
 -- 20  36.40-38.30  ball ricochets off three skulls
 mk(220, 36.40, 38.30, function(t, k, S)
