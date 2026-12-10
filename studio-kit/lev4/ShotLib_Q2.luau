@@ -154,16 +154,18 @@ D(35, 53.51, 55.69, {update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false}); town(S, t, "neutral", st.seEye)
   heroDo(S, t, "determined", {rs = {rad(110), 0, rad(8)}})
   local d = toEye(st); local p = st.hero.Position; local e = S.ease(k)
-  local ed = (st.seEye - p).Unit; local cp = p - d * 7 + V3(1.2, 3.2 - 0.6 * e, 0)
-  return look(cp, cp + ed * 60 + V3(0, lerp(-4, -9, e), 0)), lerp(62, 46, e), 0.003
+  local cp = p - d * 7 + V3(1.2, 3.2, 0); local dH = (p + V3(0, 1.5, 0) - cp).Unit; local dE = (st.seEye - cp).Unit
+  local ang = math.deg(math.acos(math.clamp(dH:Dot(dE), -1, 1)))
+  return look(cp, cp + (dH + dE).Unit * 50), math.clamp(ang + 20, 44, 100), 0.003
 end})
 -- 36  I stand steady on its nose, the crown held up with one goldfish swimming in water
 D(36, 55.69, 57.22, {focus = function() return 14 end, focusR = 30, far = 0.04, update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false}); town(S, t, "neutral", st.seEye)
   heroDo(S, t, "determined", {rs = {rad(150), 0, rad(6)}, neck = {rad(14), 0, 0}})
   local d = toEye(st); local p = st.hero.Position
-  local ed = (st.seEye - p).Unit; local cp = p - d * 6.5 + V3(2.2, 2.4, 0)
-  return look(cp, cp + ed * 60 + V3(0, -9, 0)), 50, 0.002
+  local cp = p - d * 6.5 + V3(2.2, 2.4, 0); local dH = (p + V3(0, 2.5, 0) - cp).Unit; local dE = (st.seEye - cp).Unit
+  local ang = math.deg(math.acos(math.clamp(dH:Dot(dE), -1, 1)))
+  return look(cp, cp + (dH * 0.7 + dE * 0.3).Unit * 50), math.clamp(ang + 26, 46, 100), 0.002
 end})
 -- 37  forced perspective: the crown and fish near the lens as big as the star-eye behind; 1 IN 2 and 1 OF NONE side by side
 D(37, 57.22, 59.02, {update = function(t, k, S)
