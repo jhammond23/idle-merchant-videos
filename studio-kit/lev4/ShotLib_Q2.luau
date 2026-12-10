@@ -59,7 +59,7 @@ D(20, 29.36, 30.77, {focus = function() return 30 end, focusR = 60, far = 0.04, 
   local st = H.w4(S, t, {kingLook = KS})
   local kg = kingDo(S, t, "shock", {ls = {rad(30), 0, rad(-20)}, rs = {rad(30), 0, rad(20)}}); town(S, t, "gasp", st.seMouth)
   local kh = headOf(kg); local tip = st.tip or (kh + V3(0, 8, 0))
-  return look(kh + V3(-19, 4.2, 2), kh + V3(1, 6.5, -5)), 62, 0.002
+  return look(kh + V3(-19, 3.4, 1.5), kh + V3(1, 4.4, -0.6)), 62, 0.002
 end})
 -- 21  the gold lifts off the crown in a ribbon and goes up the finger; the crown turns grey; then the king's face
 D(21, 30.77, 31.98, {focus = function() return 7 end, focusR = 10, far = 0.2, update = function(t, k, S)
@@ -147,14 +147,14 @@ D(34, 51.97, 53.51, {update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false}); town(S, t, "neutral", st.seEye)
   heroDo(S, t, "determined", {rs = {rad(100), 0, rad(8)}})
   local d = toEye(st); local p = st.hero.Position
-  return look(p - d * 5 + V3(1.2, 3.2, 0), p + d * 60 + V3(0, 90 + 140 * k, 0)), 76, 0.003
+  return look(p - d * 8 + V3(1.5, 12, 0), p + d * 40 + V3(0, 40 + 120 * k, 0)), 76, 0.003
 end})
 -- 35  past the lantern; then the eye fills the frame
 D(35, 53.51, 55.69, {update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false}); town(S, t, "neutral", st.seEye)
   heroDo(S, t, "determined", {rs = {rad(110), 0, rad(8)}})
   local d = toEye(st); local p = st.hero.Position; local e = S.ease(k)
-  return look(p - d * 5 + V3(1.2, 3.2, 0), p:Lerp(st.seEye, 0.5 + 0.5 * e) + V3(0, 10, 0)), lerp(70, 40, e), 0.003
+  return look(p - d * 8 + V3(1.5, 12 - 8 * e, 0), p:Lerp(st.seEye, 0.5 + 0.5 * e) + V3(0, 10, 0)), lerp(70, 40, e), 0.003
 end})
 -- 36  I stand steady on its nose, the crown held up with one goldfish swimming in water
 D(36, 55.69, 57.22, {focus = function() return 14 end, focusR = 30, far = 0.04, update = function(t, k, S)

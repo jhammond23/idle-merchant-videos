@@ -126,7 +126,7 @@ end})
 D(47, 77.56, 79.11, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
   local st = H.w4(S, t, {tagMe = true}); town(S, t, "smile", st.seEye); kingDo(S, t, "neutral")
   local h = heroDo(S, t, false, {neck = {rad(-2), 0, 0}}); if h then heroTalk(S, h, t) end
-  return look(V3(14008.4, 3.2, -21.4), V3(14010.2, 5.2, -17.5)), 34, 0.001
+  return look(V3(14009.4, 3.9, -23.2), V3(14010.1, 3.72, -17.5)), 36, 0.001
 end})
 -- 48  FINAL IMAGE: the Star Eater kneeling on the horizon, chin on its hands, pupil huge; stars back, the bay gold
 D(48, 79.11, 80.85, {update = function(t, k, S)
