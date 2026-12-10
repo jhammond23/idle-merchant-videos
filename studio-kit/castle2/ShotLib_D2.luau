@@ -207,11 +207,11 @@ end)
 mk(218, 32.74, 34.50, function(t, k, S)
   local r, foot, pos0 = rigOnWall(S); local out, tan = outV(PEB_A), tanV(PEB_A)
   local kpos = polar(PEB_A - 6, 42.3); local mid = (foot + V3(kpos.X, WT, kpos.Z)) / 2
-  local cam = (mid + out * 10 + tan * 8 + V3(0, 5.5, 0)):Lerp(mid + out * 9 + tan * 7 + V3(0, 5.2, 0), S.ease(k))
+  local cam = (mid + out * 13.5 + tan * 10 + V3(0, 5.8, 0)):Lerp(mid + out * 12.5 + tan * 9 + V3(0, 5.5, 0), S.ease(k))
   local kg = S.act("King"); if kg then H.place(kg, V3(kpos.X, WT, kpos.Z), H.yaw(kpos, kpos + out * 10)); M.idle(kg, t, 3) end
   local kp = S.act("KingPlate")
   if kp and kg then local u = sm(33.3, 33.6, t); if u > 0 then kp.CFrame = CF(V3(kpos.X, WT + 8.0, kpos.Z), cam) * ANG(0, rad(180), 0); kp.Size = V3(8, 1.8, 0.25) * (0.5 + 0.5 * eout(u)) else hide(kp) end end
-  return look(cam, foot:Lerp(V3(kpos.X, WT, kpos.Z), 0.5) + V3(0, 4.8, 0)), 56
+  return look(cam, foot:Lerp(V3(kpos.X, WT, kpos.Z), 0.55) + V3(0, 5.0, 0)), 58
 end)
 -- 19  34.89-36.40  cannon fires, misses
 mk(219, 34.89, 36.40, function(t, k, S)
@@ -226,7 +226,7 @@ mk(219, 34.89, 36.40, function(t, k, S)
   end
   local muzzle = foot + out * 2.7 * PSC + V3(0, 4.8 * PSC, 0)
   if t > fire and once(S, "fire") then H.burst(S, "Dust", muzzle, 24) end
-  local cam = foot + tan * 12.5 + out * 3 + V3(0, 4.6, 0)
+  local cam = foot - tan * 12.5 + out * 3 + V3(0, 4.6, 0)
   popTag(S, "Miss", muzzle + out * 14 + V3(0, 6, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
   return look(cam, foot + out * 2.8 + V3(0, 4.6, 0)), 54
 end)
