@@ -60,9 +60,9 @@ mk(206, 6.44, 8.32, function(t, k, S)
     if t < 7.45 then loaf.CFrame = CF(pos, pos + dir) * ANG(u * 4, 0, 0) else loaf.CFrame = CF(crate + V3(0, 0.2, 0), crate + dir) end
   end
   if t > 7.45 and once(S, "thud") then H.burst(S, "Dust", crate, 12); H.burst(S, "Spark", crate + V3(0, 1, 0), 22) end
-  local cam = V3(CX + 17.5, 5.6, 20.5):Lerp(V3(CX + 16.5, 5.2, 19.0), S.ease(k))
-  popTag(S, "Plus1", crate + V3(0, 3.0, 0), cam, t, 7.5, V3(6.0, 2.0, 0.05))
-  return look(cam, V3(CX + 12.2, 4.4, 13.4)), 54
+  local cam = V3(CX + 22, 6.2, 27):Lerp(V3(CX + 20.5, 5.8, 25.5), S.ease(k))
+  popTag(S, "Plus1", crate + V3(0, 3.0, 0), cam, t, 7.5, V3(4.8, 1.6, 0.05))
+  return look(cam, V3(CX + 12.2, 4.6, 13.4)), 50
 end)
 -- 7  8.39-10.40  shares race to 836: stones fly into the wall
 mk(207, 8.39, 10.40, function(t, k, S)
