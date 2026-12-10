@@ -197,10 +197,6 @@ function G.sunDisk(par, c)
   local h2 = ball(par, "SunHalo2", V3(900, 900, 900), CF(c), C(255, 190, 110), M.Neon); h2.Transparency = 0.93
 end
 
-  -- chalk drawing wall for the "drawing comes alive" start of the shot (stone with a chalk sun), kept near the field set
-  return m
-end
-
 -- chalk-drawing wall: stone panel with a chalk picture (kind = "sun" | "sea" | "sky")
 function G.drawing(kind, origin)
   local m = model("Draw_" .. kind)
