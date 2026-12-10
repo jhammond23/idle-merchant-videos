@@ -156,11 +156,11 @@ mk(323, 51.00, 55.50, DAWN, function(lt, dur, k, S)
   if u > 1.4 and once(S, "pile3") then H.burst(S, "Dust", K.polar(A - 7, 57) + V3(0, 3, 0), 90) end
   -- camera: wide from the wall top beside Pebble: the skull pops, then pull wide on the bones falling outside the wall
   local w = sm(0.7, 2.2, u)
-  local cam = (P - OUT * 18 + TAN * 4 + V3(0, 9.0, 0)):Lerp(P - OUT * 26 + TAN * 12 + V3(0, 15, 0), w)
+  local cam = (P - OUT * 18 + TAN * 4 + V3(0, 9.0, 0)):Lerp(K.polar(A, 50) + TAN * 74 + V3(0, 15, 0), w)
   local skullPos = (u <= 0) and st.eye or st.skull.Part and st.skull.Part:GetPivot().Position or st.eye
-  local pile = K.polar(A, 54) + V3(0, 6, 0)
+  local pile = K.polar(A, 52) + V3(0, 11, 0)
   local aim = (u <= 0) and st.eye or skullPos:Lerp(pile, w)
-  local fov = lerp(60, 72, w)
+  local fov = lerp(60, 70, w)
   return look(cam, aim), fov, (u > 0 and u < 0.5) and 0.06 * (1 - u / 0.5) or 0.004
 end)
 -- 24 the crowd cheers, Pebble blows the smoke off the cannon (inside, low, crowd in the foreground)
