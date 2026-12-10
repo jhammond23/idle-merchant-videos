@@ -22,7 +22,8 @@ local function popTag(S, name, pos, cam, t, t0, size, rise)
   p.CFrame = CF(pos + V3(0, (rise or 0.8) * sm(t0, t0 + 0.8, t), 0), cam) * ANG(0, rad(180), 0); p.Size = size * (0.4 + 0.6 * eout(u))
 end
 local function giant() return workspace:FindFirstChild("BoneGiant") end
-local function giantY(dy, z, x) local g = giant(); if g then g:PivotTo(CF(x or CX, GY + dy, z or 100) * ANG(0, math.pi, 0)) end end
+local GX = CX - 12
+local function giantY(dy, z, x) local g = giant(); if g then g:PivotTo(CF(x or GX, GY + dy, z or 100)) end end
 local function stones(S) return cache(S, "stones", function() local a = {}; local w = S.stage:FindFirstChild("StoneWall"); if w then for _, p in ipairs(w:GetChildren()) do local i = p:GetAttribute("Idx"); if i then a[i] = p end end end; return a end) end
 local function mobStep(S, t, mode, t0)
   local mob = S.stage:FindFirstChild("Mob"); if not mob then return end
@@ -69,8 +70,8 @@ mk(207, 8.39, 10.40, function(t, k, S)
   for i = 1, 836 do local p = st[i]; if p then
     if i > n then p.Transparency = 1 else p.Transparency = 0; local hot = i > n - 55 and t < 10.2
       p.Material = hot and Enum.Material.Neon or Enum.Material.Slate; p.Color = hot and CYAN or (p:GetAttribute("Base") or p.Color); if not p:GetAttribute("Base") and not hot then p:SetAttribute("Base", p.Color) end end end end
-  local cam = V3(CX + 10, 30, 120):Lerp(V3(CX + 4, 31, 113), S.ease(k))
-  return look(cam, V3(CX, 6, 42)), 62
+  local cam = V3(CX - 36, 12, 78):Lerp(V3(CX - 28, 13, 73), S.ease(k))
+  return look(cam, V3(CX - 8, 8, 44)), 64
 end)
 -- 8  10.40-12.58  finished wall, torches
 mk(208, 10.40, 12.58, function(t, k, S)
@@ -244,7 +245,7 @@ mk(220, 36.40, 38.30, function(t, k, S)
   return look(cam, V3(CX, 6.4, 57)), 52
 end)
 -- 21  38.74-40.19  the graveyard ground splits
-local GV = V3(CX, GY, 94)
+local GV = V3(GX, GY, 92)
 mk(221, 38.74, 40.19, function(t, k, S)
   local cr = S.stage:FindFirstChild("Cracks"); local kids = cache(S, "cr", function() return cr and cr:GetChildren() or {} end)
   local grow = sm(38.8, 39.7, t); local rock = 0
@@ -256,8 +257,9 @@ mk(221, 38.74, 40.19, function(t, k, S)
   end
   if t > 38.85 and once(S, "d") then H.burst(S, "Dust", GV, 80); H.burst(S, "Dust2", GV + V3(6, 0, 4), 50); H.burst(S, "Dust2", GV + V3(-8, 0, -3), 50) end
   H.bell(0.25 * sin(t * 18) * sm(38.9, 39.2, t))
-  local cam = V3(CX + 5, 4.5, 63):Lerp(V3(CX + 3, 4.8, 67), S.ease(k))
-  return look(cam, V3(CX, 4, 92)), 60, (t > 38.85 and t < 39.5) and 0.05 or 0.01
+  giantY(-60 + 8 * sm(39.5, 40.19, t), 100)
+  local cam = V3(GX + 6, 4.5, 64):Lerp(V3(GX + 4, 4.8, 68), S.ease(k))
+  return look(cam, V3(GX, 5, 94)), 60, (t > 38.85 and t < 39.5) and 0.05 or 0.01
 end)
 -- 22  40.82-42.50  bell swings, giant rises (skull)
 mk(222, 40.82, 42.50, function(t, k, S)
@@ -265,17 +267,17 @@ mk(222, 40.82, 42.50, function(t, k, S)
   for _, p in ipairs(kids) do if p.Name:sub(1, 2) == "Cr" then local a, len = p:GetAttribute("A"), p:GetAttribute("Len"); local d = V3(sin(a), 0, cos(a)); p.Size = V3(0.45, 0.15, len); p.CFrame = CFrame.lookAt(GV + V3(0, 0.15, 0) + d * (len / 2), GV + d * len)
     elseif p.Name:sub(1, 4) == "Rock" then p.CFrame = CF(GV + V3(p:GetAttribute("X"), 0.5, p:GetAttribute("Z"))) end end
   H.bell(0.55 * sin(t * 9) * math.exp(-(t - 40.82) * 0.5))
-  giantY(-58 + 14 * sm(41.0, 42.5, t), 100)
+  giantY(-52 + 24 * sm(40.9, 42.5, t), 100)
   if t > 41.1 and once(S, "d2") then H.burst(S, "Dust", GV, 60) end
-  local cam = V3(CX + 10, 3.8, 66):Lerp(V3(CX + 8, 4.5, 70), S.ease(k))
-  return look(cam, V3(CX, 8, 95)), 60, 0.025
+  local cam = V3(GX + 8, 4.5, 66):Lerp(V3(GX + 5, 6.0, 70), S.ease(k))
+  return look(cam, V3(GX, 15, 92)), 52, 0.025
 end)
 -- 23  43.12-44.80  giant rises full height, stomp
 mk(223, 43.12, 44.80, function(t, k, S)
-  giantY(-44 + 44 * sm(43.12, 44.45, t), 100)
+  giantY(-28 + 28 * sm(43.12, 44.45, t), 100)
   if t > 44.45 and once(S, "stomp") then H.burst(S, "Dust", V3(CX, GY, 90), 90); H.burst(S, "Dust2", V3(CX + 10, GY, 90), 60); H.burst(S, "Dust2", V3(CX - 10, GY, 90), 60) end
-  local cam = V3(CX + 52, 12, 52):Lerp(V3(CX + 47, 14, 48), S.ease(k))
-  return look(cam, V3(CX, lerp(20, 30, sm(43.12, 44.6, t)), 100)), 60, (t > 44.45 and t < 44.8) and 0.09 or 0.02
+  local cam = V3(GX + 40, 12, 46):Lerp(V3(GX + 36, 14, 44), S.ease(k))
+  return look(cam, V3(GX, lerp(24, 31, sm(43.12, 44.6, t)), 100)), 62, (t > 44.45 and t < 44.8) and 0.09 or 0.02
 end)
 -- 24/25/26  Max tiny on the wall top; the giant's knee is at wall-top height
 local MAXA = 24
@@ -289,12 +291,12 @@ end
 mk(224, 44.80, 46.33, function(t, k, S)
   giantY(0, 100); maxAct(S, t)
   local cam = maxCam(); cam = cam + V3(0, 0, 0) * S.ease(k)
-  return look(cam + V3(0, 0.2 * S.ease(k), 0), V3(CX, 26, 100)), 62, 0.006
+  return look(cam + V3(0, 0.2 * S.ease(k), 0), V3(GX, 24, 100)), 62, 0.006
 end)
 mk(225, 46.76, 48.80, function(t, k, S)
   giantY(0, 100); maxAct(S, t)
   local cam = maxCam()
-  return look(cam, V3(CX, lerp(24, 36, sm(46.76, 48.7, t)), 100)), 62, 0.004
+  return look(cam, V3(GX, lerp(24, 31.7, sm(46.76, 48.6, t)), 100 - lerp(0, 17, sm(46.76, 48.6, t)))), 62, 0.004
 end)
 -- 26  48.80-50.60  hold at chin level; wireframe outline of the wall's missing height
 mk(226, 48.80, 50.60, function(t, k, S)
@@ -302,7 +304,7 @@ mk(226, 48.80, 50.60, function(t, k, S)
   local g = S.stage:FindFirstChild("Ghost"); local kids = cache(S, "gh", function() return g and g:GetChildren() or {} end)
   local u = sm(49.3, 50.2, t); for _, p in ipairs(kids) do p.Transparency = 1 - 0.8 * u * (p.Name:sub(1, 1) == "R" and 1 or 0.6) end
   local cam = maxCam()
-  return look(cam, V3(CX, 36, 100)), 62, 0.003
+  return look(cam, V3(GX, 31.7, 83)), 62, 0.002
 end)
 -- 27  50.91-53.69  bread 353/1000, lit windows, Max with bread
 mk(227, 50.91, 53.69, function(t, k, S)
@@ -323,7 +325,7 @@ end)
 -- 29  55.70-57.57  the giant steps, villagers run in
 mk(229, 55.70, 57.57, function(t, k, S)
   H.gate(1)
-  local step = sm(56.0, 56.5, t); giantY(0.0 + 0.0, 100 - 10 * step); local sh = (t > 56.4 and t < 56.8) and 0.08 or 0.015
+  local step = sm(56.0, 56.5, t); giantY(0.0, 100 - 10 * step); local sh = (t > 56.4 and t < 56.8) and 0.08 or 0.015
   if t > 56.45 and once(S, "st") then H.burst(S, "Dust", V3(CX, GY, 90), 70) end
   for i = 1, 22 do local v = S.act("V" .. i); if v then
     local ta = 54.6 + (i % 11) * 0.12; local x0 = CX + ((i * 29) % 15 - 7) * 0.8

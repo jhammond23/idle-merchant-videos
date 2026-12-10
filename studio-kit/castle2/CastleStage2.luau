@@ -130,27 +130,26 @@ local BONE = C(150, 145, 128)
 local function dark(name, size, cf, col, mat) local p = G.part(name, size, cf, col, mat or M.SmoothPlastic); p.CanCollide = false; p.CastShadow = false; return p end
 function G.giantBury()   -- the giant waits under the graveyard, facing the castle
   local g = workspace:FindFirstChild("BoneGiant"); if not g then return end
-  g:PivotTo(CF(CX, GY - 90, 100) * ANG(0, math.pi, 0)); pcall(function() workspace.Terrain.Decoration = false end)
+  g:PivotTo(CF(CX - 12, GY - 90, 100)); pcall(function() workspace.Terrain.Decoration = false end)
 end
 local function base(o)   -- night scene: wall, torches, warm fill
   o = o or {}
   G.giantBury(); G.wall(); G.torches(stage().StoneWall, 8)
   if o.fire ~= false then
     local f = dark("Fire", V3(0.5, 0.5, 0.5), CF(CX + 2, 5, CZ + 14), C(0, 0, 0)); f.Transparency = 1
-    local l = Instance.new("PointLight"); l.Color = C(255, 160, 80); l.Brightness = 1.2; l.Range = 45; l.Parent = f
+    local l = Instance.new("PointLight"); l.Color = C(255, 160, 80); l.Brightness = 0.8; l.Range = 45; l.Parent = f
   end
   fxCore()
 end
-local function giantLights()   -- warm torch light on the face from the castle side, cold moon rim from behind (giant stands at z=100 facing the castle)
-  local wl = dark("FaceWarm", V3(0.5, 0.5, 0.5), CF(CX, 40, 88), C(0, 0, 0)); wl.Transparency = 1
-  local l1 = Instance.new("PointLight"); l1.Color = C(255, 150, 70); l1.Brightness = 3.2; l1.Range = 60; l1.Parent = wl
-  local wl2 = dark("FaceWarm2", V3(0.5, 0.5, 0.5), CF(CX, 18, 84), C(0, 0, 0)); wl2.Transparency = 1
-  local l3 = Instance.new("PointLight"); l3.Color = C(255, 140, 60); l3.Brightness = 3.0; l3.Range = 50; l3.Parent = wl2
-  local bl = dark("RimBlue", V3(0.5, 0.5, 0.5), CF(CX, 66, 118), C(0, 0, 0)); bl.Transparency = 1
-  local l2 = Instance.new("PointLight"); l2.Color = C(90, 140, 255); l2.Brightness = 5; l2.Range = 60; l2.Parent = bl
+local function giantLights()   -- cold moonlight key from the camera side, only a little warm fire rim; giant at (CX-12, 100) facing the castle (-Z)
+  local GXX = CX - 12
+  local function lt(n, pos, col, br, rng) local p = dark(n, V3(0.5, 0.5, 0.5), CF(pos), C(0, 0, 0)); p.Transparency = 1; local l = Instance.new("PointLight"); l.Color = col; l.Brightness = br; l.Range = rng; l.Parent = p end
+  lt("MoonKey", V3(GXX, 62, 70), C(170, 200, 255), 6, 90)
+  lt("MoonLow", V3(GXX, 30, 66), C(150, 185, 255), 4, 70)
+  lt("FireRim", V3(GXX + 18, 8, 80), C(255, 150, 70), 1.2, 40)
 end
 local function loafPart(name, cf)
-  local p = dark(name, V3(1.9, 1.0, 1.0), cf or CF(0, -300, 0), C(205, 140, 68), M.SmoothPlastic)
+  local p = dark(name, V3(1.9, 1.0, 1.0), cf or CF(0, -300, 0), C(150, 98, 50), M.SmoothPlastic)
   local m = Instance.new("SpecialMesh"); m.MeshType = Enum.MeshType.Sphere; m.Parent = p; return p
 end
 local function bowFor(name)   -- a small wooden bow (3 segments), positioned each frame by the lib
@@ -200,7 +199,8 @@ local function crateAt(x, z)
   dark("CrateL", V3(0.3, 1.5, 3.0), CF(x - 1.8, GY + 0.9, z), w, M.Wood); dark("CrateR", V3(0.3, 1.5, 3.0), CF(x + 1.8, GY + 0.9, z), w, M.Wood)
   for i = 1, 3 do loafPart("In" .. i, CF(x - 0.9 + i * 0.7, GY + 0.75, z + (i % 2) * 0.5 - 0.3) * ANG(0, i * 1.7, 0)) end
 end
-S[206] = function() base(); crateAt(CX + 14, 22); villager(1, CX + 17.8, 22.2, 0); loafPart("FlyLoaf"); tag("Plus1", "+1 BREAD", 6.0, 2.0) end
+local function warmAt(pos, br, rng) local f = dark("Warm", V3(0.5, 0.5, 0.5), CF(pos), C(0, 0, 0)); f.Transparency = 1; local l = Instance.new("PointLight"); l.Color = C(255, 195, 120); l.Brightness = br; l.Range = rng; l.Parent = f end
+S[206] = function() base(); warmAt(V3(CX + 14, 9, 27), 4, 32); warmAt(V3(CX + 14, 6, 19), 2.5, 20); crateAt(CX + 14, 22); villager(1, CX + 17.8, 22.2, 0); loafPart("FlyLoaf"); tag("Plus1", "+1 BREAD", 6.0, 2.0) end
 S[207] = function() base() end
 S[208] = function() base() end
 local function pile(n)
@@ -209,7 +209,7 @@ local function pile(n)
     local r = 9.5 * math.sqrt(rng:NextNumber()); local a = rng:NextNumber(0, 6.283)
     local h = 4.6 * (1 - (r / 9.5) ^ 2) ^ 0.8 + rng:NextNumber(0, 0.6)
     local p = loafPart("L" .. i, CF(CX + 14 + math.cos(a) * r, GY + 0.5 + h, 22 + math.sin(a) * r) * ANG(rng:NextNumber(-0.4, 0.4), rng:NextNumber(0, 6.283), rng:NextNumber(-0.4, 0.4)))
-    p.Color = C(rng:NextInteger(150, 185), rng:NextInteger(92, 118), rng:NextInteger(44, 66)); p.Parent = f
+    p.Color = C(rng:NextInteger(112, 140), rng:NextInteger(74, 92), rng:NextInteger(38, 54)); p.Parent = f
   end
   f.Parent = stage(); return f
 end
@@ -265,7 +265,7 @@ S[227] = function() base(); pile(353); castAt("CaptainMax", "Max", CX + 6, 21, 0
   local bk = WORLD.Dressing.Bakery:GetPivot()
   for i, o in ipairs({-3.5, 0, 3.5}) do local p = dark("Win" .. i, V3(2.0, 2.2, 0.2), CF(bk.Position + bk.RightVector * o + bk.LookVector * 5.2 + V3(0, 1.2, 0), bk.Position + bk.LookVector * 9 + V3(0, 1.2, 0)), C(255, 200, 100), M.Neon) end end
 S[228] = function() base(); villager(1, CX + 1, 56, 180); local f = dark("Lantern", V3(0.6, 0.8, 0.6), CF(0, -300, 0), C(255, 180, 90), M.Neon); local l = Instance.new("PointLight"); l.Color = C(255, 170, 90); l.Range = 14; l.Brightness = 3; l.Parent = f end
-S[229] = function() base(); giantLights(); G.giantAt(88, CX, math.pi); for i = 1, 22 do villager(i, CX + math.random(-8, 8), 56 + i * 1.8, 180) end end
+S[229] = function() base(); giantLights();  for i = 1, 22 do villager(i, CX + math.random(-8, 8), 56 + i * 1.8, 180) end end
 S[230] = function() base(); castAt("CaptainMax", "Max", CX + 19, 32.5, 0, WY) end
 local function doorGlow()
   local g = dark("DoorGlow", V3(3.4, 6.4, 0.2), CF(CX - 22.9, 3.5, -16.55), C(255, 200, 120), M.Neon); g.Transparency = 0.25
