@@ -85,25 +85,30 @@ local function tag(name, text, w, h, col)   -- a gold "+1" (SurfaceGui, both fac
   return p
 end
 local function fxCore() G.flash("Flash"); G.burst("Spark", C(255, 236, 170)); G.burst("Dust", nil, "dust") end
+function G.giantAt(z, x)   -- feet on the ground at (x, z); faces the castle centre. nil z = back home (-75)
+  local g = workspace:FindFirstChild("BoneGiant"); if not g then return end
+  z = z or -75; x = x or CX
+  g:PivotTo(CF(x, GY, z) * ANG(0, z > 0 and 0 or math.pi, 0))
+end
 -- ===== opening (both looks share the staging; the lib differs in light and camera) =====
 local function open1(night)
-  G.wall(); if night then G.torches(stage().StoneWall, 8) end
+  G.giantAt(66); G.wall(); if night then G.torches(stage().StoneWall, 8) end
   fxCore()
 end
 local function open2(night)
-  G.wall(); if night then G.torches(stage().StoneWall, 8) end
+  G.giantAt(nil); G.wall(); if night then G.torches(stage().StoneWall, 8) end
   villager(1, CX + 3, CZ + 70, 180, 0); tag("Plus1", "+1", 2.6, 1.7); fxCore()
 end
 local function open3(night)
-  G.wall(); if night then G.torches(stage().StoneWall, 8) end
+  G.giantAt(nil); G.wall(); if night then G.torches(stage().StoneWall, 8) end
   crowd(46, CX + 1, CZ + 18, 15, 13, 7); fxCore()
 end
 local function open4(night)
-  G.wall(); if night then G.torches(stage().StoneWall, 8) end
+  G.giantAt(nil); G.wall(); if night then G.torches(stage().StoneWall, 8) end
   local fl = G.part("FlyStone", V3(3.1, 1.15, 3.0), CF(0, -300, 0), C(150, 152, 158), M.Slate); tag("Plus1", "+1 STONE", 4.5, 1.6); fxCore()
 end
 local function open5(night)
-  G.wall(); if night then G.torches(stage().StoneWall, 8) end
+  G.giantAt(nil); G.wall(); if night then G.torches(stage().StoneWall, 8) end
   fxCore()
 end
 for i, f in ipairs({open1, open2, open3, open4, open5}) do
