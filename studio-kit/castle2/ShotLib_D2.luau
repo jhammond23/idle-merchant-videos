@@ -259,7 +259,7 @@ mk(221, 38.74, 40.19, function(t, k, S)
   H.bell(0.25 * sin(t * 18) * sm(38.9, 39.2, t))
   giantY(-60 + 8 * sm(39.5, 40.19, t), 100)
   local cam = V3(GX + 6, 4.5, 64):Lerp(V3(GX + 4, 4.8, 68), S.ease(k))
-  return look(cam, V3(GX, 5, 94)), 60, (t > 38.85 and t < 39.5) and 0.05 or 0.01
+  return look(cam, V3(GX, 5, 94)), 60, (t > 38.85 and t < 39.5) and 0.022 or 0.008
 end)
 -- 22  40.82-42.50  bell swings, giant rises (skull)
 mk(222, 40.82, 42.50, function(t, k, S)
