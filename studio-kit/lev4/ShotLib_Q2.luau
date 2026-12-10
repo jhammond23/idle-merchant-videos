@@ -59,14 +59,14 @@ D(20, 29.36, 30.77, {focus = function() return 30 end, focusR = 60, far = 0.04, 
   local st = H.w4(S, t, {kingLook = KS})
   local kg = kingDo(S, t, "shock", {ls = {rad(30), 0, rad(-20)}, rs = {rad(30), 0, rad(20)}}); town(S, t, "gasp", st.seMouth)
   local kh = headOf(kg); local tip = st.tip or (kh + V3(0, 8, 0))
-  return look(kh + V3(-27, 5.5, 2), kh + V3(1, 9, -6)), 66, 0.002
+  return look(kh + V3(-19, 4.2, 2), kh + V3(1, 6.5, -5)), 62, 0.002
 end})
 -- 21  the gold lifts off the crown in a ribbon and goes up the finger; the crown turns grey; then the king's face
 D(21, 30.77, 31.98, {focus = function() return 7 end, focusR = 10, far = 0.2, update = function(t, k, S)
   local st = H.w4(S, t, {kingLook = KS})
   local kg = kingDo(S, t, "shock", {ls = {rad(30), 0, rad(-20)}, rs = {rad(30), 0, rad(20)}}); town(S, t, "gasp", st.seMouth)
   local kh = headOf(kg); local cp = (st.crownCF and st.crownCF.Position) or (kh + V3(0, 3, 0))
-  if k < 0.55 then return look(cp + V3(1.6, 0.8, 5.2), cp + V3(0, 1.4, 0)), 34, 0.001 end
+  if k < 0.55 then return look(cp + V3(2.4, 1.0, 7.4), cp + V3(0, 1.3, 0)), 36, 0.001 end
   return look(kh + V3(2.2, -0.2, 5.5), kh + V3(0, 0.2, 0)), 34, 0.001
 end})
 -- 22  the last stars stream into the mouth; the sky behind them dims
@@ -87,7 +87,7 @@ end})
 -- 25  a thin line of dawn on the east horizon; the black head starts to turn toward it
 D(25, 37.20, 39.00, {update = function(t, k, S)
   local st = H.w4(S, t, {}); town(S, t, "shock", H.DAWN); heroDo(S, t, "shocked", UP, H.DAWN)
-  return look(V3(14000, 2, -5), V3(15200, 40, -150):Lerp(H.DAWN + V3(0, 60, 0), S.ease(k))), 70, 0.003
+  return look(V3(14070, 40, 100), V3(12900, 30, -140):Lerp(H.DAWN + V3(0, 50, 0), S.ease(k))), 70, 0.003
 end})
 -- 26  the head stops; the pupil drops to the bay
 D(26, 39.00, 40.61, {update = function(t, k, S)
@@ -125,7 +125,7 @@ end})
 D(31, 47.61, 48.80, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false}); town(S, t, "neutral", st.seEye)
   heroDo(S, t, "grin1", {neck = {rad(-3), 0, 0}})
-  return look(V3(14008.6, 3.2, -21.5), V3(14010.2, 5.2, -17.5)), 32 - 3 * k, 0.001
+  return look(V3(14009.2, 5.0, -23.5), V3(14010.2, 5.35, -17.5)), 38 - 4 * k, 0.001
 end})
 -- 32  I lift the grey crown off the king's head
 D(32, 48.80, 50.08, {update = function(t, k, S)

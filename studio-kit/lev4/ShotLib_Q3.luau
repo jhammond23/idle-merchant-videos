@@ -85,7 +85,7 @@ end})
 -- 41  my face, calm: "Spit out the stars." The mouth opens
 D(41, 64.76, 66.73, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false}); town(S, t, "smile", st.seEye)
-  local h = heroDo(S, t, "grin1", {rs = {rad(60), 0, rad(8)}}); if h then heroTalk(S, h, t) end
+  local h = heroDo(S, t, false, {rs = {rad(60), 0, rad(8)}}); if h then heroTalk(S, h, t) end
   local d = toEye(st); local p = st.hero.Position
   return look(p + d * 3.4 + V3(0, 2.2, 0), p + V3(0, 1.8, 0)), 32, 0.001
 end})
@@ -125,7 +125,7 @@ end})
 -- 47  "Lucky you." Me with the crown under my arm, a small grin
 D(47, 77.56, 79.11, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
   local st = H.w4(S, t, {tagMe = true}); town(S, t, "smile", st.seEye); kingDo(S, t, "neutral")
-  local h = heroDo(S, t, "grin1", {neck = {rad(-2), 0, 0}}); if h then heroTalk(S, h, t) end
+  local h = heroDo(S, t, false, {neck = {rad(-2), 0, 0}}); if h then heroTalk(S, h, t) end
   return look(V3(14008.4, 3.2, -21.4), V3(14010.2, 5.2, -17.5)), 34, 0.001
 end})
 -- 48  FINAL IMAGE: the Star Eater kneeling on the horizon, chin on its hands, pupil huge; stars back, the bay gold

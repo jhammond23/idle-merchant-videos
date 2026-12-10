@@ -149,21 +149,21 @@ end})
 -- 16  I stand alone, lit gold, the black giant over me; push to my face on "nothing"
 D(16, 23.06, 24.94, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
   local st = H.w4(S, t, {tagMe = false}); town(S, t, "neutral", nil)
-  local h = heroDo(S, t, "grin1", {neck = {rad(-4), 0, 0}}); if h then heroTalk(S, h, t) end
+  local h = heroDo(S, t, false, {neck = {rad(-4), 0, 0}}); if h then heroTalk(S, h, t) end
   local e = S.ease(k)
-  return look(V3(14008.6, 3.6, -22.5):Lerp(V3(14010, 4.0, -20.6), e), V3(14010.2, 4.7, -17.5)), lerp(52, 32, e), 0.001
+  return look(V3(14009.2, 5.0, -24.5):Lerp(V3(14009.8, 5.1, -22.0), e), V3(14010.2, 5.35, -17.5)), lerp(46, 34, e), 0.001
 end})
 -- 17  a market stall's coins lift off, one by one
 D(17, 24.94, 26.22, {focus = function() return 9 end, focusR = 14, far = 0.1, update = function(t, k, S)
   local st = H.w4(S, t, {}); town(S, t, "gasp", st.seEye); heroDo(S, t, "shocked", UP)
   local stl = S.act("Stall4"); local top = stl and stl:GetAttribute("Top") or V3(14043, 6.5, 8)
-  return look(top + V3(4, 2.4, 11), top + V3(0, 1.8 + 3.5 * k, 0)), 46, 0.002
+  return look(top + V3(3, 1.9, 9), top + V3(0, 1.6 + 3.2 * k, 0)), 46, 0.002
 end})
 -- 18  coins float out of a kid's pocket and stream up past his face
 D(18, 26.22, 27.44, {focus = function() return 5 end, focusR = 6, far = 0.2, update = function(t, k, S)
   local st = H.w4(S, t, {}); town(S, t, "gasp", st.seEye); heroDo(S, t, "shocked", UP); hazDo(S, t, "shock", {neck = {rad(26), 0, 0}})
   local hz = st.haz.Position
-  return look(hz + V3(3.0, 1.0, 3.4), hz + V3(0, 1.6 + 6 * k, 0)), 56, 0.002
+  return look(hz + V3(2.4, 1.4, -3.8), hz + V3(0, 1.8 + 5 * k, 0)), 56, 0.002
 end})
 -- 19  ACT 2: rain going backward: the whole town streaks gold into the mouth
 D(19, 27.44, 29.36, {update = function(t, k, S)

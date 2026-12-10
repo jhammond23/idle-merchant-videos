@@ -1319,18 +1319,23 @@ H.T4 = T4
 H.SE_ROOT = V3(14010, -30, -900)                  -- the Star Eater's feet (it faces +Z, toward the town); it kneels 260 studs closer
 H.HAZG = V3(13430, -30, -980)                     -- Lil Haz's star giant (left of the Star Eater from the jetty)
 H.BAYPT = V3(14030, -8, -70)                      -- where the bay glitters (the pupil drops here)
-H.DAWN = V3(16400, 6, -150)                       -- the thin line of dawn on the east horizon
+H.DAWN = V3(11600, 6, -150)                       -- the thin line of dawn on the open (west) horizon, over the sea
 local LEGH, TORH, HEADD, RIMPAD, SE_RIMBACK = 520, 680, 400, V3(14, 14, 14), 40
 
 -- ===== lighting =====
 H.PRE.lev4_gold = {ClockTime = 17.4, Brightness = 3.0, Exposure = 0.1, Ambient = C(190, 160, 110), Outdoor = C(220, 184, 130), AtmD = 0.05, AtmC = C(255, 218, 150), AtmDecay = C(255, 180, 90), Haze = 0.4, Glare = 0.4, Tint = C(255, 240, 214), Sat = 0.3, Con = 0.08, Bloom = 0.6, Diff = 1}
 H.PRE.lev4_dim = {ClockTime = 18.7, Brightness = 1.4, Exposure = 0.5, Ambient = C(132, 112, 100), Outdoor = C(150, 126, 108), AtmD = 0.05, AtmC = C(170, 122, 90), AtmDecay = C(60, 40, 40), Haze = 0.8, Glare = 0.2, Tint = C(255, 232, 210), Sat = 0.2, Con = 0.14, Bloom = 1.0, Diff = 0.9}
-H.PRE.lev4_dark = {ClockTime = 19.6, Brightness = 0.3, Exposure = 0.45, Ambient = C(56, 58, 96), Outdoor = C(66, 70, 112), AtmD = 0.05, AtmC = C(16, 18, 44), AtmDecay = C(6, 6, 18), Haze = 0.5, Glare = 0, Tint = C(214, 222, 255), Sat = 0.1, Con = 0.2, Bloom = 1.1, Diff = 0.6}
-H.PRE.lev4_night = {ClockTime = 21.5, Brightness = 0.5, Exposure = 0.75, Ambient = C(96, 100, 150), Outdoor = C(112, 118, 168), AtmD = 0.05, AtmC = C(34, 38, 86), AtmDecay = C(8, 10, 30), Haze = 0.5, Glare = 0, Tint = C(240, 240, 255), Sat = 0.14, Con = 0.2, Bloom = 1.3, Diff = 0.7}
+H.PRE.lev4_dark = {ClockTime = 19.6, Brightness = 0.3, Exposure = 0.45, Ambient = C(56, 58, 96), Outdoor = C(66, 70, 112), AtmD = 0.05, AtmC = C(16, 18, 44), AtmDecay = C(6, 6, 18), Haze = 0.5, Glare = 0, Tint = C(255, 240, 226), Sat = 0.22, Con = 0.2, Bloom = 0.8, Diff = 0.6}
+H.PRE.lev4_night = {ClockTime = 21.5, Brightness = 0.5, Exposure = 0.75, Ambient = C(96, 100, 150), Outdoor = C(112, 118, 168), AtmD = 0.05, AtmC = C(34, 38, 86), AtmDecay = C(8, 10, 30), Haze = 0.5, Glare = 0, Tint = C(255, 242, 230), Sat = 0.22, Con = 0.2, Bloom = 0.9, Diff = 0.7}
 H.SKY.lev4_gold = {1, 1, C(255, 178, 66), 0}
 H.SKY.lev4_dim = {0.9, 0.9, C(140, 98, 74), 0}
 H.SKY.lev4_dark = {0.18, 0.5, C(36, 38, 70), 0}
 H.SKY.lev4_night = {0.2, 0.5, C(60, 66, 120), 0}
+local light3 = H.light
+function H.light(S, name, b, x)
+  light3(S, name, b, x)
+  if name:sub(1, 4) == "lev4" then local sk = game.Lighting:FindFirstChildOfClass("Sky"); if sk then sk.CelestialBodiesShown = false end end
+end
 function H.lightAt4(S, t)
   if t < T4.swallow then H.light(S, "lev4_gold")
   elseif t < T4.dark then H.light(S, "lev4_gold", "lev4_dim", sm(T4.swallow, T4.dark - 0.4, t))
@@ -1350,7 +1355,7 @@ function H.seState(t, o)
   P.k = kn; P.chin = chin
   P.root = CF(H.SE_ROOT + V3(0, 0, 260 * kn))
   P.lean = rad(0.5 * sin(t * 0.4))
-  local hy = rad(40) * sm(T4.sunT + 0.2, T4.sunT + 1.2, t) * (1 - sm(T4.stare - 0.6, T4.stare + 0.2, t))      -- the head starts to turn toward the dawn (east)
+  local hy = -rad(40) * sm(T4.sunT + 0.2, T4.sunT + 1.2, t) * (1 - sm(T4.stare - 0.6, T4.stare + 0.2, t))      -- the head starts to turn toward the dawn (east)
   P.hy = hy
   P.hp = rad(14) * sm(T4.stare, T4.stare + 0.7, t) + rad(22) * kn + rad(6) * chin
   P.eyeK = 1 + 0.15 * sm(0, 2.5, t) + 0.2 * sm(T4.tagx - 0.1, T4.tagx + 0.1, t) * (1 - sm(T4.tagx + 0.1, T4.tagx + 1.2, t)) - 0.12 * kn
@@ -1674,7 +1679,7 @@ function H.coins4(S, t, st, o)
       ps[#ps + 1] = p; cfs[#cfs + 1] = cf; szs[#szs + 1] = sz
     end
   end
-  for i, p in ipairs(ps) do p.Size = V3(0.4, szs[i], szs[i]) end
+  for i, p in ipairs(ps) do p.Size = V3(0.4, szs[i], szs[i]); local mt = (szs[i] < 3.5) and Enum.Material.SmoothPlastic or Enum.Material.Neon; if p.Material ~= mt then p.Material = mt end end
   workspace:BulkMoveTo(ps, cfs, Enum.BulkMoveMode.FireCFrameChanged)
   -- the table's own six coins vanish with the first ones
 end
@@ -1787,7 +1792,7 @@ function H.crownT(S, t, st, o)
   -- the gold lifts off in sparkles while the fingertip passes (wiped like frosting)
   local sw = (t > T4.wipe and t < T4.frost + 0.4) and 1 or 0
   local e = S.act("CrownGold")
-  if e then e.CFrame = cf * CF(0, 2 * CR, 0); if S._cg ~= sw then S._cg = sw; S.rate("CrownGold", sw * 90) end end
+  if e then e.CFrame = cf * CF(0, 2 * CR, 0); if S._cg ~= sw then S._cg = sw; S.rate("CrownGold", sw * 28) end end
 end
 
 -- ===== my Leviathan: bows, then lifts me up to the Star Eater's eye and follows the eye down =====

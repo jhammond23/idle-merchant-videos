@@ -819,15 +819,13 @@ function G.pools4()
   local gy = G.groundY(gx, gz) or 3
   G.part("Top", V3(9, 0.6, 4.4), CF(gx, gy + 3.2, gz), C(150, 100, 60), M.Wood, nil, st)
   for _, o in ipairs({V3(-4, 0, -1.8), V3(4, 0, -1.8), V3(-4, 0, 1.8), V3(4, 0, 1.8)}) do G.part("Leg", V3(0.6, 3.2, 0.6), CF(gx + o.X, gy + 1.6, gz + o.Z), C(120, 80, 48), M.Wood, nil, st) end
-  G.part("Awning", V3(9.6, 0.4, 5), CF(gx, gy + 7.6, gz) * CFrame.Angles(rad(8), 0, 0), C(236, 120, 90), M.Fabric, nil, st)
-  for _, x in ipairs({-4.4, 4.4}) do G.part("Pole", V3(0.4, 4.4, 0.4), CF(gx + x, gy + 5.4, gz - 2), C(120, 80, 48), M.Wood, nil, st) end
   st:SetAttribute("Top", V3(gx, gy + 3.7, gz)); st.Parent = stage()
   local lc = G.part("LikeCoin4", V3(0.6, 4, 4), CF(0, -5000, 0), C(255, 206, 70), M.Neon, Enum.PartType.Cylinder); lc.CastShadow = false
   local ll = Instance.new("PointLight"); ll.Color = C(255, 214, 120); ll.Range = 10; ll.Brightness = 2; ll.Shadows = false; ll.Parent = lc
   local ef = ell("EyeFish", V3(12, 8, 24), CF(0, -5000, 0), C(255, 150, 40), M.Neon, stage()); ef.CastShadow = false      -- only a reflection in the eye, never a fish in the air
   local dw = G.part("Dawn", V3(5200, 14, 4), CF(14010, -4000, -2700), C(255, 196, 120), M.Neon); dw.Transparency = 0.2; dw.CastShadow = false
   G.emitter("GoldGlint", CF(14030, -5.5, -120), {rate = 0, col = C(255, 236, 160), s0 = 2.6, s1 = 0.2, a0 = 0, l0 = 0.7, l1 = 1.5, v0 = 0, v1 = 2, spread = 180, le = 1, li = 0, tex = SPARK, shape = BOX}).Size = V3(130, 2, 320)
-  G.emitter("CrownGold", CF(0, -4000, 0), {rate = 0, col = C(255, 214, 100), s0 = 1.6, s1 = 0.2, a0 = 0, l0 = 0.7, l1 = 1.4, v0 = 6, v1 = 20, spread = 60, le = 1, li = 0, tex = SPARK, acc = V3(0, 90, -20)})
+  G.emitter("CrownGold", CF(0, -4000, 0), {rate = 0, col = C(255, 214, 100), s0 = 0.7, s1 = 0.1, a0 = 0, l0 = 0.7, l1 = 1.4, v0 = 6, v1 = 20, spread = 60, le = 1, li = 0, tex = SPARK, acc = V3(0, 90, -20)})
   G.emitter("LikeGlint", CF(0, -4000, 0), {rate = 0, col = C(255, 232, 160), s0 = 1.2, s1 = 0.1, a0 = 0, l0 = 0.6, l1 = 1.2, v0 = 1, v1 = 5, spread = 180, le = 1, li = 0, tex = SPARK})
 end
 -- the king's crown (gold; it loses its gold and turns grey) that becomes a bowl with a goldfish in it. The fish is always in water.
