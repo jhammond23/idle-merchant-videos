@@ -255,13 +255,13 @@ end
 D(1, 0.00, 0.87, {need = {"Knight", "KTag", "Hero"}, update = function(t, k, S)
   local w = kn(S); M.idle(w, t, 0.2); kpose(S, w, {}); visor(w, t)
   local hp = H.headPos(w)
-  local tp = hp + V3(0, 21, 0)
+  local tp = hp + V3(0, 25, 0)
   H.tag(S, "KTag", tp, 1, 0)
   heroDo(S, t, "determined", nil, hp, 0.9)
   town(S, t, "gasp", hp)
   local e = eout(k)
-  local cam = V3(X0 + 7, 1.2, -6):Lerp(V3(X0 + 5, 1.6, 0), e)
-  return look(cam, V3(X0, 44, KZ)), lerp(78, 70, e), 0.002
+  local cam = V3(X0 + 11, 22, -28):Lerp(V3(X0 + 9, 25, -21), e)
+  return look(cam, V3(X0, 54, KZ)), lerp(70, 64, e), 0.002
 end})
 
 -- 2  0.87-1.94  "when you turn ten,"  bird's-eye whip down from over the fountain: the line of kids at the door

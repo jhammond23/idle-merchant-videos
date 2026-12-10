@@ -107,7 +107,7 @@ local function door(state)
     local a = rad(-90 + (k + 0.5) * (360 / 28))
     local x, y = X0 + math.cos(a) * 19.5, gy + 23 + math.sin(a) * 26.5
     if y > gy + 2 then
-      local r = G.part("Rune" .. k, V3(1.3, 2.4, 0.5), CF(x, y, DZ - 5.8) * CFrame.Angles(0, 0, a), C(255, 196, 80), M.Neon, nil, runes)
+      local r = G.part("Rune" .. k, V3(2.0, 4.3, 0.5), CF(x, y, DZ - 5.8) * CFrame.Angles(0, 0, a), C(255, 196, 80), M.Neon, nil, runes)
       r:SetAttribute("K", k); r.Transparency = 0.15
     end
   end
@@ -313,7 +313,7 @@ local function square(o)
   if o.hero ~= false then hero(o.heroX, o.heroZ, o.heroYaw) end
   if o.wagon then wagon() end
 end
-S[1] = function() square({kids = false, prince = false, heroX = X0, heroZ = H.HERO.Z, heroYaw = 180}); knight("Knight", X0, H.KZ, 0, {tag = true}) end
+S[1] = function() square({kids = false, prince = false, heroX = X0 + 4, heroZ = 4, heroYaw = 180}); knight("Knight", X0, H.KZ, 0, {tag = true}) end
 S[2] = function() square({hero = false}) end
 S[3] = function() square({hero = false}); squire("Squire1", X0 + 1, H.DZ - 2, 0) end
 S[4] = function() square({hero = false}); squire("Squire1", X0 + 1, H.DZ - 2, 0) end
