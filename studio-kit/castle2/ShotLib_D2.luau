@@ -213,7 +213,7 @@ end)
 mk(219, 34.89, 36.40, function(t, k, S)
   mobStep(S, t, "stand", 34)
   local out, tan = outV(PEB_A), tanV(PEB_A); local pos0 = polar(PEB_A, 42.3)
-  local cam = pos0 + tan * 24 + out * 2 + V3(0, 20.0, 0)
+  local cam = pos0 - tan * 15 + out * 2 + V3(0, 18.0, 0)
   local fire = 35.25; local recoil = (t > fire and t < fire + 0.25) and 1 or 0
   local top = pebbleOnWall(S, t, {faceTo = pos0 + out * 100, shake = recoil})
   local c = S.act("Cannon"); local muzzle = top + out * 2.4
