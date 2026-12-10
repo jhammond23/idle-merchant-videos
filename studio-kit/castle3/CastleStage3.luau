@@ -341,10 +341,10 @@ function G.survivorWall()
   local rows = math.ceil((#names + 1) / cols); local W = cols * cell.X + 1.6; local Hh = rows * cell.Y + 4.2
   local a = K.WALL_A; local ctr = K.polar(a, K.WALL_R); local inward = (V3(CX, 0, CZ) - ctr) * V3(1, 0, 1); inward = inward.Unit
   local base = CF(V3(ctr.X, GY + Hh / 2, ctr.Z), V3(ctr.X, GY + Hh / 2, ctr.Z) + inward)   -- front (-Z local) faces the courtyard
-  local slab = solid("Slab", V3(W + 1.4, Hh + 1.0, 2.4), base * CF(0, 0, 0.2), C(104, 94, 86), M.Slate, f)
-  local face = solid("Face", V3(W, Hh, 0.5), base * CF(0, 0, -1.2), C(122, 110, 98), M.Slate, f)
-  local cap = solid("Cap", V3(W + 2.4, 1.2, 3.2), base * CF(0, Hh / 2 + 0.9, 0.2), C(90, 82, 76), M.Slate, f)
-  local sg = Instance.new("SurfaceGui"); sg.Name = "Names"; sg.Face = Enum.NormalId.Front; sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; sg.PixelsPerStud = 60; sg.LightInfluence = 0.55; sg.Brightness = 1.0; sg.Parent = face
+  local slab = solid("Slab", V3(W + 1.4, Hh + 1.0, 2.4), base * CF(0, 0, 0.2), C(70, 66, 66), M.Slate, f)
+  local face = solid("Face", V3(W, Hh, 0.5), base * CF(0, 0, -1.2), C(138, 132, 128), M.Slate, f)
+  local cap = solid("Cap", V3(W + 2.4, 1.2, 3.2), base * CF(0, Hh / 2 + 0.9, 0.2), C(60, 56, 56), M.Slate, f)
+  local sg = Instance.new("SurfaceGui"); sg.Name = "Names"; sg.Face = Enum.NormalId.Front; sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; sg.PixelsPerStud = 60; sg.LightInfluence = 0.8; sg.Brightness = 0.9; sg.Parent = face
   local PX = 60
   local function engr(parent, text, x, y, w, h, size, key)
     for i = 1, 2 do
@@ -364,7 +364,7 @@ function G.survivorWall()
   -- the empty slot: a pale carved outline waiting for the chisel
   local c, r = #names % cols, math.floor(#names / cols)
   local sx = (-W / 2 + 0.8 + c * cell.X + cell.X / 2); local sy = (Hh / 2 - 3.4 - r * cell.Y - cell.Y / 2)
-  f:SetAttribute("SlotX", sx); f:SetAttribute("SlotY", sy); f:SetAttribute("Cols", cols); f:SetAttribute("Rows", rows)
+  f:SetAttribute("SlotX", -sx); f:SetAttribute("SlotY", sy); f:SetAttribute("Cols", cols); f:SetAttribute("Rows", rows)
   f:SetAttribute("Cell", cell.X); f:SetAttribute("W", W); f:SetAttribute("H", Hh)
   f:SetAttribute("Inward", inward); f:SetAttribute("Base", base)
   f.Parent = workspace.Stage

@@ -339,7 +339,7 @@ mk(334, 86.50, 90.50, DAWN, function(lt, dur, k, S)
   local you = K.SURVIVOR_YOU; local p = sm(0.38, 0.95, u); local n = math.floor(#you * p + 0.001)
   local sg = w.Face:FindFirstChild("Names")
   for i = 1, 2 do local lb = sg and sg:FindFirstChild("You" .. i); if lb then lb.Text = string.sub(you, 1, n) end end
-  local ox = sx - cell * 0.42 + cell * 0.84 * p
+  local ox = sx + cell * 0.42 - cell * 0.84 * p
   local tap = math.abs(sin(lt * 13)); local pk = (tap > 0.9)
   local ch, hh, hd = w:FindFirstChild("Chisel"), w:FindFirstChild("HammerHead"), w:FindFirstChild("HammerHandle")
   if u > 0.3 and u < 1.0 and ch then
@@ -352,11 +352,11 @@ mk(334, 86.50, 90.50, DAWN, function(lt, dur, k, S)
   else hide(ch); hide(hh); hide(hd) end
   -- camera: parallel truck down the rows, then a slow push-in onto the slot
   local t1 = sm(0.0, 0.62, u); local t2 = sm(0.55, 1.0, u)
-  local cx = lerp(lerp(-W * 0.3, sx - 1.2, 0.35 * t1), sx - 0.6, t2)
+  local cx = lerp(lerp(-W * 0.28, sx + 1.0, 0.45 * t1), sx + 0.5, t2)
   local cy = lerp(Hh / 2 - 5.5, sy + 0.6, t1)
-  local d = lerp(19, 11.5, t2)
+  local d = lerp(25, 15, t2)
   local cam = (base * CF(cx, cy, -d)).Position
-  local aim = (base * CF(cx + 1.5 * (1 - t2) + 0.4, cy - 0.3, 0)).Position
+  local aim = (base * CF(cx - 1.5 * (1 - t2) - 0.3, cy - 0.3, 0)).Position
   return look(cam, aim), lerp(40, 34, t2), 0.003
 end)
 return L
