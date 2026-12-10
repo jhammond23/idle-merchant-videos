@@ -78,8 +78,8 @@ mk(414, "kd_throne", function(lt, dur, S)
   local O = P.throne
   throneKing(S, lt, "smug")
   local u = clamp(lt / dur, -0.2, 1.2)
-  local pos = O + V3(5.4 - 1.8 * u, 2.6 + 0.2 * u, -4.2 - 3.0 * u)
-  return K.cam(pos, O + V3(-1.2 + 0.5 * u, 6.6, -18.5)), 66, 0.002
+  local pos = O + V3(5.6 - 1.6 * u, 2.4 + 0.2 * u, -2.2 - 1.6 * u)
+  return K.cam(pos, O + V3(-3.4 + 0.8 * u, 6.2, -14.5)), 70, 0.002
 end, {far = 0.1, focus = 15, focusR = 20})
 
 -- ===== 415  Firewood.  (smash cut: the king holds up one log like a trophy, sparkle ding) =====

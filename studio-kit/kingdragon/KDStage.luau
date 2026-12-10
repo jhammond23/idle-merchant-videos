@@ -39,12 +39,12 @@ end
 G.part, G.ball, G.cyl, G.model, G.light, G.emitter = part, ball, cyl, model, light, emitter
 
 -- ===== cast =====
-local function cast(name, as, pos, face, par)   -- pos = ground point; face = world point to look at (flat)
+local function cast(name, as, pos, face, par, rootY)   -- pos = ground point; face = world point to look at (flat); rootY = absolute y of the root (seated cast)
   local src = SS.Cast:FindFirstChild(name); local m = src:Clone(); m.Name = as or name
   local hum = m:FindFirstChildOfClass("Humanoid"); local hrp = m.HumanoidRootPart; hrp.Anchored = true
   local hip = hum.HipHeight + hrp.Size.Y / 2; m:SetAttribute("Hip", hip)
   local d = V3(face.X - pos.X, 0, face.Z - pos.Z); if d.Magnitude < 0.01 then d = V3(0, 0, -1) end
-  local p0 = pos + V3(0, hip, 0)
+  local p0 = pos + V3(0, hip, 0); if rootY then p0 = V3(pos.X, rootY, pos.Z) end
   m:PivotTo(CFrame.lookAt(p0, p0 + d)); m.Parent = par or stage(); return m
 end
 G.cast = cast
@@ -249,10 +249,10 @@ end
 function G.throneAct(held)
   local k = G.throne(P.throne); local m = k.Model
   -- king on the throne, merchant on the dais with a mountain of firewood
-  local king = cast("King", "King", P.throne + V3(0, 3.55, -18.5), P.throne + V3(0, 0, 40), stage())
-  local mer = cast("Merchant", "Merchant", P.throne + V3(-7.4, 0.2, -9.6), P.throne + V3(0, 0, -16), stage())
+  local king = cast("King", "King", P.throne + V3(0, 3.9, -18.5), P.throne + V3(0, 0, 40), stage(), P.throne.Y + 5.0)
+  local mer = cast("Merchant", "Merchant", P.throne + V3(-4.8, 0.1, -10.5), P.throne + V3(0, 0, -16), stage())
   local pile = model("Firewood")
-  G.woodPile(pile, P.throne + V3(-11.6, 0.1, -3.4), 8, 7, 3, 3.6, 0.78)
+  G.woodPile(pile, P.throne + V3(-10.2, 0.1, -9.0), 8, 7, 3, 3.6, 0.78)
   if held then
     local base = CF(0, -2.0, 0) * ANG(0, 0, rad(90))
     local l = part(king, "HeldLog", V3(4.2, 1.24, 1.24), CF(), C(138, 90, 52), M.Wood, Enum.PartType.Cylinder); weld(king, "RightHand", l, base)
@@ -307,7 +307,7 @@ function G.frozen()
   local ceil = part(fx, "SnowEmit", V3(34, 0.5, 50), CF(O + V3(0, 21, 0)), C(255, 255, 255)); ceil.Transparency = 1
   emitter(ceil, "Snowfall", {rate = 140, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 255, 255), s0 = 0.42, s1 = 0.3, a0 = 0, a1 = 0.1, l0 = 6, l1 = 8, v0 = 1.2, v1 = 2.4, spread = 25, dir = Enum.NormalId.Bottom, acc = V3(0.3, -1.2, 0), le = 0.7, li = 0.2})
   -- the king, wrapped in the red canopy curtain, breath steaming
-  local king = cast("King", "King", O + V3(0, 3.55, -18.5), O + V3(0, 0, 40), stage())
+  local king = cast("King", "King", O + V3(0, 3.9, -18.5), O + V3(0, 0, 40), stage(), O.Y + 5.0)
   return k, king
 end
 
