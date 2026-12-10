@@ -252,7 +252,7 @@ function G.throneAct(held)
   local king = cast("King", "King", P.throne + V3(0, 3.9, -18.5), P.throne + V3(0, 0, 40), stage(), P.throne.Y + 5.0)
   local mer = cast("Merchant", "Merchant", P.throne + V3(-5.0, 0.1, -9.0), P.throne + V3(0, 0, -15), stage())
   local pile = model("Firewood")
-  G.woodPile(pile, P.throne + V3(-10.8, 0.1, -9.5), 7, 6, 2, 3.2, 0.62)
+  G.woodPile(pile, P.throne + V3(-11.6, 0.1, -10.5), 9, 8, 2, 3.2, 0.62)
   if held then
     local base = CF(0, -2.0, 0) * ANG(0, 0, rad(90))
     local l = part(king, "HeldLog", V3(4.2, 1.24, 1.24), CF(), C(138, 90, 52), M.Wood, Enum.PartType.Cylinder); weld(king, "RightHand", l, base)
