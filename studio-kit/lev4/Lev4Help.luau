@@ -1404,7 +1404,7 @@ function H.sePose(S, P, st)
   if bd then
     put("Body", Mcf)
     local gl = N.Glow; if gl then gl.Transparency = (P.glowT or 0.42) + 0.08 * sin(t * 2.0); put("Glow", Mcf) end
-    put("RimM", Mcf * CF(0, 0, -SE_RIMBACK * 0.6))
+    put("RimM", Mcf * CF(0, 0, SE_RIMBACK * 0.8))
   end
   -- the one star-eye: iris ring (cold white-cyan), white core, soft halo, a small pupil that looks at things
   local eK = P.eyeK or 1
