@@ -257,7 +257,9 @@ local PEB_P = function() return K.pebblePost() end
 S[301] = function() scene({}) end
 S[302] = function() scene({}) end
 -- 3 follow / 4 share / 5 save
-S[303] = function() scene({}); villager(1, CX + 1, CZ + 66, 180, 0); local t = dark("Plus1", V3(4.4, 2.8, 0.05), CF(0, -300, 0), C(0, 0, 0)); t.Transparency = 1 end
+S[303] = function() scene({})
+  for i = 1, 10 do villager(i, CX, CZ + 10, 0, 0)
+    if i % 2 == 0 then local st = dark("Carry" .. i, V3(2.2, 1.6, 2.2), CF(0, -300, 0), C(150, 152, 158), M.Slate); st.CanCollide = false else loafPart("Carry" .. i) end end end
 S[304] = function() scene({}); local fl = G.part("FlyStone", V3(3.1, 1.15, 3.0), CF(0, -300, 0), C(150, 152, 158), M.Slate); fl.CanCollide = false end
 S[305] = function() scene({}); loafPart("FlyLoaf"); villager(1, CX + 13, CZ + 26.2, 0)
   local x, z = CX + 9, CZ + 26; local w = C(190, 138, 82)
@@ -331,4 +333,49 @@ S[331] = function() scene({}); villager(1, CX, CZ + 66, 180, 0); local t = dark(
 S[332] = function() scene({}); plate("YourName", "YOUR NAME HERE", 9, 2.4, C(70, 48, 16), C(214, 168, 62))
   for i = 1, 40 do local g = math.random(130, 160); dark("NS" .. i, V3(3.0, 1.2, 2.4), CF(CX - 14 + (i % 14) * 3.1, GY + 0.6 + math.floor((i - 1) / 14) * 1.2, CZ + 22 + ((i * 7) % 5) * 0.5) * ANG(0, i * 0.3, 0), C(g, g + 2, g + 8), M.Slate) end end
 S[333] = function() scene({}); local pr = dark("EyeRef", V3(1, 1, 1), CF(0, -300, 0), C(255, 255, 255), M.Neon); pr.Transparency = 1 end
+-- 34 THE SURVIVOR WALL: a carved stone monument inside the castle; names are K.SURVIVORS; the last slot is chiselled in the shot
+function G.survivorWall()
+  local old = workspace.Stage:FindFirstChild("SurvivorWall"); if old then old:Destroy() end
+  local f = Instance.new("Model"); f.Name = "SurvivorWall"
+  local names = K.SURVIVORS; local cols = K.WALL_COLS; local cell = K.WALL_CELL
+  local rows = math.ceil((#names + 1) / cols); local W = cols * cell.X + 1.6; local Hh = rows * cell.Y + 4.2
+  local a = K.WALL_A; local ctr = K.polar(a, K.WALL_R); local inward = (V3(CX, 0, CZ) - ctr) * V3(1, 0, 1); inward = inward.Unit
+  local base = CF(V3(ctr.X, GY + Hh / 2, ctr.Z), V3(ctr.X, GY + Hh / 2, ctr.Z) + inward)   -- front (-Z local) faces the courtyard
+  local slab = solid("Slab", V3(W + 1.4, Hh + 1.0, 2.4), base * CF(0, 0, 0.2), C(104, 94, 86), M.Slate, f)
+  local face = solid("Face", V3(W, Hh, 0.5), base * CF(0, 0, -1.2), C(122, 110, 98), M.Slate, f)
+  local cap = solid("Cap", V3(W + 2.4, 1.2, 3.2), base * CF(0, Hh / 2 + 0.9, 0.2), C(90, 82, 76), M.Slate, f)
+  local sg = Instance.new("SurfaceGui"); sg.Name = "Names"; sg.Face = Enum.NormalId.Front; sg.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; sg.PixelsPerStud = 60; sg.LightInfluence = 0.55; sg.Brightness = 1.0; sg.Parent = face
+  local PX = 60
+  local function engr(parent, text, x, y, w, h, size, key)
+    for i = 1, 2 do
+      local l = Instance.new("TextLabel"); l.BackgroundTransparency = 1; l.Text = text; l.Font = Enum.Font.Antique; l.TextSize = size; l.TextScaled = false
+      l.Size = UDim2.fromOffset(w, h); l.Position = UDim2.fromOffset(x + (i == 1 and 2 or 0), y + (i == 1 and 2 or 0))
+      l.TextColor3 = i == 1 and Color3.fromRGB(238, 214, 176) or Color3.fromRGB(38, 28, 22); l.TextTransparency = i == 1 and 0.35 or 0.05
+      l.Name = key and (key .. i) or "T"; l.Parent = parent
+    end
+  end
+  engr(sg, "THE SURVIVORS", 0, 0.4 * PX, W * PX, 2.2 * PX, 96, "Title")
+  for i = 1, #names + 1 do
+    local c, r = (i - 1) % cols, math.floor((i - 1) / cols)
+    local x = 0.8 * PX + c * cell.X * PX; local y = (3.4 + r * cell.Y) * PX
+    local you = i == #names + 1
+    engr(sg, you and "" or names[i], x, y, cell.X * PX, cell.Y * PX, 60, you and "You" or nil)
+  end
+  -- the empty slot: a pale carved outline waiting for the chisel
+  local c, r = #names % cols, math.floor(#names / cols)
+  local sx = (-W / 2 + 0.8 + c * cell.X + cell.X / 2); local sy = (Hh / 2 - 3.4 - r * cell.Y - cell.Y / 2)
+  f:SetAttribute("SlotX", sx); f:SetAttribute("SlotY", sy); f:SetAttribute("Cols", cols); f:SetAttribute("Rows", rows)
+  f:SetAttribute("Cell", cell.X); f:SetAttribute("W", W); f:SetAttribute("H", Hh)
+  f:SetAttribute("Inward", inward); f:SetAttribute("Base", base)
+  f.Parent = workspace.Stage
+  -- two torches either side (warm flicker animated by the lib)
+  for i, sx2 in ipairs({-W / 2 - 1.2, W / 2 + 1.2}) do
+    local tp = base * CF(sx2, -Hh / 2 + 7.5, -1.6)
+    local pole = dark("TorchPole" .. i, V3(0.35, 3.0, 0.35), tp, C(70, 46, 26), M.Wood, f)
+    local fl = dark("TorchFlame" .. i, V3(0.9, 1.5, 0.9), tp * CF(0, 1.9, 0), C(255, 170, 70), M.Neon, f)
+    local l = Instance.new("PointLight"); l.Name = "Flame"; l.Color = C(255, 170, 90); l.Brightness = 2.4; l.Range = 34; l.Shadows = false; l.Parent = fl
+  end
+  for _, nm in ipairs({"Chisel", "HammerHead", "HammerHandle"}) do local q = dark(nm, V3(0.3, 0.3, 0.3), CF(0, -300, 0), C(150, 150, 158), M.Metal, f); if nm == "HammerHandle" then q.Color = C(110, 74, 40); q.Material = M.Wood end end
+end
+S[334] = function() scene({}); G.survivorWall() end
 return G

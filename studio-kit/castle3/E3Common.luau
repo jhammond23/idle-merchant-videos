@@ -23,6 +23,13 @@ function C.topY() return GY + ((15 - GY) / 11) * math.ceil(C.walln() / 76) end
 local function sm(a, b, x) local u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u) end
 local function lerp(a, b, u) return a + (b - a) * u end
 C.sm, C.lerp = sm, lerp
+
+-- ===== THE SURVIVOR WALL (shot 334): swap this list tonight (any length; the wall grows). The last slot is always the one being chiselled. =====
+C.SURVIVORS = {"AVA", "LEO", "MAYA", "NOAH", "ZOE", "ETHAN", "LILY", "JAX", "MIA", "OWEN", "NORA", "KAI", "ELLA", "FINN", "RUBY",
+  "LUCA", "ISLA", "THEO", "AMARA", "COLE", "NINA", "MILO", "JADE", "ARLO", "SAGE", "REMI", "TESS", "DEX", "WREN", "ORION",
+  "PIPER", "BEN", "CLEO", "ROWAN", "ZARA", "ASH", "LENA", "FELIX", "IVY"}
+C.SURVIVOR_YOU = "YOUR NAME"   -- the slot being chiselled when the shot ends
+C.WALL_A, C.WALL_R, C.WALL_COLS, C.WALL_CELL = 150, 34, 3, V3(5.4, 1.9, 0)   -- angle/radius of the monument, columns, cell size (studs)
 -- ===== Bone Giant =====
 function C.giant() return workspace:FindFirstChild("BoneGiant") end
 local function bones(g)
@@ -116,17 +123,64 @@ function C.skullProxy(parent, cf, size)   -- ivory skull of ~13 studs, cyan eyes
   pt("Nose", V3(1.6, 2.4, 1.2), V3(0, -2.2, -6.9), Color3.fromRGB(20, 22, 30))
   m.PrimaryPart = m.Cranium; m.Parent = parent; return m
 end
+
+-- ===== the REAL skull: the giant's own mesh cut down to the head (EditableMesh, in-experience), so the flying skull matches the giant exactly =====
+function C.skullMesh(parent, g)
+  local mp = g:FindFirstChild("Mesh_0"); if not mp then return nil end
+  local b = bones(g)
+  C.pose(g, {})   -- rest pose: the bind relation between the mesh and the Head bone
+  local hl = mp.CFrame:Inverse() * b.Head.WorldCFrame
+  local tpl = C._skullTpl
+  if not tpl then
+    local ok, res = pcall(function()
+      local AS = game:GetService("AssetService")
+      local em = AS:CreateEditableMeshAsync(Content.fromUri(mp.MeshId), {FixedSize = false})
+      local function inbox(v) local q = em:GetPosition(v); return q.Y > 0.04 and math.abs(q.X) < 0.30 and q.Z > -0.56 and q.Z < 0.08 end
+      local sx, sy, sz, n = 0, 0, 0, 0; local sc = mp.Size.Y / 1.9
+      for _, f in ipairs(em:GetFaces()) do
+        local vs = em:GetFaceVertices(f); local keep = true
+        for _, v in ipairs(vs) do if not inbox(v) then keep = false; break end end
+        if keep then for _, v in ipairs(vs) do local q = em:GetPosition(v); sx = sx + q.X; sy = sy + q.Y; sz = sz + q.Z; n = n + 1 end else em:RemoveFace(f) end
+      end
+      local part = AS:CreateMeshPartAsync(Content.fromObject(em))
+      part.Anchored = true; part.CanCollide = false; part.CanQuery = false; part.CanTouch = false; part.Size = mp.Size
+      local sa = mp:FindFirstChildOfClass("SurfaceAppearance"); if sa then sa:Clone().Parent = part end
+      part.PivotOffset = CF(sx / n * sc, sy / n * sc, sz / n * sc)
+      return part
+    end)
+    if not ok then warn("skullMesh failed: " .. tostring(res)); return nil end
+    tpl = res; C._skullTpl = tpl
+  end
+  local m = Instance.new("Model"); m.Name = "SkullProxy"
+  local part = tpl:Clone(); part.Name = "SkullMesh"; part.Parent = m; m.PrimaryPart = part
+  local sk = {Model = m, Part = part, hl = hl, eyes = {}}
+  function sk.homeCF() return b.Head.WorldCFrame * hl:Inverse() * part.PivotOffset end   -- where the pivot sits while the skull is still on the neck (call after posing)
+  function sk.addEyes()   -- clone the glowing eyes (call while the head is attached)
+    for _, n in ipairs({"EyeL", "EyeR"}) do local e = g:FindFirstChild(n)
+      if e then local c = e:Clone(); for _, d in ipairs(c:GetDescendants()) do if d:IsA("Constraint") or d:IsA("Attachment") then d:Destroy() end end
+        c.Anchored = true; c.CanCollide = false; c.Transparency = 0; c.Parent = m
+        local l = c:FindFirstChildOfClass("PointLight"); if l then l.Enabled = true end
+        table.insert(sk.eyes, {part = c, rel = sk.homeCF():Inverse() * e.CFrame}) end end
+  end
+  function sk.set(cf)
+    part:PivotTo(cf)
+    for _, e in ipairs(sk.eyes) do e.part.CFrame = cf * e.rel end
+  end
+  function sk.hide() sk.set(CF(0, -400, 0)) end
+  m.Parent = parent
+  return sk
+end
 function C.chunks(parent, g, n)   -- the bone "blocks": ivory cubes and rods sampled along the body; each stores its start and launch
   local f = Instance.new("Model"); f.Name = "BoneChunks"; local rng = Random.new(3)
   local names = {"Hips", "Spine", "Spine1", "Spine2", "RightArm", "LeftArm", "RightForeArm", "LeftForeArm", "RightUpLeg", "LeftUpLeg", "RightLeg", "LeftLeg", "RightHand", "LeftHand", "RightFoot", "LeftFoot"}
-  local b = bones(g); local ivory = Color3.fromRGB(255, 236, 205)
+  local b = bones(g); local ivory = Color3.fromRGB(236, 190, 120)
   for i = 1, n do
     local nm = names[(i - 1) % #names + 1]; local o = bonePos(b[nm])
     local rod = i % 3 == 0
-    local s = rng:NextNumber(2.2, 5.0)
+    local s = rng:NextNumber(3.0, 6.5)
     local p = Instance.new("Part"); p.Name = "Chunk" .. i; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false
     p.Size = rod and V3(s * 0.45, s * 0.45, s * 2.6) or V3(s, s, s) * rng:NextNumber(0.8, 1.2)
-    p.Color = ivory:Lerp(Color3.fromRGB(215, 195, 160), rng:NextNumber()); p.Material = M.SmoothPlastic
+    p.Color = ivory:Lerp(Color3.fromRGB(150, 100, 62), rng:NextNumber()); p.Material = M.Slate
     p:SetAttribute("O", o + V3(rng:NextNumber(-3, 3), rng:NextNumber(-2, 2), rng:NextNumber(-3, 3)))
     p:SetAttribute("V", V3(rng:NextNumber(-9, 9), rng:NextNumber(10, 34), rng:NextNumber(-9, 9)))
     p:SetAttribute("W", V3(rng:NextNumber(-6, 6), rng:NextNumber(-6, 6), rng:NextNumber(-6, 6)))

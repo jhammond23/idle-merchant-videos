@@ -104,10 +104,9 @@ mk(322, 50.00, 51.00, DAWN, function(lt, dur, k, S)
   if not fire then rig.aim(math.deg(math.atan2(eye.Y - (P.Y + 3.2), (V3(eye.X, 0, eye.Z) - V3(P.X, 0, P.Z)).Magnitude)), 0)
     if floor(lt * 30) ~= S._f then S._f = floor(lt * 30); local b = rig.Model:FindFirstChild("Recoil barrel"); if b then local cf, sz = b:GetBoundingBox(); H.burst(S, "Spark", (cf * CF(0, sz.Y * 0.5, sz.Z * 0.5)).Position, 2) end end
   else fz:seek(math.min(0.084, (lt - dur * 0.5) * 0.17)) end
-  local b = rig.Model:FindFirstChild("Recoil barrel"); local cf, sz = b:GetBoundingBox()
-  local back, front = (cf * CF(0, sz.Y * 0.9, sz.Z * 0.5)).Position, (cf * CF(0, sz.Y * 0.4, -sz.Z * 0.7)).Position
-  local cam = back:Lerp(front, sm(0.0, 0.55, lt / dur)) + cf.RightVector * 0.9
-  return look(cam, cam + (front - back).Unit * 5 + V3(0, 0.3, 0)), 38, 0.004
+  local M0 = (eye + (P + V3(0, 2.5, 0))) / 2
+  local cam = K.rt(49, 34 - 4 * S.ease(k), M0.Y - 1)
+  return look(cam, M0 + V3(0, 0.3, 0)), 42, 0.004
 end)
 -- 23 THE SKULL FLEW OFF... LIKE A DROPPED BOX OF BLOCKS: ONE shot, ~4.5 s. Camera on the wall top beside Pebble; the skull pops, tracks up and away; bones fall outside the wall
 mk(323, 51.00, 55.50, DAWN, function(lt, dur, k, S)
@@ -119,36 +118,49 @@ mk(323, 51.00, 55.50, DAWN, function(lt, dur, k, S)
   -- one-time caches (all measured on the clean kneel pose, BEFORE the collapse pose is applied)
   local st = cache(S, "st", function()
     kneelPlace(0, K.KNEEL)
-    local eye = K.eyeMid(g); local lcf = CFrame.lookAt(eye + V3(0, 1.0, 0), eye + V3(0, 1.0, 0) - OUT)
-    local sk = K.skullProxy(S.stage, lcf, 1.0); local ch = K.chunks(S.stage, g, 56)
-    return {eye = eye, lcf = lcf, skull = sk, chunks = ch}
+    local eye = K.eyeMid(g)
+    local sk = K.skullMesh(S.stage, g)
+    local lcf
+    if sk then kneelPlace(0, K.KNEEL); lcf = sk.homeCF(); sk.addEyes()
+    else local l0 = CFrame.lookAt(eye + V3(0, 1.0, 0), eye + V3(0, 1.0, 0) - OUT); local pr = K.skullProxy(S.stage, l0, 1.0); lcf = l0
+      sk = {set = function(cf) pr:PivotTo(cf) end, hide = function() pr:PivotTo(CF(0, -400, 0)) end} end
+    local ch = K.chunks(S.stage, g, 64)
+    local fl = Instance.new("Part"); fl.Name = "OssuaryFlash"; fl.Shape = Enum.PartType.Ball; fl.Anchored = true; fl.CanCollide = false; fl.CanQuery = false; fl.CastShadow = false
+    fl.Material = Enum.Material.Neon; fl.Color = Color3.fromRGB(255, 236, 170); fl.Size = V3(1, 1, 1); fl.Position = V3(0, -400, 0); fl.Parent = S.stage
+    return {eye = eye, lcf = lcf, skull = sk, chunks = ch, flash = fl}
   end)
   local shot = cache(S, "shot", function() return rig.fire(st.eye) end)
   shot:seek(clamp(shot.impactTime - HIT + lt, 0, shot.duration))
   -- the kneel pose, then the collapse
-  local col = sm(0.0, 1.0, u / 1.0); local sink = sm(0.0, 0.3, u / 1.0)
+  local col = sm(0.0, 1.0, u / 1.0); local sink = sm(0.0, 0.15, u / 1.0)
   kneelPlace(u > 0 and 5 * col or 0, u > 0 and K.mix(K.KNEEL, K.COLLAPSE, col) or K.KNEEL)
   K.hideHead(g, u > 0 and sink or 0)
-  -- proxy skull launched
-  if u <= 0 then st.skull:PivotTo(st.lcf) else
+  -- the real skull (cut from the giant's own mesh) is launched
+  if u <= 0 then st.skull.hide() else
     local vel = OUT * 15 + TAN * 5 + V3(0, 34, 0)
     local pos = st.lcf.Position + vel * u + V3(0, -0.5 * 38 * u * u, 0)
-    local gy = GY + 6.5
+    local gy = GY + 7.5
     if pos.Y < gy then pos = V3(pos.X, gy + math.abs(sin(u * 6)) * 0.6 * math.max(0, 1 - (u - 1.6) * 0.6), pos.Z) end
     local spin = math.min(u, 2.2)
-    st.skull:PivotTo(CF(pos) * st.lcf.Rotation * ANG(spin * 7, spin * 3, spin * 2))
+    st.skull.set(CF(pos) * st.lcf.Rotation * ANG(spin * 4, spin * 2.5, spin * 1.5))
   end
+  -- impact flash hides the swap
+  local fe = clamp(u / 0.45, 0, 1)
+  if u > 0 and u < 0.45 then st.flash.Size = V3(1, 1, 1) * lerp(10, 60, fe); st.flash.Position = st.eye + OUT * 2; st.flash.Transparency = 0.15 + 0.85 * fe * fe else st.flash.Position = V3(0, -400, 0) end
   local mp = g:FindFirstChild("Mesh_0")
-  if u > 0.25 then K.chunkStep(st.chunks, u - 0.25, OUT, GY) else for _, c in ipairs(st.chunks:GetChildren()) do hide(c) end end
-  if mp then mp.Transparency = sm(0.25, 0.9, u) end
-  if u > 0 and once(S, "flash") then H.burst(S, "Spark", st.eye, 40); H.burst(S, "Dust", st.eye, 30) end
-  if u > 0.25 and once(S, "pile") then H.burst(S, "Dust", K.polar(A, 54) + V3(0, 4, 0), 60) end
-  if u > 0.9 and once(S, "pile2") then H.burst(S, "Dust", K.polar(A + 8, 56) + V3(0, 3, 0), 60) end
-  -- camera: wall top beside Pebble, looking at the skull, then up and away with it
-  local cam = P - OUT * 15 + TAN * 3 + V3(0, 7.0, 0)
-  local skullPos = st.skull:GetPivot().Position
-  local aim = (u <= 0) and st.eye or skullPos:Lerp(st.eye + V3(0, -10, 0) + OUT * 6, sm(1.6, 3.2, u))
-  local fov = lerp(60, 66, sm(0.0, 2.5, u))
+  if u > 0.2 then K.chunkStep(st.chunks, u - 0.2, OUT, GY) else for _, c in ipairs(st.chunks:GetChildren()) do hide(c) end end
+  if mp then mp.Transparency = sm(0.2, 0.7, u) end
+  if u > 0 and once(S, "flash") then H.burst(S, "Spark", st.eye, 60); H.burst(S, "Dust", st.eye, 60) end
+  if u > 0.2 and once(S, "pile") then H.burst(S, "Dust", K.polar(A, 52) + V3(0, 5, 0), 90) end
+  if u > 0.8 and once(S, "pile2") then H.burst(S, "Dust", K.polar(A + 7, 55) + V3(0, 3, 0), 90) end
+  if u > 1.4 and once(S, "pile3") then H.burst(S, "Dust", K.polar(A - 7, 57) + V3(0, 3, 0), 90) end
+  -- camera: wide from the wall top beside Pebble: the skull pops, then pull wide on the bones falling outside the wall
+  local w = sm(0.7, 2.2, u)
+  local cam = (P - OUT * 18 + TAN * 4 + V3(0, 9.0, 0)):Lerp(P - OUT * 26 + TAN * 12 + V3(0, 15, 0), w)
+  local skullPos = (u <= 0) and st.eye or st.skull.Part and st.skull.Part:GetPivot().Position or st.eye
+  local pile = K.polar(A, 54) + V3(0, 6, 0)
+  local aim = (u <= 0) and st.eye or skullPos:Lerp(pile, w)
+  local fov = lerp(60, 72, w)
   return look(cam, aim), fov, (u > 0 and u < 0.5) and 0.06 * (1 - u / 0.5) or 0.004
 end)
 -- 24 the crowd cheers, Pebble blows the smoke off the cannon (inside, low, crowd in the foreground)
@@ -188,6 +200,11 @@ local function doorOpen(S, a)
   local hinge = rest.Position - rest.RightVector * 2.0
   d:PivotTo(CF(hinge) * ANG(0, a, 0) * CF(-hinge) * rest)
 end
+local function flashBall(S, name, pos, diam, a, col)   -- a: 0 hidden .. 1 solid; a big soft neon ball that hides a swap
+  local f = cache(S, name, function() local q = Instance.new("Part"); q.Name = "OssuaryFlash" .. name; q.Shape = Enum.PartType.Ball; q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CastShadow = false
+    q.Material = Enum.Material.Neon; q.Parent = S.stage; return q end)
+  f.Color = col or Color3.fromRGB(255, 240, 200); f.Size = V3(1, 1, 1) * diam; f.Position = a > 0.01 and pos or V3(0, -400, 0); f.Transparency = 1 - 0.9 * clamp(a, 0, 1)
+end
 local function giantGone(S) local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end; if g then for _, n in ipairs({"EyeL", "EyeR"}) do local e = g:FindFirstChild(n); if e then e.Transparency = 1; local l = e:FindFirstChildOfClass("PointLight"); if l then l.Enabled = false end end end end end
 -- after the egg: the old tower is gone, the broken watchtower stands, the wyrm is out
 local function afterEgg(S) giantGone(S); K.towerGone(S); K.ruinFade(S, 1); K.mound(S, K.giant(), kneelSol(S), 1) end
@@ -204,8 +221,11 @@ end)
 mk(326, 59.50, 62.00, DAWN, function(lt, dur, k, S)
   local t = tower(S); doorOpen(S, -1.9); giantGone(S)
   local u = clamp(lt / dur, 0, 1); K.towerCrack(S, sm(0.06, 0.95, u)); cracks(S, 1)
-  K.ruinFade(S, sm(0.5, 0.9, u))
+  K.ruinFade(S, sm(0.48, 0.62, u))
+  local fa = math.max(0, 1 - math.abs(u - 0.54) / 0.14)
+  flashBall(S, "swap", t.center + V3(0, 14, 0) + (K.rim(S).LookVector) * 6, 64, fa, Color3.fromRGB(255, 244, 205))
   if u > 0.3 and once(S, "shards") then H.burst(S, "Dust", t.center + V3(0, t.height * 0.5, 0), 70) end
+  if u > 0.5 and once(S, "shards2") then H.burst(S, "Dust", t.center + V3(0, 8, 0), 120); H.burst(S, "Spark", t.center + V3(0, 14, 0), 60) end
   local rim = K.rim(S); local rp = rim.Position
   local cam = V3(rp.X, GY + 3.5, rp.Z) + rim.LookVector * (44 - 4 * S.ease(k)) + rim.RightVector * 6
   return look(cam, rp + V3(0, lerp(-8, 8, sm(0.1, 0.9, u)), 0)), lerp(66, 62, S.ease(k)), 0.03
@@ -304,5 +324,39 @@ mk(333, 84.00, 86.50, DAWN, function(lt, dur, k, S)
   local hideU = sm(0.55, 1.0, u)
   rig.Model:PivotTo(CFrame.lookAt(ep + toP * 1.3 + V3(0, -0.15 - 0.25 * hideU, 0), cam))
   return look(cam, ep), 38, 0.002
+end)
+-- 34 THE SURVIVOR WALL (goes under "Follow to become a survivor"): torchlit carved names; the camera trucks down the rows and ends on the empty slot while YOUR NAME is chiselled in
+mk(334, 86.50, 90.50, DAWN, function(lt, dur, k, S)
+  local w = S.stage:FindFirstChild("SurvivorWall"); if not w then return CFrame.new(0, 100, 0), 50 end
+  local base = w:GetAttribute("Base"); local W, Hh, cell = w:GetAttribute("W"), w:GetAttribute("H"), w:GetAttribute("Cell")
+  local sx, sy = w:GetAttribute("SlotX"), w:GetAttribute("SlotY")
+  local u = clamp(lt / dur, 0, 1)
+  -- torch flicker
+  for i = 1, 2 do local fl = w:FindFirstChild("TorchFlame" .. i); local l = fl and fl:FindFirstChild("Flame")
+    if l then l.Brightness = 2.4 + 0.5 * sin(lt * 17 + i * 2) + 0.3 * sin(lt * 31 + i) end end
+  K.fill(S, (base * CF(0, 0, -9)).Position + V3(0, 0, 0), 1.3, 40, Color3.fromRGB(255, 190, 120))
+  -- the chiselled name
+  local you = K.SURVIVOR_YOU; local p = sm(0.38, 0.95, u); local n = math.floor(#you * p + 0.001)
+  local sg = w.Face:FindFirstChild("Names")
+  for i = 1, 2 do local lb = sg and sg:FindFirstChild("You" .. i); if lb then lb.Text = string.sub(you, 1, n) end end
+  local ox = sx - cell * 0.42 + cell * 0.84 * p
+  local tap = math.abs(sin(lt * 13)); local pk = (tap > 0.9)
+  local ch, hh, hd = w:FindFirstChild("Chisel"), w:FindFirstChild("HammerHead"), w:FindFirstChild("HammerHandle")
+  if u > 0.3 and u < 1.0 and ch then
+    local cp = base * CF(ox, sy - 0.1, -1.55)
+    ch.Size = V3(0.18, 0.18, 1.5); ch.CFrame = cp * ANG(rad(-35), 0, 0)
+    local hp = base * CF(ox + 0.5, sy + 1.2 + 0.7 * tap, -1.9)
+    hh.Size = V3(0.9, 0.5, 0.5); hh.CFrame = hp * ANG(0, 0, rad(25 * tap))
+    hd.Size = V3(0.18, 0.18, 1.8); hd.CFrame = hp * CF(0.5, 0.7, 0) * ANG(rad(90), 0, rad(60))
+    if floor(lt * 13) ~= S._tk and tap > 0.7 then S._tk = floor(lt * 13); H.burst(S, "Spark", cp.Position + V3(0, 0, -0.3), 4); H.burst(S, "Dust", cp.Position, 3) end
+  else hide(ch); hide(hh); hide(hd) end
+  -- camera: parallel truck down the rows, then a slow push-in onto the slot
+  local t1 = sm(0.0, 0.62, u); local t2 = sm(0.55, 1.0, u)
+  local cx = lerp(lerp(-W * 0.3, sx - 1.2, 0.35 * t1), sx - 0.6, t2)
+  local cy = lerp(Hh / 2 - 5.5, sy + 0.6, t1)
+  local d = lerp(19, 11.5, t2)
+  local cam = (base * CF(cx, cy, -d)).Position
+  local aim = (base * CF(cx + 1.5 * (1 - t2) + 0.4, cy - 0.3, 0)).Position
+  return look(cam, aim), lerp(40, 34, t2), 0.003
 end)
 return L

@@ -89,12 +89,15 @@ end)
 mk(303, 4.50, 5.80, DAWN, function(lt, dur, k, S)
   giantStand(S, K.STAND, R)
   H.gate(1)
-  local out, inside = V3(CX + 3, GY, 72), V3(CX + 3, GY, 42)
-  local v = S.act("V1"); if v then M.walk(v, lt, 0.05, dur - 0.1, out, inside, {y = GY + (v:GetAttribute("Hip") or 3)}) end
-  local vp = v and v:GetPivot().Position or inside
-  local cam = V3(CX - 2, 2.8, 24):Lerp(V3(CX - 1, 3.0, 26), S.ease(k))
-  popTag(S, "Plus1", vp + V3(0, 3.4, 0), cam, lt, dur * 0.7, V3(4.4, 2.8, 0.05))
-  return look(cam, V3(CX + 5, 8.0, 60)), 56
+  for i = 1, 10 do
+    local v = S.act("V" .. i)
+    local from = K.polar(8 + (i % 5) * 5, 5 + floor(i / 3) * 4); local to = K.polar(38 + (i % 3) * 1.6, 35 + (i % 2) * 1.5)
+    if v then M.walk(v, lt, 0.05 * i - 0.2, dur + 0.1, from, to, {y = GY + (v:GetAttribute("Hip") or 3)}) end
+    local c = S.act("Carry" .. i)
+    if c then local pp = v and v:GetPivot().Position or from; c.CFrame = CF(pp + V3(0, 3.7 + 0.25 * math.abs(sin(lt * 9 + i)), 0)) * ANG(0, i, 0) end
+  end
+  local cam = (K.polar(12, 3) + V3(0, 1.9, 0)):Lerp(K.polar(15, 5) + V3(0, 2.1, 0), S.ease(k))
+  return look(cam, K.polar(40, 40) + V3(0, 15, 0)), 62
 end)
 -- 4  EVERY SHARE: a stone slams into the wall top, the giant's leg behind
 mk(304, 5.80, 7.10, DAWN, function(lt, dur, k, S)
@@ -186,8 +189,8 @@ mk(309, 15.50, 18.00, NIGHT, function(lt, dur, k, S)
   for i = 1, CHAIN do local v = S.act("V" .. i); local st = workspace.Stage.Stairs:FindFirstChild("St" .. (2 + (i - 1) * 3)); if v and st then local pos = st.Position; H.place(v, V3(pos.X, st.Position.Y + st.Size.Y / 2, pos.Z), H.yaw(pos, pos + st.CFrame.LookVector * 5)) end end
   chain(S, lt + 0.35)
   local s4 = workspace.Stage.Stairs:FindFirstChild("St8"); local pos = s4 and s4.Position or K.polar(52, 38)
-  local cam = (K.polar(88, 34) + V3(0, 19.5, 0)):Lerp(K.polar(84, 34) + V3(0, 18.5, 0), S.ease(k))   -- from the high end of the stairs, looking back down the line of hands
-  return look(cam, pos + K.tan(52) * 2 + V3(0, 6, 0)), lerp(52, 46, S.ease(k)), 0.003
+  local cam = (K.polar(88, 35.5) + V3(0, 28.2, 0)):Lerp(K.polar(84, 35.5) + V3(0, 27.4, 0), S.ease(k))   -- from the high end of the stairs, looking back down the line of hands, the giant looming beyond
+  return look(cam, K.polar(50, 38) + V3(0, 21, 0)), lerp(68, 64, S.ease(k)), 0.003
 end)
 -- 10 Pebble at the top with the cannon, eating a loaf himself (night, 3/4 front, low)
 mk(310, 18.00, 21.00, NIGHT, function(lt, dur, k, S)
@@ -249,9 +252,9 @@ mk(315, 34.00, 36.40, DAWN, function(lt, dur, k, S)
   local p = lt / dur
   local g = giantStand(S, K.REACH, R - 8, 0)
   local rp = roofLift(S, 1, 0.05 * sin(lt * 3)); K.snapTo(g, "RightHand", rp + V3(0, 1.2, 0), V3(1, 1, 1), 18)
-  local bk = K.polar(K.BAKE_A, K.BAKE_R)
-  local cam = bk + V3(0, 3.4, 0) + K.tan(K.BAKE_A) * (-2 + 1.5 * S.ease(k))
-  return look(cam, bk + V3(0, 22, 0) + K.out(K.BAKE_A) * (3 - 6 * p)), lerp(70, 60, S.ease(k)), 0.006
+  local bk = K.polar(K.BAKE_A, K.BAKE_R); local bo = K.out(K.BAKE_A); local bt = K.tan(K.BAKE_A)
+  local cam = (bk - bo * 25 + bt * 7 + V3(0, 2.6, 0)):Lerp(bk - bo * 22 + bt * 5 + V3(0, 3.4, 0), S.ease(k))
+  return look(cam, bk + V3(0, lerp(10, 15, sm(0.0, 0.8, p)), 0) + bo * 6), lerp(66, 62, S.ease(k)), 0.006
 end)
 -- 16 Pebble's eyes go wide (that is his bakery): extreme close, three-quarter, from above
 mk(316, 36.40, 37.60, DAWN, function(lt, dur, k, S)
@@ -259,8 +262,12 @@ mk(316, 36.40, 37.60, DAWN, function(lt, dur, k, S)
   local g = giantStand(S, K.REACH, R - 8, 0); roofLift(S, 1)
   local pulse = sm(0.05, 0.2, lt) * (1 - sm(0.5, 0.9, lt))
   rig.Model:ScaleTo(K.PEBS * (1 + 0.1 * pulse))
-  local cam = (P - TAN * 8.5 + OUT * 4.0 + V3(0, 6.2, 0)):Lerp(P - TAN * 7.5 + OUT * 4.2 + V3(0, 6.2, 0), S.ease(k))
-  return look(cam, P + OUT * 3.6 + V3(0, 5.7, 0)), lerp(28, 23, S.ease(k)), 0.003
+  local kp = K.kneePos(g) + (-OUT) * 3.6; local trun = P + V3(0, 3.2, 0)
+  local pitchKnee = math.deg(math.atan2(kp.Y - trun.Y, (V3(kp.X, 0, kp.Z) - V3(trun.X, 0, trun.Z)).Magnitude))
+  rig.aim(lerp(24, pitchKnee, sm(0.1, 0.7, (lt + 0.5) / (dur + 1))), 0)
+  local cam = (P - OUT * 9 - TAN * 4 + V3(0, 6.0, 0)):Lerp(P - OUT * 8 - TAN * 3.4 + V3(0, 5.6, 0), S.ease(k))
+  local aim = (P + OUT * 2 + V3(0, 3.4, 0)):Lerp(kp, 0.55)
+  return look(cam, aim), lerp(56, 52, S.ease(k)), 0.003
 end)
 -- 17 PEBBLE COULD NOT REACH ITS CHIN: side profile on the wall top, chin tiny and far, the barrel tilts down to the knee
 mk(317, 37.60, 40.00, DAWN, function(lt, dur, k, S)
