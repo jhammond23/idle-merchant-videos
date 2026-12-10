@@ -10,7 +10,7 @@ C.CX, C.CZ, C.GY = CX, CZ, GY
 -- ===== layout (angles are degrees from +Z toward +X; the gate gap is at 0) =====
 C.PEB_A   = 30      -- Pebble's post on the wall
 C.GIANT_A = 30      -- the giant stands on the same radial
-C.GIANT_R = 60      -- feet radius while standing
+C.GIANT_R = 68      -- feet radius while standing (the face then hangs ~8 studs outside the wall)
 C.BAKE_A, C.BAKE_R = 47, 29
 C.PEBS = 1.6        -- PebbleCannon:ScaleTo
 C.TOWER_C = V3(CX - 25, 0, -16)   -- refined from the real OldTower bounding box at run time

@@ -57,7 +57,7 @@ local DAWN, NIGHT = "sunset", "storm"
 -- 1  FRAME 0  over Pebble's shell: bronze cannon aimed up, the skull bending down, one huge hand slamming the battlements
 local function slamScene(S, lt)
   local P = P0(); local rig = K.pebble(S, P, P + OUT * 10)
-  local g = giantStand(S, K.SLAM, R + 10, 0, 6)
+  local g = giantStand(S, K.SLAM, R + 2, 0, 6)
   local hit = K.rt(46.5, 8, K.topY(), PA)
   K.snapTo(g, "RightHand", hit + V3(0, 1.6, 0), V3(1, 1, 1), 16)
   local eye = K.eyeMid(g)
@@ -105,7 +105,7 @@ mk(304, 5.80, 7.10, DAWN, function(lt, dur, k, S)
   if target then target.Transparency = (lt >= hit) and 0 or 1 end
   if fly then
     local u = clamp(lt / hit, 0, 1)
-    if lt < hit then fly.CFrame = (cf * CF(0, 13 * (1 - u) ^ 2, 20 * (1 - u))) * ANG(u * 3, 0, u * 2); fly.Size = V3(3.1, 1.15, 3.0); fly.Material = Enum.Material.Neon; fly.Color = Color3.fromRGB(255, 205, 90)
+    if lt < hit then fly.CFrame = (cf * CF(0, 13 * (1 - u) ^ 2, 20 * (1 - u))) * ANG(u * 3, 0, u * 2); fly.Size = V3(3.1, 1.15, 3.0); fly.Material = Enum.Material.Neon; fly.Color = Color3.fromRGB(175, 125, 40)
     else hide(fly) end
   end
   if lt >= hit and once(S, "slam") then H.burst(S, "Dust", cf.Position, 40); H.burst(S, "Spark", cf.Position, 25) end
@@ -141,15 +141,15 @@ mk(306, 8.60, 11.00, DAWN, function(lt, dur, k, S)
   end
   local bar = S.act("KneeLine"); local kp = K.kneePos(g); local topY = K.topY()
   if bar then local y = lerp(15, topY, sm(0.45, 0.9, p)); bar.CFrame = CF(V3(kp.X, y, kp.Z) - OUT * 6, V3(kp.X, y, kp.Z) - OUT * 6 + TAN); bar.Transparency = 0.1 end
-  local cam = K.polar(PA - 22, 51) + V3(0, 3.5, 0); cam = cam:Lerp(K.polar(PA - 20, 49) + V3(0, 4.5, 0), S.ease(k))
-  return look(cam, V3(kp.X, lerp(10, topY, sm(0.2, 0.9, p)), kp.Z) + OUT * 0), 68, 0.004
+  local cam = K.rt(53, 26, 11):Lerp(K.rt(50, 22, 14), S.ease(k))
+  return look(cam, K.rt(60, -6, lerp(10, topY, sm(0.2, 0.9, p)))), 62, 0.004
 end)
 -- 7  tilt up from the real wall top, up the giant, to the chin far above (inside the castle, ground level)
 mk(307, 11.00, 13.50, DAWN, function(lt, dur, k, S)
   local g = giantStand(S, K.STAND, R)
   local topY = K.topY(); local bar = S.act("KneeLine")
   local kp = K.kneePos(g); if bar then bar.CFrame = CF(V3(kp.X, topY + 0.05, kp.Z) - OUT * 6, V3(kp.X, topY + 0.05, kp.Z) - OUT * 6 + TAN); bar.Transparency = 0.1 end
-  local cam = K.polar(PA + 14, 20) + V3(0, 2.6, 0)
+  local cam = K.rt(8, -4, 2.8)
   local chin = K.chinPos(g)
   local tgt = V3(chin.X, topY, chin.Z):Lerp(chin + V3(0, 10, 0), sm(0.1, 0.95, lt / dur))
   return look(cam, tgt), lerp(72, 60, S.ease(k)), 0.003
@@ -172,7 +172,7 @@ local function chain(S, lt)
   end
 end
 mk(308, 13.50, 15.50, NIGHT, function(lt, dur, k, S)
-  giantStand(S, K.STAND, R + 14, 0)
+  giantStand(S, K.STAND, R + 6, 0)
   for i = 1, CHAIN do local v = S.act("V" .. i); local st = workspace.Stage.Stairs:FindFirstChild("St" .. (2 + (i - 1) * 3)); if v and st then local pos = st.Position; H.place(v, V3(pos.X, st.Position.Y + st.Size.Y / 2, pos.Z), H.yaw(pos, pos + st.CFrame.LookVector * 5)) end end
   chain(S, lt)
   local cam = K.polar(70, 22) + V3(0, 5, 0); cam = cam:Lerp(K.polar(66, 24) + V3(0, 7, 0), S.ease(k))
@@ -180,7 +180,7 @@ mk(308, 13.50, 15.50, NIGHT, function(lt, dur, k, S)
 end)
 -- 9  close, low, side-on: ball in hand, loaf in mouth (a push between two survivors)
 mk(309, 15.50, 18.00, NIGHT, function(lt, dur, k, S)
-  giantStand(S, K.STAND, R + 14, 0)
+  giantStand(S, K.STAND, R + 6, 0)
   for i = 1, CHAIN do local v = S.act("V" .. i); local st = workspace.Stage.Stairs:FindFirstChild("St" .. (2 + (i - 1) * 3)); if v and st then local pos = st.Position; H.place(v, V3(pos.X, st.Position.Y + st.Size.Y / 2, pos.Z), H.yaw(pos, pos + st.CFrame.LookVector * 5)) end end
   chain(S, lt + 0.35)
   local s4 = workspace.Stage.Stairs:FindFirstChild("St" .. (2 + 3 * 3)); local pos = s4 and s4.Position or K.polar(50, 38)
@@ -189,7 +189,7 @@ mk(309, 15.50, 18.00, NIGHT, function(lt, dur, k, S)
 end)
 -- 10 Pebble at the top with the cannon, eating a loaf himself (night, 3/4 front, low)
 mk(310, 18.00, 21.00, NIGHT, function(lt, dur, k, S)
-  giantStand(S, K.STAND, R + 14, 0)
+  giantStand(S, K.STAND, R + 6, 0)
   local P = P0(); local rig = K.pebble(S, P, P + OUT * 10); rig.aim(26, 0)
   local mouth = P + OUT * 3.4 + V3(0, 1.7, 0) + TAN * 0.2
   local loaf = S.act("PebLoaf"); if loaf then local u = sm(0.15, 0.6, lt / dur); local bite = (lt * 5) % 1
@@ -205,13 +205,13 @@ local function plaqueShot(S, k, name, pos, face, camFrom, camTo, fov)
   local cam = camFrom:Lerp(camTo, S.ease(k)); return look(cam, pos), fov or 44
 end
 mk(311, 21.00, 24.50, DAWN, function(lt, dur, k, S)
-  giantStand(S, K.STAND, R + 10, 0)
+  giantStand(S, K.STAND, R + 2, 0)
   local pos = V3(CX + 6, GY + 6.5, CZ + 20); local face = V3(-0.35, 0, 1).Unit
   local like = S.act("LikeCount"); if like then like.CFrame = CF(pos + V3(0, -3.6, 0) + face * 0.1, pos + V3(0, -3.6, 0) + face) * ANG(0, rad(180), 0) end
   return plaqueShot(S, k, "CommentPlaque", pos, face, pos + face * 15 + V3(1, -2.5, 0), pos + face * 11 + V3(0.5, -1.5, 0), 46)
 end)
 mk(312, 24.50, 27.50, DAWN, function(lt, dur, k, S)
-  giantStand(S, K.STAND, R + 10, 0)
+  giantStand(S, K.STAND, R + 2, 0)
   local pos = V3(CX - 6, GY + 5.5, CZ + 22); local face = V3(0.3, 0, 1).Unit
   local np = S.act("NamePlate"); local u = sm(0.1, 0.7, lt / dur)
   if np then np.CFrame = CF(pos + V3(0, -0.2 + 1.6 * (1 - u), 0), pos + face) * ANG(0, rad(180), 0); np.Size = V3(8.0, 1.8, 0.25) * (0.5 + 0.5 * eout(u)) end
