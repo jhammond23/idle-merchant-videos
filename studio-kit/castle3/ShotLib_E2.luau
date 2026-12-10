@@ -186,123 +186,121 @@ local function doorOpen(S, a)
   local hinge = rest.Position - rest.RightVector * 2.0
   d:PivotTo(CF(hinge) * ANG(0, a, 0) * CF(-hinge) * rest)
 end
+local function giantGone(S) local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end; if g then for _, n in ipairs({"EyeL", "EyeR"}) do local e = g:FindFirstChild(n); if e then e.Transparency = 1; local l = e:FindFirstChildOfClass("PointLight"); if l then l.Enabled = false end end end end end
+-- after the egg: the old tower is gone, the broken watchtower stands, the wyrm is out
+local function afterEgg(S) giantGone(S); K.towerGone(S); K.ruinFade(S, 1); K.mound(S, K.giant(), kneelSol(S), 1) end
 -- 25 THEN THE OLD TOWER... CRACKED OPEN LIKE AN EGG: cracks run up from the open door (low, push in). The cheer has cut off.
 mk(325, 57.00, 59.50, DAWN, function(lt, dur, k, S)
-  local t = tower(S); K.towerReset(S); doorOpen(S, -1.9)
-  local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end
-  local u = lt / dur; cracks(S, u)
+  local t = tower(S); K.towerReset(S); doorOpen(S, -1.9); giantGone(S); K.ruin(S); K.ruinFade(S, 0)
+  local u = clamp(lt / dur, 0, 1); cracks(S, u)
   local dp = workspace.Bank.Worlds.LastCastle.Set.OldTower.TowerDoor:GetPivot().Position
-  local dirTo = (V3(dp.X, 0, dp.Z) - V3(t.center.X, 0, t.center.Z)); dirTo = dirTo.Magnitude > 0 and dirTo.Unit or V3(-1, 0, 0)
-  local cam = (t.center + dirTo * (t.radius + 15) + V3(0, 3.0, 0)):Lerp(t.center + dirTo * (t.radius + 9) + V3(0, 4.0, 0), S.ease(k)) + TAN * 0
-  return look(cam, V3(dp.X, GY + t.height * (0.15 + 0.35 * u), dp.Z)), lerp(56, 48, S.ease(k)), 0.003 + 0.04 * sm(0.5, 1.0, u)
+  local dirTo = (V3(dp.X, 0, dp.Z) - V3(t.center.X, 0, t.center.Z)); dirTo = dirTo.Magnitude > 0 and dirTo.Unit or V3(0, 0, 1)
+  local cam = (t.center + dirTo * (t.radius + 17) + V3(0, 3.0, 0)):Lerp(t.center + dirTo * (t.radius + 11) + V3(0, 4.0, 0), S.ease(k)) + V3(3, 0, 0)
+  return look(cam, V3(dp.X, GY + t.height * (0.18 + 0.32 * u), dp.Z)), lerp(62, 54, S.ease(k)), 0.003 + 0.04 * sm(0.5, 1.0, u)
 end)
--- 26 shell pieces fall away like eggshell, cyan light inside (tilt up from the base, from the courtyard side)
+-- 26 shell pieces fall away like eggshell, cyan light inside; the broken watchtower stands where the egg was (tilt up from the base, courtyard side)
 mk(326, 59.50, 62.00, DAWN, function(lt, dur, k, S)
-  local t = tower(S); doorOpen(S, -1.9)
-  local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end
-  local u = lt / dur; K.towerCrack(S, sm(0.08, 0.92, u)); cracks(S, 1)
-  if u > 0.3 and once(S, "shards") then H.burst(S, "Dust", t.center + V3(0, t.height * 0.8, 0), 70) end
-  local cam = (t.center + V3(26, 2.2, 8)):Lerp(t.center + V3(22, 3.4, 10), S.ease(k))
-  return look(cam, t.center + V3(0, lerp(t.height * 0.4, t.height * 1.1, sm(0.1, 0.9, u)), 0)), 62, 0.03
+  local t = tower(S); doorOpen(S, -1.9); giantGone(S)
+  local u = clamp(lt / dur, 0, 1); K.towerCrack(S, sm(0.06, 0.95, u)); cracks(S, 1)
+  K.ruinFade(S, sm(0.5, 0.9, u))
+  if u > 0.3 and once(S, "shards") then H.burst(S, "Dust", t.center + V3(0, t.height * 0.5, 0), 70) end
+  local rim = K.rim(S); local rp = rim.Position
+  local cam = V3(rp.X, GY + 3.5, rp.Z) + rim.LookVector * (44 - 4 * S.ease(k)) + rim.RightVector * 6
+  return look(cam, rp + V3(0, lerp(-8, 8, sm(0.1, 0.9, u)), 0)), lerp(66, 62, S.ease(k)), 0.03
 end)
 -- ===== the dragon =====
-local function dragonRoot(pos, facing) return CFrame.lookAt(pos, V3(facing.X, pos.Y, facing.Z)) end
-local function peb() return P0() end
--- 27 A DRAGON MADE OF BONES CLIMBED OUT: low from the courtyard, claws over the rim, the head rises
+-- 27 A DRAGON MADE OF BONES CLIMBED OUT: low from the courtyard, claws over the rim, the head rises (Astra's climbOut cue, 2.55 s)
 mk(327, 62.00, 64.50, DAWN, function(lt, dur, k, S)
-  local t = tower(S); K.towerCrack(S, 1); doorOpen(S, -1.9)
-  local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end
-  local dr = K.dragon(); local u = lt / dur
-  local pos = V3(t.center.X, t.top - 12 + 15 * sm(0.0, 0.8, u), t.center.Z)
-  local root = dragonRoot(pos, peb()) * ANG(rad(-14 * (1 - sm(0.5, 1, u))), 0, 0)
-  K.dragonPose(dr, root, 0.35 * sin(lt * 2.5), 0.12 + 0.1 * sm(0.4, 1.0, u), sm(0.6, 0.9, u), 0, rad(-12) * sm(0.2, 0.8, u))
-  cracks(S, 1)
-  local cam = (t.center + V3(18, 1.8, 14)):Lerp(t.center + V3(16, 2.6, 12), S.ease(k))
-  return look(cam, V3(t.center.X, t.top + 2 + 4 * sm(0.1, 0.9, u), t.center.Z)), lerp(60, 54, S.ease(k)), 0.02 * (1 - sm(0.6, 1, u)) + 0.003
+  afterEgg(S); doorOpen(S, -1.9)
+  K.wyrm(S, "climb", lt + 0.0)
+  local rim = K.rim(S); local rp = rim.Position
+  local u = clamp(lt / dur, 0, 1)
+  local cam = V3(rp.X, GY + 2.5, rp.Z) + rim.LookVector * (36 - 3 * S.ease(k)) + rim.RightVector * 9
+  return look(cam, rp + V3(0, 1 + 7 * sm(0.1, 0.9, u), 0)), lerp(74, 68, S.ease(k)), 0.02 * (1 - sm(0.6, 1, u)) + 0.004
 end)
--- 28 WITH WINGS WIDER THAN OUR CASTLE: wide from the wall top, the wings spread, the shadow slides across the courtyard
+-- 28 WITH WINGS WIDER THAN OUR CASTLE: it rises over the castle, wings spread, the shadow slides across the courtyard (camera beyond Pebble's wall, looking back across the whole span)
+local function shadow(S, pos, w, h, alpha)
+  local p = cache(S, "shadow", function() local q = Instance.new("Part"); q.Name = "WingShadow"; q.Shape = Enum.PartType.Cylinder; q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CastShadow = false
+    q.Color = Color3.new(0, 0, 0); q.Material = Enum.Material.SmoothPlastic; q.Parent = S.stage; return q end)
+  p.Size = V3(0.2, h, w); p.CFrame = CF(pos.X, GY + 0.15, pos.Z) * ANG(0, 0, pi / 2); p.Transparency = 1 - alpha
+end
 mk(328, 64.50, 67.00, DAWN, function(lt, dur, k, S)
-  local t = tower(S); K.towerCrack(S, 1); doorOpen(S, -1.9)
-  local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end
-  local dr = K.dragon(); local u = lt / dur
-  local pos = V3(t.center.X, t.top + 3 + 22 * sm(0.0, 1.0, u), t.center.Z) + (peb() - t.center) * 0.12 * sm(0.3, 1.0, u)
-  local root = dragonRoot(pos, peb()) * ANG(rad(-10), 0, 0)
-  K.dragonPose(dr, root, sin(lt * 5.5) * 0.9, sm(0.0, 0.55, u), 0.8, 0, rad(-6))
-  shadow(S, V3(pos.X, 0, pos.Z) + (V3(CX, 0, CZ) - V3(pos.X, 0, pos.Z)) * (0.2 + 0.5 * u), 130, 70, 0.55 * sm(0.15, 0.5, u))
+  afterEgg(S); doorOpen(S, -1.9)
+  local rim = K.rim(S); local rp = rim.Position; local u = clamp(lt / dur, 0, 1); local lk = rim.LookVector
+  local pos = rp + V3(0, 4, 0) + lk * (6 + 26 * sm(0, 1, u)) + V3(0, 24 * sm(0, 1, u), 0)
+  local root = CFrame.lookAt(pos, pos + lk * 10 + V3(0, 1.5, 0)) * ANG(0, 0, 0.05 * sin(lt * 2))
+  K.wyrm(S, "flap", lt + 0.6, 1.15, root)
+  shadow(S, V3(pos.X, 0, pos.Z) + lk * 4, 150, 80, 0.5 * sm(0.1, 0.5, u))
   local P = P0()
-  local cam = P + V3(-4, 3.0, 2) - OUT * 3; cam = cam:Lerp(cam + OUT * -1.5 + V3(0, 1, 0), S.ease(k))
-  return look(cam, V3(pos.X, pos.Y - 4, pos.Z):Lerp(V3(CX, 20, CZ), 0.25)), lerp(78, 70, S.ease(k)), 0.004
+  local cam = (P + OUT * 22 + V3(0, 12, 0)):Lerp(P + OUT * 19 + V3(0, 13, 0), S.ease(k))
+  return look(cam, V3(pos.X, pos.Y + 2, pos.Z):Lerp(V3(CX, 20, CZ), 0.15)), lerp(78, 72, S.ease(k)), 0.004
 end)
--- 29 A WALL CANNOT STOP SOMETHING THAT FLIES, SO WE NEED A STONE ROOF: straight down, the ghost roof, stones filling in, the dragon's shadow crossing
-local function flyPos(u) local a = u * 2.2; return V3(CX + sin(a) * 30, 70 + 4 * sin(u * 5), CZ + cos(a) * 30) end
+-- 29 A WALL CANNOT STOP SOMETHING THAT FLIES, SO WE NEED A STONE ROOF: straight down, the ghost roof, stones filling in, the dragon crossing the castle
+local function flyPos(u) local a = u * 2.2 + 2.4; return V3(CX + sin(a) * 28, 78 + 4 * sin(u * 5), CZ + cos(a) * 28) end
 mk(329, 67.00, 71.00, DAWN, function(lt, dur, k, S)
-  local t = tower(S); K.towerCrack(S, 1); doorOpen(S, -1.9)
-  local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end
-  local u = lt / dur; local dr = K.dragon()
+  afterEgg(S); doorOpen(S, -1.9)
+  local u = clamp(lt / dur, 0, 1)
   local pos = flyPos(u + 0.1); local nxt = flyPos(u + 0.12)
-  K.dragonPose(dr, CFrame.lookAt(pos, nxt) * ANG(0, 0, rad(12)), sin(lt * 4.6) * 0.8, 1.0, 0.3, 0, 0)
-  shadow(S, V3(pos.X, 0, pos.Z) + V3(8, 0, 6), 120, 65, 0.5)
+  K.wyrm(S, "flap", lt + 0.6, 1.0, CFrame.lookAt(pos, nxt) * ANG(0, 0, rad(10)))
+  shadow(S, V3(pos.X, 0, pos.Z) + V3(8, 0, 6), 150, 80, 0.45)
   local fill = S.stage:FindFirstChild("RoofStones")
   if fill then local n = floor(90 * sm(0.1, 0.9, u))
     for i, s in ipairs(fill:GetChildren()) do
       if i <= n then local lu = clamp((u - 0.1 - (i / 90) * 0.7) / 0.1, 0, 1); local y = lerp(s:GetAttribute("Y") + 40, s:GetAttribute("Y"), eout(lu))
         s.CFrame = CF(s:GetAttribute("X"), y, s:GetAttribute("Z")) * ANG(0, s:GetAttribute("R"), 0) else hide(s) end
     end end
-  local a = u * 0.6
-  local cam = V3(CX + sin(a) * 10, 128, CZ + cos(a) * 10)
+  local a = u * 0.5
+  local cam = V3(CX + sin(a) * 10, 205, CZ + cos(a) * 10)
   return CFrame.lookAt(cam, V3(CX, 0, CZ)) * ANG(0, 0, a * 0.5), 62, 0.003
 end)
 -- 30 THAT TAKES N SHARES AND N LOAVES: low dolly along the bread crates, the ghost roof beams above, the dragon's shadow sweeping over the lens
 mk(330, 71.00, 75.00, DAWN, function(lt, dur, k, S)
-  local t = tower(S); K.towerCrack(S, 1); doorOpen(S, -1.9)
-  local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end
-  local u = lt / dur
+  afterEgg(S); doorOpen(S, -1.9)
+  local u = clamp(lt / dur, 0, 1)
   local pos = flyPos(0.5 + u * 0.4)
-  shadow(S, V3(CX - 14 + 36 * u, 0, CZ + 12), 90, 50, 0.5)
+  K.wyrm(S, "flap", lt + 0.6, 1.0, CFrame.lookAt(pos, flyPos(0.52 + u * 0.4)) * ANG(0, 0, rad(10)))
+  shadow(S, V3(CX - 14 + 36 * u, 0, CZ + 12), 120, 60, 0.5)
   local cam = V3(CX - 15 + 24 * u, 2.8, CZ + 7.5)
   return look(cam + V3(8, 0.2, 0), V3(CX - 7 + 24 * u, 3.0 + 7 * sm(0.4, 1.0, u), CZ + 12)), 58, 0.002
 end)
 -- 31 FOLLOW TO BECOME A SURVIVOR: the gate opens for one more survivor running in under the dragon's shadow
 mk(331, 75.00, 80.00, DAWN, function(lt, dur, k, S)
-  local t = tower(S); K.towerCrack(S, 1); doorOpen(S, -1.9)
-  local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end
-  local u = lt / dur; H.gate(sm(0.0, 0.2, u))
+  afterEgg(S); doorOpen(S, -1.9)
+  local u = clamp(lt / dur, 0, 1); H.gate(sm(0.0, 0.2, u))
   local out, inside = V3(CX, GY, 66), V3(CX, GY, 34)
   local v = S.act("V1"); if v then M.walk(v, lt, 0.5, dur - 0.5, out, inside, {y = GY + (v:GetAttribute("Hip") or 3)}) end
   local vp = v and v:GetPivot().Position or inside
-  local pos = V3(CX + 20 - 34 * u, 62, CZ + 90 - 30 * u); local dr = K.dragon()
-  K.dragonPose(dr, CFrame.lookAt(pos, V3(CX, 60, CZ)) * ANG(0, 0, rad(8)), sin(lt * 4) * 0.7, 1.0, 0.2, 0, 0)
-  shadow(S, V3(vp.X, 0, vp.Z) + V3(0, 0, -5), 70, 40, 0.5)
+  local pos = V3(CX + 20 - 34 * u, 70, CZ + 100 - 30 * u)
+  K.wyrm(S, "flap", lt + 0.6, 0.9, CFrame.lookAt(pos, V3(CX, 62, CZ)) * ANG(0, 0, rad(8)))
+  shadow(S, V3(vp.X, 0, vp.Z) + V3(0, 0, -5), 90, 50, 0.5)
   local cam = V3(CX - 3, 2.2, 22):Lerp(V3(CX - 2, 2.6, 24), S.ease(k))
   popTag(S, "Plus1", vp + V3(0, 3.4, 0), cam, lt, dur * 0.8, V3(4.4, 2.8, 0.05))
-  return look(cam, V3(CX, 14 + 8 * u, 70)), 56, 0.002
+  return look(cam, V3(CX, 16 + 8 * u, 70)), 60, 0.002
 end)
--- 32 MOST LIKED COMMENT GETS BUILT TOMORROW: a blank brass plate on a pile of new stones (slow push, low)
+-- 32 MOST LIKED COMMENT GETS BUILT TOMORROW: a blank brass plate on a pile of new stones (slow push, low); the wyrm circles far above
 mk(332, 80.00, 84.00, DAWN, function(lt, dur, k, S)
-  local t = tower(S); K.towerCrack(S, 1); doorOpen(S, -1.9)
-  local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end
-  local pos = V3(CX + 1, GY + 4.4, CZ + 21); local p = S.act("YourName"); if p then p.CFrame = CF(pos, pos + V3(0, 0, 1)) * ANG(0, rad(180), 0) end
-  local u = lt / dur; local dr = K.dragon(); K.dragonPose(dr, CFrame.lookAt(V3(CX + 10, 74, CZ + 30), V3(CX, 70, CZ)), sin(lt * 4) * 0.6, 1.0, 0, 0, 0)
+  afterEgg(S); doorOpen(S, -1.9)
+  local pos = V3(CX + 10, 74, CZ + 30); local p = S.act("YourName"); if p then p.CFrame = CF(V3(CX + 1, GY + 4.4, CZ + 21), V3(CX + 1, GY + 4.4, CZ + 22)) * ANG(0, rad(180), 0) end
+  local u = clamp(lt / dur, 0, 1)
+  K.wyrm(S, "flap", lt + 0.6, 0.8, CFrame.lookAt(pos, V3(CX, 70, CZ)))
   local cam = V3(CX + 4, GY + 1.6, CZ + 5):Lerp(V3(CX + 2.4, GY + 3.0, CZ + 10), S.ease(k))
-  return look(cam, pos + V3(0, 0.3, 0)), 50, 0.002
+  return look(cam, V3(CX + 1, GY + 4.7, CZ + 21)), 50, 0.002
 end)
 -- 33 AND THE DRAGON IS LOOKING STRAIGHT AT PEBBLE: its skull turns, the cyan eye fills the frame with Pebble reflected in it; he hides in his shell. Cut to black.
 mk(333, 84.00, 86.50, DAWN, function(lt, dur, k, S)
-  local t = tower(S); K.towerCrack(S, 1); doorOpen(S, -1.9)
-  local g = K.giant(); if g and g:FindFirstChild("Mesh_0") then g.Mesh_0.Transparency = 1 end
-  local u = lt / dur; local dr = K.dragon()
-  local pos = V3(t.center.X, t.top + 3, t.center.Z); local P = P0()
-  local turn = sm(0.0, 0.7, u)
-  local base = dragonRoot(pos, P)
-  K.dragonPose(dr, base, 0.15 * sin(lt * 3), 0.65, 0, rad(-70) * (1 - turn), rad(-4))
-  -- the eye: world position of the dragon's right eye (head frame offset)
-  local head = base * CF(dr:GetAttribute("HeadOff") or V3(0, 6.4, -13.5)) * ANG(rad(-4), rad(-70) * (1 - turn), 0)
-  local eyeW = head * CF(1.7, 0.4, -2.9)
-  local cam = (eyeW * CF(0.3, 0.1, -2.8)).Position:Lerp((eyeW * CF(0.2, 0.05, -1.8)).Position, S.ease(k))
-  -- mini Pebble "reflected": a tiny rig floating just off the eye, sinking into the dark as he hides
-  local rig = cache(S, "refl", function() local r = require(RS:WaitForChild("PebbleCannon")).new(S.stage, CF(0, -400, 0)); r.Model:ScaleTo(0.10); return r end)
+  afterEgg(S); doorOpen(S, -1.9)
+  local u = clamp(lt / dur, 0, 1); local P = P0(); local pc = P + V3(0, 3, 0)
+  local dpos = P + (K.rim(S).Position - P) * 0 + V3(-30, 26, 30)       -- hovering in front of Pebble, inside the castle's airspace
+  dpos = V3(P.X, 0, P.Z) - OUT * 40 + K.tan(PA) * 14 + V3(0, P.Y + 22, 0)
+  local root = CFrame.lookAt(dpos, V3(pc.X, dpos.Y - 4, pc.Z))
+  local d = K.wyrm(S, "idle", lt + 0.6, nil, root, pc)
+  local eye = K.wyrmEye(d); local ep = eye and eye.Position or dpos
+  local toP = (pc - ep).Unit
+  local cam = ep + toP * (3.2 - 1.0 * S.ease(k)) + V3(0, 0.25, 0)
+  -- Pebble, tiny, "reflected" in the eye: a small rig floating just off the eye, sinking into the dark as he hides
+  local rig = cache(S, "refl", function() local r = require(RS:WaitForChild("PebbleCannon")).new(S.stage, CF(0, -400, 0)); r.Model:ScaleTo(0.07); return r end)
   local hideU = sm(0.55, 1.0, u)
-  rig.Model:PivotTo(eyeW * CF(0.0, -0.45 - 0.5 * hideU, -0.65) * ANG(0, pi, 0))
-  return look(cam, eyeW.Position), 36, 0.002
+  rig.Model:PivotTo(CFrame.lookAt(ep + toP * 1.3 + V3(0, -0.15 - 0.25 * hideU, 0), cam))
+  return look(cam, ep), 38, 0.002
 end)
 return L

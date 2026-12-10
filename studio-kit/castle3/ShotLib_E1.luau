@@ -284,14 +284,16 @@ mk(318, 40.00, 42.00, DAWN, function(lt, dur, k, S)
   local wob = (u > 0) and (sin(u * 16) * 6 * math.max(0, 1 - u / 1.0)) or 0
   K.pose(g, K.mix(K.STAND, {RightUpLeg = {wob, 0, 0}, RightLeg = {-wob * 1.5, 0, 0}, LeftUpLeg = {wob * 0.4, 0, 0}}, 1)); K.place(g, A, R, 0); K.alignKnee(g, A)
   local cap = S.act("Kneecap")
+  K.fill(S, cap0 + TAN * -12 - OUT * 4 + V3(0, 4, 0), 3.2, 48)
+  if cap then cap.Color = Color3.fromRGB(236, 224, 196); cap.Material = Enum.Material.SmoothPlastic end
   if cap then
     if u <= 0 then cap.CFrame = CF(cap0)
     else cap.CFrame = CF(cap0 + V3((-OUT).X * 0 + OUT.X * 9 * u + TAN.X * 4 * u, 14 * u - 0.5 * 40 * u * u, OUT.Z * 9 * u + TAN.Z * 4 * u)) * ANG(u * 11, u * 7, u * 3) end
   end
   if u > 0 and once(S, "bottlecap") then H.burst(S, "Spark", cap0, 40); H.burst(S, "Dust", cap0, 14) end
-  local tag = S.act("Pop"); local camP = K.polar(A - 26, R - 14) + V3(0, 10, 0)
+  local tag = S.act("Pop")
   local cam = (cap0 + TAN * -14 - OUT * 6 + V3(0, 2.0, 0)):Lerp(cap0 + TAN * -12 - OUT * 7 + V3(0, 3.0, 0), S.ease(k))
-  if tag then local tu = sm(imp + 0.05, imp + 0.25, lt); if tu > 0 then tag.Transparency = 0; tag.CFrame = CF(cap0 + V3(0, 7 + 2 * tu, 0), cam) * ANG(0, rad(180), 0); tag.Size = V3(7, 3.2, 0.05) * (0.4 + 0.6 * eout(tu)) else hide(tag) end end
+  if tag then local tu = sm(imp + 0.05, imp + 0.25, lt); if tu > 0 then tag.Transparency = 0; tag.CFrame = CF(cap0 + V3(0, 3.6 + 1.2 * tu, 0), cam) * ANG(0, rad(180), 0); tag.Size = V3(5.6, 2.4, 0.05) * (0.4 + 0.6 * eout(tu)) else hide(tag) end end
   local sh = (u > 0 and u < 0.18) and 0.05 or 0.004
   return look(cam, cap0 + V3(0, 1.0 + 3.5 * clamp(u, 0, 1) * 0.5, 0)), lerp(50, 44, S.ease(k)), sh
 end)

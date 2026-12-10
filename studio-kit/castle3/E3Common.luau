@@ -170,8 +170,16 @@ function C.clean(S)   -- client-made props survive a re-stage: wipe the ones the
   if not (S and S.stage) then return end
   for _, ch in ipairs(S.stage:GetChildren()) do
     local n = ch.Name
-    if n == "BoneChunks" or n == "SkullProxy" or n == "WingShadow" or n == "PebbleCannon" or n == "BoneDragon" or n:find("Ossuary") or n == "EggRuin" then ch:Destroy() end
+    if n == "BoneChunks" or n == "SkullProxy" or n == "WingShadow" or n == "FillLight" or n == "PebbleCannon" or n == "BoneDragon" or n:find("Ossuary") or n == "EggRuin" then ch:Destroy() end
   end
+end
+function C.fill(S, pos, br, range, col)   -- invisible warm fill light (the sunset leaves the giant's back side black)
+  local p = S.stage:FindFirstChild("FillLight")
+  if not p then
+    p = Instance.new("Part"); p.Name = "FillLight"; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.Transparency = 1; p.Size = V3(0.5, 0.5, 0.5); p.Parent = S.stage
+    local l = Instance.new("PointLight"); l.Shadows = false; l.Parent = p
+  end
+  p.Position = pos; local l = p:FindFirstChildOfClass("PointLight"); l.Brightness = br or 2.5; l.Range = range or 40; l.Color = col or Color3.fromRGB(255, 232, 200)
 end
 function C.pebblePost() local p = C.polar(C.PEB_A, 42.3); return V3(p.X, C.topY(), p.Z) end
 -- ===== BoneDragon: uses workspace.BoneDragon if Jake supplied a Meshy model, else a parts stand-in built by G.boneDragon (CastleStage3) =====
@@ -202,38 +210,95 @@ function C.dragonPose(dr, root, flap, spread, jaw, headYaw, headPitch)
   setGroup(dr, "jaw", head * ANG(rad(24) * (jaw or 0), 0, 0))
 end
 -- ===== OldTower egg shell: every BasePart of the tower gets a stored rest CFrame, then flies off outward by height =====
+-- (the tower's model frame is rotated, so its bounding box lies: measure the parts' world extents instead. Real tower: Drum r5, 34 tall, roof discs to ~45.)
 function C.towerParts(S)
   if S._tw then return S._tw end
   local tw = workspace.Bank.Worlds.LastCastle.Set.OldTower; local list = {}
-  local cf, sz = tw:GetBoundingBox(); local base = cf.Position.Y - sz.Y / 2
+  local minY, maxY, drum = 1e9, -1e9, nil
   for _, p in ipairs(tw:GetDescendants()) do
     if p:IsA("BasePart") and p.Name ~= "TowerDoor" then
       if not p:GetAttribute("Rest") then p:SetAttribute("Rest", p.CFrame) end
-      local h = (p:GetAttribute("Rest").Position.Y - base) / sz.Y
-      list[#list + 1] = {p = p, rest = p:GetAttribute("Rest"), h = h}
+      local cf, sz = p:GetAttribute("Rest"), p.Size
+      local ey = math.abs(cf.RightVector.Y) * sz.X / 2 + math.abs(cf.UpVector.Y) * sz.Y / 2 + math.abs(cf.LookVector.Y) * sz.Z / 2
+      minY = math.min(minY, cf.Position.Y - ey); maxY = math.max(maxY, cf.Position.Y + ey)
+      if p.Name == "Drum" then drum = p end
+    end
+  end
+  for _, p in ipairs(tw:GetDescendants()) do
+    if p:IsA("BasePart") and p.Name ~= "TowerDoor" then
+      local rest = p:GetAttribute("Rest")
+      list[#list + 1] = {p = p, rest = rest, h = (rest.Position.Y - minY) / (maxY - minY)}
     end
   end
   local door = tw:FindFirstChild("TowerDoor"); if door and not door:GetAttribute("Rest") then door:SetAttribute("Rest", door:GetPivot()) end
-  S._tw = {list = list, center = V3(cf.Position.X, base, cf.Position.Z), height = sz.Y, top = base + sz.Y, radius = math.max(sz.X, sz.Z) / 2}
+  local dp = drum and drum:GetAttribute("Rest").Position or V3(CX - 23, 0, -22)
+  local rad = drum and (math.min(drum.Size.Y, drum.Size.Z) / 2) or 5
+  S._tw = {list = list, center = V3(dp.X, minY, dp.Z), height = maxY - minY, top = maxY, radius = rad}
   return S._tw
 end
-function C.towerReset(S) local t = C.towerParts(S); for _, o in ipairs(t.list) do o.p.CFrame = o.rest; o.p.Transparency = o.p:GetAttribute("T0") or o.p.Transparency end end
--- crack u 0..1: shells part from the top down, each tumbling outward
+function C.towerReset(S) local t = C.towerParts(S); for _, o in ipairs(t.list) do o.p.CFrame = o.rest; o.p.LocalTransparencyModifier = 0 end end
+function C.towerGone(S) local t = C.towerParts(S); for _, o in ipairs(t.list) do o.p.CFrame = CF(0, -300, 0) end end
+-- crack u 0..1: shells part from the top down, each tumbling outward; the last third fades them out
 function C.towerCrack(S, u)
   local t = C.towerParts(S); local rng = Random.new(11)
   for i, o in ipairs(t.list) do
     local r1, r2, r3 = rng:NextNumber(), rng:NextNumber(), rng:NextNumber()
     local start = (1 - o.h) * 0.55 + r1 * 0.12          -- upper pieces leave first
     local e = sm(start, start + 0.35, u)
-    if e <= 0 then o.p.CFrame = o.rest
+    if e <= 0 then o.p.CFrame = o.rest; o.p.LocalTransparencyModifier = 0
     else
       local dir = o.rest.Position - V3(t.center.X, o.rest.Position.Y, t.center.Z); dir = dir.Magnitude > 0.1 and dir.Unit or V3(1, 0, 0)
       local fall = e * e * (14 + 30 * o.h)
       local pos = o.rest.Position + dir * (e * (7 + 9 * r2)) + V3(0, math.max(e * 5 * (1 - e) * 4 - fall * 0.5, -(o.rest.Position.Y - GY) + 0.3), 0)
       o.p.CFrame = CF(pos) * ANG(e * (r3 - 0.5) * 6, e * (r2 - 0.5) * 5, e * (r1 - 0.5) * 6) * o.rest.Rotation
+      o.p.LocalTransparencyModifier = sm(0.75, 1.0, u)
     end
   end
 end
+-- ===== Astra's BoneDragon (module in ReplicatedStorage): the broken watchtower and the wyrm that climbs out of it =====
+local BDmod
+local function bd() if not BDmod then BDmod = require(RS:WaitForChild("BoneDragon")) end return BDmod end
+function C.rim(S)   -- the ruin's rim CFrame (centre of the broken ring, 24 above ground); -Z points at Pebble, which is also where the breach and the dragon face
+  if S._rim then return S._rim end
+  local t = C.towerParts(S); local c0 = V3(CX, 0, CZ)
+  local rc = V3(t.center.X, 0, t.center.Z) + (c0 - V3(t.center.X, 0, t.center.Z)).Unit * 8
+  local pp = C.pebblePost(); local d = V3(pp.X - rc.X, 0, pp.Z - rc.Z).Unit
+  S._rim = CFrame.lookAt(V3(rc.X, GY + 24, rc.Z), V3(rc.X + d.X, GY + 24, rc.Z + d.Z)); return S._rim
+end
+function C.ruin(S)
+  local m = S._ruin
+  if not (m and m.Parent) then m = bd().crackedTower(S.stage, C.rim(S)); m.Name = "EggRuin"; S._ruin = m end
+  return m
+end
+function C.ruinFade(S, u)   -- 0 hidden .. 1 solid
+  local m = C.ruin(S)
+  for _, p in ipairs(m:GetDescendants()) do if p:IsA("BasePart") then p.LocalTransparencyModifier = (u <= 0.01) and 1 or (1 - u) end end
+end
+-- mode "climb" (cue clock t from 0), "flap" (speed), "roar", "idle". place = optional pivot CFrame (the dragon's root) that overrides the cue's own root. gaze = optional point to look at.
+function C.wyrm(S, mode, t, speed, place, gaze)
+  local d = S._wyrm
+  if not (d and d.Model.Parent) or S._wmode ~= mode .. tostring(speed) then
+    if d and d.Model.Parent then d:destroy() end
+    d = bd().new(S.stage, C.rim(S)); S._wyrm = d; S._wmode = mode .. tostring(speed)
+    d:climbOut()
+    if mode ~= "climb" then d:seek(2.6) end
+    if mode == "flap" then d:flap(speed or 1) elseif mode == "roar" then d:roar() elseif mode == "idle" then d:idle() end
+  end
+  d:lookAt(gaze)
+  d:seek(math.max(0, t))
+  if place then d.Model:PivotTo(place) end
+  return d
+end
+function C.wyrmEye(d)   -- the cyan eye (a neon "Witchlight" part) on the dragon's left (-x) or right (+x) side of the head
+  local best
+  for _, p in ipairs(d.Model:GetDescendants()) do if p:IsA("BasePart") and p.Name == "Witchlight" then
+    local lp = d.Model:GetPivot():PointToObjectSpace(p.Position)
+    if not best or lp.X > best.lx then best = {p = p, lx = lp.X} end
+  end end
+  return best and best.p
+end
+function C.dragon() return nil end
+function C.dragonPose() end
 
 -- ===== placement solvers =====
 function C.tan(a) return V3(cos(rad(a)), 0, -sin(rad(a))) end

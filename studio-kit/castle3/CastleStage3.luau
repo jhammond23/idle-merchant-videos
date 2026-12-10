@@ -303,8 +303,8 @@ end
 S[325] = function() scene({}); crackLines() end
 S[326] = function() scene({}); crackLines() end
 -- 27-28 the dragon climbs out and spreads its wings
-S[327] = function() scene({}); crackLines(); G.boneDragon(stage(), 1.0) end
-S[328] = function() scene({}); G.boneDragon(stage(), 1.0) end
+S[327] = function() scene({}); crackLines() end
+S[328] = function() scene({}) end
 -- 29-30 the roof: ghost outline + stones filling it; bread crates
 local function ghostRoof()
   local f = Instance.new("Model"); f.Name = "RoofGhost"; local top = K.topY() + 7
@@ -320,15 +320,15 @@ local function ghostRoof()
     local s = dark("RS" .. i, V3(rng:NextNumber(5, 8), 1.0, rng:NextNumber(4, 6)), CF(0, -300, 0), C(g, g + 2, g + 8), M.Slate, fill); s:SetAttribute("X", CX + sin(a) * r); s:SetAttribute("Z", CZ + cos(a) * r); s:SetAttribute("Y", top); s:SetAttribute("R", rng:NextNumber(0, 6.28)) end
   fill.Parent = stage()
 end
-S[329] = function() scene({}); ghostRoof(); G.boneDragon(stage(), 1.0) end
+S[329] = function() scene({}); ghostRoof() end
 S[330] = function() scene({}); ghostRoof()
   for i = 1, 4 do local x, z = CX - 12 + i * 5, CZ + 12; local w = C(190, 138, 82)
     dark("CrateFloor" .. i, V3(3.6, 0.3, 3.0), CF(x, GY + 0.2, z), w, M.Wood); dark("CrateF" .. i, V3(3.6, 1.5, 0.3), CF(x, GY + 0.9, z - 1.5), w, M.Wood); dark("CrateB" .. i, V3(3.6, 1.5, 0.3), CF(x, GY + 0.9, z + 1.5), w, M.Wood)
     dark("CrateL" .. i, V3(0.3, 1.5, 3.0), CF(x - 1.8, GY + 0.9, z), w, M.Wood); dark("CrateR" .. i, V3(0.3, 1.5, 3.0), CF(x + 1.8, GY + 0.9, z), w, M.Wood)
     for j = 1, 5 do loafPart("CL" .. i .. j, CF(x - 1.2 + (j % 3) * 1.1, GY + 0.8 + (j > 3 and 0.8 or 0), z + (j % 2) * 0.6 - 0.3) * ANG(0, j, 0)) end end end
 -- 31 gate opens for one more survivor under the shadow; 32 blank plate on new stones; 33 the dragon's eye
-S[331] = function() scene({}); villager(1, CX, CZ + 66, 180, 0); G.boneDragon(stage(), 1.0); local t = dark("Plus1", V3(4.4, 2.8, 0.05), CF(0, -300, 0), C(0, 0, 0)); t.Transparency = 1 end
+S[331] = function() scene({}); villager(1, CX, CZ + 66, 180, 0); local t = dark("Plus1", V3(4.4, 2.8, 0.05), CF(0, -300, 0), C(0, 0, 0)); t.Transparency = 1 end
 S[332] = function() scene({}); plate("YourName", "YOUR NAME HERE", 9, 2.4, C(70, 48, 16), C(214, 168, 62))
   for i = 1, 40 do local g = math.random(130, 160); dark("NS" .. i, V3(3.0, 1.2, 2.4), CF(CX - 6 + (i % 8) * 3.1, GY + 0.6 + math.floor(i / 8) * 1.2, CZ + 14 + math.floor(i / 16) * 2.6) * ANG(0, i * 0.3, 0), C(g, g + 2, g + 8), M.Slate) end end
-S[333] = function() scene({}); G.boneDragon(stage(), 1.0); local pr = dark("EyeRef", V3(1, 1, 1), CF(0, -300, 0), C(255, 255, 255), M.Neon); pr.Transparency = 1 end
+S[333] = function() scene({}); local pr = dark("EyeRef", V3(1, 1, 1), CF(0, -300, 0), C(255, 255, 255), M.Neon); pr.Transparency = 1 end
 return G
