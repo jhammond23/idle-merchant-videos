@@ -260,8 +260,8 @@ mk(330, 71.00, 75.00, DAWN, function(lt, dur, k, S)
   local pos = flyPos(0.5 + u * 0.4)
   K.wyrm(S, "flap", lt + 0.6, 1.0, CFrame.lookAt(pos, flyPos(0.52 + u * 0.4)) * ANG(0, 0, rad(10)))
   shadow(S, V3(CX - 14 + 36 * u, 0, CZ + 12), 120, 60, 0.5)
-  local cam = V3(CX - 15 + 24 * u, 2.8, CZ + 7.5)
-  return look(cam + V3(8, 0.2, 0), V3(CX - 7 + 24 * u, 3.0 + 7 * sm(0.4, 1.0, u), CZ + 12)), 58, 0.002
+  local cam = V3(CX - 13 + 14 * u, 3.4, CZ + 1.5)
+  return look(cam, V3(CX - 6 + 12 * u, 1.4 + 9 * sm(0.45, 1.0, u), CZ + 12)), 46, 0.002
 end)
 -- 31 FOLLOW TO BECOME A SURVIVOR: the gate opens for one more survivor running in under the dragon's shadow
 mk(331, 75.00, 80.00, DAWN, function(lt, dur, k, S)
