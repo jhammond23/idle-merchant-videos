@@ -1,0 +1,230 @@
+-- ReplicatedStorage.E3Common (Claude, 12-10): shared helpers for "THE LAST CASTLE DAY 3" (CastleStage3 + ShotLib_E1/E2).
+-- Pure functions of time: every update is a function of the shot's local seconds, so seek/retime is safe.
+local RS = game:GetService("ReplicatedStorage")
+local C = {}
+local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
+local rad, sin, cos, sqrt, clamp, floor = math.rad, math.sin, math.cos, math.sqrt, math.clamp, math.floor
+local M = Enum.Material
+local CX, CZ, GY = 20000, 0, 2.0
+C.CX, C.CZ, C.GY = CX, CZ, GY
+-- ===== layout (angles are degrees from +Z toward +X; the gate gap is at 0) =====
+C.PEB_A   = 30      -- Pebble's post on the wall
+C.GIANT_A = 30      -- the giant stands on the same radial
+C.GIANT_R = 60      -- feet radius while standing
+C.BAKE_A, C.BAKE_R = 47, 29
+C.PEBS = 1.6        -- PebbleCannon:ScaleTo
+C.TOWER_C = V3(CX - 25, 0, -16)   -- refined from the real OldTower bounding box at run time
+C.KNEE_SIDE = "Right"             -- the knee Pebble shoots (the one nearest his post; flip if it ends up far side)
+function C.polar(a, r) return V3(CX + sin(rad(a)) * r, 0, CZ + cos(rad(a)) * r) end
+function C.out(a) return V3(sin(rad(a)), 0, cos(rad(a))) end
+function C.walln() return RS:GetAttribute("E3_WALLN") or 1500 end
+function C.topY() return GY + ((15 - GY) / 11) * math.ceil(C.walln() / 76) end
+local function sm(a, b, x) local u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u) end
+local function lerp(a, b, u) return a + (b - a) * u end
+C.sm, C.lerp = sm, lerp
+-- ===== Bone Giant =====
+function C.giant() return workspace:FindFirstChild("BoneGiant") end
+local function bones(g)
+  if g:GetAttribute("_bk") then return C._bones end
+  local mp = g:FindFirstChild("Mesh_0"); local t = {}
+  for _, d in ipairs(mp:GetDescendants()) do if d:IsA("Bone") then
+    local n = d.Name:gsub("mixamorig:", ""); t[n] = d
+    if not d:GetAttribute("BaseCF") then d:SetAttribute("BaseCF", d.CFrame) end
+  end end
+  C._bones = t; g:SetAttribute("_bk", true); return t
+end
+-- POSE: degrees {x,y,z} per bone, added to the rest CFrame. SIGN GUESS (to verify first in Studio): spine/neck/head forward = -X, arms and thighs swing forward = +X, shin folds back = -X.
+local ZERO = {0, 0, 0}
+function C.pose(g, spec)   -- spec: table bone -> {x,y,z}; every other bone returns to rest
+  local b = bones(g)
+  for n, bone in pairs(b) do
+    local s = spec[n] or ZERO
+    bone.CFrame = bone:GetAttribute("BaseCF") * ANG(rad(s[1]), rad(s[2]), rad(s[3]))
+  end
+end
+local function mix(a, b, u)   -- blend two pose specs
+  local o = {}
+  for n, v in pairs(a) do local w = b[n] or ZERO; o[n] = {lerp(v[1], w[1], u), lerp(v[2], w[2], u), lerp(v[3], w[3], u)} end
+  for n, w in pairs(b) do if not a[n] then o[n] = {lerp(0, w[1], u), lerp(0, w[2], u), lerp(0, w[3], u)} end end
+  return o
+end
+C.mix = mix
+C.STAND  = {Head = {-14, 0, 0}, Neck = {-8, 0, 0}, Spine1 = {-6, 0, 0}, RightArm = {10, 0, 6}, LeftArm = {10, 0, -6}}
+C.SLAM   = {Head = {-26, 0, 0}, Neck = {-24, 0, 0}, Spine1 = {-18, 0, 0}, Spine2 = {-14, 0, 0}, RightArm = {70, 0, 10}, RightForeArm = {-20, 0, 0}, LeftArm = {16, 0, -8}}
+C.REACH  = {Head = {-16, 0, 0}, Neck = {-12, 0, 0}, Spine1 = {-12, 0, 0}, Spine2 = {-10, 0, 0}, RightArm = {95, 0, 6}, RightForeArm = {-10, 0, 0}, RightHand = {10, 0, 0}, LeftArm = {14, 0, -6}}
+C.KNEEL  = {Spine = {-10, 0, 0}, Spine1 = {-20, 0, 0}, Spine2 = {-24, 0, 0}, Neck = {-10, 0, 0}, Head = {10, 0, 0},
+  RightUpLeg = {14, 0, 0}, LeftUpLeg = {14, 0, 0}, RightLeg = {-104, 0, 0}, LeftLeg = {-104, 0, 0}, RightFoot = {38, 0, 0}, LeftFoot = {38, 0, 0},
+  RightArm = {62, 0, 6}, LeftArm = {62, 0, -6}, RightForeArm = {-8, 0, 0}, LeftForeArm = {-8, 0, 0}}
+C.KNEEL_DROP = 12.0   -- studs the whole giant lowers when fully kneeling (knee y 15 -> ~3)
+C.WOBBLE_BONES = {"UpLeg", "Leg"}
+C.COLLAPSE = {Spine = {-30, 0, 0}, Spine1 = {-35, 0, 0}, Spine2 = {-30, 0, 0}, RightArm = {20, 0, 70}, LeftArm = {20, 0, -70}, RightUpLeg = {30, 0, 18}, LeftUpLeg = {30, 0, -18}, RightLeg = {-120, 0, 0}, LeftLeg = {-120, 0, 0}}
+function C.place(g, a, r, dy, extraYaw)   -- feet at (polar a, r), height GY+dy, facing the castle centre
+  local p = C.polar(a, r); local f = -C.out(a)
+  local yaw = math.atan2(-f.X, -f.Z) + (extraYaw or 0)
+  g:PivotTo(CF(p.X, GY + (dy or 0), p.Z) * ANG(0, yaw, 0)); return p, yaw
+end
+local function bonePos(bone) return bone.TransformedWorldCFrame.Position end
+function C.bonePos(g, name) return bonePos(bones(g)[name]) end
+function C.kneePos(g) return bonePos(bones(g)[C.KNEE_SIDE .. "Leg"]) end
+function C.eyeMid(g)
+  local l, r = g:FindFirstChild("EyeL"), g:FindFirstChild("EyeR"); if not l or not r then return bonePos(bones(g).Head) end
+  return (l.Position + r.Position) / 2, l.CFrame
+end
+function C.chinPos(g)   -- chin bottom-front: from the eyes 9.5 down and 3 forward (measured on the 30x Meshy rig at rest)
+  local m, cf = C.eyeMid(g)
+  if cf then return m - cf.UpVector * 9.5 - cf.LookVector * 3.0 end
+  return m + V3(0, -9.5, 0)
+end
+-- ===== the head sink (for the skull pop: the real head drops into the chest, a proxy skull flies off) =====
+function C.hideHead(g, u)   -- call AFTER pose(): drops the real head into the chest (u 0..1) and hides the eyes; the proxy skull carries the look
+  local b = bones(g); local h = b.Head; local cur = h.CFrame
+  if not C._sinkK then   -- calibrate once: bone-local units per world stud
+    local p0 = bonePos(h); h.CFrame = cur * CF(0, -1, 0); local p1 = bonePos(h); h.CFrame = cur
+    local d = (p1 - p0).Magnitude; C._sinkK = d > 0.001 and (14 / d) or 14
+  end
+  if u > 0 then h.CFrame = cur * CF(0, -C._sinkK * u, 0) end
+  for _, n in ipairs({"EyeL", "EyeR"}) do local e = g:FindFirstChild(n); if e then e.Transparency = u > 0.02 and 1 or 0; local l = e:FindFirstChildOfClass("PointLight"); if l then l.Enabled = u <= 0.02 end
+    for _, pe in ipairs(e:GetChildren()) do if pe:IsA("ParticleEmitter") then pe.Enabled = u <= 0.02 end end end end
+end
+function C.skullProxy(parent, cf, size)   -- ivory skull of ~13 studs, cyan eyes, from parts (matches the giant's SurfaceAppearance tone)
+  local m = Instance.new("Model"); m.Name = "SkullProxy"; size = size or 1
+  local ivory = Color3.fromRGB(255, 236, 205)
+  local function pt(n, sz, off, col, shape, mat)
+    local p = Instance.new("Part"); p.Name = n; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = true
+    p.Size = sz * size; p.Color = col or ivory; p.Material = mat or M.SmoothPlastic; if shape then p.Shape = shape end
+    p.CFrame = cf * CF(off * size); p.Parent = m; return p
+  end
+  pt("Cranium", V3(13, 12.5, 14), V3(0, 1, 0), nil, Enum.PartType.Ball)
+  pt("Brow", V3(11, 2.2, 6), V3(0, -0.4, -5.2), ivory)
+  pt("Cheeks", V3(10, 3, 7), V3(0, -4, -3.2), ivory, Enum.PartType.Ball)
+  pt("Jaw", V3(8.5, 2.6, 8), V3(0, -7, -2.2), ivory)
+  for i = -3, 3 do pt("Tooth" .. i, V3(0.9, 1.5, 0.9), V3(i * 1.1, -5.4, -6.2), Color3.fromRGB(255, 250, 235)) end
+  for _, s in ipairs({-1, 1}) do
+    pt("Socket" .. s, V3(4.2, 4.6, 2.4), V3(3.8 * s, 0.6, -6.2), Color3.fromRGB(20, 22, 30), Enum.PartType.Ball)
+    local e = pt("Eye" .. s, V3(2.6, 2.6, 2.6), V3(3.8 * s, 0.6, -6.0), Color3.fromRGB(90, 255, 235), Enum.PartType.Ball, M.Neon)
+    local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(90, 255, 235); l.Brightness = 0.9; l.Range = 20; l.Parent = e
+  end
+  pt("Nose", V3(1.6, 2.4, 1.2), V3(0, -2.2, -6.9), Color3.fromRGB(20, 22, 30))
+  m.PrimaryPart = m.Cranium; m.Parent = parent; return m
+end
+function C.chunks(parent, g, n)   -- the bone "blocks": ivory cubes and rods sampled along the body; each stores its start and launch
+  local f = Instance.new("Model"); f.Name = "BoneChunks"; local rng = Random.new(3)
+  local names = {"Hips", "Spine", "Spine1", "Spine2", "RightArm", "LeftArm", "RightForeArm", "LeftForeArm", "RightUpLeg", "LeftUpLeg", "RightLeg", "LeftLeg", "RightHand", "LeftHand", "RightFoot", "LeftFoot"}
+  local b = bones(g); local ivory = Color3.fromRGB(255, 236, 205)
+  for i = 1, n do
+    local nm = names[(i - 1) % #names + 1]; local o = bonePos(b[nm])
+    local rod = i % 3 == 0
+    local s = rng:NextNumber(2.2, 5.0)
+    local p = Instance.new("Part"); p.Name = "Chunk" .. i; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false
+    p.Size = rod and V3(s * 0.45, s * 0.45, s * 2.6) or V3(s, s, s) * rng:NextNumber(0.8, 1.2)
+    p.Color = ivory:Lerp(Color3.fromRGB(215, 195, 160), rng:NextNumber()); p.Material = M.SmoothPlastic
+    p:SetAttribute("O", o + V3(rng:NextNumber(-3, 3), rng:NextNumber(-2, 2), rng:NextNumber(-3, 3)))
+    p:SetAttribute("V", V3(rng:NextNumber(-9, 9), rng:NextNumber(10, 34), rng:NextNumber(-9, 9)))
+    p:SetAttribute("W", V3(rng:NextNumber(-6, 6), rng:NextNumber(-6, 6), rng:NextNumber(-6, 6)))
+    p:SetAttribute("R", rng:NextNumber(0, 6.28)); p.CFrame = CF(0, -300, 0); p.Parent = f
+  end
+  f.Parent = parent; return f
+end
+function C.chunkStep(f, s, outDir, groundY)   -- closed-form ballistic with one bounce; s = seconds since the pop. outDir = the way the pile falls (away from the wall)
+  local g = 46
+  for _, p in ipairs(f:GetChildren()) do
+    local o, v, w = p:GetAttribute("O"), p:GetAttribute("V"), p:GetAttribute("W")
+    local vv = v + outDir * 9
+    local y0 = o.Y; local ts = (vv.Y + sqrt(vv.Y * vv.Y + 2 * g * math.max(y0 - groundY - p.Size.Y / 2, 0))) / g
+    local pos
+    if s <= ts then pos = o + V3(vv.X * s, vv.Y * s - 0.5 * g * s * s, vv.Z * s)
+    else
+      local vy2 = (vv.Y - g * ts) * -0.28; local d = s - ts; local yb = math.max(vy2 * d - 0.5 * g * d * d, 0)
+      pos = V3(o.X + vv.X * (ts + (s - ts) * 0.25), groundY + p.Size.Y / 2 + yb, o.Z + vv.Z * (ts + (s - ts) * 0.25))
+    end
+    local spin = math.min(s, ts + 0.2)
+    p.CFrame = CF(pos) * ANG(w.X * spin, w.Y * spin + p:GetAttribute("R"), w.Z * spin)
+  end
+end
+-- ===== PebbleCannon (Astra's module, installed in ReplicatedStorage) =====
+function C.pebble(S, footPos, faceTo)
+  local rig = S._peb
+  if rig and rig.Model.Parent then return rig end
+  local R = require(RS:WaitForChild("PebbleCannon"))
+  rig = R.new(S.stage, CF(footPos, footPos + (V3(faceTo.X, footPos.Y, faceTo.Z) - footPos)))
+  rig.Model:ScaleTo(C.PEBS); rig.Model:PivotTo(CF(footPos, V3(faceTo.X, footPos.Y, faceTo.Z)))
+  S._peb = rig; return rig
+end
+function C.pebblePost() local p = C.polar(C.PEB_A, 42.3); return V3(p.X, C.topY(), p.Z) end
+-- ===== BoneDragon: uses workspace.BoneDragon if Jake supplied a Meshy model, else a parts stand-in built by G.boneDragon (CastleStage3) =====
+function C.dragon() return workspace:FindFirstChild("BoneDragon") or (workspace:FindFirstChild("Stage") and workspace.Stage:FindFirstChild("BoneDragon")) end
+local function setGroup(dr, name, cf)
+  for _, p in ipairs(dr:GetDescendants()) do
+    if p:IsA("BasePart") and p:GetAttribute("G") == name then local l = p:GetAttribute("L"); if l then p.CFrame = cf * l end end
+  end
+end
+-- pose: root CFrame; flap -1..1 (down..up); spread 0..1 (folded..fully open); bend elbow; jaw 0..1; headYaw/headPitch rad
+function C.dragonPose(dr, root, flap, spread, jaw, headYaw, headPitch)
+  if not dr then return end
+  if dr:GetAttribute("Meshy") then dr:PivotTo(root); return end
+  setGroup(dr, "body", root)
+  local sp = dr:GetAttribute("Shoulder") or V3(4.5, 2.6, -2)
+  for _, side in ipairs({-1, 1}) do
+    local nm = side < 0 and "L" or "R"
+    local fold = (1 - spread) * rad(75)
+    local lift = flap * rad(34)
+    local shoulder = root * CF(sp.X * side, sp.Y, sp.Z) * ANG(0, -side * fold, side * lift)
+    setGroup(dr, "wingIn" .. nm, shoulder)
+    local wrist = shoulder * CF(side * (dr:GetAttribute("Arm") or 24), 0, 0) * ANG(0, -side * (1 - spread) * rad(50), side * (lift * 0.7 - (1 - spread) * rad(30)))
+    setGroup(dr, "wingOut" .. nm, wrist)
+  end
+  setGroup(dr, "neck", root)
+  local head = root * CF(dr:GetAttribute("HeadOff") or V3(0, 6.4, -13.5)) * ANG(headPitch or 0, headYaw or 0, 0)
+  setGroup(dr, "head", head)
+  setGroup(dr, "jaw", head * ANG(rad(24) * (jaw or 0), 0, 0))
+end
+-- ===== OldTower egg shell: every BasePart of the tower gets a stored rest CFrame, then flies off outward by height =====
+function C.towerParts(S)
+  if S._tw then return S._tw end
+  local tw = workspace.Bank.Worlds.LastCastle.Set.OldTower; local list = {}
+  local cf, sz = tw:GetBoundingBox(); local base = cf.Position.Y - sz.Y / 2
+  for _, p in ipairs(tw:GetDescendants()) do
+    if p:IsA("BasePart") and p.Name ~= "TowerDoor" then
+      if not p:GetAttribute("Rest") then p:SetAttribute("Rest", p.CFrame) end
+      local h = (p:GetAttribute("Rest").Position.Y - base) / sz.Y
+      list[#list + 1] = {p = p, rest = p:GetAttribute("Rest"), h = h}
+    end
+  end
+  local door = tw:FindFirstChild("TowerDoor"); if door and not door:GetAttribute("Rest") then door:SetAttribute("Rest", door:GetPivot()) end
+  S._tw = {list = list, center = V3(cf.Position.X, base, cf.Position.Z), height = sz.Y, top = base + sz.Y, radius = math.max(sz.X, sz.Z) / 2}
+  return S._tw
+end
+function C.towerReset(S) local t = C.towerParts(S); for _, o in ipairs(t.list) do o.p.CFrame = o.rest; o.p.Transparency = o.p:GetAttribute("T0") or o.p.Transparency end end
+-- crack u 0..1: shells part from the top down, each tumbling outward
+function C.towerCrack(S, u)
+  local t = C.towerParts(S); local rng = Random.new(11)
+  for i, o in ipairs(t.list) do
+    local r1, r2, r3 = rng:NextNumber(), rng:NextNumber(), rng:NextNumber()
+    local start = (1 - o.h) * 0.55 + r1 * 0.12          -- upper pieces leave first
+    local e = sm(start, start + 0.35, u)
+    if e <= 0 then o.p.CFrame = o.rest
+    else
+      local dir = o.rest.Position - V3(t.center.X, o.rest.Position.Y, t.center.Z); dir = dir.Magnitude > 0.1 and dir.Unit or V3(1, 0, 0)
+      local fall = e * e * (14 + 30 * o.h)
+      local pos = o.rest.Position + dir * (e * (7 + 9 * r2)) + V3(0, math.max(e * 5 * (1 - e) * 4 - fall * 0.5, -(o.rest.Position.Y - GY) + 0.3), 0)
+      o.p.CFrame = CF(pos) * ANG(e * (r3 - 0.5) * 6, e * (r2 - 0.5) * 5, e * (r1 - 0.5) * 6) * o.rest.Rotation
+    end
+  end
+end
+
+-- ===== placement solvers =====
+function C.tan(a) return V3(cos(rad(a)), 0, -sin(rad(a))) end
+function C.snapTo(g, name, target, mask, maxd)   -- move the whole giant so a bone lands on a world point (clamped)
+  local d = (target - C.bonePos(g, name)) * (mask or V3(1, 1, 1)); local m = maxd or 14
+  if d.Magnitude > m then d = d.Unit * m end
+  g:PivotTo(g:GetPivot() + d); return d
+end
+function C.alignKnee(g, a)   -- slide the giant sideways so the shot knee is on Pebble's radial line
+  local P = C.pebblePost(); local t = C.tan(a); local dt = (C.kneePos(g) - P):Dot(t); g:PivotTo(g:GetPivot() - t * dt)
+end
+function C.kneelSolve(g)   -- g posed KNEEL, placed at GIANT_R with dy = -KNEEL_DROP, knee aligned. Returns the radial shift dr and vertical shift dy that put the chin on the wall top
+  local chin = C.chinPos(g); local o = C.out(C.GIANT_A)
+  local now = (chin - V3(CX, 0, CZ)):Dot(o)
+  return {dr = clamp(42.6 - now, -30, 10), dy = clamp(C.topY() + 0.3 - chin.Y, -6, 5), chin = chin}
+end
+return C
