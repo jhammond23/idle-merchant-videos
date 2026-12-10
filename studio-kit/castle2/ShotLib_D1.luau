@@ -31,32 +31,32 @@ local function mk(base, night, t0, t1, fn, fov0, fov1)
 end
 local GOLD, CYAN = Color3.fromRGB(255, 205, 90), Color3.fromRGB(110, 255, 235)
 -- 1  0.00-1.40  FRAME 0: the Bone Giant towering over the wall, eyes lit; crash zoom in
-mk(101, false, 0.00, 1.40, function(t, k, S, night)
-  local z = eout(clamp(t / 1.2, 0, 1))
-  local cam = V3(20027, 5.0, 112):Lerp(V3(20022, 6.5, 98), z)
-  return look(cam, V3(20000, 41, -48)), lerp(58, 44, z), 0.004 * (1 - z)
+mk(101, false, 0.00, 1.40, function(t, k, S, night)   -- hold: low behind the wall top, giant fills the frame, slow push
+  local z = sm(0, 1.4, t)
+  local cam = V3(20014, 6.5, 63):Lerp(V3(20011, 7.2, 56), z)
+  return look(cam, V3(20000, 62, 20)), lerp(52, 46, z), 0.003
 end)
 mk(101, true, 0.00, 1.40, function(t, k, S, night)
-  local z = eout(clamp(t / 1.2, 0, 1))
-  S.flashLevel = (t > 0.52 and t < 0.60) and 0.2 or ((t > 0.66 and t < 0.70) and 0.12 or nil)   -- lightning flicker, kept mild
-  local cam = V3(19972, 4.5, 112):Lerp(V3(19977, 6.0, 99), z)
-  return look(cam, V3(20000, 43, -48)), lerp(60, 46, z), 0.006 * (1 - z)
+  S.flashLevel = (t > 0.52 and t < 0.60) and 0.2 or ((t > 0.66 and t < 0.70) and 0.12 or nil)
+  local z = sm(0, 1.4, t)
+  local cam = V3(19986, 6.5, 63):Lerp(V3(19989, 7.2, 56), z)
+  return look(cam, V3(20000, 62, 20)), lerp(52, 46, z), 0.003
 end)
 -- 2  1.40-2.80  a villager runs in through the gate, +1 pops
 local function gateShot(t, k, S, night)
-  local out, inside = V3(CX, GY, 51), V3(CX, GY, 33)
+  local out, inside = V3(CX, GY, 52), V3(CX, GY, 31)
   H.gate(1)
   local v = S.act("V1")
-  if v then M.walk(v, t, 1.45, 2.55, out, inside, {y = GY + (v:GetAttribute("Hip") or 3)}); if t > 2.45 then S.face(v, "smile") end end
-  local cam = V3(CX + 17, 4.6, 66):Lerp(V3(CX + 13, 5.2, 61), S.ease(k))
+  if v then M.walk(v, t, 1.45, 2.65, out, inside, {y = GY + (v:GetAttribute("Hip") or 3)}); if t > 2.45 then S.face(v, "smile") end end
+  local cam = V3(CX + 4, 4.4, 20):Lerp(V3(CX + 3, 4.8, 22), S.ease(k))
   local vp = v and v:GetPivot().Position or inside
   local plus = S.act("Plus1")
   if plus then
-    local u = sm(2.35, 2.55, t)
-    if u > 0 then plus.CFrame = CF(vp + V3(0, 3.2 + 0.6 * sm(2.35, 3.0, t), 0), cam) * ANG(0, rad(180), 0); plus.Size = V3(3.4, 2.2, 0.05) * (0.4 + 0.6 * eout(u)) else plus.CFrame = CF(0, -300, 0) end
+    local u = sm(2.30, 2.50, t)
+    if u > 0 then plus.CFrame = CF(vp + V3(0, 3.6 + 0.6 * sm(2.3, 3.0, t), 0), cam) * ANG(0, rad(180), 0); plus.Size = V3(4.4, 2.8, 0.05) * (0.4 + 0.6 * eout(u)) else plus.CFrame = CF(0, -300, 0) end
   end
-  if t > 2.35 and once(S, "pop") then H.burst(S, "Spark", vp + V3(0, 3.8, 0), 30) end
-  return look(cam, V3(CX, 6.5, 40):Lerp(vp + V3(0, 2.5, 0), 0.45)), 56
+  if t > 2.30 and once(S, "pop") then H.burst(S, "Spark", vp + V3(0, 4.0, 0), 30) end
+  return look(cam, V3(CX, 5.0, 40):Lerp(vp + V3(0, 2.6, 0), 0.55)), 52
 end
 mk(102, false, 1.40, 2.80, gateShot); mk(102, true, 1.40, 2.80, gateShot)
 -- 3  2.80-3.99  the courtyard full of survivors inside the gates
@@ -79,23 +79,23 @@ local function stoneShot(t, k, S, night)
   if target then target.Transparency = (t >= hit) and 0 or 1 end
   if fly then
     local u = clamp((t - 4.27) / (hit - 4.27), 0, 1)
-    if t < hit then fly.CFrame = (cf * CF(0, 9 * (1 - u) ^ 2, 14 * (1 - u))) * ANG(u * 3, 0, u * 2); fly.Size = V3(3.1, 1.15, 3.0)
+    if t < hit then fly.CFrame = (cf * CF(0, 13 * (1 - u) ^ 2, 20 * (1 - u))) * ANG(u * 3, 0, u * 2); fly.Size = V3(3.1, 1.15, 3.0); fly.Material = Enum.Material.Neon; fly.Color = GOLD
     else fly.CFrame = CF(0, -300, 0) end
   end
   if t >= hit and once(S, "slam") then H.burst(S, "Dust", cf.Position + V3(0, 0, 1), 40); H.burst(S, "Spark", cf.Position, 25) end
   local plus = S.act("Plus1")
   if plus then local u = sm(hit, hit + 0.2, t); local cam0 = cf.Position + cf.LookVector * 8
-    if u > 0 then plus.CFrame = CF(cf.Position + cf.LookVector * 2 + V3(0, 2.2 + 0.8 * sm(hit, hit + 0.7, t), 0), cam0 + V3(0, 2, 0)) * ANG(0, rad(180), 0); plus.Size = V3(4.5, 1.6, 0.05) * (0.4 + 0.6 * eout(u)) else plus.CFrame = CF(0, -300, 0) end end
+    if u > 0 then plus.CFrame = CF(cf.Position + cf.LookVector * 2 + V3(0, 3.0 + 0.8 * sm(hit, hit + 0.7, t), 0), cam0 + V3(0, 2, 0)) * ANG(0, rad(180), 0); plus.Size = V3(6.5, 2.2, 0.05) * (0.4 + 0.6 * eout(u)) else plus.CFrame = CF(0, -300, 0) end end
   if t >= hit then glowWall(S, (t - hit) * 14 + SLOT_C - 1, night and CYAN or GOLD, 2) end
-  local cam = (cf * CF(-4.5, -2.0, 17)).Position:Lerp((cf * CF(-3.5, -1.5, 14)).Position, S.ease(k)) + V3(0.15 * sin(t * 40) * sm(hit, hit + 0.05, t) * (1 - sm(hit + 0.05, hit + 0.3, t)), 0, 0)
-  return look(cam, cf.Position + V3(0, 1.4, 0)), 60, (t >= hit and t < hit + 0.25) and 0.03 or 0
+  local cam = (cf * CF(-11, -1.0, 30)).Position:Lerp((cf * CF(-9, -0.5, 26)).Position, S.ease(k)) + V3(0.15 * sin(t * 40) * sm(hit, hit + 0.05, t) * (1 - sm(hit + 0.05, hit + 0.3, t)), 0, 0)
+  return look(cam, cf.Position + V3(0, 3.0, 0)), 66, (t >= hit and t < hit + 0.25) and 0.03 or 0
 end
 mk(104, false, 4.27, 5.30, stoneShot); mk(104, true, 4.27, 5.30, stoneShot)
 -- 5  5.30-6.27  "is a stone in our wall": the whole wall lights up in a wave, tilt up
 local function wallShot(t, k, S, night)
   local sweep = lerp(-1, 14, sm(5.30, 6.0, t))
   glowWall(S, sweep, night and CYAN or GOLD, 3.5)
-  local cam = V3(CX + 24, 3.0, 78):Lerp(V3(CX + 18, 6.0, 74), S.ease(k))
+  local cam = V3(CX + 24, 9.0, 80):Lerp(V3(CX + 18, 10.0, 74), S.ease(k))
   local tgt = V3(CX + 4, lerp(7, 32, sm(5.30, 6.2, t)), 30)
   return look(cam, tgt), 64
 end

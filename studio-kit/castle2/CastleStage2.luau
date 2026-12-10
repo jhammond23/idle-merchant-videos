@@ -85,19 +85,20 @@ local function tag(name, text, w, h, col)   -- a gold "+1" (SurfaceGui, both fac
   return p
 end
 local function fxCore() G.flash("Flash"); G.burst("Spark", C(255, 236, 170)); G.burst("Dust", nil, "dust") end
-function G.giantAt(z, x)   -- feet on the ground at (x, z); faces the castle centre. nil z = back home (-75)
+function G.giantAt(z, x, yaw)   -- feet on the ground at (x, z). nil z = back home (-75, faces +z). yaw defaults to facing the castle centre
   local g = workspace:FindFirstChild("BoneGiant"); if not g then return end
   z = z or -75; x = x or CX
-  g:PivotTo(CF(x, GY, z) * ANG(0, z > 0 and 0 or math.pi, 0))
+  g:PivotTo(CF(x, GY, z) * ANG(0, yaw or (z > 0 and 0 or math.pi), 0))
+  pcall(function() workspace.Terrain.Decoration = false end)   -- no heavy foreground grass blades in the Day 2 opening
 end
 -- ===== opening (both looks share the staging; the lib differs in light and camera) =====
 local function open1(night)
-  G.giantAt(-48); G.wall(); if night then G.torches(stage().StoneWall, 8) end
+  G.giantAt(20, CX, math.pi); G.wall(); if night then G.torches(stage().StoneWall, 8) end
   fxCore()
 end
 local function open2(night)
   G.giantAt(nil); G.wall(); if night then G.torches(stage().StoneWall, 8) end
-  villager(1, CX + 3, CZ + 70, 180, 0); tag("Plus1", "+1", 2.6, 1.7); fxCore()
+  villager(1, CX + 3, CZ + 70, 180, 0); tag("Plus1", "+1", 4.4, 2.8); fxCore()
 end
 local function open3(night)
   G.giantAt(nil); G.wall(); if night then G.torches(stage().StoneWall, 8) end
@@ -105,7 +106,7 @@ local function open3(night)
 end
 local function open4(night)
   G.giantAt(nil); G.wall(); if night then G.torches(stage().StoneWall, 8) end
-  local fl = G.part("FlyStone", V3(3.1, 1.15, 3.0), CF(0, -300, 0), C(150, 152, 158), M.Slate); tag("Plus1", "+1 STONE", 4.5, 1.6); fxCore()
+  local fl = G.part("FlyStone", V3(3.1, 1.15, 3.0), CF(0, -300, 0), C(150, 152, 158), M.Slate); tag("Plus1", "+1 STONE", 6.5, 2.2); fxCore()
 end
 local function open5(night)
   G.giantAt(nil); G.wall(); if night then G.torches(stage().StoneWall, 8) end
