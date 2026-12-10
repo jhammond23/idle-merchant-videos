@@ -213,7 +213,7 @@ end)
 mk(219, 34.89, 36.40, function(t, k, S)
   mobStep(S, t, "stand", 34)
   local out, tan = outV(PEB_A), tanV(PEB_A); local pos0 = polar(PEB_A, 42.3)
-  local cam = pos0 + tan * 15 + out * 1 + V3(0, 17.5, 0)
+  local cam = pos0 + tan * 14 + out * 1 + V3(0, 17.0, 0)
   local fire = 35.25; local recoil = (t > fire and t < fire + 0.25) and 1 or 0
   local top = pebbleOnWall(S, t, {faceTo = pos0 + out * 100, shake = recoil})
   local c = S.act("Cannon"); local muzzle = top + out * 2.4
@@ -223,7 +223,7 @@ mk(219, 34.89, 36.40, function(t, k, S)
   if t > fire and once(S, "fire") then H.burst(S, "Spark", muzzle, 40); H.burst(S, "Dust", muzzle, 30) end
   if t >= fire then H.flash(S, "Flash", t, fire, muzzle, 6, 0.2) end
   popTag(S, "Miss", muzzle + out * 28 + V3(0, 7, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
-  return look(cam, pos0 + out * 9 + V3(0, WT + 0.8, 0)), 62
+  return look(cam, pos0 + out * 4 + V3(0, WT + 0.6, 0)), 62
 end)
 -- 20  36.40-38.30  ball ricochets off three skulls
 mk(220, 36.40, 38.30, function(t, k, S)
@@ -274,14 +274,14 @@ end)
 mk(223, 43.12, 44.80, function(t, k, S)
   giantY(-44 + 44 * sm(43.12, 44.45, t), 100)
   if t > 44.45 and once(S, "stomp") then H.burst(S, "Dust", V3(CX, GY, 90), 90); H.burst(S, "Dust2", V3(CX + 10, GY, 90), 60); H.burst(S, "Dust2", V3(CX - 10, GY, 90), 60) end
-  local cam = V3(CX + 36, 5, 56):Lerp(V3(CX + 34, 9, 52), S.ease(k))
-  return look(cam, V3(CX, lerp(18, 30, sm(43.12, 44.6, t)), 100)), 66, (t > 44.45 and t < 44.8) and 0.09 or 0.02
+  local cam = V3(CX + 52, 12, 52):Lerp(V3(CX + 47, 14, 48), S.ease(k))
+  return look(cam, V3(CX, lerp(20, 30, sm(43.12, 44.6, t)), 100)), 60, (t > 44.45 and t < 44.8) and 0.09 or 0.02
 end)
 -- 24/25/26  Max tiny on the wall top; the giant's knee is at wall-top height
 local MAXA = 24
 local function maxCam()
   local mp = polar(MAXA, 42.3); local out = V3(sin(rad(MAXA)), 0, cos(rad(MAXA))); local tan = V3(cos(rad(MAXA)), 0, -sin(rad(MAXA)))
-  return V3(mp.X, 15, mp.Z) - out * 5 + tan * 2.6 + V3(0, 2.4, 0), V3(mp.X, 15, mp.Z)
+  return V3(mp.X, 15, mp.Z) - out * 10 + tan * 4.5 + V3(0, 4.2, 0), V3(mp.X, 15, mp.Z)
 end
 local function maxAct(S, t)
   local mx = S.act("Max"); local cam, mp = maxCam(); if mx then H.place(mx, V3(mp.X, 15, mp.Z), H.yaw(mp, V3(CX, 15, 100))); M.idle(mx, t, 2) end
@@ -289,12 +289,12 @@ end
 mk(224, 44.80, 46.33, function(t, k, S)
   giantY(0, 100); maxAct(S, t)
   local cam = maxCam(); cam = cam + V3(0, 0, 0) * S.ease(k)
-  return look(cam + V3(0, 0.2 * S.ease(k), 0), V3(CX, 24, 100)), 56, 0.006
+  return look(cam + V3(0, 0.2 * S.ease(k), 0), V3(CX, 26, 100)), 62, 0.006
 end)
 mk(225, 46.76, 48.80, function(t, k, S)
   giantY(0, 100); maxAct(S, t)
   local cam = maxCam()
-  return look(cam, V3(CX, lerp(21, 33, sm(46.76, 48.7, t)), 100)), 56, 0.004
+  return look(cam, V3(CX, lerp(24, 36, sm(46.76, 48.7, t)), 100)), 62, 0.004
 end)
 -- 26  48.80-50.60  hold at chin level; wireframe outline of the wall's missing height
 mk(226, 48.80, 50.60, function(t, k, S)
@@ -302,7 +302,7 @@ mk(226, 48.80, 50.60, function(t, k, S)
   local g = S.stage:FindFirstChild("Ghost"); local kids = cache(S, "gh", function() return g and g:GetChildren() or {} end)
   local u = sm(49.3, 50.2, t); for _, p in ipairs(kids) do p.Transparency = 1 - 0.8 * u * (p.Name:sub(1, 1) == "R" and 1 or 0.6) end
   local cam = maxCam()
-  return look(cam, V3(CX, 33, 100)), 56, 0.003
+  return look(cam, V3(CX, 36, 100)), 62, 0.003
 end)
 -- 27  50.91-53.69  bread 353/1000, lit windows, Max with bread
 mk(227, 50.91, 53.69, function(t, k, S)

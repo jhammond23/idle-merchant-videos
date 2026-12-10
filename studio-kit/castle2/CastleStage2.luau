@@ -141,6 +141,14 @@ local function base(o)   -- night scene: wall, torches, warm fill
   end
   fxCore()
 end
+local function giantLights()   -- warm torch light on the face from the castle side, cold moon rim from behind (giant stands at z=100 facing the castle)
+  local wl = dark("FaceWarm", V3(0.5, 0.5, 0.5), CF(CX, 40, 88), C(0, 0, 0)); wl.Transparency = 1
+  local l1 = Instance.new("PointLight"); l1.Color = C(255, 150, 70); l1.Brightness = 3.2; l1.Range = 60; l1.Parent = wl
+  local wl2 = dark("FaceWarm2", V3(0.5, 0.5, 0.5), CF(CX, 18, 84), C(0, 0, 0)); wl2.Transparency = 1
+  local l3 = Instance.new("PointLight"); l3.Color = C(255, 140, 60); l3.Brightness = 3.0; l3.Range = 50; l3.Parent = wl2
+  local bl = dark("RimBlue", V3(0.5, 0.5, 0.5), CF(CX, 66, 118), C(0, 0, 0)); bl.Transparency = 1
+  local l2 = Instance.new("PointLight"); l2.Color = C(90, 140, 255); l2.Brightness = 5; l2.Range = 60; l2.Parent = bl
+end
 local function loafPart(name, cf)
   local p = dark(name, V3(1.9, 1.0, 1.0), cf or CF(0, -300, 0), C(205, 140, 68), M.SmoothPlastic)
   local m = Instance.new("SpecialMesh"); m.MeshType = Enum.MeshType.Sphere; m.Parent = p; return p
@@ -238,10 +246,10 @@ local function cracks()
   f.Parent = stage()
 end
 S[221] = function() base(); cracks() end
-S[222] = function() base(); cracks() end
-S[223] = function() base(); cracks() end
-S[224] = function() base(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15) end
-S[225] = function() base(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15) end
+S[222] = function() base(); cracks(); giantLights() end
+S[223] = function() base(); cracks(); giantLights() end
+S[224] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15) end
+S[225] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15) end
 local function ghost()
   local f = Instance.new("Model"); f.Name = "Ghost"
   for k = 0, 71 do
@@ -252,12 +260,12 @@ local function ghost()
   end
   f.Parent = stage()
 end
-S[226] = function() base(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15); ghost() end
+S[226] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15); ghost() end
 S[227] = function() base(); pile(353); castAt("CaptainMax", "Max", CX + 6, 21, 0); loafPart("MaxLoaf")
   local bk = WORLD.Dressing.Bakery:GetPivot()
   for i, o in ipairs({-3.5, 0, 3.5}) do local p = dark("Win" .. i, V3(2.0, 2.2, 0.2), CF(bk.Position + bk.RightVector * o + bk.LookVector * 5.2 + V3(0, 1.2, 0), bk.Position + bk.LookVector * 9 + V3(0, 1.2, 0)), C(255, 200, 100), M.Neon) end end
 S[228] = function() base(); villager(1, CX + 1, 56, 180); local f = dark("Lantern", V3(0.6, 0.8, 0.6), CF(0, -300, 0), C(255, 180, 90), M.Neon); local l = Instance.new("PointLight"); l.Color = C(255, 170, 90); l.Range = 14; l.Brightness = 3; l.Parent = f end
-S[229] = function() base(); G.giantAt(88, CX, math.pi); for i = 1, 22 do villager(i, CX + math.random(-8, 8), 56 + i * 1.8, 180) end end
+S[229] = function() base(); giantLights(); G.giantAt(88, CX, math.pi); for i = 1, 22 do villager(i, CX + math.random(-8, 8), 56 + i * 1.8, 180) end end
 S[230] = function() base(); castAt("CaptainMax", "Max", CX + 19, 32.5, 0, WY) end
 local function doorGlow()
   local g = dark("DoorGlow", V3(3.4, 6.4, 0.2), CF(CX - 22.9, 3.5, -16.55), C(255, 190, 110), M.Neon); g.Transparency = 0.1
