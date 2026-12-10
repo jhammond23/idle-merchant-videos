@@ -184,6 +184,8 @@ local function tanV(a) return V3(cos(rad(a)), 0, -sin(rad(a))) end
 local function rigOnWall(S)
   local pos = polar(PEB_A, 42.3); local out = outV(PEB_A)
   return cache(S, "pc", function()
+    for _, c in ipairs(S.stage:GetChildren()) do if c.Name == "PebbleCannon" then c:Destroy() end end
+    for _, c in ipairs(workspace:GetChildren()) do if c.Name == "PebbleCannon" then c:Destroy() end end
     local r = PC.new(S.stage, CFrame.lookAt(V3(pos.X, WT, pos.Z), V3(pos.X, WT, pos.Z) + out))
     r.Model:ScaleTo(PSC); r.aim(14, 0)
     for _, p in ipairs(r.Model:GetDescendants()) do if p:IsA("BasePart") and p.Material ~= Enum.Material.Neon then p.Color = p.Color:Lerp(Color3.new(0, 0, 0), 0.42) end end
@@ -228,7 +230,7 @@ mk(219, 34.89, 36.40, function(t, k, S)
   if t > fire and once(S, "fire") then H.burst(S, "Dust", muzzle, 24) end
   local cam = foot - tan * 12.5 + out * 3 + V3(0, 4.6, 0)
   popTag(S, "Miss", muzzle + out * 14 + V3(0, 6, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
-  return look(cam, foot + out * 2.8 + V3(0, 4.6, 0)), 54
+  return look(cam, foot + out * 1.4 + V3(0, 4.6, 0)), 54
 end)
 -- 20  36.40-38.30  ball ricochets off three skulls
 mk(220, 36.40, 38.30, function(t, k, S)
