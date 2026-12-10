@@ -25,13 +25,13 @@ C.sm, C.lerp = sm, lerp
 -- ===== Bone Giant =====
 function C.giant() return workspace:FindFirstChild("BoneGiant") end
 local function bones(g)
-  if g:GetAttribute("_bk") then return C._bones end
+  if C._bones and C._bonesG == g then return C._bones end
   local mp = g:FindFirstChild("Mesh_0"); local t = {}
   for _, d in ipairs(mp:GetDescendants()) do if d:IsA("Bone") then
     local n = d.Name:gsub("mixamorig:", ""); t[n] = d
     if not d:GetAttribute("BaseCF") then d:SetAttribute("BaseCF", d.CFrame) end
   end end
-  C._bones = t; g:SetAttribute("_bk", true); return t
+  C._bones = t; C._bonesG = g; return t
 end
 -- POSE: degrees {x,y,z} per bone, added to the rest CFrame. SIGN GUESS (to verify first in Studio): spine/neck/head forward = -X, arms and thighs swing forward = +X, shin folds back = -X.
 local ZERO = {0, 0, 0}
