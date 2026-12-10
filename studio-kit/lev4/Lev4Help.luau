@@ -1770,7 +1770,7 @@ function H.crownT(S, t, st, o)
   if o.crownWater ~= nil then inWater = o.crownWater end
   local g = 1 - sm(T4.wipe + 0.1, T4.frost + 0.3, t)                 -- 1 = gold, 0 = plain grey
   local CR = o.crownScale or 0.32
-  local col = C(150, 150, 158):Lerp(C(255, 206, 70), g)
+  local col = C(176, 160, 132):Lerp(C(255, 206, 70), g)
   local ps, cfs = {}, {}
   for i = 1, 12 do
     local p = N["B" .. i]; local a = i / 12 * 6.283

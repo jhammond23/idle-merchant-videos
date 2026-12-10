@@ -120,7 +120,7 @@ D(46, 74.80, 77.56, {update = function(t, k, S)
   local st = H.w4(S, t, {kingLook = V3(0.4, 0, -1), fishK = 3.4}); town(S, t, "smile", st.seEye)
   local kg = kingDo(S, t, "neutral", {neck = {rad(8), 0, 0}}); if kg then M.talk(kg, t, "King", 0.5) end
   local kh = headOf(kg); local e = S.ease(k)
-  return look((kh + V3(2.4, 0, 4.4)):Lerp(kh + V3(10, 14, 40), e), kh:Lerp(V3(14030, -8, -140), e)), lerp(40, 70, e), 0.002
+  return look((kh + V3(3.0, 0.3, -4.0)):Lerp(kh + V3(9, 6, -5), e), kh:Lerp(V3(14030, -8, -140), e)), lerp(40, 66, e), 0.002
 end})
 -- 47  "Lucky you." Me with the crown under my arm, a small grin
 D(47, 77.56, 79.11, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
