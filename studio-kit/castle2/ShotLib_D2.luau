@@ -213,7 +213,7 @@ end)
 mk(219, 34.89, 36.40, function(t, k, S)
   mobStep(S, t, "stand", 34)
   local out, tan = outV(PEB_A), tanV(PEB_A); local pos0 = polar(PEB_A, 42.3)
-  local cam = pos0 + tan * 14 + out * 1 + V3(0, 17.0, 0)
+  local cam = pos0 + tan * 24 + out * 2 + V3(0, 20.0, 0)
   local fire = 35.25; local recoil = (t > fire and t < fire + 0.25) and 1 or 0
   local top = pebbleOnWall(S, t, {faceTo = pos0 + out * 100, shake = recoil})
   local c = S.act("Cannon"); local muzzle = top + out * 2.4
@@ -223,7 +223,7 @@ mk(219, 34.89, 36.40, function(t, k, S)
   if t > fire and once(S, "fire") then H.burst(S, "Spark", muzzle, 40); H.burst(S, "Dust", muzzle, 30) end
   if t >= fire then H.flash(S, "Flash", t, fire, muzzle, 6, 0.2) end
   popTag(S, "Miss", muzzle + out * 28 + V3(0, 7, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
-  return look(cam, pos0 + out * 4 + V3(0, WT + 0.6, 0)), 62
+  return look(cam, pos0 + out * 6 + V3(0, WT + 0.5, 0)), 52
 end)
 -- 20  36.40-38.30  ball ricochets off three skulls
 mk(220, 36.40, 38.30, function(t, k, S)
@@ -306,11 +306,11 @@ mk(226, 48.80, 50.60, function(t, k, S)
 end)
 -- 27  50.91-53.69  bread 353/1000, lit windows, Max with bread
 mk(227, 50.91, 53.69, function(t, k, S)
-  local mx = S.act("Max"); local cam = V3(CX + 8, 5.4, 36):Lerp(V3(CX + 11, 5.6, 34), S.ease(k))
+  local mx = S.act("Max"); local cam = V3(CX - 9, 6.0, 26):Lerp(V3(CX - 4, 6.2, 25), S.ease(k))
   if mx then face(mx, cam); M.idle(mx, t, 4) ; H.arm(mx, 70, 40) end
   local loaf = S.act("MaxLoaf")
   if loaf and mx then local hand = mx:FindFirstChild("RightHand"); local hp = hand and hand.Position or (mx:GetPivot().Position + V3(0, 1, 0)); loaf.CFrame = CF(hp + V3(0, 0.6, 0)) * ANG(0, 0.5, 0.2) end
-  return look(cam, V3(CX + 12, 4.0, 22)), 52
+  return look(cam, V3(CX + 11, 4.2, 22)), 58
 end)
 -- 28  53.82-55.70  gate opens for one more survivor
 mk(228, 53.82, 55.70, function(t, k, S)
@@ -348,13 +348,13 @@ end
 mk(231, 60.77, 62.63, function(t, k, S)
   doorOpen(S, -1.9 * sm(60.9, 62.2, t))
   local g = S.act("DoorGlow"); if g then g.Transparency = 0.1 end
-  local cam = V3(CX - 21, 3.9, -6):Lerp(V3(CX - 22, 3.9, -9), S.ease(k))
+  local cam = V3(CX - 21, 3.9, -1):Lerp(V3(CX - 22, 3.9, -3), S.ease(k))
   return look(cam, DOOR + V3(0, 0.3, 0)), 52
 end)
 -- 32  63.19-64.10  empty doorway, hold
 mk(232, 63.19, 64.10, function(t, k, S)
   doorOpen(S, -1.9)
-  local cam = V3(CX - 22.4, 3.8, -8):Lerp(V3(CX - 22.6, 3.8, -9.5), S.ease(k))
-  return look(cam, DOOR + V3(0, 0.1, 0)), 44
+  local cam = V3(CX - 22.6, 3.8, -2):Lerp(V3(CX - 22.8, 3.8, -3.4), S.ease(k))
+  return look(cam, DOOR + V3(0, 0.3, 0)), 42
 end)
 return L

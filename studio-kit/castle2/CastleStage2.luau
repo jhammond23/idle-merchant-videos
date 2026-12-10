@@ -268,7 +268,8 @@ S[228] = function() base(); villager(1, CX + 1, 56, 180); local f = dark("Lanter
 S[229] = function() base(); giantLights(); G.giantAt(88, CX, math.pi); for i = 1, 22 do villager(i, CX + math.random(-8, 8), 56 + i * 1.8, 180) end end
 S[230] = function() base(); castAt("CaptainMax", "Max", CX + 19, 32.5, 0, WY) end
 local function doorGlow()
-  local g = dark("DoorGlow", V3(3.4, 6.4, 0.2), CF(CX - 22.9, 3.5, -16.55), C(255, 190, 110), M.Neon); g.Transparency = 0.1
+  local g = dark("DoorGlow", V3(3.4, 6.4, 0.2), CF(CX - 22.9, 3.5, -16.55), C(255, 200, 120), M.Neon); g.Transparency = 0.25
+  for _, face in ipairs({Enum.NormalId.Front, Enum.NormalId.Back}) do local sg = Instance.new("SurfaceGui"); sg.Face = face; sg.LightInfluence = 0; local fr = Instance.new("Frame"); fr.Size = UDim2.fromScale(1, 1); fr.BorderSizePixel = 0; fr.BackgroundColor3 = C(255, 255, 255); local gr = Instance.new("UIGradient"); gr.Rotation = 90; gr.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, C(255, 225, 160)), ColorSequenceKeypoint.new(0.6, C(255, 150, 60)), ColorSequenceKeypoint.new(1, C(120, 50, 15))}); gr.Parent = fr; fr.Parent = sg; sg.Parent = g end
   local f = dark("DoorLight", V3(0.5, 0.5, 0.5), CF(CX - 22.9, 4.5, -13.5), C(0, 0, 0)); f.Transparency = 1
   local l = Instance.new("PointLight"); l.Color = C(255, 175, 100); l.Brightness = 4; l.Range = 30; l.Parent = f
 end
