@@ -1323,12 +1323,12 @@ H.DAWN = V3(16400, 6, -150)                       -- the thin line of dawn on th
 local LEGH, TORH, HEADD, RIMPAD, SE_RIMBACK = 520, 680, 400, V3(14, 14, 14), 40
 
 -- ===== lighting =====
-H.PRE.lev4_gold = {ClockTime = 17.4, Brightness = 3.6, Exposure = 0.5, Ambient = C(214, 184, 128), Outdoor = C(236, 204, 150), AtmD = 0.2, AtmC = C(255, 218, 150), AtmDecay = C(255, 180, 90), Haze = 1.2, Glare = 0.7, Tint = C(255, 240, 214), Sat = 0.3, Con = 0.08, Bloom = 1.4, Diff = 1}
-H.PRE.lev4_dim = {ClockTime = 18.7, Brightness = 1.4, Exposure = 0.5, Ambient = C(132, 112, 100), Outdoor = C(150, 126, 108), AtmD = 0.18, AtmC = C(170, 122, 90), AtmDecay = C(60, 40, 40), Haze = 0.8, Glare = 0.2, Tint = C(255, 232, 210), Sat = 0.2, Con = 0.14, Bloom = 1.0, Diff = 0.9}
-H.PRE.lev4_dark = {ClockTime = 19.6, Brightness = 0.3, Exposure = 0.45, Ambient = C(56, 58, 96), Outdoor = C(66, 70, 112), AtmD = 0.18, AtmC = C(16, 18, 44), AtmDecay = C(6, 6, 18), Haze = 0.5, Glare = 0, Tint = C(214, 222, 255), Sat = 0.1, Con = 0.2, Bloom = 1.1, Diff = 0.6}
-H.PRE.lev4_night = {ClockTime = 21.5, Brightness = 0.5, Exposure = 0.75, Ambient = C(96, 100, 150), Outdoor = C(112, 118, 168), AtmD = 0.16, AtmC = C(34, 38, 86), AtmDecay = C(8, 10, 30), Haze = 0.5, Glare = 0, Tint = C(240, 240, 255), Sat = 0.14, Con = 0.2, Bloom = 1.3, Diff = 0.7}
-H.SKY.lev4_gold = {0.3, 0.5, C(255, 214, 130), 0}
-H.SKY.lev4_dim = {0.3, 0.5, C(150, 110, 96), 0}
+H.PRE.lev4_gold = {ClockTime = 17.4, Brightness = 3.6, Exposure = 0.5, Ambient = C(214, 184, 128), Outdoor = C(236, 204, 150), AtmD = 0.05, AtmC = C(255, 218, 150), AtmDecay = C(255, 180, 90), Haze = 0.4, Glare = 0.4, Tint = C(255, 240, 214), Sat = 0.3, Con = 0.08, Bloom = 1.4, Diff = 1}
+H.PRE.lev4_dim = {ClockTime = 18.7, Brightness = 1.4, Exposure = 0.5, Ambient = C(132, 112, 100), Outdoor = C(150, 126, 108), AtmD = 0.05, AtmC = C(170, 122, 90), AtmDecay = C(60, 40, 40), Haze = 0.8, Glare = 0.2, Tint = C(255, 232, 210), Sat = 0.2, Con = 0.14, Bloom = 1.0, Diff = 0.9}
+H.PRE.lev4_dark = {ClockTime = 19.6, Brightness = 0.3, Exposure = 0.45, Ambient = C(56, 58, 96), Outdoor = C(66, 70, 112), AtmD = 0.05, AtmC = C(16, 18, 44), AtmDecay = C(6, 6, 18), Haze = 0.5, Glare = 0, Tint = C(214, 222, 255), Sat = 0.1, Con = 0.2, Bloom = 1.1, Diff = 0.6}
+H.PRE.lev4_night = {ClockTime = 21.5, Brightness = 0.5, Exposure = 0.75, Ambient = C(96, 100, 150), Outdoor = C(112, 118, 168), AtmD = 0.05, AtmC = C(34, 38, 86), AtmDecay = C(8, 10, 30), Haze = 0.5, Glare = 0, Tint = C(240, 240, 255), Sat = 0.14, Con = 0.2, Bloom = 1.3, Diff = 0.7}
+H.SKY.lev4_gold = {1, 1, C(255, 196, 96), 0}
+H.SKY.lev4_dim = {0.9, 0.9, C(140, 98, 74), 0}
 H.SKY.lev4_dark = {0.18, 0.5, C(36, 38, 70), 0}
 H.SKY.lev4_night = {0.2, 0.5, C(60, 66, 120), 0}
 function H.lightAt4(S, t)
