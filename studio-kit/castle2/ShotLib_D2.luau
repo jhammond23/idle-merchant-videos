@@ -71,7 +71,7 @@ mk(207, 8.39, 10.40, function(t, k, S)
     if i > n then p.Transparency = 1 else p.Transparency = 0; local hot = i > n - 55 and t < 10.2
       p.Material = hot and Enum.Material.Neon or Enum.Material.Slate; p.Color = hot and CYAN or (p:GetAttribute("Base") or p.Color); if not p:GetAttribute("Base") and not hot then p:SetAttribute("Base", p.Color) end end end end
   local cam = V3(CX - 36, 12, 78):Lerp(V3(CX - 28, 13, 73), S.ease(k))
-  return look(cam, V3(CX - 8, 8, 44)), 64
+  return look(cam, V3(CX - 8, 19, 44)), 64
 end)
 -- 8  10.40-12.58  finished wall, torches
 mk(208, 10.40, 12.58, function(t, k, S)
