@@ -98,9 +98,9 @@ function K.mk(L, n, light, fn, o)
     far = o.far, focusR = o.focusR,
     focus = o.focus and function(t, S) local d = o.focus; if type(d) == "function" then return d(t - t0, t1 - t0, S) end return d end or nil,
     init = function(S) pcall(function() workspace.Terrain.Decoration = false end)
-      if _G.KD_LASTLIGHT ~= light then _G.KD_LASTLIGHT = light; if not o.noprobe then task.wait(o.probe or 9) end end   -- the lighting probe lags ~8 s behind a new preset: let it settle before the take
+      if _G.KD_LASTLIGHT ~= light then _G.KD_LASTLIGHT = light; if o.probe then task.wait(o.probe) end end   -- the lighting probe lags ~8 s behind a new preset: let it settle before the take
       if o.init then o.init(S, t1 - t0, t0) end end,
-    update = function(t, k, S) return fn(t - t0, t1 - t0, S, t) end}
+    update = function(t, k, S) S.light(S._kdLt or light); return fn(t - t0, t1 - t0, S, t) end}   -- re-apply the preset every frame: something resets the lighting mid-take
   return L[n]
 end
 -- joint override: Motion.over in play, plus a direct Transform in Edit (previews)
@@ -123,7 +123,7 @@ function K.cam(pos, target, yaw, pitch, roll)
   return cf
 end
 -- light switch inside a shot (once per change)
-function K.lightOnce(S, name) if S._kdLt ~= name then S._kdLt = name; S.light(name) end end
+function K.lightOnce(S, name) if S._kdLt ~= name then S._kdLt = name end end
 -- soft head/tail shake
 function K.shk(lt, dur, base, peak, at, w) return (base or 0.002) + (peak or 0) * math.exp(-((lt - (at or 0)) / (w or 0.15)) ^ 2) end
 
