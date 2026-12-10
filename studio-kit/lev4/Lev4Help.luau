@@ -1411,8 +1411,8 @@ function H.sePose(S, P, st)
   local eyeC = L(1, 48, -39).Position
   local ep = eyeC + fwd * (3 * SC)
   local iris, eye, halo = N.Iris, N.Eye, N.Halo
-  if iris then iris.Transparency = 0.5; put("Iris", face(eyeC + fwd * (1 * SC)), V3(30, 27, 5) * SC * eK) end
-  if eye then put("Eye", face(ep), V3(9, 8.5, 4) * SC * eK) end
+  if iris then iris.Transparency = 0.7; put("Iris", face(eyeC + fwd * (1 * SC)), V3(24, 21, 4) * SC * eK) end
+  if eye then put("Eye", face(ep), V3(7, 6.5, 3) * SC * eK) end
   if halo then halo.Transparency = 0.94 - 0.03 * sin(t * 3.1); put("Halo", face(ep + fwd * 20), V3(34, 34, 6) * SC * eK) end
   local fl = N.EyeStar; if fl then put("EyeStar", CF(ep + fwd * (6 * SC))) end
   -- the mouth: a swirl of stars (always turning, wider while it eats)
