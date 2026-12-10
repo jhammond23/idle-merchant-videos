@@ -73,7 +73,7 @@ local function door(state)
   local m = Instance.new("Model"); m.Name = "IronDoor"
   local gy = G.groundY(X0, H.DZ - 8)
   local DZ = H.DZ
-  local stone, dark, tun = C(170, 156, 136), C(112, 100, 90), C(40, 30, 24)
+  local stone, dark, tun = C(170, 156, 136), C(112, 100, 90), C(120, 86, 52)
   G.part("PierL", V3(8, 42, 11), CF(X0 - 18, gy + 21, DZ), stone, M.Slate, nil, m)
   G.part("PierR", V3(8, 42, 11), CF(X0 + 18, gy + 21, DZ), stone, M.Slate, nil, m)
   G.part("Lintel", V3(44, 9, 12), CF(X0, gy + 46, DZ), stone, M.Slate, nil, m)
@@ -87,8 +87,10 @@ local function door(state)
   G.part("Gate", V3(31.5, 43, 1), CF(X0, gy + 21.5, DZ + 51), C(14, 8, 4), M.SmoothPlastic, nil, m)
   local glow = G.part("GoldGlow", V3(28, 40, 0.4), CF(X0, gy + 20.5, DZ + 50.2), C(255, 150, 40), M.Neon, nil, m); glow.Transparency = 1
   local gl = Instance.new("SurfaceLight"); gl.Face = Enum.NormalId.Front; gl.Range = 60; gl.Brightness = 0; gl.Angle = 90; gl.Color = C(255, 210, 140); gl.Parent = glow
+  local haze = G.part("Haze", V3(28.5, 41, 0.2), CF(X0, gy + 20.5, DZ + 2.2), C(255, 176, 84), M.Neon, nil, m); haze.Transparency = 1; haze.CastShadow = false
+  local haze2 = G.part("Haze2", V3(29, 42, 0.2), CF(X0, gy + 21, DZ + 18), C(255, 150, 60), M.Neon, nil, m); haze2.Transparency = 1; haze2.CastShadow = false
   local mouth = G.part("MouthLight", V3(1, 1, 1), CF(X0, gy + 16, DZ + 2), C(0, 0, 0), M.SmoothPlastic, nil, m); mouth.Transparency = 1
-  local ml = Instance.new("PointLight"); ml.Range = 26; ml.Brightness = 0; ml.Color = C(255, 205, 130); ml.Shadows = false; ml.Parent = mouth
+  local ml = Instance.new("PointLight"); ml.Range = 40; ml.Brightness = 0; ml.Color = C(255, 205, 130); ml.Shadows = false; ml.Parent = mouth
   -- the leaf (hinged at its left edge for the swing in, and at its bottom for the fall in)
   local leaf = Instance.new("Model"); leaf.Name = "Leaf"; leaf.Parent = m
   local iron = C(64, 56, 52)
