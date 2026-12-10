@@ -41,7 +41,7 @@ local function glowStones(S, pos, rr, t, t0, dur)   -- stones flash gold in a ri
 end
 local function giantStand(S, spec, r, dy, dt)
   local g = K.giant(); K.pose(g, spec or K.STAND); K.place(g, A, r or R, dy or 0); K.alignKnee(g, A)
-  if dt then g:PivotTo(g:GetPivot() + TAN * dt); K.syncEyes(g) end
+  if dt then g:PivotTo(g:GetPivot() + K.tan(A) * dt); K.syncEyes(g) end
   return g
 end
 local function fusePos(rig) local b = rig.Model:FindFirstChild("Recoil barrel"); if not b then return rig.Model:GetPivot().Position end local cf, sz = b:GetBoundingBox(); return (cf * CF(0, sz.Y * 0.5, sz.Z * 0.5)).Position end
