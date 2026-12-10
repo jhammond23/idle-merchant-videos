@@ -254,9 +254,9 @@ local function ghost()
   local f = Instance.new("Model"); f.Name = "Ghost"
   for k = 0, 71 do
     local a0, a1 = rad(18 + k * 4.5), rad(18 + (k + 1) * 4.5)
-    local p0 = V3(CX + math.sin(a0) * 42.3, 31.7, CZ + math.cos(a0) * 42.3); local p1 = V3(CX + math.sin(a1) * 42.3, 31.7, CZ + math.cos(a1) * 42.3)
+    local p0 = V3(CX + math.sin(a0) * 42.3, 22.5, CZ + math.cos(a0) * 42.3); local p1 = V3(CX + math.sin(a1) * 42.3, 22.5, CZ + math.cos(a1) * 42.3)
     local b = dark("R" .. k, V3(0.3, 0.3, (p1 - p0).Magnitude + 0.1), CF((p0 + p1) / 2, p1), C(110, 255, 235), M.Neon); b.Transparency = 0.2; b.Parent = f
-    if k % 3 == 0 then local v = dark("P" .. k, V3(0.25, 16.7, 0.25), CF(p0 - V3(0, 8.35, 0)), C(110, 255, 235), M.Neon); v.Transparency = 0.45; v.Parent = f end
+    if k % 3 == 0 then local v = dark("P" .. k, V3(0.25, 7.5, 0.25), CF(p0 - V3(0, 3.75, 0)), C(110, 255, 235), M.Neon); v.Transparency = 0.45; v.Parent = f end
   end
   f.Parent = stage()
 end
