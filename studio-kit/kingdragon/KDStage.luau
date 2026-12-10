@@ -1,0 +1,398 @@
+-- ServerStorage.KDStage (Claude, 12-10): stages for "THE KING SOLD MY DRAGON (FOR FIREWOOD)". SeqServer calls G.clear() then G.SHOTS[n]() (n = 401..441 = script lines 1..41).
+-- Sets live far apart (KDCommon.P). Dragon / cutaway / ship / boat / forge / stairs are ASTRA's (Ember + DragonSets): here only the stand-in dragon (blocking) is used.
+local SS = game:GetService("ServerStorage")
+local RS = game:GetService("ReplicatedStorage")
+local KD = require(RS:WaitForChild("KDCommon"))
+local KL = require(RS:WaitForChild("KDLocations"))
+local G = {SHOTS = {}, B = {}}
+local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
+local C = Color3.fromRGB
+local M = Enum.Material
+local rad, sin, cos, floor, pi = math.rad, math.sin, math.cos, math.floor, math.pi
+local P = KD.P
+
+local function stage() return workspace.Stage end
+function G.clear() local s = workspace:FindFirstChild("Stage"); if s then s:ClearAllChildren() end end
+
+local function part(par, name, size, cf, col, mat, shape)
+  local p = Instance.new("Part"); p.Name = name; p.Size = size; p.CFrame = cf; p.Color = col; p.Material = mat or M.SmoothPlastic
+  p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
+  if shape then p.Shape = shape end; p.Parent = par; return p
+end
+local function ball(par, name, size, cf, col, mat) return part(par, name, size, cf, col, mat, Enum.PartType.Ball) end
+local function cyl(par, name, a, b, r, col, mat)   -- cylinder between two points
+  local d = b - a; local cf = CFrame.lookAt((a + b) / 2, b) * ANG(0, rad(90), 0)
+  return part(par, name, V3(d.Magnitude, r * 2, r * 2), cf, col, mat, Enum.PartType.Cylinder)
+end
+local function model(name, par) local m = Instance.new("Model"); m.Name = name; m.Parent = par or stage(); return m end
+local function light(par, col, br, rng) local l = Instance.new("PointLight"); l.Color = col; l.Brightness = br; l.Range = rng; l.Shadows = false; l.Parent = par; return l end
+local function emitter(par, name, o)
+  local e = Instance.new("ParticleEmitter"); e.Name = name; e.Texture = o.tex or "rbxasset://textures/particles/smoke_main.dds"; e.Rate = o.rate or 0
+  e.Color = ColorSequence.new(o.col or C(255, 255, 255)); e.LightEmission = o.le or 0; e.LightInfluence = o.li or 1
+  e.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, o.s0 or 1), NumberSequenceKeypoint.new(1, o.s1 or 2)})
+  e.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, o.a0 or 0.2), NumberSequenceKeypoint.new(0.8, o.a1 or 0.6), NumberSequenceKeypoint.new(1, 1)})
+  e.Lifetime = NumberRange.new(o.l0 or 1, o.l1 or 2); e.Speed = NumberRange.new(o.v0 or 2, o.v1 or 6); e.SpreadAngle = Vector2.new(o.spread or 180, o.spread or 180)
+  e.Acceleration = o.acc or V3(); e.Drag = o.drag or 0; e.EmissionDirection = o.dir or Enum.NormalId.Top; e.Rotation = NumberRange.new(0, 360); e.RotSpeed = NumberRange.new(-40, 40)
+  if o.shape then e.Shape = o.shape; e.ShapeStyle = Enum.ParticleEmitterShapeStyle.Volume end
+  e.Parent = par; return e
+end
+G.part, G.ball, G.cyl, G.model, G.light, G.emitter = part, ball, cyl, model, light, emitter
+
+-- ===== cast =====
+local function cast(name, as, pos, face, par)   -- pos = ground point; face = world point to look at (flat)
+  local src = SS.Cast:FindFirstChild(name); local m = src:Clone(); m.Name = as or name
+  local hum = m:FindFirstChildOfClass("Humanoid"); local hrp = m.HumanoidRootPart; hrp.Anchored = true
+  local hip = hum.HipHeight + hrp.Size.Y / 2; m:SetAttribute("Hip", hip)
+  local d = V3(face.X - pos.X, 0, face.Z - pos.Z); if d.Magnitude < 0.01 then d = V3(0, 0, -1) end
+  local p0 = pos + V3(0, hip, 0)
+  m:PivotTo(CFrame.lookAt(p0, p0 + d)); m.Parent = par or stage(); return m
+end
+G.cast = cast
+local function weld(m, limbName, p, off)   -- hang a part on a limb (massless, follows animation)
+  local limb = m:FindFirstChild(limbName, true); p.CFrame = limb.CFrame * off
+  p.Anchored = false; p.Massless = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false
+  local w = Instance.new("WeldConstraint"); w.Part0 = limb; w.Part1 = p; w.Parent = p; p.Parent = m; return p
+end
+G.weld = weld
+local function apron(m)
+  local u = m:FindFirstChild("UpperTorso"); local s = u.Size
+  local a = part(m, "Apron", V3(s.X * 1.02, s.Y * 1.7, 0.16), u.CFrame, C(250, 248, 240), M.Fabric)
+  weld(m, "UpperTorso", a, CF(0, -s.Y * 0.42, -(s.Z / 2 + 0.1)))
+  local band = part(m, "ApronBand", V3(s.X * 1.04, 0.22, s.Z + 0.25), u.CFrame, C(226, 70, 60), M.Fabric)
+  weld(m, "UpperTorso", band, CF(0, -s.Y * 0.18, 0))
+  local top = part(m, "ApronTop", V3(s.X * 0.55, s.Y * 0.5, 0.14), u.CFrame, C(250, 248, 240), M.Fabric)
+  weld(m, "UpperTorso", top, CF(0, s.Y * 0.18, -(s.Z / 2 + 0.09)))
+end
+local function bakerHat(m)
+  local h = m:FindFirstChild("Head"); if not h then return end
+  local s = h.Size
+  local a = part(m, "ChefBand", V3(s.X * 1.02, 0.4, s.Z * 1.02), h.CFrame, C(255, 255, 255), M.Fabric)
+  weld(m, "Head", a, CF(0, s.Y * 0.5 + 0.1, 0))
+  local b = ball(m, "ChefPuff", V3(s.X * 1.25, s.Y * 0.85, s.Z * 1.25), h.CFrame, C(255, 255, 255), M.Fabric)
+  weld(m, "Head", b, CF(0, s.Y * 0.5 + 0.7, 0))
+end
+local function loaf(par, size, col)
+  local l = ball(par, "Loaf", V3(size * 1.7, size * 0.95, size * 1.1), CF(), col or C(222, 152, 62), M.SmoothPlastic)
+  return l
+end
+local function loafSlashes(l)   -- three darker scores on the top
+  for i = -1, 1 do local s = part(l.Parent, "Score", V3(l.Size.X * 0.09, 0.06, l.Size.Z * 0.5), l.CFrame, C(160, 96, 36), M.SmoothPlastic); s.Name = "Score"; s:SetAttribute("Dx", i * l.Size.X * 0.22); s:SetAttribute("Dy", l.Size.Y * 0.44) end
+end
+G.apron, G.bakerHat, G.loaf = apron, bakerHat, loaf
+
+-- ===== BAKERY (404) =====
+-- Bright open-fronted bakery on a sunny street. Camera side: +Z. Shop facade at z=-14, kids stand on the street in front of it.
+function G.bake()
+  local O = P.bake; local m = model("Bake")
+  local function at(x, y, z) return CF(O.X + x, O.Y + y, O.Z + z) end
+  part(m, "Street", V3(600, 2, 600), at(0, -1, 0), C(176, 158, 132), M.Cobblestone)
+  part(m, "Pavement", V3(70, 0.3, 26), at(0, 0.15, -4), C(214, 196, 168), M.Slate)
+  -- facade
+  local wall, beam, roof, cream = C(244, 222, 178), C(122, 78, 46), C(184, 78, 52), C(250, 236, 205)
+  part(m, "FacadeL", V3(26, 18, 2), at(-22, 9, -14), wall, M.SmoothPlastic)
+  part(m, "FacadeR", V3(26, 18, 2), at(22, 9, -14), wall, M.SmoothPlastic)
+  part(m, "FacadeTop", V3(18, 8, 2), at(0, 14, -14), wall, M.SmoothPlastic)
+  part(m, "Sill", V3(18, 4, 2.6), at(0, 2, -13.7), beam, M.WoodPlanks)
+  part(m, "Backroom", V3(70, 18, 2), at(0, 9, -30), wall, M.SmoothPlastic)
+  part(m, "SideL", V3(2, 18, 18), at(-35, 9, -22), wall, M.SmoothPlastic); part(m, "SideR", V3(2, 18, 18), at(35, 9, -22), wall, M.SmoothPlastic)
+  part(m, "Floor", V3(70, 0.4, 18), at(0, 0.2, -22), C(150, 104, 66), M.WoodPlanks)
+  part(m, "Ceiling", V3(70, 1, 18), at(0, 18.5, -22), C(120, 76, 44), M.WoodPlanks)
+  for _, x in ipairs({-35, -12, 12, 35}) do part(m, "Post", V3(1.6, 18, 1.6), at(x, 9, -13), beam, M.Wood) end
+  part(m, "BeamTop", V3(72, 1.6, 1.6), at(0, 18, -13), beam, M.Wood)
+  -- roof (two slabs) + chimney
+  part(m, "RoofFront", V3(76, 1.4, 20), at(0, 22, -19) * ANG(rad(-18), 0, 0) * CF(0, 0, 4), roof, M.Slate)
+  part(m, "RoofBack", V3(76, 1.4, 14), at(0, 22.5, -33) * ANG(rad(20), 0, 0), roof, M.Slate)
+  part(m, "Chimney", V3(4, 12, 4), at(-20, 26, -26), C(150, 90, 70), M.Brick)
+  -- striped awning over the pavement
+  for i = 0, 15 do
+    local x = -30 + i * 4
+    part(m, "Awning", V3(4, 0.4, 12), at(x + 2, 15.2, -8) * ANG(rad(16), 0, 0), (i % 2 == 0) and C(228, 62, 54) or C(255, 250, 240), M.Fabric)
+  end
+  -- sign
+  local sg = part(m, "Sign", V3(20, 4.4, 0.6), at(0, 19.5, -12.6), C(96, 58, 34), M.Wood)
+  local gui = Instance.new("SurfaceGui"); gui.Face = Enum.NormalId.Front; gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; gui.PixelsPerStud = 40; gui.Parent = sg
+  local tl = Instance.new("TextLabel"); tl.Size = UDim2.fromScale(1, 1); tl.BackgroundTransparency = 1; tl.Text = "BAKERY"; tl.TextColor3 = C(255, 222, 120); tl.Font = Enum.Font.FredokaOne; tl.TextScaled = true; tl.Parent = gui
+  -- counter and display inside the open front
+  part(m, "Counter", V3(18, 3.4, 3), at(0, 1.7, -10.5), C(150, 100, 60), M.WoodPlanks)
+  part(m, "CounterTop", V3(19, 0.4, 3.6), at(0, 3.6, -10.5), C(236, 206, 150), M.Wood)
+  for i = -3, 3 do local l = loaf(m, 1.0); l.CFrame = at(i * 2.4, 4.4, -10.5); local sc = part(m, "Crust", V3(0.2, 0.2, 0.2), at(0, -50, 0), C(160, 96, 36)); sc:Destroy() end
+  for r = 0, 3 do
+    part(m, "Shelf", V3(30, 0.4, 2), at(-20, 4 + r * 3.4, -28.5), beam, M.Wood); part(m, "Shelf", V3(30, 0.4, 2), at(20, 4 + r * 3.4, -28.5), beam, M.Wood)
+    for i = 0, 6 do
+      local l = loaf(m, 0.9, (i % 2 == 0) and C(222, 152, 62) or C(200, 126, 50)); l.CFrame = at(-31 + i * 4.2, 5.1 + r * 3.4, -28.5)
+      local l2 = loaf(m, 0.9, (i % 2 == 0) and C(200, 126, 50) or C(222, 152, 62)); l2.CFrame = at(9 + i * 4.2, 5.1 + r * 3.4, -28.5)
+    end
+  end
+  local oven = part(m, "Oven", V3(10, 9, 4), at(0, 4.5, -27), C(110, 70, 60), M.Brick)
+  local fire = part(m, "OvenFire", V3(5, 3.6, 0.5), at(0, 3.6, -24.8), C(255, 160, 60), M.Neon); light(fire, C(255, 190, 110), 2, 26)
+  for _, x in ipairs({-18, 18}) do local lamp = ball(m, "Lamp", V3(2, 2, 2), at(x, 13, -20), C(255, 232, 170), M.Neon); light(lamp, C(255, 232, 190), 1.6, 28) end
+  -- baskets and crates on the pavement
+  for i, x in ipairs({-17, 17}) do
+    part(m, "Crate", V3(3.4, 2.4, 3.4), at(x, 1.2, -7), C(170, 120, 70), M.WoodPlanks)
+    for j = -1, 1 do local l = loaf(m, 0.7); l.CFrame = at(x + j * 1.1, 2.8, -7) end
+  end
+  -- side houses and trees so the street is not empty
+  local hc = {C(232, 200, 160), C(200, 224, 232), C(238, 214, 186), C(226, 188, 170)}
+  for i, h in ipairs({{-58, -8, 22, 26}, {58, -8, 22, 26}, {-90, 12, 26, 20}, {92, 14, 26, 24}, {-62, 40, 24, 22}, {60, 44, 24, 22}}) do
+    local x, z, w, ht = h[1], h[2], h[3], h[4]
+    part(m, "House", V3(w, ht, w), at(x, ht / 2, z), hc[(i - 1) % 4 + 1], M.SmoothPlastic)
+    part(m, "HouseRoof", V3(w + 3, 1.2, w + 3), at(x, ht + 1.4, z), C(170 + i * 4, 80, 56), M.Slate)
+    part(m, "HouseRoof2", V3(w - 2, 3, w - 2), at(x, ht + 2.6, z), C(176, 84, 58), M.Slate)
+    part(m, "Door", V3(4.4, 7.4, 0.4), at(x, 3.7, z + (z > 0 and -w / 2 - 0.2 or w / 2 + 0.2)), beam, M.Wood)
+  end
+  for i, tp in ipairs({{-42, 18}, {44, 20}, {-78, 36}, {80, 34}, {-30, 52}, {32, 54}}) do
+    cyl(m, "Trunk", at(tp[1], 0, tp[2]).Position, at(tp[1], 9, tp[2]).Position, 1.4, C(110, 76, 48), M.Wood)
+    ball(m, "Crown", V3(15, 13, 15), at(tp[1], 12.5, tp[2]), C(96 + i * 3, 156, 78), M.Grass)
+    ball(m, "Crown2", V3(10, 9, 10), at(tp[1] + 2, 16.5, tp[2] - 1), C(116, 176, 88), M.Grass)
+  end
+  -- far hills
+  for i = -3, 3 do ball(m, "Hill", V3(240, 80, 200), at(i * 190, -22, 300), C(124 + i * 3, 168, 104), M.Grass) end
+  -- fixups for loaf scores
+  for _, d in ipairs(m:GetDescendants()) do if d.Name == "Loaf" and d:IsA("BasePart") and d.Parent == m then
+    for k = -1, 1 do local s = part(m, "Score", V3(d.Size.X * 0.08, 0.1, d.Size.Z * 0.55), d.CFrame * CF(k * d.Size.X * 0.22, d.Size.Y * 0.44, 0) * ANG(0, rad(22), 0), C(150, 88, 34), M.SmoothPlastic) end
+  end end
+  -- cast
+  local face = O + V3(0, 3, 40)
+  local kids = {{"TownKidFinn", -2.6, -3.2}, {"TownKidPip", 2.2, -2.6}, {"TownKidNell", -5.6, -5.6}, {"TownKidBea", 5.6, -5.4}}
+  for _, k in ipairs(kids) do
+    local c = cast(k[1], k[1], O + V3(k[2], 0, k[3]), face, m); apron(c)
+    local l = loaf(c, 0.95); weld(c, "UpperTorso", l, CF(0, 0.5, -1.7)); l.Name = "HeldLoaf"
+    for j = -1, 1 do local s = part(c, "Score", V3(l.Size.X * 0.08, 0.1, l.Size.Z * 0.55), CF(), C(150, 88, 34)); weld(c, "UpperTorso", s, CF(j * l.Size.X * 0.22, 0.5 + l.Size.Y * 0.44, -1.7) * ANG(0, rad(22), 0)) end
+  end
+  local bk = cast("Baker", "Baker", O + V3(0, 0.4, -8), face, m); apron(bk); bakerHat(bk)
+  local bl = loaf(bk, 1.5); weld(bk, "UpperTorso", bl, CF(0, 0.6, -2.3)); bl.Name = "HeldLoaf"
+  return m
+end
+
+-- ===== FIELD (sun over fields) =====
+function G.field()
+  local O = P.field; local m = model("Field")
+  local function at(x, y, z) return CF(O.X + x, O.Y + y, O.Z + z) end
+  part(m, "Land", V3(1600, 2, 1600), at(0, -1, 0), C(206, 170, 74), M.Grass)
+  for i = 0, 5 do part(m, "Row", V3(400, 0.4, 5), at(60, 0.1, -50 + i * 14), C(222, 184, 80 - i * 4), M.Grass) end
+  local rng = Random.new(7)
+  for i = 1, 700 do
+    local x, z = rng:NextNumber(8, 90), rng:NextNumber(-34, 34)
+    local h = rng:NextNumber(3.0, 4.4)
+    local s = part(m, "Wheat", V3(0.22, h, 0.22), at(x, h / 2, z) * ANG(rng:NextNumber(-0.12, 0.12), 0, rng:NextNumber(-0.12, 0.12)), C(232, 196, 90), M.SmoothPlastic)
+    local hd = part(m, "WheatHead", V3(0.5, 1.5, 0.5), at(x, h + 0.5, z), C(248, 212, 100), M.SmoothPlastic)
+  end
+  -- a fence line and a lone tree for scale
+  for i = 0, 18 do part(m, "FencePost", V3(0.7, 4.2, 0.7), at(20 + i * 4, 2.1, -10), C(104, 72, 44), M.Wood) end
+  part(m, "FenceRail", V3(80, 0.5, 0.4), at(56, 3.6, -10), C(120, 84, 52), M.Wood); part(m, "FenceRail", V3(80, 0.5, 0.4), at(56, 2.2, -10), C(120, 84, 52), M.Wood)
+  cyl(m, "Trunk", at(110, 0, 20).Position, at(110, 14, 20).Position, 2.2, C(96, 68, 44), M.Wood)
+  ball(m, "Crown", V3(30, 24, 30), at(110, 24, 20), C(110, 150, 70), M.Grass)
+  -- chalk drawing wall for the "drawing comes alive" start of the shot (stone with a chalk sun), kept near the field set
+  return m
+end
+
+-- chalk-drawing wall: stone panel with a chalk picture (kind = "sun" | "sea" | "sky")
+function G.drawing(kind, origin)
+  local m = model("Draw_" .. kind)
+  part(m, "Wall", V3(40, 28, 3), CF(origin), C(108, 100, 96), M.Slate)
+  for i = 0, 5 do part(m, "Block", V3(40, 0.25, 3.2), CF(origin) * CF(0, -13 + i * 5.2, 0), C(84, 78, 76), M.Slate) end
+  local ch = C(250, 246, 232)
+  local z = -1.65
+  local function bar(a, b, w)
+    local d = b - a; local cf = CFrame.lookAt(CF(origin).Position + (a + b) / 2 + V3(0, 0, z), CF(origin).Position + b + V3(0, 0, z))
+    part(m, "Chalk", V3(w or 0.7, 0.4, d.Magnitude), cf, ch, M.SmoothPlastic)
+  end
+  if kind == "sun" then
+    ball(m, "ChalkSunFill", V3(11, 11, 0.5), CF(origin) * CF(0, 1, z), C(255, 214, 90), M.Neon).CFrame = CF(origin) * CF(0, 1, z) * ANG(0, rad(90), 0)
+    for i = 0, 11 do local a = i * pi / 6; bar(V3(cos(a) * 8, 1 + sin(a) * 8, 0), V3(cos(a) * 12.4, 1 + sin(a) * 12.4, 0), 0.9) end
+    bar(V3(-18, -8, 0), V3(18, -8, 0), 0.9)
+  elseif kind == "sea" then
+    for r = 0, 3 do for i = 0, 7 do local x = -17 + i * 4.4; bar(V3(x, 6 - r * 5, 0), V3(x + 2.2, 8 - r * 5, 0), 0.8); bar(V3(x + 2.2, 8 - r * 5, 0), V3(x + 4.4, 6 - r * 5, 0), 0.8) end end
+  else
+    for _, c in ipairs({{-8, 4, 1.0}, {7, 8, 1.2}, {0, -4, 1.4}}) do
+      for i = 0, 3 do ball(m, "ChalkCloud", V3(8 * c[3] - i, 5 * c[3], 0.5), CF(origin) * CF(c[1] + (i - 1.5) * 4.2 * c[3], c[2] + (i % 2) * 1.6, z), C(250, 248, 240), M.Neon) end
+    end
+  end
+  return m
+end
+
+-- ===== SEA CLIFF (Astra kit) =====
+function G.cliff() local k = KL.SeaCliff.new(stage(), CF(P.cliff)); return k end
+
+-- ===== THRONE ROOM (Astra kit) =====
+function G.throne(origin) local k = KL.ThroneRoom.new(stage(), CF(origin or P.throne)); return k end
+
+-- a log: rounded wood with pale end rings
+local function log(par, name, cf, len, r)
+  local l = part(par, name, V3(len, r * 2, r * 2), cf, C(138, 90, 52), M.Wood, Enum.PartType.Cylinder)
+  for _, s in ipairs({-1, 1}) do local e = part(par, name .. "End", V3(0.08, r * 1.6, r * 1.6), cf * CF(s * (len / 2 + 0.01), 0, 0), C(226, 190, 128), M.Wood, Enum.PartType.Cylinder) end
+  return l
+end
+G.log = log
+function G.woodPile(par, origin, cols, rows, depth, len, r)   -- mountain of firewood (pyramid)
+  for row = 0, rows - 1 do
+    local n = cols - row
+    for i = 0, n - 1 do
+      for d = 0, depth - 1 do
+        local x = (i - (n - 1) / 2) * (r * 2.05)
+        local cf = CF(origin) * CF(x, r + row * r * 1.8, (d - (depth - 1) / 2) * len * 1.0) * ANG(0, rad(90), 0) * ANG(0, 0, rad(((i + row + d) % 3 - 1) * 2))
+        -- logs run along Z (axis X rotated 90 deg about Y)
+        log(par, "FireLog", cf, len, r * (0.92 + ((i * 7 + d * 3 + row) % 5) * 0.04))
+      end
+    end
+  end
+end
+
+function G.throneAct()
+  local k = G.throne(P.throne); local m = k.Model
+  -- king on the throne, merchant on the dais with a mountain of firewood
+  local king = cast("King", "King", P.throne + V3(0, 3.55, -18.5), P.throne + V3(0, 0, 40), stage())
+  local mer = cast("Merchant", "Merchant", P.throne + V3(-7.4, 0.2, -9.6), P.throne + V3(0, 0, -16), stage())
+  local pile = model("Firewood")
+  G.woodPile(pile, P.throne + V3(-11.6, 0.1, -3.4), 8, 7, 3, 3.6, 0.78)
+  return k, king, mer
+end
+
+-- ===== FROZEN THRONE ROOM (439) =====
+local function icicle(par, pos, len, w)
+  local top = part(par, "Icicle", V3(w, len * 0.62, w), CF(pos - V3(0, len * 0.31, 0)), C(196, 232, 255), M.Ice, Enum.PartType.Ball); top.Transparency = 0.18
+  local tip = part(par, "IcicleTip", V3(w * 0.5, len * 0.7, w * 0.5), CF(pos - V3(0, len * 0.72, 0)), C(214, 240, 255), M.Ice, Enum.PartType.Ball); tip.Transparency = 0.1
+  local pt = part(par, "IcicleTip2", V3(w * 0.22, len * 0.5, w * 0.22), CF(pos - V3(0, len * 0.98, 0)), C(232, 248, 255), M.Ice, Enum.PartType.Ball); pt.Transparency = 0.05
+end
+G.icicle = icicle
+function G.frozen()
+  local O = P.frozen
+  local k = G.throne(O); local m = k.Model
+  for _, d in ipairs(m:GetDescendants()) do
+    if d:IsA("BasePart") then
+      local n = d.Name
+      if n == "Honed flagstone" then d.Material = M.Ice; d.Color = C(176, 206, 232)
+      elseif n == "Lancet glass" then d.Material = M.Neon; d.Color = C(255, 176, 84); d.Transparency = 0
+      elseif n == "Velvet runner" then d.Color = d.Color:Lerp(C(240, 246, 255), 0.55)
+      else d.Color = d.Color:Lerp(C(226, 238, 255), 0.30) end
+    end
+  end
+  local fx = model("Frost")
+  local rng = Random.new(11)
+  -- icicles: ceiling ribs, canopy valance, chandeliers, gallery rails
+  for i = 1, 70 do
+    local x = rng:NextNumber(-15, 15); local z = rng:NextNumber(-24, 22)
+    local y = 15.4 + (22.5 - math.abs(x) * 0.55 - 15.4) * 0.55 + 4
+    icicle(fx, O + V3(x, math.min(y, 21), z), rng:NextNumber(2.4, 5.2), rng:NextNumber(0.4, 0.8))
+  end
+  for i = 0, 17 do local u = (i + 0.5) / 18; icicle(fx, O + V3(-4.56 + 9.12 * u, 11.6, -15.7), rng:NextNumber(1.2, 2.4), 0.42) end
+  for _, z in ipairs({-9, 12}) do for kk = 0, 7 do local a = kk * pi / 4; icicle(fx, O + V3(2.35 * cos(a), 16.2, z + 2.35 * sin(a)), 1.8, 0.4) end end
+  for _, s in ipairs({-1, 1}) do for j = -4, 4 do icicle(fx, O + V3(s * 16.6, 9.2, -6 + j * 5), rng:NextNumber(1.4, 2.4), 0.44) end end
+  -- snow drifts
+  local function drift(x, z, w, h, d) ball(fx, "Drift", V3(w, h, d), CF(O + V3(x, h * 0.18, z)), C(244, 249, 255), M.Snow) end
+  for _, s in ipairs({-1, 1}) do
+    for i = 0, 6 do drift(s * (14.5 - (i % 2) * 1.2), -22 + i * 7, 7 + (i % 3) * 2, 3 + (i % 2) * 1.6, 8) end
+    drift(s * 9, 14, 9, 2.8, 6)
+  end
+  drift(-10, -14, 12, 3.4, 8); drift(10, -15, 12, 3.2, 8); drift(0, 20, 18, 2.4, 6); drift(-6, 8, 7, 1.6, 5); drift(7.6, 4, 6, 1.5, 4)
+  drift(0, -23, 24, 4.6, 6); drift(-4.4, -13.4, 4, 1.4, 2.6); drift(5, -12.6, 4.4, 1.3, 2.4)
+  -- snow cap on the throne back, canopy
+  ball(fx, "ThroneSnow", V3(6.2, 1.8, 3.2), CF(O + V3(0, 12.6, -18.6)), C(246, 250, 255), M.Snow)
+  for _, s in ipairs({-1, 1}) do ball(fx, "ArmSnow", V3(1.4, 0.7, 3.4), CF(O + V3(s * 2.04, 5.2, -18.5)), C(246, 250, 255), M.Snow) end
+  -- falling snow
+  local ceil = part(fx, "SnowEmit", V3(34, 0.5, 50), CF(O + V3(0, 21, 0)), C(255, 255, 255)); ceil.Transparency = 1
+  emitter(ceil, "Snowfall", {rate = 140, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 255, 255), s0 = 0.42, s1 = 0.3, a0 = 0, a1 = 0.1, l0 = 6, l1 = 8, v0 = 1.2, v1 = 2.4, spread = 25, dir = Enum.NormalId.Bottom, acc = V3(0.3, -1.2, 0), le = 0.7, li = 0.2})
+  -- the king, wrapped in the red canopy curtain, breath steaming
+  local king = cast("King", "King", O + V3(0, 3.55, -18.5), O + V3(0, 0, 40), stage())
+  return k, king
+end
+
+-- ===== WINDOW (435): a tall tower wall with a window, the king leaning out =====
+function G.window()
+  local O = P.window; local m = model("WindowSet")
+  local function at(x, y, z) return CF(O.X + x, O.Y + y, O.Z + z) end
+  local stone = C(176, 170, 164)
+  -- wall faces +Z, window opening x[-5,5], y[60,72]
+  part(m, "WallL", V3(70, 140, 6), at(-40, 70, 0), stone, M.Slate); part(m, "WallR", V3(70, 140, 6), at(40, 70, 0), stone, M.Slate)
+  part(m, "WallBelow", V3(10, 60, 6), at(0, 30, 0), stone, M.Slate); part(m, "WallAbove", V3(10, 68, 6), at(0, 106, 0), stone, M.Slate)
+  for r = 0, 27 do part(m, "CourseLine", V3(150, 0.3, 6.4), at(0, 3 + r * 5, 0), C(130, 124, 120), M.Slate) end
+  -- window frame + sill
+  part(m, "Sill", V3(14, 1.6, 4), at(0, 59.2, 2.5), C(210, 202, 190), M.Limestone)
+  part(m, "FrameL", V3(1.6, 14, 3), at(-6.4, 66, 1.6), C(210, 202, 190), M.Limestone); part(m, "FrameR", V3(1.6, 14, 3), at(6.4, 66, 1.6), C(210, 202, 190), M.Limestone)
+  part(m, "Lintel", V3(14, 1.8, 3), at(0, 73.4, 1.6), C(210, 202, 190), M.Limestone)
+  -- interior (warm room behind the opening)
+  part(m, "RoomBack", V3(40, 40, 1), at(0, 66, -22), C(130, 70, 80), M.Fabric); part(m, "RoomFloor", V3(40, 1, 22), at(0, 59.5, -12), C(120, 90, 70), M.WoodPlanks)
+  part(m, "RoomCeil", V3(40, 1, 22), at(0, 77, -12), C(100, 80, 70), M.WoodPlanks)
+  local lamp = ball(m, "RoomLamp", V3(2, 2, 2), at(0, 71, -10), C(255, 220, 160), M.Neon); light(lamp, C(255, 214, 160), 2.4, 40)
+  for _, s in ipairs({-1, 1}) do part(m, "Drape", V3(3, 14, 1), at(s * 8.5, 66, 3.6), C(150, 46, 62), M.Fabric) end
+  -- far ground and sea so the drop reads
+  part(m, "Ground", V3(1200, 2, 1200), at(0, -1, 600), C(110, 160, 84), M.Grass)
+  for i = 1, 14 do ball(m, "Hill", V3(260, 70, 220), at(-700 + i * 100, -20, 900), C(118 + (i % 3) * 8, 164, 96), M.Grass) end
+  for i = 1, 24 do local x, z = ((i * 53) % 400) - 200, 80 + ((i * 97) % 500); part(m, "Roof", V3(16, 8, 16), at(x, 10, z), C(190, 84, 60), M.Slate); part(m, "Hut", V3(14, 8, 14), at(x, 4, z), C(236, 214, 176), M.SmoothPlastic) end
+  -- the king leaning out of the window (looking +Z)
+  local king = cast("King", "King", O + V3(0, 60.2, -1.4), O + V3(0, 60, 100), m)
+  return m, king
+end
+
+-- ===== SKY (above the clouds) =====
+function G.sky()
+  local O = P.sky; local m = model("SkySet")
+  part(m, "SkyAnchor", V3(2, 2, 2), CF(O), C(255, 255, 255)).Transparency = 1
+  return m
+end
+
+-- ===== FAR CASTLE (441): a castle on a mountain, a faint orange glow in the ground beneath =====
+function G.far()
+  local O = P.far; local m = model("FarCastle")
+  local function at(x, y, z) return CF(O.X + x, O.Y + y, O.Z + z) end
+  -- mountain: stacked flattened balls
+  local rock = {C(104, 96, 100), C(120, 108, 106), C(138, 124, 116)}
+  for i = 0, 8 do ball(m, "Mountain", V3(900 - i * 90, 90, 700 - i * 70), at(0, -40 + i * 62, 0), rock[i % 3 + 1], M.Slate) end
+  ball(m, "Summit", V3(300, 60, 240), at(0, 480, 0), C(150, 134, 124), M.Slate)
+  -- castle: keep, towers, curtain wall
+  local wall, roof = C(196, 188, 178), C(120, 70, 90)
+  local y0 = 505
+  part(m, "Keep", V3(60, 100, 50), at(0, y0 + 50, 0), wall, M.Limestone); part(m, "KeepRoof", V3(70, 28, 60), at(0, y0 + 114, 0), roof, M.Slate)
+  for _, t in ipairs({{-70, -20}, {70, -20}, {-52, 30}, {52, 30}, {0, 55}}) do
+    cyl(m, "Tower", at(t[1], y0, t[2]).Position, at(t[1], y0 + 80, t[2]).Position, 14, wall, M.Limestone)
+    part(m, "TowerRoof", V3(30, 34, 30), at(t[1], y0 + 96, t[2]), roof, M.Slate, Enum.PartType.Ball)
+  end
+  part(m, "WallA", V3(140, 34, 6), at(0, y0 + 17, 55), wall, M.Limestone); part(m, "WallB", V3(6, 34, 100), at(-62, y0 + 17, 8), wall, M.Limestone); part(m, "WallC", V3(6, 34, 100), at(62, y0 + 17, 8), wall, M.Limestone)
+  -- the faint orange glow in the ground under the castle
+  local gl = ball(m, "GroundGlow", V3(220, 30, 180), at(0, 470, 0), C(255, 120, 40), M.Neon); gl.Transparency = 0.5
+  light(gl, C(255, 130, 50), 6, 120)
+  emitter(gl, "Embers", {rate = 12, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 150, 60), s0 = 3, s1 = 0.5, a0 = 0, l0 = 4, l1 = 6, v0 = 8, v1 = 16, spread = 30, le = 1, li = 0})
+  -- a river of faint orange cracks down the mountain
+  for i = 1, 14 do part(m, "Crack", V3(2, 1, 40 + i * 4), at(math.sin(i) * 80, 440 - i * 24, 120 + i * 40) * ANG(0, rad(i * 21), 0), C(255, 120, 40), M.Neon).Transparency = 0.45 end
+  return m
+end
+
+-- ===== BASEMENT (bright enough to read, warm dragon glow) =====
+function G.basement(withDragon)
+  local O = P.basement; local m = model("Basement")
+  local function at(x, y, z) return CF(O.X + x, O.Y + y, O.Z + z) end
+  local stone, dark = C(138, 120, 108), C(98, 84, 78)
+  part(m, "Floor", V3(200, 2, 180), at(0, -1, 0), C(120, 102, 90), M.Cobblestone)
+  part(m, "Back", V3(200, 90, 4), at(0, 45, -80), stone, M.Brick)
+  part(m, "WallL", V3(4, 90, 180), at(-100, 45, 0), stone, M.Brick); part(m, "WallR", V3(4, 90, 180), at(100, 45, 0), stone, M.Brick)
+  part(m, "Front", V3(200, 90, 4), at(0, 45, 80), stone, M.Brick)
+  part(m, "Ceiling", V3(200, 4, 180), at(0, 92, 0), dark, M.Slate)
+  for i = -2, 2 do part(m, "Arch", V3(6, 8, 180), at(i * 40, 86, 0), dark, M.Slate) end
+  for _, s in ipairs({-1, 1}) do for z = -60, 60, 40 do part(m, "Pillar", V3(10, 88, 10), at(s * 78, 44, z), dark, M.Slate) end end
+  -- warm glow lights (the dragon belly is the main source)
+  local pl = part(m, "GlowSrc", V3(2, 2, 2), at(0, 22, 0), C(255, 150, 60), M.Neon); pl.Transparency = 1; light(pl, C(255, 160, 80), 3.4, 160)
+  for _, p in ipairs({{-90, -60}, {90, -60}, {-90, 40}, {90, 40}}) do
+    local t = part(m, "Torch", V3(1.4, 7, 1.4), at(p[1], 22, p[2]), C(80, 56, 40), M.Wood); local f = ball(m, "TorchFlame", V3(3, 4.4, 3), at(p[1], 27, p[2]), C(255, 170, 70), M.Neon); light(f, C(255, 190, 110), 2.4, 64)
+  end
+  -- the kid's door far away at floor level
+  part(m, "DoorFrame", V3(12, 14, 3), at(0, 7, 78), C(70, 52, 40), M.Wood); part(m, "DoorGlow", V3(8, 11, 1), at(0, 5.5, 76.6), C(255, 232, 190), M.Neon)
+  -- hay and a bucket of fish
+  for i = 1, 30 do part(m, "Hay", V3(0.4, 0.4, 5), at(-30 + (i * 37) % 60, 0.4, 20 + (i * 53) % 30 - 15) * ANG(0, i, 0), C(226, 196, 90), M.Fabric) end
+  local dragon = nil
+  if withDragon then dragon = KD.standIn(m, at(0, 0, 0) * ANG(0, 0, 0)) end
+  return m, dragon
+end
+
+-- ===== SHOT TABLE =====
+local S = G.SHOTS
+S[404] = function() G.bake() end
+S[409] = function() G.field(); G.cliff(); G.sky()
+  G.drawing("sun", P.field + V3(0, 14, 400)); G.drawing("sea", P.field + V3(0, 14, 440)); G.drawing("sky", P.field + V3(0, 14, 480))
+end
+S[414] = function() G.throneAct() end
+S[415] = function() G.throneAct() end
+S[435] = function() G.window() end
+S[439] = function() G.frozen() end
+S[441] = function() G.far(); G.sky() end
+for _, n in ipairs({401, 402, 403, 405, 406, 407, 408, 410, 411, 413, 420, 423}) do S[n] = function() G.basement(true) end end
+return G
