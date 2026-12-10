@@ -94,9 +94,9 @@ local function door(state)
   -- the leaf (hinged at its left edge for the swing in, and at its bottom for the fall in)
   local leaf = Instance.new("Model"); leaf.Name = "Leaf"; leaf.Parent = m
   local iron = C(120, 104, 92)
-  local slab = G.part("Slab", V3(27.5, 41, 1.8), CF(X0, gy + 20.5, DZ - 0.6), iron, M.CorrodedMetal, nil, leaf)
-  for i = -2, 2 do G.part("Band", V3(28, 1.7, 0.7), CF(X0, gy + 20.5 + i * 7.8, DZ - 1.8), C(60, 54, 50), M.Metal, nil, leaf) end
-  G.part("Frame", V3(28.4, 41.4, 0.5), CF(X0, gy + 20.5, DZ - 1.55), C(60, 54, 50), M.Metal, nil, leaf)
+  local slab = G.part("Slab", V3(27.5, 41, 1.8), CF(X0, gy + 20.5, DZ - 0.6), iron, M.Concrete, nil, leaf)
+  for i = -2, 2 do G.part("Band", V3(28, 1.7, 0.7), CF(X0, gy + 20.5 + i * 7.8, DZ - 1.8), C(60, 54, 50), M.Concrete, nil, leaf) end
+  G.part("Frame", V3(28.4, 41.4, 0.5), CF(X0, gy + 20.5, DZ - 1.55), C(60, 54, 50), M.Concrete, nil, leaf)
   for i = -2, 2 do for j = -3, 3 do G.part("Rivet", V3(1, 1, 1), CF(X0 + j * 3.8, gy + 20.5 + i * 7.8, DZ - 2.2), C(196, 150, 72), M.Metal, Enum.PartType.Ball, leaf) end end
   G.part("Crest", V3(0.6, 9, 9), CF(X0, gy + 24.4, DZ - 2.4) * CFrame.Angles(0, rad(90), 0), C(214, 162, 60), M.Metal, Enum.PartType.Cylinder, leaf)
   G.part("CrestIn", V3(0.7, 6.4, 6.4), CF(X0, gy + 24.4, DZ - 2.5) * CFrame.Angles(0, rad(90), 0), C(40, 30, 24), M.Metal, Enum.PartType.Cylinder, leaf)

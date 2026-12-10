@@ -262,8 +262,8 @@ D(1, 0.00, 0.87, {need = {"Knight", "KTag", "Hero"}, update = function(t, k, S)
   heroDo(S, t, "determined", nil, hp, 0.9)
   town(S, t, "gasp", hp)
   local e = eout(k)
-  local cam = V3(X0 + 11, 22, -28):Lerp(V3(X0 + 9, 25, -21), e)
-  return look(cam, V3(X0, 67, KZ)), lerp(70, 64, e), 0.002
+  local cam = V3(X0 + 7, 8, -46):Lerp(V3(X0 + 5, 9, -38), e)
+  return look(cam, V3(X0, 56, KZ)), lerp(110, 104, e), 0.002
 end})
 
 -- 2  0.87-1.94  "when you turn ten,"  bird's-eye whip down from over the fountain: the line of kids at the door
