@@ -100,16 +100,31 @@ mk(210, 14.70, 16.74, function(t, k, S)
   local cam = V3(CX - 7, 10, 35):Lerp(V3(CX - 3, 10.5, 33), S.ease(k))
   return look(cam, V3(CX + 14, 3.5, 22)), 64
 end)
--- 11  16.77-18.81  Pebble munching a loaf, four crusts
-mk(211, 16.77, 18.81, function(t, k, S)
+-- 11  16.77-18.81  Pebble (Astra's snail, saddle and cannon hidden) munching a loaf, four crusts
+local PC11 = require(RS:WaitForChild("PebbleCannon"))
+local function munchRig(S)
   local pp = V3(CX + 5, GY, 22)
-  H.pebbleAt(S, pp, math.pi, {munch = 1, look = 0.25 * sin(t * 3), tilt = 0.1 * sin(t * 5)})
+  return cache(S, "pc", function()
+    for _, c in ipairs(S.stage:GetChildren()) do if c.Name == "PebbleCannon" then c:Destroy() end end
+    for _, c in ipairs(workspace:GetChildren()) do if c.Name == "PebbleCannon" then c:Destroy() end end
+    local r = PC11.new(S.stage, CFrame.lookAt(pp, pp + V3(0, 0, 1)))
+    r.aim(14, 0)
+    for _, g in ipairs({"Saddle carriage", "Swivel", "Recoil barrel"}) do local m = r.Model:FindFirstChild(g); if m then for _, p in ipairs(m:GetDescendants()) do if p:IsA("BasePart") then p.CFrame = p.CFrame + V3(0, -300, 0) end end end end
+    for _, p in ipairs(r.Model:GetDescendants()) do if p:IsA("BasePart") and p.Material ~= Enum.Material.Neon then p.Color = p.Color:Lerp(Color3.new(0, 0, 0), 0.42) end end
+    return r
+  end), pp
+end
+PRE[211] = function(S) munchRig(S) end
+mk(211, 16.77, 18.81, function(t, k, S)
+  local r, pp = munchRig(S)
+  local bob = 0.12 * math.abs(sin(t * 9))
+  r.Model:PivotTo(CFrame.lookAt(pp + V3(0, bob, 0), pp + V3(0, bob, 1)) * ANG(0.05 * sin(t * 5), 0.06 * sin(t * 3), 0))
   local loaf = S.act("Munch")
-  if loaf then local s = 1 - 0.8 * sm(16.9, 18.3, t); loaf.Size = V3(1.9, 1.0, 1.0) * s; loaf.CFrame = CF(pp + V3(0.1 * sin(t * 12), 1.15, 1.6), pp + V3(0, 1.2, 4)) end
+  if loaf then local s = 1 - 0.8 * sm(16.9, 18.3, t); loaf.Size = V3(1.9, 1.0, 1.0) * s; loaf.CFrame = CF(pp + V3(0.1 * sin(t * 12), 1.5, 3.9), pp + V3(0, 1.5, 7)) end
   for i = 1, 4 do local c = S.act("Crust" .. i); if c then local u = sm(17.4 + i * 0.2, 17.6 + i * 0.2, t)
-    if u > 0 then c.CFrame = CF(pp + V3(-1.4 + i * 0.7, 0.25, 2.4 + (i % 2) * 0.5), pp + V3(0, 0.2, 5)) * ANG(0, i, 0) else hide(c) end end end
-  local cam = V3(CX + 7.0, 3.0, 29):Lerp(V3(CX + 6.4, 2.8, 28), S.ease(k))
-  return look(cam, pp + V3(0, 1.2, 0)), 46
+    if u > 0 then c.CFrame = CF(pp + V3(-1.4 + i * 0.7, 0.25, 4.2 + (i % 2) * 0.6), pp + V3(0, 0.2, 8)) * ANG(0, i, 0) else hide(c) end end end
+  local cam = V3(CX + 9.5, 3.6, 33):Lerp(V3(CX + 8.8, 3.4, 32), S.ease(k))
+  return look(cam, pp + V3(0, 2.0, 1.5)), 48
 end)
 -- 12  19.38-21.80  the crowd pours through the gate
 mk(212, 19.38, 21.80, function(t, k, S)

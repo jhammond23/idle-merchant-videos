@@ -216,7 +216,7 @@ end
 S[209] = function() base(); pile(353) end
 S[210] = function() base(); pile(353); for i = 1, 6 do villager(i, CX - 8 + i * 1.2, 32 - i * 1.4, 0); loafPart("CL" .. i) end end
 S[211] = function()
-  base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); loafPart("Munch"); for i = 1, 4 do local p = loafPart("Crust" .. i); p.Size = V3(0.7, 0.35, 0.45) end
+  base(); loafPart("Munch"); for i = 1, 4 do local p = loafPart("Crust" .. i); p.Size = V3(0.7, 0.35, 0.45) end
 end
 S[212] = function() base(); for i = 1, 36 do villager(i, CX + math.random(-8, 8), 60 + i * 2.2, 180); end end
 S[213] = function() base(); crowd(64, CX + 2, CZ + 14, 20, 18, 11) end
