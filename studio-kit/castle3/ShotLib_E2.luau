@@ -40,7 +40,7 @@ local function kneelSol(S) return cache(S, "ks", function()
   local g = K.giant(); K.pose(g, K.KNEEL); K.place(g, A, R, -DROP); K.alignKnee(g, A); return K.kneelSolve(g) end) end
 local function giantKneel(S, u, dyExtra)
   local g = K.giant(); local ks = kneelSol(S)
-  K.pose(g, K.mix(K.STAND, K.KNEEL, u)); K.place(g, A, R + ks.dr * u, -DROP * u + ks.dy * u + (dyExtra or 0)); K.alignKnee(g, A)
+  K.pose(g, K.mix(K.STAND, K.KNEEL, u)); K.kneelPlace(g, ks, u, dyExtra)
   return g, ks
 end
 local function popTag(S, name, pos, cam, t, t0, size, rise)
@@ -67,29 +67,29 @@ mk(319, 42.00, 45.00, DAWN, function(lt, dur, k, S)
   local bounce = land and (-0.5 * math.max(0, 1 - (p - 0.62) * 6) * math.abs(sin((p - 0.62) * 22))) or 0
   local g, ks = giantKneel(S, u, bounce)
   local P = P0(); local rig = K.pebble(S, P, P + OUT * 10); rig.aim(30, 0)
-  local chin = K.chinPos(g)
+  local chin = K.chinPos(g); K.pebbleFace(rig, P, K.eyeMid(g))
   if land and once(S, "thud") then H.burst(S, "Dust", V3(chin.X, K.topY(), chin.Z), 60); H.burst(S, "Spark", V3(chin.X, K.topY() + 1, chin.Z), 30) end
   if land then glowStones(S, V3(chin.X, K.topY(), chin.Z), 36, p, 0.62, 0.7) end
-  local M0 = V3(chin.X, 18, chin.Z) - OUT * 8
-  local cam = sideCam(M0, 82, 12, true); cam = cam + OUT * lerp(0, -6, S.ease(k))
-  return look(cam, M0 + V3(0, 6, 0)), 54, (land and p < 0.75) and 0.06 or 0.003
+  local cam = K.rt(72, 58, 24):Lerp(K.rt(68, 50, 26), S.ease(k))
+  local aim = K.rt(50, -6, 27 + 2 * sm(0.0, 0.6, p))
+  return look(cam, aim), 60, (land and p < 0.75) and 0.06 or 0.003
 end)
 -- 20 close from inside the castle, low: the chin resting on the stones above the wall top; gold flash running along the wall
 mk(320, 45.00, 47.00, DAWN, function(lt, dur, k, S)
   local g = giantKneel(S, 1, 0)
-  local chin = K.chinPos(g); local P = P0(); local rig = K.pebble(S, P, P + OUT * 10); rig.aim(30, 0)
+  local chin = K.chinPos(g); local P = P0(); local rig = K.pebble(S, P, P + OUT * 10); rig.aim(30, 0); K.pebbleFace(rig, P, K.eyeMid(g))
   glowStones(S, V3(chin.X, K.topY(), chin.Z), 36, lt, 0.0, 0.9)
-  local cam = (K.polar(A - 7, 30) + V3(0, 2.6, 0)):Lerp(K.polar(A - 6, 28) + V3(0, 3.4, 0), S.ease(k))
-  return look(cam, chin + V3(0, 1.0, 0)), 56, 0.004
+  local cam = K.rt(24, -12, 11):Lerp(K.rt(26, -10, 13), S.ease(k))
+  return look(cam, chin + V3(0, 3.0, 0)), 58, 0.004
 end)
 -- 21 NOW THE GIANT WAS FACE TO FACE WITH A SNAIL: profile two-shot. Hold. Music stops.
 mk(321, 47.00, 50.00, DAWN, function(lt, dur, k, S)
   local g = giantKneel(S, 1, 0)
   local P = P0(); local rig = K.pebble(S, P, P + OUT * 10)
-  local eye = K.eyeMid(g)
+  local eye = K.eyeMid(g); K.pebbleFace(rig, P, eye)
   rig.aim(math.deg(math.atan2(eye.Y - (P.Y + 3.2), (V3(eye.X, 0, eye.Z) - V3(P.X, 0, P.Z)).Magnitude)), 0)
   local M0 = (eye + (P + V3(0, 2.5, 0))) / 2
-  local cam = sideCam(M0, 30 - 2 * S.ease(k), M0.Y - 1.0, true)
+  local cam = K.rt(49, 38 - 4 * S.ease(k), M0.Y - 2)
   return look(cam, M0 + V3(0, 0.3, 0)), 44, 0.0
 end)
 -- 22 PEBBLE FIRED ONCE: extreme close on the fuse, sliding down the barrel to the muzzle; the flash holds at the mid-fire pose
@@ -113,7 +113,7 @@ mk(323, 51.00, 55.50, DAWN, function(lt, dur, k, S)
   local ks = kneelSol(S); local g = K.giant()
   local HIT = 0.12                    -- seconds after the shot starts that the ball lands
   local u = lt - HIT
-  local function kneelPlace(extra, spec) K.pose(g, spec); K.place(g, A, R + ks.dr, -DROP + ks.dy - (extra or 0)); K.alignKnee(g, A) end
+  local function kneelPlace(extra, spec) K.pose(g, spec); K.kneelPlace(g, ks, 1, -(extra or 0)) end
   -- one-time caches (all measured on the clean kneel pose, BEFORE the collapse pose is applied)
   local st = cache(S, "st", function()
     kneelPlace(0, K.KNEEL)
@@ -159,7 +159,7 @@ mk(324, 55.50, 57.00, DAWN, function(lt, dur, k, S)
   for i = 1, 26 do local m = S.act("V" .. i); if not m then break end
     local pp = m:GetPivot().Position; H.place(m, V3(pp.X, GY, pp.Z), H.yaw(V3(pp.X, 0, pp.Z), P))
     M.gesture(m, lt, "cheer", (i % 7) * 0.05, {loop = true, seed = i}) end
-  local pile = cache(S, "chunks", function() K.pose(g, K.KNEEL); K.place(g, A, R + ks.dr, -DROP + ks.dy); K.alignKnee(g, A); local c = K.chunks(S.stage, g, 56); K.chunkStep(c, 3.2, OUT, GY); return c end)
+  local pile = cache(S, "chunks", function() K.pose(g, K.KNEEL); K.kneelPlace(g, ks, 1); local c = K.chunks(S.stage, g, 56); K.chunkStep(c, 3.2, OUT, GY); return c end)
   local cam = (K.polar(PA - 6, 26) + V3(0, 2.2, 0)):Lerp(K.polar(PA - 5, 24) + V3(0, 2.6, 0), S.ease(k))
   return look(cam, P + V3(0, 3.0, 0)), 56, 0.003
 end)

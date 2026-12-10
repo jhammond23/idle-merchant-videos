@@ -16,6 +16,7 @@ C.PEBS = 1.6        -- PebbleCannon:ScaleTo
 C.TOWER_C = V3(CX - 25, 0, -16)   -- refined from the real OldTower bounding box at run time
 C.KNEE_SIDE = "Right"             -- the knee Pebble shoots (the one nearest his post; flip if it ends up far side)
 function C.polar(a, r) return V3(CX + sin(rad(a)) * r, 0, CZ + cos(rad(a)) * r) end
+function C.rt(r, t, y, a) a = a or C.GIANT_A; return V3(CX, 0, CZ) + C.out(a) * r + C.tan(a) * t + V3(0, y or 0, 0) end
 function C.out(a) return V3(sin(rad(a)), 0, cos(rad(a))) end
 function C.walln() return RS:GetAttribute("E3_WALLN") or 1500 end
 function C.topY() return GY + ((15 - GY) / 11) * math.ceil(C.walln() / 76) end
@@ -56,15 +57,16 @@ local function mix(a, b, u)   -- blend two pose specs
   return o
 end
 C.mix = mix
-C.STAND  = {Head = {-14, 0, 0}, Neck = {-8, 0, 0}, Spine1 = {-6, 0, 0}, RightArm = {10, 0, 6}, LeftArm = {10, 0, -6}}
-C.SLAM   = {Head = {-26, 0, 0}, Neck = {-24, 0, 0}, Spine1 = {-18, 0, 0}, Spine2 = {-14, 0, 0}, RightArm = {70, 0, 10}, RightForeArm = {-20, 0, 0}, LeftArm = {16, 0, -8}}
-C.REACH  = {Head = {-16, 0, 0}, Neck = {-12, 0, 0}, Spine1 = {-12, 0, 0}, Spine2 = {-10, 0, 0}, RightArm = {95, 0, 6}, RightForeArm = {-10, 0, 0}, RightHand = {10, 0, 0}, LeftArm = {14, 0, -6}}
-C.KNEEL  = {Spine = {-10, 0, 0}, Spine1 = {-20, 0, 0}, Spine2 = {-24, 0, 0}, Neck = {-10, 0, 0}, Head = {10, 0, 0},
-  RightUpLeg = {14, 0, 0}, LeftUpLeg = {14, 0, 0}, RightLeg = {-104, 0, 0}, LeftLeg = {-104, 0, 0}, RightFoot = {38, 0, 0}, LeftFoot = {38, 0, 0},
-  RightArm = {62, 0, 6}, LeftArm = {62, 0, -6}, RightForeArm = {-8, 0, 0}, LeftForeArm = {-8, 0, 0}}
+C.STAND  = {Head = {-4, 0, 0}, Neck = {-2, 0, 0}, Spine1 = {-2, 0, 0}, RightArm = {10, 0, 6}, LeftArm = {10, 0, -6}}
+C.SLAM   = {Head = {-20, 0, 0}, Neck = {-16, 0, 0}, Spine1 = {-12, 0, 0}, Spine2 = {-10, 0, 0}, RightArm = {70, 0, 10}, RightForeArm = {-20, 0, 0}, LeftArm = {16, 0, -8}}
+C.REACH  = {Head = {-12, 0, 0}, Neck = {-10, 0, 0}, Spine1 = {-10, 0, 0}, Spine2 = {-8, 0, 0}, RightArm = {95, 0, 6}, RightForeArm = {-10, 0, 0}, RightHand = {10, 0, 0}, LeftArm = {14, 0, -6}}
+-- MEASURED in Studio (12-10): +x on Spine/Neck/Head leans BACK, so forward = -x; +x on a Leg folds the shin back (kneel = +78); thighs hang vertical at 0.
+-- Standing chin is ~37 studs high, the wall top ~25.6, so a full drop of 12 with only a slight lean lands the chin on the wall top.
+C.KNEEL  = {Spine = {-1.3, 0, 0}, Spine1 = {-1.3, 0, 0}, Spine2 = {-1.4, 0, 0},
+  RightLeg = {78, 0, 0}, LeftLeg = {78, 0, 0}, RightFoot = {-30, 0, 0}, LeftFoot = {-30, 0, 0}}
 C.KNEEL_DROP = 12.0   -- studs the whole giant lowers when fully kneeling (knee y 15 -> ~3)
 C.WOBBLE_BONES = {"UpLeg", "Leg"}
-C.COLLAPSE = {Spine = {-30, 0, 0}, Spine1 = {-35, 0, 0}, Spine2 = {-30, 0, 0}, RightArm = {20, 0, 70}, LeftArm = {20, 0, -70}, RightUpLeg = {30, 0, 18}, LeftUpLeg = {30, 0, -18}, RightLeg = {-120, 0, 0}, LeftLeg = {-120, 0, 0}}
+C.COLLAPSE = {Spine = {-30, 0, 0}, Spine1 = {-35, 0, 0}, Spine2 = {-30, 0, 0}, RightArm = {20, 0, 70}, LeftArm = {20, 0, -70}, RightUpLeg = {-20, 0, 18}, LeftUpLeg = {-20, 0, -18}, RightLeg = {100, 0, 0}, LeftLeg = {100, 0, 0}, RightFoot = {-30, 0, 0}, LeftFoot = {-30, 0, 0}}
 function C.place(g, a, r, dy, extraYaw)   -- feet at (polar a, r), height GY+dy, facing the castle centre
   local p = C.polar(a, r); local f = -C.out(a)
   local yaw = math.atan2(-f.X, -f.Z) + (extraYaw or 0)
@@ -77,10 +79,10 @@ function C.eyeMid(g)
   local l, r = g:FindFirstChild("EyeL"), g:FindFirstChild("EyeR"); if not l or not r then return bonePos(bones(g).Head) end
   return (l.Position + r.Position) / 2, l.CFrame
 end
-function C.chinPos(g)   -- chin bottom-front: from the eyes 9.5 down and 3 forward (measured on the 30x Meshy rig at rest)
+function C.chinPos(g)   -- chin bottom at the face-front plane, in the eye part's frame (measured by raycast on the rest pose: 15.6 below the eyes, 3.2 along the eye Look)
   local m, cf = C.eyeMid(g)
-  if cf then return m - cf.UpVector * 9.5 - cf.LookVector * 3.0 end
-  return m + V3(0, -9.5, 0)
+  if cf then return m - cf.UpVector * 15.6 + cf.LookVector * 3.2 end
+  return m + V3(0, -15.6, 0)
 end
 -- ===== the head sink (for the skull pop: the real head drops into the chest, a proxy skull flies off) =====
 function C.hideHead(g, u)   -- call AFTER pose(): drops the real head into the chest (u 0..1) and hides the eyes; the proxy skull carries the look
@@ -154,9 +156,13 @@ function C.pebble(S, footPos, faceTo)
   local rig = S._peb
   if rig and rig.Model.Parent then return rig end
   local R = require(RS:WaitForChild("PebbleCannon"))
+  for _, ch in ipairs(S.stage:GetChildren()) do if ch.Name == "PebbleCannon" then ch:Destroy() end end
   rig = R.new(S.stage, CF(footPos, footPos + (V3(faceTo.X, footPos.Y, faceTo.Z) - footPos)))
   rig.Model:ScaleTo(C.PEBS); rig.Model:PivotTo(CF(footPos, V3(faceTo.X, footPos.Y, faceTo.Z)))
   S._peb = rig; return rig
+end
+function C.pebbleFace(rig, P, target)   -- turn Pebble on the spot so he faces target (level)
+  rig.Model:PivotTo(CFrame.lookAt(P, V3(target.X, P.Y, target.Z)))
 end
 function C.pebblePost() local p = C.polar(C.PEB_A, 42.3); return V3(p.X, C.topY(), p.Z) end
 -- ===== BoneDragon: uses workspace.BoneDragon if Jake supplied a Meshy model, else a parts stand-in built by G.boneDragon (CastleStage3) =====
@@ -230,9 +236,14 @@ end
 function C.alignKnee(g, a)   -- slide the giant sideways so the shot knee is on Pebble's radial line
   local P = C.pebblePost(); local t = C.tan(a); local dt = (C.kneePos(g) - P):Dot(t); g:PivotTo(g:GetPivot() - t * dt); C.syncEyes(g)
 end
-function C.kneelSolve(g)   -- g posed KNEEL, placed at GIANT_R with dy = -KNEEL_DROP, knee aligned. Returns the radial shift dr and vertical shift dy that put the chin on the wall top
-  local chin = C.chinPos(g); local o = C.out(C.GIANT_A)
+function C.kneelSolve(g)   -- g posed KNEEL, placed at GIANT_R with dy = -KNEEL_DROP, knee aligned. Returns dr (radial), dy (vertical), dt (tangent) that put the chin on the wall top in front of Pebble
+  local chin = C.chinPos(g); local o, T = C.out(C.GIANT_A), C.tan(C.GIANT_A)
   local now = (chin - V3(CX, 0, CZ)):Dot(o)
-  return {dr = clamp(42.6 - now, -30, 10), dy = clamp(C.topY() + 0.3 - chin.Y, -6, 5), chin = chin}
+  local tn = (chin - V3(CX, 0, CZ)):Dot(T)
+  return {dr = clamp(44.3 - now, -30, 30), dy = clamp(C.topY() + 0.4 - chin.Y, -6, 6), dt = -7.5 - tn, chin = chin}
+end
+function C.kneelPlace(g, ks, u, extra)   -- put the giant at kneel progress u (0 stand .. 1 chin on wall); the pose must already be set
+  C.place(g, C.GIANT_A, C.GIANT_R + ks.dr * u, -C.KNEEL_DROP * u + ks.dy * u + (extra or 0)); C.alignKnee(g, C.GIANT_A)
+  g:PivotTo(g:GetPivot() + C.tan(C.GIANT_A) * ks.dt * u); C.syncEyes(g)
 end
 return C
