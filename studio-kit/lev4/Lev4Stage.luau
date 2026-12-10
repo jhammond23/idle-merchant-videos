@@ -832,9 +832,9 @@ end
 function G.crown4()
   local m = Instance.new("Model"); m.Name = "Crown4"
   local gold = C(255, 206, 70)
-  for i = 1, 12 do G.part("B" .. i, V3(1.5, 1.6, 0.6), CF(0, -4000, 0), gold, M.Foil, nil, m) end
-  for i = 1, 8 do G.part("P" .. i, V3(0.8, 2.4, 0.5), CF(0, -4000, 0), gold, M.Foil, nil, m) end
-  local fl = G.part("Floor", V3(0.4, 4.6, 4.6), CF(0, -4000, 0), gold, M.Foil, Enum.PartType.Cylinder, m)
+  for i = 1, 12 do G.part("B" .. i, V3(1.5, 1.6, 0.6), CF(0, -4000, 0), gold, Enum.Material.SmoothPlastic, nil, m) end
+  for i = 1, 8 do G.part("P" .. i, V3(0.8, 2.4, 0.5), CF(0, -4000, 0), gold, Enum.Material.SmoothPlastic, nil, m) end
+  local fl = G.part("Floor", V3(0.4, 4.6, 4.6), CF(0, -4000, 0), gold, Enum.Material.SmoothPlastic, Enum.PartType.Cylinder, m)
   local w = G.part("Water", V3(0.3, 4.3, 4.3), CF(0, -4000, 0), C(120, 220, 236), M.Glass, Enum.PartType.Cylinder, m); w.Transparency = 0.35; w.CastShadow = false
   for _, d in ipairs(m:GetChildren()) do d.CastShadow = false end
   m.PrimaryPart = fl

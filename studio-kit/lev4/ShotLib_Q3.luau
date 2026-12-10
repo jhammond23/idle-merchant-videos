@@ -80,7 +80,7 @@ end})
 D(40, 62.23, 64.76, {update = function(t, k, S)
   local st = H.w4(S, t, {}); town(S, t, "smile", st.seEye)
   heroDo(S, t, "grin1", {rs = {rad(150), 0, rad(6)}, neck = {rad(14), 0, 0}})
-  return look(V3(13945, 70, -90), (st.seEye + st.hero.Position) / 2 + V3(0, 80, 0)), 74, 0.003
+  return look(V3(13820, 260, 380):Lerp(V3(13850, 300, 350), k), V3(14010, 560, -300)), 76, 0.003
 end})
 -- 41  my face, calm: "Spit out the stars." The mouth opens
 D(41, 64.76, 66.73, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
