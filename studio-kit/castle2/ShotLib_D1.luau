@@ -40,7 +40,7 @@ mk(101, true, 0.00, 1.40, function(t, k, S, night)   -- B: skeleton towering ove
   S.flashLevel = (t > 0.01 and t < 0.07) and 0.3 or ((t > 0.52 and t < 0.60) and 0.15 or nil)
   local z = sm(0, 1.4, t)
   local cam = V3(19950, 11, 64):Lerp(V3(19954, 12, 58), z)
-  return look(cam, V3(19992, 41, -5)), lerp(58, 52, z), 0.003
+  return look(cam, V3(19992, 47, -5)), lerp(58, 52, z), 0.003
 end)
 -- 2  1.40-2.80  a villager runs in through the gate, +1 pops
 local function gateShot(t, k, S, night)
