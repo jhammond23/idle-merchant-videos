@@ -1846,7 +1846,7 @@ function H.tags4t(S, t, st, o)
   end
   if st.levHead then
     local on = sm(12.34, 12.5, t) * (1 - sm(14.6, 14.84, t))
-    H.tag(S, "TagL", st.levHead + V3(0, 14, 0), (o.tagLK or 0.2) * on, 0)
+    H.tag(S, "TagL", st.levHead.Position + V3(0, 14, 0), (o.tagLK or 0.2) * on, 0)
   end
   if st.htop then
     H.slam(S, "TagInf", st.htop + V3(0, 200, 0), t, 16.06, (o.tagInfK or 1.3) * (1 - sm(17.8, 18.4, t)))
@@ -1889,8 +1889,8 @@ function H.w4(S, t, o)
   local onNose = (t >= T4.lift and t < T4.kingBay) and st.levHead ~= nil
   local h = S.act("Hero")
   if h and onNose and not o.heroStay then
-    local eyeDir = (st.seEye - st.levHead) * V3(1, 0, 1)
-    local pos = st.levHead + (o.nose or V3(0, 6.5, 8)) + V3(0, h:GetAttribute("Hip") or 3, 0)
+    local eyeDir = (st.seEye - st.levHead.Position) * V3(1, 0, 1)
+    local pos = st.levHead.Position + (o.nose or V3(0, 6.5, 8)) + V3(0, h:GetAttribute("Hip") or 3, 0)
     local cf = CFrame.lookAt(pos, pos + ((eyeDir.Magnitude > 1) and eyeDir.Unit or V3(0, 0, -1)))
     h:PivotTo(cf); st.hero = cf; st.onNose = true
   end
