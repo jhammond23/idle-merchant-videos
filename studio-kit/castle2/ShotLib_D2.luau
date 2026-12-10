@@ -59,9 +59,9 @@ mk(206, 6.44, 8.32, function(t, k, S)
     if t < 7.45 then loaf.CFrame = CF(pos, pos + dir) * ANG(u * 4, 0, 0) else loaf.CFrame = CF(crate + V3(0, 0.2, 0), crate + dir) end
   end
   if t > 7.45 and once(S, "thud") then H.burst(S, "Dust", crate, 5); H.burst(S, "Spark", crate + V3(0, 1, 0), 22) end
-  local cam = V3(CX + 14.5, 5.4, 32.0):Lerp(V3(CX + 15.0, 5.0, 30.5), S.ease(k))
+  local cam = V3(CX + 14.5, 9.0, 31.5):Lerp(V3(CX + 15.0, 8.4, 30.0), S.ease(k))
   popTag(S, "Plus1", crate + V3(0, 3.0, 0), cam, t, 7.5, V3(4.8, 1.6, 0.05))
-  return look(cam, V3(CX + 15.6, 3.4, 22.0)), 52
+  return look(cam, V3(CX + 15.8, 2.9, 22.0)), 50
 end)
 -- 7  8.39-10.40  shares race to 836: stones fly into the wall
 mk(207, 8.39, 10.40, function(t, k, S)
@@ -69,8 +69,8 @@ mk(207, 8.39, 10.40, function(t, k, S)
   for i = 1, 836 do local p = st[i]; if p then
     if i > n then p.Transparency = 1 else p.Transparency = 0; local hot = i > n - 55 and t < 10.2
       p.Material = hot and Enum.Material.Neon or Enum.Material.Slate; p.Color = hot and CYAN or (p:GetAttribute("Base") or p.Color); if not p:GetAttribute("Base") and not hot then p:SetAttribute("Base", p.Color) end end end end
-  local cam = V3(CX + 12, 22, 134):Lerp(V3(CX + 4, 23, 128), S.ease(k))
-  return look(cam, V3(CX, 9, 42)), 72
+  local cam = V3(CX + 10, 18, 114):Lerp(V3(CX + 4, 19, 108), S.ease(k))
+  return look(cam, V3(CX, 9, 42)), 66
 end)
 -- 8  10.40-12.58  finished wall, torches
 mk(208, 10.40, 12.58, function(t, k, S)
@@ -81,8 +81,8 @@ end)
 mk(209, 12.65, 14.70, function(t, k, S)
   local pile = S.stage:FindFirstChild("Pile"); local kids = cache(S, "pile", function() return pile and pile:GetChildren() or {} end)
   local n = floor(353 * sm(12.7, 14.3, t)); for i, p in ipairs(kids) do p.Transparency = (tonumber(p.Name:sub(2)) or i) > n and 1 or 0 end
-  local cam = V3(CX + 3, 4.8, 34):Lerp(V3(CX + 7, 5.2, 33), S.ease(k))
-  return look(cam, V3(CX + 14, 4.6, 22)), 58
+  local cam = V3(CX - 4, 5.4, 19):Lerp(V3(CX + 1, 5.8, 20.5), S.ease(k))
+  return look(cam, V3(CX + 14, 4.0, 22)), 58
 end)
 -- 10  14.70-16.74  wide huge pile, villagers carrying loaves
 mk(210, 14.70, 16.74, function(t, k, S)

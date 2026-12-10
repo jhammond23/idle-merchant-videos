@@ -137,7 +137,7 @@ local function base(o)   -- night scene: wall, torches, warm fill
   G.giantBury(); G.wall(); G.torches(stage().StoneWall, 8)
   if o.fire ~= false then
     local f = dark("Fire", V3(0.5, 0.5, 0.5), CF(CX + 2, 5, CZ + 14), C(0, 0, 0)); f.Transparency = 1
-    local l = Instance.new("PointLight"); l.Color = C(255, 160, 80); l.Brightness = 2.2; l.Range = 45; l.Parent = f
+    local l = Instance.new("PointLight"); l.Color = C(255, 160, 80); l.Brightness = 1.2; l.Range = 45; l.Parent = f
   end
   fxCore()
 end
@@ -181,7 +181,7 @@ local function plate(name, text, w, h, col, bg)
   local st = Instance.new("UIStroke"); st.Thickness = 3; st.Color = C(20, 10, 0); st.Parent = tl; tl.Parent = sg; sg.Parent = p; return p
 end
 local function crateAt(x, z)
-  local w = C(110, 70, 38)
+  local w = C(190, 138, 82)
   dark("CrateFloor", V3(3.6, 0.3, 3.0), CF(x, GY + 0.2, z), w, M.Wood)
   dark("CrateF", V3(3.6, 1.5, 0.3), CF(x, GY + 0.9, z - 1.5), w, M.Wood); dark("CrateB", V3(3.6, 1.5, 0.3), CF(x, GY + 0.9, z + 1.5), w, M.Wood)
   dark("CrateL", V3(0.3, 1.5, 3.0), CF(x - 1.8, GY + 0.9, z), w, M.Wood); dark("CrateR", V3(0.3, 1.5, 3.0), CF(x + 1.8, GY + 0.9, z), w, M.Wood)
@@ -196,7 +196,7 @@ local function pile(n)
     local r = 9.5 * math.sqrt(rng:NextNumber()); local a = rng:NextNumber(0, 6.283)
     local h = 4.6 * (1 - (r / 9.5) ^ 2) ^ 0.8 + rng:NextNumber(0, 0.6)
     local p = loafPart("L" .. i, CF(CX + 14 + math.cos(a) * r, GY + 0.5 + h, 22 + math.sin(a) * r) * ANG(rng:NextNumber(-0.4, 0.4), rng:NextNumber(0, 6.283), rng:NextNumber(-0.4, 0.4)))
-    p.Color = C(rng:NextInteger(185, 225), rng:NextInteger(120, 150), rng:NextInteger(55, 85)); p.Parent = f
+    p.Color = C(rng:NextInteger(150, 185), rng:NextInteger(92, 118), rng:NextInteger(44, 66)); p.Parent = f
   end
   f.Parent = stage(); return f
 end
