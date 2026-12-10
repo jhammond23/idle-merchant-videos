@@ -255,6 +255,7 @@ end
 
 -- 1  0.00-0.87  "In this town,"  FRAME 0 (flash-forward): the Empty Knight towering over the square, rainbow 1 IN 10,000,000 over it, me tiny at its feet
 D(1, 0.00, 0.87, {need = {"Knight", "KTag", "Hero"}, update = function(t, k, S)
+  local sky = game.Lighting:FindFirstChildOfClass("Sky"); if sky then sky.SunAngularSize = 0 end
   local w = kn(S); M.idle(w, t, 0.2); kpose(S, w, {}); visor(w, t)
   local hp = H.headPos(w)
   local tp = hp + V3(0, 25, 0)
@@ -268,6 +269,7 @@ end})
 
 -- 2  0.87-1.94  "when you turn ten,"  bird's-eye whip down from over the fountain: the line of kids at the door
 D(2, 0.87, 1.94, {need = {"IronDoor", "Mira"}, update = function(t, k, S)
+  local sky = game.Lighting:FindFirstChildOfClass("Sky"); if sky then sky.SunAngularSize = 14 end
   doorSet(S, 0); glow(S, 0); runes(S, 0.55)
   town(S, t, "smile", V3(X0, 18, DZ))
   local e = eout(k * 1.8)
@@ -405,7 +407,8 @@ D(12, 13.90, 15.85, {need = {"IronDoor", "Hero", "Helm"}, update = function(t, k
   heroDo(S, t, t < 15.1 and "determined" or "overlooked", nil, p, 0.9)
   town(S, t, "neutral", p)
   local cam = V3(X0 + 12, 1.6, DZ - 6 - 2 * u)
-  return look(cam, V3(p.X - 1.5, 1.4, p.Z - 3)), 60, 0.001
+  local tgt = V3(X0 - 2, 1.4, DZ - 14):Lerp(V3(p.X - 1.5, 1.4, p.Z - 3), sm(0, 1, clamp(u * 3, 0, 1)))
+  return look(cam, tgt), 60, 0.001
 end, focus = function() return 5 end, focusR = 14, far = 0.08})
 
 -- 13  15.85-17.40  "The whole square laughed."  the crowd laughs; the duke's son laughs hardest, pointing at me
