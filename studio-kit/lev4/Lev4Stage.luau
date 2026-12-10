@@ -842,7 +842,7 @@ function G.crown4()
   m.PrimaryPart = fl
   local l = Instance.new("PointLight"); l.Color = C(255, 214, 120); l.Range = 14; l.Brightness = 1.2; l.Shadows = false; l.Parent = fl
   m.Parent = stage()
-  local f = G.fishModel("CrownFish4", C(255, 150, 40), 0.9)
+  local f = G.fishModel("CrownFish4", C(255, 150, 40), 0.45)
   f:PivotTo(CF(0, -4000, 0))
 end
 -- the new tags

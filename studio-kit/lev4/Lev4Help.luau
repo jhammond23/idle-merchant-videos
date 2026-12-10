@@ -1763,29 +1763,30 @@ function H.crownT(S, t, st, o)
   end
   if o.crownWater ~= nil then inWater = o.crownWater end
   local g = 1 - sm(T4.wipe + 0.1, T4.frost + 0.3, t)                 -- 1 = gold, 0 = plain grey
+  local CR = o.crownScale or 0.5
   local col = C(150, 150, 158):Lerp(C(255, 206, 70), g)
   local ps, cfs = {}, {}
   for i = 1, 12 do
     local p = N["B" .. i]; local a = i / 12 * 6.283
-    if p then p.Color = col; p.Size = V3(0.6, 1.6, 1.5); ps[#ps + 1] = p; cfs[#cfs + 1] = cf * CF(cos(a) * 2.5, 0.8, sin(a) * 2.5) * CFrame.Angles(0, -a, 0) end
+    if p then p.Color = col; p.Size = V3(0.6, 1.6, 1.5) * CR; ps[#ps + 1] = p; cfs[#cfs + 1] = cf * CF(cos(a) * 2.5 * CR, 0.8 * CR, sin(a) * 2.5 * CR) * CFrame.Angles(0, -a, 0) end
   end
   for i = 1, 8 do
     local p = N["P" .. i]; local a = i / 8 * 6.283
-    if p then p.Color = col; p.Size = V3(0.5, 2.4, 0.8); ps[#ps + 1] = p; cfs[#cfs + 1] = cf * CF(cos(a) * 2.6, 2.4, sin(a) * 2.6) * CFrame.Angles(0, -a, 0) end
+    if p then p.Color = col; p.Size = V3(0.5, 2.4, 0.8) * CR; ps[#ps + 1] = p; cfs[#cfs + 1] = cf * CF(cos(a) * 2.6 * CR, 2.4 * CR, sin(a) * 2.6 * CR) * CFrame.Angles(0, -a, 0) end
   end
-  local fl = N.Floor; if fl then fl.Color = col; ps[#ps + 1] = fl; cfs[#cfs + 1] = cf * CF(0, 0.2, 0) * CFrame.Angles(0, 0, rad(90)) end
-  local w = N.Water; if w then w.Transparency = inWater and 0.35 or 1; ps[#ps + 1] = w; cfs[#cfs + 1] = cf * CF(0, 1.1, 0) * CFrame.Angles(0, 0, rad(90)) end
+  local fl = N.Floor; if fl then fl.Color = col; fl.Size = V3(0.4, 4.6, 4.6) * CR; ps[#ps + 1] = fl; cfs[#cfs + 1] = cf * CF(0, 0.2 * CR, 0) * CFrame.Angles(0, 0, rad(90)) end
+  local w = N.Water; if w then w.Size = V3(0.3, 4.3, 4.3) * CR; w.Transparency = inWater and 0.35 or 1; ps[#ps + 1] = w; cfs[#cfs + 1] = cf * CF(0, 1.1 * CR, 0) * CFrame.Angles(0, 0, rad(90)) end
   workspace:BulkMoveTo(ps, cfs, Enum.BulkMoveMode.FireCFrameChanged)
   local fish = S.act("CrownFish4")
   if fish then
-    if inWater then fish:PivotTo(cf * CF(1.0 * cos(t * 2.4), 1.0, 1.0 * sin(t * 2.4)) * CFrame.Angles(0, -t * 2.4, 0))
+    if inWater then fish:PivotTo(cf * CF(1.0 * CR * cos(t * 2.4), 1.0 * CR, 1.0 * CR * sin(t * 2.4)) * CFrame.Angles(0, -t * 2.4, 0))
     else fish:PivotTo(CF(0, -4000, 0)) end
   end
   st.crownCF = cf; st.crownGold = g
   -- the gold lifts off in sparkles while the fingertip passes (wiped like frosting)
   local sw = (t > T4.wipe and t < T4.frost + 0.4) and 1 or 0
   local e = S.act("CrownGold")
-  if e then e.CFrame = cf * CF(0, 2, 0); if S._cg ~= sw then S._cg = sw; S.rate("CrownGold", sw * 90) end end
+  if e then e.CFrame = cf * CF(0, 2 * CR, 0); if S._cg ~= sw then S._cg = sw; S.rate("CrownGold", sw * 90) end end
 end
 
 -- ===== my Leviathan: bows, then lifts me up to the Star Eater's eye and follows the eye down =====
