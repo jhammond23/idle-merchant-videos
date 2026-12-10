@@ -92,7 +92,7 @@ function G.giantAt(z, x)   -- feet on the ground at (x, z); faces the castle cen
 end
 -- ===== opening (both looks share the staging; the lib differs in light and camera) =====
 local function open1(night)
-  G.giantAt(94); G.wall(); if night then G.torches(stage().StoneWall, 8) end
+  G.giantAt(-48); G.wall(); if night then G.torches(stage().StoneWall, 8) end
   fxCore()
 end
 local function open2(night)
