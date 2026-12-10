@@ -2,8 +2,8 @@
 -- Sets live far apart (KDCommon.P). Dragon / cutaway / ship / boat / forge / stairs are ASTRA's (Ember + DragonSets): here only the stand-in dragon (blocking) is used.
 local SS = game:GetService("ServerStorage")
 local RS = game:GetService("ReplicatedStorage")
-local KD = require(RS:WaitForChild("KDCommon"))
-local KL = require(RS:WaitForChild("KDLocations"))
+local KD = require(RS:WaitForChild("KDCommon"):Clone())
+local KL = require(RS:WaitForChild("KDLocations"):Clone())
 local G = {SHOTS = {}, B = {}}
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
 local C = Color3.fromRGB

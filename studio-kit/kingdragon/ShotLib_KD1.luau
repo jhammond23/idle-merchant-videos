@@ -2,7 +2,7 @@
 -- Times come from KDCommon.LS (the real voice, 103.75 s). Every fn runs on LOCAL seconds (lt = -0.5 .. dur+0.5), so a retime = editing K.LS only.
 local L = {}
 local RS = game:GetService("ReplicatedStorage")
-local K = require(RS:WaitForChild("KDCommon"))
+local K = require(RS:WaitForChild("KDCommon"):Clone())
 local S0 = require(RS:WaitForChild("ShotCore")); K.regLights(S0); K.patchLips()
 local M = require(RS:WaitForChild("Motion"))
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
