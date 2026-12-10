@@ -158,7 +158,7 @@ mk(323, 51.00, 55.50, DAWN, function(lt, dur, k, S)
   local w = sm(0.7, 2.2, u)
   local cam = (P - OUT * 18 + TAN * 4 + V3(0, 9.0, 0)):Lerp(K.polar(A, 50) + TAN * 74 + V3(0, 15, 0), w)
   local skullPos = (u <= 0) and st.eye or st.skull.Part and st.skull.Part:GetPivot().Position or st.eye
-  local pile = K.polar(A, 52) + V3(0, 11, 0)
+  local pile = K.polar(A, 56) + V3(0, 9, 0)
   local aim = (u <= 0) and st.eye or skullPos:Lerp(pile, w)
   local fov = lerp(60, 70, w)
   return look(cam, aim), fov, (u > 0 and u < 0.5) and 0.06 * (1 - u / 0.5) or 0.004

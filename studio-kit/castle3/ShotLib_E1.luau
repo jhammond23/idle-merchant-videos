@@ -89,15 +89,17 @@ end)
 mk(303, 4.50, 5.80, DAWN, function(lt, dur, k, S)
   giantStand(S, K.STAND, R)
   H.gate(1)
+  local c0 = K.polar(2, 2); local d = K.out(40); local lat = K.out(130)
   for i = 1, 10 do
     local v = S.act("V" .. i)
-    local from = K.polar(14 + (i % 5) * 4, 15 + floor(i / 3) * 4); local to = K.polar(38 + (i % 3) * 1.6, 35 + (i % 2) * 1.5)
-    if v then M.walk(v, lt, 0.05 * i - 0.2, dur + 0.1, from, to, {y = GY + (v:GetAttribute("Hip") or 3)}) end
+    local from = c0 + d * (13 + math.floor((i - 1) / 5) * 5.5) + lat * ((((i - 1) % 5) - 2) * 3.0)
+    local to = from + d * 19
+    if v then M.walk(v, lt, 0.04 * i - 0.2, dur + 0.3, from, to, {y = GY + (v:GetAttribute("Hip") or 3)}) end
     local c = S.act("Carry" .. i)
     if c then local pp = v and v:GetPivot().Position or from; c.CFrame = CF(pp + V3(0, 3.7 + 0.25 * math.abs(sin(lt * 9 + i)), 0)) * ANG(0, i, 0) end
   end
-  local cam = (K.polar(2, 2) + V3(0, 1.9, 0)):Lerp(K.polar(6, 3) + V3(0, 2.1, 0), S.ease(k))
-  return look(cam, K.polar(40, 40) + V3(0, 15, 0)), 62
+  local cam = (c0 + V3(0, 1.9, 0)):Lerp(c0 + d * 3 + V3(0, 2.1, 0), S.ease(k))
+  return look(cam, c0 + d * 34 + V3(0, 14, 0)), 60
 end)
 -- 4  EVERY SHARE: a stone slams into the wall top, the giant's leg behind
 mk(304, 5.80, 7.10, DAWN, function(lt, dur, k, S)
@@ -265,9 +267,9 @@ mk(316, 36.40, 37.60, DAWN, function(lt, dur, k, S)
   local kp = K.kneePos(g) + (-OUT) * 3.6; local trun = P + V3(0, 3.2, 0)
   local pitchKnee = math.deg(math.atan2(kp.Y - trun.Y, (V3(kp.X, 0, kp.Z) - V3(trun.X, 0, trun.Z)).Magnitude))
   rig.aim(lerp(24, pitchKnee, sm(0.1, 0.7, (lt + 0.5) / (dur + 1))), 0)
-  local cam = (P - OUT * 14 - TAN * 8 + V3(0, 8.0, 0)):Lerp(P - OUT * 12 - TAN * 7 + V3(0, 7.4, 0), S.ease(k))
-  local aim = (P + OUT * 2 + V3(0, 3.4, 0)):Lerp(kp, 0.6)
-  return look(cam, aim), lerp(58, 54, S.ease(k)), 0.003
+  local cam = (P - OUT * 19 - TAN * 11 + V3(0, 9.0, 0)):Lerp(P - OUT * 17 - TAN * 10 + V3(0, 8.4, 0), S.ease(k))
+  local aim = (P + OUT * 2 + V3(0, 3.4, 0)):Lerp(kp, 0.45)
+  return look(cam, aim), lerp(62, 58, S.ease(k)), 0.003
 end)
 -- 17 PEBBLE COULD NOT REACH ITS CHIN: side profile on the wall top, chin tiny and far, the barrel tilts down to the knee
 mk(317, 37.60, 40.00, DAWN, function(lt, dur, k, S)

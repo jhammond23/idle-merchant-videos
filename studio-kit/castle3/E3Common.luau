@@ -29,7 +29,7 @@ C.SURVIVORS = {"AVA", "LEO", "MAYA", "NOAH", "ZOE", "ETHAN", "LILY", "JAX", "MIA
   "LUCA", "ISLA", "THEO", "AMARA", "COLE", "NINA", "MILO", "JADE", "ARLO", "SAGE", "REMI", "TESS", "DEX", "WREN", "ORION",
   "PIPER", "BEN", "CLEO", "ROWAN", "ZARA", "ASH", "LENA", "FELIX", "IVY"}
 C.SURVIVOR_YOU = "YOUR NAME"   -- the slot being chiselled when the shot ends
-C.WALL_A, C.WALL_R, C.WALL_COLS, C.WALL_CELL = 150, 34, 3, V3(5.4, 1.9, 0)   -- angle/radius of the monument, columns, cell size (studs)
+C.WALL_A, C.WALL_R, C.WALL_COLS, C.WALL_CELL = 0, 31, 3, V3(5.4, 1.9, 0)   -- angle/radius of the monument, columns, cell size (studs)
 -- ===== Bone Giant =====
 function C.giant() return workspace:FindFirstChild("BoneGiant") end
 local function bones(g)
