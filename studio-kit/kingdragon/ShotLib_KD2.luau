@@ -30,8 +30,8 @@ mk(435, "kd_window", function(lt, dur, S, t)
   end
   local u = clamp(lt / dur, -0.2, 1.2)
   local whip = sm(dur - 0.42, dur + 0.05, lt)                    -- the dragon blurs past: fast pan away at the very end
-  local pos = O + V3(7.5 - 4.0 * u, 66.4 - 0.8 * u, 28 - 9 * u)
-  return K.cam(pos, head + V3(0, -0.2, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), 62, 0.002 + 0.03 * whip
+  local pos = O + V3(4.2 - 2.2 * u, 66.0 - 0.3 * u, 14.5 - 5.5 * u)
+  return K.cam(pos, head + V3(0, -0.2, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), 56, 0.002 + 0.03 * whip
 end, {far = 0.1, focus = 22, focusR = 30})
 
 -- ===== 439  That winter, the king's castle was the coldest house in town.  (wide symmetrical, snow in the throne room, icicles, steaming breath, windows glowing warm) =====
@@ -47,8 +47,8 @@ mk(439, "kd_frozen", function(lt, dur, S, t)
     local per = floor(lt / 0.8); if per >= 0 and S._br ~= per then S._br = per; S.emit("Breath", 7) end
   end
   local u = clamp(lt / dur, -0.2, 1.2)
-  local pos = O + V3(0, 7.4, 10.0 - 3.0 * u)
-  return K.cam(pos, O + V3(0, 7.2, -18.5)), 70, 0.0015
+  local pos = O + V3(0, 7.2, 3.5 - 3.5 * u)
+  return K.cam(pos, O + V3(0, 7.4, -18.5)), 62, 0.0015
 end, {far = 0.05, focus = 40, focusR = 80})
 
 return L

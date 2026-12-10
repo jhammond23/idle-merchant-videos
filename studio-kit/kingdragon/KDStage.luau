@@ -200,13 +200,13 @@ end
 -- chalk-drawing wall: stone panel with a chalk picture (kind = "sun" | "sea" | "sky")
 function G.drawing(kind, origin)
   local m = model("Draw_" .. kind)
-  part(m, "Wall", V3(40, 28, 3), CF(origin), C(108, 100, 96), M.Slate)
-  for i = 0, 5 do part(m, "Block", V3(40, 0.25, 3.2), CF(origin) * CF(0, -13 + i * 5.2, 0), C(84, 78, 76), M.Slate) end
-  local ch = C(250, 246, 232)
+  part(m, "Wall", V3(40, 28, 3), CF(origin), C(176, 168, 158), M.Slate)
+  for i = 0, 5 do part(m, "Block", V3(40, 0.25, 3.2), CF(origin) * CF(0, -13 + i * 5.2, 0), C(150, 142, 134), M.Slate) end
+  local ch = C(255, 255, 255)
   local z = -1.65
   local function bar(a, b, w)
     local d = b - a; local cf = CFrame.lookAt(CF(origin).Position + (a + b) / 2 + V3(0, 0, z), CF(origin).Position + b + V3(0, 0, z))
-    part(m, "Chalk", V3(w or 0.7, 0.4, d.Magnitude), cf, ch, M.SmoothPlastic)
+    part(m, "Chalk", V3(w or 0.7, 0.4, d.Magnitude), cf, ch, M.Neon)
   end
   if kind == "sun" then
     ball(m, "ChalkSunFill", V3(11, 11, 0.5), CF(origin) * CF(0, 1, z), C(255, 214, 90), M.Neon).CFrame = CF(origin) * CF(0, 1, z) * ANG(0, rad(90), 0)

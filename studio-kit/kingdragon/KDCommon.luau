@@ -97,7 +97,9 @@ function K.mk(L, n, light, fn, o)
   L[n] = {t0 = t0 - ((n == 401) and 0 or K.PAD), t1 = t1 + K.PAD, light = light, settle = o.settle or 1.0, need = o.need, quick = o.quick,
     far = o.far, focusR = o.focusR,
     focus = o.focus and function(t, S) local d = o.focus; if type(d) == "function" then return d(t - t0, t1 - t0, S) end return d end or nil,
-    init = function(S) pcall(function() workspace.Terrain.Decoration = false end); if o.init then o.init(S, t1 - t0, t0) end end,
+    init = function(S) pcall(function() workspace.Terrain.Decoration = false end)
+      if _G.KD_LASTLIGHT ~= light then _G.KD_LASTLIGHT = light; if not o.noprobe then task.wait(o.probe or 9) end end   -- the lighting probe lags ~8 s behind a new preset: let it settle before the take
+      if o.init then o.init(S, t1 - t0, t0) end end,
     update = function(t, k, S) return fn(t - t0, t1 - t0, S, t) end}
   return L[n]
 end

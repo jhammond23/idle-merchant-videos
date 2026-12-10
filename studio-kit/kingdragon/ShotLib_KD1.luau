@@ -35,7 +35,7 @@ mk(404, "kd_day", function(lt, dur, S)
 end, {far = 0.1, focus = 18, focusR = 40})
 
 -- ===== 409  The sun. The sea. The sky.  (three ~0.8 s places; each starts on its chalk drawing, then flashes into the real thing) =====
-mk(409, "kd_basement", function(lt, dur, S)
+mk(409, "kd_day", function(lt, dur, S)
   local seg = 0.79
   local i = clamp(math.floor(lt / seg), 0, 2)
   local u = lt - i * seg                                    -- local time inside the sub shot (lt<0 -> sub 0, lt>dur -> sub 2 held)
@@ -46,7 +46,7 @@ mk(409, "kd_basement", function(lt, dur, S)
   local kinds = {"sun", "sea", "sky"}
   local drawCenter = {P.field + V3(0, 14, 400), P.field + V3(0, 14, 440), P.field + V3(0, 14, 480)}
   if chalk then
-    K.lightOnce(S, "kd_basement")
+    K.lightOnce(S, "kd_day")
     local c = drawCenter[i + 1]
     local d = 30 - 14 * (u + 0.5) / 0.8
     return K.cam(c + V3(0, 0, -d), c + V3(0, 0, 0)), 62, 0.002
