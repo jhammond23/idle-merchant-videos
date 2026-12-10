@@ -280,31 +280,31 @@ mk(223, 43.12, 44.80, function(t, k, S)
   return look(cam, V3(GX, lerp(24, 31, sm(43.12, 44.6, t)), 100)), 62, (t > 44.45 and t < 44.8) and 0.09 or 0.02
 end)
 -- 24/25/26  Max tiny on the wall top; the giant's knee is at wall-top height
-local MAXA = -22
-local function maxCam()
+local MAXA = 27
+local function maxCam(kk)
   local mp = polar(MAXA, 42.3); local out = V3(sin(rad(MAXA)), 0, cos(rad(MAXA))); local tan = V3(cos(rad(MAXA)), 0, -sin(rad(MAXA)))
-  return V3(CX - 50, 16.8, 50), V3(mp.X, 15, mp.Z)
+  return V3(CX + 36, 17.2, 6):Lerp(V3(CX + 28, 18, 18), kk or 0), V3(mp.X, 15, mp.Z)
 end
 local function maxAct(S, t)
   local mx = S.act("Max"); local cam, mp = maxCam(); if mx then H.place(mx, V3(mp.X, 15, mp.Z), H.yaw(mp, V3(CX, 15, 100))); M.idle(mx, t, 2) end
 end
 mk(224, 44.80, 46.33, function(t, k, S)
   giantY(0, 100); maxAct(S, t)
-  local cam = maxCam(); cam = cam + V3(0, 0, 0) * S.ease(k)
-  return look(cam + V3(0, 0.2 * S.ease(k), 0), V3(GX, 24, 100)), 62, 0.006
+  local cam = maxCam(0.1 * S.ease(k))
+  return look(cam, V3(GX, 24, 100)), 50, 0.005
 end)
 mk(225, 46.76, 48.80, function(t, k, S)
   giantY(0, 100); maxAct(S, t)
-  local cam = maxCam()
-  return look(cam, V3(GX, lerp(24, 31.7, sm(46.76, 48.6, t)), 100 - lerp(0, 17, sm(46.76, 48.6, t)))), 62, 0.004
+  local cam = maxCam(lerp(0.1, 1, sm(46.76, 48.6, t)))
+  return look(cam, V3(GX, lerp(24, 31.7, sm(46.76, 48.6, t)), 100 - lerp(0, 17, sm(46.76, 48.6, t)))), lerp(50, 58, sm(46.76, 48.6, t)), 0.004
 end)
 -- 26  48.80-50.60  hold at chin level; wireframe outline of the wall's missing height
 mk(226, 48.80, 50.60, function(t, k, S)
   giantY(0, 100); maxAct(S, t)
   local g = S.stage:FindFirstChild("Ghost"); local kids = cache(S, "gh", function() return g and g:GetChildren() or {} end)
   local u = sm(49.3, 50.2, t); for _, p in ipairs(kids) do p.Transparency = 1 - 0.8 * u * (p.Name:sub(1, 1) == "R" and 1 or 0.6) end
-  local cam = maxCam()
-  return look(cam, V3(GX, 31.7, 83)), 62, 0.002
+  local cam = maxCam(1)
+  return look(cam, V3(GX, 31.7, 83)), 58, 0.002
 end)
 -- 27  50.91-53.69  bread 353/1000, lit windows, Max with bread
 mk(227, 50.91, 53.69, function(t, k, S)

@@ -144,8 +144,8 @@ end
 local function giantLights()   -- cold moonlight key from the camera side, only a little warm fire rim; giant at (CX-12, 100) facing the castle (-Z)
   local GXX = CX - 12
   local function lt(n, pos, col, br, rng) local p = dark(n, V3(0.5, 0.5, 0.5), CF(pos), C(0, 0, 0)); p.Transparency = 1; local l = Instance.new("PointLight"); l.Color = col; l.Brightness = br; l.Range = rng; l.Parent = p end
-  lt("MoonKey", V3(GXX, 62, 70), C(170, 200, 255), 6, 90)
-  lt("MoonLow", V3(GXX, 30, 66), C(150, 185, 255), 4, 70)
+  lt("MoonKey", V3(GXX, 62, 70), C(170, 200, 255), 3.4, 90)
+  lt("MoonLow", V3(GXX, 30, 66), C(150, 185, 255), 2.4, 70)
   lt("FireRim", V3(GXX + 18, 8, 80), C(255, 150, 70), 1.2, 40)
 end
 local function loafPart(name, cf)
@@ -248,8 +248,8 @@ end
 S[221] = function() base(); cracks(); giantLights() end
 S[222] = function() base(); cracks(); giantLights() end
 S[223] = function() base(); cracks(); giantLights() end
-S[224] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(-22, 42.3)), select(2, polar(-22, 42.3)), 0, 15) end
-S[225] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(-22, 42.3)), select(2, polar(-22, 42.3)), 0, 15) end
+S[224] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(27, 42.3)), select(2, polar(27, 42.3)), 0, 15) end
+S[225] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(27, 42.3)), select(2, polar(27, 42.3)), 0, 15) end
 local function ghost()
   local f = Instance.new("Model"); f.Name = "Ghost"
   for k = 0, 71 do
@@ -260,7 +260,7 @@ local function ghost()
   end
   f.Parent = stage()
 end
-S[226] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(-22, 42.3)), select(2, polar(-22, 42.3)), 0, 15); ghost() end
+S[226] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(27, 42.3)), select(2, polar(27, 42.3)), 0, 15); ghost() end
 S[227] = function() base(); pile(353); castAt("CaptainMax", "Max", CX + 6, 21, 0); loafPart("MaxLoaf")
   local bk = WORLD.Dressing.Bakery:GetPivot()
   for i, o in ipairs({-3.5, 0, 3.5}) do local p = dark("Win" .. i, V3(2.0, 2.2, 0.2), CF(bk.Position + bk.RightVector * o + bk.LookVector * 5.2 + V3(0, 1.2, 0), bk.Position + bk.LookVector * 9 + V3(0, 1.2, 0)), C(255, 200, 100), M.Neon) end end
