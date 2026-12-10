@@ -241,6 +241,10 @@ end
 -- ===== scene builder =====
 local function scene(o)
   o = o or {}
+  pcall(function()   -- Day 2's name sign hangs on the wall; Day 3 builds its own plates, so park it for the run (client-side only, gone when play stops)
+    local np = workspace.Bank.Worlds.LastCastle.Dressing:FindFirstChild("NamePlank")
+    if np and not np:GetAttribute("E3Away") then np:SetAttribute("E3Away", true); np:PivotTo(np:GetPivot() + V3(0, -300, 0)) end
+  end)
   G.giantPrep3()
   G.wall3(); G.torches3(o.torch or 9)
   if o.bakery ~= false then G.bakery3() end

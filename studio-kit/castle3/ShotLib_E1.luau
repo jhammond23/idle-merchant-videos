@@ -79,9 +79,9 @@ mk(302, 2.60, 4.50, DAWN, function(lt, dur, k, S)
   local P, rig, g, hit, eye = slamScene(S, lt)
   local gulp = sm(0.9, 1.05, lt) * (1 - sm(1.05, 1.3, lt))
   rig.Model:ScaleTo(K.PEBS * (1 + 0.07 * gulp))
-  local f = V3(eye.X - P.X, 0, eye.Z - P.Z).Unit; local side = f:Cross(V3(0, 1, 0))
-  local cam = (P + f * 2.6 - TAN * 3.4 + V3(0, 1.7, 0)):Lerp(P + f * 2.2 - TAN * 3.0 + V3(0, 1.9, 0), S.ease(k))
-  return look(cam, P + V3(0, 3.1, 0) + f * 1.0), lerp(40, 34, S.ease(k)), 0.003
+  local f = V3(eye.X - P.X, 0, eye.Z - P.Z).Unit      -- Pebble's nose is about 4.7 studs in front of P along f
+  local cam = (P - TAN * 9.5 + f * 4.2 + V3(0, 3.3, 0)):Lerp(P - TAN * 8.0 + f * 4.4 + V3(0, 3.4, 0), S.ease(k))
+  return look(cam, P + V3(0, 2.9, 0) + f * 3.6), lerp(36, 30, S.ease(k)), 0.003
 end)
 -- 3  EVERY FOLLOW: a survivor runs in the gate, the giant's legs behind
 mk(303, 4.50, 5.80, DAWN, function(lt, dur, k, S)
