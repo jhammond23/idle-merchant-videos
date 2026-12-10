@@ -57,7 +57,7 @@ local DAWN, NIGHT = "sunset", "storm"
 -- 1  FRAME 0  over Pebble's shell: bronze cannon aimed up, the skull bending down, one huge hand slamming the battlements
 local function slamScene(S, lt)
   local P = P0(); local rig = K.pebble(S, P, P + OUT * 10)
-  local g = giantStand(S, K.SLAM, R + 4, 0, 6)
+  local g = giantStand(S, K.SLAM, R + 10, 0, 6)
   local hit = K.rt(46.5, 8, K.topY(), PA)
   K.snapTo(g, "RightHand", hit + V3(0, 1.6, 0), V3(1, 1, 1), 16)
   local eye = K.eyeMid(g)
@@ -71,8 +71,8 @@ mk(301, 0.00, 2.60, DAWN, function(lt, dur, k, S)
   if lt >= 0 and once(S, "slam") then H.burst(S, "Dust", hit, 50); H.burst(S, "Spark", hit + V3(0, 1, 0), 18) end
   jump(S, hit, 9, lt, 0, 0.9)
   if floor(lt * 12) ~= S._fz then S._fz = floor(lt * 12); H.burst(S, "Spark", fusePos(rig), 4) end   -- fuse sparks
-  local cam = (P - OUT * 5.2 + V3(0, 4.4, 0) + TAN * 0.4):Lerp(P - OUT * 4.4 + V3(0, 4.6, 0) + TAN * 0.2, S.ease(k))
-  return look(cam, eye:Lerp(P + V3(0, 6, 0), 0.45)), lerp(66, 60, S.ease(k)), (lt < 0.25) and 0.05 * (1 - lt / 0.25) or 0.004
+  local cam = (P - OUT * 10 + V3(0, 5.5, 0) - TAN * 1.0):Lerp(P - OUT * 8.5 + V3(0, 5.2, 0) - TAN * 0.8, S.ease(k))
+  return look(cam, eye:Lerp(P + V3(0, 4, 0), 0.4)), lerp(66, 60, S.ease(k)), (lt < 0.25) and 0.05 * (1 - lt / 0.25) or 0.004
 end)
 -- 2  Pebble's tiny face, looking up, a gulp
 mk(302, 2.60, 4.50, DAWN, function(lt, dur, k, S)
@@ -80,8 +80,8 @@ mk(302, 2.60, 4.50, DAWN, function(lt, dur, k, S)
   local gulp = sm(0.9, 1.05, lt) * (1 - sm(1.05, 1.3, lt))
   rig.Model:ScaleTo(K.PEBS * (1 + 0.07 * gulp))
   local f = V3(eye.X - P.X, 0, eye.Z - P.Z).Unit; local side = f:Cross(V3(0, 1, 0))
-  local cam = (P + f * 4.8 + V3(0, 1.5, 0) + side * 1.0):Lerp(P + f * 4.1 + V3(0, 1.7, 0) + side * 0.6, S.ease(k))
-  return look(cam, P + V3(0, 3.0, 0) + f * 0.3), lerp(40, 34, S.ease(k)), 0.003
+  local cam = (P + f * 2.6 - side * 3.2 + V3(0, 1.7, 0)):Lerp(P + f * 2.2 - side * 2.9 + V3(0, 1.9, 0), S.ease(k))
+  return look(cam, P + V3(0, 3.1, 0) + f * 1.0), lerp(40, 34, S.ease(k)), 0.003
 end)
 -- 3  EVERY FOLLOW: a survivor runs in the gate, the giant's legs behind
 mk(303, 4.50, 5.80, DAWN, function(lt, dur, k, S)

@@ -58,7 +58,7 @@ local function mix(a, b, u)   -- blend two pose specs
 end
 C.mix = mix
 C.STAND  = {Head = {-4, 0, 0}, Neck = {-2, 0, 0}, Spine1 = {-2, 0, 0}, RightArm = {10, 0, 6}, LeftArm = {10, 0, -6}}
-C.SLAM   = {Spine1 = {-5, 0, 0}, Spine2 = {-5, 0, 0}, Neck = {-8, 0, 0}, Head = {-8, 0, 0}, RightArm = {-20, -20, 60}, LeftArm = {16, 0, -8}}   -- right hand lands ~(r46,t9,y26) when the giant stands at R+4, shifted +6
+C.SLAM   = {Spine1 = {-5, 0, 0}, Spine2 = {-5, 0, 0}, Neck = {-8, 0, 0}, Head = {-8, 0, 0}, RightArm = {-40, -20, 60}, LeftArm = {16, 0, -8}}   -- right hand lands ~(r49,t5,y30) when the giant stands at R+10, shifted +6; snapTo finishes the job
 C.REACH  = {Head = {-12, 0, 0}, Neck = {-10, 0, 0}, Spine1 = {-10, 0, 0}, Spine2 = {-8, 0, 0}, RightArm = {95, 0, 6}, RightForeArm = {-10, 0, 0}, RightHand = {10, 0, 0}, LeftArm = {14, 0, -6}}
 -- MEASURED in Studio (12-10): +x on Spine/Neck/Head leans BACK, so forward = -x; +x on a Leg folds the shin back (kneel = +78); thighs hang vertical at 0.
 -- Standing chin is ~37 studs high, the wall top ~25.6, so a full drop of 12 with only a slight lean lands the chin on the wall top.
