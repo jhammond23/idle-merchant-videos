@@ -81,7 +81,7 @@ D(40, 62.23, 64.76, {update = function(t, k, S)
   local st = H.w4(S, t, {fglow = true}); town(S, t, "smile", st.seEye)
   heroDo(S, t, "grin1", {rs = {rad(150), 0, rad(6)}, neck = {rad(14), 0, 0}})
   if st.crownCF then H.fishGlow(S, st.crownCF.Position + V3(0, 1, 0), 36, 0.45) end
-  return look(V3(14700, 430, 120):Lerp(V3(14660, 440, 100), k), V3(14010, 520, -330)), 70, 0.003
+  return look(V3(14500, 350, 420):Lerp(V3(14470, 360, 400), k), V3(14010, 560, -180)), 84, 0.003
 end})
 
 -- 41  my face, calm: "Spit out the stars." The mouth opens

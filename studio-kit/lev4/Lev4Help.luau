@@ -1370,7 +1370,7 @@ function H.seState(t, o)
   P.eatSky = math.min(1, (starsA * 2) + stars2)                  -- beams from the sky
   P.eatTown = math.min(1, coins + last)                          -- beams from the town
   P.spit = spit
-  P.chest = (t >= 42.5 and t < 45.0)
+  P.chest = false
   P.reach = sm(T4.wipe - 0.6, T4.wipe - 0.05, t) * (1 - sm(T4.frost + 0.3, T4.swallow, t))
   if o.se then for k, v in pairs(o.se) do P[k] = v end end
   return P
