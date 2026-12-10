@@ -177,7 +177,7 @@ function C.chunks(parent, g, n)   -- the bone "blocks": ivory cubes and rods sam
   for i = 1, n do
     local nm = names[(i - 1) % #names + 1]; local o = bonePos(b[nm])
     local rod = i % 3 == 0
-    local s = rng:NextNumber(3.0, 6.5)
+    local s = rng:NextNumber(4.0, 8.0)
     local p = Instance.new("Part"); p.Name = "Chunk" .. i; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false
     p.Size = rod and V3(s * 0.45, s * 0.45, s * 2.6) or V3(s, s, s) * rng:NextNumber(0.8, 1.2)
     p.Color = ivory:Lerp(Color3.fromRGB(150, 100, 62), rng:NextNumber()); p.Material = M.Slate

@@ -148,7 +148,7 @@ mk(323, 51.00, 55.50, DAWN, function(lt, dur, k, S)
   local fe = clamp(u / 0.45, 0, 1)
   if u > 0 and u < 0.45 then st.flash.Size = V3(1, 1, 1) * lerp(10, 60, fe); st.flash.Position = st.eye + OUT * 2; st.flash.Transparency = 0.15 + 0.85 * fe * fe else st.flash.Position = V3(0, -400, 0) end
   local mp = g:FindFirstChild("Mesh_0")
-  if u > 0.2 then K.chunkStep(st.chunks, u - 0.2, OUT, GY) else for _, c in ipairs(st.chunks:GetChildren()) do hide(c) end end
+  if u > 0.2 then K.chunkStep(st.chunks, (u - 0.2) * 0.6, OUT, GY) else for _, c in ipairs(st.chunks:GetChildren()) do hide(c) end end
   if mp then mp.Transparency = sm(0.2, 0.7, u) end
   if u > 0 and once(S, "flash") then H.burst(S, "Spark", st.eye, 60); H.burst(S, "Dust", st.eye, 60) end
   if u > 0.2 and once(S, "pile") then H.burst(S, "Dust", K.polar(A, 52) + V3(0, 5, 0), 90) end
@@ -156,11 +156,11 @@ mk(323, 51.00, 55.50, DAWN, function(lt, dur, k, S)
   if u > 1.4 and once(S, "pile3") then H.burst(S, "Dust", K.polar(A - 7, 57) + V3(0, 3, 0), 90) end
   -- camera: wide from the wall top beside Pebble: the skull pops, then pull wide on the bones falling outside the wall
   local w = sm(0.7, 2.2, u)
-  local cam = (P - OUT * 18 + TAN * 4 + V3(0, 9.0, 0)):Lerp(K.polar(A, 50) + TAN * 74 + V3(0, 15, 0), w)
+  local cam = (P - OUT * 18 + TAN * 4 + V3(0, 9.0, 0)):Lerp(K.polar(A, 50) + TAN * 58 + V3(0, 13, 0), w)
   local skullPos = (u <= 0) and st.eye or st.skull.Part and st.skull.Part:GetPivot().Position or st.eye
   local pile = K.polar(A, 56) + V3(0, 9, 0)
   local aim = (u <= 0) and st.eye or skullPos:Lerp(pile, w)
-  local fov = lerp(60, 70, w)
+  local fov = lerp(60, 66, w)
   return look(cam, aim), fov, (u > 0 and u < 0.5) and 0.06 * (1 - u / 0.5) or 0.004
 end)
 -- 24 the crowd cheers, Pebble blows the smoke off the cannon (inside, low, crowd in the foreground)
