@@ -161,13 +161,13 @@ function G.bake()
   end end
   -- cast
   local face = O + V3(0, 3, 40)
-  local kids = {{"TownKidFinn", -2.6, -3.2}, {"TownKidPip", 2.2, -2.6}, {"TownKidNell", -5.6, -5.6}, {"TownKidBea", 5.6, -5.4}}
+  local kids = {{"TownKidFinn", -2.1, -3.3}, {"TownKidPip", 2.1, -3.0}, {"TownKidNell", -3.9, -5.6}, {"TownKidBea", 3.9, -5.4}}
   for _, k in ipairs(kids) do
     local c = cast(k[1], k[1], O + V3(k[2], 0, k[3]), face, m); apron(c)
     local l = loaf(c, 0.95); weld(c, "UpperTorso", l, CF(0, 3.5, -0.2)); l.Name = "HeldLoaf"
     for j = -1, 1 do local s = part(c, "Score", V3(l.Size.X * 0.08, 0.1, l.Size.Z * 0.55), CF(), C(150, 88, 34)); weld(c, "UpperTorso", s, CF(j * l.Size.X * 0.22, 3.5 + l.Size.Y * 0.44, -0.2) * ANG(0, rad(22), 0)) end
   end
-  local bk = cast("Baker", "Baker", O + V3(0, 0.4, -8), face, m); apron(bk); bakerHat(bk)
+  local bk = cast("Baker", "Baker", O + V3(0, 0.4, -7.8), face, m); apron(bk); bakerHat(bk)
   local bl = loaf(bk, 1.5); weld(bk, "UpperTorso", bl, CF(0, 4.2, -0.2)); bl.Name = "HeldLoaf"
   return m
 end

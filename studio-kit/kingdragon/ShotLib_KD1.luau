@@ -29,9 +29,9 @@ mk(404, "kd_day", function(lt, dur, S)
   -- whip-pan in from the empty street (first 0.45 s), then a slow push
   local w = 1 - eout((lt + 0.1) / 0.42)                    -- 1 -> 0
   local u = clamp(lt / dur, -0.2, 1.2)
-  local pos = O + V3(1.0, 3.8, 17.5 - 4.5 * u)
-  local tgt = O + V3(0, 5.2, -6)
-  return K.cam(pos, tgt, rad(62) * w, 0, rad(2) * w), 66, 0.002 + 0.02 * w
+  local pos = O + V3(0.6, 3.6, 13.0 - 3.2 * u)
+  local tgt = O + V3(0, 5.6, -5)
+  return K.cam(pos, tgt, rad(62) * w, 0, rad(2) * w), 58, 0.002 + 0.02 * w
 end, {far = 0.1, focus = 18, focusR = 40})
 
 -- ===== 409  The sun. The sea. The sky.  (three ~0.8 s places; each starts on its chalk drawing, then flashes into the real thing) =====
@@ -78,8 +78,8 @@ mk(414, "kd_throne", function(lt, dur, S)
   local O = P.throne
   throneKing(S, lt, "smug")
   local u = clamp(lt / dur, -0.2, 1.2)
-  local pos = O + V3(6.4 - 1.4 * u, 2.6 + 0.2 * u, 7.0 - 2.2 * u)
-  return K.cam(pos, O + V3(-5.0 + 1.0 * u, 5.0, -14.0)), 80, 0.002
+  local pos = O + V3(4.6 - 1.2 * u, 2.0 + 0.2 * u, -5.5 - 1.2 * u)
+  return K.cam(pos, O + V3(-2.2 + 0.6 * u, 5.6, -15.5)), 70, 0.002
 end, {far = 0.1, focus = 15, focusR = 20})
 
 -- ===== 415  Firewood.  (smash cut: the king holds up one log like a trophy, sparkle ding) =====

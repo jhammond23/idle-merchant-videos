@@ -8,3 +8,5 @@ CHANGES:
  2. ADDED (harmless, not matching ^ShotLib_): SS.KDInstall (loader), RS.KDCommon, RS.KD_LipSync, RS.KDLocations, RS.KDFilmVFX, RS.KDHouseAnimation  (REVERT: delete)
  3. Lighting values were changed by S.light("kd_throne") in Edit (castle shots re-apply their own light, so no action needed)
  4. 12-10 ~16:10 CT: BLOCKED on white capture; renames in (1) were REVERSED (RS.ShotLib_E1/E2 restored), StageModule never changed (=CastleStage3), Stage cleared. Studio is in Edit mode.
+ 5. 12-10 ~17:20 CT (builder 2): RS.ShotLib_E1/E2 renamed -> RS.Castle_ShotLib_E1/E2; Workspace StageModule=KDStage, FocusPos=(40000,10,0). Added SS.KDStage, RS.ShotLib_KD1, RS.ShotLib_KD2 (KD kit), SS.KDPrev (temp preview helper).
+    HAND-BACK: rename Castle_ShotLib_E1/E2 back to ShotLib_E1/E2; StageModule=CastleStage3; FocusPos=(14010,20,-120); park RS.ShotLib_KD1/KD2 as KD_ShotLib_KD1/KD2; delete SS.KDPrev; Workspace.Stage cleared; Edit mode.
