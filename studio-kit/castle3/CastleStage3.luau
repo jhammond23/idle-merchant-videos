@@ -329,6 +329,6 @@ S[330] = function() scene({}); ghostRoof()
 -- 31 gate opens for one more survivor under the shadow; 32 blank plate on new stones; 33 the dragon's eye
 S[331] = function() scene({}); villager(1, CX, CZ + 66, 180, 0); local t = dark("Plus1", V3(4.4, 2.8, 0.05), CF(0, -300, 0), C(0, 0, 0)); t.Transparency = 1 end
 S[332] = function() scene({}); plate("YourName", "YOUR NAME HERE", 9, 2.4, C(70, 48, 16), C(214, 168, 62))
-  for i = 1, 40 do local g = math.random(130, 160); dark("NS" .. i, V3(3.0, 1.2, 2.4), CF(CX - 6 + (i % 8) * 3.1, GY + 0.6 + math.floor(i / 8) * 1.2, CZ + 14 + math.floor(i / 16) * 2.6) * ANG(0, i * 0.3, 0), C(g, g + 2, g + 8), M.Slate) end end
+  for i = 1, 40 do local g = math.random(130, 160); dark("NS" .. i, V3(3.0, 1.2, 2.4), CF(CX - 14 + (i % 14) * 3.1, GY + 0.6 + math.floor((i - 1) / 14) * 1.2, CZ + 22 + ((i * 7) % 5) * 0.5) * ANG(0, i * 0.3, 0), C(g, g + 2, g + 8), M.Slate) end end
 S[333] = function() scene({}); local pr = dark("EyeRef", V3(1, 1, 1), CF(0, -300, 0), C(255, 255, 255), M.Neon); pr.Transparency = 1 end
 return G
