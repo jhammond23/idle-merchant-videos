@@ -111,7 +111,7 @@ end})
 -- 10  Lil Haz and me; far behind us his star giant, still lit
 D(10, 14.84, 16.06, {focus = function() return 14 end, focusR = 30, far = 0.04, update = function(t, k, S)
   local st = H.w4(S, t, {heroYaw = 0, tagMe = true}); town(S, t, "gasp", st.hhead); heroDo(S, t, "determined", UP); hazDo(S, t, "smile", UP)
-  return look(V3(14014, 2.4, -2), V3(14011, 7, -18):Lerp(st.hhead, 0.22)), 60, 0.002
+  return look(V3(14021, 2.4, -1), V3(14011, 12, -18)), 64, 0.002
 end})
 -- 11  1 IN INFINITY slams over Lil Haz's giant; it drops to one knee
 D(11, 16.06, 17.82, {update = function(t, k, S)

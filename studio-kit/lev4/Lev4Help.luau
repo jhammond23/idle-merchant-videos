@@ -1743,7 +1743,7 @@ function H.crownT(S, t, st, o)
   local N = S._cr
   if not N then N = {}; for _, c in ipairs(cm:GetChildren()) do N[c.Name] = c end; S._cr = N end
   local kingHead = st.king and (st.king.Position + V3(0, 2.7, 0)) or V3(14027, -2, -36)
-  local kp = S.act("King"); if kp then kingHead = headOf4(kp) + V3(0, 0.75, 0) end
+  local kp = S.act("King"); if kp then kingHead = headOf4(kp) + V3(0, 0.3, 0) end
   if kp and not S._kcHide then S._kcHide = true; local ac = kp:FindFirstChild("Golden Crown", true); if ac then for _, d in ipairs(ac:GetDescendants()) do if d:IsA("BasePart") then d.Transparency = 1 end end end end
   local hh = st.hero and heroHand(st.hero) or V3(14011, 0, -19)
   local cf, inWater = CF(kingHead), false
@@ -1764,7 +1764,7 @@ function H.crownT(S, t, st, o)
   end
   if o.crownWater ~= nil then inWater = o.crownWater end
   local g = 1 - sm(T4.wipe + 0.1, T4.frost + 0.3, t)                 -- 1 = gold, 0 = plain grey
-  local CR = o.crownScale or 0.42
+  local CR = o.crownScale or 0.32
   local col = C(150, 150, 158):Lerp(C(255, 206, 70), g)
   local ps, cfs = {}, {}
   for i = 1, 12 do
