@@ -55,15 +55,16 @@ mk(409, "kd_basement", function(lt, dur, S)
   if i == 0 then   -- sun low over the wheat, slow push through the stalks
     K.lightOnce(S, "kd_sunfield")
     local O = P.field
-    return K.cam(O + V3(6 + 4 * v, 4.6, -2), O + V3(80, 15 + 3 * v, 6)), 78, 0.003
+    return K.cam(O + V3(4 + 6 * v, 7.0, -2), O + V3(400, 28 + 10 * v, 6)), 78, 0.003
   elseif i == 1 then   -- waves hitting the cliff
     K.lightOnce(S, "kd_cliff")
     local O = P.cliff
+    local per = math.floor(v / 0.16); if per >= 0 and S._sp ~= per then S._sp = per; for i = 1, 5 do S.emit("SprayPoint" .. i, 16) end end
     return K.cam(O + V3(30 - 3 * v, -9.2 + 0.6 * v, -43), O + V3(10, -9.5, -23)), 72, 0.004
   else   -- sky full of clouds
     K.lightOnce(S, "kd_cloudsky")
     local O = P.sky
-    return K.cam(O + V3(0, 3 + 2 * v, 0), O + V3(120, 38 + 4 * v, 60)), 80, 0.003
+    return K.cam(O + V3(0, 6 + 3 * v, 0), O + V3(2600, 90 + 30 * v, 400)), 80, 0.003
   end
 end, {far = 0.05, focus = 40, focusR = 200})
 

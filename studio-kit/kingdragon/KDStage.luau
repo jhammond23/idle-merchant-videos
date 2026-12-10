@@ -179,17 +179,24 @@ function G.field()
   part(m, "Land", V3(1600, 2, 1600), at(0, -1, 0), C(206, 170, 74), M.Grass)
   for i = 0, 5 do part(m, "Row", V3(400, 0.4, 5), at(60, 0.1, -50 + i * 14), C(222, 184, 80 - i * 4), M.Grass) end
   local rng = Random.new(7)
-  for i = 1, 700 do
-    local x, z = rng:NextNumber(8, 90), rng:NextNumber(-34, 34)
-    local h = rng:NextNumber(3.0, 4.4)
-    local s = part(m, "Wheat", V3(0.22, h, 0.22), at(x, h / 2, z) * ANG(rng:NextNumber(-0.12, 0.12), 0, rng:NextNumber(-0.12, 0.12)), C(232, 196, 90), M.SmoothPlastic)
-    local hd = part(m, "WheatHead", V3(0.5, 1.5, 0.5), at(x, h + 0.5, z), C(248, 212, 100), M.SmoothPlastic)
+  for i = 1, 520 do
+    local x, z = rng:NextNumber(10, 90), rng:NextNumber(-40, 40)
+    local h = rng:NextNumber(2.4, 3.4)
+    part(m, "Wheat", V3(0.1, h, 0.1), at(x, h / 2, z) * ANG(rng:NextNumber(-0.14, 0.14), 0, rng:NextNumber(-0.14, 0.14)), C(236, 200, 96), M.SmoothPlastic)
+    part(m, "WheatHead", V3(0.26, 0.95, 0.26), at(x, h + 0.2, z), C(252, 214, 104), M.SmoothPlastic)
   end
-  -- a fence line and a lone tree for scale
-  for i = 0, 18 do part(m, "FencePost", V3(0.7, 4.2, 0.7), at(20 + i * 4, 2.1, -10), C(104, 72, 44), M.Wood) end
-  part(m, "FenceRail", V3(80, 0.5, 0.4), at(56, 3.6, -10), C(120, 84, 52), M.Wood); part(m, "FenceRail", V3(80, 0.5, 0.4), at(56, 2.2, -10), C(120, 84, 52), M.Wood)
-  cyl(m, "Trunk", at(110, 0, 20).Position, at(110, 14, 20).Position, 2.2, C(96, 68, 44), M.Wood)
-  ball(m, "Crown", V3(30, 24, 30), at(110, 24, 20), C(110, 150, 70), M.Grass)
+  for i = 0, 22 do part(m, "FencePost", V3(0.7, 4.2, 0.7), at(8 + i * 5.5, 2.1, -16), C(104, 72, 44), M.Wood) end
+  part(m, "FenceRail", V3(122, 0.5, 0.4), at(70, 3.6, -16), C(120, 84, 52), M.Wood); part(m, "FenceRail", V3(122, 0.5, 0.4), at(70, 2.2, -16), C(120, 84, 52), M.Wood)
+  G.sunDisk(m, O + V3(1500, 150, 20))
+  return m
+end
+
+function G.sunDisk(par, c)
+  ball(par, "SunDisk", V3(260, 260, 260), CF(c), C(255, 236, 170), M.Neon)
+  local h = ball(par, "SunHalo", V3(520, 520, 520), CF(c), C(255, 206, 120), M.Neon); h.Transparency = 0.82
+  local h2 = ball(par, "SunHalo2", V3(900, 900, 900), CF(c), C(255, 190, 110), M.Neon); h2.Transparency = 0.93
+end
+
   -- chalk drawing wall for the "drawing comes alive" start of the shot (stone with a chalk sun), kept near the field set
   return m
 end
@@ -220,7 +227,15 @@ function G.drawing(kind, origin)
 end
 
 -- ===== SEA CLIFF (Astra kit) =====
-function G.cliff() local k = KL.SeaCliff.new(stage(), CF(P.cliff)); return k end
+function G.cliff()
+  local k = KL.SeaCliff.new(stage(), CF(P.cliff))
+  local sp = model("Spray")
+  for i, pos in ipairs({V3(4, -18.4, -24), V3(14, -18.4, -20), V3(-6, -18.4, -17), V3(24, -18.4, -12), V3(-14, -18.4, -9)}) do
+    local pt = part(sp, "SprayPoint" .. i, V3(1, 1, 1), CF(P.cliff + pos), C(255, 255, 255)); pt.Transparency = 1
+    emitter(pt, "Spray", {rate = 0, col = C(255, 255, 255), s0 = 4, s1 = 16, a0 = 0.05, a1 = 0.5, l0 = 0.9, l1 = 1.6, v0 = 22, v1 = 40, spread = 28, dir = Enum.NormalId.Top, acc = V3(0, -30, 0), li = 0.8})
+  end
+  return k
+end
 
 -- ===== THRONE ROOM (Astra kit) =====
 function G.throne(origin) local k = KL.ThroneRoom.new(stage(), CF(origin or P.throne)); return k end
@@ -305,13 +320,13 @@ function G.frozen()
   for _, s in ipairs({-1, 1}) do ball(fx, "ArmSnow", V3(1.4, 0.7, 3.4), CF(O + V3(s * 2.04, 5.2, -18.5)), C(246, 250, 255), M.Snow) end
   -- falling snow
   local ceil = part(fx, "SnowEmit", V3(34, 0.5, 50), CF(O + V3(0, 21, 0)), C(255, 255, 255)); ceil.Transparency = 1
-  emitter(ceil, "Snowfall", {rate = 140, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 255, 255), s0 = 0.42, s1 = 0.3, a0 = 0, a1 = 0.1, l0 = 6, l1 = 8, v0 = 1.2, v1 = 2.4, spread = 25, dir = Enum.NormalId.Bottom, acc = V3(0.3, -1.2, 0), le = 0.7, li = 0.2})
+  emitter(ceil, "Snowfall", {rate = 140, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 255, 255), s0 = 0.22, s1 = 0.16, a0 = 0, a1 = 0.1, l0 = 6, l1 = 8, v0 = 1.2, v1 = 2.4, spread = 25, dir = Enum.NormalId.Bottom, acc = V3(0.3, -1.2, 0), le = 0.7, li = 0.2})
   -- the king, wrapped in the red canopy curtain, breath steaming
   local king = cast("King", "King", O + V3(0, 3.9, -18.5), O + V3(0, 0, 40), stage(), O.Y + 5.0)
   -- wrapped in a red curtain (head free), snow on the shoulders, icicles hanging off the crown, breath steam
   local ut = king:FindFirstChild("UpperTorso"); local us = ut.Size
-  local wrap = part(king, "CurtainWrap", V3(us.X * 1.95, us.Y * 1.7, us.Z * 2.4), ut.CFrame, C(150, 46, 62), M.Fabric); weld(king, "UpperTorso", wrap, CF(0, -0.45, -0.12))
-  for i = -2, 2 do local st = part(king, "WrapFold", V3(0.16, us.Y * 1.62, us.Z * 2.5), ut.CFrame, C(176, 64, 80), M.Fabric); weld(king, "UpperTorso", st, CF(i * us.X * 0.4, -0.45, -0.12)) end
+  local wrap = ball(king, "CurtainWrap", V3(us.X * 1.75, us.Y * 1.55, us.Z * 2.3), ut.CFrame, C(170, 50, 66), M.Fabric); weld(king, "UpperTorso", wrap, CF(0, -0.5, -0.1))
+  for i = -1, 1 do local st = ball(king, "WrapFold", V3(0.3, us.Y * 1.5, us.Z * 2.35), ut.CFrame, C(196, 76, 92), M.Fabric); weld(king, "UpperTorso", st, CF(i * us.X * 0.42, -0.5, -0.1)) end
   for _, sgn in ipairs({-1, 1}) do local sn = ball(king, "ShoulderSnow", V3(us.X * 0.85, 0.7, us.Z * 1.6), ut.CFrame, C(246, 250, 255), M.Snow); weld(king, "UpperTorso", sn, CF(sgn * us.X * 0.6, us.Y * 0.5 + 0.05, -0.1)) end
   local hd = king:FindFirstChild("Head"); local hs = hd.Size
   for i, off in ipairs({{-0.8, 0.1}, {-0.4, -0.5}, {0.4, -0.5}, {0.8, 0.1}, {0, 0.6}}) do
@@ -328,26 +343,26 @@ end
 function G.window()
   local O = P.window; local m = model("WindowSet")
   local function at(x, y, z) return CF(O.X + x, O.Y + y, O.Z + z) end
-  local stone = C(176, 170, 164)
-  -- wall faces +Z, window opening x[-5,5], y[60,72]
-  part(m, "WallL", V3(70, 140, 6), at(-40, 70, 0), stone, M.Slate); part(m, "WallR", V3(70, 140, 6), at(40, 70, 0), stone, M.Slate)
-  part(m, "WallBelow", V3(10, 60, 6), at(0, 30, 0), stone, M.Slate); part(m, "WallAbove", V3(10, 68, 6), at(0, 106, 0), stone, M.Slate)
-  for r = 0, 27 do part(m, "CourseLine", V3(150, 0.3, 6.4), at(0, 3 + r * 5, 0), C(130, 124, 120), M.Slate) end
-  -- window frame + sill
-  part(m, "Sill", V3(14, 1.6, 4), at(0, 59.2, 2.5), C(210, 202, 190), M.Limestone)
-  part(m, "FrameL", V3(1.6, 14, 3), at(-6.4, 66, 1.6), C(210, 202, 190), M.Limestone); part(m, "FrameR", V3(1.6, 14, 3), at(6.4, 66, 1.6), C(210, 202, 190), M.Limestone)
-  part(m, "Lintel", V3(14, 1.8, 3), at(0, 73.4, 1.6), C(210, 202, 190), M.Limestone)
-  -- interior (warm room behind the opening)
-  part(m, "RoomBack", V3(40, 40, 1), at(0, 66, -22), C(130, 70, 80), M.Fabric); part(m, "RoomFloor", V3(40, 1, 22), at(0, 59.5, -12), C(120, 90, 70), M.WoodPlanks)
-  part(m, "RoomCeil", V3(40, 1, 22), at(0, 77, -12), C(100, 80, 70), M.WoodPlanks)
-  local lamp = ball(m, "RoomLamp", V3(2, 2, 2), at(0, 71, -10), C(255, 220, 160), M.Neon); light(lamp, C(255, 214, 160), 2.4, 40)
-  for _, s in ipairs({-1, 1}) do part(m, "Drape", V3(3, 14, 1), at(s * 8.5, 66, 3.6), C(150, 46, 62), M.Fabric) end
+  local stone, trim = C(176, 170, 164), C(214, 206, 194)
+  -- wall faces +Z (3 thick), opening x[-5,5], y[62.5,74.5]; the king stands behind a waist-high sill
+  part(m, "WallL", V3(70, 140, 3), at(-40, 70, 0), stone, M.Slate); part(m, "WallR", V3(70, 140, 3), at(40, 70, 0), stone, M.Slate)
+  part(m, "WallBelow", V3(10, 62.5, 3), at(0, 31.25, 0), stone, M.Slate); part(m, "WallAbove", V3(10, 65.5, 3), at(0, 107.25, 0), stone, M.Slate)
+  for r = 0, 27 do for _, sx in ipairs({-40, 40}) do part(m, "CourseLine", V3(70, 0.3, 3.3), at(sx, 3 + r * 5, 0), C(132, 126, 122), M.Slate) end end
+  for c = 0, 13 do for _, y in ipairs({20, 45, 90, 120}) do part(m, "Block", V3(0.3, 5, 3.3), at(-75 + c * 11 + (y % 2) * 3, y, 0), C(150, 144, 140), M.Slate) end end
+  part(m, "Sill", V3(14, 1.4, 4.4), at(0, 62.6, 1.4), trim, M.Limestone)
+  part(m, "FrameL", V3(1.6, 12.6, 2), at(-5.8, 68.6, 1.2), trim, M.Limestone); part(m, "FrameR", V3(1.6, 12.6, 2), at(5.8, 68.6, 1.2), trim, M.Limestone)
+  part(m, "Lintel", V3(14, 1.8, 2), at(0, 75.4, 1.2), trim, M.Limestone)
+  for _, s2 in ipairs({-1, 1}) do part(m, "Pennant", V3(0.4, 14, 5), at(s2 * 16, 80, 2.4), C(176, 52, 66), M.Fabric) end
+  -- warm room behind
+  part(m, "RoomBack", V3(40, 40, 1), at(0, 70, -22), C(130, 70, 80), M.Fabric); part(m, "RoomFloor", V3(40, 1, 22), at(0, 59.5, -11), C(120, 90, 70), M.WoodPlanks)
+  part(m, "RoomCeil", V3(40, 1, 22), at(0, 79, -11), C(100, 80, 70), M.WoodPlanks); part(m, "RoomSideL", V3(1, 40, 22), at(-20, 70, -11), C(130, 70, 80), M.Fabric); part(m, "RoomSideR", V3(1, 40, 22), at(20, 70, -11), C(130, 70, 80), M.Fabric)
+  local lamp = part(m, "RoomLamp", V3(1, 1, 1), at(0, 74, -8), C(255, 220, 160)); lamp.Transparency = 1; light(lamp, C(255, 214, 160), 2.6, 46)
   -- far ground and sea so the drop reads
-  part(m, "Ground", V3(1200, 2, 1200), at(0, -1, 600), C(110, 160, 84), M.Grass)
+  part(m, "Ground", V3(2400, 2, 2400), at(0, -1, 1200), C(110, 160, 84), M.Grass)
   for i = 1, 14 do ball(m, "Hill", V3(260, 70, 220), at(-700 + i * 100, -20, 900), C(118 + (i % 3) * 8, 164, 96), M.Grass) end
-  for i = 1, 24 do local x, z = ((i * 53) % 400) - 200, 80 + ((i * 97) % 500); part(m, "Roof", V3(16, 8, 16), at(x, 10, z), C(190, 84, 60), M.Slate); part(m, "Hut", V3(14, 8, 14), at(x, 4, z), C(236, 214, 176), M.SmoothPlastic) end
+  for i = 1, 36 do local x, z = ((i * 53) % 500) - 250, 90 + ((i * 97) % 600); part(m, "Roof", V3(16, 8, 16), at(x, 10, z), C(190, 84, 60), M.Slate); part(m, "Hut", V3(14, 8, 14), at(x, 4, z), C(236, 214, 176), M.SmoothPlastic) end
   -- the king leaning out of the window (looking +Z)
-  local king = cast("King", "King", O + V3(0, 60.2, -1.4), O + V3(0, 60, 100), m)
+  local king = cast("King", "King", O + V3(0, 59.8, -0.4), O + V3(0, 60, 100), m)
   return m, king
 end
 
@@ -355,6 +370,7 @@ end
 function G.sky()
   local O = P.sky; local m = model("SkySet")
   part(m, "SkyAnchor", V3(2, 2, 2), CF(O), C(255, 255, 255)).Transparency = 1
+  G.sunDisk(m, O + V3(2600, 60, 400))
   return m
 end
 

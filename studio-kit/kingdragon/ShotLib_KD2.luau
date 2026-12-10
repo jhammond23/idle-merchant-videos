@@ -16,7 +16,7 @@ local function idle(m, t, seed) if m then M.idle(m, t, seed or 0) end end
 mk(435, "kd_window", function(lt, dur, S, t)
   local O = P.window
   local king = act(S, "King")
-  local head = O + V3(0, 64.5, 2.6)
+  local head = O + V3(0, 65.0, 2.4)
   if king then
     idle(king, lt, 0.4)
     local lean = sm(-0.3, 0.45, lt)
@@ -30,7 +30,7 @@ mk(435, "kd_window", function(lt, dur, S, t)
   end
   local u = clamp(lt / dur, -0.2, 1.2)
   local whip = sm(dur - 0.42, dur + 0.05, lt)                    -- the dragon blurs past: fast pan away at the very end
-  local pos = O + V3(7.5 - 4.0 * u, 66.0 - 0.8 * u, 30 - 10 * u)
+  local pos = O + V3(7.5 - 4.0 * u, 66.4 - 0.8 * u, 28 - 9 * u)
   return K.cam(pos, head + V3(0, -0.2, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), 62, 0.002 + 0.03 * whip
 end, {far = 0.1, focus = 22, focusR = 30})
 
@@ -47,8 +47,8 @@ mk(439, "kd_frozen", function(lt, dur, S, t)
     local per = floor(lt / 0.8); if per >= 0 and S._br ~= per then S._br = per; S.emit("Breath", 7) end
   end
   local u = clamp(lt / dur, -0.2, 1.2)
-  local pos = O + V3(0, 7.0, 24.5 - 3.5 * u)
-  return K.cam(pos, O + V3(0, 7.0, -18.5)), 84, 0.0015
+  local pos = O + V3(0, 7.4, 10.0 - 3.0 * u)
+  return K.cam(pos, O + V3(0, 7.2, -18.5)), 70, 0.0015
 end, {far = 0.05, focus = 40, focusR = 80})
 
 return L
