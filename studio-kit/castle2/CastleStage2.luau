@@ -235,7 +235,7 @@ S[219] = function()
   base(); 
   local b = dark("Ball", V3(0.9, 0.9, 0.9), CF(0, -300, 0), C(30, 30, 34), M.Metal); b.Shape = Enum.PartType.Ball; mob(260, 62, 130, 4); tag("Miss", "MISS!", 5, 1.8, C(255, 120, 90))
 end
-S[220] = function() base(); local b = dark("Ball", V3(0.9, 0.9, 0.9), CF(0, -300, 0), C(30, 30, 34), M.Metal); b.Shape = Enum.PartType.Ball; mob(200, 62, 110, 4) end
+S[220] = function() base(); local b = dark("Ball", V3(1.1, 1.1, 1.1), CF(0, -300, 0), C(239, 118, 52), M.Neon); b.Shape = Enum.PartType.Ball; mob(200, 62, 110, 4) end
 local function cracks()
   local f = Instance.new("Model"); f.Name = "Cracks"; local rng = Random.new(21)
   for i = 1, 14 do
