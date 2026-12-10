@@ -96,8 +96,8 @@ D(26, 39.00, 40.61, {update = function(t, k, S)
 end})
 -- 27  the bay glitters with goldfish, the only light left
 D(27, 40.61, 42.64, {update = function(t, k, S)
-  local st = H.w4(S, t, {}); town(S, t, "neutral", H.BAYPT); heroDo(S, t, "determined", nil, H.BAYPT)
-  return look(V3(13946, 78, -66):Lerp(V3(13950, 86, -70), k), H.BAYPT + V3(0, 0, -90)), 70, 0.003
+  local st = H.w4(S, t, {fishK = 5}); town(S, t, "neutral", H.BAYPT); heroDo(S, t, "determined", nil, H.BAYPT)
+  return look(V3(13990, 55, -40):Lerp(V3(13996, 58, -46), k), V3(14030, -6, -140):Lerp(V3(14030, -6, -215), k)), 66, 0.003
 end})
 -- 28  inside its chest: a slow spiral of swallowed stars (no water)
 D(28, 42.64, 44.40, {update = function(t, k, S)
