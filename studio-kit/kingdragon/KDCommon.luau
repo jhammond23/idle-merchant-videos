@@ -81,4 +81,48 @@ end
 function K.look(a, b) return CFrame.lookAt(a, b) end
 function K.bobbed(t, a) return V3(math.sin(t * 1.7) * a, math.sin(t * 2.3) * a * 0.6, 0) end
 
+-- ===== shot factory + helpers (12-10 builder) =====
+K.PAD = 0.5   -- head and tail around every shot; fn still gets the ORIGINAL local seconds (lt runs -PAD .. dur+PAD)
+local RunSvc = game:GetService("RunService")
+local function clampf(x, a, b) return math.max(a, math.min(b, x)) end
+K.clamp = clampf
+function K.sm(a, b, t) local x = clampf((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x) end
+function K.lerp(a, b, x) return a + (b - a) * x end
+function K.eout(x) x = clampf(x, 0, 1); return 1 - (1 - x) ^ 2.6 end
+function K.ein(x) x = clampf(x, 0, 1); return x ^ 2.2 end
+-- mk(L, n, light, fn, opts): fn(lt, dur, S, t) -> camCF, V (portrait-vertical fov), shake
+function K.mk(L, n, light, fn, o)
+  o = o or {}
+  local t0, t1 = K.LS[n - 400], K.LS[n - 399]
+  L[n] = {t0 = t0 - ((n == 401) and 0 or K.PAD), t1 = t1 + K.PAD, light = light, settle = o.settle or 1.0, need = o.need, quick = o.quick,
+    far = o.far, focusR = o.focusR,
+    focus = o.focus and function(t, S) local d = o.focus; if type(d) == "function" then return d(t - t0, t1 - t0, S) end return d end or nil,
+    init = function(S) pcall(function() workspace.Terrain.Decoration = false end); if o.init then o.init(S, t1 - t0, t0) end end,
+    update = function(t, k, S) return fn(t - t0, t1 - t0, S, t) end}
+  return L[n]
+end
+-- joint override: Motion.over in play, plus a direct Transform in Edit (previews)
+function K.over(m, spec)
+  if not m then return end
+  require(RS:WaitForChild("Motion")).over(m, spec)
+  if not RunSvc:IsRunning() then require(RS:WaitForChild("ShotCore")).pose(m, spec) end
+end
+function K.sit(m, extra)
+  local spec = {lh = {1.45, 0, 0.08}, rh = {1.45, 0, -0.08}, lk = {-1.4, 0, 0}, rk = {-1.4, 0, 0}}
+  if extra then for k, v in pairs(extra) do spec[k] = v end end
+  K.over(m, spec)
+end
+function K.face(m, name) require(RS:WaitForChild("ShotCore")).face(m, name) end
+function K.stageActs(S, names) local t = {}; for _, n in ipairs(names) do t[#t + 1] = S.stage:FindFirstChild(n, true) end; return t end
+-- camera: position + target with an optional yaw/pitch offset (radians) for whip pans
+function K.cam(pos, target, yaw, pitch, roll)
+  local cf = CFrame.lookAt(pos, target)
+  if yaw or pitch or roll then cf = cf * CFrame.Angles(pitch or 0, yaw or 0, roll or 0) end
+  return cf
+end
+-- light switch inside a shot (once per change)
+function K.lightOnce(S, name) if S._kdLt ~= name then S._kdLt = name; S.light(name) end end
+-- soft head/tail shake
+function K.shk(lt, dur, base, peak, at, w) return (base or 0.002) + (peak or 0) * math.exp(-((lt - (at or 0)) / (w or 0.15)) ^ 2) end
+
 return K

@@ -246,13 +246,18 @@ function G.woodPile(par, origin, cols, rows, depth, len, r)   -- mountain of fir
   end
 end
 
-function G.throneAct()
+function G.throneAct(held)
   local k = G.throne(P.throne); local m = k.Model
   -- king on the throne, merchant on the dais with a mountain of firewood
   local king = cast("King", "King", P.throne + V3(0, 3.55, -18.5), P.throne + V3(0, 0, 40), stage())
   local mer = cast("Merchant", "Merchant", P.throne + V3(-7.4, 0.2, -9.6), P.throne + V3(0, 0, -16), stage())
   local pile = model("Firewood")
   G.woodPile(pile, P.throne + V3(-11.6, 0.1, -3.4), 8, 7, 3, 3.6, 0.78)
+  if held then
+    local l = log(king, "HeldLog", CF(), 4.2, 0.62); weld(king, "RightHand", l, CF(0, -2.0, 0) * ANG(0, 0, rad(90)))
+    for _, d in ipairs(king:GetChildren()) do if d.Name == "HeldLogEnd" then weld(king, "RightHand", d, CF(0, -2.0 - (d.Position - l.Position):Dot(l.CFrame.LookVector) * 0, 0)) end end
+    emitter(l, "LogSpark", {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 226, 140), s0 = 1.4, s1 = 0.2, a0 = 0, a1 = 0.2, l0 = 0.8, l1 = 1.4, v0 = 6, v1 = 14, spread = 180, le = 1, li = 0})
+  end
   return k, king, mer
 end
 
@@ -398,7 +403,7 @@ S[409] = function() G.field(); G.cliff(); G.sky()
   G.drawing("sun", P.field + V3(0, 14, 400)); G.drawing("sea", P.field + V3(0, 14, 440)); G.drawing("sky", P.field + V3(0, 14, 480))
 end
 S[414] = function() G.throneAct() end
-S[415] = function() G.throneAct() end
+S[415] = function() G.throneAct(true) end
 S[435] = function() G.window() end
 S[439] = function() G.frozen() end
 S[441] = function() G.far(); G.sky() end
