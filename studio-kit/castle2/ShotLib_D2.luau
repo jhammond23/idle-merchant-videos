@@ -69,8 +69,8 @@ mk(207, 8.39, 10.40, function(t, k, S)
   for i = 1, 836 do local p = st[i]; if p then
     if i > n then p.Transparency = 1 else p.Transparency = 0; local hot = i > n - 55 and t < 10.2
       p.Material = hot and Enum.Material.Neon or Enum.Material.Slate; p.Color = hot and CYAN or (p:GetAttribute("Base") or p.Color); if not p:GetAttribute("Base") and not hot then p:SetAttribute("Base", p.Color) end end end end
-  local cam = V3(CX + 10, 18, 114):Lerp(V3(CX + 4, 19, 108), S.ease(k))
-  return look(cam, V3(CX, 9, 42)), 66
+  local cam = V3(CX + 10, 30, 120):Lerp(V3(CX + 4, 31, 113), S.ease(k))
+  return look(cam, V3(CX, 6, 42)), 62
 end)
 -- 8  10.40-12.58  finished wall, torches
 mk(208, 10.40, 12.58, function(t, k, S)
@@ -81,8 +81,8 @@ end)
 mk(209, 12.65, 14.70, function(t, k, S)
   local pile = S.stage:FindFirstChild("Pile"); local kids = cache(S, "pile", function() return pile and pile:GetChildren() or {} end)
   local n = floor(353 * sm(12.7, 14.3, t)); for i, p in ipairs(kids) do p.Transparency = (tonumber(p.Name:sub(2)) or i) > n and 1 or 0 end
-  local cam = V3(CX - 4, 5.4, 19):Lerp(V3(CX + 1, 5.8, 20.5), S.ease(k))
-  return look(cam, V3(CX + 14, 4.0, 22)), 58
+  local cam = V3(CX - 10, 6.0, 19):Lerp(V3(CX - 4, 6.4, 20), S.ease(k))
+  return look(cam, V3(CX + 14, 3.8, 22)), 56
 end)
 -- 10  14.70-16.74  wide huge pile, villagers carrying loaves
 mk(210, 14.70, 16.74, function(t, k, S)
@@ -114,10 +114,10 @@ mk(212, 19.38, 21.80, function(t, k, S)
   H.gate(1)
   for i = 1, 36 do local v = S.act("V" .. i); if v then
     local ta = 18.4 + (i % 12) * 0.13; local x0 = CX + ((i * 37) % 17 - 8) * 0.9
-    local p0, p1 = V3(x0, GY, 50 + (i % 6) * 3.2 + floor(i / 12) * 4), V3(x0 + ((i % 7) - 3) * 1.6, GY, 14 + (i % 9) * 1.4)
+    local p0, p1 = V3(x0, GY, 50 + (i % 6) * 3.2 + floor(i / 12) * 4), V3(x0 + ((i % 7) - 3) * 1.6, GY, 24 + (i % 9) * 1.4)
     M.walk(v, t, ta, ta + 3.8, p0, p1, {y = GY + (v:GetAttribute("Hip") or 3)})
   end end
-  local cam = V3(CX + 3, 4.4, 17):Lerp(V3(CX + 1, 4.6, 20), S.ease(k))
+  local cam = V3(CX + 3, 4.4, 11):Lerp(V3(CX + 1, 4.6, 13), S.ease(k))
   return look(cam, V3(CX, 5, 46)), 64
 end)
 -- 13  21.80-24.19  packed courtyard, wide
@@ -129,11 +129,11 @@ end)
 -- 14  24.34-26.74  midnight: 500 skeletons slam the wall
 mk(214, 24.34, 26.74, function(t, k, S)
   mobStep(S, t, "run", 24.34)
-  local cam = V3(CX - 4, 13, 132):Lerp(V3(CX + 1, 12, 120), S.ease(k))
+  local cam = V3(CX - 3, 11, 114):Lerp(V3(CX + 1, 10, 106), S.ease(k))
   local hit = t > 25.7
   if hit and once(S, "slam") then for a = -34, 34, 17 do local p = polar(a, 44.5); H.burst(S, "Dust", V3(p.X, 4, p.Z), 25) end; H.burst(S, "Spark", V3(CX, 6, 45), 40) end
   local sh = (t > 25.7 and t < 26.1) and 0.07 or 0.012
-  return look(cam, V3(CX, 6, 46)), 62, sh
+  return look(cam, V3(CX, 5, 46)), 58, sh
 end)
 -- 15  26.95-28.44  close on a stone: a skeleton bonks off and tumbles
 mk(215, 26.95, 28.44, function(t, k, S)

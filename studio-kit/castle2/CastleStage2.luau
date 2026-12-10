@@ -207,7 +207,7 @@ S[211] = function()
 end
 S[212] = function() base(); for i = 1, 36 do villager(i, CX + math.random(-8, 8), 60 + i * 2.2, 180); end end
 S[213] = function() base(); crowd(64, CX + 2, CZ + 14, 20, 18, 11) end
-S[214] = function() base(); mob(500, 50, 125, 5) end
+S[214] = function() base(); mob(500, 50, 105, 5) end
 S[215] = function() base(); villager(1, CX - 6, 18, 0); castAt("Skeleton", "Sk1", CX - 18, 52, 0) end
 S[216] = function()
   base(); for i = 1, 6 do local x, z = polar(22 + i * 4.2, 40.0); local v = villager(i, x, z, 0, WY); bowFor("Bow" .. i); local a = dark("Arrow" .. i, V3(0.08, 0.08, 2.4), CF(0, -300, 0), C(235, 220, 170)); end
