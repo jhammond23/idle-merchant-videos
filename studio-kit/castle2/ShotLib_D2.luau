@@ -47,10 +47,9 @@ local function dust(S, name, pos, n) H.burst(S, name, pos, n) end
 
 -- 6  6.44-8.32  a loaf drops into the crate, +1 BREAD
 mk(206, 6.44, 8.32, function(t, k, S)
-  H.loaves(5)
-  local v = S.act("V1"); local crate = V3(CX + 12.5, 4.9, 13.5)
+    local v = S.act("V1"); local crate = V3(CX + 14, GY + 1.0, 22)
   if v then face(v, crate); M.idle(v, t, 1); if t > 7.45 then S.face(v, "smile") end end
-  local vp = v and v:GetPivot().Position or V3(CX + 17.2, 5, 13.8)
+  local vp = v and v:GetPivot().Position or V3(CX + 17.8, 5, 22.2)
   local dir = (crate - vp) * V3(1, 0, 1); dir = dir.Magnitude > 0 and dir.Unit or V3(1, 0, 0)
   local hand = vp + dir * 1.5 + V3(0, 1.1, 0)
   local loaf = S.act("FlyLoaf")
@@ -60,9 +59,9 @@ mk(206, 6.44, 8.32, function(t, k, S)
     if t < 7.45 then loaf.CFrame = CF(pos, pos + dir) * ANG(u * 4, 0, 0) else loaf.CFrame = CF(crate + V3(0, 0.2, 0), crate + dir) end
   end
   if t > 7.45 and once(S, "thud") then H.burst(S, "Dust", crate, 5); H.burst(S, "Spark", crate + V3(0, 1, 0), 22) end
-  local cam = V3(CX + 12.8, 5.0, 24.5):Lerp(V3(CX + 12.9, 4.8, 23.0), S.ease(k))
+  local cam = V3(CX + 14.5, 5.4, 32.0):Lerp(V3(CX + 15.0, 5.0, 30.5), S.ease(k))
   popTag(S, "Plus1", crate + V3(0, 3.0, 0), cam, t, 7.5, V3(4.8, 1.6, 0.05))
-  return look(cam, V3(CX + 14.2, 4.8, 13.5)), 50
+  return look(cam, V3(CX + 15.6, 3.4, 22.0)), 52
 end)
 -- 7  8.39-10.40  shares race to 836: stones fly into the wall
 mk(207, 8.39, 10.40, function(t, k, S)
@@ -70,8 +69,8 @@ mk(207, 8.39, 10.40, function(t, k, S)
   for i = 1, 836 do local p = st[i]; if p then
     if i > n then p.Transparency = 1 else p.Transparency = 0; local hot = i > n - 55 and t < 10.2
       p.Material = hot and Enum.Material.Neon or Enum.Material.Slate; p.Color = hot and CYAN or (p:GetAttribute("Base") or p.Color); if not p:GetAttribute("Base") and not hot then p:SetAttribute("Base", p.Color) end end end end
-  local cam = V3(CX + 6, 14, 104):Lerp(V3(CX - 2, 15, 98), S.ease(k))
-  return look(cam, V3(CX, 8, 42)), 74
+  local cam = V3(CX + 12, 22, 134):Lerp(V3(CX + 4, 23, 128), S.ease(k))
+  return look(cam, V3(CX, 9, 42)), 72
 end)
 -- 8  10.40-12.58  finished wall, torches
 mk(208, 10.40, 12.58, function(t, k, S)
@@ -82,22 +81,22 @@ end)
 mk(209, 12.65, 14.70, function(t, k, S)
   local pile = S.stage:FindFirstChild("Pile"); local kids = cache(S, "pile", function() return pile and pile:GetChildren() or {} end)
   local n = floor(353 * sm(12.7, 14.3, t)); for i, p in ipairs(kids) do p.Transparency = (tonumber(p.Name:sub(2)) or i) > n and 1 or 0 end
-  local cam = V3(CX + 3, 4.8, 27):Lerp(V3(CX + 7, 5.2, 26), S.ease(k))
-  return look(cam, V3(CX + 12.5, 5.0, 13.5)), 58
+  local cam = V3(CX + 3, 4.8, 34):Lerp(V3(CX + 7, 5.2, 33), S.ease(k))
+  return look(cam, V3(CX + 14, 4.6, 22)), 58
 end)
 -- 10  14.70-16.74  wide huge pile, villagers carrying loaves
 mk(210, 14.70, 16.74, function(t, k, S)
   for i = 1, 6 do
     local v = S.act("V" .. i); local loaf = S.act("CL" .. i)
     if v then
-      local p0, p1 = V3(CX - 8 + i * 1.2, GY, 32 - i * 1.4), V3(CX + 8 + i * 0.8, GY, 18 + i * 0.4)
+      local p0, p1 = V3(CX - 8 + i * 1.2, GY, 32 - i * 1.4), V3(CX + 10 + i * 0.8, GY, 23 + i * 0.3)
       M.walk(v, t, 14.7 + i * 0.06, 16.5, p0, p1, {y = GY + (v:GetAttribute("Hip") or 3)})
       local vp = v:GetPivot().Position; local f = (p1 - p0).Unit
       if loaf then loaf.CFrame = CF(vp + f * 1.1 + V3(0, 0.9, 0), vp + f * 3) end
     end
   end
   local cam = V3(CX - 7, 10, 35):Lerp(V3(CX - 3, 10.5, 33), S.ease(k))
-  return look(cam, V3(CX + 11, 3.5, 16)), 64
+  return look(cam, V3(CX + 14, 3.5, 22)), 64
 end)
 -- 11  16.77-18.81  Pebble munching a loaf, four crusts
 mk(211, 16.77, 18.81, function(t, k, S)
@@ -303,11 +302,11 @@ mk(226, 48.80, 50.60, function(t, k, S)
 end)
 -- 27  50.91-53.69  bread 353/1000, lit windows, Max with bread
 mk(227, 50.91, 53.69, function(t, k, S)
-  local mx = S.act("Max"); local cam = V3(CX + 8, 5.4, 31):Lerp(V3(CX + 11, 5.6, 29), S.ease(k))
+  local mx = S.act("Max"); local cam = V3(CX + 8, 5.4, 36):Lerp(V3(CX + 11, 5.6, 34), S.ease(k))
   if mx then face(mx, cam); M.idle(mx, t, 4) ; H.arm(mx, 70, 40) end
   local loaf = S.act("MaxLoaf")
   if loaf and mx then local hand = mx:FindFirstChild("RightHand"); local hp = hand and hand.Position or (mx:GetPivot().Position + V3(0, 1, 0)); loaf.CFrame = CF(hp + V3(0, 0.6, 0)) * ANG(0, 0.5, 0.2) end
-  return look(cam, V3(CX + 11, 4.0, 15)), 52
+  return look(cam, V3(CX + 12, 4.0, 22)), 52
 end)
 -- 28  53.82-55.70  gate opens for one more survivor
 mk(228, 53.82, 55.70, function(t, k, S)

@@ -180,7 +180,14 @@ local function plate(name, text, w, h, col, bg)
   local tl = Instance.new("TextLabel"); tl.Size = UDim2.fromScale(1, 1); tl.BackgroundTransparency = 1; tl.Text = text; tl.TextScaled = true; tl.Font = Enum.Font.FredokaOne; tl.TextColor3 = col or C(255, 225, 120)
   local st = Instance.new("UIStroke"); st.Thickness = 3; st.Color = C(20, 10, 0); st.Parent = tl; tl.Parent = sg; sg.Parent = p; return p
 end
-S[206] = function() base(); villager(1, CX + 17.2, 13.8, 0); loafPart("FlyLoaf"); tag("Plus1", "+1 BREAD", 6.0, 2.0) end
+local function crateAt(x, z)
+  local w = C(110, 70, 38)
+  dark("CrateFloor", V3(3.6, 0.3, 3.0), CF(x, GY + 0.2, z), w, M.Wood)
+  dark("CrateF", V3(3.6, 1.5, 0.3), CF(x, GY + 0.9, z - 1.5), w, M.Wood); dark("CrateB", V3(3.6, 1.5, 0.3), CF(x, GY + 0.9, z + 1.5), w, M.Wood)
+  dark("CrateL", V3(0.3, 1.5, 3.0), CF(x - 1.8, GY + 0.9, z), w, M.Wood); dark("CrateR", V3(0.3, 1.5, 3.0), CF(x + 1.8, GY + 0.9, z), w, M.Wood)
+  for i = 1, 3 do loafPart("In" .. i, CF(x - 0.9 + i * 0.7, GY + 0.75, z + (i % 2) * 0.5 - 0.3) * ANG(0, i * 1.7, 0)) end
+end
+S[206] = function() base(); crateAt(CX + 14, 22); villager(1, CX + 17.8, 22.2, 0); loafPart("FlyLoaf"); tag("Plus1", "+1 BREAD", 6.0, 2.0) end
 S[207] = function() base() end
 S[208] = function() base() end
 local function pile(n)
@@ -188,7 +195,7 @@ local function pile(n)
   for i = 1, n do
     local r = 9.5 * math.sqrt(rng:NextNumber()); local a = rng:NextNumber(0, 6.283)
     local h = 4.6 * (1 - (r / 9.5) ^ 2) ^ 0.8 + rng:NextNumber(0, 0.6)
-    local p = loafPart("L" .. i, CF(CX + 12.5 + math.cos(a) * r, GY + 0.5 + h, 13.5 + math.sin(a) * r) * ANG(rng:NextNumber(-0.4, 0.4), rng:NextNumber(0, 6.283), rng:NextNumber(-0.4, 0.4)))
+    local p = loafPart("L" .. i, CF(CX + 14 + math.cos(a) * r, GY + 0.5 + h, 22 + math.sin(a) * r) * ANG(rng:NextNumber(-0.4, 0.4), rng:NextNumber(0, 6.283), rng:NextNumber(-0.4, 0.4)))
     p.Color = C(rng:NextInteger(185, 225), rng:NextInteger(120, 150), rng:NextInteger(55, 85)); p.Parent = f
   end
   f.Parent = stage(); return f
