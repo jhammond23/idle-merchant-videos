@@ -178,13 +178,14 @@ local PEB_A = -26
 local function outV(a) return V3(sin(rad(a)), 0, cos(rad(a))) end
 local function tanV(a) return V3(cos(rad(a)), 0, -sin(rad(a))) end
 local function pebbleOnWall(S, t, o)
+  local bl = S.act("Ball"); if bl then bl.Size = V3(1.5, 1.5, 1.5) end
   local pos = polar(PEB_A, 42.3)
   local yaw = H.yaw(V3(pos.X, 0, pos.Z), o.faceTo)
   H.pebbleAt(S, V3(pos.X, WT, pos.Z), yaw, {look = 0.2 * sin(t * 2), shake = o.shake or 0})
-  local p = S.act("Pebble"); local cf, sz = p:GetBoundingBox(); return V3(pos.X, cf.Y + sz.Y / 2 - 1.1, pos.Z), pos
+  local p = S.act("Pebble"); local cf, sz = p:GetBoundingBox(); return V3(pos.X, cf.Y + sz.Y / 2 - 0.8, pos.Z), pos
 end
 local function cannonCF(p, dir) return CFrame.lookAt(p, p + dir) * ANG(0, rad(90), 0) end
-local function cannonSize(c) c.Size = V3(4.2, 1.3, 1.3) end
+local function cannonSize(c) c.Size = V3(3.4, 1.1, 1.1); c.Color = Color3.fromRGB(70, 74, 86) end
 -- 17  30.80-32.59  cannon clicks onto Pebble's shell
 mk(217, 30.80, 32.59, function(t, k, S)
   local pos0 = polar(PEB_A, 42.3); local out, tan = outV(PEB_A), tanV(PEB_A)
@@ -212,7 +213,7 @@ end)
 mk(219, 34.89, 36.40, function(t, k, S)
   mobStep(S, t, "stand", 34)
   local out, tan = outV(PEB_A), tanV(PEB_A); local pos0 = polar(PEB_A, 42.3)
-  local cam = pos0 + tan * 13 + out * 3 + V3(0, 18, 0)
+  local cam = pos0 + tan * 15 + out * 1 + V3(0, 17.5, 0)
   local fire = 35.25; local recoil = (t > fire and t < fire + 0.25) and 1 or 0
   local top = pebbleOnWall(S, t, {faceTo = pos0 + out * 100, shake = recoil})
   local c = S.act("Cannon"); local muzzle = top + out * 2.4
@@ -222,7 +223,7 @@ mk(219, 34.89, 36.40, function(t, k, S)
   if t > fire and once(S, "fire") then H.burst(S, "Spark", muzzle, 40); H.burst(S, "Dust", muzzle, 30) end
   if t >= fire then H.flash(S, "Flash", t, fire, muzzle, 6, 0.2) end
   popTag(S, "Miss", muzzle + out * 28 + V3(0, 7, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
-  return look(cam, muzzle + out * 12 + V3(0, -1, 0)), 56
+  return look(cam, pos0 + out * 9 + V3(0, WT + 0.8, 0)), 62
 end)
 -- 20  36.40-38.30  ball ricochets off three skulls
 mk(220, 36.40, 38.30, function(t, k, S)
