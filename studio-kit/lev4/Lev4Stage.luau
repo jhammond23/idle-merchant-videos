@@ -862,6 +862,7 @@ local function all4()
   task.wait()
   G.giants3(); G.crown3(); task.wait(); G.sky3(); task.wait(); G.coins3(); G.props3()
   G.goldfish(); task.wait()
+  do local gf = stage():FindFirstChild("GoldFish"); if gf then for _, d in ipairs(gf:GetChildren()) do if d:IsA("BasePart") and d.Color == C(255, 236, 214) then d.Color = C(255, 184, 72) elseif d:IsA("BasePart") and d.Color == C(255, 236, 214):Lerp(C(255, 255, 255), 0.25) then d.Color = C(255, 200, 100) end end end end
   G.star4(); task.wait(); G.pools4(); G.crown4(); G.tags4()
 end
 for n = 1, 70 do S[n] = nil end
