@@ -1898,6 +1898,8 @@ function H.w4(S, t, o)
   if h and onNose and not o.heroStay then
     local eyeDir = (st.seEye - st.levHead.Position) * V3(1, 0, 1)
     local pos = st.levHead.Position + (o.nose or V3(0, 6.5, 8)) + V3(0, h:GetAttribute("Hip") or 3, 0)
+    local lvm = S.act("Leviathan"); local rg = lvm and lvm:FindFirstChild("NoseRidge", true)
+    if rg then pos = rg.Position + V3(0, 0.75 + (rg.Size.Y * 0.5) + (h:GetAttribute("Hip") or 3), 0) + (o.noseOff or V3(0, 0, 0)) end
     local cf = CFrame.lookAt(pos, pos + ((eyeDir.Magnitude > 1) and eyeDir.Unit or V3(0, 0, -1)))
     h:PivotTo(cf); st.hero = cf; st.onNose = true
   end
