@@ -141,8 +141,8 @@ mk(306, 8.60, 11.00, DAWN, function(lt, dur, k, S)
   end
   local bar = S.act("KneeLine"); local kp = K.kneePos(g); local topY = K.topY()
   if bar then local y = lerp(15, topY, sm(0.45, 0.9, p)); bar.CFrame = CF(V3(kp.X, y, kp.Z) - OUT * 6, V3(kp.X, y, kp.Z) - OUT * 6 + TAN); bar.Transparency = 0.1 end
-  local cam = K.rt(47, 44, 8):Lerp(K.rt(47, 38, 10), S.ease(k))
-  return look(cam, K.rt(64, 4, lerp(12, topY, sm(0.2, 0.9, p)))), 62, 0.004
+  local cam = K.rt(38, 62, 10):Lerp(K.rt(38, 54, 12), S.ease(k))
+  return look(cam, K.rt(58, 0, lerp(14, topY, sm(0.2, 0.9, p)))), 64, 0.004
 end)
 -- 7  tilt up from the real wall top, up the giant, to the chin far above (inside the castle, ground level)
 mk(307, 11.00, 13.50, DAWN, function(lt, dur, k, S)
@@ -175,8 +175,8 @@ mk(308, 13.50, 15.50, NIGHT, function(lt, dur, k, S)
   giantStand(S, K.STAND, R + 6, 0)
   for i = 1, CHAIN do local v = S.act("V" .. i); local st = workspace.Stage.Stairs:FindFirstChild("St" .. (2 + (i - 1) * 3)); if v and st then local pos = st.Position; H.place(v, V3(pos.X, st.Position.Y + st.Size.Y / 2, pos.Z), H.yaw(pos, pos + st.CFrame.LookVector * 5)) end end
   chain(S, lt)
-  local cam = K.polar(76, 17) + V3(0, 3.2, 0); cam = cam:Lerp(K.polar(70, 18) + V3(0, 4.2, 0), S.ease(k))
-  return look(cam, K.polar(52, 38) + V3(0, 13, 0)), 62
+  local cam = K.polar(90, 36) + V3(0, 30, 0); cam = cam:Lerp(K.polar(86, 35) + V3(0, 28, 0), S.ease(k))
+  return look(cam, K.polar(52, 38) + V3(0, 18, 0)), 56
 end)
 -- 9  close, low, side-on: ball in hand, loaf in mouth (a push between two survivors)
 mk(309, 15.50, 18.00, NIGHT, function(lt, dur, k, S)
@@ -184,8 +184,8 @@ mk(309, 15.50, 18.00, NIGHT, function(lt, dur, k, S)
   for i = 1, CHAIN do local v = S.act("V" .. i); local st = workspace.Stage.Stairs:FindFirstChild("St" .. (2 + (i - 1) * 3)); if v and st then local pos = st.Position; H.place(v, V3(pos.X, st.Position.Y + st.Size.Y / 2, pos.Z), H.yaw(pos, pos + st.CFrame.LookVector * 5)) end end
   chain(S, lt + 0.35)
   local s4 = workspace.Stage.Stairs:FindFirstChild("St8"); local pos = s4 and s4.Position or K.polar(52, 38)
-  local cam = pos - K.tan(52) * (12 - 2 * S.ease(k)) - K.out(52) * 1.5 + V3(0, 2.0, 0)
-  return look(cam, pos + K.tan(52) * 7 + V3(0, 6, 0)), lerp(52, 46, S.ease(k)), 0.003
+  local cam = (K.polar(88, 34) + V3(0, 19.5, 0)):Lerp(K.polar(84, 34) + V3(0, 18.5, 0), S.ease(k))   -- from the high end of the stairs, looking back down the line of hands
+  return look(cam, pos + K.tan(52) * 2 + V3(0, 6, 0)), lerp(52, 46, S.ease(k)), 0.003
 end)
 -- 10 Pebble at the top with the cannon, eating a loaf himself (night, 3/4 front, low)
 mk(310, 18.00, 21.00, NIGHT, function(lt, dur, k, S)
@@ -196,8 +196,8 @@ mk(310, 18.00, 21.00, NIGHT, function(lt, dur, k, S)
     loaf.Size = V3(1.9, 1.0, 1.0) * (1 - 0.55 * sm(0.4, 0.95, lt / dur)); loaf.CFrame = CF(mouth + V3(0, 0.4 * sin(lt * 9) * u, 0)) end
   for i = 1, 6 do local b = S.act("Stack" .. i); if b then local row = i <= 3 and 0 or (i <= 5 and 1 or 2); local col = i <= 3 and i or (i <= 5 and i - 3.5 or 0.5)
     b.Size = V3(1.5, 1.5, 1.5); b.CFrame = CF(P - TAN * 5 + TAN * (col * 1.6 - 3.2 + 3.2) + V3(0, 0.75 + row * 1.3, 0) - OUT * 1) end end
-  local cam = (P + OUT * 6.5 + TAN * 5.0 + V3(0, 1.6, 0)):Lerp(P + OUT * 5.2 + TAN * 4.2 + V3(0, 1.9, 0), S.ease(k))
-  return look(cam, P + V3(0, 2.4, 0) + OUT * 1.2), 48, 0.003
+  local cam = (P + OUT * 15 + TAN * 9 + V3(0, 3.4, 0)):Lerp(P + OUT * 12.5 + TAN * 7.5 + V3(0, 3.6, 0), S.ease(k))
+  return look(cam, P + V3(0, 3.4, 0) + OUT * 0.8), 50, 0.003
 end)
 -- 11-13 [COMMENT BUILD] block (about 9-10 s), FILLED TONIGHT. 311 = the comment as a carved plaque with its like count (push in); 312 = the name plate reveal; 313 = the build working (reserved stub)
 local function plaqueShot(S, k, name, pos, face, camFrom, camTo, fov)
