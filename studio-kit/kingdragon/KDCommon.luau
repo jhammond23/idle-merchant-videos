@@ -24,7 +24,7 @@ function K.regLights(S)
   if S._kdLights then return end; S._kdLights = true
   local P, Sk = S.presets, S.sky
   local function add(name, p, sky) P[name] = p; Sk[name] = sky end
-  add("kd_day", {ClockTime = 12.6, Brightness = 3.1, Exposure = 0.05, Ambient = C(95, 90, 90), Outdoor = C(150, 150, 155), AtmD = 0.22, AtmC = C(215, 225, 240), AtmDecay = C(150, 170, 200), Haze = 0.8, Glare = 0.2, Tint = C(255, 248, 238), Sat = 0.2, Con = 0.1, Bloom = 0.5, Diff = 1}, {0.45, 0.6, C(255, 255, 255), 0})
+  add("kd_day", {ClockTime = 12.6, Brightness = 2.3, Exposure = -0.05, Ambient = C(95, 90, 90), Outdoor = C(150, 150, 155), AtmD = 0.22, AtmC = C(215, 225, 240), AtmDecay = C(150, 170, 200), Haze = 0.8, Glare = 0.2, Tint = C(255, 248, 238), Sat = 0.2, Con = 0.1, Bloom = 0.5, Diff = 1}, {0.45, 0.6, C(255, 255, 255), 0})
   add("kd_throne", {ClockTime = 13.7, Brightness = 2.4, Exposure = 0.1, Ambient = C(160, 152, 171), Outdoor = C(191, 180, 173), AtmD = 0.1, AtmC = C(220, 215, 225), AtmDecay = C(170, 150, 150), Haze = 0.4, Glare = 0, Tint = C(255, 244, 232), Sat = 0.2, Con = 0.1, Bloom = 0.6, Diff = 1}, {0.4, 0.5, C(255, 255, 255), 0})
   add("kd_frozen", {ClockTime = 13.7, Brightness = 1.6, Exposure = 0.25, Ambient = C(130, 150, 190), Outdoor = C(150, 170, 205), AtmD = 0.25, AtmC = C(190, 215, 245), AtmDecay = C(120, 150, 200), Haze = 1.2, Glare = 0, Tint = C(215, 232, 255), Sat = -0.05, Con = 0.12, Bloom = 0.5, Diff = 1}, {0.7, 0.8, C(215, 225, 240), 0})
   add("kd_basement", {ClockTime = 0.2, Brightness = 0.0, Exposure = 0.9, Ambient = C(110, 70, 50), Outdoor = C(70, 50, 45), AtmD = 0.15, AtmC = C(120, 70, 40), AtmDecay = C(90, 40, 20), Haze = 0.8, Glare = 0, Tint = C(255, 225, 200), Sat = 0.25, Con = 0.12, Bloom = 0.9, Diff = 1}, {0.0, 0.0, C(0, 0, 0), 0})

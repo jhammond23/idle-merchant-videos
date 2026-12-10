@@ -85,8 +85,8 @@ G.apron, G.bakerHat, G.loaf = apron, bakerHat, loaf
 function G.bake()
   local O = P.bake; local m = model("Bake")
   local function at(x, y, z) return CF(O.X + x, O.Y + y, O.Z + z) end
-  part(m, "Street", V3(600, 2, 600), at(0, -1, 0), C(176, 158, 132), M.Cobblestone)
-  part(m, "Pavement", V3(70, 0.3, 26), at(0, 0.15, -4), C(214, 196, 168), M.Slate)
+  part(m, "Street", V3(600, 2, 600), at(0, -1, 0), C(128, 112, 92), M.Cobblestone)
+  part(m, "Pavement", V3(70, 0.3, 26), at(0, 0.15, -4), C(168, 150, 124), M.Slate)
   -- facade
   local wall, beam, roof, cream = C(244, 222, 178), C(122, 78, 46), C(184, 78, 52), C(250, 236, 205)
   part(m, "FacadeL", V3(26, 18, 2), at(-22, 9, -14), wall, M.SmoothPlastic)
@@ -108,6 +108,14 @@ function G.bake()
     local x = -30 + i * 4
     part(m, "Awning", V3(4, 0.4, 12), at(x + 2, 15.2, -8) * ANG(rad(16), 0, 0), (i % 2 == 0) and C(228, 62, 54) or C(255, 250, 240), M.Fabric)
   end
+  for _, x in ipairs({-27, -17, 17, 27}) do
+    part(m, "WinFrame", V3(6.6, 7.6, 0.6), at(x, 9, -12.8), beam, M.Wood); part(m, "WinGlass", V3(5.4, 6.4, 0.5), at(x, 9, -12.6), C(255, 222, 150), M.Neon)
+    part(m, "WinBar", V3(0.4, 6.4, 0.6), at(x, 9, -12.4), beam, M.Wood); part(m, "WinBar", V3(5.4, 0.4, 0.6), at(x, 9, -12.4), beam, M.Wood)
+    part(m, "ShutterL", V3(2.4, 7.6, 0.4), at(x - 4.3, 9, -12.7), C(60, 120, 150), M.Wood); part(m, "ShutterR", V3(2.4, 7.6, 0.4), at(x + 4.3, 9, -12.7), C(60, 120, 150), M.Wood)
+    part(m, "PlanterBox", V3(6.4, 1.4, 1.4), at(x, 4.8, -12.2), C(120, 80, 48), M.Wood)
+    for j = -2, 2 do ball(m, "Flower", V3(1.2, 1.2, 1.2), at(x + j * 1.2, 6, -12.2), (j % 2 == 0) and C(240, 96, 120) or C(255, 214, 90), M.SmoothPlastic) end
+  end
+  for i = -8, 8 do part(m, "Bunting", V3(1.6, 2, 0.2), at(i * 4.2, 16.4 + (i % 2) * 0.4, -12.4), ({C(240, 80, 80), C(255, 214, 80), C(90, 170, 230), C(120, 200, 110)})[i % 4 + 1], M.Fabric) end
   -- sign
   local sg = part(m, "Sign", V3(20, 4.4, 0.6), at(0, 19.5, -12.6), C(96, 58, 34), M.Wood)
   local gui = Instance.new("SurfaceGui"); gui.Face = Enum.NormalId.Front; gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; gui.PixelsPerStud = 40; gui.Parent = sg
@@ -156,11 +164,11 @@ function G.bake()
   local kids = {{"TownKidFinn", -2.6, -3.2}, {"TownKidPip", 2.2, -2.6}, {"TownKidNell", -5.6, -5.6}, {"TownKidBea", 5.6, -5.4}}
   for _, k in ipairs(kids) do
     local c = cast(k[1], k[1], O + V3(k[2], 0, k[3]), face, m); apron(c)
-    local l = loaf(c, 0.95); weld(c, "UpperTorso", l, CF(0, 0.5, -1.7)); l.Name = "HeldLoaf"
-    for j = -1, 1 do local s = part(c, "Score", V3(l.Size.X * 0.08, 0.1, l.Size.Z * 0.55), CF(), C(150, 88, 34)); weld(c, "UpperTorso", s, CF(j * l.Size.X * 0.22, 0.5 + l.Size.Y * 0.44, -1.7) * ANG(0, rad(22), 0)) end
+    local l = loaf(c, 0.95); weld(c, "UpperTorso", l, CF(0, 3.5, -0.2)); l.Name = "HeldLoaf"
+    for j = -1, 1 do local s = part(c, "Score", V3(l.Size.X * 0.08, 0.1, l.Size.Z * 0.55), CF(), C(150, 88, 34)); weld(c, "UpperTorso", s, CF(j * l.Size.X * 0.22, 3.5 + l.Size.Y * 0.44, -0.2) * ANG(0, rad(22), 0)) end
   end
   local bk = cast("Baker", "Baker", O + V3(0, 0.4, -8), face, m); apron(bk); bakerHat(bk)
-  local bl = loaf(bk, 1.5); weld(bk, "UpperTorso", bl, CF(0, 0.6, -2.3)); bl.Name = "HeldLoaf"
+  local bl = loaf(bk, 1.5); weld(bk, "UpperTorso", bl, CF(0, 4.2, -0.2)); bl.Name = "HeldLoaf"
   return m
 end
 
