@@ -131,7 +131,7 @@ end})
 -- 48  FINAL IMAGE: the Star Eater kneeling on the horizon, chin on its hands, pupil huge; stars back, the bay gold
 D(48, 79.11, 80.85, {update = function(t, k, S)
   local st = H.w4(S, t, {}); town(S, t, "smile", st.seEye)
-  return look(V3(14060, 14, 40), st.seHead + V3(0, -80, 0)), 74, 0.003
+  return look(V3(14011, 6, 6):Lerp(V3(14011, 7, 2), k), V3(14010, 370, -400)), 84, 0.003
 end})
 -- 49  goldfish jump at its eye
 D(49, 80.85, 82.84, {update = function(t, k, S)
