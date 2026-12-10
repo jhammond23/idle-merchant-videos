@@ -404,8 +404,8 @@ D(12, 13.90, 15.85, {need = {"IronDoor", "Hero", "Helm"}, update = function(t, k
   local h = S.act("Hero"); stand(S, h, X0 + 2, DZ - 12, rad(180), GY)
   heroDo(S, t, t < 15.1 and "determined" or "overlooked", nil, p, 0.9)
   town(S, t, "neutral", p)
-  local cam = V3(p.X + 2.6, 0.75, min(p.Z + 5.2, DZ - 3))
-  return look(cam, V3(p.X - 0.2, 1.4, p.Z - 6)), 60, 0.001
+  local cam = V3(X0 + 9, 1.5, DZ - 5 - 2 * u)
+  return look(cam, V3(p.X - 1.5, 1.4, p.Z - 3)), 60, 0.001
 end, focus = function() return 5 end, focusR = 14, far = 0.08})
 
 -- 13  15.85-17.40  "The whole square laughed."  the crowd laughs; the duke's son laughs hardest, pointing at me
