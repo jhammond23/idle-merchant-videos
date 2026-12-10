@@ -11,7 +11,8 @@ local function once(S, key) if S["_" .. key] then return false end S["_" .. key]
 local CX, CZ, GY, WY = H.CX, H.CZ, H.GY, 9.0
 local GOLD, CYAN = Color3.fromRGB(255, 205, 90), Color3.fromRGB(110, 255, 235)
 local function polar(a, r) return V3(CX + sin(rad(a)) * r, 0, CZ + cos(rad(a)) * r) end
-local function mk(n, t0, t1, fn) L[n] = {t0 = t0, t1 = t1, light = "storm", init = function(S) pcall(function() workspace.Terrain.Decoration = false end) end, settle = 1.0, update = function(t, k, S) if workspace.Terrain.Decoration then workspace.Terrain.Decoration = false end return fn(t, k, S) end, focus = function() return 60 end, focusR = 60, far = 0.2} end
+local PRE = {}
+local function mk(n, t0, t1, fn) L[n] = {t0 = t0, t1 = t1, light = "storm", init = function(S) pcall(function() workspace.Terrain.Decoration = false end); if PRE[n] then pcall(PRE[n], S) end end, settle = 1.0, update = function(t, k, S) if workspace.Terrain.Decoration then workspace.Terrain.Decoration = false end return fn(t, k, S) end, focus = function() return 60 end, focusR = 60, far = 0.2} end
 local function face(m, target) if not m then return end local p = m:GetPivot().Position; local hip = m:GetAttribute("Hip") or 3; H.place(m, V3(p.X, p.Y - hip, p.Z), H.yaw(p, target)) end
 local function hide(p) if p then p.CFrame = CF(0, -300, 0) end end
 local function cache(S, key, fn) local c = S["_c" .. key]; if not c then c = fn(); S["_c" .. key] = c end; return c end
@@ -185,13 +186,14 @@ local function rigOnWall(S)
   return cache(S, "pc", function()
     local r = PC.new(S.stage, CFrame.lookAt(V3(pos.X, WT, pos.Z), V3(pos.X, WT, pos.Z) + out))
     r.Model:ScaleTo(PSC); r.aim(14, 0)
-    for _, p in ipairs(r.Model:GetDescendants()) do if p:IsA("BasePart") and p.Material ~= Enum.Material.Neon then p.Color = p.Color:Lerp(Color3.new(0, 0, 0), 0.3) end end
+    for _, p in ipairs(r.Model:GetDescendants()) do if p:IsA("BasePart") and p.Material ~= Enum.Material.Neon then p.Color = p.Color:Lerp(Color3.new(0, 0, 0), 0.42) end end
     return r
   end), V3(pos.X, WT, pos.Z), pos
 end
 local function saddleParts(S, r) return cache(S, "sp", function() local a = {}
   for _, n in ipairs({"Saddle carriage", "Swivel", "Recoil barrel"}) do local g = r.Model:FindFirstChild(n); if g then for _, p in ipairs(g:GetDescendants()) do if p:IsA("BasePart") then a[#a + 1] = {p, p.CFrame} end end end end
   return a end) end
+for _, n in ipairs({217, 218, 219}) do PRE[n] = function(S) local r = rigOnWall(S); if n == 217 then saddleParts(S, r) end end end
 -- 17  30.80-32.59  cannon clicks onto Pebble's shell
 mk(217, 30.80, 32.59, function(t, k, S)
   local r, foot, pos0 = rigOnWall(S); local out, tan = outV(PEB_A), tanV(PEB_A)
@@ -209,7 +211,7 @@ mk(218, 32.74, 34.50, function(t, k, S)
   local kg = S.act("King"); if kg then H.place(kg, V3(kpos.X, WT, kpos.Z), H.yaw(kpos, kpos + out * 10)); M.idle(kg, t, 3) end
   local kp = S.act("KingPlate")
   if kp and kg then local u = sm(33.3, 33.6, t); if u > 0 then kp.CFrame = CF(V3(kpos.X, WT + 8.0, kpos.Z), cam) * ANG(0, rad(180), 0); kp.Size = V3(8, 1.8, 0.25) * (0.5 + 0.5 * eout(u)) else hide(kp) end end
-  return look(cam, foot:Lerp(V3(kpos.X, WT, kpos.Z), 0.3) + V3(0, 4.6, 0)), 54
+  return look(cam, foot:Lerp(V3(kpos.X, WT, kpos.Z), 0.5) + V3(0, 4.8, 0)), 56
 end)
 -- 19  34.89-36.40  cannon fires, misses
 mk(219, 34.89, 36.40, function(t, k, S)
@@ -224,9 +226,9 @@ mk(219, 34.89, 36.40, function(t, k, S)
   end
   local muzzle = foot + out * 2.7 * PSC + V3(0, 4.8 * PSC, 0)
   if t > fire and once(S, "fire") then H.burst(S, "Dust", muzzle, 24) end
-  local cam = foot + tan * 15 + out * 5 + V3(0, 5.0, 0)
+  local cam = foot + tan * 12.5 + out * 3 + V3(0, 4.6, 0)
   popTag(S, "Miss", muzzle + out * 14 + V3(0, 6, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
-  return look(cam, foot + out * 6 + V3(0, 3.8, 0)), 52
+  return look(cam, foot + out * 2.8 + V3(0, 4.6, 0)), 54
 end)
 -- 20  36.40-38.30  ball ricochets off three skulls
 mk(220, 36.40, 38.30, function(t, k, S)
