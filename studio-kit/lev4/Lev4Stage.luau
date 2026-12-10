@@ -799,13 +799,13 @@ function G.star4()
         p.Parent = m; return p
       end
       mp("Body", 1)
-      mp("Glow", 1.004, M.Neon, C(210, 240, 255), "rbxassetid://100352626581335", 0.42)                 -- the cracks glow from inside
+      mp("Glow", 1.004, M.Neon, C(200, 236, 248), "rbxassetid://100352626581335", 0.42)                 -- the cracks glow from inside
       mp("RimM", 1.04, M.Neon, C(150, 214, 255), "", 0.6)                                          -- soft cold rim behind it
       local body = m.Body
       aura(body, "SEDust", {col = C(235, 250, 255), s0 = 36, s1 = 2, a0 = 0.05, l0 = 2.5, l1 = 4.5, v0 = 10, v1 = 40, spread = 180, le = 1, li = 0, tex = SPARK, acc = V3(0, 25, 0)}, 40)
       local iris = ell("Iris", V3(100, 100, 20), CF(0, -4000, 0), C(175, 228, 255), M.Neon, m); iris.CastShadow = false
       local es = G.part("EyeStar", V3(2, 2, 2), CF(0, -4000, 0), C(255, 255, 255), M.Neon, Enum.PartType.Ball, m); es.Transparency = 1; es.CastShadow = false
-      aura(es, "SEFlare", {col = C(240, 252, 255), s0 = 520, s1 = 460, a0 = 0.35, l0 = 1.0, l1 = 1.0, v0 = 0, v1 = 0, spread = 0, le = 1, li = 0, tex = SPARK}, 4)
+      aura(es, "SEFlare", {col = C(240, 252, 255), s0 = 190, s1 = 170, a0 = 0.5, l0 = 1.0, l1 = 1.0, v0 = 0, v1 = 0, spread = 0, le = 1, li = 0, tex = SPARK}, 4)
       for _, nm in ipairs({"Body", "Glow", "RimM"}) do local pp = m:FindFirstChild(nm); if pp then pp:SetAttribute("SEmesh", true) end end
     end
   end

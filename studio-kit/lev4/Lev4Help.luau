@@ -1323,10 +1323,10 @@ H.DAWN = V3(11600, 6, -150)                       -- the thin line of dawn on th
 local LEGH, TORH, HEADD, RIMPAD, SE_RIMBACK = 520, 680, 400, V3(14, 14, 14), 40
 
 -- ===== lighting =====
-H.PRE.lev4_gold = {ClockTime = 0, Brightness = 2.4, Exposure = 0.4, Ambient = C(135, 165, 190), Outdoor = C(165, 198, 222), AtmD = 0.05, AtmC = C(30, 50, 80), AtmDecay = C(10, 24, 44), Haze = 0.4, Glare = 0, Tint = C(238, 250, 255), Sat = 0.1, Con = 0.14, Bloom = 1.0, Diff = 0.8}
-H.PRE.lev4_dim = {ClockTime = 0, Brightness = 1.7, Exposure = 0.5, Ambient = C(105, 132, 156), Outdoor = C(125, 156, 180), AtmD = 0.05, AtmC = C(26, 44, 72), AtmDecay = C(8, 18, 34), Haze = 0.5, Glare = 0, Tint = C(238, 250, 255), Sat = 0.1, Con = 0.16, Bloom = 1.0, Diff = 0.8}
-H.PRE.lev4_dark = {ClockTime = 0, Brightness = 1.1, Exposure = 0.9, Ambient = C(80, 104, 128), Outdoor = C(98, 124, 150), AtmD = 0.05, AtmC = C(18, 32, 58), AtmDecay = C(6, 12, 26), Haze = 0.5, Glare = 0, Tint = C(238, 250, 255), Sat = 0.12, Con = 0.18, Bloom = 0.9, Diff = 0.7}
-H.PRE.lev4_night = {ClockTime = 0, Brightness = 1.3, Exposure = 0.9, Ambient = C(90, 116, 142), Outdoor = C(110, 138, 164), AtmD = 0.05, AtmC = C(22, 38, 68), AtmDecay = C(8, 14, 30), Haze = 0.5, Glare = 0, Tint = C(238, 250, 255), Sat = 0.12, Con = 0.18, Bloom = 0.9, Diff = 0.7}
+H.PRE.lev4_gold = {ClockTime = 0, Brightness = 2.4, Exposure = 0.4, Ambient = C(135, 165, 190), Outdoor = C(165, 198, 222), AtmD = 0.05, AtmC = C(30, 50, 80), AtmDecay = C(10, 24, 44), Haze = 0.4, Glare = 0, Tint = C(238, 250, 255), Sat = 0.1, Con = 0.14, Bloom = 0.55, Diff = 0.8}
+H.PRE.lev4_dim = {ClockTime = 0, Brightness = 1.7, Exposure = 0.5, Ambient = C(105, 132, 156), Outdoor = C(125, 156, 180), AtmD = 0.05, AtmC = C(26, 44, 72), AtmDecay = C(8, 18, 34), Haze = 0.5, Glare = 0, Tint = C(238, 250, 255), Sat = 0.1, Con = 0.16, Bloom = 0.55, Diff = 0.8}
+H.PRE.lev4_dark = {ClockTime = 0, Brightness = 1.1, Exposure = 0.9, Ambient = C(80, 104, 128), Outdoor = C(98, 124, 150), AtmD = 0.05, AtmC = C(18, 32, 58), AtmDecay = C(6, 12, 26), Haze = 0.5, Glare = 0, Tint = C(238, 250, 255), Sat = 0.12, Con = 0.18, Bloom = 0.55, Diff = 0.7}
+H.PRE.lev4_night = {ClockTime = 0, Brightness = 1.3, Exposure = 0.9, Ambient = C(90, 116, 142), Outdoor = C(110, 138, 164), AtmD = 0.05, AtmC = C(22, 38, 68), AtmDecay = C(8, 14, 30), Haze = 0.5, Glare = 0, Tint = C(238, 250, 255), Sat = 0.12, Con = 0.18, Bloom = 0.55, Diff = 0.7}
 H.SKY.lev4_gold = {0, 0, C(40, 56, 86), 0}
 H.SKY.lev4_dim = {0, 0, C(36, 50, 80), 0}
 H.SKY.lev4_dark = {0, 0, C(36, 38, 70), 0}
@@ -1403,7 +1403,7 @@ function H.sePose(S, P, st)
   local bd = N.Body
   if bd then
     put("Body", Mcf)
-    local gl = N.Glow; if gl then gl.Transparency = (P.glowT or 0.42) + 0.08 * sin(t * 2.0); put("Glow", Mcf) end
+    local gl = N.Glow; if gl then gl.Transparency = (P.glowT or 0.6) + 0.08 * sin(t * 2.0); put("Glow", Mcf) end
     put("RimM", Mcf * CF(0, 0, SE_RIMBACK * 0.8))
   end
   -- the one star-eye: iris ring (cold white-cyan), white core, soft halo, a small pupil that looks at things
@@ -1412,8 +1412,8 @@ function H.sePose(S, P, st)
   local ep = eyeC + fwd * (3 * SC)
   local iris, eye, halo = N.Iris, N.Eye, N.Halo
   if iris then iris.Transparency = 0.25; put("Iris", face(eyeC + fwd * (1 * SC)), V3(30, 27, 5) * SC * eK) end
-  if eye then put("Eye", face(ep), V3(16, 15, 5) * SC * eK) end
-  if halo then halo.Transparency = 0.9 - 0.04 * sin(t * 3.1); put("Halo", face(ep + fwd * 20), V3(46, 46, 8) * SC * eK) end
+  if eye then put("Eye", face(ep), V3(9, 8.5, 4) * SC * eK) end
+  if halo then halo.Transparency = 0.94 - 0.03 * sin(t * 3.1); put("Halo", face(ep + fwd * 20), V3(34, 34, 6) * SC * eK) end
   local fl = N.EyeStar; if fl then put("EyeStar", CF(ep + fwd * (6 * SC))) end
   -- the mouth: a swirl of stars (always turning, wider while it eats)
   local mo = P.mouth or 0
