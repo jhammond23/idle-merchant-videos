@@ -93,7 +93,14 @@ function G.giantAt(z, x, yaw)   -- feet on the ground at (x, z). nil z = back ho
 end
 -- ===== opening (both looks share the staging; the lib differs in light and camera) =====
 local function open1(night)
-  local gx, gz = CX + (night and -8 or 8), -5; G.giantAt(gz, gx, math.atan2(-(CX + (night and -42 or 42) - gx), -(52 - gz))); G.wall(); if night then G.torches(stage().StoneWall, 8) end
+  local gx, gz = CX + (night and -8 or 8), -5; G.giantAt(gz, gx, math.atan2(-(CX + (night and -42 or 42) - gx), -(52 - gz))); G.wall();
+  if night then   -- warm torch light on the face from front/below, blue moon rim from behind
+    local f = (V3(CX - 42, 0, 52) - V3(gx, 0, gz)).Unit
+    local wl = G.part("FaceWarm", V3(0.5, 0.5, 0.5), CF(V3(gx, 40, gz) + f * 11), C(0, 0, 0)); wl.Transparency = 1; wl.CanCollide = false
+    local l1 = Instance.new("PointLight"); l1.Color = C(255, 150, 70); l1.Brightness = 9; l1.Range = 40; l1.Parent = wl
+    local bl = G.part("RimBlue", V3(0.5, 0.5, 0.5), CF(V3(gx, 62, gz) - f * 14), C(0, 0, 0)); bl.Transparency = 1; bl.CanCollide = false
+    local l2 = Instance.new("PointLight"); l2.Color = C(90, 140, 255); l2.Brightness = 6; l2.Range = 40; l2.Parent = bl
+  end if night then G.torches(stage().StoneWall, 8) end
   fxCore()
 end
 local function open2(night)
