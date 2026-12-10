@@ -280,10 +280,10 @@ mk(223, 43.12, 44.80, function(t, k, S)
   return look(cam, V3(GX, lerp(24, 31, sm(43.12, 44.6, t)), 100)), 62, (t > 44.45 and t < 44.8) and 0.09 or 0.02
 end)
 -- 24/25/26  Max tiny on the wall top; the giant's knee is at wall-top height
-local MAXA = 24
+local MAXA = -22
 local function maxCam()
   local mp = polar(MAXA, 42.3); local out = V3(sin(rad(MAXA)), 0, cos(rad(MAXA))); local tan = V3(cos(rad(MAXA)), 0, -sin(rad(MAXA)))
-  return V3(mp.X, 15, mp.Z) - out * 22 + tan * 7 + V3(0, 1.9, 0), V3(mp.X, 15, mp.Z)
+  return V3(CX - 50, 16.8, 50), V3(mp.X, 15, mp.Z)
 end
 local function maxAct(S, t)
   local mx = S.act("Max"); local cam, mp = maxCam(); if mx then H.place(mx, V3(mp.X, 15, mp.Z), H.yaw(mp, V3(CX, 15, 100))); M.idle(mx, t, 2) end

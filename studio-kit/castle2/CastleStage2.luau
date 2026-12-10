@@ -248,8 +248,8 @@ end
 S[221] = function() base(); cracks(); giantLights() end
 S[222] = function() base(); cracks(); giantLights() end
 S[223] = function() base(); cracks(); giantLights() end
-S[224] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15) end
-S[225] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15) end
+S[224] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(-22, 42.3)), select(2, polar(-22, 42.3)), 0, 15) end
+S[225] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(-22, 42.3)), select(2, polar(-22, 42.3)), 0, 15) end
 local function ghost()
   local f = Instance.new("Model"); f.Name = "Ghost"
   for k = 0, 71 do
@@ -260,7 +260,7 @@ local function ghost()
   end
   f.Parent = stage()
 end
-S[226] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15); ghost() end
+S[226] = function() base(); giantLights(); castAt("CaptainMax", "Max", select(1, polar(-22, 42.3)), select(2, polar(-22, 42.3)), 0, 15); ghost() end
 S[227] = function() base(); pile(353); castAt("CaptainMax", "Max", CX + 6, 21, 0); loafPart("MaxLoaf")
   local bk = WORLD.Dressing.Bakery:GetPivot()
   for i, o in ipairs({-3.5, 0, 3.5}) do local p = dark("Win" .. i, V3(2.0, 2.2, 0.2), CF(bk.Position + bk.RightVector * o + bk.LookVector * 5.2 + V3(0, 1.2, 0), bk.Position + bk.LookVector * 9 + V3(0, 1.2, 0)), C(255, 200, 100), M.Neon) end end
