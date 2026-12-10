@@ -126,7 +126,7 @@ end
 
 -- ===== Day 2 shots 6-32: keys 200 + plan shot number =====
 local function polar(a, r) return CX + math.sin(rad(a)) * r, CZ + math.cos(rad(a)) * r end
-local BONE = C(226, 220, 196)
+local BONE = C(188, 182, 160)
 local function dark(name, size, cf, col, mat) local p = G.part(name, size, cf, col, mat or M.SmoothPlastic); p.CanCollide = false; p.CastShadow = false; return p end
 function G.giantBury()   -- the giant waits under the graveyard, facing the castle
   local g = workspace:FindFirstChild("BoneGiant"); if not g then return end

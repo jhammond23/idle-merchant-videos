@@ -122,18 +122,18 @@ mk(212, 19.38, 21.80, function(t, k, S)
 end)
 -- 13  21.80-24.19  packed courtyard, wide
 mk(213, 21.80, 24.19, function(t, k, S)
-  local cam = V3(CX - 6, 13, -6):Lerp(V3(CX - 2, 14.5, -2), S.ease(k))
+  local cam = V3(CX + 35, 13, 6):Lerp(V3(CX + 33, 14.5, 10), S.ease(k))
   H.crowd(S, t, "cheer", 22.0, nil, cam)
-  return look(cam, V3(CX + 2, 3, 20)), 64
+  return look(cam, V3(CX, 2.5, 14)), 64
 end)
 -- 14  24.34-26.74  midnight: 500 skeletons slam the wall
 mk(214, 24.34, 26.74, function(t, k, S)
   mobStep(S, t, "run", 24.34)
-  local cam = V3(CX - 3, 11, 114):Lerp(V3(CX + 1, 10, 106), S.ease(k))
+  local cam = V3(CX + 26, 12, 116):Lerp(V3(CX + 22, 11, 106), S.ease(k))
   local hit = t > 25.7
   if hit and once(S, "slam") then for a = -34, 34, 17 do local p = polar(a, 44.5); H.burst(S, "Dust", V3(p.X, 4, p.Z), 25) end; H.burst(S, "Spark", V3(CX, 6, 45), 40) end
   local sh = (t > 25.7 and t < 26.1) and 0.07 or 0.012
-  return look(cam, V3(CX, 5, 46)), 58, sh
+  return look(cam, V3(CX - 2, 5, 46)), 58, sh
 end)
 -- 15  26.95-28.44  close on a stone: a skeleton bonks off and tumbles
 mk(215, 26.95, 28.44, function(t, k, S)
@@ -143,15 +143,15 @@ mk(215, 26.95, 28.44, function(t, k, S)
   local hitT = 27.40
   if sk then
     if t < hitT then
-      M.walk(sk, t, 26.95, hitT, at(58, GY), at(45.2, GY), {y = GY + hip}); face(sk, at(0, GY))
+      M.walk(sk, t, 26.55, hitT, at(64, GY), at(45.2, GY), {y = GY + hip}); face(sk, at(0, GY))
     else
-      local u = clamp((t - hitT) / 0.9, 0, 1); local r = 45.2 + 9 * eout(u); local y = GY + hip + 7 * 4 * u * (1 - u) * 1.0
-      sk:PivotTo(CF(CX + out.X * r, y, CZ + out.Z * r) * ANG(0, H.yaw(V3(0, 0, 0), -out), 0) * ANG(-u * 6.0, 0, u * 1.5))
+      local u = clamp((t - hitT) / 0.9, 0, 1); local r = 45.2 + 6 * eout(u); local y = GY + hip + 3.5 * 4 * u * (1 - u)
+      sk:PivotTo(CF(CX + out.X * r, y, CZ + out.Z * r) * ANG(0, H.yaw(V3(0, 0, 0), -out), 0) * ANG(-u * 4.5, 0, u * 1.2))
     end
   end
   if t >= hitT and once(S, "bonk") then H.burst(S, "Spark", at(44.3, 4.8), 40); H.burst(S, "Dust", at(44.0, 4.0), 18) end
-  local cam = at(48.5, 5.2) + tan * 8
-  return look(cam, at(44.4, 4.8)), 52, (t >= hitT and t < hitT + 0.2) and 0.04 or 0.004
+  local cam = at(53, 6.0) + tan * 12
+  return look(cam, at(47.5, 5.0)), 56, (t >= hitT and t < hitT + 0.2) and 0.04 or 0.004
 end)
 -- 16  29.04-30.80  archers raise bows, volley
 mk(216, 29.04, 30.80, function(t, k, S)
