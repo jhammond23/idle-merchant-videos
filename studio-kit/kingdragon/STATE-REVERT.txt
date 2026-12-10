@@ -10,3 +10,4 @@ CHANGES:
  4. 12-10 ~16:10 CT: BLOCKED on white capture; renames in (1) were REVERSED (RS.ShotLib_E1/E2 restored), StageModule never changed (=CastleStage3), Stage cleared. Studio is in Edit mode.
  5. 12-10 ~17:20 CT (builder 2): RS.ShotLib_E1/E2 renamed -> RS.Castle_ShotLib_E1/E2; Workspace StageModule=KDStage, FocusPos=(40000,10,0). Added SS.KDStage, RS.ShotLib_KD1, RS.ShotLib_KD2 (KD kit), SS.KDPrev (temp preview helper).
     HAND-BACK: rename Castle_ShotLib_E1/E2 back to ShotLib_E1/E2; StageModule=CastleStage3; FocusPos=(14010,20,-120); park RS.ShotLib_KD1/KD2 as KD_ShotLib_KD1/KD2; delete SS.KDPrev; Workspace.Stage cleared; Edit mode.
+ 6. 12-10 ~17:05 CT HANDED BACK: ShotLib_E1/E2 restored; KD libs parked as RS.KD_ShotLib_KD1/KD2; SS.KDPrev deleted; StageModule=CastleStage3; FocusPos=(14010,20,-120); Stage cleared; Edit mode. (Remaining harmless: SS.KDStage, SS.KDInstall, RS.KDCommon etc.)
