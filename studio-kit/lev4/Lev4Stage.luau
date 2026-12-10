@@ -799,7 +799,7 @@ function G.star4()
         p.Parent = m; return p
       end
       mp("Body", 1)
-      mp("Glow", 1.004, M.Neon, C(210, 240, 255), SA and SA.ColorMap or "", 0.42)                 -- the cracks glow from inside
+      mp("Glow", 1.004, M.Neon, C(210, 240, 255), "rbxassetid://100352626581335", 0.42)                 -- the cracks glow from inside
       mp("RimM", 1.04, M.Neon, C(150, 214, 255), "", 0.6)                                          -- soft cold rim behind it
       local body = m.Body
       aura(body, "SEDust", {col = C(235, 250, 255), s0 = 36, s1 = 2, a0 = 0.05, l0 = 2.5, l1 = 4.5, v0 = 10, v1 = 40, spread = 180, le = 1, li = 0, tex = SPARK, acc = V3(0, 25, 0)}, 40)
