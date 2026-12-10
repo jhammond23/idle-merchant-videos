@@ -153,75 +153,76 @@ mk(215, 26.95, 28.44, function(t, k, S)
   local cam = at(53, 6.0) + tan * 12
   return look(cam, at(47.5, 5.0)), 56, (t >= hitT and t < hitT + 0.2) and 0.04 or 0.004
 end)
--- 16  29.04-30.80  archers raise bows, volley
+-- 16  29.04-30.80  archers raise bows, volley (on the wall top, y 15)
+local WT = 15.0
 mk(216, 29.04, 30.80, function(t, k, S)
-  mobStep(S, t, "stand", 29)
   for i = 1, 6 do
     local v = S.act("V" .. i); local bow = S.act("Bow" .. i); local arrow = S.act("Arrow" .. i)
-    local a = 22 + i * 4.2; local pos = polar(a, 40.0); local outDir = V3(sin(rad(a)), 0, cos(rad(a)))
+    local a = 24 + i * 4.4; local pos = polar(a, 42.3); local outDir = V3(sin(rad(a)), 0, cos(rad(a)))
     if v then
       face(v, pos + outDir * 20); M.idle(v, t, i)
-      local aim = sm(29.3 + i * 0.04, 29.9, t); H.arm(v, 90 * aim, 5)
-      if bow then local hand = v:FindFirstChild("RightHand"); local hp = hand and hand.Position or (pos + V3(0, 12, 0))
-        bow.PrimaryPart.CFrame = CF(hp + outDir * 0.3, hp + outDir * 4); local b = bow:FindFirstChild("B"); local s = bow:FindFirstChild("S")
-        if b then b.CFrame = bow.PrimaryPart.CFrame * CF(0, 1.4, 0.15) * ANG(0.5, 0, 0) end; if s then s.CFrame = bow.PrimaryPart.CFrame * CF(0, 0, 0.3) * ANG(0, 0, 0) end end
+      local aim = sm(29.3 + i * 0.04, 29.9, t); H.arm(v, 100 * aim, 5)
+      if bow then local hand = v:FindFirstChild("RightHand"); local hp = hand and hand.Position or (pos + V3(0, WT + 3, 0))
+        bow.PrimaryPart.CFrame = CF(hp + outDir * 0.3, hp + outDir * 4); local b = bow:FindFirstChild("B"); local s2 = bow:FindFirstChild("S")
+        if b then b.CFrame = bow.PrimaryPart.CFrame * CF(0, 1.4, 0.15) * ANG(0.5, 0, 0) end; if s2 then s2.CFrame = bow.PrimaryPart.CFrame * CF(0, 0, 0.3) end end
       local tf = 30.1 + i * 0.03; local u = (t - tf) / 0.85
-      if arrow then if u > 0 and u < 1 then local sp = V3(pos.X, WY + 3.2, pos.Z) + outDir * (u * 70) + V3(0, 16 * sin(u * math.pi), 0)
-          local nx = V3(pos.X, WY + 3.2, pos.Z) + outDir * ((u + 0.02) * 70) + V3(0, 16 * sin((u + 0.02) * math.pi), 0); arrow.CFrame = CFrame.lookAt(sp, nx) else hide(arrow) end end
+      if arrow then if u > 0 and u < 1 then local st0 = V3(pos.X, WT + 3.4, pos.Z); local sp = st0 + outDir * (u * 70) + V3(0, 16 * sin(u * math.pi), 0)
+          local nx = st0 + outDir * ((u + 0.02) * 70) + V3(0, 16 * sin((u + 0.02) * math.pi), 0); arrow.Size = V3(0.18, 0.18, 4.0); arrow.CFrame = CFrame.lookAt(sp, nx) else hide(arrow) end end
     end
   end
-  local cam = polar(12, 52):Lerp(polar(16, 50), S.ease(k)) + V3(0, 12.5, 0)
-  return look(cam, polar(34, 41) + V3(0, 11.2, 0)), 58
+  local cam = polar(18, 56):Lerp(polar(22, 53), S.ease(k)) + V3(0, 17.5, 0)
+  return look(cam, polar(34, 42.3) + V3(0, WT + 2.2, 0)), 58
 end)
--- helper: where Pebble stands on the wall walkway and the cannon on its shell
+-- helper: Pebble stands on the wall top; returns shell-top point and ground point
 local PEB_A = -26
+local function outV(a) return V3(sin(rad(a)), 0, cos(rad(a))) end
+local function tanV(a) return V3(cos(rad(a)), 0, -sin(rad(a))) end
 local function pebbleOnWall(S, t, o)
-  local pos = polar(PEB_A, 40.2); local camp = o.cam
-  local yaw = H.yaw(V3(pos.X, 0, pos.Z), o.faceTo or camp)
-  S._dir = o.dir
-  H.pebbleAt(S, V3(pos.X, WY, pos.Z), yaw, {look = 0.2 * sin(t * 2), shake = o.shake or 0})
-  local p = S.act("Pebble"); local cf, sz = p:GetBoundingBox(); return V3(pos.X, cf.Y + sz.Y / 2, pos.Z), pos
+  local pos = polar(PEB_A, 42.3)
+  local yaw = H.yaw(V3(pos.X, 0, pos.Z), o.faceTo)
+  H.pebbleAt(S, V3(pos.X, WT, pos.Z), yaw, {look = 0.2 * sin(t * 2), shake = o.shake or 0})
+  local p = S.act("Pebble"); local cf, sz = p:GetBoundingBox(); return V3(pos.X, cf.Y + sz.Y / 2 - 1.1, pos.Z), pos
 end
+local function cannonCF(p, dir) return CFrame.lookAt(p, p + dir) * ANG(0, rad(90), 0) end
+local function cannonSize(c) c.Size = V3(4.2, 1.3, 1.3) end
 -- 17  30.80-32.59  cannon clicks onto Pebble's shell
 mk(217, 30.80, 32.59, function(t, k, S)
-  local out = V3(sin(rad(PEB_A)), 0, cos(rad(PEB_A))); local tan = V3(cos(rad(PEB_A)), 0, -sin(rad(PEB_A))); local pos0 = polar(PEB_A, 40.2)
-  local cam = pos0 - out * 9 + V3(0, WY + 2.2, 0); cam = cam:Lerp(pos0 - out * 8 + V3(0, WY + 2.0, 0), S.ease(k))
-  local top, pos = pebbleOnWall(S, t, {cam = cam, faceTo = pos0 + tan * 10})
+  local pos0 = polar(PEB_A, 42.3); local out, tan = outV(PEB_A), tanV(PEB_A)
+  local cam = (pos0 + out * 12 + V3(0, 17.2, 0)):Lerp(pos0 + out * 10.5 + V3(0, 16.9, 0), S.ease(k))
+  local top, pos = pebbleOnWall(S, t, {faceTo = pos0 + out * 10})
   local c = S.act("Cannon")
-  if c then local u = sm(31.0, 31.45, t); local y = lerp(4.0, 0.7, u * u)
-    c.Size = V3(1.2, 1.2, 4.0); c.CFrame = CFrame.lookAt(top + V3(0, y, 0), top + V3(0, y, 0) + tan * 5) end
+  if c then local u = sm(31.0, 31.45, t); local y = lerp(4.0, 0.0, u * u); cannonSize(c); c.CFrame = cannonCF(top + V3(0, y, 0), tan) end
   if t > 31.45 and once(S, "click") then H.burst(S, "Spark", top + V3(0, 0.6, 0), 30) end
-  return look(cam, top + V3(0, -0.3, 0)), 44
+  return look(cam, V3(pos0.X, WT + 1.3, pos0.Z)), 44
 end)
 -- 18  32.74-34.50  KING HURLEY plates on wall and shell
 mk(218, 32.74, 34.50, function(t, k, S)
-  mobStep(S, t, "stand", 32)
-  local out = V3(sin(rad(PEB_A)), 0, cos(rad(PEB_A))); local tan = V3(cos(rad(PEB_A)), 0, -sin(rad(PEB_A))); local pos0 = polar(PEB_A, 40.2)
-  local cam = polar(-33, 26) + V3(0, WY + 3.0, 0); cam = cam:Lerp(polar(-33, 28) + V3(0, WY + 3.2, 0), S.ease(k))
-  local top, pos = pebbleOnWall(S, t, {cam = cam, faceTo = pos0 + tan * 10})
-  local c = S.act("Cannon"); if c then c.Size = V3(1.2, 1.2, 4.0); c.CFrame = CFrame.lookAt(top + V3(0, 0.7, 0), top + V3(0, 0.7, 0) + tan * 5) end
-  local kg = S.act("King"); if kg then face(kg, cam); M.idle(kg, t, 3) end
+  local pos0 = polar(PEB_A, 42.3); local out, tan = outV(PEB_A), tanV(PEB_A)
+  local kpos = polar(PEB_A - 6, 42.3); local mid = (pos0 + kpos) / 2
+  local cam = (mid + out * 15 + V3(0, 18.0, 0)):Lerp(mid + out * 13 + V3(0, 17.6, 0), S.ease(k))
+  local top, pos = pebbleOnWall(S, t, {faceTo = pos0 + out * 10})
+  local c = S.act("Cannon"); if c then cannonSize(c); c.CFrame = cannonCF(top, tan) end
+  local kg = S.act("King"); if kg then H.place(kg, V3(kpos.X, WT, kpos.Z), H.yaw(kpos, kpos + out * 10)); M.idle(kg, t, 3) end
   local kp = S.act("KingPlate"); local sp = S.act("ShellPlate")
-  if kp and kg then local u = sm(33.3, 33.6, t); if u > 0 then kp.CFrame = CF(kg:GetPivot().Position + V3(0, 6.6, 0), cam) * ANG(0, rad(180), 0); kp.Size = V3(9, 2.0, 0.25) * (0.5 + 0.5 * eout(u)) else hide(kp) end end
-  if sp then local u = sm(33.9, 34.2, t); if u > 0 then sp.CFrame = CF(top + V3(0, 2.6, 0), cam) * ANG(0, rad(180), 0); sp.Size = V3(4.6, 1.2, 0.25) * (0.5 + 0.5 * eout(u)) else hide(sp) end end
-  return look(cam, (top + kg:GetPivot().Position) / 2 + V3(0, 1.8, 0)), 56
+  if kp and kg then local u = sm(33.3, 33.6, t); if u > 0 then kp.CFrame = CF(V3(kpos.X, WT + 8.0, kpos.Z), cam) * ANG(0, rad(180), 0); kp.Size = V3(8, 1.8, 0.25) * (0.5 + 0.5 * eout(u)) else hide(kp) end end
+  if sp then local u = sm(33.9, 34.2, t); if u > 0 then sp.CFrame = CF(top + V3(0, 3.2, 0), cam) * ANG(0, rad(180), 0); sp.Size = V3(4.6, 1.2, 0.25) * (0.5 + 0.5 * eout(u)) else hide(sp) end end
+  return look(cam, mid + V3(0, WT + 2.8, 0)), 54
 end)
 -- 19  34.89-36.40  cannon fires, misses
 mk(219, 34.89, 36.40, function(t, k, S)
   mobStep(S, t, "stand", 34)
-  local out = V3(sin(rad(PEB_A)), 0, cos(rad(PEB_A))); local tan = V3(cos(rad(PEB_A)), 0, -sin(rad(PEB_A)))
-  local pos0 = polar(PEB_A, 40.2)
-  local cam = pos0 + out * 5 + tan * 11 + V3(0, 13, 0)
+  local out, tan = outV(PEB_A), tanV(PEB_A); local pos0 = polar(PEB_A, 42.3)
+  local cam = pos0 + tan * 13 + out * 3 + V3(0, 18, 0)
   local fire = 35.25; local recoil = (t > fire and t < fire + 0.25) and 1 or 0
-  local top = pebbleOnWall(S, t, {cam = pos0 + out * 80 + tan * 100, faceTo = pos0 + out * 100, shake = recoil})
-  local c = S.act("Cannon"); local muzzle = top + V3(0, 0.7, 0) + out * 2.2
-  if c then c.Size = V3(1.2, 1.2, 4.0); c.CFrame = CFrame.lookAt(top + V3(0, 0.7, 0) - out * recoil * 0.3, top + V3(0, 0.7, 0) + out * 5) end
+  local top = pebbleOnWall(S, t, {faceTo = pos0 + out * 100, shake = recoil})
+  local c = S.act("Cannon"); local muzzle = top + out * 2.4
+  if c then cannonSize(c); c.CFrame = cannonCF(top - out * recoil * 0.3, out) end
   local b = S.act("Ball")
   if b then local u = (t - fire) / 1.0; if u > 0 and u < 1.25 then b.CFrame = CF(muzzle + out * (u * 80) + V3(0, 3 * u - 6 * u * u, 0)) else hide(b) end end
-  if t > fire and once(S, "fire") then H.burst(S, "Spark", muzzle, 40); H.burst(S, "Dust", muzzle, 30); H.flash(S, "Flash", t, fire, muzzle, 6, 0.2) end
+  if t > fire and once(S, "fire") then H.burst(S, "Spark", muzzle, 40); H.burst(S, "Dust", muzzle, 30) end
   if t >= fire then H.flash(S, "Flash", t, fire, muzzle, 6, 0.2) end
-  popTag(S, "Miss", muzzle + out * 45 + V3(0, 8, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
-  return look(cam, muzzle + out * 14 + V3(0, -3, 0)), 56
+  popTag(S, "Miss", muzzle + out * 28 + V3(0, 7, 0), cam, t, 35.95, V3(6, 2.2, 0.05), 1.2)
+  return look(cam, muzzle + out * 12 + V3(0, -1, 0)), 56
 end)
 -- 20  36.40-38.30  ball ricochets off three skulls
 mk(220, 36.40, 38.30, function(t, k, S)
@@ -248,7 +249,7 @@ mk(221, 38.74, 40.19, function(t, k, S)
   local grow = sm(38.8, 39.7, t); local rock = 0
   for _, p in ipairs(kids) do
     if p.Name:sub(1, 2) == "Cr" then local a, len = p:GetAttribute("A"), p:GetAttribute("Len"); local d = V3(sin(a), 0, cos(a)); local L2 = len * grow
-      p.Size = V3(0.5 + grow * 0.5, 0.15, math.max(L2, 0.1)); p.CFrame = CFrame.lookAt(GV + V3(0, 0.15, 0) + d * (L2 / 2), GV + V3(0, 0.15, 0) + d * L2)
+      p.Size = V3(0.2 + grow * 0.25, 0.15, math.max(L2, 0.1)); p.CFrame = CFrame.lookAt(GV + V3(0, 0.15, 0) + d * (L2 / 2), GV + V3(0, 0.15, 0) + d * L2)
     elseif p.Name:sub(1, 4) == "Rock" then local u = clamp((t - 38.9 - p:GetAttribute("T0") * 0.7) / 0.7, 0, 1)
       if u > 0 and u < 1 then p.CFrame = CF(GV + V3(p:GetAttribute("X"), 26 * (1 - u * u) + 0.5, p:GetAttribute("Z"))) * ANG(u * 5, u * 3, 0) elseif u >= 1 then p.CFrame = CF(GV + V3(p:GetAttribute("X"), 0.5, p:GetAttribute("Z"))) else hide(p) end end
   end
@@ -260,7 +261,7 @@ end)
 -- 22  40.82-42.50  bell swings, giant rises (skull)
 mk(222, 40.82, 42.50, function(t, k, S)
   local cr = S.stage:FindFirstChild("Cracks"); local kids = cache(S, "cr2", function() return cr and cr:GetChildren() or {} end)
-  for _, p in ipairs(kids) do if p.Name:sub(1, 2) == "Cr" then local a, len = p:GetAttribute("A"), p:GetAttribute("Len"); local d = V3(sin(a), 0, cos(a)); p.Size = V3(1.0, 0.15, len); p.CFrame = CFrame.lookAt(GV + V3(0, 0.15, 0) + d * (len / 2), GV + d * len)
+  for _, p in ipairs(kids) do if p.Name:sub(1, 2) == "Cr" then local a, len = p:GetAttribute("A"), p:GetAttribute("Len"); local d = V3(sin(a), 0, cos(a)); p.Size = V3(0.45, 0.15, len); p.CFrame = CFrame.lookAt(GV + V3(0, 0.15, 0) + d * (len / 2), GV + d * len)
     elseif p.Name:sub(1, 4) == "Rock" then p.CFrame = CF(GV + V3(p:GetAttribute("X"), 0.5, p:GetAttribute("Z"))) end end
   H.bell(0.55 * sin(t * 9) * math.exp(-(t - 40.82) * 0.5))
   giantY(-58 + 14 * sm(41.0, 42.5, t), 100)

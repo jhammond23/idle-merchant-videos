@@ -161,7 +161,9 @@ local function crude(parent, x, z, i, scale)
   pt("H", V3(1.15, 1.15, 1.15), V3(0, 3.95, 0), BONE, Enum.PartType.Ball)
   pt("LL", V3(0.38, 1.9, 0.38), V3(-0.35, 0.95, 0), BONE); pt("RL", V3(0.38, 1.9, 0.38), V3(0.35, 0.95, 0), BONE)
   pt("LA", V3(0.34, 1.6, 0.34), V3(-0.85, 2.6, -0.25), BONE); pt("RA", V3(0.34, 1.6, 0.34), V3(0.85, 2.6, -0.25), BONE)
-  pt("EL", V3(0.22, 0.22, 0.12), V3(-0.25, 4.0, -0.52), C(110, 255, 235), Enum.PartType.Ball, M.Neon); pt("ER", V3(0.22, 0.22, 0.12), V3(0.25, 4.0, -0.52), C(110, 255, 235), Enum.PartType.Ball, M.Neon)
+  pt("SL", V3(0.36, 0.4, 0.2), V3(-0.27, 4.0, -0.5), C(15, 15, 20), Enum.PartType.Ball); pt("SR", V3(0.36, 0.4, 0.2), V3(0.27, 4.0, -0.5), C(15, 15, 20), Enum.PartType.Ball)
+  pt("EL", V3(0.15, 0.15, 0.1), V3(-0.27, 4.0, -0.58), C(110, 255, 235), Enum.PartType.Ball, M.Neon); pt("ER", V3(0.15, 0.15, 0.1), V3(0.27, 4.0, -0.58), C(110, 255, 235), Enum.PartType.Ball, M.Neon)
+  pt("MO", V3(0.55, 0.1, 0.1), V3(0, 3.55, -0.56), C(15, 15, 20))
   m.PrimaryPart = torso
   m:SetAttribute("X", x); m:SetAttribute("Z", z); m:SetAttribute("Ph", (i * 0.37) % 6.28)
   m:PivotTo(CF(x, GY + 2.6 * scale, z)); m.Parent = parent; return m
@@ -213,24 +215,24 @@ S[213] = function() base(); crowd(64, CX + 2, CZ + 14, 20, 18, 11) end
 S[214] = function() base(); mob(500, 50, 105, 5) end
 S[215] = function() base(); villager(1, CX - 6, 18, 0); castAt("Skeleton", "Sk1", CX - 18, 52, 0) end
 S[216] = function()
-  base(); for i = 1, 6 do local x, z = polar(22 + i * 4.2, 40.0); local v = villager(i, x, z, 0, WY); bowFor("Bow" .. i); local a = dark("Arrow" .. i, V3(0.08, 0.08, 2.4), CF(0, -300, 0), C(235, 220, 170)); end
+  base(); for i = 1, 6 do local x, z = polar(24 + i * 4.4, 42.3); local v = villager(i, x, z, 0, 15); bowFor("Bow" .. i); local a = dark("Arrow" .. i, V3(0.08, 0.08, 2.4), CF(0, -300, 0), C(235, 220, 170)); end
 end
-S[217] = function() base(); local x, z = polar(8, 40.2); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(0.9, 0.9, 3.0), CF(0, -300, 0), C(40, 42, 48), M.Metal) end
+S[217] = function() base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(4.2, 1.3, 1.3), CF(0, -300, 0), C(40, 42, 48), M.Metal); c.Shape = Enum.PartType.Cylinder end
 S[218] = function()
-  base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(0.9, 0.9, 3.0), CF(0, -300, 0), C(40, 42, 48), M.Metal)
-  castAt("King", "King", select(1, polar(-40, 40.2)), select(2, polar(-40, 40.2)), 0, WY); plate("KingPlate", "KING HURLEY", 9, 2.0); plate("ShellPlate", "KING HURLEY", 4.6, 1.2)
+  base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(4.2, 1.3, 1.3), CF(0, -300, 0), C(40, 42, 48), M.Metal); c.Shape = Enum.PartType.Cylinder
+  castAt("King", "King", select(1, polar(-32, 42.3)), select(2, polar(-32, 42.3)), 0, 15); plate("KingPlate", "KING HURLEY", 9, 2.0); plate("ShellPlate", "KING HURLEY", 4.6, 1.2)
   mob(260, 62, 110, 4)
 end
 S[219] = function()
-  base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(0.9, 0.9, 3.0), CF(0, -300, 0), C(40, 42, 48), M.Metal)
+  base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(4.2, 1.3, 1.3), CF(0, -300, 0), C(40, 42, 48), M.Metal); c.Shape = Enum.PartType.Cylinder
   local b = dark("Ball", V3(0.9, 0.9, 0.9), CF(0, -300, 0), C(30, 30, 34), M.Metal); b.Shape = Enum.PartType.Ball; mob(260, 62, 130, 4); tag("Miss", "MISS!", 5, 1.8, C(255, 120, 90))
 end
 S[220] = function() base(); local b = dark("Ball", V3(0.9, 0.9, 0.9), CF(0, -300, 0), C(30, 30, 34), M.Metal); b.Shape = Enum.PartType.Ball; mob(200, 62, 110, 4) end
 local function cracks()
   local f = Instance.new("Model"); f.Name = "Cracks"; local rng = Random.new(21)
   for i = 1, 14 do
-    local a = rng:NextNumber(0, 6.283); local len = rng:NextNumber(10, 26)
-    local p = dark("Cr" .. i, V3(0.5, 0.15, len), CF(0, -300, 0), C(255, 150, 60), M.Neon); p:SetAttribute("A", a); p:SetAttribute("Len", len); p.Parent = f
+    local a = rng:NextNumber(0, 6.283); local len = rng:NextNumber(7, 17)
+    local p = dark("Cr" .. i, V3(0.5, 0.15, len), CF(0, -300, 0), C(255, 90, 25), M.Neon); p:SetAttribute("A", a); p:SetAttribute("Len", len); p.Parent = f
   end
   for i = 1, 24 do local r = dark("Rock" .. i, V3(rng:NextNumber(0.8, 2.4), rng:NextNumber(0.8, 2.0), rng:NextNumber(0.8, 2.4)), CF(0, -300, 0), C(90, 86, 82), M.Slate); r:SetAttribute("X", rng:NextNumber(-14, 14)); r:SetAttribute("Z", rng:NextNumber(-12, 12)); r:SetAttribute("T0", rng:NextNumber(0, 1)); r.Parent = f end
   f.Parent = stage()
@@ -238,8 +240,8 @@ end
 S[221] = function() base(); cracks() end
 S[222] = function() base(); cracks() end
 S[223] = function() base(); cracks() end
-S[224] = function() base(); castAt("CaptainMax", "Max", select(1, polar(20, 40.2)), select(2, polar(20, 40.2)), 0, WY) end
-S[225] = function() base(); castAt("CaptainMax", "Max", select(1, polar(20, 40.2)), select(2, polar(20, 40.2)), 0, WY) end
+S[224] = function() base(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15) end
+S[225] = function() base(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15) end
 local function ghost()
   local f = Instance.new("Model"); f.Name = "Ghost"
   for k = 0, 71 do
@@ -250,7 +252,7 @@ local function ghost()
   end
   f.Parent = stage()
 end
-S[226] = function() base(); castAt("CaptainMax", "Max", select(1, polar(20, 40.2)), select(2, polar(20, 40.2)), 0, WY); ghost() end
+S[226] = function() base(); castAt("CaptainMax", "Max", select(1, polar(24, 42.3)), select(2, polar(24, 42.3)), 0, 15); ghost() end
 S[227] = function() base(); pile(353); castAt("CaptainMax", "Max", CX + 6, 21, 0); loafPart("MaxLoaf")
   local bk = WORLD.Dressing.Bakery:GetPivot()
   for i, o in ipairs({-3.5, 0, 3.5}) do local p = dark("Win" .. i, V3(2.0, 2.2, 0.2), CF(bk.Position + bk.RightVector * o + bk.LookVector * 5.2 + V3(0, 1.2, 0), bk.Position + bk.LookVector * 9 + V3(0, 1.2, 0)), C(255, 200, 100), M.Neon) end end
