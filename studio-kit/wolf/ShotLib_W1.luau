@@ -245,9 +245,9 @@ update = function(t, k, S)
     S.face(pr, "smug")
   end
   local dp = d and d:GetPivot().Position or H.DIRE
-  H.tag(S, "DTag", dp + V3(2.2, 12.6, 0), sm(13.0, 13.2, t), 1 - sm(13.2, 13.5, t))
+  H.tag(S, "DTag", dp + V3(-0.3, 12.4, 0), sm(13.0, 13.2, t), 1 - sm(13.2, 13.5, t))
   local e = S.ease(k)
-  return look(V3(26017.4, 47.0, 30.5):Lerp(V3(26017.8, 47.3, 28.8), e), V3(26019.6, 53.2, 15.5)), 62, 0.002
+  return look(V3(26017.4, 47.0, 30.5):Lerp(V3(26017.8, 47.3, 28.8), e), V3(26019.4, 52.6, 15.5)), 70, 0.002
 end, focus = function() return 8 end, focusR = 5, far = 0.3}
 
 -- ===================== 8  14.70-16.35  "I howled," close from below, the want =====================
