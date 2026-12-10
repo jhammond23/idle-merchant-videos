@@ -158,6 +158,9 @@ function C.pebble(S, footPos, faceTo)
   for _, ch in ipairs(S.stage:GetChildren()) do if ch.Name == "PebbleCannon" then ch:Destroy() end end
   rig = R.new(S.stage, CF(footPos, footPos + (V3(faceTo.X, footPos.Y, faceTo.Z) - footPos)))
   rig.Model:ScaleTo(C.PEBS); rig.Model:PivotTo(CF(footPos, V3(faceTo.X, footPos.Y, faceTo.Z)))
+  for _, d in ipairs(rig.Model:GetDescendants()) do   -- the sunset over-exposes the cream parts: pull them down a little
+    if d:IsA("BasePart") and d.Color.R + d.Color.G + d.Color.B > 2.2 then d.Color = d.Color:Lerp(Color3.new(0, 0, 0), 0.3) end
+  end
   S._peb = rig; return rig
 end
 function C.pebbleFace(rig, P, target)   -- turn Pebble on the spot so he faces target (level)

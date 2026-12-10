@@ -80,19 +80,19 @@ mk(302, 2.60, 4.50, DAWN, function(lt, dur, k, S)
   local gulp = sm(0.9, 1.05, lt) * (1 - sm(1.05, 1.3, lt))
   rig.Model:ScaleTo(K.PEBS * (1 + 0.07 * gulp))
   local f = V3(eye.X - P.X, 0, eye.Z - P.Z).Unit      -- Pebble's nose is about 4.7 studs in front of P along f
-  local cam = (P - TAN * 9.5 + f * 4.2 + V3(0, 3.3, 0)):Lerp(P - TAN * 8.0 + f * 4.4 + V3(0, 3.4, 0), S.ease(k))
-  return look(cam, P + V3(0, 2.9, 0) + f * 3.6), lerp(36, 30, S.ease(k)), 0.003
+  local cam = (P - TAN * 14 + f * 4.0 + V3(0, 5.5, 0)):Lerp(P - TAN * 12 + f * 4.2 + V3(0, 5.6, 0), S.ease(k))
+  return look(cam, P + V3(0, 5.0, 0) + f * 3.2), lerp(34, 28, S.ease(k)), 0.003
 end)
 -- 3  EVERY FOLLOW: a survivor runs in the gate, the giant's legs behind
 mk(303, 4.50, 5.80, DAWN, function(lt, dur, k, S)
   giantStand(S, K.STAND, R)
   H.gate(1)
-  local out, inside = V3(CX, GY, 64), V3(CX, GY, 36)
+  local out, inside = V3(CX + 3, GY, 72), V3(CX + 3, GY, 42)
   local v = S.act("V1"); if v then M.walk(v, lt, 0.05, dur - 0.1, out, inside, {y = GY + (v:GetAttribute("Hip") or 3)}) end
   local vp = v and v:GetPivot().Position or inside
-  local cam = V3(CX - 5, 2.6, 38):Lerp(V3(CX - 3, 2.8, 40), S.ease(k))
+  local cam = V3(CX - 9, 2.6, 30):Lerp(V3(CX - 7, 2.8, 32), S.ease(k))
   popTag(S, "Plus1", vp + V3(0, 3.4, 0), cam, lt, dur * 0.7, V3(4.4, 2.8, 0.05))
-  return look(cam, V3(CX + 9, 6.0, 56)), 58
+  return look(cam, V3(CX + 6, 9.0, 58)), 58
 end)
 -- 4  EVERY SHARE: a stone slams into the wall top, the giant's leg behind
 mk(304, 5.80, 7.10, DAWN, function(lt, dur, k, S)
