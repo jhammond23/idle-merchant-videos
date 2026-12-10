@@ -123,4 +123,136 @@ for i, f in ipairs({open1, open2, open3, open4, open5}) do
   S[100 + i] = function() f(false) end   -- look A (gold dusk)
   S[110 + i] = function() f(true) end    -- look B (night)
 end
+
+-- ===== Day 2 shots 6-32: keys 200 + plan shot number =====
+local function polar(a, r) return CX + math.sin(rad(a)) * r, CZ + math.cos(rad(a)) * r end
+local BONE = C(226, 220, 196)
+local function dark(name, size, cf, col, mat) local p = G.part(name, size, cf, col, mat or M.SmoothPlastic); p.CanCollide = false; p.CastShadow = false; return p end
+function G.giantBury()   -- the giant waits under the graveyard, facing the castle
+  local g = workspace:FindFirstChild("BoneGiant"); if not g then return end
+  g:PivotTo(CF(CX, GY - 90, 100) * ANG(0, math.pi, 0)); pcall(function() workspace.Terrain.Decoration = false end)
+end
+local function base(o)   -- night scene: wall, torches, warm fill
+  o = o or {}
+  G.giantBury(); G.wall(); G.torches(stage().StoneWall, 8)
+  if o.fire ~= false then
+    local f = dark("Fire", V3(0.5, 0.5, 0.5), CF(CX + 2, 5, CZ + 14), C(0, 0, 0)); f.Transparency = 1
+    local l = Instance.new("PointLight"); l.Color = C(255, 160, 80); l.Brightness = 2.2; l.Range = 45; l.Parent = f
+  end
+  fxCore()
+end
+local function loafPart(name, cf)
+  local p = dark(name, V3(1.9, 1.0, 1.0), cf or CF(0, -300, 0), C(205, 140, 68), M.SmoothPlastic)
+  local m = Instance.new("SpecialMesh"); m.MeshType = Enum.MeshType.Sphere; m.Parent = p; return p
+end
+local function bowFor(name)   -- a small wooden bow (3 segments), positioned each frame by the lib
+  local m = Instance.new("Model"); m.Name = name
+  local a = dark("A", V3(0.18, 1.5, 0.18), CF(0, -300, 0), C(120, 76, 40), M.Wood); local b = dark("B", V3(0.18, 1.5, 0.18), CF(0, -300, 0), C(120, 76, 40), M.Wood)
+  local s = dark("S", V3(0.05, 2.6, 0.05), CF(0, -300, 0), C(235, 230, 210)); a.Parent = m; b.Parent = m; s.Parent = m; m.PrimaryPart = a; m.Parent = stage(); return m
+end
+-- crude skeleton (9 parts) facing -Z, feet at y=0; for the mob
+local function crude(parent, x, z, i, scale)
+  local m = Instance.new("Model"); m.Name = "Mb" .. i; scale = scale or 1
+  local function pt(n, sz, off, col, shape, mat)
+    local p = Instance.new("Part"); p.Name = n; p.Size = sz * scale; p.Color = col; p.Material = mat or M.SmoothPlastic; p.Anchored = true; p.CanCollide = false; p.CanTouch = false; p.CanQuery = false; p.CastShadow = false
+    if shape then p.Shape = shape end; p.CFrame = CF(off * scale); p.Parent = m; return p
+  end
+  local torso = pt("T", V3(1.1, 1.5, 0.6), V3(0, 2.6, 0), BONE)
+  pt("H", V3(1.15, 1.15, 1.15), V3(0, 3.95, 0), BONE, Enum.PartType.Ball)
+  pt("LL", V3(0.38, 1.9, 0.38), V3(-0.35, 0.95, 0), BONE); pt("RL", V3(0.38, 1.9, 0.38), V3(0.35, 0.95, 0), BONE)
+  pt("LA", V3(0.34, 1.6, 0.34), V3(-0.85, 2.6, -0.25), BONE); pt("RA", V3(0.34, 1.6, 0.34), V3(0.85, 2.6, -0.25), BONE)
+  pt("EL", V3(0.22, 0.22, 0.12), V3(-0.25, 4.0, -0.52), C(110, 255, 235), Enum.PartType.Ball, M.Neon); pt("ER", V3(0.22, 0.22, 0.12), V3(0.25, 4.0, -0.52), C(110, 255, 235), Enum.PartType.Ball, M.Neon)
+  m.PrimaryPart = torso
+  m:SetAttribute("X", x); m:SetAttribute("Z", z); m:SetAttribute("Ph", (i * 0.37) % 6.28)
+  m:PivotTo(CF(x, GY + 2.6 * scale, z)); m.Parent = parent; return m
+end
+local function mob(n, zmin, zmax, seed)
+  local rng = Random.new(seed or 3); local f = Instance.new("Model"); f.Name = "Mob"
+  for i = 1, n do
+    local z = rng:NextNumber(zmin, zmax); local x = CX + rng:NextNumber(-42, 42)
+    local mm = crude(f, x, z, i, rng:NextNumber(0.95, 1.2)); mm:SetAttribute("Z0", z)
+  end
+  f.Parent = stage(); return f
+end
+local function plate(name, text, w, h, col, bg)
+  local p = dark(name, V3(w, h, 0.25), CF(0, -300, 0), bg or C(30, 24, 18), M.SmoothPlastic)
+  local sg = Instance.new("SurfaceGui"); sg.Face = Enum.NormalId.Front; sg.CanvasSize = Vector2.new(100 * w / h, 100); sg.LightInfluence = 0
+  local tl = Instance.new("TextLabel"); tl.Size = UDim2.fromScale(1, 1); tl.BackgroundTransparency = 1; tl.Text = text; tl.TextScaled = true; tl.Font = Enum.Font.FredokaOne; tl.TextColor3 = col or C(255, 225, 120)
+  local st = Instance.new("UIStroke"); st.Thickness = 3; st.Color = C(20, 10, 0); st.Parent = tl; tl.Parent = sg; sg.Parent = p; return p
+end
+S[206] = function() base(); villager(1, CX + 9.5, 11.5, 0); loafPart("FlyLoaf"); tag("Plus1", "+1 BREAD", 6.0, 2.0) end
+S[207] = function() base() end
+S[208] = function() base() end
+local function pile(n)
+  local f = Instance.new("Model"); f.Name = "Pile"; local rng = Random.new(353)
+  for i = 1, n do
+    local r = 9.5 * math.sqrt(rng:NextNumber()); local a = rng:NextNumber(0, 6.283)
+    local h = 4.6 * (1 - (r / 9.5) ^ 2) ^ 0.8 + rng:NextNumber(0, 0.6)
+    local p = loafPart("L" .. i, CF(CX + 12.5 + math.cos(a) * r, GY + 0.5 + h, 13.5 + math.sin(a) * r) * ANG(rng:NextNumber(-0.4, 0.4), rng:NextNumber(0, 6.283), rng:NextNumber(-0.4, 0.4)))
+    p.Color = C(rng:NextInteger(185, 225), rng:NextInteger(120, 150), rng:NextInteger(55, 85)); p.Parent = f
+  end
+  f.Parent = stage(); return f
+end
+S[209] = function() base(); pile(353) end
+S[210] = function() base(); pile(353); for i = 1, 6 do villager(i, CX - 8 + i * 1.2, 32 - i * 1.4, 0); loafPart("CL" .. i) end end
+S[211] = function()
+  base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); loafPart("Munch"); for i = 1, 4 do local p = loafPart("Crust" .. i); p.Size = V3(0.7, 0.35, 0.45) end
+end
+S[212] = function() base(); for i = 1, 36 do villager(i, CX + math.random(-8, 8), 60 + i * 2.2, 180); end end
+S[213] = function() base(); crowd(64, CX + 2, CZ + 14, 20, 18, 11) end
+S[214] = function() base(); mob(500, 50, 125, 5) end
+S[215] = function() base(); villager(1, CX - 6, 18, 0); castAt("Skeleton", "Sk1", CX - 18, 52, 0) end
+S[216] = function()
+  base(); for i = 1, 6 do local x, z = polar(22 + i * 4.2, 40.0); local v = villager(i, x, z, 0, WY); bowFor("Bow" .. i); local a = dark("Arrow" .. i, V3(0.08, 0.08, 2.4), CF(0, -300, 0), C(235, 220, 170)); end
+  mob(300, 60, 110, 8)
+end
+S[217] = function() base(); local x, z = polar(8, 40.2); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(0.9, 0.9, 3.0), CF(0, -300, 0), C(40, 42, 48), M.Metal) end
+S[218] = function()
+  base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(0.9, 0.9, 3.0), CF(0, -300, 0), C(40, 42, 48), M.Metal)
+  castAt("King", "King", select(1, polar(-40, 40.2)), select(2, polar(-40, 40.2)), 0, WY); plate("KingPlate", "KING HURLEY", 9, 2.0); plate("ShellPlate", "KING HURLEY", 4.6, 1.2)
+  mob(260, 62, 110, 4)
+end
+S[219] = function()
+  base(); G.creature("Pebble", CF(CX, -60, CZ), "Pebble"); local c = dark("Cannon", V3(0.9, 0.9, 3.0), CF(0, -300, 0), C(40, 42, 48), M.Metal)
+  local b = dark("Ball", V3(0.9, 0.9, 0.9), CF(0, -300, 0), C(30, 30, 34), M.Metal); b.Shape = Enum.PartType.Ball; mob(260, 62, 130, 4); tag("Miss", "MISS!", 5, 1.8, C(255, 120, 90))
+end
+S[220] = function() base(); local b = dark("Ball", V3(0.9, 0.9, 0.9), CF(0, -300, 0), C(30, 30, 34), M.Metal); b.Shape = Enum.PartType.Ball; mob(200, 62, 110, 4) end
+local function cracks()
+  local f = Instance.new("Model"); f.Name = "Cracks"; local rng = Random.new(21)
+  for i = 1, 14 do
+    local a = rng:NextNumber(0, 6.283); local len = rng:NextNumber(10, 26)
+    local p = dark("Cr" .. i, V3(0.5, 0.15, len), CF(0, -300, 0), C(255, 150, 60), M.Neon); p:SetAttribute("A", a); p:SetAttribute("Len", len); p.Parent = f
+  end
+  for i = 1, 24 do local r = dark("Rock" .. i, V3(rng:NextNumber(0.8, 2.4), rng:NextNumber(0.8, 2.0), rng:NextNumber(0.8, 2.4)), CF(0, -300, 0), C(90, 86, 82), M.Slate); r:SetAttribute("X", rng:NextNumber(-14, 14)); r:SetAttribute("Z", rng:NextNumber(-12, 12)); r:SetAttribute("T0", rng:NextNumber(0, 1)); r.Parent = f end
+  f.Parent = stage()
+end
+S[221] = function() base(); cracks() end
+S[222] = function() base(); cracks() end
+S[223] = function() base(); cracks() end
+S[224] = function() base(); castAt("CaptainMax", "Max", select(1, polar(20, 40.2)), select(2, polar(20, 40.2)), 0, WY) end
+S[225] = function() base(); castAt("CaptainMax", "Max", select(1, polar(20, 40.2)), select(2, polar(20, 40.2)), 0, WY) end
+local function ghost()
+  local f = Instance.new("Model"); f.Name = "Ghost"
+  for k = 0, 71 do
+    local a0, a1 = rad(18 + k * 4.5), rad(18 + (k + 1) * 4.5)
+    local p0 = V3(CX + math.sin(a0) * 42.3, 31.7, CZ + math.cos(a0) * 42.3); local p1 = V3(CX + math.sin(a1) * 42.3, 31.7, CZ + math.cos(a1) * 42.3)
+    local b = dark("R" .. k, V3(0.3, 0.3, (p1 - p0).Magnitude + 0.1), CF((p0 + p1) / 2, p1), C(110, 255, 235), M.Neon); b.Transparency = 0.2; b.Parent = f
+    if k % 3 == 0 then local v = dark("P" .. k, V3(0.25, 16.7, 0.25), CF(p0 - V3(0, 8.35, 0)), C(110, 255, 235), M.Neon); v.Transparency = 0.45; v.Parent = f end
+  end
+  f.Parent = stage()
+end
+S[226] = function() base(); castAt("CaptainMax", "Max", select(1, polar(20, 40.2)), select(2, polar(20, 40.2)), 0, WY); ghost() end
+S[227] = function() base(); pile(353); castAt("CaptainMax", "Max", CX + 6, 21, 0); loafPart("MaxLoaf")
+  local bk = WORLD.Dressing.Bakery:GetPivot()
+  for i, o in ipairs({-3.5, 0, 3.5}) do local p = dark("Win" .. i, V3(2.0, 2.2, 0.2), CF(bk.Position + bk.RightVector * o + bk.LookVector * 5.2 + V3(0, 1.2, 0), bk.Position + bk.LookVector * 9 + V3(0, 1.2, 0)), C(255, 200, 100), M.Neon) end end
+S[228] = function() base(); villager(1, CX + 1, 56, 180); local f = dark("Lantern", V3(0.6, 0.8, 0.6), CF(0, -300, 0), C(255, 180, 90), M.Neon); local l = Instance.new("PointLight"); l.Color = C(255, 170, 90); l.Range = 14; l.Brightness = 3; l.Parent = f end
+S[229] = function() base(); G.giantAt(88, CX, math.pi); for i = 1, 22 do villager(i, CX + math.random(-8, 8), 56 + i * 1.8, 180) end end
+S[230] = function() base(); castAt("CaptainMax", "Max", CX + 19, 32.5, 0, WY) end
+local function doorGlow()
+  local g = dark("DoorGlow", V3(3.4, 6.4, 0.2), CF(CX - 22.9, 3.5, -16.55), C(255, 190, 110), M.Neon); g.Transparency = 0.1
+  local f = dark("DoorLight", V3(0.5, 0.5, 0.5), CF(CX - 22.9, 4.5, -13.5), C(0, 0, 0)); f.Transparency = 1
+  local l = Instance.new("PointLight"); l.Color = C(255, 175, 100); l.Brightness = 4; l.Range = 30; l.Parent = f
+end
+S[231] = function() base(); doorGlow() end
+S[232] = function() base(); doorGlow() end
 return G
