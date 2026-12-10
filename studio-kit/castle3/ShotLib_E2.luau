@@ -38,8 +38,10 @@ end
 -- ===== the kneel: u 0 (standing) .. 1 (knees down, chin on the wall). The solver puts the chin on the real wall top =====
 local function kneelSol(S) return cache(S, "ks", function()
   local g = K.giant(); K.pose(g, K.KNEEL); K.place(g, A, R, -DROP); K.alignKnee(g, A); return K.kneelSolve(g) end) end
+local function reveal(g) if not g then return end local m = g:FindFirstChild("Mesh_0"); if m and m.Transparency > 0 then m.Transparency = 0 end
+  for _, n in ipairs({"EyeL", "EyeR"}) do local e = g:FindFirstChild(n); if e and e.Transparency >= 1 then e.Transparency = 0; local l = e:FindFirstChildOfClass("PointLight"); if l then l.Enabled = true end end end end
 local function giantKneel(S, u, dyExtra)
-  local g = K.giant(); local ks = kneelSol(S)
+  local g = K.giant(); reveal(g); local ks = kneelSol(S)
   K.pose(g, K.mix(K.STAND, K.KNEEL, u)); K.kneelPlace(S, g, ks, u, dyExtra)
   return g, ks
 end

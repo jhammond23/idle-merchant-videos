@@ -39,8 +39,10 @@ local function glowStones(S, pos, rr, t, t0, dur)   -- stones flash gold in a ri
     p.Material = on and Enum.Material.Neon or Enum.Material.Slate; p.Color = on and Color3.fromRGB(175, 125, 40) or p:GetAttribute("Base")
   end
 end
+local function reveal(g) if not g then return end local m = g:FindFirstChild("Mesh_0"); if m and m.Transparency > 0 then m.Transparency = 0 end
+  for _, n in ipairs({"EyeL", "EyeR"}) do local e = g:FindFirstChild(n); if e and e.Transparency >= 1 then e.Transparency = 0; local l = e:FindFirstChildOfClass("PointLight"); if l then l.Enabled = true end end end end
 local function giantStand(S, spec, r, dy, dt)
-  local g = K.giant(); K.pose(g, spec or K.STAND); K.place(g, A, r or R, dy or 0); K.alignKnee(g, A)
+  local g = K.giant(); reveal(g); K.pose(g, spec or K.STAND); K.place(g, A, r or R, dy or 0); K.alignKnee(g, A)
   if dt then g:PivotTo(g:GetPivot() + K.tan(A) * dt); K.syncEyes(g) end
   return g
 end
