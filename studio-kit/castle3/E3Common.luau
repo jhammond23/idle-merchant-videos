@@ -166,6 +166,13 @@ end
 function C.pebbleFace(rig, P, target)   -- turn Pebble on the spot so he faces target (level)
   rig.Model:PivotTo(CFrame.lookAt(P, V3(target.X, P.Y, target.Z)))
 end
+function C.clean(S)   -- client-made props survive a re-stage: wipe the ones the shot libs create (the mound stays; it is reused)
+  if not (S and S.stage) then return end
+  for _, ch in ipairs(S.stage:GetChildren()) do
+    local n = ch.Name
+    if n == "BoneChunks" or n == "SkullProxy" or n == "WingShadow" or n == "PebbleCannon" or n == "BoneDragon" or n:find("Ossuary") or n == "EggRuin" then ch:Destroy() end
+  end
+end
 function C.pebblePost() local p = C.polar(C.PEB_A, 42.3); return V3(p.X, C.topY(), p.Z) end
 -- ===== BoneDragon: uses workspace.BoneDragon if Jake supplied a Meshy model, else a parts stand-in built by G.boneDragon (CastleStage3) =====
 function C.dragon() return workspace:FindFirstChild("BoneDragon") or (workspace:FindFirstChild("Stage") and workspace.Stage:FindFirstChild("BoneDragon")) end

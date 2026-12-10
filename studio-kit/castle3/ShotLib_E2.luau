@@ -21,7 +21,7 @@ local PAD = 0.5   -- extra head and tail around every shot so it can be retimed 
 local function mk(n, t0, t1, light, fn)
   local h = (t0 > 0.01) and PAD or 0
   L[n] = {t0 = t0 - h, t1 = t1 + PAD, light = light, settle = 1.0,
-    init = function(S) pcall(function() workspace.Terrain.Decoration = false end) end,
+    init = function(S) pcall(function() workspace.Terrain.Decoration = false end); pcall(K.clean, S) end,
     update = function(t, k, S) if workspace.Terrain.Decoration then workspace.Terrain.Decoration = false end return fn(t - t0, t1 - t0, clamp((t - t0) / (t1 - t0), 0, 1), S) end}
 end
 local P0 = K.pebblePost
@@ -143,7 +143,7 @@ mk(323, 51.00, 55.50, DAWN, function(lt, dur, k, S)
   if u > 0.25 and once(S, "pile") then H.burst(S, "Dust", K.polar(A, 54) + V3(0, 4, 0), 60) end
   if u > 0.9 and once(S, "pile2") then H.burst(S, "Dust", K.polar(A + 8, 56) + V3(0, 3, 0), 60) end
   -- camera: wall top beside Pebble, looking at the skull, then up and away with it
-  local cam = P - TAN * 9 - OUT * 0.5 + V3(0, 3.4, 0)
+  local cam = P - OUT * 15 + TAN * 3 + V3(0, 7.0, 0)
   local skullPos = st.skull:GetPivot().Position
   local aim = (u <= 0) and st.eye or skullPos:Lerp(st.eye + V3(0, -10, 0) + OUT * 6, sm(1.6, 3.2, u))
   local fov = lerp(60, 66, sm(0.0, 2.5, u))

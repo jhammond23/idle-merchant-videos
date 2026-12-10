@@ -18,7 +18,7 @@ local PAD = 0.5   -- extra head and tail around every shot so it can be retimed 
 local function mk(n, t0, t1, light, fn)
   local h = (t0 > 0.01) and PAD or 0
   L[n] = {t0 = t0 - h, t1 = t1 + PAD, light = light, settle = 1.0,
-    init = function(S) pcall(function() workspace.Terrain.Decoration = false end) end,
+    init = function(S) pcall(function() workspace.Terrain.Decoration = false end); pcall(K.clean, S) end,
     update = function(t, k, S) if workspace.Terrain.Decoration then workspace.Terrain.Decoration = false end return fn(t - t0, t1 - t0, clamp((t - t0) / (t1 - t0), 0, 1), S) end}
 end
 local function stonesNear(S, pos, rad2) return cache(S, "sn" .. floor(pos.X) .. floor(pos.Z), function() local a = {}; local w = S.stage:FindFirstChild("StoneWall")
