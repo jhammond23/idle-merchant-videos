@@ -58,12 +58,11 @@ local function mix(a, b, u)   -- blend two pose specs
 end
 C.mix = mix
 C.STAND  = {Head = {-4, 0, 0}, Neck = {-2, 0, 0}, Spine1 = {-2, 0, 0}, RightArm = {10, 0, 6}, LeftArm = {10, 0, -6}}
-C.SLAM   = {Head = {-20, 0, 0}, Neck = {-16, 0, 0}, Spine1 = {-12, 0, 0}, Spine2 = {-10, 0, 0}, RightArm = {70, 0, 10}, RightForeArm = {-20, 0, 0}, LeftArm = {16, 0, -8}}
+C.SLAM   = {Spine1 = {-5, 0, 0}, Spine2 = {-5, 0, 0}, Neck = {-8, 0, 0}, Head = {-8, 0, 0}, RightArm = {-20, -20, 60}, LeftArm = {16, 0, -8}}   -- right hand lands ~(r46,t9,y26) when the giant stands at R+4, shifted +6
 C.REACH  = {Head = {-12, 0, 0}, Neck = {-10, 0, 0}, Spine1 = {-10, 0, 0}, Spine2 = {-8, 0, 0}, RightArm = {95, 0, 6}, RightForeArm = {-10, 0, 0}, RightHand = {10, 0, 0}, LeftArm = {14, 0, -6}}
 -- MEASURED in Studio (12-10): +x on Spine/Neck/Head leans BACK, so forward = -x; +x on a Leg folds the shin back (kneel = +78); thighs hang vertical at 0.
 -- Standing chin is ~37 studs high, the wall top ~25.6, so a full drop of 12 with only a slight lean lands the chin on the wall top.
-C.KNEEL  = {Spine = {-1.3, 0, 0}, Spine1 = {-1.3, 0, 0}, Spine2 = {-1.4, 0, 0},
-  RightLeg = {78, 0, 0}, LeftLeg = {78, 0, 0}, RightFoot = {-30, 0, 0}, LeftFoot = {-30, 0, 0}}
+C.KNEEL  = {RightLeg = {78, 0, 0}, LeftLeg = {78, 0, 0}, RightFoot = {-30, 0, 0}, LeftFoot = {-30, 0, 0}}
 C.KNEEL_DROP = 12.0   -- studs the whole giant lowers when fully kneeling (knee y 15 -> ~3)
 C.WOBBLE_BONES = {"UpLeg", "Leg"}
 C.COLLAPSE = {Spine = {-30, 0, 0}, Spine1 = {-35, 0, 0}, Spine2 = {-30, 0, 0}, RightArm = {20, 0, 70}, LeftArm = {20, 0, -70}, RightUpLeg = {-20, 0, 18}, LeftUpLeg = {-20, 0, -18}, RightLeg = {100, 0, 0}, LeftLeg = {100, 0, 0}, RightFoot = {-30, 0, 0}, LeftFoot = {-30, 0, 0}}
@@ -240,10 +239,24 @@ function C.kneelSolve(g)   -- g posed KNEEL, placed at GIANT_R with dy = -KNEEL_
   local chin = C.chinPos(g); local o, T = C.out(C.GIANT_A), C.tan(C.GIANT_A)
   local now = (chin - V3(CX, 0, CZ)):Dot(o)
   local tn = (chin - V3(CX, 0, CZ)):Dot(T)
-  return {dr = clamp(44.3 - now, -30, 30), dy = clamp(C.topY() + 0.4 - chin.Y, -6, 6), dt = -7.5 - tn, chin = chin}
+  return {dr = clamp(44.3 - now, -30, 30), dy = clamp(C.topY() - 0.3 - chin.Y, -8, 9), dt = -7.5 - tn, chin = chin}
 end
-function C.kneelPlace(g, ks, u, extra)   -- put the giant at kneel progress u (0 stand .. 1 chin on wall); the pose must already be set
+-- a low earth mound rises under the kneeling giant (its knees would hang in the air otherwise, because the chin only meets the wall top if the giant is lifted)
+function C.mound(S, g, ks, u)
+  local m = S.stage:FindFirstChild("KneelMound")
+  if not m then
+    m = Instance.new("Part"); m.Name = "KneelMound"; m.Shape = Enum.PartType.Ball; m.Anchored = true; m.CanCollide = false; m.CanQuery = false; m.CastShadow = false
+    local hit = workspace:Raycast(C.rt(70, 40, 60), V3(0, -300, 0)); local col, mat = Color3.fromRGB(104, 112, 48), M.Grass
+    if hit then if hit.Instance:IsA("Terrain") then col = workspace.Terrain:GetMaterialColor(hit.Material); mat = hit.Material else col = hit.Instance.Color; mat = hit.Instance.Material end end
+    m.Color = col; m.Material = (mat == Enum.Material.Air) and M.Grass or mat; m.Size = V3(60, 16, 46); m.Parent = S.stage
+  end
+  local topH = math.max(0, ks.dy + 3.0 - 3.2)   -- knee y at full kneel is GY+3+dy; the mound top sits 3.2 under the knee centre
+  local h = topH * u
+  local cen = C.rt(C.GIANT_R + ks.dr + 1, -7.5, 0)
+  m.CFrame = CFrame.lookAt(V3(cen.X, GY + h - 8, cen.Z), V3(cen.X, GY + h - 8, cen.Z) - C.out(C.GIANT_A)); m.Transparency = h < 0.05 and 1 or 0
+end
+function C.kneelPlace(S, g, ks, u, extra)   -- put the giant at kneel progress u (0 stand .. 1 chin on wall); the pose must already be set
   C.place(g, C.GIANT_A, C.GIANT_R + ks.dr * u, -C.KNEEL_DROP * u + ks.dy * u + (extra or 0)); C.alignKnee(g, C.GIANT_A)
-  g:PivotTo(g:GetPivot() + C.tan(C.GIANT_A) * ks.dt * u); C.syncEyes(g)
+  g:PivotTo(g:GetPivot() + C.tan(C.GIANT_A) * ks.dt * u); C.syncEyes(g); C.mound(S, g, ks, u)
 end
 return C

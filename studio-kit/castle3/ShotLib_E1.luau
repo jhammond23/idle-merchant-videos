@@ -36,11 +36,13 @@ local function glowStones(S, pos, rr, t, t0, dur)   -- stones flash gold in a ri
   for _, p in ipairs(stonesNear(S, pos, rr)) do
     local d = (p.Position - pos).Magnitude / rr; local on = u > d * 0.5 and u < d * 0.5 + dur
     if not p:GetAttribute("Base") then p:SetAttribute("Base", p.Color) end
-    p.Material = on and Enum.Material.Neon or Enum.Material.Slate; p.Color = on and Color3.fromRGB(255, 205, 90) or p:GetAttribute("Base")
+    p.Material = on and Enum.Material.Neon or Enum.Material.Slate; p.Color = on and Color3.fromRGB(175, 125, 40) or p:GetAttribute("Base")
   end
 end
-local function giantStand(S, spec, r, dy)
-  local g = K.giant(); K.pose(g, spec or K.STAND); K.place(g, A, r or R, dy or 0); K.alignKnee(g, A); return g
+local function giantStand(S, spec, r, dy, dt)
+  local g = K.giant(); K.pose(g, spec or K.STAND); K.place(g, A, r or R, dy or 0); K.alignKnee(g, A)
+  if dt then g:PivotTo(g:GetPivot() + TAN * dt); K.syncEyes(g) end
+  return g
 end
 local function fusePos(rig) local b = rig.Model:FindFirstChild("Recoil barrel"); if not b then return rig.Model:GetPivot().Position end local cf, sz = b:GetBoundingBox(); return (cf * CF(0, sz.Y * 0.5, sz.Z * 0.5)).Position end
 local function popTag(S, name, pos, cam, t, t0, size, rise)
@@ -53,28 +55,33 @@ local OUT, TAN = K.out(PA), K.tan(PA)
 local DAWN, NIGHT = "sunset", "storm"
 
 -- 1  FRAME 0  over Pebble's shell: bronze cannon aimed up, the skull bending down, one huge hand slamming the battlements
+local function slamScene(S, lt)
+  local P = P0(); local rig = K.pebble(S, P, P + OUT * 10)
+  local g = giantStand(S, K.SLAM, R + 4, 0, 6)
+  local hit = K.rt(46.5, 8, K.topY(), PA)
+  K.snapTo(g, "RightHand", hit + V3(0, 1.6, 0), V3(1, 1, 1), 16)
+  local eye = K.eyeMid(g)
+  K.pebbleFace(rig, P, eye)
+  rig.aim(clamp(math.deg(math.atan2(eye.Y - (P.Y + 3.2), (V3(eye.X, 0, eye.Z) - V3(P.X, 0, P.Z)).Magnitude)), 20, 78), 0)
+  return P, rig, g, hit, eye
+end
 mk(301, 0.00, 2.60, DAWN, function(lt, dur, k, S)
-  local P = P0(); local rig = K.pebble(S, P, P + OUT * 10); rig.aim(74, 0)
-  local g = giantStand(S, K.SLAM, R)
-  K.snapTo(g, "RightHand", P + TAN * 6 + OUT * 1.0 + V3(0, 1.8, 0), V3(1, 1, 1), 16)   -- the hand lands on the battlements next to Pebble
-  local hit = V3(P.X, P.Y, P.Z) + TAN * 6 + OUT * 1.0
+  local P, rig, g, hit, eye = slamScene(S, lt)
   if lt < 0.05 then H.burst(S, "Dust", hit, 6) end
-  if once(S, "slam") then H.burst(S, "Dust", hit, 50); H.burst(S, "Spark", hit + V3(0, 1, 0), 18) end
+  if lt >= 0 and once(S, "slam") then H.burst(S, "Dust", hit, 50); H.burst(S, "Spark", hit + V3(0, 1, 0), 18) end
   jump(S, hit, 9, lt, 0, 0.9)
   if floor(lt * 12) ~= S._fz then S._fz = floor(lt * 12); H.burst(S, "Spark", fusePos(rig), 4) end   -- fuse sparks
-  local cam = (P - OUT * 5.4 + V3(0, 3.4, 0) + TAN * 0.4):Lerp(P - OUT * 4.6 + V3(0, 3.6, 0) + TAN * 0.2, S.ease(k))
-  local eye = K.eyeMid(g)
-  return look(cam, eye:Lerp(P + V3(0, 6, 0), 0.12)), lerp(66, 60, S.ease(k)), (lt < 0.25) and 0.05 * (1 - lt / 0.25) or 0.004
+  local cam = (P - OUT * 5.2 + V3(0, 4.4, 0) + TAN * 0.4):Lerp(P - OUT * 4.4 + V3(0, 4.6, 0) + TAN * 0.2, S.ease(k))
+  return look(cam, eye:Lerp(P + V3(0, 6, 0), 0.45)), lerp(66, 60, S.ease(k)), (lt < 0.25) and 0.05 * (1 - lt / 0.25) or 0.004
 end)
 -- 2  Pebble's tiny face, looking up, a gulp
 mk(302, 2.60, 4.50, DAWN, function(lt, dur, k, S)
-  local P = P0(); local rig = K.pebble(S, P, P + OUT * 10); rig.aim(70, 0)
-  local g = giantStand(S, K.SLAM, R); K.snapTo(g, "RightHand", P + TAN * 6 + OUT + V3(0, 1.8, 0), V3(1, 1, 1), 16)
+  local P, rig, g, hit, eye = slamScene(S, lt)
   local gulp = sm(0.9, 1.05, lt) * (1 - sm(1.05, 1.3, lt))
   rig.Model:ScaleTo(K.PEBS * (1 + 0.07 * gulp))
-  rig.Model:PivotTo(CFrame.lookAt(P, P + OUT * 10) * ANG(rad(24), 0, 0))     -- rears back to look up
-  local cam = (P + OUT * 4.8 + V3(0, 1.3, 0) + TAN * 1.0):Lerp(P + OUT * 4.1 + V3(0, 1.6, 0) + TAN * 0.6, S.ease(k))
-  return look(cam, P + V3(0, 2.7, 0) + OUT * 0.3), lerp(40, 34, S.ease(k)), 0.003
+  local f = V3(eye.X - P.X, 0, eye.Z - P.Z).Unit; local side = f:Cross(V3(0, 1, 0))
+  local cam = (P + f * 4.8 + V3(0, 1.5, 0) + side * 1.0):Lerp(P + f * 4.1 + V3(0, 1.7, 0) + side * 0.6, S.ease(k))
+  return look(cam, P + V3(0, 3.0, 0) + f * 0.3), lerp(40, 34, S.ease(k)), 0.003
 end)
 -- 3  EVERY FOLLOW: a survivor runs in the gate, the giant's legs behind
 mk(303, 4.50, 5.80, DAWN, function(lt, dur, k, S)

@@ -32,7 +32,7 @@ local function glowStones(S, pos, rr, t, t0, dur)
   for _, p in ipairs(stonesNear(S, pos, rr)) do
     local d = (p.Position - pos).Magnitude / rr; local on = u > d * 0.5 and u < d * 0.5 + dur
     if not p:GetAttribute("Base") then p:SetAttribute("Base", p.Color) end
-    p.Material = on and Enum.Material.Neon or Enum.Material.Slate; p.Color = on and Color3.fromRGB(255, 205, 90) or p:GetAttribute("Base")
+    p.Material = on and Enum.Material.Neon or Enum.Material.Slate; p.Color = on and Color3.fromRGB(175, 125, 40) or p:GetAttribute("Base")
   end
 end
 -- ===== the kneel: u 0 (standing) .. 1 (knees down, chin on the wall). The solver puts the chin on the real wall top =====
@@ -40,7 +40,7 @@ local function kneelSol(S) return cache(S, "ks", function()
   local g = K.giant(); K.pose(g, K.KNEEL); K.place(g, A, R, -DROP); K.alignKnee(g, A); return K.kneelSolve(g) end) end
 local function giantKneel(S, u, dyExtra)
   local g = K.giant(); local ks = kneelSol(S)
-  K.pose(g, K.mix(K.STAND, K.KNEEL, u)); K.kneelPlace(g, ks, u, dyExtra)
+  K.pose(g, K.mix(K.STAND, K.KNEEL, u)); K.kneelPlace(S, g, ks, u, dyExtra)
   return g, ks
 end
 local function popTag(S, name, pos, cam, t, t0, size, rise)
@@ -113,7 +113,7 @@ mk(323, 51.00, 55.50, DAWN, function(lt, dur, k, S)
   local ks = kneelSol(S); local g = K.giant()
   local HIT = 0.12                    -- seconds after the shot starts that the ball lands
   local u = lt - HIT
-  local function kneelPlace(extra, spec) K.pose(g, spec); K.kneelPlace(g, ks, 1, -(extra or 0)) end
+  local function kneelPlace(extra, spec) K.pose(g, spec); K.kneelPlace(S, g, ks, 1, -(extra or 0)) end
   -- one-time caches (all measured on the clean kneel pose, BEFORE the collapse pose is applied)
   local st = cache(S, "st", function()
     kneelPlace(0, K.KNEEL)
@@ -159,7 +159,7 @@ mk(324, 55.50, 57.00, DAWN, function(lt, dur, k, S)
   for i = 1, 26 do local m = S.act("V" .. i); if not m then break end
     local pp = m:GetPivot().Position; H.place(m, V3(pp.X, GY, pp.Z), H.yaw(V3(pp.X, 0, pp.Z), P))
     M.gesture(m, lt, "cheer", (i % 7) * 0.05, {loop = true, seed = i}) end
-  local pile = cache(S, "chunks", function() K.pose(g, K.KNEEL); K.kneelPlace(g, ks, 1); local c = K.chunks(S.stage, g, 56); K.chunkStep(c, 3.2, OUT, GY); return c end)
+  local pile = cache(S, "chunks", function() K.pose(g, K.KNEEL); K.kneelPlace(S, g, ks, 1); local c = K.chunks(S.stage, g, 56); K.chunkStep(c, 3.2, OUT, GY); return c end)
   local cam = (K.polar(PA - 6, 26) + V3(0, 2.2, 0)):Lerp(K.polar(PA - 5, 24) + V3(0, 2.6, 0), S.ease(k))
   return look(cam, P + V3(0, 3.0, 0)), 56, 0.003
 end)
