@@ -254,8 +254,9 @@ function G.throneAct(held)
   local pile = model("Firewood")
   G.woodPile(pile, P.throne + V3(-11.6, 0.1, -3.4), 8, 7, 3, 3.6, 0.78)
   if held then
-    local l = log(king, "HeldLog", CF(), 4.2, 0.62); weld(king, "RightHand", l, CF(0, -2.0, 0) * ANG(0, 0, rad(90)))
-    for _, d in ipairs(king:GetChildren()) do if d.Name == "HeldLogEnd" then weld(king, "RightHand", d, CF(0, -2.0 - (d.Position - l.Position):Dot(l.CFrame.LookVector) * 0, 0)) end end
+    local base = CF(0, -2.0, 0) * ANG(0, 0, rad(90))
+    local l = part(king, "HeldLog", V3(4.2, 1.24, 1.24), CF(), C(138, 90, 52), M.Wood, Enum.PartType.Cylinder); weld(king, "RightHand", l, base)
+    for _, sgn in ipairs({-1, 1}) do local e = part(king, "HeldLogEnd", V3(0.1, 1.0, 1.0), CF(), C(226, 190, 128), M.Wood, Enum.PartType.Cylinder); weld(king, "RightHand", e, base * CF(sgn * 2.12, 0, 0)) end
     emitter(l, "LogSpark", {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 226, 140), s0 = 1.4, s1 = 0.2, a0 = 0, a1 = 0.2, l0 = 0.8, l1 = 1.4, v0 = 6, v1 = 14, spread = 180, le = 1, li = 0})
   end
   return k, king, mer
