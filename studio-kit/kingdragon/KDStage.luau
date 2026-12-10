@@ -106,7 +106,7 @@ function G.bake()
   -- striped awning over the pavement
   for i = 0, 15 do
     local x = -30 + i * 4
-    part(m, "Awning", V3(4, 0.4, 12), at(x + 2, 15.2, -8) * ANG(rad(16), 0, 0), (i % 2 == 0) and C(228, 62, 54) or C(255, 250, 240), M.Fabric)
+    part(m, "Awning", V3(4, 0.4, 7), at(x + 2, 15.6, -9.6) * ANG(rad(22), 0, 0), (i % 2 == 0) and C(228, 62, 54) or C(255, 250, 240), M.Fabric)
   end
   for _, x in ipairs({-27, -17, 17, 27}) do
     part(m, "WinFrame", V3(6.6, 7.6, 0.6), at(x, 9, -12.8), beam, M.Wood); part(m, "WinGlass", V3(5.4, 6.4, 0.5), at(x, 9, -12.6), C(255, 222, 150), M.Neon)

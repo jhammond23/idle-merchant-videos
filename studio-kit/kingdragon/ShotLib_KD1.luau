@@ -29,8 +29,8 @@ mk(404, "kd_day", function(lt, dur, S)
   -- whip-pan in from the empty street (first 0.45 s), then a slow push
   local w = 1 - eout((lt + 0.1) / 0.42)                    -- 1 -> 0
   local u = clamp(lt / dur, -0.2, 1.2)
-  local pos = O + V3(1.0, 4.3, 17.5 - 4.5 * u)
-  local tgt = O + V3(0, 6.2, -6)
+  local pos = O + V3(1.0, 3.8, 17.5 - 4.5 * u)
+  local tgt = O + V3(0, 5.2, -6)
   return K.cam(pos, tgt, rad(62) * w, 0, rad(2) * w), 66, 0.002 + 0.02 * w
 end, {far = 0.1, focus = 18, focusR = 40})
 
