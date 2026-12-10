@@ -1551,8 +1551,8 @@ function H.stars4(S, t, st, o)
       local h, hm = D.h[i], D.home[i]
       local cf = CF(hm)
       if showAll then cf = CF(hm)
-      elseif t < T4.swallow - 0.25 then
-        if h < 0.3 then                                                -- the ones it is eating right now (frame 0 is already moving)
+      elseif o.stream or t < T4.swallow - 0.25 then
+        if h < (o.stream and 0.65 or 0.3) then                                                -- the ones it is eating right now (frame 0 is already moving)
           local cyc = 3.2
           local u = ((t + h * 9.7) % cyc) / cyc
           local pos = hm:Lerp(mouth, u ^ 1.7) + V3(sin(h * 50 + u * 8) * 140 * (1 - u), cos(h * 37 + u * 8) * 140 * (1 - u), 0)
@@ -1838,7 +1838,7 @@ end
 function H.tags4t(S, t, st, o)
   if st.seHead then
     local topP = st.seTop or (st.seHead + V3(0, 330, 0))
-    if t < T4.tagx then H.tag(S, "TagNone", topP + ((t < 3) and V3(10, 190, 0) or V3(0, 90, 0)), (o.tagNone ~= false) and ((t < 3) and 2.1 or 0.8) or 0, 0)
+    if t < T4.tagx then H.tag(S, "TagNone", topP + ((t < 3) and V3(10, 190, 0) or V3(0, 90, 0)), (o.tagNone ~= false) and ((t < 3) and 0 or 0.8) or 0, 0)
     elseif t < 22 then
       local fade = 1 - sm(21.2, 22.0, t)
       local sl = H.slam(S, "TagNone", topP + V3(0, 90, 0), t, T4.tagx, 1.7 * fade)
@@ -1924,7 +1924,19 @@ function H.w4(S, t, o)
       dw.CFrame = CFrame.new(H.DAWN) * CFrame.Angles(0, rad(90), 0); dw.Transparency = 1 - 0.8 * sm(T4.sunT - 0.4, T4.sunT + 0.6, t) * (1 - sm(T4.stare, T4.stare + 2.0, t))
     else dw.CFrame = CF(0, -4000, 0) end
   end
+  do local fg = S.stage and S.stage:FindFirstChild("FishGlow"); if fg and not o.fglow then fg.CFrame = CF(0, -4000, 0) end end
   st.P = P; st.tip = P.reachTip
   return st
+end
+
+function H.fishGlow(S, pos, size, tr)
+  local fg = S.stage:FindFirstChild("FishGlow")
+  if not fg then
+    fg = Instance.new("Part"); fg.Name = "FishGlow"; fg.Shape = Enum.PartType.Ball; fg.Anchored = true; fg.CanCollide = false; fg.CanQuery = false; fg.CanTouch = false; fg.CastShadow = false
+    fg.Material = Enum.Material.Neon; fg.Color = Color3.fromRGB(255, 176, 70)
+    local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(255, 200, 110); l.Brightness = 8; l.Range = 60; l.Shadows = false; l.Parent = fg
+    fg.Parent = S.stage
+  end
+  fg.Size = Vector3.new(size, size, size); fg.Transparency = tr; fg.CFrame = CFrame.new(pos)
 end
 return H

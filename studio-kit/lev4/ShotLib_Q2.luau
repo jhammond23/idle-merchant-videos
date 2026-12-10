@@ -101,21 +101,16 @@ D(27, 40.61, 42.64, {update = function(t, k, S)
 end})
 -- 28  inside its chest: a slow spiral of swallowed stars (no water)
 D(28, 42.64, 44.40, {update = function(t, k, S)
-  local st = H.w4(S, t, {tagNone = false}); town(S, t, "neutral", H.BAYPT)
-  local c = st.seChest
-  return look(c + V3(0, -30, lerp(720, 450, S.ease(k))), c), 40, 0.003
+  local st = H.w4(S, t, {tagNone = false, stream = true}); town(S, t, "neutral", st.seMouth)
+  return look(V3(14040, 20, 10), st.seMouth + V3(0, 120 * k, 0)), 70, 0.003
 end})
+
 -- 29  an eye that fills the frame: one goldfish reflected small in it
 D(29, 44.40, 45.93, {update = function(t, k, S)
-  local st = H.w4(S, t, {tagNone = false}); town(S, t, "neutral", H.BAYPT)
-  local ef = S.act("EyeFish")
-  if ef then
-    local dir = (H.BAYPT - st.seEye).Unit
-    ef.CFrame = CFrame.lookAt(st.seEye + dir * 97 + V3(0, 6, 0), st.seEye + dir * 200) * CFrame.Angles(0, 0, rad(90))
-  end
-  local pu = S.act("SEBody") and S.act("SEBody"):FindFirstChild("Pupil"); local pp = pu and pu.Position or (st.seEye + V3(0, -70, 40))
-  return look(pp + V3(0, 6, lerp(170, 150, k)), pp + V3(0, 3, 0)), 30, 0.002
+  local st = H.w4(S, t, {tagNone = false, fishK = 5}); town(S, t, "neutral", H.BAYPT)
+  return look(V3(14010, 80, 650):Lerp(V3(14010, 60, 600), k), V3(14010, 330, -150)), 84, 0.002
 end})
+
 -- 30  the crowd looks up, hands over their pockets; the king stares at my Leviathan
 D(30, 45.93, 47.61, {focus = function() return 12 end, focusR = 30, far = 0.05, update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false, kingLook = V3(-1, 0, 0.1)}); town(S, t, "gasp", st.seEye); heroDo(S, t, "determined", UP)
@@ -154,18 +149,18 @@ D(35, 53.51, 55.69, {update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false}); town(S, t, "neutral", st.seEye)
   heroDo(S, t, "determined", {rs = {rad(110), 0, rad(8)}})
   local d = toEye(st); local p = st.hero.Position; local e = S.ease(k)
-  local sd = V3(0, 1, 0):Cross(d).Unit; local cp = p - d * 2.5 + sd * 10.5 + V3(0, 2.4, 0); local dH = (p + V3(0, 1.5, 0) - cp).Unit; local dE = (st.seEye - cp).Unit
+  local sd = V3(0, 1, 0):Cross(d).Unit; local cp = p - d * 1.5 + sd * 6.5 + V3(0, 1.6, 0); local dH = (p + V3(0, 1.5, 0) - cp).Unit; local dE = (st.seEye - cp).Unit
   local ang = math.deg(math.acos(math.clamp(dH:Dot(dE), -1, 1)))
-  return look(cp, cp + (dH + dE).Unit * 50), math.clamp(ang + 20, 44, 100), 0.003
+  return look(cp, cp + (dH * 0.8 + dE * 0.2).Unit * 50), math.clamp(ang * 0.6 + 22, 40, 80), 0.003
 end})
 -- 36  I stand steady on its nose, the crown held up with one goldfish swimming in water
 D(36, 55.69, 57.22, {focus = function() return 14 end, focusR = 30, far = 0.04, update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false}); town(S, t, "neutral", st.seEye)
   heroDo(S, t, "determined", {rs = {rad(150), 0, rad(6)}, neck = {rad(14), 0, 0}})
   local d = toEye(st); local p = st.hero.Position
-  local sd = V3(0, 1, 0):Cross(d).Unit; local cp = p - d * 2 + sd * 10 + V3(0, 2, 0); local dH = (p + V3(0, 2.5, 0) - cp).Unit; local dE = (st.seEye - cp).Unit
+  local sd = V3(0, 1, 0):Cross(d).Unit; local cp = p - d * 1 + sd * 5 + V3(0, 1.4, 0); local dH = (p + V3(0, 2.5, 0) - cp).Unit; local dE = (st.seEye - cp).Unit
   local ang = math.deg(math.acos(math.clamp(dH:Dot(dE), -1, 1)))
-  return look(cp, cp + (dH * 0.7 + dE * 0.3).Unit * 50), math.clamp(ang + 26, 46, 100), 0.002
+  return look(cp, cp + (dH * 0.9 + dE * 0.1).Unit * 50), 40, 0.002
 end})
 -- 37  forced perspective: the crown and fish near the lens as big as the star-eye behind; 1 IN 2 and 1 OF NONE side by side
 D(37, 57.22, 59.02, {update = function(t, k, S)
