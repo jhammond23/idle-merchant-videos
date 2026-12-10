@@ -48,7 +48,7 @@ local function gateShot(t, k, S, night)
   H.gate(1)
   local v = S.act("V1")
   if v then M.walk(v, t, 1.45, 2.65, out, inside, {y = GY + (v:GetAttribute("Hip") or 3)}); if t > 2.45 then S.face(v, "smile") end end
-  local cam = V3(CX + 4, 4.4, 20):Lerp(V3(CX + 3, 4.8, 22), S.ease(k))
+  local cam = V3(CX + 4, 4.4, 14):Lerp(V3(CX + 3, 4.8, 16), S.ease(k))
   local vp = v and v:GetPivot().Position or inside
   local plus = S.act("Plus1")
   if plus then
@@ -79,7 +79,7 @@ local function stoneShot(t, k, S, night)
   if target then target.Transparency = (t >= hit) and 0 or 1 end
   if fly then
     local u = clamp((t - 4.27) / (hit - 4.27), 0, 1)
-    if t < hit then fly.CFrame = (cf * CF(0, 13 * (1 - u) ^ 2, 20 * (1 - u))) * ANG(u * 3, 0, u * 2); fly.Size = V3(3.1, 1.15, 3.0); fly.Material = Enum.Material.Neon; fly.Color = GOLD
+    if t < hit then fly.CFrame = (cf * CF(0, 13 * (1 - u) ^ 2, -20 * (1 - u))) * ANG(u * 3, 0, u * 2); fly.Size = V3(3.1, 1.15, 3.0); fly.Material = Enum.Material.Neon; fly.Color = GOLD
     else fly.CFrame = CF(0, -300, 0) end
   end
   if t >= hit and once(S, "slam") then H.burst(S, "Dust", cf.Position + V3(0, 0, 1), 40); H.burst(S, "Spark", cf.Position, 25) end
@@ -87,7 +87,7 @@ local function stoneShot(t, k, S, night)
   if plus then local u = sm(hit, hit + 0.2, t); local cam0 = cf.Position + cf.LookVector * 8
     if u > 0 then plus.CFrame = CF(cf.Position + cf.LookVector * 2 + V3(0, 3.0 + 0.8 * sm(hit, hit + 0.7, t), 0), cam0 + V3(0, 2, 0)) * ANG(0, rad(180), 0); plus.Size = V3(6.5, 2.2, 0.05) * (0.4 + 0.6 * eout(u)) else plus.CFrame = CF(0, -300, 0) end end
   if t >= hit then glowWall(S, (t - hit) * 14 + SLOT_C - 1, night and CYAN or GOLD, 2) end
-  local cam = (cf * CF(-11, -1.0, 30)).Position:Lerp((cf * CF(-9, -0.5, 26)).Position, S.ease(k)) + V3(0.15 * sin(t * 40) * sm(hit, hit + 0.05, t) * (1 - sm(hit + 0.05, hit + 0.3, t)), 0, 0)
+  local cam = (cf * CF(-11, -1.0, -30)).Position:Lerp((cf * CF(-9, -0.5, -26)).Position, S.ease(k)) + V3(0.15 * sin(t * 40) * sm(hit, hit + 0.05, t) * (1 - sm(hit + 0.05, hit + 0.3, t)), 0, 0)
   return look(cam, cf.Position + V3(0, 3.0, 0)), 66, (t >= hit and t < hit + 0.25) and 0.03 or 0
 end
 mk(104, false, 4.27, 5.30, stoneShot); mk(104, true, 4.27, 5.30, stoneShot)
