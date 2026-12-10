@@ -30,8 +30,8 @@ mk(404, "kd_day", function(lt, dur, S)
   local w = 1 - eout((lt + 0.1) / 0.42)                    -- 1 -> 0
   local u = clamp(lt / dur, -0.2, 1.2)
   local pos = O + V3(0.6, 3.6, 13.0 - 3.2 * u)
-  local tgt = O + V3(0, 5.6, -5)
-  return K.cam(pos, tgt, rad(62) * w, 0, rad(2) * w), 58, 0.002 + 0.02 * w
+  local tgt = O + V3(0, 4.6, -5)
+  return K.cam(pos, tgt, rad(62) * w, 0, rad(2) * w), 54, 0.002 + 0.02 * w
 end, {far = 0.1, focus = 18, focusR = 40})
 
 -- ===== 409  The sun. The sea. The sky.  (three ~0.8 s places; each starts on its chalk drawing, then flashes into the real thing) =====
@@ -91,7 +91,7 @@ mk(415, "kd_throne", function(lt, dur, S)
   if lt >= 0.12 and not S._spk then S._spk = true; S.emit("LogSpark", 36) end
   local u = clamp(lt / dur, -0.3, 1.3)
   local pos = O + V3(0.2, 5.0 - 0.1 * u, -9.4 - 0.7 * u)
-  return K.cam(pos, O + V3(0, 7.4, -18.5)), 62, K.shk(lt, dur, 0.002, 0.03, 0.12, 0.12)
+  return K.cam(pos, O + V3(0, 7.9, -18.5)), 66, K.shk(lt, dur, 0.002, 0.03, 0.12, 0.12)
 end, {far = 0.1, focus = 9, focusR = 12})
 
 return L

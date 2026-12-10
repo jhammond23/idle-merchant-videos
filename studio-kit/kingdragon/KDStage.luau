@@ -308,6 +308,19 @@ function G.frozen()
   emitter(ceil, "Snowfall", {rate = 140, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 255, 255), s0 = 0.42, s1 = 0.3, a0 = 0, a1 = 0.1, l0 = 6, l1 = 8, v0 = 1.2, v1 = 2.4, spread = 25, dir = Enum.NormalId.Bottom, acc = V3(0.3, -1.2, 0), le = 0.7, li = 0.2})
   -- the king, wrapped in the red canopy curtain, breath steaming
   local king = cast("King", "King", O + V3(0, 3.9, -18.5), O + V3(0, 0, 40), stage(), O.Y + 5.0)
+  -- wrapped in a red curtain (head free), snow on the shoulders, icicles hanging off the crown, breath steam
+  local ut = king:FindFirstChild("UpperTorso"); local us = ut.Size
+  local wrap = part(king, "CurtainWrap", V3(us.X * 1.95, us.Y * 1.7, us.Z * 2.4), ut.CFrame, C(150, 46, 62), M.Fabric); weld(king, "UpperTorso", wrap, CF(0, -0.45, -0.12))
+  for i = -2, 2 do local st = part(king, "WrapFold", V3(0.16, us.Y * 1.62, us.Z * 2.5), ut.CFrame, C(176, 64, 80), M.Fabric); weld(king, "UpperTorso", st, CF(i * us.X * 0.4, -0.45, -0.12)) end
+  for _, sgn in ipairs({-1, 1}) do local sn = ball(king, "ShoulderSnow", V3(us.X * 0.85, 0.7, us.Z * 1.6), ut.CFrame, C(246, 250, 255), M.Snow); weld(king, "UpperTorso", sn, CF(sgn * us.X * 0.6, us.Y * 0.5 + 0.05, -0.1)) end
+  local hd = king:FindFirstChild("Head"); local hs = hd.Size
+  for i, off in ipairs({{-0.8, 0.1}, {-0.4, -0.5}, {0.4, -0.5}, {0.8, 0.1}, {0, 0.6}}) do
+    local ic = part(king, "CrownIcicle", V3(0.28, 1.1, 0.28), hd.CFrame, C(206, 238, 255), M.Ice, Enum.PartType.Ball); ic.Transparency = 0.12
+    weld(king, "Head", ic, CF(off[1], hs.Y * 0.5 - 0.1, off[2]))
+  end
+  local cap = ball(king, "CrownSnow", V3(hs.X * 1.0, 0.6, hs.Z * 1.0), hd.CFrame, C(246, 250, 255), M.Snow); weld(king, "Head", cap, CF(0, hs.Y * 0.5 + 1.15, 0))
+  local mp = part(king, "BreathPoint", V3(0.2, 0.2, 0.2), hd.CFrame, C(255, 255, 255)); mp.Transparency = 1; weld(king, "Head", mp, CF(0, -hs.Y * 0.2, -hs.Z * 0.55))
+  emitter(mp, "Breath", {rate = 0, col = C(235, 245, 255), s0 = 0.5, s1 = 2.4, a0 = 0.35, a1 = 0.7, l0 = 1.2, l1 = 1.8, v0 = 2, v1 = 4, spread = 12, dir = Enum.NormalId.Front, acc = V3(0, 1.2, 0), li = 0.6})
   return k, king
 end
 
