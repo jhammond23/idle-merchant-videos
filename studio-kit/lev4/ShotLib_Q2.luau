@@ -113,7 +113,8 @@ D(29, 44.40, 45.93, {update = function(t, k, S)
     local dir = (H.BAYPT - st.seEye).Unit
     ef.CFrame = CFrame.lookAt(st.seEye + dir * 97 + V3(0, 6, 0), st.seEye + dir * 200) * CFrame.Angles(0, 0, rad(90))
   end
-  return look(st.seEye + V3(0, 6, lerp(170, 150, k)), st.seEye + V3(0, -8, 0)), 24, 0.002
+  local pu = S.act("SEBody") and S.act("SEBody"):FindFirstChild("Pupil"); local pp = pu and pu.Position or (st.seEye + V3(0, -70, 40))
+  return look(pp + V3(0, 6, lerp(170, 150, k)), pp + V3(0, 3, 0)), 30, 0.002
 end})
 -- 30  the crowd looks up, hands over their pockets; the king stares at my Leviathan
 D(30, 45.93, 47.61, {focus = function() return 12 end, focusR = 30, far = 0.05, update = function(t, k, S)
@@ -125,14 +126,14 @@ end})
 D(31, 47.61, 48.80, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false}); town(S, t, "neutral", st.seEye)
   heroDo(S, t, "grin1", {neck = {rad(-3), 0, 0}})
-  return look(V3(14009.2, 5.0, -23.5), V3(14010.2, 5.35, -17.5)), 38 - 4 * k, 0.001
+  return look(V3(14009.4, 3.9, -23.2), V3(14010.1, 3.72, -17.5)), 38 - 4 * k, 0.001
 end})
 -- 32  I lift the grey crown off the king's head
 D(32, 48.80, 50.08, {update = function(t, k, S)
   local st = H.w4(S, t, {tagNone = false, kingLook = V3(0, 0, 1)}); town(S, t, "neutral", st.seEye)
   heroDo(S, t, "determined", {rs = {rad(110), 0, rad(8)}}); kingDo(S, t, "shock")
   local mid = (st.hero.Position + st.king.Position) / 2
-  return look(mid + V3(3, 7, 18), mid + V3(0, 3, 0)), 46, 0.002
+  return look(V3(14000, 3.8, -22), V3(14016, 0.6, -27)), 46, 0.002
 end})
 -- 33  I dip the crown off the jetty; one goldfish swims in the water-filled crown
 D(33, 50.08, 51.97, {focus = function() return 5 end, focusR = 6, far = 0.2, update = function(t, k, S)

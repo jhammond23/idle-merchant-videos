@@ -131,7 +131,7 @@ D(13, 18.83, 20.63, {focus = function() return 7 end, focusR = 6, far = 0.25, up
   local kg = kingDo(S, t, "smug", {rs = {rad(160), 0, rad(14)}, ls = {rad(20), 0, rad(-30)}, waist = {rad(-10), 0, 0}, neck = {rad(-8), 0, 0}}); town(S, t, "gasp", st.seEye)
   if kg then M.talk(kg, t, "King", 1.2) end
   local kh = headOf(kg)
-  return look(kh + V3(2.2, -1.0, 6.2), kh + V3(0, 0.25, 0)), 34 - 2 * k, 0.001
+  return look(kh + V3(2.2, -0.2, 6.6), kh + V3(0, 0.75, 0)), 36 - 2 * k, 0.001
 end})
 -- 14  "Kneel, boy!" The king points straight at me
 D(14, 20.63, 21.66, {focus = function() return 7 end, focusR = 6, far = 0.25, update = function(t, k, S)
@@ -139,7 +139,7 @@ D(14, 20.63, 21.66, {focus = function() return 7 end, focusR = 6, far = 0.25, up
   local kg = kingDo(S, t, "smug", {rs = {rad(100), 0, rad(-20)}, ls = {rad(20), 0, rad(-30)}, waist = {rad(-6), 0, 0}}); town(S, t, "gasp", st.seEye)
   if kg then M.talk(kg, t, "King", 1.2) end
   local kh = headOf(kg)
-  return look(kh + V3(-2.6, -0.4, 5.8), kh + V3(0.2, 0.2, 0)), 34, 0.001
+  return look(kh + V3(-2.6, 0.0, 6.4), kh + V3(0.2, 0.6, 0)), 36, 0.001
 end})
 -- 15  the whole dock kneels in a wave; only I am still standing
 D(15, 21.66, 23.06, {update = function(t, k, S)
@@ -151,7 +151,7 @@ D(16, 23.06, 24.94, {focus = function() return 7 end, focusR = 6, far = 0.25, up
   local st = H.w4(S, t, {tagMe = false}); town(S, t, "neutral", nil)
   local h = heroDo(S, t, false, {neck = {rad(-4), 0, 0}}); if h then heroTalk(S, h, t) end
   local e = S.ease(k)
-  return look(V3(14009.2, 5.0, -24.5):Lerp(V3(14009.8, 5.1, -22.0), e), V3(14010.2, 5.35, -17.5)), lerp(46, 34, e), 0.001
+  return look(V3(14009.4, 3.9, -23.6):Lerp(V3(14009.8, 3.8, -21.4), e), V3(14010.1, 3.72, -17.5)), lerp(40, 32, e), 0.001
 end})
 -- 17  a market stall's coins lift off, one by one
 D(17, 24.94, 26.22, {focus = function() return 9 end, focusR = 14, far = 0.1, update = function(t, k, S)
@@ -163,7 +163,7 @@ end})
 D(18, 26.22, 27.44, {focus = function() return 5 end, focusR = 6, far = 0.2, update = function(t, k, S)
   local st = H.w4(S, t, {}); town(S, t, "gasp", st.seEye); heroDo(S, t, "shocked", UP); hazDo(S, t, "shock", {neck = {rad(26), 0, 0}})
   local hz = st.haz.Position
-  return look(hz + V3(2.4, 1.4, -3.8), hz + V3(0, 1.8 + 5 * k, 0)), 56, 0.002
+  return look(hz + V3(2.8, 1.4, -4.6), hz + V3(0, 1.8 + 5 * k, 0)), 56, 0.002
 end})
 -- 19  ACT 2: rain going backward: the whole town streaks gold into the mouth
 D(19, 27.44, 29.36, {update = function(t, k, S)

@@ -1325,8 +1325,8 @@ local LEGH, TORH, HEADD, RIMPAD, SE_RIMBACK = 520, 680, 400, V3(14, 14, 14), 40
 -- ===== lighting =====
 H.PRE.lev4_gold = {ClockTime = 17.4, Brightness = 3.0, Exposure = 0.1, Ambient = C(190, 160, 110), Outdoor = C(220, 184, 130), AtmD = 0.05, AtmC = C(255, 218, 150), AtmDecay = C(255, 180, 90), Haze = 0.4, Glare = 0.4, Tint = C(255, 240, 214), Sat = 0.3, Con = 0.08, Bloom = 0.6, Diff = 1}
 H.PRE.lev4_dim = {ClockTime = 18.7, Brightness = 1.4, Exposure = 0.5, Ambient = C(132, 112, 100), Outdoor = C(150, 126, 108), AtmD = 0.05, AtmC = C(170, 122, 90), AtmDecay = C(60, 40, 40), Haze = 0.8, Glare = 0.2, Tint = C(255, 232, 210), Sat = 0.2, Con = 0.14, Bloom = 1.0, Diff = 0.9}
-H.PRE.lev4_dark = {ClockTime = 19.6, Brightness = 0.3, Exposure = 0.45, Ambient = C(56, 58, 96), Outdoor = C(66, 70, 112), AtmD = 0.05, AtmC = C(16, 18, 44), AtmDecay = C(6, 6, 18), Haze = 0.5, Glare = 0, Tint = C(255, 240, 226), Sat = 0.22, Con = 0.2, Bloom = 0.8, Diff = 0.6}
-H.PRE.lev4_night = {ClockTime = 21.5, Brightness = 0.5, Exposure = 0.75, Ambient = C(96, 100, 150), Outdoor = C(112, 118, 168), AtmD = 0.05, AtmC = C(34, 38, 86), AtmDecay = C(8, 10, 30), Haze = 0.5, Glare = 0, Tint = C(255, 242, 230), Sat = 0.22, Con = 0.2, Bloom = 0.9, Diff = 0.7}
+H.PRE.lev4_dark = {ClockTime = 19.6, Brightness = 0.9, Exposure = 1.0, Ambient = C(92, 100, 158), Outdoor = C(112, 122, 188), AtmD = 0.05, AtmC = C(16, 18, 44), AtmDecay = C(6, 6, 18), Haze = 0.5, Glare = 0, Tint = C(255, 240, 226), Sat = 0.22, Con = 0.2, Bloom = 0.8, Diff = 0.6}
+H.PRE.lev4_night = {ClockTime = 21.5, Brightness = 1.0, Exposure = 1.0, Ambient = C(100, 108, 160), Outdoor = C(120, 128, 190), AtmD = 0.05, AtmC = C(34, 38, 86), AtmDecay = C(8, 10, 30), Haze = 0.5, Glare = 0, Tint = C(255, 242, 230), Sat = 0.22, Con = 0.2, Bloom = 0.9, Diff = 0.7}
 H.SKY.lev4_gold = {1, 1, C(255, 178, 66), 0}
 H.SKY.lev4_dim = {0.9, 0.9, C(140, 98, 74), 0}
 H.SKY.lev4_dark = {0.18, 0.5, C(36, 38, 70), 0}
@@ -1650,24 +1650,24 @@ function H.coins4(S, t, st, o)
     local p = C4.p[i]
     if p then
       local a, s0 = C4.a[i], C4.st[i]
-      local cf, sz = FARC, 1.4
+      local cf, sz = FARC, 1.0
       local ground = (i > 100) and s0 or s0
       if t >= T4.coinBack - 0.02 then                                  -- the rain back: from the mouth down to where each coin came from
         local u = (t - (T4.coinBack + hash(i, 12) * 0.9)) / 1.7
         if u > 0 and u < 1 then
           local pos = mouth:Lerp(s0, eout(u)) + V3(0, 120 * sin(u * 3.14159) * (1 - u), 0)
           cf = CF(pos) * CFrame.Angles(t * 7 + i, t * 4, rad(90)); sz = 3 + 9 * (1 - u)
-        elseif u >= 1 and u < 1.9 then cf = CF(s0) * CFrame.Angles(0, i, rad(90)); sz = 1.4        -- they lie where they fell, then are gone from the frame
+        elseif u >= 1 and u < 1.9 then cf = CF(s0) * CFrame.Angles(0, i, rad(90)); sz = 1.0        -- they lie where they fell, then are gone from the frame
         end
       else
         local u1 = (t - a.t0) / a.up
         local u2 = (t - (a.t0 + a.up)) / a.fly
         if u1 > 0 and u2 < 1 then
           local p1 = s0 + V3(sin(i) * 0.6, a.rise * (math.min(u1, 1) ^ 2), cos(i) * 0.6)
-          if u2 <= 0 then cf = CF(p1) * CFrame.Angles(t * 6 + i, t * 3, rad(90)); sz = 1.4
+          if u2 <= 0 then cf = CF(p1) * CFrame.Angles(t * 6 + i, t * 3, rad(90)); sz = 1.0
           else
             local pos = p1:Lerp(mouth, ein(u2)) + V3(sin(i * 3 + u2 * 6) * 40 * (1 - u2), 80 * sin(u2 * 3.14159), cos(i * 3 + u2 * 6) * 40 * (1 - u2))
-            cf = CF(pos) * CFrame.Angles(t * 8 + i, t * 5, rad(90)); sz = 1.4 + 14 * u2
+            cf = CF(pos) * CFrame.Angles(t * 8 + i, t * 5, rad(90)); sz = 1.0 + 14 * u2
           end
         elseif u1 <= 0 then cf = FARC end
       end
@@ -1748,7 +1748,7 @@ function H.crownT(S, t, st, o)
   local N = S._cr
   if not N then N = {}; for _, c in ipairs(cm:GetChildren()) do N[c.Name] = c end; S._cr = N end
   local kingHead = st.king and (st.king.Position + V3(0, 2.7, 0)) or V3(14027, -2, -36)
-  local kp = S.act("King"); if kp then kingHead = headOf4(kp) + V3(0, 0.3, 0) end
+  local kp = S.act("King"); if kp then kingHead = headOf4(kp) + V3(0, 0.45, 0) end
   if kp and not S._kcHide then S._kcHide = true; local ac = kp:FindFirstChild("Golden Crown", true); if ac then for _, d in ipairs(ac:GetDescendants()) do if d:IsA("BasePart") then d.Transparency = 1 end end end end
   local hh = st.hero and heroHand(st.hero) or V3(14011, 0, -19)
   local cf, inWater = CF(kingHead), false
