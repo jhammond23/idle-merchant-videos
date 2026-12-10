@@ -1323,11 +1323,11 @@ H.DAWN = V3(16400, 6, -150)                       -- the thin line of dawn on th
 local LEGH, TORH, HEADD, RIMPAD, SE_RIMBACK = 520, 680, 400, V3(14, 14, 14), 40
 
 -- ===== lighting =====
-H.PRE.lev4_gold = {ClockTime = 17.4, Brightness = 3.6, Exposure = 0.5, Ambient = C(214, 184, 128), Outdoor = C(236, 204, 150), AtmD = 0.05, AtmC = C(255, 218, 150), AtmDecay = C(255, 180, 90), Haze = 0.4, Glare = 0.4, Tint = C(255, 240, 214), Sat = 0.3, Con = 0.08, Bloom = 1.4, Diff = 1}
+H.PRE.lev4_gold = {ClockTime = 17.4, Brightness = 3.0, Exposure = 0.1, Ambient = C(190, 160, 110), Outdoor = C(220, 184, 130), AtmD = 0.05, AtmC = C(255, 218, 150), AtmDecay = C(255, 180, 90), Haze = 0.4, Glare = 0.4, Tint = C(255, 240, 214), Sat = 0.3, Con = 0.08, Bloom = 0.6, Diff = 1}
 H.PRE.lev4_dim = {ClockTime = 18.7, Brightness = 1.4, Exposure = 0.5, Ambient = C(132, 112, 100), Outdoor = C(150, 126, 108), AtmD = 0.05, AtmC = C(170, 122, 90), AtmDecay = C(60, 40, 40), Haze = 0.8, Glare = 0.2, Tint = C(255, 232, 210), Sat = 0.2, Con = 0.14, Bloom = 1.0, Diff = 0.9}
 H.PRE.lev4_dark = {ClockTime = 19.6, Brightness = 0.3, Exposure = 0.45, Ambient = C(56, 58, 96), Outdoor = C(66, 70, 112), AtmD = 0.05, AtmC = C(16, 18, 44), AtmDecay = C(6, 6, 18), Haze = 0.5, Glare = 0, Tint = C(214, 222, 255), Sat = 0.1, Con = 0.2, Bloom = 1.1, Diff = 0.6}
 H.PRE.lev4_night = {ClockTime = 21.5, Brightness = 0.5, Exposure = 0.75, Ambient = C(96, 100, 150), Outdoor = C(112, 118, 168), AtmD = 0.05, AtmC = C(34, 38, 86), AtmDecay = C(8, 10, 30), Haze = 0.5, Glare = 0, Tint = C(240, 240, 255), Sat = 0.14, Con = 0.2, Bloom = 1.3, Diff = 0.7}
-H.SKY.lev4_gold = {1, 1, C(255, 196, 96), 0}
+H.SKY.lev4_gold = {1, 1, C(255, 178, 66), 0}
 H.SKY.lev4_dim = {0.9, 0.9, C(140, 98, 74), 0}
 H.SKY.lev4_dark = {0.18, 0.5, C(36, 38, 70), 0}
 H.SKY.lev4_night = {0.2, 0.5, C(60, 66, 120), 0}
@@ -1409,7 +1409,7 @@ function H.sePose(S, P, st)
   local eyeC = hcf * V3(0, 15, 178)
   local eye, halo = N.Eye, N.Halo
   if eye then eye.Size = V3(190, 190, 190) * eK; ps[#ps + 1] = eye; cfs[#cfs + 1] = CF(eyeC) end
-  if halo then halo.Size = V3(420, 420, 420) * eK; halo.Transparency = 0.86 - 0.06 * sin(t * 3.1); ps[#ps + 1] = halo; cfs[#cfs + 1] = CF(eyeC) end
+  if halo then halo.Size = V3(300, 300, 300) * eK; halo.Transparency = 0.93 - 0.04 * sin(t * 3.1); ps[#ps + 1] = halo; cfs[#cfs + 1] = CF(eyeC) end
   -- the mouth (round swirl of concentric gold and black discs)
   local mo = P.mouth or 0
   local mc = hcf * V3(0, -100, 176)
@@ -1581,8 +1581,8 @@ function H.haz4(S, t, st, o)
   if o.hazDark then dk = o.hazDark end
   if S._hdk ~= math.floor(dk * 40) then
     S._hdk = math.floor(dk * 40)
-    local sk = s:FindFirstChild("Skin", true); if sk then sk.Color = C(42, 34, 124):Lerp(C(6, 6, 14), dk) end
-    local h = s:FindFirstChild("Rim"); if h then h.OutlineTransparency = lerp(0.05, 0.9, dk); h.FillTransparency = lerp(0.66, 1, dk) end
+    local sk = s:FindFirstChild("Skin", true); if sk then sk.Color = C(16, 22, 64):Lerp(C(6, 6, 14), dk) end
+    local h = s:FindFirstChild("Rim"); if h then h.OutlineTransparency = lerp(0.05, 0.9, dk); h.FillTransparency = lerp(0.9, 1, dk); h.FillColor = C(30, 50, 120) end
     local bd = s:FindFirstChild("Body"); local e = bd and bd:FindFirstChild("BodyStarsPE"); if e then e.Rate = 60 * (1 - dk) end
     eyesOf(S, s, C(255, 252, 236), 84, (dk > 0.85) and 1 or 0)
   end
