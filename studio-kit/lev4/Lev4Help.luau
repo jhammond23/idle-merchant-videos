@@ -1327,8 +1327,8 @@ H.PRE.lev4_gold = {ClockTime = 0, Brightness = 3.2, Exposure = 0.5, Ambient = C(
 H.PRE.lev4_dim = {ClockTime = 0, Brightness = 1.7, Exposure = 0.5, Ambient = C(105, 132, 156), Outdoor = C(125, 156, 180), AtmD = 0.05, AtmC = C(26, 44, 72), AtmDecay = C(8, 18, 34), Haze = 0.5, Glare = 0, Tint = C(238, 250, 255), Sat = 0.1, Con = 0.16, Bloom = 0.55, Diff = 0.8}
 H.PRE.lev4_dark = {ClockTime = 0, Brightness = 1.1, Exposure = 0.9, Ambient = C(80, 104, 128), Outdoor = C(98, 124, 150), AtmD = 0.05, AtmC = C(18, 32, 58), AtmDecay = C(6, 12, 26), Haze = 0.5, Glare = 0, Tint = C(238, 250, 255), Sat = 0.12, Con = 0.18, Bloom = 0.55, Diff = 0.7}
 H.PRE.lev4_night = {ClockTime = 0, Brightness = 1.3, Exposure = 0.9, Ambient = C(90, 116, 142), Outdoor = C(110, 138, 164), AtmD = 0.05, AtmC = C(22, 38, 68), AtmDecay = C(8, 14, 30), Haze = 0.5, Glare = 0, Tint = C(238, 250, 255), Sat = 0.12, Con = 0.18, Bloom = 0.55, Diff = 0.7}
-H.SKY.lev4_gold = {1, 1, C(24, 46, 68), 0}
-H.SKY.lev4_dim = {0.9, 0.9, C(18, 34, 52), 0}
+H.SKY.lev4_gold = {1, 1, C(14, 30, 46), 0}
+H.SKY.lev4_dim = {0.9, 0.9, C(10, 20, 32), 0}
 H.SKY.lev4_dark = {0, 0, C(36, 38, 70), 0}
 H.SKY.lev4_night = {0, 0, C(60, 66, 120), 0}
 local light3 = H.light
