@@ -1317,7 +1317,7 @@ local T4 = {tagx = 8.59, bow = 13.59, knee = 17.19, laugh = 17.82, knelt = 22.34
   kneelSE = 59.02, spit = 64.76, pour = 66.73, hazOn = 68.92, coinBack = 69.4, kingBay = 70.82, fin = 79.11, endT = 84.33, mouthEnd = 89.46, likeT = 91.29}
 H.T4 = T4
 H.SE_ROOT = V3(14010, -30, -900)                  -- the Star Eater's feet (it faces +Z, toward the town); it kneels 260 studs closer
-H.HAZG = V3(13430, -30, -980)                     -- Lil Haz's star giant (left of the Star Eater from the jetty)
+H.HAZG = V3(13130, -30, -1100)                     -- Lil Haz's star giant (left of the Star Eater from the jetty)
 H.BAYPT = V3(14030, -8, -70)                      -- where the bay glitters (the pupil drops here)
 H.DAWN = V3(11600, 6, -150)                       -- the thin line of dawn on the open (west) horizon, over the sea
 local LEGH, TORH, HEADD, RIMPAD, SE_RIMBACK = 520, 680, 400, V3(14, 14, 14), 40
@@ -1375,74 +1375,72 @@ function H.seState(t, o)
   if o.se then for k, v in pairs(o.se) do P[k] = v end end
   return P
 end
--- put every piece of SEBody in place. P: state from seState; st: filled with eye / head / mouth / hand points for the shot cameras.
+-- put every piece of SEBody in place. P: state from seState; st: filled with eye / head / mouth points for the shot cameras.
+-- The Star Eater is now the imported "Starforged Behemoth" mesh (SEBody.Body): scaled, tilted and lowered toward the bay to read as a kneel.
+local SC = 7.5
+H.SE_SC = SC
 function H.sePose(S, P, st)
   local m = S.act("SEBody"); if not m then return end
   local N = S._se
   if not N then N = {}; for _, c in ipairs(m:GetChildren()) do N[c.Name] = c end; S._se = N end
-  local r, k, t = P.root, P.k or 0, P.t or 0
+  local k, t = P.k or 0, P.t or 0
+  local FAR = CF(0, -4000, 0)
   local ps, cfs = {}, {}
-  local back = r.LookVector * SE_RIMBACK                           -- the gold twin of each piece sits behind it (r.LookVector is the giant's BACK: it faces +Z)
   local function put(name, cf, size)
     local p = N[name]; if not p then return end
     if size and p.Size ~= size then p.Size = size end
     ps[#ps + 1] = p; cfs[#cfs + 1] = cf
-    local tw = N["R_" .. name]
-    if tw then
-      if size and tw.Size ~= size + RIMPAD then tw.Size = size + RIMPAD end
-      ps[#ps + 1] = tw; cfs[#cfs + 1] = (name == "FingerR") and CF(0, -4000, 0) or (cf + back)
-    end
   end
-  local FAR = CF(0, -4000, 0)
-  local hLeg = LEGH * (1 - 0.55 * k)
-  put("LegL", r * CF(-115, hLeg / 2, 0), V3(190, hLeg, 190))
-  put("LegR", r * CF(115, hLeg / 2, 0), V3(190, hLeg, 190))
-  local sk = math.max(k, 0.02)
-  if k > 0.04 then
-    put("ShinL", r * CF(-115, 85, -280 * k), V3(170, 170, 560 * sk)); put("ShinR", r * CF(115, 85, -280 * k), V3(170, 170, 560 * sk))
-  else put("ShinL", FAR, V3(2, 2, 2)); put("ShinR", FAR, V3(2, 2, 2)) end
-  local tp = r * CF(0, hLeg - 40, 0) * CFrame.Angles((P.lean or 0) + rad(12) * k, 0, 0)
-  put("Torso", tp * CF(0, TORH / 2, 0), V3(440, TORH, 300))
-  local shL, shR = tp * V3(-255, 600, 0), tp * V3(255, 600, 0)
-  put("ShL", CF(shL), V3(240, 240, 240)); put("ShR", CF(shR), V3(240, 240, 240))
-  local np = tp * CF(0, TORH - 20, 10) * CFrame.Angles(0, P.hy or 0, 0) * CFrame.Angles(P.hp or 0, 0, 0)
-  local hcf = np * CF(0, 170, 0)
-  put("Head", hcf, V3(HEADD, HEADD, HEADD))
-  local fwd = -hcf.LookVector                                       -- the head's front
-  -- the eye, its halo, and (set later by sePupil) the pupil
+  for _, n in ipairs({"LegL", "LegR", "ShinL", "ShinR", "Torso", "ShL", "ShR", "Head", "HandL", "HandR", "ArmL", "ArmR", "ChestWin"}) do put(n, FAR); put("R_" .. n, FAR) end
+  for i = 2, 6 do put("M" .. i, FAR) end
+  local R = H.SE_ROOT + V3(0, -250 * k, -100 + 280 * k)
+  local pitch = rad(6) * k + 0.2 * (P.hp or 0) + (P.lean or 0)
+  local base = CF(R) * CFrame.Angles(0, 0.45 * (P.hy or 0), 0) * CFrame.Angles(pitch, 0, 0)
+  local Mcf = base * CF(0, 86 * SC, 0) * CFrame.Angles(0, math.pi, 0)
+  local function L(x, y, z) return Mcf * CF(x * SC, y * SC, z * SC) end
+  local fwd = Mcf.LookVector
+  local function face(p) return CFrame.lookAt(p, p + fwd) end
+  local bd = N.Body
+  if bd then
+    put("Body", Mcf)
+    local gl = N.Glow; if gl then gl.Transparency = (P.glowT or 0.42) + 0.08 * sin(t * 2.0); put("Glow", Mcf) end
+    put("RimM", Mcf * CF(0, 0, -SE_RIMBACK * 0.6))
+  end
+  -- the one star-eye: iris ring (cold white-cyan), white core, soft halo, a small pupil that looks at things
   local eK = P.eyeK or 1
-  local eyeC = hcf * V3(0, 15, 178)
-  local eye, halo = N.Eye, N.Halo
-  if eye then eye.Size = V3(190, 190, 190) * eK; ps[#ps + 1] = eye; cfs[#cfs + 1] = CF(eyeC) end
-  if halo then halo.Size = V3(300, 300, 300) * eK; halo.Transparency = 0.93 - 0.04 * sin(t * 3.1); ps[#ps + 1] = halo; cfs[#cfs + 1] = CF(eyeC) end
-  -- the mouth (round swirl of concentric gold and black discs)
+  local eyeC = L(1, 48, -39).Position
+  local ep = eyeC + fwd * (3 * SC)
+  local iris, eye, halo = N.Iris, N.Eye, N.Halo
+  if iris then iris.Transparency = 0.25; put("Iris", face(eyeC + fwd * (1 * SC)), V3(30, 27, 5) * SC * eK) end
+  if eye then put("Eye", face(ep), V3(16, 15, 5) * SC * eK) end
+  if halo then halo.Transparency = 0.9 - 0.04 * sin(t * 3.1); put("Halo", face(ep + fwd * 20), V3(46, 46, 8) * SC * eK) end
+  local fl = N.EyeStar; if fl then put("EyeStar", CF(ep + fwd * (6 * SC))) end
+  -- the mouth: a swirl of stars (always turning, wider while it eats)
   local mo = P.mouth or 0
-  local mc = hcf * V3(0, -100, 176)
-  local on = mo > 0.03
-  local dia = 20 + 190 * mo
-  local fr = {1, 0.86, 0.66, 0.52, 0.34, 0.2}
-  for i = 1, 6 do
-    local d = N["M" .. i]
-    if d then
-      if on then
-        local pos = mc + fwd * (i * 3 - 2)
-        d.Size = V3(4, dia * fr[i], dia * fr[i]); d.Transparency = 0
-        ps[#ps + 1] = d; cfs[#cfs + 1] = CFrame.lookAt(pos, pos + fwd) * CFrame.Angles(0, rad(90), 0)
-      else d.Transparency = 1; ps[#ps + 1] = d; cfs[#cfs + 1] = FAR end
+  local mc = L(1, 17, -34).Position + fwd * 6
+  local vs = 0.55 + 0.6 * mo
+  local mCF = face(mc)
+  local m1 = N.M1
+  if m1 then m1.Transparency = 0.3 - 0.2 * mo; put("M1", mCF * CFrame.Angles(0, rad(90), 0) * CF(0, 0, 0), V3(5, 80 * vs, 80 * vs)) end
+  for i = 1, 60 do
+    local s = N["CS" .. i]
+    if s then
+      local rr = (4 + 52 * (i / 60) ^ 0.8) * vs
+      local an = i * 0.52 + t * (1.2 - 0.6 * i / 60) * (0.7 + mo)
+      ps[#ps + 1] = s; cfs[#cfs + 1] = mCF * CF(rr * cos(an), rr * sin(an), -(4 + 4 * ((i * 7) % 5)))
     end
   end
-  local mp = S.act("SEMouth")
   local mouthW = mc + fwd * 14
+  local mp = S.act("SEMouth")
   if mp then
     mp.CFrame = CFrame.lookAt(mouthW, mouthW + fwd)
     local sw, so = S.act("SEMouthSwirl"), S.act("SEMouthOut")
     if sw then sw.CFrame = CF(mouthW) end
-    if so then so.CFrame = CFrame.lookAt(mouthW, mouthW + fwd) * CFrame.Angles(-rad(90), 0, 0) end        -- its Top (the emit direction) points out of the mouth
+    if so then so.CFrame = CFrame.lookAt(mouthW, mouthW + fwd) * CFrame.Angles(-rad(90), 0, 0) end
     local rIn = math.floor(P.mouth * 100 * math.max(P.eatSky or 0, P.eatTown or 0) + 0.5)
     local rOut = math.floor((P.spit or 0) * 100 + 0.5)
     if S._seIn ~= rIn then S._seIn = rIn; S.rate("SEMouthSwirl", rIn) end
     if S._seOut ~= rOut then S._seOut = rOut; S.rate("SEMouthOut", rOut * 1.2) end
-    -- beams: from sky points (stars) or from the town (coins) into the mouth
     local a = math.max(P.eatSky or 0, P.eatTown or 0)
     local mode = ((P.eatTown or 0) > (P.eatSky or 0)) and "town" or "sky"
     for i = 1, 6 do
@@ -1460,65 +1458,32 @@ function H.sePose(S, P, st)
       end
     end
   end
-  -- the chest window with its slow spiral of swallowed stars (no water)
-  local cwp = N.ChestWin
-  if cwp then
-    if P.chest then
-      local cw = tp * CF(0, 330, 152) * CFrame.Angles(0, -rad(90), 0)
-      cwp.Size = V3(3, 300, 300); ps[#ps + 1] = cwp; cfs[#cfs + 1] = cw
-      for i = 1, 60 do
-        local s = N["CS" .. i]
-        if s then
-          local rr = 14 + 128 * (i / 60) ^ 0.8
-          local an = i * 0.52 + t * (0.45 - 0.2 * i / 60)
-          ps[#ps + 1] = s; cfs[#cfs + 1] = tp * CF(0, 330, 158 + 5 * ((i * 7) % 5)) * CF(rr * cos(an), rr * sin(an), 0)
-        end
-      end
-    else
-      ps[#ps + 1] = cwp; cfs[#cfs + 1] = FAR
-      for i = 1, 60 do local s = N["CS" .. i]; if s then ps[#ps + 1] = s; cfs[#cfs + 1] = FAR end end
-    end
-  end
-  -- arms: one stretchy link from each shoulder to its hand (the hand can reach all the way to the dock)
-  local function hand(side, sh)
-    local hang = sh + r:VectorToWorldSpace(V3(side * 40, -560, 70))
-    local knee = r * V3(side * 210, hLeg + 20, 250)
-    local chinP = hcf * V3(side * 100, -170, 250)
-    local h = hang:Lerp(knee, k):Lerp(chinP, P.chin or 0)
-    return h
-  end
-  local hL, hR = hand(-1, shL), hand(1, shR)
-  if P.handL then hL = hL:Lerp(P.handL, P.handLa or 1) end
+  -- the ray of starlight that comes down out of its eye and touches the king's crown (shots 20-21)
   local reach = P.reach or 0
-  local tipPos, fingerLen
   if reach > 0.02 and P.reachTip then
-    local hh = P.reachTip + V3(14, 300, -240)                       -- the hand hangs above-and-behind the fingertip
-    hR = hR:Lerp(hh, reach); tipPos = P.reachTip
-  end
-  local function arm(name, sh, h)
-    local len = (h - sh).Magnitude
-    if len > 2 then put(name, CFrame.lookAt((sh + h) / 2, h) * CFrame.Angles(0, rad(90), 0), V3(len, 120, 120)) end
-  end
-  arm("ArmL", shL, hL); arm("ArmR", shR, hR)
-  put("HandL", CF(hL), V3(200, 200, 200)); put("HandR", CF(hR), V3(200, 200, 200))
-  if tipPos and reach > 0.02 then
-    local len = (tipPos - hR).Magnitude
-    put("FingerR", CFrame.lookAt((hR + tipPos) / 2, tipPos), V3(14, 14, len * 1.1))
+    local tip = P.reachTip
+    local from = eyeC:Lerp(tip + V3(0, 900, 0), 0.0)
+    local len = (tip - from).Magnitude
+    local w = 9 * reach
+    put("FingerR", CFrame.lookAt((from + tip) / 2, tip), V3(w, w, len))
+    st.seRayTip = tip
   else put("FingerR", FAR, V3(2, 2, 2)) end
   workspace:BulkMoveTo(ps, cfs, Enum.BulkMoveMode.FireCFrameChanged)
-  st.seCF = r; st.seHead = hcf.Position; st.seEye = eyeC; st.seFwd = fwd; st.seMouth = mouthW; st.seHeadCF = hcf
-  st.seChest = tp * V3(0, 330, 152); st.seHandR = hR; st.seHandL = hL; st.seTop = hcf * V3(0, 330, 0); st.seTP = tp
+  st.seCF = CF(R); st.seHead = L(0, 52, -26).Position; st.seEye = eyeC; st.seFwd = fwd; st.seMouth = mouthW; st.seHeadCF = L(0, 52, -26)
+  st.seChest = L(0, 5, -30).Position; st.seHandR = L(-60, -70, -50).Position; st.seHandL = L(60, -60, -50).Position
+  st.seTop = L(0, 90, -20).Position; st.seTP = Mcf
   st.seMouthOpen = mo
 end
--- the pupil: a black ball on the eye's surface that looks at a world point; it shrinks and widens
+-- the pupil: a small dark-teal disc on the star-eye that looks at a world point; it shrinks and widens
 function H.sePupil(S, P, st, look)
   local pu = S.act("SEBody") and S._se and S._se.Pupil; if not pu or not st.seEye then return end
-  local eK = P.eyeK or 1
-  local dir = (look or (st.seEye + st.seFwd * 100)) - st.seEye
-  dir = (dir.Magnitude > 1) and dir.Unit or st.seFwd
-  local pD = 70 * (P.pupil or 1) * eK
-  pu.Size = V3(pD, pD, pD)
-  pu.CFrame = CF(st.seEye + dir * (95 * eK - 0.2 * pD))
+  local d = (look or (st.seEye + st.seFwd * 100)) - st.seEye
+  d = (d.Magnitude > 1) and d.Unit or st.seFwd
+  local lat = d - st.seFwd * d:Dot(st.seFwd)
+  local off = (lat.Magnitude > 1e-3) and (lat.Unit * math.min(lat.Magnitude * 1.5, 1) * 3.5 * SC) or V3()
+  local pD = 5 * SC * (P.pupil or 1) * (P.eyeK or 1)
+  local pos = st.seEye + st.seFwd * (5.2 * SC) + off
+  pu.Size = V3(pD, pD, pD * 0.35); pu.CFrame = CFrame.lookAt(pos, pos + st.seFwd)
 end
 
 -- ===== the stars (the dome built by Part 3): the ones it keeps eating, the last ones it swallows, and the pour back =====
@@ -1535,7 +1500,7 @@ function H.stars4(S, t, st, o)
           local a0 = Instance.new("Attachment"); a0.Name = "TA0"; a0.Position = V3(0, p.Size.X * 0.5, 0); a0.Parent = p
           local a1 = Instance.new("Attachment"); a1.Name = "TA1"; a1.Position = V3(0, -p.Size.X * 0.5, 0); a1.Parent = p
           local tr = Instance.new("Trail"); tr.Name = "SeTrail"; tr.Attachment0 = a0; tr.Attachment1 = a1; tr.FaceCamera = true; tr.LightEmission = 1; tr.Lifetime = 0.25 * (S.SLOW or 3)
-          tr.Color = ColorSequence.new(C(255, 252, 232), C(255, 206, 100)); tr.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1)}); tr.Parent = p
+          tr.Color = ColorSequence.new(C(245, 252, 255), C(150, 220, 255)); tr.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1)}); tr.Parent = p
         end
       end
     end

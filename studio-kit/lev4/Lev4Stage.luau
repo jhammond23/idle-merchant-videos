@@ -741,6 +741,7 @@ for n = 1, 68 do S[n] = all3 end
 -- white-gold star-eye, a faint star-dust rim, a round swirl mouth only while it eats. Black and gold only. No armour, no helmet, no fins.
 TAGSTYLE.none = {bg = {C(255, 252, 232), C(255, 214, 110)}, fg = C(18, 12, 4), st = C(0, 0, 0)}     -- 1 OF NONE: solid white-gold, black stroke
 TAGSTYLE.ghost = {bg = {C(16, 16, 20), C(0, 0, 0)}, fg = C(255, 236, 170), st = C(255, 255, 255)}   -- SHOULD NOT EXIST, UP THERE: NEVER SEEN
+local SE_SC = 7.5
 local SE_BLK = C(3, 3, 5)
 local SE_GOLD = C(255, 232, 168)
 -- the Star Eater: SEBody (positioned every frame by H.sePose in Lev4Help)
@@ -761,19 +762,19 @@ function G.star4()
   for _, n in ipairs({"LegL", "LegR", "ShinL", "ShinR", "Torso", "ShL", "ShR", "Head", "HandL", "HandR", "FingerR"}) do blk(n, V3(100, 100, 100), false) end
   for _, n in ipairs({"ArmL", "ArmR"}) do blk(n, V3(100, 100, 100), true) end
   -- the one eye: neon ball, black pupil in front, soft halo, a light
-  local eye = ell("Eye", V3(190, 190, 190), CF(0, -4000, 0), C(255, 246, 214), M.Neon, m); eye.CastShadow = false
-  local lt = Instance.new("PointLight"); lt.Color = C(255, 236, 170); lt.Range = 60; lt.Brightness = 4; lt.Shadows = false; lt.Parent = eye
-  local halo = ell("Halo", V3(420, 420, 420), CF(0, -4000, 0), C(255, 238, 180), M.Neon, m); halo.CastShadow = false; halo.Transparency = 0.84
-  local pu = ell("Pupil", V3(70, 70, 70), CF(0, -4000, 0), C(2, 2, 4), M.SmoothPlastic, m); pu.CastShadow = false
+  local eye = ell("Eye", V3(190, 190, 190), CF(0, -4000, 0), C(246, 253, 255), M.Neon, m); eye.CastShadow = false
+  local lt = Instance.new("PointLight"); lt.Color = C(200, 236, 255); lt.Range = 60; lt.Brightness = 4; lt.Shadows = false; lt.Parent = eye
+  local halo = ell("Halo", V3(420, 420, 420), CF(0, -4000, 0), C(190, 232, 255), M.Neon, m); halo.CastShadow = false; halo.Transparency = 0.84
+  local pu = ell("Pupil", V3(70, 70, 70), CF(0, -4000, 0), C(20, 52, 66), M.SmoothPlastic, m); pu.CastShadow = false
   -- the mouth: concentric gold and black discs (a round swirl); only visible while it eats
   for i = 1, 6 do
-    local d = G.part("M" .. i, V3(4, 100, 100), CF(0, -4000, 0), (i % 2 == 1) and C(255, 226, 140) or C(2, 2, 4), (i % 2 == 1) and M.Neon or M.SmoothPlastic, Enum.PartType.Cylinder, m)
+    local d = G.part("M" .. i, V3(4, 100, 100), CF(0, -4000, 0), C(214, 242, 255), M.Neon, Enum.PartType.Cylinder, m)
     d.CastShadow = false
   end
   -- the chest window: a dark disc with swallowed stars turning slowly in front of it (shown in the "inside its chest" shot only)
   local cw = G.part("ChestWin", V3(3, 300, 300), CF(0, -4000, 0), C(6, 8, 24), M.SmoothPlastic, Enum.PartType.Cylinder, m); cw.CastShadow = false
   for i = 1, 60 do
-    local s = G.part("CS" .. i, V3(1, 1, 1) * (12 + 14 * ((i * 37) % 10) / 10), CF(0, -4000, 0), (i % 5 == 0) and C(255, 214, 120) or C(255, 250, 232), M.Neon, Enum.PartType.Ball, m); s.CastShadow = false
+    local s = G.part("CS" .. i, V3(1, 1, 1) * (12 + 14 * ((i * 37) % 10) / 10), CF(0, -4000, 0), (i % 5 == 0) and C(150, 228, 255) or C(246, 253, 255), M.Neon, Enum.PartType.Ball, m); s.CastShadow = false; s.Size = V3(1, 1, 1) * (7 + 8 * ((i * 37) % 10) / 10)
   end
   -- star-dust along the edge of the head, shoulders and chest
   for _, n in ipairs({"Head", "Torso", "ShL", "ShR"}) do
@@ -782,21 +783,47 @@ function G.star4()
     if e then e.Shape = Enum.ParticleEmitterShape.Sphere; e.ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface; e.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward end
   end
   hlight(m, "Rim", SE_GOLD, 0.4, 1, false)             -- Highlights may not draw far away: the gold twins above are the reliable rim
+  do
+    local rh = m:FindFirstChild("Rim"); if rh then rh:Destroy() end
+    local FP = m:FindFirstChild("FingerR"); if FP then FP.Color = C(205, 240, 255); FP.Material = M.Neon; FP.Transparency = 0.12 end
+    for _, nm in ipairs({"Head", "Torso", "ShL", "ShR"}) do local pp = m:FindFirstChild(nm); if pp then for _, c in ipairs(pp:GetChildren()) do if c:IsA("ParticleEmitter") then c:Destroy() end end end end
+    local SRC = workspace:FindFirstChild("StarEater"); local MESH = SRC and SRC:FindFirstChild("Mesh_0")
+    if MESH then
+      local SA = MESH:FindFirstChildOfClass("SurfaceAppearance")
+      local function mp(name, mul, mat, col, tex, tr)
+        local p = MESH:Clone(); p.Name = name
+        if name ~= "Body" then for _, c in ipairs(p:GetChildren()) do c:Destroy() end end
+        p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false; p.Massless = true
+        p.Size = MESH.Size * SE_SC * mul; p.CFrame = CF(0, -4000, 0)
+        if mat then p.Material = mat; p.Color = col; p.TextureID = tex or ""; p.Transparency = tr end
+        p.Parent = m; return p
+      end
+      mp("Body", 1)
+      mp("Glow", 1.004, M.Neon, C(210, 240, 255), SA and SA.ColorMap or "", 0.42)                 -- the cracks glow from inside
+      mp("RimM", 1.04, M.Neon, C(150, 214, 255), "", 0.6)                                          -- soft cold rim behind it
+      local body = m.Body
+      aura(body, "SEDust", {col = C(235, 250, 255), s0 = 36, s1 = 2, a0 = 0.05, l0 = 2.5, l1 = 4.5, v0 = 10, v1 = 40, spread = 180, le = 1, li = 0, tex = SPARK, acc = V3(0, 25, 0)}, 40)
+      local iris = ell("Iris", V3(100, 100, 20), CF(0, -4000, 0), C(175, 228, 255), M.Neon, m); iris.CastShadow = false
+      local es = G.part("EyeStar", V3(2, 2, 2), CF(0, -4000, 0), C(255, 255, 255), M.Neon, Enum.PartType.Ball, m); es.Transparency = 1; es.CastShadow = false
+      aura(es, "SEFlare", {col = C(240, 252, 255), s0 = 520, s1 = 460, a0 = 0.35, l0 = 1.0, l1 = 1.0, v0 = 0, v1 = 0, spread = 0, le = 1, li = 0, tex = SPARK}, 4)
+      for _, nm in ipairs({"Body", "Glow", "RimM"}) do local pp = m:FindFirstChild(nm); if pp then pp:SetAttribute("SEmesh", true) end end
+    end
+  end
   m.Parent = stage()
   -- the mouth anchor: swirl sparks and the star beams meet here (moved by H.sePose)
   local mp = G.part("SEMouth", V3(2, 2, 2), CF(0, -4000, 0), C(255, 226, 140), M.Neon, Enum.PartType.Ball); mp.Transparency = 1; mp.CastShadow = false
   -- inflow sparks (spawn on a sphere around the mouth and rush in) and outflow sparks (the spit); both are their own parts, moved to the mouth every frame
-  local sw = G.emitter("SEMouthSwirl", CF(0, -4000, 0), {rate = 0, col = C(255, 232, 168), s0 = 22, s1 = 2, a0 = 0, l0 = 0.5, l1 = 0.9, v0 = 200, v1 = 380, spread = 10, le = 1, li = 0, tex = SPARK, drag = 0})
+  local sw = G.emitter("SEMouthSwirl", CF(0, -4000, 0), {rate = 0, col = C(220, 246, 255), s0 = 22, s1 = 2, a0 = 0, l0 = 0.5, l1 = 0.9, v0 = 200, v1 = 380, spread = 10, le = 1, li = 0, tex = SPARK, drag = 0})
   sw.Size = V3(300, 300, 300)
   local swe = pe(sw, "SEMouthSwirl"); if swe then swe.Shape = Enum.ParticleEmitterShape.Sphere; swe.ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface; swe.ShapeInOut = Enum.ParticleEmitterShapeInOut.Inward end
-  G.emitter("SEMouthOut", CF(0, -4000, 0), {rate = 0, col = C(255, 244, 214), s0 = 30, s1 = 6, a0 = 0, l0 = 1.0, l1 = 2.0, v0 = 200, v1 = 420, spread = 25, le = 1, li = 0, tex = SPARK, drag = 0})
+  G.emitter("SEMouthOut", CF(0, -4000, 0), {rate = 0, col = C(235, 250, 255), s0 = 30, s1 = 6, a0 = 0, l0 = 1.0, l1 = 2.0, v0 = 200, v1 = 420, spread = 25, le = 1, li = 0, tex = SPARK, drag = 0})
   -- star beams: six Neon beams from points in the sky to the mouth (they only show while it eats)
   local ma = Instance.new("Attachment"); ma.Name = "MouthAtt"; ma.Parent = mp
   for i = 1, 6 do
     local src = G.part("SEBeamSrc" .. i, V3(1, 1, 1), CF(0, -4000, 0), white3, M.SmoothPlastic, Enum.PartType.Ball); src.Transparency = 1; src.CastShadow = false
     local a0 = Instance.new("Attachment"); a0.Parent = src
     local b = Instance.new("Beam"); b.Name = "Beam"; b.Attachment0 = a0; b.Attachment1 = ma; b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0
-    b.Color = ColorSequence.new(C(255, 252, 232), C(255, 206, 90)); b.Segments = 14; b.Width0 = 90; b.Width1 = 8
+    b.Color = ColorSequence.new(C(246, 253, 255), C(140, 215, 255)); b.Segments = 14; b.Width0 = 90; b.Width1 = 8
     b.CurveSize0 = ((i % 2 == 0) and 1 or -1) * (240 + 40 * i); b.CurveSize1 = ((i % 2 == 0) and -1 or 1) * 160
     b.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0.35), NumberSequenceKeypoint.new(1, 0.1)})
     b.Enabled = false; b.Parent = src
