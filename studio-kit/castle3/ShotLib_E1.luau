@@ -71,8 +71,8 @@ mk(301, 0.00, 2.60, DAWN, function(lt, dur, k, S)
   if lt >= 0 and once(S, "slam") then H.burst(S, "Dust", hit, 50); H.burst(S, "Spark", hit + V3(0, 1, 0), 18) end
   jump(S, hit, 9, lt, 0, 0.9)
   if floor(lt * 12) ~= S._fz then S._fz = floor(lt * 12); H.burst(S, "Spark", fusePos(rig), 4) end   -- fuse sparks
-  local cam = (P - OUT * 10 + V3(0, 5.5, 0) - TAN * 1.0):Lerp(P - OUT * 8.5 + V3(0, 5.2, 0) - TAN * 0.8, S.ease(k))
-  return look(cam, eye:Lerp(P + V3(0, 4, 0), 0.4)), lerp(66, 60, S.ease(k)), (lt < 0.25) and 0.05 * (1 - lt / 0.25) or 0.004
+  local cam = (P - OUT * 26 + V3(0, 9, 0) - TAN * 2.0):Lerp(P - OUT * 23 + V3(0, 8.5, 0) - TAN * 1.5, S.ease(k))
+  return look(cam, eye:Lerp(P + V3(0, 4, 0), 0.5)), lerp(66, 60, S.ease(k)), (lt < 0.25) and 0.05 * (1 - lt / 0.25) or 0.004
 end)
 -- 2  Pebble's tiny face, looking up, a gulp
 mk(302, 2.60, 4.50, DAWN, function(lt, dur, k, S)
@@ -80,7 +80,7 @@ mk(302, 2.60, 4.50, DAWN, function(lt, dur, k, S)
   local gulp = sm(0.9, 1.05, lt) * (1 - sm(1.05, 1.3, lt))
   rig.Model:ScaleTo(K.PEBS * (1 + 0.07 * gulp))
   local f = V3(eye.X - P.X, 0, eye.Z - P.Z).Unit; local side = f:Cross(V3(0, 1, 0))
-  local cam = (P + f * 2.6 - side * 3.2 + V3(0, 1.7, 0)):Lerp(P + f * 2.2 - side * 2.9 + V3(0, 1.9, 0), S.ease(k))
+  local cam = (P + f * 2.6 - TAN * 3.4 + V3(0, 1.7, 0)):Lerp(P + f * 2.2 - TAN * 3.0 + V3(0, 1.9, 0), S.ease(k))
   return look(cam, P + V3(0, 3.1, 0) + f * 1.0), lerp(40, 34, S.ease(k)), 0.003
 end)
 -- 3  EVERY FOLLOW: a survivor runs in the gate, the giant's legs behind
