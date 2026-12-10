@@ -1385,7 +1385,7 @@ function H.sePose(S, P, st)
     local tw = N["R_" .. name]
     if tw then
       if size and tw.Size ~= size + RIMPAD then tw.Size = size + RIMPAD end
-      ps[#ps + 1] = tw; cfs[#cfs + 1] = cf + back
+      ps[#ps + 1] = tw; cfs[#cfs + 1] = (name == "FingerR") and CF(0, -4000, 0) or (cf + back)
     end
   end
   local FAR = CF(0, -4000, 0)
@@ -1498,7 +1498,7 @@ function H.sePose(S, P, st)
   put("HandL", CF(hL), V3(200, 200, 200)); put("HandR", CF(hR), V3(200, 200, 200))
   if tipPos and reach > 0.02 then
     local len = (tipPos - hR).Magnitude
-    put("FingerR", CFrame.lookAt((hR + tipPos) / 2, tipPos), V3(40, 40, len * 1.1))
+    put("FingerR", CFrame.lookAt((hR + tipPos) / 2, tipPos), V3(14, 14, len * 1.1))
   else put("FingerR", FAR, V3(2, 2, 2)) end
   workspace:BulkMoveTo(ps, cfs, Enum.BulkMoveMode.FireCFrameChanged)
   st.seCF = r; st.seHead = hcf.Position; st.seEye = eyeC; st.seFwd = fwd; st.seMouth = mouthW; st.seHeadCF = hcf

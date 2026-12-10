@@ -59,7 +59,7 @@ D(20, 29.36, 30.77, {focus = function() return 30 end, focusR = 60, far = 0.04, 
   local st = H.w4(S, t, {kingLook = KS})
   local kg = kingDo(S, t, "shock", {ls = {rad(30), 0, rad(-20)}, rs = {rad(30), 0, rad(20)}}); town(S, t, "gasp", st.seMouth)
   local kh = headOf(kg); local tip = st.tip or (kh + V3(0, 8, 0))
-  return look(kh + V3(-4, 2.2, 11), tip + V3(0, 10, 0)), 70, 0.002
+  return look(kh + V3(-27, 5.5, 2), kh + V3(1, 9, -6)), 66, 0.002
 end})
 -- 21  the gold lifts off the crown in a ribbon and goes up the finger; the crown turns grey; then the king's face
 D(21, 30.77, 31.98, {focus = function() return 7 end, focusR = 10, far = 0.2, update = function(t, k, S)
