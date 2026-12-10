@@ -43,10 +43,11 @@ mk(101, true, 0.00, 1.40, function(t, k, S, night)
 end)
 -- 2  1.40-2.80  a villager runs in through the gate, +1 pops
 local function gateShot(t, k, S, night)
-  local out, inside = V3(CX, GY, 52), V3(CX, GY, 33)
+  local out, inside = V3(CX, GY, 51), V3(CX, GY, 33)
+  H.gate(1)
   local v = S.act("V1")
-  if v then M.walk(v, t, 1.45, 2.45, out, inside, {y = GY + (v:GetAttribute("Hip") or 3)}); if t > 2.45 then S.face(v, "smile") end end
-  local cam = V3(CX + 15, 5.2, 57):Lerp(V3(CX + 12, 5.6, 52), S.ease(k))
+  if v then M.walk(v, t, 1.45, 2.55, out, inside, {y = GY + (v:GetAttribute("Hip") or 3)}); if t > 2.45 then S.face(v, "smile") end end
+  local cam = V3(CX + 17, 4.6, 66):Lerp(V3(CX + 13, 5.2, 61), S.ease(k))
   local vp = v and v:GetPivot().Position or inside
   local plus = S.act("Plus1")
   if plus then
@@ -54,7 +55,7 @@ local function gateShot(t, k, S, night)
     if u > 0 then plus.CFrame = CF(vp + V3(0, 3.2 + 0.6 * sm(2.35, 3.0, t), 0), cam) * ANG(0, rad(180), 0); plus.Size = V3(3.4, 2.2, 0.05) * (0.4 + 0.6 * eout(u)) else plus.CFrame = CF(0, -300, 0) end
   end
   if t > 2.35 and once(S, "pop") then H.burst(S, "Spark", vp + V3(0, 3.8, 0), 30) end
-  return look(cam, vp:Lerp(V3(CX, 0, 42), 0.35) + V3(0, 2.6, 0)), 58
+  return look(cam, V3(CX, 6.5, 40):Lerp(vp + V3(0, 2.5, 0), 0.45)), 56
 end
 mk(102, false, 1.40, 2.80, gateShot); mk(102, true, 1.40, 2.80, gateShot)
 -- 3  2.80-3.99  the courtyard full of survivors inside the gates
@@ -67,7 +68,7 @@ local function crowdShot(t, k, S, night)
 end
 mk(103, false, 2.80, 3.99, crowdShot); mk(103, true, 2.80, 3.99, crowdShot)
 -- 4  4.27-5.30  "Every share": a stone slams into the wall (+1 STONE)
-local SLOT_C, SLOT_K = 6, 58
+local SLOT_C, SLOT_K = 6, 5
 local function stoneShot(t, k, S, night)
   local wall = S.stage:FindFirstChild("StoneWall")
   local target = wall and wall:FindFirstChild("S" .. (SLOT_C * 76 + SLOT_K + 1))
@@ -85,8 +86,8 @@ local function stoneShot(t, k, S, night)
   if plus then local u = sm(hit, hit + 0.2, t); local cam0 = cf.Position + cf.LookVector * 8
     if u > 0 then plus.CFrame = CF(cf.Position + cf.LookVector * 2 + V3(0, 2.2 + 0.8 * sm(hit, hit + 0.7, t), 0), cam0 + V3(0, 2, 0)) * ANG(0, rad(180), 0); plus.Size = V3(4.5, 1.6, 0.05) * (0.4 + 0.6 * eout(u)) else plus.CFrame = CF(0, -300, 0) end end
   if t >= hit then glowWall(S, (t - hit) * 14 + SLOT_C, night and CYAN or GOLD, 2) end
-  local cam = (cf * CF(-3.5, -1.5, 11)).Position:Lerp((cf * CF(-3.0, -1.2, 8.6)).Position, S.ease(k)) + V3(0.15 * sin(t * 40) * sm(hit, hit + 0.05, t) * (1 - sm(hit + 0.05, hit + 0.3, t)), 0, 0)
-  return look(cam, cf.Position + V3(0, 0.6, 0)), 52, (t >= hit and t < hit + 0.25) and 0.03 or 0
+  local cam = (cf * CF(-4.5, -2.0, 17)).Position:Lerp((cf * CF(-3.5, -1.5, 14)).Position, S.ease(k)) + V3(0.15 * sin(t * 40) * sm(hit, hit + 0.05, t) * (1 - sm(hit + 0.05, hit + 0.3, t)), 0, 0)
+  return look(cam, cf.Position + V3(0, 1.4, 0)), 60, (t >= hit and t < hit + 0.25) and 0.03 or 0
 end
 mk(104, false, 4.27, 5.30, stoneShot); mk(104, true, 4.27, 5.30, stoneShot)
 -- 5  5.30-6.27  "is a stone in our wall": the whole wall lights up in a wave, tilt up
