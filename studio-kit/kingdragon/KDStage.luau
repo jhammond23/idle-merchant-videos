@@ -510,6 +510,9 @@ S[413] = function() G.hero("plain", OC + V3(-8, 0.3, -42), OC + V3(0, 0, 0)) end
 S[416] = function() G.handshake() end
 S[419] = function() G.captain(OC + V3(-2, 0.3, -42), OC + V3(0, 0, -100)) end
 S[420] = function() G.hero("plain", OC + V3(40, 0.3, -42), OC + V3(0, 0, 0)); G.captain(OC + V3(-2, 0.3, -42), OC + V3(0, 0, 0)) end
+S[434] = function() G.window() end
+S[440] = function() G.sky(); G.hero('plain', P.sky2 + V3(0, 0, 0), P.sky2 + V3(0, 0, -10)) end
+S[441] = function() G.far(); G.hero('plain', P.far2 + V3(0, 0, 0), P.far2 + V3(0, 0, -10)) end
 S[418] = function() G.captain(P.st2 + V3(30, 43, 13), P.st2 + V3(0, 43, 0)) end
 S[412] = function() end
 

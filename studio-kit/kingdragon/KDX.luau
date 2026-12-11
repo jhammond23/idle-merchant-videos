@@ -138,4 +138,33 @@ function X.splash(pos, n)
   return p
 end
 function X.act(S, n) return S.stage:FindFirstChild(n, true) end
+
+-- forge (Astra): blacksmiths hammer the giant link
+function X.forge()
+  local F = X.folder(); local set = Sets.forge(F, CF(X.O.forge)); X.h.forge = set; return set
+end
+-- spiral stairs (Astra) + helix math: s in 0..1 from the cellar landing (0) to the top landing (1)
+function X.stairs()
+  local F = X.folder(); local set = Sets.spiralStairs(F, CF(X.O.stairs)); X.h.stairs = set; return set
+end
+function X.helix(s)
+  local y = 0.4 + s * 42.8
+  local th = rad(43.6 + (y - 2.1) / 2.7 * 49.8)
+  local O = X.O.stairs
+  local pos = V3(O.X + 11.2 * math.cos(th), O.Y + y + 0.4, O.Z + 11.2 * math.sin(th))
+  local tan = V3(math.sin(th), 0, -math.cos(th))   -- going DOWN
+  return pos, tan
+end
+-- big cloud sea: white puffs, peach-lit
+function X.cloudSea(center, topY, n)
+  local rng = Random.new(5); local F = X.folder()
+  local m = Instance.new("Model"); m.Name = "CloudSea"; m.Parent = F
+  for i = 1, (n or 260) do
+    local r = rng:NextNumber(30, 95)
+    local p = sp(m, "Cloud", V3(r * 2.2, r * 0.9, r * 1.9), CF(center.X + rng:NextNumber(-1100, 1100), topY - r * 0.35 + rng:NextNumber(-12, 6), center.Z + rng:NextNumber(-1100, 1100)), Color3.fromRGB(255, 244, 236):Lerp(Color3.fromRGB(255, 214, 190), rng:NextNumber(0, 0.5)), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+    p.CastShadow = false
+  end
+  local floor = sp(m, "CloudFloor", V3(3000, 40, 3000), CF(center.X, topY - 60, center.Z), Color3.fromRGB(255, 232, 214), Enum.Material.SmoothPlastic); floor.CastShadow = false
+  return m
+end
 return X

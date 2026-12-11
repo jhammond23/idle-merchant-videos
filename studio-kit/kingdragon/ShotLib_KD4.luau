@@ -106,6 +106,197 @@ mk(421, LT, function(lt, dur, S)
   townDo(lt, function(m, i, t) M.idle(m, t, i); end)
   if X.h.hero then M.idle(X.h.hero, lt) end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(W(-40, lerp(125, 52, eout(u)), -40 + 20 * u), W(14, 28, 4)), 62, 0.002
+  return K.cam(W(-40, -40 + 20 * u, lerp(125, 52, eout(u))), W(14, 4, 28)), 62, 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 90, focusR = 90, settle = 0.8})
+
+-- common dock pre-roll for the quiet beats: dragon calm, soldiers hauling, crowd idle
+local function crowd(lt, mode)
+  soldiers(lt, function(s, i, t) local sw = sin(t * 3 + i) * 0.1; setSol(s, s.pos, W(0, 0, 6), {l = sw, r = (mode == "haul") and (1.4 + sw) or sw * 2, plumeTilt = (mode == "haul") and -0.2 or 0.12}) end)
+  townDo(lt, function(m, i, t) M.idle(m, t, i) end)
+  if X.h.cap then M.idle(X.h.cap, lt, 2) end
+  if X.h.hero then M.idle(X.h.hero, lt) end
+end
+local function heroHead() local h = X.h.hero; return h and h:FindFirstChild("Head") end
+
+-- ===== 422  It squinted like the sun was too bright to be real. (low from under the chin toward the sun, slow orbit) =====
+mk(422, LT, function(lt, dur, S)
+  local E = X.h.E
+  X.cues(E, {{0.15, function(E) E:squint(0.72) end}}, lt, 0.5)
+  crowd(lt, "haul")
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  local a = lerp(-28, 12, u)
+  local ang = rad(a)
+  local pos = W(22 * cos(ang) + 4, 22 * sin(ang), 3)
+  return K.cam(pos, W(6, 0, 52)), lerp(64, 56, u), 0.002
+end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 40, focusR = 60})
+
+-- ===== 423  Then it looked at me. (over the dragon's shoulder, the head turns, the kid small in the middle) =====
+mk(423, LT, function(lt, dur, S)
+  local E = X.h.E
+  local hh = heroHead()
+  X.cues(E, {{-0.5, function(E) E:lowerHead(hh) end}}, lt, 0)
+  crowd(lt, "haul")
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  return K.cam(W(-8 + 4 * u, 12, 44), W(26, 0, 3)), lerp(46, 38, u), 0.002
+end, {init = hbInit({soldiers = true, town = true}), far = 0.1, focus = 40, focusR = 50})
+
+-- ===== 424  Not at the soldiers. Not at the captain. At me. (three eye-line cuts, ending on an extreme close-up of the eye) =====
+mk(424, LT, function(lt, dur, S)
+  local E = X.h.E
+  local hh = heroHead()
+  X.cues(E, {{-0.5, function(E) E:lookAt(W(0, -30, 6)) end}, {0.95, function(E) E:lookAt(X.h.cap and X.h.cap:FindFirstChild("Head") or W(16, -14, 9)) end}, {1.9, function(E) E:lowerHead(hh); E:lookAt(hh) end}}, lt, 0)
+  crowd(lt, "haul")
+  local p, cf = eyePos(E)
+  local seg = (lt < 0.95) and 0 or (lt < 1.9 and 1 or 2)
+  local side = ({-9, 7, 0})[seg + 1]
+  local dist = ({26, 22, 15})[seg + 1]
+  local cpos = p + cf.LookVector * dist + cf.RightVector * side + V3(0, ({3, 2, 0.5})[seg + 1], 0)
+  return K.cam(cpos, p), ({38, 34, 20})[seg + 1], 0.002
+end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
+
+-- ===== 425  Those chains never held it. (slow motion macro: a claw flexes, a giant chain link bends) =====
+mk(425, LT, function(lt, dur, S)
+  local E = X.h.E
+  X.cues(E, {{-0.5, function(E) E:chainsAdd(8, anchors(8)) end}}, lt, 0.3 + math.max(lt, 0) * 0.4)
+  crowd(lt, "haul")
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  return K.cam(W(10 - 3 * u, -9, 2.2), W(2, -3, 3.5)), lerp(30, 24, u), 0.0015
+end, {init = hbInit({soldiers = true, town = true}), far = 0.2, focus = 10, focusR = 4})
+
+-- ===== 426  It stayed for me. (the kid's face, a slow push) =====
+mk(426, LT, function(lt, dur, S)
+  local E = X.h.E
+  X.cues(E, {}, lt, 0.5); crowd(lt, "haul")
+  local h = X.h.hero
+  if h then K.face(h, lt < 0.6 and "shock" or "determined") end
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  local head = W(26, 0, 11.2)
+  return K.cam(head - X.dock.d * lerp(7, 4.6, u) + V3(0, 0.3, 0), head), 22, 0.0015
+end, {init = hbInit({soldiers = true, town = true}), far = 0.3, focus = 6, focusR = 3})
+
+-- ===== 427  So I said the one word I'd never said (the kid steps out of the crowd, the soldiers turn; low, slow push) =====
+mk(427, LT, function(lt, dur, S)
+  local E = X.h.E
+  X.cues(E, {}, lt, 0.5); crowd(lt, "haul")
+  local h = X.h.hero
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  if h then
+    local wp = M.walk(h, lt, 0.3, dur - 0.5, V3(W(34, 16, 0).X, 0, W(34, 16, 0).Z), V3(W(26, 0, 0).X, 0, W(26, 0, 0).Z), {y = hy(h)}); K.face(h, "determined")
+  end
+  soldiers(lt, function(s, i, t) local hp = h and h:GetPivot().Position or W(26, 0, 6); local turn = sm(0.4, 1.2, t) setSol(s, s.pos, W(0, 0, 6):Lerp(V3(hp.X, 6, hp.Z), turn), {l = sin(t * 3 + i) * 0.1, r = lerp(1.4, 0.1, turn)}) end)
+  return K.cam(W(16 - 2 * u, 7, 1.6), W(26, 0, 6.5)), 52 - 6 * u, 0.002
+end, {init = hbInit({soldiers = true, town = true}), far = 0.1, focus = 14, focusR = 20})
+
+-- ===== 428  "Go." (extreme close-up on the kid's eyes; silence) =====
+mk(428, LT, function(lt, dur, S)
+  local E = X.h.E
+  X.cues(E, {}, lt, 0.5); crowd(lt, "haul")
+  local h = X.h.hero
+  if h then K.face(h, "determined"); M.talk(h, K.LS[28] + lt, "Hero") end
+  local head = W(26, 0, 10.9)
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  return K.cam(head - X.dock.d * (3.6 - 0.5 * u) + V3(0, 0.15, 0), head + V3(0, 0.15, 0)), 15, 0.001
+end, {init = hbInit({soldiers = true, town = true}), far = 0.4, focus = 3.4, focusR = 1.2})
+
+-- ===== 429  SHARE MOMENT: every chain snaps at once, the wings open. Extreme low wide shot from the dock boards. =====
+mk(429, LT, function(lt, dur, S)
+  local E = X.h.E
+  X.cues(E, {{-0.5, function(E) E:chainsAdd(8, anchors(8)) end}, {0.0, function(E) E:wingsOpen(); E:chainsSnap() end}}, lt, 0.03)
+  townDo(lt, function(m, i, t) M.idle(m, t, i); K.face(m, t > 0.2 and "shock" or "neutral"); K.over(m, {rs = {rad(150), 0, 0}, ls = {rad(150), 0, 0}}) end)
+  if X.h.hero then M.idle(X.h.hero, lt); K.face(X.h.hero, "determined") end
+  soldiers(lt, function(s, i, t)
+    if t < 0.25 then local sw = sin(t * 3 + i) * 0.1; setSol(s, s.pos, W(0, 0, 6), {l = sw, r = 1.4})
+    else flight(s, i, t - 0.25 + 0.05) end
+  end)
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  local sh = math.exp(-((lt - 0.25) / 0.4) ^ 2)
+  return K.cam(W(44 - 6 * u, 20 + 6 * u, 0.7), W(-2, 0, 48 + 6 * u)), 74, 0.003 + 0.03 * sh
+end, {init = hbInit({soldiers = true, town = true}), far = 0.02, focus = 60, focusR = 200, settle = 1.0})
+
+-- ===== 430  Fifty soldiers flew into the harbor like dropped toys. (high wide: splash fountains; helmets bob, the burnt feather floats by) =====
+mk(430, LT, function(lt, dur, S)
+  local E = X.h.E
+  X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:chainsSnap() end}}, lt, 0.5)
+  townDo(lt, function(m, i, t) M.idle(m, t, i); K.face(m, "shock"); K.over(m, {rs = {rad(150), 0, 0}, ls = {rad(150), 0, 0}}) end)
+  if X.h.hero then M.idle(X.h.hero, lt) end
+  local tt = lt + 0.5 + 0.5
+  soldiers(lt, function(s, i, t) flight(s, i, tt) end)
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  return K.cam(W(10 - 8 * u, -70 + 14 * u, 78), W(50, 6, 4)), 64, 0.002
+end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 100, focusR = 150, settle = 1.0})
+
+-- ===== 431  Then, for the first time ever, it spoke. (it lowers its head to the kid, breathing embers; a profile two-shot) =====
+mk(431, LT, function(lt, dur, S)
+  local E = X.h.E
+  local hh = heroHead()
+  X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:chainsSnap() end}, {0.2, function(E) E:lowerHead(hh) end}}, lt, 1.0)
+  townDo(lt, function(m, i, t) M.idle(m, t, i); K.face(m, "shock") end)
+  if X.h.hero then M.idle(X.h.hero, lt); K.face(X.h.hero, "determined") end
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  return K.cam(W(23 - 3 * u, 21 - 3 * u, 8), W(17, 0, 10)), lerp(52, 40, u), 0.002
+end, {init = hbInit({town = true}), far = 0.1, focus = 22, focusR = 20})
+
+-- ===== 432  "Which way?" (its mouth moves on the line; close-up on the eye and mouth, warm ember caption later) =====
+mk(432, LT, function(lt, dur, S)
+  local E = X.h.E
+  local hh = heroHead()
+  X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:chainsSnap() end}, {-0.4, function(E) E:lowerHead(hh) end}, {0.05, function(E) E:speak(0.75) end}}, lt, 2.0)
+  if X.h.hero then M.idle(X.h.hero, lt) end
+  local p, cf = eyePos(E)
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  local mz = E.Muzzle.WorldPosition
+  local mid = p:Lerp(mz, 0.45)
+  return K.cam(mid + cf.LookVector * lerp(24, 19, u) + cf.RightVector * 12 + V3(0, 1, 0), mid), 26, 0.002
+end, {init = hbInit({town = true}), far = 0.1, focus = 25, focusR = 12})
+
+-- ===== 433  I climbed on and pointed. "Up." (the kid climbs the snout to the neck and points straight up; tilt up to the sky) =====
+mk(433, LT, function(lt, dur, S)
+  local E = X.h.E
+  local hh = heroHead()
+  X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:chainsSnap() end}, {-0.4, function(E) E:lowerHead(hh) end}}, lt, 2.2)
+  local h = X.h.hero
+  if h then
+    local mount = E.RiderMount.WorldCFrame
+    local u = sm(0.3, 1.5, lt)
+    local p0 = W(24, 0, 6 + 3.1)
+    local p1 = mount.Position + V3(0, 0.6, 0)
+    local mid = p0:Lerp(p1, u) + V3(0, 7 * sin(u * pi), 0)
+    h:PivotTo(CF(mid) * ANG(0, M.yawOf(-X.dock.d), 0))
+    M.idle(h, lt)
+    K.face(h, "determined")
+    local up = sm(1.5, 1.9, lt)
+    K.over(h, {rs = {rad(lerp(10, 175, up)), 0, 0}, lh = {1.3 * u, 0, 0}, rh = {1.3 * u, 0, 0}, lk = {-1.2 * u, 0, 0}, rk = {-1.2 * u, 0, 0}})
+  end
+  local u2 = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  local mount = E.RiderMount.WorldPosition
+  local pos = mount + X.dock.d * -4 + V3(0, -9, 0) + X.dock.r * 3
+  return K.cam(pos, mount + V3(0, lerp(2, 28, sm(0.2, 1, u2)), 0)), lerp(60, 70, u2), 0.002
+end, {init = hbInit({town = true}), far = 0.05, focus = 14, focusR = 40})
+
+-- ===== 437  My dragon sneezed one last time, right on the king's firewood. (top-down from the dragon's head to the boat far below) =====
+mk(437, LT, function(lt, dur, S)
+  local E, boat = X.h.E, X.h.boat
+  X.cues(E, {{0.5, function(E) E:sneeze(X.dock.o.fuel) end}}, lt, 0.3)
+  local tImp = 0.5 + 1.82
+  if boat then if lt >= tImp then if not X.h.ign then X.h.ign = true; boat:ignite() end; boat:seek(lt - tImp) else boat:seek(0) end end
+  local h = X.h.hero
+  if h then h:PivotTo(CF(E.RiderMount.WorldPosition + V3(0, 0.6, 0)) * ANG(0, M.yawOf(X.dock.d), 0)); M.idle(h, lt); K.face(h, "determined"); K.over(h, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
+  local p, cf = eyePos(E)
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  local sh = math.exp(-((lt - 2.3) / 0.25) ^ 2)
+  return K.cam(p - cf.LookVector * 14 + V3(0, 16 - 4 * u, 0), X.dock.o.fuel), 56, 0.002 + 0.02 * sh
+end, {init = hbInit({noShip = false, town = false, init = function(S, dur, H)
+  local E = X.h.E; if E then E.Model:PivotTo(E.Model:GetPivot() * CF(0, 86, 0) * ANG(rad(12), 0, 0)) end
+end}), far = 0.05, focus = 60, focusR = 60, settle = 1.0})
+
+-- ===== 438  It went up like the biggest campfire in the world. (the boat erupts; the town cheers and roasts fish) =====
+mk(438, LT, function(lt, dur, S)
+  local boat = X.h.boat
+  if boat then if not X.h.ign then X.h.ign = true; boat:ignite() end; boat:seek(lt + 0.55) end
+  townDo(lt, function(m, i, t) M.gesture(m, t, "cheer", 0.1 * (i % 4), {loop = true, seed = i}); K.face(m, "laugh") end)
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  return K.cam(OH + V3(-18 + 6 * u, 2.5, -96 + 6 * u), OH + V3(40, 13 + 5 * u, -74)), 58, 0.002
+end, {init = hbInit({noEmber = true, noShip = false, hero = false, town = true, init = function(S, dur, H)
+  townDo(0, function(m, i) local a = 3 + (i % 3) * 3; place(m, V3(OH.X - 4 + (i * 3.1) % 14 - 7, 6, OH.Z - 88 + (i % 4) * 2.2), OH + V3(40, 6, -74)) end)
+end}), far = 0.1, focus = 60, focusR = 60})
 return L
