@@ -42,7 +42,7 @@ mk(416, "kd_throne", function(lt, dur, S)
   local u = clamp((lt - split) / (dur + 0.5 - split), 0, 1)
   local h = X.h.H
   local B = OH + V3(40, 0, -72)
-  return K.cam(B + V3(-20 + 6 * u, 6 + 3 * u, -30 + 8 * u), B + V3(0, lerp(8, 24, sm(0, 1, u)), 0)), 56, 0.002
+  return K.cam(B + V3(-34 + 8 * u, 8 + 4 * u, -52 + 12 * u), B + V3(0, lerp(8, 20, sm(0, 1, u)), 0)), 56, 0.002
 end, {init = function(S) X.clear(); local o = X.harbor({noEmber = true, noShip = false}); X.h.H = o end, far = 0.1, focus = 12, focusR = 30})
 
 -- ===== 418  Its captain marched down to the basement with fifty soldiers. (top-down spiral stairwell by torchlight) =====
