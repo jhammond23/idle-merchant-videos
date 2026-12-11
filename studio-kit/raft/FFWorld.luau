@@ -530,7 +530,7 @@ function W.raftFence(par, pts, o)
       local tint = C(255, 255, 255):Lerp(C(150, 150, 150), age * 0.6)
       local cf = CF(g + V3(0, 4.2, 0)) * CFrame.fromMatrix(V3(), d.Unit, V3(0, 1, 0)) * ANG(rad(90 + rng:NextNumber(-6, 6)), 0, rad(rng:NextNumber(-3, 3)))
       local font = FONTS[(idx % #FONTS) + 1]
-      local r = W.raft(f, cf, {name = "OldRaft", s = rng:NextNumber(0.92, 1.12), logs = rng:NextInteger(5, 7), tint = tint, carve = {font = font, rot = rng:NextNumber(-8, 8), col = C(48, 30, 18):Lerp(C(90, 70, 50), age), tt = age * 0.25}})
+      local r = W.raft(f, cf, {name = "OldRaft", s = rng:NextNumber(0.92, 1.12), logs = rng:NextInteger(5, 7), tint = tint, carve = {font = font, rot = -90 + rng:NextNumber(-8, 8), col = C(48, 30, 18):Lerp(C(90, 70, 50), age), tt = age * 0.25}})
       if idx % 6 == 0 then task.wait() end
     end
   end
