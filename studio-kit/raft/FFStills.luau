@@ -403,18 +403,31 @@ end
 -- 641 the whole sea stood up: wide from the dock past the hero
 ST.S.seaup = function(A)
   local tip = O.pierEnd
-  local H = V3(64030, 0, tip.Z + 40)
-  local m, hero, top = serp(A, "hero", H, 0, 150, {rider = "hero", pose = "arms", face = V3(64000, 100, tip.Z - 60), sink = 0.08})
-  waterBlock(CF(64000, 70, -1150), V3(3600, 140, 140))
-  for x = 62300, 65700, 200 do SP.splash(A, V3(x, 140, -1150), 70, {rate = 40, foamT = 1, innerT = 1}) end
+  local WZ = tip.Z + 430
+  local WH = 170
+  -- the wall of water across the whole horizon
+  waterBlock(CF(64000, WH / 2, WZ + 60), V3(4000, WH, 120))
+  for x = 62100, 65900, 160 do SP.splash(A, V3(x, WH, WZ), 60, {rate = 30, foamT = 1, innerT = 1}) end
   local rng = Random.new(21)
-  for i = 1, 90 do
-    local x = rng:NextNumber(62500, 65500); local z = -1150 + rng:NextNumber(-60, 250)
-    serp(A, SP.ARMY[rng:NextInteger(1, #SP.ARMY)], V3(x, (z < -1090) and 140 or 0, z), 180 + rng:NextNumber(-30, 30), rng:NextNumber(90, 170), {splash = false})
+  for i = 1, 70 do
+    local x = 64000 + rng:NextNumber(-900, 900)
+    serp(A, SP.ARMY[rng:NextInteger(1, #SP.ARMY)], V3(x, WH, WZ + rng:NextNumber(-10, 90)), rng:NextNumber(-40, 40), rng:NextNumber(90, 170), {splash = false, sink = 0.15})
     if i % 10 == 0 then task.wait() end
   end
-  local cam = CFrame.lookAt(V3(63996, 11, tip.Z - 30), V3(64020, 95, -1400))
-  return {light = "ff_clear", cam = cam, V = 80}
+  for i = 1, 26 do
+    local x = 64000 + rng:NextNumber(-600, 600)
+    serp(A, SP.ARMY[rng:NextInteger(1, #SP.ARMY)], V3(x, 0, WZ - rng:NextNumber(20, 120)), rng:NextNumber(-40, 40), rng:NextNumber(80, 130), {rate = 30, sink = 0.15})
+  end
+  -- the hero in front of it, facing the town
+  local H = V3(64020, 0, tip.Z + 150)
+  local m, hero, top = serp(A, "hero", H, -8, 110, {rider = "hero", pose = "arms", face = V3(64000, 60, tip.Z - 200), sink = 0.05, rate = 40})
+  CA.heroFace(hero, "determined")
+  -- the gasping crowd on the pier in the foreground
+  local spots = {}
+  for i = 1, 10 do spots[#spots + 1] = {V3(64000 + ((i % 2 == 0) and -4.5 or 4.5), 5, tip.Z - 20 + i * 1.6), V3(64020, 80, tip.Z + 300)} end
+  CA.crowd(A, spots, {poses = {"gasp", "point"}, face = "shock", seed = 7})
+  local cam = CFrame.lookAt(V3(63994, 16, tip.Z - 70), V3(64012, 92, WZ))
+  return {light = "ff_clear", cam = cam, V = 76}
 end
 
 -- 643 armada aerial
