@@ -166,6 +166,8 @@ mk(424, LT, function(lt, dur, S)
   local seg = (lt < 0.95) and 0 or (lt < 1.9 and 1 or 2)
   local side = ({-9, 7, 1.5})[seg + 1]
   local dist = ({26, 22, 9.5})[seg + 1]
+  local ov = workspace:GetAttribute("K424")
+  if ov and seg == 2 then local t = string.split(ov, ","); dist, side = tonumber(t[1]), tonumber(t[2]) end
   local cpos = p + cf.LookVector * dist + cf.RightVector * side + V3(0, ({3, 2, 0.8})[seg + 1], 0)
   return K.cam(cpos, p), ({38, 34, 24})[seg + 1], 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
@@ -307,7 +309,10 @@ mk(432, LT, function(lt, dur, S)
   local mz = E.Muzzle.WorldPosition
   local mid = p:Lerp(mz, 0.45)
   -- face to face: in front of the lowered head along its gaze, just behind the kid, who is small in the foreground
-  return K.cam(mid + cf.LookVector * lerp(31, 26, u) + cf.RightVector * 2.4 + V3(0, 2.6, 0), mid), lerp(44, 38, u), 0.002
+  local fd = (mz - p); fd = fd.Magnitude > 0.1 and fd.Unit or cf.LookVector
+  local ov = workspace:GetAttribute("K432"); local dd, sd, uu = lerp(24, 20, u), 3.0, 4.0
+  if ov then local t = string.split(ov, ","); dd, sd, uu = tonumber(t[1]), tonumber(t[2]), tonumber(t[3]) end
+  return K.cam(mid + fd * dd + V3(0, 1, 0):Cross(fd).Unit * sd + V3(0, uu, 0), mid), lerp(46, 40, u), 0.002
 end, {init = hbInit({town = true}), far = 0.1, focus = 25, focusR = 12})
 
 -- ===== 433  I climbed on and pointed. "Up." (the kid climbs the snout to the neck and points straight up; tilt up to the sky) =====
