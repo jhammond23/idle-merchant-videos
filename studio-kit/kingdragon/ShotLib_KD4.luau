@@ -169,6 +169,15 @@ mk(424, LT, function(lt, dur, S)
   local ov = workspace:GetAttribute("K424")
   if ov and seg == 2 then local t = string.split(ov, ","); dist, side = tonumber(t[1]), tonumber(t[2]) end
   local cpos = p + cf.LookVector * dist + cf.RightVector * side + V3(0, ({3, 2, 0.8})[seg + 1], 0)
+  if seg == 2 and hh then
+    -- last cut: from the kid's side, straight at the eye so the kid shows in the reflection
+    local gp1 = E.LeftGaze.WorldPosition
+    local dk = (hh.Position - gp1).Unit
+    local d2, s2 = 10, 1.2
+    if ov then local t = string.split(ov, ","); d2, s2 = tonumber(t[1]) or d2, tonumber(t[2]) or s2 end
+    local rr = dk:Cross(V3(0, 1, 0)).Unit
+    return K.cam(gp1 + dk * d2 + rr * s2, gp1 + dk * 1.5), 26 - 4 * clamp((lt - 1.9) / 1.2, 0, 1), 0.002
+  end
   return K.cam(cpos, p), ({38, 34, 24})[seg + 1], 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
 
