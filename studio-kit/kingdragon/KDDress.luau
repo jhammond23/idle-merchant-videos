@@ -128,10 +128,6 @@ function D.harbor(F, O)
     end
   end)
   -- mist on the water (very low, soft)
-  for i = 1, 9 do
-    local mp = P(m, "Mist", V3(rng:NextNumber(160, 280), 0.8, rng:NextNumber(120, 220)), CF(O.X + rng:NextNumber(-260, 260), 1.9 + i * 0.05, O.Z + rng:NextNumber(-260, 140)), C(238, 244, 250), M.SmoothPlastic)
-    mp.Transparency = 0.9; mp.CastShadow = false
-  end
   -- buoys and a few small boats on the water
   for i = 1, 7 do
     local bx, bz = O.X + rng:NextNumber(-150, 150), O.Z + rng:NextNumber(-60, 120)
