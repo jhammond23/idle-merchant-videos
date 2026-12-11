@@ -719,7 +719,7 @@ ST.S.carve = function(A)
   local rcY = 5 + 0.62
   local raft = W.raft(A, CF(V3(hand.X - 2.6, rcY, hand.Z + 0.4)) * ANG(0, rad(90), 0), {name = "HeroRaft", s = 1, carve = {text = "FISH F", font = Enum.Font.PermanentMarker, rot = 180}})
   local deckTop = rcY + 0.71
-  for _, d in ipairs(raft:GetDescendants()) do if d:IsA("TextLabel") then d.TextWrapped = false; d.Text = "FISH F" end end -- one line: the last F ends at the nail
+  for _, d in ipairs(raft:GetDescendants()) do if d:IsA("TextLabel") then d.TextScaled = false; d.TextWrapped = false; d.TextSize = 40; d.Text = "FISH F" end end -- one line: the last F ends at the nail
   -- an iron nail held point-down, its tip biting the plank at the end of the last letter
   local tip = V3(hand.X - 0.2, deckTop, hand.Z + 0.1)
   local top = hand + V3(0, 0.3, 0)
