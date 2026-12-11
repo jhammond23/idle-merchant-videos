@@ -12,3 +12,4 @@ CHANGES:
     HAND-BACK: rename Castle_ShotLib_E1/E2 back to ShotLib_E1/E2; StageModule=CastleStage3; FocusPos=(14010,20,-120); park RS.ShotLib_KD1/KD2 as KD_ShotLib_KD1/KD2; delete SS.KDPrev; Workspace.Stage cleared; Edit mode.
  6. 12-10 ~17:05 CT HANDED BACK: ShotLib_E1/E2 restored; KD libs parked as RS.KD_ShotLib_KD1/KD2; SS.KDPrev deleted; StageModule=CastleStage3; FocusPos=(14010,20,-120); Stage cleared; Edit mode. (Remaining harmless: SS.KDStage, SS.KDInstall, RS.KDCommon etc.)
  7. 12-10 ~19:48 CT (phase 2): ADDED RS.EmberStory/EmberDragon + RS.EmberStory/DragonSets (from Astra, via sha 238cbd85). Harmless (not ^ShotLib_). Libs still parked, StageModule=CastleStage3. Edit mode.
+ 8. 12-10 ~19:55 CT (phase 2 go): Castle_ShotLib_E1/E2 renamed again; ShotLib_KD1/KD2 active; StageModule=KDStage; FocusPos=(40000,10,0). HAND-BACK = same steps as entry 6.
