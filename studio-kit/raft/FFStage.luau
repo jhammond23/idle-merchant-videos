@@ -67,11 +67,12 @@ function G.buildIsles()
   local L = O.lagoon
   local rng = Random.new(8)
   local spots = {}
-  for i = 1, 210 do
-    local a = rad(rng:NextNumber(50, 130)); local rr = rng:NextNumber(222, 252)
+  for i = 1, 900 do
+    if #spots >= 190 then break end
+    local a = rad(rng:NextNumber(46, 134)); local rr = rng:NextNumber(224, 263)
     local x, z = L.X + cos(a) * rr, L.Z + sin(a) * rr
     local g = W.ground(x, z)
-    if g.Y > 0.5 then spots[#spots + 1] = {g, V3(L.X + rng:NextNumber(-60, 60), g.Y, L.Z - 120), (i % 5 == 0) and rng:NextNumber(1.12, 1.3) or rng:NextNumber(0.72, 1.02)} end
+    if g.Y > 0.8 then spots[#spots + 1] = {g, V3(L.X + rng:NextNumber(-60, 60), g.Y, L.Z - 120), (i % 5 == 0) and rng:NextNumber(1.12, 1.3) or rng:NextNumber(0.72, 1.02)} end
   end
   local names = {"TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Brick", "Bard", "Farmer", "Merchant", "Grandma", "CaptainMax", "TownKidFinn", "TownKidBea"}
   local list = CA.townsfolk(I, spots, {seed = 4, prefix = "Isle", names = names, fisher = false})
