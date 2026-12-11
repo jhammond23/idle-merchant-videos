@@ -98,7 +98,8 @@ ST.S.f0 = function(A)
   waterBlock(CF(64000, 30, -360), V3(2400, 60, 80))
   for x = 62900, 65100, 220 do SP.splash(A, V3(x, 60, -360), 60, {rate = 30, foamT = 1, innerT = 1}) end
   CA.heroFace(hero, "determined")
-  local cam = ST.rel(top, -25, 34, -10, 9, V3(0, 6, 0))
+  hero:ScaleTo(hero:GetScale() * 1.45); CA.place(hero, top, top + (CF() * ANG(0, rad(-25), 0)).LookVector * 50)
+  local cam = ST.rel(top, -25, 60, -36, 16, V3(0, 9, 0))
   return {light = "ff_f0", cam = cam, V = 72, info = "top " .. tostring(top)}
 end
 
