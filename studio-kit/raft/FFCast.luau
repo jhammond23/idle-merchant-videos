@@ -69,19 +69,23 @@ function CA.pose(m, spec)
   end
   local list = joints(m)
   local root = m:FindFirstChild("HumanoidRootPart")
-  local done = {[root] = true}
+  local rest = {}
+  for i, e in ipairs(list) do rest[i] = e.p0.CFrame:ToObjectSpace(e.p1.CFrame) end
+  local newCF = {[root] = root.CFrame}
+  local order = {}
   local progress = true
   while progress do
     progress = false
-    for _, e in ipairs(list) do
-      if done[e.p0] and not done[e.p1] then
+    for i, e in ipairs(list) do
+      if newCF[e.p0] and not newCF[e.p1] then
+        local J0 = e.a0 and e.a0.CFrame or e.j.C0
         local r = rots[e.j.Name] or CF()
-        if e.a0 then e.p1.CFrame = e.p0.CFrame * e.a0.CFrame * r * e.a1.CFrame:Inverse()
-        else e.p1.CFrame = e.p0.CFrame * e.j.C0 * r * e.j.C1:Inverse() end
-        done[e.p1] = true; progress = true
+        newCF[e.p1] = newCF[e.p0] * J0 * r * J0:Inverse() * rest[i]
+        order[#order + 1] = e.p1; progress = true
       end
     end
   end
+  for _, p in ipairs(order) do p.CFrame = newCF[p] end
 end
 CA.POSES = {
   laugh = {neck = {0.35, 0, 0}, waist = {0.18, 0, 0}, rs = {1.4, 0, 0.2}, re = {0.3, 0, 0}, ls = {0.35, 0, -0.5}, le = {1.4, 0, 0}},
