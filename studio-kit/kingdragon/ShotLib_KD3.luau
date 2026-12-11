@@ -129,7 +129,7 @@ mk(410, LT, function(lt, dur, S)
   X.h.castle:seek(1.35 + math.max(lt, 0))
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local gp, gcf = E.LeftGaze.WorldPosition, E.LeftGaze.WorldCFrame
-  return K.cam(gp + gcf.LookVector * (8 - 2 * u) + gcf.RightVector * 0.8, gp), 20 - 3 * u, 0.0015
+  return K.cam(gp + gcf.LookVector * (15 - 2 * u) + gcf.RightVector * 1.5 + V3(0, 0.6, 0), gp), 34 - 4 * u, 0.0015
 end, {init = cutInit(), far = 0.1, focus = 7, focusR = 2.5})
 
 -- ===== 411  In three years, it never said a single word. (wide two-shot from the floor; the kid chats, the dragon blinks) =====

@@ -169,7 +169,7 @@ end, {init = function(S) winEmber(CF(P.window + V3(4, 49, 44)) * ANG(rad(8), 0, 
 
 -- ===== 440  And my dragon finally saw the sky. (sunrise above a sea of clouds; it bursts out with wings wide and the kid on its neck) =====
 local SKY = X.O.sky
-mk(440, "kd_cloudsky", function(lt, dur, S)
+mk(440, "kd_awe", function(lt, dur, S)
   local E = X.h.E
   local t = lt + 0.5
   X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:takeOff() end}}, lt, 0.5)
@@ -181,7 +181,7 @@ mk(440, "kd_cloudsky", function(lt, dur, S)
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
   local ang = rad(lerp(-20, 35, u))
   local c = mp.Position
-  return K.cam(c + V3(sin(ang) * 80, 4 + 10 * u, cos(ang) * 80), c + V3(0, 6, 0)), 58, 0.003
+  return K.cam(c + V3(sin(ang) * 46, 3 + 6 * u, cos(ang) * 46), c + V3(0, 2, 0)), 56, 0.003
 end, {init = function(S)
   X.clear(); X.cloudSea(SKY, SKY.Y - 20, 240)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
@@ -227,7 +227,7 @@ mk(435, "kd_window", function(lt, dur, S, t)
   E.Model:PivotTo(CF(O.X + 6 - 10 * pass, lerp(-40, 150, pass), O.Z + 14) * ANG(rad(90), 0, 0))
   local u = clamp(lt / dur, -0.2, 1.2)
   local whip = sm(dur - 0.42, dur + 0.05, lt)
-  local pos = O + V3(3.4 - 1.6 * u, 65.4 - 0.2 * u, 9.5 - 3.0 * u)
-  return K.cam(pos, head + V3(0, 0.1, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), 52, 0.002 + 0.03 * whip
+  local pos = O + V3(3.4 - 1.2 * u, 65.5, 14.5 - 2.5 * u)
+  return K.cam(pos, head + V3(0, 0.3, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), 56, 0.002 + 0.03 * whip
 end, {init = function(S) X.clear(); local E = X.reg(X.Ember.new(X.folder(), CF(P.window + V3(6, -40, 14)) * ANG(rad(90), 0, 0))); X.h.E = E end, far = 0.1, focus = 22, focusR = 30})
 return L

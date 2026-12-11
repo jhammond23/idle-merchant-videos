@@ -161,7 +161,7 @@ mk(425, LT, function(lt, dur, S)
   X.cues(E, {{-0.5, function(E) E:chainsAdd(8, anchors(8)) end}}, lt, 0.3 + math.max(lt, 0) * 0.4)
   crowd(lt, "haul")
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(W(10 - 3 * u, -9, 2.2), W(2, -3, 3.5)), lerp(30, 24, u), 0.0015
+  return K.cam(W(13 - 3 * u, -11, 2.4), W(1, -3.5, 2.0)), lerp(44, 38, u), 0.0015
 end, {init = hbInit({soldiers = true, town = true}), far = 0.2, focus = 10, focusR = 4})
 
 -- ===== 426  It stayed for me. (the kid's face, a slow push) =====
@@ -172,7 +172,7 @@ mk(426, LT, function(lt, dur, S)
   if h then K.face(h, lt < 0.6 and "shock" or "determined") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local head = W(26, 0, 5.3)
-  return K.cam(head - X.dock.d * lerp(7, 4.6, u) + V3(0, 0.3, 0), head), 22, 0.0015
+  return K.cam(head - X.dock.d * lerp(9, 6.5, u) + V3(0, 0.2, 0), head + V3(0, -0.5, 0)), 30, 0.0015
 end, {init = hbInit({soldiers = true, town = true}), far = 0.3, focus = 6, focusR = 3})
 
 -- ===== 427  So I said the one word I'd never said (the kid steps out of the crowd, the soldiers turn; low, slow push) =====
