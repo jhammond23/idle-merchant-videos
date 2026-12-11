@@ -552,17 +552,22 @@ ST.S.harbor2 = function(A)
 end
 
 ST.S.king2 = function(A)
-  local p = V3(63800, 36, -2093)
-  local king = CA.king(A, p, V3(63806, 36, -2040)); CA.pose(king, CA.POSES.kinglaugh); CA.face(king, "laugh")
-  local h = CA.cast("Herald", "Herald", p + V3(7, 0, -3), V3(63806, 36, -2040), A); CA.pose(h, CA.POSES.point); CA.face(h, "laugh")
+  local p = V3(63800, 36, -2091.5)
+  local camPos = V3(63797, 22, -2040)
+  local king = CA.king(A, p, V3(camPos.X, 36, camPos.Z)); CA.pose(king, CA.POSES.kinglean); CA.face(king, "laugh")
+  local h = CA.cast("Herald", "Herald", p + V3(7, 0, -2.5), V3(camPos.X, 36, camPos.Z), A); CA.pose(h, CA.POSES.laugh); CA.face(h, "laugh")
+  local q = CA.cast("Queen", "Queen", p + V3(-6.5, 0, -2.5), V3(camPos.X, 36, camPos.Z), A); CA.pose(q, CA.POSES.laugh2); CA.face(q, "laugh")
+  -- the laughing crowd below: street people + a foreground row (out of focus) whose heads and raised hands cross the bottom of frame
   local rng = Random.new(4)
   local spots = {}
-  for i = 1, 40 do spots[#spots + 1] = {V3(63797 + rng:NextNumber(-10, 10), 6, -2046 + rng:NextNumber(-34, 26)), V3(63800, 30, -2093)} end
+  for i = 1, 30 do spots[#spots + 1] = {V3(63797 + rng:NextNumber(-12, 12), 6, -2080 + rng:NextNumber(-4, 22)), V3(63800, 30, -2093)} end
   CA.crowd(A, spots, {poses = {"point", "laugh", "laugh2", "cheer"}, seed = 3})
-  local camPos = V3(63797, 25, -2006)
-  local tgt = p + V3(0, 4.2, 0)
-  local cam = CFrame.lookAt(camPos, tgt)
-  return {light = "ff_gold", over = {focus = (tgt - camPos).Magnitude, focusR = 7, near = 0.8, far = 0.25}, cam = cam, V = 22}
+  local fg = {}
+  for i = 1, 7 do fg[#fg + 1] = {V3(63797 + (i - 4) * 2.6 + rng:NextNumber(-0.6, 0.6), 18.6 + rng:NextNumber(-0.6, 0.6), -2052 + rng:NextNumber(-2, 2)), V3(63800, 40, -2093)} end
+  CA.crowd(A, fg, {poses = {"point", "cheer", "laugh2"}, seed = 12})
+  local tgt = p + V3(0, 4.6, 0)
+  local cam = CFrame.lookAt(camPos, tgt + V3(0, -1.5, 0))
+  return {light = "ff_gold", over = {focus = (tgt - camPos).Magnitude, focusR = 6, near = 0.85, far = 0.2}, cam = cam, V = 30}
 end
 
 ST.S.nighttop2 = function(A)
