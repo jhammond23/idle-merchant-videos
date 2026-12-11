@@ -454,7 +454,7 @@ ST.S.paint = function(A)
   local p, hit, nf = SP.paint(A, m, guess, {frac = 0.42, w = 16, h = 7, ppu = 18, col = C(255, 220, 40), col2 = C(240, 70, 60), off = 0.6})
   -- a second painted serpent behind (coral, white paint)
   local c2 = SP.place(A, "coral", hit.Position + nf * 120 + V3(-70, 0, 0) - V3(0, hit.Position.Y, 0) + (V3(-nf.Z, 0, nf.X)) * 60, -30, 95, {sink = 0.08})
-  local camPos = hit.Position + nf * 46 + V3(0, 6, 0)
+  local camPos = hit.Position + nf * 33 + V3(0, 4, 0)
   SP.paint(A, c2, camPos, {frac = 0.5, w = 11, h = 4.5, ppu = 22, col = C(255, 255, 255), col2 = C(40, 160, 220)})
   local cam = CFrame.lookAt(camPos, hit.Position + V3(0, 9, 0))
   return {light = "ff_clear", cam = cam, V = 60}
