@@ -463,7 +463,7 @@ end
 -- 655 the colossal: bigger than the island, a tiny old rider on top
 ST.S.colossal = function(A)
   local Cpos = V3(64230, 0, 2380)
-  local m = SP.place(A, "colossal", Cpos, 180, 1350, {sink = 0.12})
+  local m = SP.place(A, "colossal", Cpos, 0, 1350, {sink = 0.12})
   local cf, sz = m:GetBoundingBox()
   waterBall(V3(Cpos.X, -560, Cpos.Z - 120), 660)
   for i = 1, 12 do local a = rad(i * 30); SP.splash(A, V3(Cpos.X + cos(a) * 420, 90, Cpos.Z - 120 + sin(a) * 320), 140, {rate = 25, foamT = 1, innerT = 1}) end
@@ -476,7 +476,7 @@ ST.S.colossal = function(A)
   local camPos = V3(63960, 46, 300)
   local hit = SP.surface(m, camPos, 0.8)
   if hit then
-    local e = K.part(A, "EyeGlow", V3(70, 70, 70), CF(hit.Position + (camPos - hit.Position).Unit * 20), C(120, 255, 240), M.Neon, Enum.PartType.Ball)
+    local e = K.part(A, "EyeGlow", V3(90, 90, 90), CF(hit.Position + (camPos - hit.Position).Unit * 6), C(120, 255, 240), M.Neon, Enum.PartType.Ball)
     e.Transparency = 0.55; e.CastShadow = false
     K.plight(e, C(120, 255, 240), 6, 400)
   end
