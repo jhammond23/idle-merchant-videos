@@ -170,7 +170,7 @@ mk(426, LT, function(lt, dur, S)
   local h = X.h.hero
   if h then K.face(h, lt < 0.6 and "shock" or "determined") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  local head = W(26, 0, 11.2)
+  local head = W(26, 0, 5.3)
   return K.cam(head - X.dock.d * lerp(7, 4.6, u) + V3(0, 0.3, 0), head), 22, 0.0015
 end, {init = hbInit({soldiers = true, town = true}), far = 0.3, focus = 6, focusR = 3})
 
@@ -193,7 +193,7 @@ mk(428, LT, function(lt, dur, S)
   X.cues(E, {}, lt, 0.5); crowd(lt, "haul")
   local h = X.h.hero
   if h then K.face(h, "determined"); M.talk(h, K.LS[28] + lt, "Hero") end
-  local head = W(26, 0, 10.9)
+  local head = W(26, 0, 5.3)
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   return K.cam(head - X.dock.d * (3.6 - 0.5 * u) + V3(0, 0.15, 0), head + V3(0, 0.15, 0)), 15, 0.001
 end, {init = hbInit({soldiers = true, town = true}), far = 0.4, focus = 3.4, focusR = 1.2})
@@ -216,7 +216,7 @@ end, {init = hbInit({soldiers = true, town = true}), far = 0.02, focus = 60, foc
 -- ===== 430  Fifty soldiers flew into the harbor like dropped toys. (high wide: splash fountains; helmets bob, the burnt feather floats by) =====
 mk(430, LT, function(lt, dur, S)
   local E = X.h.E
-  X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:chainsSnap() end}}, lt, 0.5)
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}}, lt, 0.5)
   townDo(lt, function(m, i, t) M.idle(m, t, i); K.face(m, "shock"); K.over(m, {rs = {rad(150), 0, 0}, ls = {rad(150), 0, 0}}) end)
   if X.h.hero then M.idle(X.h.hero, lt) end
   local tt = lt + 0.5 + 0.5
@@ -229,7 +229,7 @@ end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 100, fo
 mk(431, LT, function(lt, dur, S)
   local E = X.h.E
   local hh = heroHead()
-  X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:chainsSnap() end}, {0.2, function(E) E:lowerHead(hh) end}}, lt, 1.0)
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.2, function(E) E:lowerHead(hh) end}}, lt, 1.0)
   townDo(lt, function(m, i, t) M.idle(m, t, i); K.face(m, "shock") end)
   if X.h.hero then M.idle(X.h.hero, lt); K.face(X.h.hero, "determined") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
@@ -240,7 +240,7 @@ end, {init = hbInit({town = true}), far = 0.1, focus = 22, focusR = 20})
 mk(432, LT, function(lt, dur, S)
   local E = X.h.E
   local hh = heroHead()
-  X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:chainsSnap() end}, {-0.4, function(E) E:lowerHead(hh) end}, {0.05, function(E) E:speak(0.75) end}}, lt, 2.0)
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {-0.4, function(E) E:lowerHead(hh) end}, {0.05, function(E) E:speak(0.75) end}}, lt, 2.0)
   if X.h.hero then M.idle(X.h.hero, lt) end
   local p, cf = eyePos(E)
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
@@ -253,7 +253,7 @@ end, {init = hbInit({town = true}), far = 0.1, focus = 25, focusR = 12})
 mk(433, LT, function(lt, dur, S)
   local E = X.h.E
   local hh = heroHead()
-  X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:chainsSnap() end}, {-0.4, function(E) E:lowerHead(hh) end}}, lt, 2.2)
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {-0.4, function(E) E:lowerHead(hh) end}}, lt, 2.2)
   local h = X.h.hero
   if h then
     local mount = E.RiderMount.WorldCFrame
