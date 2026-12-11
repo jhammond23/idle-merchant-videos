@@ -450,13 +450,14 @@ ST.S.paint = function(A)
   local H = V3(64000, 0, -1300)
   local m = SP.place(A, "hero", H, 0, 150, {sink = 0.08})
   SP.splash(A, V3(H.X, 0, H.Z), 30, {rate = 30})
-  local camPos = V3(63960, 70, -1380)
-  SP.paint(A, m, camPos, {frac = 0.48, w = 46, h = 14, ppu = 12, col = C(255, 220, 40), col2 = C(240, 70, 60), rot = 0})
-  local c2 = SP.place(A, "coral", V3(64070, 0, -1230), -30, 95, {sink = 0.08})
-  SP.paint(A, c2, camPos, {frac = 0.5, w = 26, h = 8, ppu = 14, col = C(255, 255, 255), col2 = C(40, 160, 220)})
-  local cf, sz = m:GetBoundingBox()
-  local cam = CFrame.lookAt(camPos, V3(H.X, sz.Y * 0.45, H.Z))
-  return {light = "ff_clear", cam = cam, V = 62}
+  local guess = V3(63930, 60, -1360)
+  local p, hit, nf = SP.paint(A, m, guess, {frac = 0.42, w = 15, h = 6, ppu = 20, col = C(255, 220, 40), col2 = C(240, 70, 60)})
+  -- a second painted serpent behind (coral, white paint)
+  local c2 = SP.place(A, "coral", hit.Position + nf * 120 + V3(-70, 0, 0) - V3(0, hit.Position.Y, 0) + (V3(-nf.Z, 0, nf.X)) * 60, -30, 95, {sink = 0.08})
+  local camPos = hit.Position + nf * 46 + V3(0, 6, 0)
+  SP.paint(A, c2, camPos, {frac = 0.5, w = 11, h = 4.5, ppu = 22, col = C(255, 255, 255), col2 = C(40, 160, 220)})
+  local cam = CFrame.lookAt(camPos, hit.Position + V3(0, 9, 0))
+  return {light = "ff_clear", cam = cam, V = 60}
 end
 
 -- 655 the colossal: bigger than the island, a tiny old rider on top

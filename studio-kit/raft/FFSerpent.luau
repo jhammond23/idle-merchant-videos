@@ -86,7 +86,8 @@ function SP.paint(par, m, from, o)
   if not hit then return nil end
   local n = hit.Normal
   local nf = V3(n.X, n.Y * 0.3, n.Z).Unit
-  local cf = CFrame.lookAt(hit.Position + nf * (o.off or 0.15), hit.Position - nf * 5, V3(0, 1, 0))
+  nf = V3(nf.X, 0, nf.Z).Unit
+  local cf = CFrame.lookAt(hit.Position + nf * (o.off or 0.25), hit.Position - nf * 5, V3(0, 1, 0))
   local p = K.part(par, "WarPaint", V3(o.w or 10, o.h or 4, 0.05), cf, C(255, 255, 255), M.SmoothPlastic)
   p.Transparency = 1; p.CastShadow = false
   local g, t = K.label(p, Enum.NormalId.Back, o.text or "FISH FOOD", {font = o.font or Enum.Font.Bangers, col = o.col or C(255, 214, 40), stroke = o.stroke or C(30, 10, 10), strokeT = 0, ppu = o.ppu or 24, li = 0.7, br = 1.3})
@@ -94,12 +95,13 @@ function SP.paint(par, m, from, o)
   for _, dy in ipairs(o.stripes == false and {} or {0.62, -0.62}) do
     local s = K.part(par, "PaintSwipe", V3((o.w or 10) * 0.9, (o.h or 4) * 0.12, 0.05), cf * CF(0, dy * (o.h or 4), 0) * ANG(0, 0, rad(dy > 0 and -3 or 4)), C(255, 255, 255), M.SmoothPlastic)
     s.Transparency = 1; s.CastShadow = false
+    s.CFrame = s.CFrame + nf * 0.05
     local g2 = Instance.new("SurfaceGui"); g2.Face = Enum.NormalId.Back; g2.LightInfluence = 0.7; g2.Brightness = 1.2
     local fr = Instance.new("Frame"); fr.Size = UDim2.fromScale(1, 1); fr.BackgroundColor3 = o.col2 or C(240, 70, 60); fr.BorderSizePixel = 0; fr.Parent = g2
     local cr = Instance.new("UICorner"); cr.CornerRadius = UDim.new(0.5, 0); cr.Parent = fr
     g2.Parent = s
   end
-  return p
+  return p, hit, nf
 end
 
 -- foam + spray at the water line around a serpent (static ring + emitters)
