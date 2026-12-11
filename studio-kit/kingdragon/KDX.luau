@@ -82,4 +82,60 @@ function X.soldier(par, idx, scale)
   o:set(CF(0, 3, 0))
   return o
 end
+-- ===== cue scheduler: list = {{t, function(E)}...} sorted; fires each once when lt >= t, then E:seek(time since last cue) =====
+function X.cues(E, list, lt, pre)
+  local n = X.fired or 0
+  while n < #list and lt >= list[n + 1][1] do n = n + 1; list[n][2](E); X.lastT = list[n][1] end
+  X.fired = n
+  if n == 0 then E:seek(pre or 0) else E:seek(lt - X.lastT) end
+end
+local clear0 = X.clear
+function X.clear() X.fired = 0; X.lastT = 0; return clear0() end
+function X.part(name, size, cf, col, mat, shape, tr)
+  local p = sp(X.folder(), name, size, col, mat, shape); p.CFrame = cf; if tr then p.Transparency = tr end; return p
+end
+-- front wall of the furnace room (z = -49) with a small doorway; chalk drawings revealed by X.chalk(frac)
+function X.frontWall(withDoor)
+  local O = X.O.cut; local C = Color3.fromRGB
+  local stone = C(150, 138, 126)
+  local function w(x, y, z, sx, sy) X.part("FrontWall", V3(sx, sy, 3), CF(O.X + x, y, O.Z + z), stone, Enum.Material.Brick) end
+  if withDoor then
+    w(-33, 18, -49.5, 60, 37); w(40, 18, -49.5, 44, 37)
+    w(7, 28, -49.5, 8, 18)
+    X.h.door = X.part("Door", V3(7.2, 10, 0.5), CF(O.X + 3, 5, O.Z - 49.5), C(255, 236, 190), Enum.Material.Neon)
+  else w(0, 18, -49.5, 130, 37) end
+  X.h.chalk = {}
+  local function line(a, b) local d = b - a; local p = X.part("Chalk", V3(0.35, 0.35, d.Magnitude), CFrame.lookAt((a + b) / 2, b), C(255, 255, 250), Enum.Material.Neon); p.Transparency = 1; X.h.chalk[#X.h.chalk + 1] = p end
+  local z = O.Z - 47.9
+  local sx, sy = O.X - 38, 22
+  for k = 0, 11 do local a = k / 12 * math.pi * 2; line(V3(sx + math.cos(a) * 3, sy + math.sin(a) * 3, z), V3(sx + math.cos(a) * 6, sy + math.sin(a) * 6, z)) end
+  for k = 0, 15 do local a = k / 16 * math.pi * 2; local a2 = (k + 1) / 16 * math.pi * 2; line(V3(sx + math.cos(a) * 3, sy + math.sin(a) * 3, z), V3(sx + math.cos(a2) * 3, sy + math.sin(a2) * 3, z)) end
+  for r = 0, 2 do for k = 0, 5 do line(V3(O.X - 24 + k * 3, 14 - r * 3.2 + (k % 2) * 1.4, z), V3(O.X - 24 + (k + 1) * 3, 14 - r * 3.2 + ((k + 1) % 2) * 1.4, z)) end end
+  for k = 0, 9 do local a = k / 10 * math.pi; local a2 = (k + 1) / 10 * math.pi; line(V3(O.X - 8 + math.cos(a) * 6, 25 + math.sin(a) * 3.5, z), V3(O.X - 8 + math.cos(a2) * 6, 25 + math.sin(a2) * 3.5, z)) end
+  for _, q in ipairs({{-46, 4, -46, 9}, {-46, 9, -43, 12}, {-43, 12, -40, 9}, {-40, 9, -40, 4}, {-40, 4, -46, 4}}) do line(V3(O.X + q[1], q[2], z), V3(O.X + q[3], q[4], z)) end
+  for k = 0, 8 do line(V3(O.X + 22 + k * 1.6, 8 + (k % 3) * 2, z), V3(O.X + 23.6 + k * 1.6, 10 + (k % 2) * 3, z)) end
+end
+function X.chalk(frac) local c = X.h.chalk; if not c then return end; local n = math.floor(frac * #c + 0.5); for i, p in ipairs(c) do p.Transparency = (i <= n) and 0 or 1 end end
+function X.puff(pos, col, n, size, life)
+  local p = sp(X.folder(), "Puff", V3(0.3, 0.3, 0.3), col or Color3.fromRGB(70, 70, 70)); p.Transparency = 1; p.CFrame = CF(pos)
+  local e = Instance.new("ParticleEmitter"); e.Texture = "rbxasset://textures/particles/smoke_main.dds"; e.Rate = 0; e.Color = ColorSequence.new(col or Color3.fromRGB(70, 70, 70))
+  e.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, size or 1.5), NumberSequenceKeypoint.new(1, (size or 1.5) * 3)})
+  e.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 1)})
+  e.Lifetime = NumberRange.new(life or 1, (life or 1) * 1.6); e.Speed = NumberRange.new(2, 8); e.SpreadAngle = Vector2.new(180, 180); e.Parent = p; e:Emit(n or 20); return p
+end
+function X.flame(parent, size)
+  local e = Instance.new("ParticleEmitter"); e.Texture = "rbxasset://textures/particles/fire_main.dds"; e.Rate = 40; e.LightEmission = 1
+  e.Color = ColorSequence.new(Color3.fromRGB(255, 170, 60), Color3.fromRGB(255, 80, 20))
+  e.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, size or 1), NumberSequenceKeypoint.new(1, 0)})
+  e.Lifetime = NumberRange.new(0.4, 0.8); e.Speed = NumberRange.new(2, 5); e.SpreadAngle = Vector2.new(15, 15); e.EmissionDirection = Enum.NormalId.Top; e.Parent = parent; return e
+end
+function X.splash(pos, n)
+  local p = sp(X.folder(), "Splash", V3(0.3, 0.3, 0.3), Color3.new(1, 1, 1)); p.Transparency = 1; p.CFrame = CF(pos)
+  local e = Instance.new("ParticleEmitter"); e.Texture = "rbxasset://textures/particles/smoke_main.dds"; e.Rate = 0; e.Color = ColorSequence.new(Color3.fromRGB(235, 248, 255))
+  e.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 2.5), NumberSequenceKeypoint.new(1, 6)})
+  e.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1)})
+  e.Lifetime = NumberRange.new(0.8, 1.4); e.Speed = NumberRange.new(14, 30); e.SpreadAngle = Vector2.new(35, 35); e.EmissionDirection = Enum.NormalId.Top; e.Acceleration = V3(0, -40, 0); e.Parent = p; e:Emit(n or 30)
+  return p
+end
+function X.act(S, n) return S.stage:FindFirstChild(n, true) end
 return X

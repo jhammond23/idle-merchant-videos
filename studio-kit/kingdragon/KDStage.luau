@@ -433,5 +433,98 @@ S[415] = function() G.throneAct(true) end
 S[435] = function() G.window() end
 S[439] = function() G.frozen() end
 S[441] = function() G.far(); G.sky() end
+
+-- ===== PHASE 2 casts (12-10). The client (KDX / ShotLib_KD3-5) moves + animates these locally; the server just creates them. =====
+local OC, OH = P.cut, P.hb
+local function metalPart(par, name, size, col) return part(par, name, size, CF(), col, M.Metal) end
+local function fishProp(m, handName, off, scale)
+  scale = scale or 1
+  local f = ball(m, "Fish", V3(0.5, 0.5, 1.7) * scale, CF(), C(150, 190, 220), M.SmoothPlastic); weld(m, handName, f, off)
+  local t = part(m, "FishTail", V3(0.12, 0.8, 0.7) * scale, CF(), C(110, 150, 190), M.SmoothPlastic); weld(m, handName, t, off * CF(0, 0, 0.95 * scale))
+  local e = ball(m, "FishEye", V3(0.16, 0.16, 0.16) * scale, CF(), C(20, 20, 20), M.SmoothPlastic); weld(m, handName, e, off * CF(0.2 * scale, 0.1 * scale, -0.55 * scale))
+  return f
+end
+local function bucketProp(m, fish)
+  local base = CF(0, -1.05, 0)
+  local b = part(m, "Bucket", V3(1.2, 1.7, 1.7), CF(), C(150, 104, 64), M.WoodPlanks, Enum.PartType.Cylinder); weld(m, "RightHand", b, base * ANG(0, 0, rad(90)))
+  local band = part(m, "BucketBand", V3(0.2, 1.8, 1.8), CF(), C(80, 80, 88), M.Metal, Enum.PartType.Cylinder); weld(m, "RightHand", band, base * CF(0, 0.2, 0) * ANG(0, 0, rad(90)))
+  if fish then
+    for i, o in ipairs({{-0.3, 0.2}, {0.35, -0.3}, {0, 0.5}}) do fishProp(m, "RightHand", base * CF(o[1], 0.8, o[2]) * ANG(rad(-60 - i * 6), 0, rad(o[1] * 40)), 0.9) end
+  end
+end
+local function mittsAndPot(m)
+  for _, side in ipairs({"LeftHand", "RightHand"}) do
+    local mt = ball(m, "Mitt", V3(1.25, 1.25, 1.25), CF(), C(220, 60, 50), M.Fabric); weld(m, side, mt, CF(0, -0.1, 0))
+    local st = ball(m, "MittDot", V3(0.4, 0.4, 0.4), CF(), C(255, 230, 120), M.Fabric); weld(m, side, st, CF(0, -0.15, -0.55))
+  end
+  local h = m:FindFirstChild("Head"); local sz = h.Size
+  local pot = part(m, "Pot", V3(1.6, 2.0, 2.0), CF(), C(96, 98, 108), M.Metal, Enum.PartType.Cylinder); weld(m, "Head", pot, CF(0, sz.Y * 0.5 + 0.5, 0) * ANG(0, 0, rad(90)))
+  local rim = part(m, "PotRim", V3(0.2, 2.3, 2.3), CF(), C(70, 72, 82), M.Metal, Enum.PartType.Cylinder); weld(m, "Head", rim, CF(0, sz.Y * 0.5 - 0.2, 0) * ANG(0, 0, rad(90)))
+  for _, sg in ipairs({-1, 1}) do local hd = part(m, "PotHandle", V3(0.5, 0.3, 0.3), CF(), C(70, 72, 82), M.Metal); weld(m, "Head", hd, CF(sg * 1.2, sz.Y * 0.5 + 0.55, 0)) end
+end
+local function chalkProp(m) local c = part(m, "Chalk", V3(0.2, 0.2, 0.8), CF(), C(255, 255, 250), M.SmoothPlastic); weld(m, "RightHand", c, CF(0, -0.3, -0.3) * ANG(rad(-70), 0, 0)) end
+-- feather: a huge orange plume welded to the captain's helmet/head
+local function feather(m)
+  local h = m:FindFirstChild("Head"); local sz = h.Size
+  local base = CF(0, sz.Y * 0.5 + 0.6, 0.1)
+  local q = part(m, "FeatherQuill", V3(0.25, 4.2, 0.25), CF(), C(255, 236, 190), M.SmoothPlastic); weld(m, "Head", q, base * CF(0, 1.6, 0))
+  for i = 0, 5 do
+    local v = ball(m, "FeatherVane", V3(1.6 - i * 0.12, 1.5, 0.35), CF(), C(255, 120 + i * 8, 20), M.Fabric)
+    weld(m, "Head", v, base * CF(0, 0.5 + i * 0.75, 0.05) * ANG(0, 0, rad(i % 2 == 0 and 8 or -8)))
+  end
+  local tip = ball(m, "FeatherTip", V3(0.9, 1.7, 0.3), CF(), C(255, 190, 40), M.Fabric); weld(m, "Head", tip, base * CF(0, 5.2, 0.05))
+end
+G.feather = feather
+-- the house Hero with a prop kit; kind = bucket | fish | mitts | chalk | plain
+function G.hero(kind, pos, face, rootY)
+  local h = cast("Hero", "Hero", pos, face, stage(), rootY)
+  if kind == "bucket" then bucketProp(h, true) elseif kind == "fish" then bucketProp(h, false); fishProp(h, "LeftHand", CF(0, -0.9, 0) * ANG(rad(-90), 0, 0), 1.2)
+  elseif kind == "mitts" then mittsAndPot(h) elseif kind == "chalk" then chalkProp(h) end
+  return h
+end
+-- stagehands: extra cast around a set (client positions them). list of {castName, asName}
+function G.crew(list, origin)
+  for _, e in ipairs(list) do cast(e[1], e[2], origin + (e[3] or V3()), origin + (e[3] or V3()) + V3(0, 0, -10), stage()) end
+end
+function G.captain(pos, face)
+  local c = cast("KnightCaptain", "Captain", pos, face, stage()); feather(c); return c
+end
+function G.handshake()
+  local k = G.throne(P.throne)
+  local king = cast("King", "King", P.throne + V3(-1.8, 0.1, -12), P.throne + V3(3, 0, -12), stage())
+  local env = cast("DarkKnight", "Envoy", P.throne + V3(1.8, 0.1, -12), P.throne + V3(-3, 0, -12), stage())
+  return k, king, env
+end
+local SP = G.SHOTS
+
+-- cutaway family (hero at the keeper mark; the client walks him around)
+local KID = OC + V3(3, 0.3, -44)
+S[402] = function() G.hero("bucket", OC + V3(-38, 0.3, -44), KID) end
+S[403] = function() G.hero("bucket", KID, KID + V3(0, 0, -20)) end
+S[405] = function() G.hero("fish", KID, KID + V3(0, 0, -20)) end
+S[406] = function() G.hero("bucket", KID, KID + V3(0, 0, -20)) end
+S[407] = function() G.hero("mitts", KID, KID + V3(0, 0, -20)) end
+S[408] = function() G.hero("chalk", OC + V3(-10, 0.3, -44), OC + V3(-10, 0, -60)) end
+S[411] = function() G.hero("plain", OC + V3(-6, 0.3, -44), KID + V3(0, 0, 20)) end
+S[413] = function() G.hero("plain", OC + V3(-8, 0.3, -42), OC + V3(0, 0, 0)) end
+S[416] = function() G.handshake() end
+S[419] = function() G.captain(OC + V3(-2, 0.3, -42), OC + V3(0, 0, -100)) end
+S[420] = function() G.hero("plain", OC + V3(40, 0.3, -42), OC + V3(0, 0, 0)); G.captain(OC + V3(-2, 0.3, -42), OC + V3(0, 0, 0)) end
+S[418] = function() G.captain(P.st2 + V3(30, 43, 13), P.st2 + V3(0, 43, 0)) end
+S[412] = function() end
+
+local TOWN = {"Farmer", "Grandma", "Bard", "Baker", "Blacksmith", "Merchant", "TownKidFinn", "TownKidPip", "TownKidNell", "TownKidBea", "OldSage", "Herald"}
+local function harborCast(o)
+  o = o or {}
+  if o.hero ~= false then G.hero("plain", OH + V3(-44, 6, -100), OH + V3(-44, 6, -126)) end
+  if o.town ~= false then for _, n in ipairs(TOWN) do cast(n, n, OH + V3(-60, 6, -100), OH + V3(-44, 6, -126), stage()) end end
+  if o.captain then G.captain(OH + V3(-30, 6, -110), OH + V3(-44, 6, -126)) end
+end
+G.harborCast = harborCast
+for _, n in ipairs({421, 422, 423, 424, 425, 426, 427, 428, 429, 430}) do S[n] = function() harborCast({captain = true}) end end
+for _, n in ipairs({431, 432, 433}) do S[n] = function() harborCast({captain = false}) end end
+S[436] = function() G.window(); G.hero("plain", P.window + V3(0, 60, 40), P.window + V3(0, 60, 0), P.window.Y + 62) end
+S[437] = function() harborCast({hero = true, town = false}) end
+S[438] = function() harborCast({hero = false}) end
 setmetatable(S, {__index = function() return function() end end})
 return G
