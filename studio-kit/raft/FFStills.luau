@@ -717,7 +717,7 @@ ST.S.carve = function(A)
   local son = CA.captainSon(A, V3(64000, 5, z1 - 6), V3(64000, 5, z1 + 10)); CA.pose(son, CA.POSES.carve2); CA.face(son, "smug")
   local hand = son:FindFirstChild("RightHand").Position
   local rcY = 5 + 0.62
-  local raft = W.raft(A, CF(V3(hand.X - 2.6, rcY, hand.Z + 0.4)) * ANG(0, rad(90), 0), {name = "HeroRaft", s = 1, carve = {text = "FISH F", font = Enum.Font.PermanentMarker, rot = 90}})
+  local raft = W.raft(A, CF(V3(hand.X - 2.6, rcY, hand.Z + 0.4)) * ANG(0, rad(90), 0), {name = "HeroRaft", s = 1, carve = {text = "FISH F", font = Enum.Font.PermanentMarker, rot = 0}})
   local deckTop = rcY + 0.71
   -- an iron nail held point-down, its tip biting the plank at the end of the last letter
   local tip = V3(hand.X - 0.2, deckTop, hand.Z + 0.1)
@@ -729,8 +729,8 @@ ST.S.carve = function(A)
     local sh = K.part(A, "Shaving", V3(rng:NextNumber(0.18, 0.36), 0.035, 0.09), CF(cp) * ANG(rng:NextNumber(-0.5, 0.5), rng:NextNumber(0, 6), rng:NextNumber(-0.5, 0.5)), C(232, 204, 160), M.Wood)
     sh.CastShadow = false
   end
-  local cam = CFrame.lookAt(tip + V3(-2.4, 3.0, 3.9), tip + V3(-1.9, 0.2, -0.1))
-  return {light = "ff_gold", over = {focus = 4.9, focusR = 2.4, far = 0.5, near = 0.2}, cam = cam, V = 50}
+  local cam = CFrame.lookAt(tip + V3(-0.9, 2.5, 5.6), tip + V3(-0.1, 0.45, 0.9))
+  return {light = "ff_gold", over = {focus = 5.6, focusR = 3.2, far = 0.5, near = 0.15}, cam = cam, V = 54}
 end
 
 -- 638 the grown captain, pale, pointing up: "You were the weakest!"
