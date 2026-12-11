@@ -158,16 +158,16 @@ function X.helix(s)
   return pos, tan
 end
 -- big cloud sea: white puffs, peach-lit
-function X.cloudSea(center, topY, n)
+function X.cloudSea(center, topY, n, white)
   local rng = Random.new(5); local F = X.folder()
   local m = Instance.new("Model"); m.Name = "CloudSea"; m.Parent = F
   for i = 1, (n or 260) do
     local r = rng:NextNumber(30, 95)
-    local p = sp(m, "Cloud", V3(r * 2.2, r * 0.9, r * 1.9), Color3.fromRGB(255, 244, 236):Lerp(Color3.fromRGB(255, 214, 190), rng:NextNumber(0, 0.5)), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+    local p = sp(m, "Cloud", V3(r * 2.2, r * 0.9, r * 1.9), (white and Color3.fromRGB(255, 255, 255):Lerp(Color3.fromRGB(226, 236, 252), rng:NextNumber(0, 0.6)) or Color3.fromRGB(255, 244, 236):Lerp(Color3.fromRGB(255, 214, 190), rng:NextNumber(0, 0.5))), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
     p.CFrame = CF(center.X + rng:NextNumber(-1100, 1100), topY - r * 0.35 + rng:NextNumber(-12, 6), center.Z + rng:NextNumber(-1100, 1100))
     p.CastShadow = false
   end
-  local floor = sp(m, "CloudFloor", V3(3000, 40, 3000), Color3.fromRGB(255, 232, 214), Enum.Material.SmoothPlastic); floor.CFrame = CF(center.X, topY - 60, center.Z); floor.CastShadow = false
+  local floor = sp(m, "CloudFloor", V3(3000, 40, 3000), (white and Color3.fromRGB(246, 250, 255) or Color3.fromRGB(255, 232, 214)), Enum.Material.SmoothPlastic); floor.CFrame = CF(center.X, topY - 60, center.Z); floor.CastShadow = false
   return m
 end
 return X

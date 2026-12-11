@@ -183,7 +183,7 @@ mk(440, "kd_awe", function(lt, dur, S)
   local c = mp.Position
   return K.cam(c + V3(sin(ang) * 46, 3 + 6 * u, cos(ang) * 46), c + V3(0, 2, 0)), 56, 0.003
 end, {init = function(S)
-  X.clear(); X.cloudSea(SKY, SKY.Y - 20, 240)
+  X.clear(); X.cloudSea(SKY, SKY.Y - 20, 240, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
 end, far = 0.03, focus = 120, focusR = 200, settle = 1.0})
 
