@@ -90,7 +90,7 @@ local R0 = V3(64000, 5.62, -1856)
 local DECKTOP = 6.33
 G.R0 = R0
 local function deckRaft(carve, pos, yaw)
-  return W.raft(stage(), CF(pos or R0) * ANG(0, rad(yaw or -90), 0), {name = "HeroRaft", s = 1, carve = carve and {rot = 180} or false})
+  return W.raft(stage(), CF(pos or R0) * ANG(0, rad(yaw or -90), 0), {name = "HeroRaft", s = 1, carve = carve and {rot = 0} or false})
 end
 local function sitKid(pos, face, name)
   local kid = CA.heroKid(stage(), pos + V3(0, 0.6, 0), face)
