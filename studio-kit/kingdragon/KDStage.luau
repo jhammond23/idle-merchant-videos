@@ -389,7 +389,7 @@ function G.window()
   part(m, "CrestBar", V3(1.4, 6, 0.6), at(0, 72, -20.7), C(120, 40, 50), M.Fabric); part(m, "CrestBar", V3(6, 1.4, 0.6), at(0, 73, -20.7), C(120, 40, 50), M.Fabric)
   for _, sx in ipairs({-15, 15}) do local sc = ball(m, "Sconce", V3(1.8, 2.4, 1.8), at(sx, 70, -16), C(255, 176, 80), M.Neon); light(sc, C(255, 190, 110), 1.6, 26) end
   for k = 0, 7 do local a = k * pi / 4; ball(m, "ChandBulb", V3(0.9, 1.2, 0.9), at(math.cos(a) * 3.2, 75.4, -11 + math.sin(a) * 3.2), C(255, 226, 150), M.Neon) end
-  part(m, "ChandRing", V3(7.2, 0.4, 7.2), at(0, 75, -11), C(200, 160, 60), M.Metal, Enum.PartType.Cylinder).CFrame = at(0, 75, -11) * ANG(0, 0, rad(90))
+  part(m, "ChandRing", V3(0.4, 7.2, 7.2), at(0, 75, -11), C(200, 160, 60), M.Metal, Enum.PartType.Cylinder).CFrame = at(0, 75, -11) * ANG(0, 0, rad(90))
   part(m, "Carpet", V3(8, 0.15, 21), at(0, 60.1, -11), C(150, 36, 46), M.Fabric)
   for r2 = 0, 3 do part(m, "ShelfBook", V3(0.8, 9, 6), at(-18.8, 66 + r2 * 4, -10), C(96 + r2 * 20, 60, 40), M.Wood) end
   -- the king leaning out of the window (looking +Z)
