@@ -421,7 +421,6 @@ function G.far()
   ball(m, "Crag1", V3(520, 240, 440), at(0, 450, 0), rock[1], M.Slate)
   ball(m, "Crag2", V3(380, 190, 330), at(0, 510, 0), rock[2], M.Slate)
   ball(m, "Crag3", V3(280, 150, 250), at(0, 548, 0), rock[3], M.Slate)
-  part(m, "Pedestal", V3(26, 270, 270), at(0, 560, 0) * ANG(0, 0, rad(90)), rock[2], M.Slate, Enum.PartType.Cylinder)
   local rg = Random.new(7)
   for i = 1, 9 do
     local a = i / 9 * pi * 2 + rg:NextNumber(-0.2, 0.2); local rr = rg:NextNumber(150, 215)
@@ -430,14 +429,14 @@ function G.far()
   -- Astra's living-castle masonry (compact: keep, turrets, ring wall, towers), scaled to read from far away
   local Mas = require(RS:WaitForChild("KDMasonry"):Clone()); local Fort = require(RS:WaitForChild("KDFortress"):Clone())
   local cm = Instance.new("Model"); cm.Name = "LivingCastle"; cm.Parent = m
-  local b = Mas.at(cm, CF(O.X, 566, O.Z))
+  local b = Mas.at(cm, CF(O.X, 618, O.Z))
   Fort.keep(b)
   local function polar(r, a, y) return CF(r * sin(a), y, r * cos(a)) * ANG(0, a, 0) end
   for _, sp in ipairs({{-17, -6, 3.3, 27}, {17, -6, 3.3, 27}, {-23, -22, 2.9, 20}, {23, -22, 2.9, 20}}) do Fort.tower(b, "Flank tower", sp[1], sp[2], 2, sp[3], sp[4], true, 0) end
   cm:ScaleTo(3.4)
   do
     local bc, bs = cm:GetBoundingBox()
-    cm:PivotTo(cm:GetPivot() + V3(O.X - bc.Position.X, 566 - (bc.Position.Y - bs.Y / 2), O.Z - bc.Position.Z))
+    cm:PivotTo(cm:GetPivot() + V3(O.X - bc.Position.X, 618 - (bc.Position.Y - bs.Y / 2), O.Z - bc.Position.Z))
   end
   for _, d in ipairs(cm:GetDescendants()) do if d:IsA("BasePart") then d.CanCollide = false; d.CanQuery = false; d.CanTouch = false; d.CastShadow = false end end
   -- window glow on the keep
