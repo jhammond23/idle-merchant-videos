@@ -186,6 +186,21 @@ _G.KD_OPENCAM = openCam
 for _, n in ipairs({401, 402, 403}) do
   mk(n, "kd_day", function(lt, dur, S)
     local T = tonumber(workspace:GetAttribute("KDTT")) or (lt + OPENB[n])
+    if workspace:GetAttribute("KDSCAN") then
+      workspace:SetAttribute("KDSCAN", nil)
+      local out = {}
+      local op = OverlapParams.new(); op.FilterType = Enum.RaycastFilterType.Include; op.FilterDescendantsInstances = {workspace.KDClient}
+      for TT = 0, 8.4, 0.15 do
+        local pp = openCam(TT)
+        local hits = {}
+        for _, q in ipairs(workspace:GetPartBoundsInRadius(pp, 2.4, op)) do
+          if q.Transparency < 0.95 and q.Name ~= "DoorGlow" and not q.Name:find("Chalk") and q.Name ~= "DustSrc" and q.Name ~= "BellyLight" and q.Name ~= "DoorLight" and not (TT < 5 and (q.Name == "Block" or q.Name == "FrontWall")) then hits[q.Parent.Name .. "/" .. q.Name] = true end
+        end
+        local str = ""; for k in pairs(hits) do str = str .. k .. "; " end
+        if str ~= "" then out[#out + 1] = string.format("T%.2f (%.0f,%.0f,%.0f): %s", TT, pp.X - 47000, pp.Y, pp.Z, str:sub(1, 150)) end
+      end
+      workspace:SetAttribute("KDSCANRES", #out .. " hits\n" .. table.concat(out, "\n"))
+    end
     local pos, tgt, fov = openCam(T)
     openFrame(S, T, pos, (tgt - pos).Unit)
     return K.cam(pos, tgt), fov, 0.002
