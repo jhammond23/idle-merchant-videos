@@ -2,6 +2,7 @@
 local RS = game:GetService("ReplicatedStorage")
 local X = {}
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
+local Dress = require(game:GetService("ReplicatedStorage"):WaitForChild("KDDress"))
 local rad = math.rad
 X.O = {cut = V3(47000, 0, 0), hb = V3(48000, 0, 0), stairs = V3(49000, 0, 0), forge = V3(50000, 0, 0), sky = V3(51000, 3000, 0), far = V3(52000, 0, 0)}
 local bank = RS:WaitForChild("EmberStory")
@@ -56,7 +57,6 @@ local function sp(par, name, size, col, mat, shape)
   if shape then p.Shape = shape end; p.Parent = par; return p
 end
 local Cc = Color3.fromRGB
-local Dress = require(game:GetService("ReplicatedStorage"):WaitForChild("KDDress"))
 local PLUMES = {Cc(235, 50, 50), Cc(255, 245, 235), Cc(235, 50, 50), Cc(250, 190, 40)}
 -- returns object with :set(cf, a) where a = {l=legswing, r=armswing, tilt=...}; root cf at the pelvis centre, facing -Z
 function X.soldier(par, idx, scale)
