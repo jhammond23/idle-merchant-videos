@@ -136,7 +136,7 @@ G.SHOTS[606] = function()
   local raft = deckRaft(false, nil, -90)
   local deck = raft:FindFirstChild("Deck")
   local g, clip = W.carvePartial(deck, 0.45)
-  local s = son(V3(R0.X + 4.2, 5, R0.Z + 1.2), V3(R0.X, 5, R0.Z + 1.2))
+  local s = son(V3(R0.X + 3.5, 5, R0.Z + 3.16), V3(R0.X - 0.7, 5, R0.Z + 3.16))
   s:PivotTo(s:GetPivot() + V3(0, -1.25, 0))
   bigNail(s)
   -- curls of wood around the O
@@ -147,7 +147,7 @@ G.SHOTS[606] = function()
   local dcf = deck.CFrame
   local function cw(u, v) return (dcf * CF(-deck.Size.X / 2 + u, deck.Size.Y / 2, -deck.Size.Z / 2 + v)).Position end
   local oc = cw(ox, oy)
-  oc = V3(2 * deck.Position.X - oc.X, oc.Y, 2 * deck.Position.Z - oc.Z)   -- the deck is turned -90: canvas maps mirrored
+  oc = V3(2 * deck.Position.X - oc.X, oc.Y, 2 * deck.Position.Z - oc.Z) + V3(-0.7, 0, 1.96)   -- measured on the frame: the half O
   for i = 1, 26 do
     local cp = oc + V3(rng:NextNumber(-1.3, 1.3), 0.05 + rng:NextNumber(0, 0.08), rng:NextNumber(-1.0, 1.0))
     local sh = K.part(stage(), "Shaving", V3(rng:NextNumber(0.2, 0.42), 0.04, 0.11), CF(cp) * ANG(rng:NextNumber(-0.4, 0.4), rng:NextNumber(0, 6), rng:NextNumber(-0.4, 0.4)), C(232, 204, 160), M.Wood)
