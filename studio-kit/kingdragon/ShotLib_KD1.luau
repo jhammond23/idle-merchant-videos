@@ -3,6 +3,7 @@
 local L = {}
 local RS = game:GetService("ReplicatedStorage")
 local K = require(RS:WaitForChild("KDCommon"):Clone())
+local X = require(RS:WaitForChild("KDX"):Clone())
 local S0 = require(RS:WaitForChild("ShotCore")); K.regLights(S0); K.patchLips()
 local M = require(RS:WaitForChild("Motion"))
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
@@ -62,11 +63,11 @@ mk(409, "kd_day", function(lt, dur, S)
     local per = math.floor(v / 0.16); if per >= 0 and S._sp ~= per then S._sp = per; for i = 1, 5 do S.emit("SprayPoint" .. i, 16) end end
     return K.cam(O + V3(30 - 3 * v, -9.2 + 0.6 * v, -43), O + V3(10, -9.5, -23)), 72, 0.004
   else   -- sky full of clouds
-    K.lightOnce(S, "kd_cloudsky")
-    local O = P.sky
-    return K.cam(O + V3(0, 6 + 3 * v, 0), O + V3(2600, 90 + 30 * v, 400)), 80, 0.003
+    K.lightOnce(S, "kd_cliff")
+    local O = X.O.sky
+    return K.cam(O + V3(0, 14 + 6 * v, 0), O + V3(700, 70 + 30 * v, 380)), 78, 0.003
   end
-end, {far = 0.05, focus = 40, focusR = 200})
+end, {init = function(S) X.clear(); X.cloudSea(X.O.sky, X.O.sky.Y, 170) end, far = 0.05, focus = 40, focusR = 200})
 
 -- ===== 414  Then the king found something cheaper to heat the castle.  (throne room, low angle on the smug king, push in) =====
 local function throneKing(S, lt, face)

@@ -203,4 +203,30 @@ end, {init = function(S)
   X.clear(); X.cloudSea(P.far, 470, 160)
   local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(0, 640, 430)))); X.h.E = E
 end, far = 0.03, focus = 400, focusR = 400, settle = 1.0})
+
+-- ===== 435  Our king leaned out and yelled, "That's my dragon!" (outside the tower window, the dragon blurs past at the end) =====
+mk(435, "kd_window", function(lt, dur, S, t)
+  local O = P.window
+  local E = X.h.E
+  local king = X.act(S, "King")
+  local head = O + V3(0, 65.0, 2.4)
+  if king then
+    M.idle(king, lt, 0.4)
+    local lean = sm(-0.3, 0.45, lt)
+    local yell = (t >= 83.2 and t < 84.4)
+    local fl = sin(lt * 15)
+    K.over(king, {waist = {rad(-36) * lean, 0, 0}, neck = {rad(14) * lean, rad(6) * sin(lt * 9) * lean, rad(10 + 7 * sin(lt * 11)) * lean},
+      rs = {rad(150 + 14 * fl), 0, rad(-28)}, ls = {rad(150 - 14 * fl), 0, rad(28)}, re = {rad(20), 0, 0}, le = {rad(20), 0, 0}})
+    K.face(king, yell and "shout" or "angry")
+    M.talk(king, t, "King", 1.0)
+    local h = king:FindFirstChild("Head"); if h then head = h.Position end
+  end
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}}, lt, 0.6 + math.max(lt, 0) * 0.5)
+  local pass = sm(dur - 0.95, dur + 0.45, lt)
+  E.Model:PivotTo(CF(O.X + 6 - 10 * pass, lerp(-40, 150, pass), O.Z + 14) * ANG(rad(90), 0, 0))
+  local u = clamp(lt / dur, -0.2, 1.2)
+  local whip = sm(dur - 0.42, dur + 0.05, lt)
+  local pos = O + V3(3.4 - 1.6 * u, 65.4 - 0.2 * u, 9.5 - 3.0 * u)
+  return K.cam(pos, head + V3(0, 0.1, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), 52, 0.002 + 0.03 * whip
+end, {init = function(S) X.clear(); local E = X.reg(X.Ember.new(X.folder(), CF(P.window + V3(6, -40, 14)) * ANG(rad(90), 0, 0))); X.h.E = E end, far = 0.1, focus = 22, focusR = 30})
 return L
