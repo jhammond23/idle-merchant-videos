@@ -300,13 +300,16 @@ mk(608, "ff_gold", function(lt, dur, S, t)
   tick(S, S._cr, t)
   local u = sm(-0.4, dur + 0.4, lt)
   local c = mark(S, "cam")
-  local pos = c + V3(0.2 * u, 0.15 * u, 0.5 * u)
-  return look(pos, c + V3(-4.5, 2.6, -19.5)), 64, 0.002 + 0.012 * math.exp(-((lt - 0.38) / 0.08) ^ 2)
+  local pos = c + V3(0.15 * u, 0.1 * u, 0.4 * u)
+  return look(pos, c + V3(-8.1, 2.9, -18.3)), 70, 0.002 + 0.012 * math.exp(-((lt - 0.38) / 0.08) ^ 2)
 end, {need = {"HeroKid", "CaptainSon", "HeroRaft"}, focus = 9, focusR = 7, far = 0.3,
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._splashed = nil
     shortRail()
     openingInit(S, {{"laugh", 5}, {"point", 3}, {"idle", 1}}, V3(64000, 5, -1900), 120, -1, "shocked")
+    local more = crowd(S, prefixed(S, "TipFolk"), {{"laugh", 3}, {"point", 2}}, 8.6, 0.6)
+    for _, c in ipairs(more) do S._cr[#S._cr + 1] = c end
+    local l = {}; for _, c in ipairs(more) do l[#l + 1] = c.m end; prep(l)
     pcall(S.face, act(S, "CaptainSon"), "laugh")
   end})
 
@@ -543,13 +546,14 @@ mk(632, "ff_gold", function(lt, dur, S, t)
   tick(S, S._cr, t)
   local u = sm(-0.4, dur + 0.4, lt)
   local c = mark(S, "cam")
-  local pos = c + V3(0.2 * u, 0.15 * u, 0.5 * u)
-  return look(pos, c + V3(-4.5, 3.4, -19.5)), 64, 0.002 + 0.012 * math.exp(-((lt - tK - 0.02) / 0.08) ^ 2)
+  local pos = c + V3(0.15 * u, 0.1 * u, 0.4 * u)
+  return look(pos, c + V3(-8.1, 3.6, -18.3)), 70, 0.002 + 0.012 * math.exp(-((lt - tK - 0.02) / 0.08) ^ 2)
 end, {need = {"Captain", "LittleKid", "HeroRaft"}, focus = 9.5, focusR = 7, far = 0.3,
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._splashed = nil
     shortRail()
     S._cr = crowd(S, town(V3(64000, 5, -1900), 120), {{"laugh", 4}, {"point", 2}, {"cheer", 1}}, 47.5, 0.9)
+    for _, c in ipairs(crowd(S, prefixed(S, "TipFolk"), {{"laugh", 3}, {"point", 2}}, 47.6, 0.6)) do S._cr[#S._cr + 1] = c end
     local l = {act(S, "Captain"), act(S, "LittleKid")}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
     pcall(S.face, act(S, "Captain"), "smug"); pcall(S.face, act(S, "LittleKid"), "shock")
   end})

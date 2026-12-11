@@ -163,16 +163,24 @@ G.SHOTS[607] = function()
 end
 
 -- 608 / 632: the kick off the WEST wing of the pier tip; camera low on the boards to the south, the pier crowd behind (north). The mirror pair.
-local KR = V3(63992.0, 5.62, -1858.0)     -- raft centre, overhanging the west wing edge (x 63990)
-local KD = V3(-1, 0, 0.12).Unit            -- kick direction (west, a touch toward the sea)
-local KCAM = V3(63995.6, 6.0, -1851.0)
+local KR = V3(63992.4, 5.62, -1860.2)     -- raft centre, overhanging the west wing edge (x 63990)
+local KD = V3(-1, 0, 0.1).Unit             -- kick direction (west, a touch toward the sea)
+local KCAM = V3(63996.9, 6.15, -1855.0)
 G.KR = KR
 local function kickSplash(at)
   local sp = K.part(stage(), "KickSplash", V3(6, 1, 6), CF(at), C(255, 255, 255), M.SmoothPlastic); sp.Transparency = 1
   K.emitter(sp, "Drops", {rate = 0, col = C(235, 248, 255), s0 = 0.5, s1 = 0.15, a0 = 0.05, a1 = 0.5, l0 = 0.7, l1 = 1.3, v0 = 10, v1 = 22, spread = 35, acc = V3(0, -50, 0), dir = Enum.NormalId.Top, le = 0.3})
   K.emitter(sp, "Mist", {rate = 0, col = C(240, 250, 255), s0 = 2, s1 = 6, a0 = 0.3, a1 = 0.85, l0 = 0.8, l1 = 1.6, v0 = 3, v1 = 8, spread = 60, acc = V3(0, -6, 0), dir = Enum.NormalId.Top})
 end
-local SONP = V3(63997.3, 5, -1858.3)
+local SONP = V3(63998.1, 5, -1860.4)
+-- a few laughers crowding the corner right behind the raft (with the pier crowd behind them)
+local function tipLaughers()
+  local spots = {}
+  for i, q in ipairs({{63994.5, -1865.0}, {63995.2, -1866.0}, {63994.4, -1867.2}, {63993.4, -1864.4}, {63995.6, -1864.4}}) do
+    spots[#spots + 1] = {V3(q[1], 5, q[2]), V3(KR.X + 2, 5, KR.Z + 3)}
+  end
+  CA.townsfolk(stage(), spots, {seed = 31, prefix = "TipFolk"})
+end
 local KIDP = V3(KR.X + 0.3, DECKTOP, KR.Z + 0.4)
 local KIDF = V3(KCAM.X, DECKTOP, KCAM.Z) + V3(2, 0, 4)
 G.SHOTS[608] = function()
@@ -180,6 +188,7 @@ G.SHOTS[608] = function()
   local kid = sitKid(KIDP, KIDF)
   local s = son(SONP, SONP + KD * 20)
   bigNail(s)
+  tipLaughers()
   kickSplash(V3(KR.X, 0.3, KR.Z) + KD * 6)
   marks({raft = KR, kickDir = KD, cam = KCAM, sonHead = s.Head.Position, kidHead = kid.Head.Position})
 end
@@ -189,6 +198,7 @@ G.SHOTS[632] = function()
   kid:PivotTo(kid:GetPivot() + V3(0, -1.35, 0))
   local cp = SONP - KD * 0.7
   local cap = CA.captain(stage(), cp, cp + KD * 20)
+  tipLaughers()
   kickSplash(V3(KR.X, 0.3, KR.Z) + KD * 6)
   marks({raft = KR, kickDir = KD, cam = KCAM, capHead = cap.Head.Position, kidHead = kid.Head.Position})
 end
