@@ -463,22 +463,34 @@ end
 -- 655 the colossal: bigger than the island, a tiny old rider on top
 ST.S.colossal = function(A)
   local Cpos = V3(64230, 0, 2380)
-  local m = SP.place(A, "colossal", Cpos, 0, 1350, {sink = 0.12})
+  local m = SP.place(A, "colossal", Cpos, 0, 1500, {sink = 0.3})
   local cf, sz = m:GetBoundingBox()
-  waterBall(V3(Cpos.X, -560, Cpos.Z - 120), 660)
+  waterBall(V3(Cpos.X, -470, Cpos.Z - 160), 700)
   for i = 1, 12 do local a = rad(i * 30); SP.splash(A, V3(Cpos.X + cos(a) * 420, 90, Cpos.Z - 120 + sin(a) * 320), 140, {rate = 25, foamT = 1, innerT = 1}) end
   local top = SP.top(m, {n = 40})
   local old = CA.oldRider(A, top, top + V3(0, 0, -100))
   old:ScaleTo(old:GetScale() * 5); old:SetAttribute("Hip", old:GetAttribute("Hip") * 5); CA.place(old, top, top + V3(0, 0, -100))
   local lan = K.part(A, "Lantern", V3(10, 10, 10), CF(top + V3(12, 36, 0)), C(255, 230, 150), M.Neon, Enum.PartType.Ball)
   K.plight(lan, C(255, 220, 140), 8, 160)
-  -- the one great eye: a cyan glow on the face toward the island
+  -- ONE great eye: hide the mesh's side eyes under dark scale caps, put a single huge glowing cyclops eye in the middle of the face
   local camPos = V3(63960, 46, 300)
-  local hit = SP.surface(m, camPos, 0.8)
+  local EF = _G.FFEYEFRAC or 0.86
+  for _, sd in ipairs({-1, 1}) do
+    local side = Cpos + V3(sd * 3000, 0, 0)
+    for _, fr in ipairs({EF - 0.03, EF, EF + 0.03}) do
+      local h = SP.surface(m, side, fr)
+      if h then local cap = K.part(A, "EyeCap", V3(1, 1, 1) * sz.Y * 0.06, CF(h.Position + h.Normal * 2), C(20, 30, 54), M.Slate, Enum.PartType.Ball); cap.CastShadow = false end
+    end
+  end
+  local hit = SP.surface(m, camPos, EF)
   if hit then
-    local e = K.part(A, "EyeGlow", V3(90, 90, 90), CF(hit.Position + (camPos - hit.Position).Unit * 6), C(120, 255, 240), M.Neon, Enum.PartType.Ball)
-    e.Transparency = 0.55; e.CastShadow = false
-    K.plight(e, C(120, 255, 240), 6, 400)
+    local d = sz.Y * 0.13
+    ST.eyeNeon(A, hit.Position + (camPos - hit.Position).Unit * 3, d, camPos, 0.8)
+    for _, p in ipairs(A:FindFirstChild("GiantEyeN"):GetChildren()) do
+      if p.Name ~= "Pupil" and not p.Name:find("PupilEnd") and p.Name ~= "Glint" then p.Color = p.Color:Lerp(C(90, 255, 235), 0.85) end
+    end
+    local gl = K.part(A, "EyeLight", V3(1, 1, 1), CF(hit.Position + (camPos - hit.Position).Unit * 30), C(255, 255, 255), M.SmoothPlastic); gl.Transparency = 1
+    K.plight(gl, C(120, 255, 240), 5, 500)
   end
   local cam = CFrame.lookAt(camPos, V3(64190, 480, Cpos.Z))
   return {light = "ff_storm", over = {atmD = 0.07, haze = 0.7, off = 0.05}, cam = cam, V = 74, info = "top " .. tostring(top) .. " h " .. sz.Y}
