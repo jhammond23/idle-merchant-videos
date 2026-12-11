@@ -217,7 +217,7 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   local FP = P.far
   local castle = FP + V3(0, 650, 0)
   X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.4, function(E) E:lookAt(castle) end}, {2.6, function(E) E:roar() end}}, lt, 0.6)
-  E.Model:PivotTo(CF(FP.X - 90, 600, FP.Z + 380))
+  E.Model:PivotTo(CF(FP.X - 150, 600, FP.Z + 640))
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
@@ -228,7 +228,7 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-30, -34, u), 0)), lerp(56, 46, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
 end, {init = function(S)
   X.clear(); X.cloudSea(P.far, 470, 220, true)
-  local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(-90, 600, 380)))); X.h.E = E
+  local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(-150, 600, 640)))); X.h.E = E
 end, far = 0.03, focus = 600, focusR = 400, settle = 1.0})
 
 -- ===== 435  Our king leaned out and yelled, "That's my dragon!" (outside the tower window, the dragon blurs past at the end) =====

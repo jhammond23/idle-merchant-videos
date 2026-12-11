@@ -452,13 +452,13 @@ function G.far()
   for i = 1, 22 do
     local a = rg:NextNumber(-1.25, 1.25); local yy = rg:NextNumber(488, 556)
     local f = math.sqrt(math.max(0, 1 - ((yy - 450) / 120) ^ 2))
-    local pk = ball(m, "FurnaceGlow", V3(rg:NextNumber(18, 46), rg:NextNumber(8, 18), rg:NextNumber(18, 46)), at(sin(a) * 260 * f * 0.97, yy, cos(a) * 220 * f * 0.97 + 4), C(255, 120, 30), M.Neon)
-    pk.Transparency = 0.05
+    local pk = ball(m, "FurnaceGlow", V3(rg:NextNumber(10, 24), rg:NextNumber(4, 9), rg:NextNumber(10, 24)), at(sin(a) * 260 * f * 0.97, yy, cos(a) * 220 * f * 0.97 + 4), C(255, 96, 20), M.Neon)
+    pk.Transparency = 0.1
   end
   for i = 1, 12 do
     local a = rg:NextNumber(-1.2, 1.2); local yy = 490 + i * 5
     local f = math.sqrt(math.max(0, 1 - ((yy - 450) / 120) ^ 2))
-    local ck = part(m, "FurnaceCrack", V3(5, 1.4, rg:NextNumber(40, 90)), at(sin(a) * 262 * f, yy, cos(a) * 222 * f + 6) * ANG(0, a, rad(rg:NextNumber(-25, 25))), C(255, 170, 50), M.Neon)
+    local ck = part(m, "FurnaceCrack", V3(3.5, 1.2, rg:NextNumber(20, 48)), at(sin(a) * 262 * f, yy, cos(a) * 222 * f + 6) * ANG(0, a, rad(rg:NextNumber(-25, 25))), C(255, 120, 30), M.Neon)
   end
   local gl = ball(m, "GroundGlow", V3(300, 70, 120), at(0, 520, 190), C(255, 120, 40), M.Neon); gl.Transparency = 0.55
   light(gl, C(255, 140, 60), 10, 160)
