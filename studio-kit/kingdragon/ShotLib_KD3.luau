@@ -103,7 +103,7 @@ mk(407, LT, function(lt, dur, S)
       M.walk(h, lt, 1.0, dur + 0.4, V3(O.X - 12, 0, O.Z - 52), V3(O.X + 2, 0, O.Z - 46), {y = hy(h)}); K.face(h, "deadpan")
     end
   end
-  if not second then return K.cam(R(3.4, 5.4, -54), R(3.4, 5.4, -44)), 40, 0.002 end
+  if not second then return K.cam(R(-3.6 + 0.8 * lt, 5.7, -49.5), R(3.2, 5.5, -44)), 30, 0.002 end
   local u = (lt - 1.0) / (dur - 0.6)
   return K.cam(R(-16 + 3 * u, 4.0, -64), R(3, 6, -42)), 50, 0.002
 end, {init = cutInit(), far = 0.2, focus = 10, focusR = 14})
