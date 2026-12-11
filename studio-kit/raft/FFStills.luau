@@ -344,10 +344,12 @@ end
 
 -- 631 fog return: rear rider shot, the harbor appears
 ST.S.fog = function(A)
-  local H = V3(64010, 0, -1500)
-  local m, hero, top = serp(A, "hero", H, 0, 150, {rider = "hero", pose = "hero", face = V3(64000, 120, -2100), sink = 0.08, rate = 30})
-  local cam = CFrame.lookAt(top + V3(9, 7, 22), top + V3(-4, -20, -200))
-  return {light = "ff_fog", cam = cam, V = 66}
+  local H = V3(64030, 0, -1730)
+  local m, hero, top = serp(A, "hero", H, 0, 120, {rider = "hero", pose = "hero", face = V3(64000, 60, -2100), sink = 0.08, rate = 30})
+  CA.pose(hero, CA.POSES.arms)
+  local pos = top + V3(10, 12, 34)
+  local cam = CFrame.lookAt(pos, V3(63990, 10, -2080))
+  return {light = "ff_fog", over = {atmD = 0.46, haze = 2.1, off = 0.25}, cam = cam, V = 64}
 end
 
 -- 635 the eruption: extreme low angle from the dock boards
