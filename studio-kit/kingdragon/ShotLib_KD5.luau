@@ -23,7 +23,7 @@ mk(412, "kd_basement", function(lt, dur, S)
   local sh = f.Shots[2]
   local fp = sh.Focus.Position
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(sh.CFrame.Position + V3(1.0 - 1.5 * u, -5.2, 2.0 - 1.5 * u), fp + V3(0, 0.6, 0)), 50 - 6 * u, 0.002 + 0.015 * math.exp(-(((lt + 0.5) % 1.72 - 0.2) / 0.12) ^ 2)
+  return K.cam(sh.CFrame.Position + V3(1.0 - 2.0 * u, 0, 1.5 * u), fp), 48 - 6 * u, 0.002 + 0.015 * math.exp(-(((lt + 0.5) % 1.72 - 0.2) / 0.12) ^ 2)
 end, {init = function(S) X.clear(); X.forge() end, far = 0.1, focus = 12, focusR = 15})
 
 -- ===== 416  the king shakes hands with a foreign envoy; pan to the boat stacked with logs =====
