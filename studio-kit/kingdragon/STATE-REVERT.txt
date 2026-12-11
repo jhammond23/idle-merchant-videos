@@ -15,3 +15,5 @@ CHANGES:
  8. 12-10 ~19:55 CT (phase 2 go): Castle_ShotLib_E1/E2 renamed again; ShotLib_KD1/KD2 active; StageModule=KDStage; FocusPos=(40000,10,0). HAND-BACK = same steps as entry 6.
 
 9. (12-10 night) Added RS.KDDress (set-dressing module) and KDDress = RS in SS.KDInstall MAP. Revert: delete RS.KDDress, remove it from the MAP.
+
+10. REVIEW-1 revision (12-11): no new Studio instances besides module updates (KDInstall re-run with the final sha); Studio left in Edit mode, workspace KDCAM cleared.
