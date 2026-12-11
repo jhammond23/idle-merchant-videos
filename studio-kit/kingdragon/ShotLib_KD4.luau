@@ -149,23 +149,10 @@ mk(424, LT, function(lt, dur, S)
   crowd(lt, "haul")
   local p, cf = eyePos(E)
   local seg = (lt < 0.95) and 0 or (lt < 1.9 and 1 or 2)
-  if seg == 0 then       -- the soldiers: the haul line along the quay, seen from the dragon's shoulder height
-    local u = clamp((lt + 0.5) / 1.45, 0, 1)
-    return K.cam(W(lerp(46, 40, u), -26, lerp(23, 19, u)), W(8, -30, 6)), 46, 0.002
-  elseif seg == 1 then   -- the captain: his proud face and the huge feather (he turns to face us for the cut)
-    local cap = X.h.cap
-    local campos = W(27, -23, 8.5)
-    if cap then place(cap, W(16, -14, 6), campos) end
-    local ch = cap and cap:FindFirstChild("Head"); local hp = ch and ch.Position or W(16, -14, 9)
-    local u = clamp((lt - 0.95) / 0.95, 0, 1)
-    return K.cam(W(lerp(28, 25.5, u), lerp(-24, -22, u), 8.5), hp + V3(0, 1.8, 0)), 30, 0.002
-  else                   -- "At me": from behind the kid's shoulder, the huge eye fills the view
-    local hp = hh and hh.Position or W(26, 0, 5.3)
-    local v = (p - hp) * V3(1, 0, 1); v = v.Magnitude > 0.1 and v.Unit or X.dock.d * -1
-    local r = V3(0, 1, 0):Cross(v)
-    local u = clamp((lt - 1.9) / 1.0, 0, 1)
-    return K.cam(hp - v * lerp(2.6, 2.1, u) + r * 1.1 + V3(0, 0.55, 0), p + V3(0, 0.2, 0)), lerp(24, 18, u), 0.0015
-  end
+  local side = ({-9, 7, 9})[seg + 1]
+  local dist = ({26, 22, 5})[seg + 1]
+  local cpos = p + cf.LookVector * dist + cf.RightVector * side + V3(0, ({3, 2, 0.5})[seg + 1], 0)
+  return K.cam(cpos, p), ({38, 34, 20})[seg + 1], 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
 
 -- ===== 425  Those chains never held it. (slow motion macro: a claw flexes, a giant chain link bends) =====
