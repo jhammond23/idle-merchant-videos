@@ -36,8 +36,8 @@ end
 local RIDERS = {"TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Prince", "Princess", "Brick", "Bard", "Herald", "Bandit", "Merchant", "Farmer"}
 local function serp(A, kind, pos, yaw, h, o)
   o = o or {}
-  local m = SP.place(A, kind, pos, yaw, h, {sink = o.sink})
-  if o.splash ~= false then SP.splash(A, V3(pos.X, 0, pos.Z), h * 0.22, {rate = o.rate or 25}) end
+  local m = SP.place(A, kind, pos, yaw, h, {sink = o.sink or 0.3})
+  if o.splash ~= false then SP.splash(A, V3(pos.X, pos.Y, pos.Z), h * 0.16, {rate = o.rate or 25}) end
   if o.rider then
     local top = SP.top(m, {n = o.n or 30})
     local fwd = (CF() * ANG(0, rad(yaw), 0)).LookVector
@@ -205,8 +205,8 @@ ST.S.island = function(A)
     local a = rng:NextNumber(0, math.pi * 2); local rr = rng:NextNumber(40, 190)
     serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(L.X + cos(a) * rr, 0, L.Z + sin(a) * rr), rng:NextNumber(0, 360), rng:NextNumber(45, 75), {rider = (i % 2 == 0) and true or nil, rate = 10, pose = "cheer"})
   end
-  local cam = CFrame.lookAt(V3(L.X + 40, 230, L.Z - 520), V3(L.X, 30, L.Z + 160))
-  return {light = "ff_dawn", cam = cam, V = 70}
+  local cam = CFrame.lookAt(V3(L.X + 70, 110, L.Z - 200), V3(L.X, 8, L.Z + 250))
+  return {light = "ff_dawn", cam = cam, V = 72}
 end
 
 -- 623 the lagoon: dozens of serpents surface at once, riders standing on their heads

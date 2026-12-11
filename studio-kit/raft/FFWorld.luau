@@ -80,7 +80,8 @@ end
 -- the island: crescent beach around a lagoon that opens north, a green peak behind, sea stacks
 function W.island()
   local L = K.O.lagoon
-  T:FillBlock(CF(L.X, -20, L.Z), V3(600, 8, 600), M.Sand)
+  T:FillCylinder(CF(L.X, -20, L.Z), 8, 300, M.Sand)
+  T:FillCylinder(CF(L.X, -14, L.Z), 6, 200, M.Sand)
   for t = 0, 359, 9 do
     if math.abs(t - 270) > 32 then
       local ang = rad(t)
@@ -95,6 +96,10 @@ function W.island()
   T:FillBall(V3(L.X + 230, -150, L.Z + 640), 200, M.Rock)
   T:FillBall(V3(L.X - 250, -150, L.Z + 620), 190, M.Rock)
   T:FillBall(V3(L.X + 60, 40, L.Z + 640), 70, M.Rock)
+  T:FillBall(V3(L.X - 40, -60, L.Z + 600), 210, M.LeafyGrass)
+  T:FillBall(V3(L.X + 200, -90, L.Z + 560), 170, M.LeafyGrass)
+  T:FillBall(V3(L.X - 220, -100, L.Z + 540), 160, M.LeafyGrass)
+  for i = 0, 17 do local a = rad(i * 20); T:FillBall(V3(L.X + cos(a) * 345, -6, L.Z + sin(a) * 345), 16 + (i % 3) * 6, M.Rock) end
   local st = {{L.X - 520, L.Z - 360, 40, 70}, {L.X - 640, L.Z - 160, 30, 90}, {L.X + 540, L.Z - 300, 36, 60}, {L.X + 660, L.Z + 60, 44, 110}, {L.X - 720, L.Z + 200, 50, 80}}
   for _, s in ipairs(st) do
     T:FillCylinder(CF(s[1], s[4] / 2 - 20, s[2]), s[4] + 40, s[3], M.Rock)
@@ -536,15 +541,16 @@ function W.islandSet()
   local rng = Random.new(31)
   -- palms on the beach ring and the slopes
   local np = 0
-  for i = 1, 260 do
+  for i = 1, 900 do
     local a = rng:NextNumber(0, math.pi * 2)
-    local rr = rng:NextNumber(300, 520)
+    local rr = rng:NextNumber(300, 700)
     local x, z = L.X + math.cos(a) * rr, L.Z + math.sin(a) * rr
-    if z > L.Z - 120 then
-      local g, mat = ground(x, z)
-      if g.Y > 3 and mat ~= M.Water and g.Y < 140 then W.palm(I, g, rng:NextNumber(1.3, 2.2), rng:NextNumber(0.1, 0.45), rng:NextNumber(0, 360)); np = np + 1 end
+    local g, mat = ground(x, z)
+    if g.Y > 4 and mat ~= M.Water and mat ~= M.Rock and np < 330 then
+      if rng:NextNumber() < 0.6 then W.palm(I, g, rng:NextNumber(2.0, 3.4), rng:NextNumber(0.1, 0.5), rng:NextNumber(0, 360)); np = np + 1
+      else for k = 1, 3 do ball(I, "Bush", rng:NextNumber(8, 16), g + V3(rng:NextNumber(-6, 6), rng:NextNumber(0, 3), rng:NextNumber(-6, 6)), C(52, 118, 54):Lerp(C(110, 160, 70), rng:NextNumber()), M.Grass) end end
     end
-    if i % 20 == 0 then task.wait() end
+    if i % 30 == 0 then task.wait() end
   end
   -- the village: huts on stilts around the south beach, facing the lagoon
   local V = K.folder("Village", I)
