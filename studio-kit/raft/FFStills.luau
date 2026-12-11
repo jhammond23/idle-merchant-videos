@@ -687,17 +687,28 @@ end
 
 -- 608 the boot shoves the raft off the pier tip; the town laughs behind
 ST.S.kick = function(A)
+  -- 608: the boot shoves the raft off the pier tip; the raft tips into the air with the kid clinging; the pier crowd laughs
   local z1 = O.pierEnd.Z
-  local son = CA.captainSon(A, V3(64000, 5, z1 - 1.5), V3(64000, 5, z1 + 20)); CA.pose(son, CA.POSES.kickhard); CA.face(son, "smug")
-  local raft = W.raft(A, CF(V3(64001, 0.45, z1 + 5.8)) * ANG(0, rad(8), rad(-3)), {name = "HeroRaft", s = 1})
-  local kid = CA.heroKid(A, V3(64001, 1.6, z1 + 7), V3(64001, 1.6, z1 - 10)); CA.pose(kid, CA.POSES.hugup)
-  kid:PivotTo(kid:GetPivot() + V3(0, -1.5, 0))
-  SP.splash(A, V3(64001, 0, z1 + 9.5), 5, {rate = 60, foamT = 0.35, innerT = 0.2})
+  local son = CA.captainSon(A, V3(64000, 5, z1 - 1.2), V3(64000, 5, z1 + 20))
+  CA.pose(son, {waist = {-0.2, 0, 0}, rh = {1.2, 0, 0}, rk = {-0.15, 0, 0}, lh = {-0.3, 0, 0}, lk = {-0.25, 0, 0}, rs = {-0.7, 0, 0.45}, ls = {1.0, 0, -0.4}, le = {0.7, 0, 0}, neck = {-0.1, 0, 0}})
+  CA.face(son, "smug")
+  local foot = son:FindFirstChild("RightFoot") and son.RightFoot.Position or V3(64000.5, 6.2, z1 + 1)
+  local tilt = rad(16)
+  local rc = CF(V3(foot.X + 0.2, foot.Y - 1.75, foot.Z + 4.15)) * ANG(tilt, rad(4), rad(-3))
+  local raft = W.raft(A, rc, {name = "HeroRaft", s = 1})
+  local kid = CA.heroKid(A, (rc * CF(0, 1.15, 0.6)).Position, (rc * CF(0, 1.15, -10)).Position)
+  CA.pose(kid, {neck = {0.5, 0, 0}, waist = {0.15, 0, 0}, rs = {1.3, 0, 0.7}, re = {0.9, 0, 0}, ls = {1.3, 0, -0.7}, le = {0.9, 0, 0}, rh = {1.5, 0, 0.15}, lh = {1.5, 0, -0.15}, rk = {-2.0, 0, 0}, lk = {-2.0, 0, 0}})
+  CA.face(kid, "scared")
+  kid:PivotTo(kid:GetPivot() * ANG(-tilt * 0.6, 0, 0) + V3(0, -1.4, 0))
   local spots = {}
-  for i = 1, 40 do spots[#spots + 1] = {V3(64000 + ((i % 2 == 0) and -4.3 or 4.3) + ((i % 4 < 2) and 0 or (i % 2 == 0 and 1.6 or -1.6)), 5, z1 - 6 - i * 1.7), V3(64000, 5, z1 + 10)} end
-  CA.crowd(A, spots, {poses = {"laugh", "point", "laugh2"}, seed = 8})
-  local cam = CFrame.lookAt(V3(64009, 1.6, z1 + 9), V3(64000, 6.2, z1 - 3))
-  return {light = "ff_gold", over = {focus = 10, focusR = 6, far = 0.35}, cam = cam, V = 62}
+  for i = 1, 44 do
+    local side = (i % 2 == 0) and -1 or 1
+    local row = (i % 4 < 2) and 0 or 1
+    spots[#spots + 1] = {V3(64000 + side * (3.4 + row * 1.5), 5, z1 - 4.5 - math.floor((i - 1) / 2) * 1.5), V3(64000 + side * 0.5, 5, z1 + 4)}
+  end
+  CA.crowd(A, spots, {poses = {"laugh", "point", "laugh2", "laugh", "point"}, seed = 8})
+  local cam = CFrame.lookAt(V3(64008.5, 3.6, z1 + 7.5), V3(63999.5, 6.9, z1 - 3.5))
+  return {light = "ff_gold", over = {focus = 11, focusR = 5, far = 0.3}, cam = cam, V = 60}
 end
 
 -- 606 the carving: a nail scrapes FISH F... into the raft deck, curls of wood
