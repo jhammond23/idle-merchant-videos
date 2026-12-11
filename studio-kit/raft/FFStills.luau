@@ -310,7 +310,7 @@ end
 ST.S.lagoon = function(A)
   local L = O.lagoon
   local rng = Random.new(12)
-  local cam0 = V3(L.X + 20, 48, L.Z - 360)
+  local cam0 = V3(L.X + 20, 30, L.Z - 290)
   local n = 0
   for row = 0, 5 do
     local z = L.Z - 175 + row * 62
@@ -323,7 +323,7 @@ ST.S.lagoon = function(A)
       n = n + 1
     end
   end
-  local cam = CFrame.lookAt(cam0, V3(L.X, 4, L.Z + 10))
+  local cam = CFrame.lookAt(cam0, V3(L.X, 16, L.Z + 40))
   return {light = "ff_dawn", cam = cam, V = 64, info = "serpents " .. n}
 end
 
