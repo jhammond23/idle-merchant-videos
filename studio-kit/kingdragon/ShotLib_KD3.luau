@@ -148,14 +148,14 @@ local function openFrame(S, T, cpos, clook)
   local wa = 1 - sm(4.75, 5.25, T)
   for _, p in ipairs(H.wall) do p.Transparency = wa; p.CastShadow = wa < 0.5 end
   local oa = clamp((T - BANG) / 0.18, 0, 1)
-  local sw = oa < 1 and -rad(108) * (1 - (1 - oa) ^ 3) or -rad(100 + 8 * math.exp(-(T - BANG - 0.18) / 0.25) * cos((T - BANG - 0.18) * 20))
-  local hinge = R(-1.5, 6.1, -48.4)
-  local lcf = CF(hinge) * ANG(0, sw, 0) * CF(4.5, 0, 0)
+  local sw = oa < 1 and rad(108) * (1 - (1 - oa) ^ 3) or rad(100 + 8 * math.exp(-(T - BANG - 0.18) / 0.25) * cos((T - BANG - 0.18) * 20))
+  local hinge = R(7.5, 6.1, -48.4)
+  local lcf = CF(hinge) * ANG(0, sw, 0) * CF(-4.5, 0, 0)
   H.leaf.CFrame = lcf; H.leaf.Transparency = wa
   for k, b in ipairs(H.leafBands) do b.CFrame = lcf * CF(0, -4.2 + k * 3.0, 0); b.Transparency = wa end
   local open = T >= BANG
   H.glow.Transparency = open and 0 or 1
-  H.doorLight.Brightness = open and (4 + 5 * math.exp(-(T - BANG) / 0.5)) or 0
+  H.doorLight.Brightness = open and (1.2 + 3 * math.exp(-(T - BANG) / 0.5)) or 0
   H.doorLight.Parent.Position = R(3, 7, -51)
   -- the kid steps through with the bucket
   local h = H.hero
