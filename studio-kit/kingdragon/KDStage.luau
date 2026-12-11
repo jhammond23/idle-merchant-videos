@@ -416,30 +416,54 @@ end
 function G.far()
   local O = P.far; local m = model("FarCastle")
   local function at(x, y, z) return CF(O.X + x, O.Y + y, O.Z + z) end
-  -- mountain: stacked flattened balls
-  local rock = {C(104, 96, 100), C(120, 108, 106), C(138, 124, 116)}
-  for i = 0, 8 do ball(m, "Mountain", V3(900 - i * 90, 90, 700 - i * 70), at(0, -40 + i * 62, 0), rock[i % 3 + 1], M.Slate) end
-  ball(m, "Summit", V3(300, 60, 240), at(0, 480, 0), C(150, 134, 124), M.Slate)
-  -- castle: keep, towers, curtain wall
-  local wall, roof = C(236, 214, 182), C(150, 64, 56)
-  local y0 = 505
-  part(m, "Keep", V3(60, 100, 50), at(0, y0 + 50, 0), wall, M.Limestone); part(m, "KeepRoof", V3(70, 28, 60), at(0, y0 + 114, 0), roof, M.Slate)
-  for _, t in ipairs({{-70, -20}, {70, -20}, {-52, 30}, {52, 30}, {0, 55}}) do
-    cyl(m, "Tower", at(t[1], y0, t[2]).Position, at(t[1], y0 + 80, t[2]).Position, 14, wall, M.Limestone)
-    part(m, "TowerRoof", V3(30, 34, 30), at(t[1], y0 + 96, t[2]), roof, M.Slate, Enum.PartType.Ball)
+  -- the peak: stacked rock, a pedestal, side crags (the cloud sea tops out at y 470)
+  local rock = {C(96, 90, 98), C(118, 108, 108), C(140, 126, 118)}
+  ball(m, "Crag1", V3(520, 240, 440), at(0, 450, 0), rock[1], M.Slate)
+  ball(m, "Crag2", V3(380, 190, 330), at(0, 510, 0), rock[2], M.Slate)
+  ball(m, "Crag3", V3(280, 150, 250), at(0, 548, 0), rock[3], M.Slate)
+  part(m, "Pedestal", V3(26, 270, 270), at(0, 560, 0) * ANG(0, 0, rad(90)), rock[2], M.Slate, Enum.PartType.Cylinder)
+  local rg = Random.new(7)
+  for i = 1, 9 do
+    local a = i / 9 * pi * 2 + rg:NextNumber(-0.2, 0.2); local rr = rg:NextNumber(150, 215)
+    ball(m, "SideCrag", V3(rg:NextNumber(70, 130), rg:NextNumber(110, 190), rg:NextNumber(70, 130)), at(cos(a) * rr, 470 + rg:NextNumber(0, 50), sin(a) * rr), rock[i % 3 + 1], M.Slate)
   end
-  part(m, "WallA", V3(140, 34, 6), at(0, y0 + 17, 55), wall, M.Limestone); part(m, "WallB", V3(6, 34, 100), at(-62, y0 + 17, 8), wall, M.Limestone); part(m, "WallC", V3(6, 34, 100), at(62, y0 + 17, 8), wall, M.Limestone)
-  for wi = 0, 17 do local wx = -24 + (wi % 6) * 9.6; local wy = y0 + 22 + math.floor(wi / 6) * 26; part(m, "KeepWindow", V3(4, 9, 1), at(wx, wy, 25.5), C(255, 190, 80), M.Neon) end
-  for _, tw in ipairs({{-70, -20}, {70, -20}, {-52, 30}, {52, 30}, {0, 55}}) do for wy = 20, 70, 25 do part(m, "TowerWindow", V3(3.5, 8, 3.5), at(tw[1], y0 + wy, tw[2] + 13.5), C(255, 190, 80), M.Neon) end end
-  -- the faint orange glow in the ground under the castle
-  local gl = ball(m, "GroundGlow", V3(220, 30, 180), at(0, 470, 0), C(255, 120, 40), M.Neon); gl.Transparency = 0.3
-  light(gl, C(255, 150, 70), 8, 140)
-  emitter(gl, "Embers", {rate = 12, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 150, 60), s0 = 3, s1 = 0.5, a0 = 0, l0 = 4, l1 = 6, v0 = 8, v1 = 16, spread = 30, le = 1, li = 0})
-  local gd = ball(m, "GlowDisc", V3(560, 22, 460), at(0, 448, 0), C(255, 120, 32), M.Neon); gd.Transparency = 0.15
-  local gd2 = ball(m, "GlowDisc2", V3(900, 40, 760), at(0, 430, 0), C(255, 150, 60), M.Neon); gd2.Transparency = 0.6
-  for i = 0, 9 do local a = i / 10 * pi * 2; local sh = part(m, "GlowShaft", V3(16, 190, 16), at(cos(a) * 130, 540, sin(a) * 100) * ANG(sin(a) * 0.2, 0, cos(a) * 0.2), C(255, 150, 60), M.Neon); sh.Transparency = 0.88 end
-  -- a river of faint orange cracks down the mountain
-  for i = 1, 14 do part(m, "Crack", V3(2, 1, 40 + i * 4), at(math.sin(i) * 80, 440 - i * 24, 120 + i * 40) * ANG(0, rad(i * 21), 0), C(255, 120, 40), M.Neon).Transparency = 0.45 end
+  -- Astra's living-castle masonry (compact: keep, turrets, ring wall, towers), scaled to read from far away
+  local Mas = require(RS:WaitForChild("KDMasonry"):Clone()); local Fort = require(RS:WaitForChild("KDFortress"):Clone())
+  local cm = Instance.new("Model"); cm.Name = "LivingCastle"; cm.Parent = m
+  local b = Mas.at(cm, CF(O.X, 566, O.Z))
+  Fort.keep(b)
+  local function polar(r, a, y) return CF(r * sin(a), y, r * cos(a)) * ANG(0, a, 0) end
+  local wallg = b:group("Curtain wall")
+  for i = 0, 47 do
+    local a = i / 48 * pi * 2
+    if math.abs(((a + pi) % (2 * pi)) - pi) > 0.3 then
+      wallg:p("Wall", V3(3.7, 11, 2.2), polar(26, a, 7.5), "lilac", M.Slate)
+      if i % 2 == 0 then wallg:p("Merlon", V3(2.2, 2.4, 2.4), polar(26.4, a, 14.2), "chalk", M.Slate) end
+    end
+  end
+  for _, deg in ipairs({-52, 52, -125, 125, 180}) do
+    local a = rad(deg); Fort.tower(b, "Watchtower", 26 * sin(a), 26 * cos(a), 2, 3.1, 16, true, a)
+  end
+  for _, k in ipairs({-1, 1}) do Fort.tower(b, "Gate tower", k * 8.5, 27, 2, 3.4, 15, true, 0) end
+  cm:ScaleTo(4.4)
+  for _, d in ipairs(cm:GetDescendants()) do if d:IsA("BasePart") then d.CanCollide = false; d.CanQuery = false; d.CanTouch = false; d.CastShadow = false end end
+  -- window glow on the keep
+  -- the furnace glow in the rock under the castle: bright orange pockets and cracks on the near face, plus light
+  for i = 1, 22 do
+    local a = rg:NextNumber(-1.25, 1.25); local yy = rg:NextNumber(488, 556)
+    local f = math.sqrt(math.max(0, 1 - ((yy - 450) / 120) ^ 2))
+    local pk = ball(m, "FurnaceGlow", V3(rg:NextNumber(18, 46), rg:NextNumber(8, 18), rg:NextNumber(18, 46)), at(sin(a) * 260 * f * 0.97, yy, cos(a) * 220 * f * 0.97 + 4), C(255, 120, 30), M.Neon)
+    pk.Transparency = 0.05
+  end
+  for i = 1, 12 do
+    local a = rg:NextNumber(-1.2, 1.2); local yy = 490 + i * 5
+    local f = math.sqrt(math.max(0, 1 - ((yy - 450) / 120) ^ 2))
+    local ck = part(m, "FurnaceCrack", V3(5, 1.4, rg:NextNumber(40, 90)), at(sin(a) * 262 * f, yy, cos(a) * 222 * f + 6) * ANG(0, a, rad(rg:NextNumber(-25, 25))), C(255, 170, 50), M.Neon)
+  end
+  local gl = ball(m, "GroundGlow", V3(300, 70, 120), at(0, 520, 190), C(255, 120, 40), M.Neon); gl.Transparency = 0.55
+  light(gl, C(255, 140, 60), 10, 160)
+  local gl2 = ball(m, "GroundGlow2", V3(240, 50, 90), at(0, 560, 140), C(255, 150, 60), M.Neon); gl2.Transparency = 0.6
+  emitter(gl, "Embers", {rate = 14, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 150, 60), s0 = 3, s1 = 0.5, a0 = 0, l0 = 4, l1 = 6, v0 = 8, v1 = 16, spread = 30, le = 1, li = 0})
   return m
 end
 
@@ -514,12 +538,12 @@ local function chalkProp(m) local c = part(m, "Chalk", V3(0.2, 0.2, 0.8), CF(), 
 local function feather(m)
   local h = m:FindFirstChild("Head"); local sz = h.Size
   local base = CF(0, sz.Y * 0.5 + 0.6, 0.1)
-  local q = part(m, "FeatherQuill", V3(0.25, 4.2, 0.25), CF(), C(255, 236, 190), M.SmoothPlastic); weld(m, "Head", q, base * CF(0, 1.6, 0))
+  local q = part(m, "FeatherQuill", V3(0.25, 4.2, 0.25), CF(), C(205, 170, 120), M.SmoothPlastic); weld(m, "Head", q, base * CF(0, 1.6, 0))
   for i = 0, 5 do
-    local v = ball(m, "FeatherVane", V3(1.6 - i * 0.12, 1.5, 0.35), CF(), C(255, 120 + i * 8, 20), M.Fabric)
+    local v = ball(m, "FeatherVane", V3(1.6 - i * 0.12, 1.5, 0.35), CF(), C(244 - i * 3, 236 - i * 4, 228 - i * 6), M.Fabric)
     weld(m, "Head", v, base * CF(0, 0.5 + i * 0.75, 0.05) * ANG(0, 0, rad(i % 2 == 0 and 8 or -8)))
   end
-  local tip = ball(m, "FeatherTip", V3(0.9, 1.7, 0.3), CF(), C(255, 190, 40), M.Fabric); weld(m, "Head", tip, base * CF(0, 5.2, 0.05))
+  local tip = ball(m, "FeatherTip", V3(0.9, 1.7, 0.3), CF(), C(225, 50, 52), M.Fabric); weld(m, "Head", tip, base * CF(0, 5.2, 0.05))
 end
 G.feather = feather
 -- the house Hero with a prop kit; kind = bucket | fish | mitts | chalk | plain

@@ -199,12 +199,12 @@ end
 function D.sky(F, center, topY, n, warm)
   local m = Instance.new("Model"); m.Name = "CloudSea"; m.Parent = F
   local rng = Random.new(5)
-  P(m, "CloudFloor", V3(3400, 40, 3400), CF(center.X, topY - 70, center.Z), warm and C(255, 232, 214) or C(236, 244, 255), M.SmoothPlastic).CastShadow = false
+  P(m, "CloudFloor", V3(3400, 40, 3400), CF(center.X, topY - 70, center.Z), warm and C(255, 242, 232) or C(236, 244, 255), M.SmoothPlastic).CastShadow = false
   local function billow(x, z, y, r, tint)
-    local col = C(255, 255, 255):Lerp(warm and C(255, 214, 176) or tint, rng:NextNumber(0, 0.5))
+    local col = C(255, 255, 255):Lerp(warm and C(255, 214, 176) or tint, rng:NextNumber(0, warm and 0.2 or 0.5))
     local b = P(m, "Cloud", V3(r * 2.2, r * 0.8, r * 1.9), CF(x, y, z), col, M.SmoothPlastic, Enum.PartType.Ball); b.CastShadow = false
     -- belly: darker, bluer
-    local u = P(m, "Belly", V3(r * 2.1, r * 0.5, r * 1.8), CF(x, y - r * 0.28, z), warm and C(238, 196, 190) or C(196, 212, 236), M.SmoothPlastic, Enum.PartType.Ball); u.CastShadow = false
+    local u = P(m, "Belly", V3(r * 2.1, r * 0.5, r * 1.8), CF(x, y - r * 0.28, z), warm and C(246, 218, 210) or C(196, 212, 236), M.SmoothPlastic, Enum.PartType.Ball); u.CastShadow = false
   end
   for i = 1, (n or 240) do
     local r = rng:NextNumber(34, 110)

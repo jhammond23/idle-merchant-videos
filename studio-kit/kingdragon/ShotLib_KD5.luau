@@ -76,9 +76,9 @@ mk(419, "kd_basement", function(lt, dur, S)
     local tip = cap:FindFirstChild("FeatherTip", true)
     if lt >= tIg and not X.h.fire then
       X.h.fire = true
-      X.h.fl = X.flame(tip, 2.6)
+      X.h.fl = X.flame(tip, 1.15)
     end
-    if lt >= tIg and lt < tOut then tint(cap, {"FeatherVane", "FeatherTip"}, Color3.fromRGB(255, 110, 20)) end
+    if lt >= tIg and lt < tOut then tint(cap, {"FeatherTip"}, Color3.fromRGB(255, 140, 30)) end
     if lt >= tOut and not X.h.out then
       X.h.out = true; if X.h.fl then X.h.fl.Enabled = false end
       tint(cap, {"FeatherVane", "FeatherTip", "FeatherQuill"}, Color3.fromRGB(40, 36, 34))
@@ -91,14 +91,14 @@ mk(419, "kd_basement", function(lt, dur, S)
   local front = V3(0.25, 0, -1).Unit                                 -- the captain faces -Z
   if lt < 2.0 then            -- proud: his face and the huge feather above it
     local u = clamp((lt + 0.5) / 2.5, 0, 1)
-    return K.cam(hp + front * lerp(14, 12, u) + V3(0, 0.4, 0), hp + V3(0, 2.4, 0)), 32, 0.002
+    return K.cam(hp + front * lerp(17, 15, u) + V3(0, 0.6, 0), hp + V3(0, 3.2, 0)), 38, 0.002
   elseif lt < tOut then       -- the feather burns like a candle on his helmet
     local p = top and top.Position or (hp + V3(0, 4, 0))
     local u = clamp((lt - 2.0) / 1.3, 0, 1)
-    return K.cam(p + front * lerp(8.5, 7.0, u) + V3(0.6, -0.4, 0), p + V3(0, -1.2, 0)), 30, 0.002 + 0.015 * math.exp(-((lt - 2.3) / 0.15) ^ 2)
+    return K.cam(hp + front * lerp(14, 12.5, u) + V3(0.4, 0.5, 0), hp + V3(0, 3.0, 0)), 36, 0.002 + 0.015 * math.exp(-((lt - 2.3) / 0.15) ^ 2)
   else                        -- he puffs it out: back on the face, soot drifting up
     local u = clamp((lt - tOut) / 1.0, 0, 1)
-    return K.cam(hp + front * lerp(10, 8.2, u) + V3(0, 0.4, 0), hp + V3(0, 1.8, 0)), 30, 0.002
+    return K.cam(hp + front * lerp(14, 12, u) + V3(0, 0.5, 0), hp + V3(0, 2.4, 0)), 34, 0.002
   end
 end, {init = function(S) X.clear(); X.cutaway() end, far = 0.15, focus = 10, focusR = 8})
 
@@ -186,7 +186,7 @@ mk(440, "kd_dawn", function(lt, dur, S)
   local t = lt + 0.5
   X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:takeOff() end}}, lt, 0.5)
   local u = clamp(t / (dur + 1.0), 0, 1)
-  local root = CF(SKY.X, SKY.Y - 70 + 130 * eout(u), SKY.Z - 30 + 60 * u) * ANG(-rad(60 - 30 * u), rad(180), 0)
+  local root = CF(SKY.X, SKY.Y - 60 + 85 * eout(u), SKY.Z - 30 + 60 * u) * ANG(-rad(50 - 25 * u), rad(180), 0)
   E.Model:PivotTo(root)
   K.atm(0.34, 3.2, 1, Color3.fromRGB(255, 212, 165), Color3.fromRGB(255, 160, 80))
   local sk = game.Lighting:FindFirstChildOfClass("Sky"); if sk then sk.SunAngularSize = 4 end
@@ -200,9 +200,9 @@ mk(440, "kd_dawn", function(lt, dur, S)
     X.h.sun.CFrame = CF(mp.Position + sd * 1700); X.h.sun1.CFrame = X.h.sun.CFrame; X.h.sun2.CFrame = X.h.sun.CFrame
   end
   local c = mp.Position
-  return K.cam(c + V3(lerp(-104, -82, u), lerp(-18, -12, u), lerp(14, 8, u)), c + V3(0, lerp(4, 7, u), lerp(8, 4, u))), lerp(64, 58, u), 0.003
+  return K.cam(c + V3(lerp(-92, -74, u), lerp(34, 26, u), lerp(16, 8, u)), c + V3(0, lerp(2, 6, u), lerp(8, 4, u))), lerp(62, 58, u), 0.003
 end, {init = function(S)
-  X.clear(); X.cloudSea(SKY, SKY.Y - 20, 380, true)
+  X.clear(); X.cloudSea(SKY, SKY.Y - 20, 520, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
   X.h.sun = X.part("DawnSun", V3(260, 260, 260), CF(SKY), Color3.fromRGB(255, 236, 170), Enum.Material.Neon, Enum.PartType.Ball)
   X.h.sun1 = X.part("DawnSunHalo", V3(520, 520, 520), CF(SKY), Color3.fromRGB(255, 200, 120), Enum.Material.Neon, Enum.PartType.Ball, 0.84)
@@ -215,7 +215,7 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   local E = X.h.E
   local t = lt + 0.5
   local FP = P.far
-  local castle = FP + V3(0, 585, 0)
+  local castle = FP + V3(0, 650, 0)
   X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.4, function(E) E:lookAt(castle) end}, {2.6, function(E) E:roar() end}}, lt, 0.6)
   E.Model:PivotTo(CF(FP.X - 90, 600, FP.Z + 380))
   local hero = X.act(S, "Hero")
@@ -225,7 +225,7 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   K.atm(0.3, 2.5, 1, Color3.fromRGB(255, 205, 165), Color3.fromRGB(255, 160, 90))
   if lt > dur - 0.1 then S.flashLevel = -1 else S.flashLevel = nil end
   local cp = mp.Position + V3(lerp(-2, 0, u), lerp(32, 29, u), lerp(24, 19, u))
-  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-24, -28, u), 0)), lerp(54, 44, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
+  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-30, -34, u), 0)), lerp(56, 46, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
 end, {init = function(S)
   X.clear(); X.cloudSea(P.far, 470, 220, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(-90, 600, 380)))); X.h.E = E

@@ -148,11 +148,26 @@ mk(424, LT, function(lt, dur, S)
   X.cues(E, {{-0.5, function(E) E:lookAt(W(0, -30, 6)) end}, {0.95, function(E) E:lookAt(X.h.cap and X.h.cap:FindFirstChild("Head") or W(16, -14, 9)) end}, {1.9, function(E) E:lowerHead(hh); E:lookAt(hh) end}}, lt, 0)
   crowd(lt, "haul")
   local p, cf = eyePos(E)
+  -- the kid, tiny in the glassy eye (a reflection on the globe, radius ~2.2, toward the kid)
+  if hh then
+    if not X.h.kr then
+      X.h.kr = {X.part("KRBody", V3(0.34, 0.5, 0.08), CF(), Color3.fromRGB(150, 44, 44), Enum.Material.Neon, Enum.PartType.Block, 0.05),
+        X.part("KRHead", V3(0.26, 0.26, 0.26), CF(), Color3.fromRGB(246, 196, 150), Enum.Material.Neon, Enum.PartType.Ball, 0.05),
+        X.part("KRHair", V3(0.3, 0.14, 0.3), CF(), Color3.fromRGB(150, 70, 30), Enum.Material.Neon, Enum.PartType.Block, 0.05)}
+    end
+    local gp0 = E.LeftGaze.WorldPosition
+    local dir = (hh.Position - gp0).Unit
+    local base = gp0 + dir * 2.3 + V3(0, 0.25, 0)
+    local cf0 = CFrame.lookAt(base, base + dir)
+    X.h.kr[1].CFrame = cf0 * CF(0, -0.22, 0); X.h.kr[2].CFrame = cf0 * CF(0, 0.2, 0); X.h.kr[3].CFrame = cf0 * CF(0, 0.34, 0)
+    local vis = (lt >= 1.9) and 0.05 or 1
+    for _, q in ipairs(X.h.kr) do q.Transparency = vis end
+  end
   local seg = (lt < 0.95) and 0 or (lt < 1.9 and 1 or 2)
-  local side = ({-9, 7, 9})[seg + 1]
-  local dist = ({26, 22, 5})[seg + 1]
-  local cpos = p + cf.LookVector * dist + cf.RightVector * side + V3(0, ({3, 2, 0.5})[seg + 1], 0)
-  return K.cam(cpos, p), ({38, 34, 20})[seg + 1], 0.002
+  local side = ({-9, 7, 1.5})[seg + 1]
+  local dist = ({26, 22, 9.5})[seg + 1]
+  local cpos = p + cf.LookVector * dist + cf.RightVector * side + V3(0, ({3, 2, 0.8})[seg + 1], 0)
+  return K.cam(cpos, p), ({38, 34, 24})[seg + 1], 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
 
 -- ===== 425  Those chains never held it. (slow motion macro: a claw flexes, a giant chain link bends) =====
@@ -285,14 +300,14 @@ end, {init = hbInit({town = true}), far = 0.1, focus = 22, focusR = 20})
 mk(432, LT, function(lt, dur, S)
   local E = X.h.E
   local hh = heroHead()
-  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {-0.4, function(E) E:lowerHead(hh) end}, {0.05, function(E) E:speak(0.75) end}}, lt, 2.0)
+  X.cues(E, {{-3.0, function(E) E:wingsOpen() end}, {-2.8, function(E) E:lowerHead(hh) end}, {0.05, function(E) E:speak(0.75) end}}, lt, 2.0)
   if X.h.hero then M.idle(X.h.hero, lt) end
   local p, cf = eyePos(E)
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local mz = E.Muzzle.WorldPosition
   local mid = p:Lerp(mz, 0.45)
   -- face to face: in front of the lowered head along its gaze, just behind the kid, who is small in the foreground
-  return K.cam(mid + cf.LookVector * lerp(23, 19, u) + cf.RightVector * 1.6 + V3(0, 1.6, 0), mid), lerp(32, 28, u), 0.002
+  return K.cam(mid + cf.LookVector * lerp(31, 26, u) + cf.RightVector * 2.4 + V3(0, 2.6, 0), mid), lerp(44, 38, u), 0.002
 end, {init = hbInit({town = true}), far = 0.1, focus = 25, focusR = 12})
 
 -- ===== 433  I climbed on and pointed. "Up." (the kid climbs the snout to the neck and points straight up; tilt up to the sky) =====
