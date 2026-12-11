@@ -188,7 +188,7 @@ mk(440, "kd_dawn", function(lt, dur, S)
   local u = clamp(t / (dur + 1.0), 0, 1)
   local root = CF(SKY.X, SKY.Y - 70 + 130 * eout(u), SKY.Z - 30 + 60 * u) * ANG(-rad(60 - 30 * u), rad(180), 0)
   E.Model:PivotTo(root)
-  K.atm(0.24, 1.8, 1, Color3.fromRGB(255, 212, 165), Color3.fromRGB(255, 160, 80))
+  K.atm(0.34, 3.2, 1, Color3.fromRGB(255, 212, 165), Color3.fromRGB(255, 160, 80))
   local sk = game.Lighting:FindFirstChildOfClass("Sky"); if sk then sk.SunAngularSize = 4 end
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
@@ -200,7 +200,7 @@ mk(440, "kd_dawn", function(lt, dur, S)
     X.h.sun.CFrame = CF(mp.Position + sd * 1700); X.h.sun1.CFrame = X.h.sun.CFrame; X.h.sun2.CFrame = X.h.sun.CFrame
   end
   local c = mp.Position
-  return K.cam(c + V3(lerp(-110, -76, u), lerp(-10, -4, u), lerp(14, 8, u)), c + V3(0, lerp(2, 4, u), lerp(8, 4, u))), lerp(56, 50, u), 0.003
+  return K.cam(c + V3(lerp(-88, -60, u), lerp(-12, -6, u), lerp(14, 8, u)), c + V3(0, lerp(7, 10, u), lerp(8, 4, u))), lerp(56, 50, u), 0.003
 end, {init = function(S)
   X.clear(); X.cloudSea(SKY, SKY.Y - 20, 380, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
