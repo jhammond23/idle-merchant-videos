@@ -715,19 +715,24 @@ end
 ST.S.carve = function(A)
   local z1 = O.pierEnd.Z
   local son = CA.captainSon(A, V3(64000, 5, z1 - 6), V3(64000, 5, z1 + 10)); CA.pose(son, CA.POSES.carve2); CA.face(son, "smug")
-  son:PivotTo(son:GetPivot() + V3(0, -1.3, 0))
   local hand = son:FindFirstChild("RightHand").Position
-  local deckY = hand.Y - 1.3
-  local raft = W.raft(A, CF(V3(hand.X - 2.6, deckY - 0.85, hand.Z + 0.4)) * ANG(0, rad(90), 0), {name = "HeroRaft", s = 1, carve = {text = "FISH F", font = Enum.Font.PermanentMarker, rot = 0}})
-  local nail = K.part(A, "BigNail", V3(0.22, 1.7, 0.22), CF(hand + V3(0, -0.5, 0)) * ANG(rad(25), 0, rad(-10)), C(130, 130, 138), M.Metal)
+  local rcY = 5 + 0.62
+  local raft = W.raft(A, CF(V3(hand.X - 2.6, rcY, hand.Z + 0.4)) * ANG(0, rad(90), 0), {name = "HeroRaft", s = 1, carve = {text = "FISH F", font = Enum.Font.PermanentMarker, rot = 0}})
+  local deckTop = rcY + 0.71
+  -- an iron nail held point-down, its tip biting the plank at the end of the last letter
+  local tip = V3(hand.X - 0.2, deckTop, hand.Z + 0.1)
+  local top = hand + V3(0, 0.3, 0)
+  local mid = (tip + top) / 2
+  local nail = K.part(A, "BigNail", V3(0.2, (top - tip).Magnitude, 0.2), CFrame.lookAt(mid, top) * ANG(rad(-90), 0, 0), C(120, 120, 128), M.Metal)
+  local nh = K.part(A, "NailHead", V3(0.12, 0.5, 0.5), CFrame.new(top) * ANG(0, 0, rad(90)), C(110, 110, 118), M.Metal, Enum.PartType.Cylinder)
   local rng = Random.new(2)
-  for i = 1, 14 do
-    local cp = hand + V3(rng:NextNumber(-1.5, 1.0), -1.2, rng:NextNumber(-0.8, 0.8))
-    local sh = K.part(A, "Shaving", V3(0.5, 0.08, 0.18), CF(cp) * ANG(rng:NextNumber(0, 6), rng:NextNumber(0, 6), rng:NextNumber(0, 6)), C(226, 196, 150), M.Wood)
+  for i = 1, 18 do
+    local cp = tip + V3(rng:NextNumber(-1.6, 0.6), 0.08 + rng:NextNumber(0, 0.15), rng:NextNumber(-0.7, 0.7))
+    local sh = K.part(A, "Shaving", V3(rng:NextNumber(0.3, 0.6), 0.07, 0.16), CF(cp) * ANG(rng:NextNumber(-0.5, 0.5), rng:NextNumber(0, 6), rng:NextNumber(-0.5, 0.5)), C(232, 204, 160), M.Wood)
     sh.CastShadow = false
   end
-  local cam = CFrame.lookAt(hand + V3(3.4, 1.3, -2.6), hand + V3(-1.4, -1.0, 0.2))
-  return {light = "ff_gold", over = {focus = 4.6, focusR = 2.2, far = 0.6, near = 0.3}, cam = cam, V = 50}
+  local cam = CFrame.lookAt(tip + V3(-1.3, 1.5, 4.4), tip + V3(0.15, 0.6, -0.6))
+  return {light = "ff_gold", over = {focus = 4.4, focusR = 1.6, far = 0.6, near = 0.4}, cam = cam, V = 52}
 end
 
 -- 638 the grown captain, pale, pointing up: "You were the weakest!"
