@@ -421,7 +421,7 @@ function G.far()
   ball(m, "Crag1", V3(520, 240, 440), at(0, 450, 0), rock[1], M.Slate)
   ball(m, "Crag2", V3(380, 190, 330), at(0, 510, 0), rock[2], M.Slate)
   ball(m, "Crag3", V3(280, 150, 250), at(0, 548, 0), rock[3], M.Slate)
-  part(m, "Plateau", V3(34, 205, 205), at(0, 606, 0) * ANG(0, 0, rad(90)), rock[3], M.Slate, Enum.PartType.Cylinder)
+  ball(m, "Plateau", V3(250, 70, 200), at(0, 596, 0), rock[3], M.Slate)
   local rg = Random.new(7)
   for i = 1, 9 do
     local a = i / 9 * pi * 2 + rg:NextNumber(-0.2, 0.2); local rr = rg:NextNumber(150, 215)
