@@ -360,14 +360,14 @@ ST.S.erupt = function(A)
   CA.heroFace(hero, "determined")
   SP.waterfall(A, top + V3(0, -16, 4), 10, 110, {rate = 300})
   SP.splash(A, V3(H.X, 0, H.Z), 46, {rate = 80, foamT = 0.4, innerT = 0.2})
-  local r = W.raft(A, CF(top + V3(4, 1.4, -9)) * ANG(rad(-10), rad(25), rad(8)), {name = "LittleRaft", s = 0.8, carve = {font = Enum.Font.IndieFlower}})
-  local lk = CA.cast("TownKidBea", "LittleKid", top + V3(4, 2.2, -9), top + V3(4, 2.2, -40), A, {scale = 0.85}); CA.pose(lk, CA.POSES.hug); CA.face(lk, "shock")
+  local r = W.raft(A, CF(top + V3(2, 0.2, -16)) * ANG(rad(-14), rad(25), rad(8)), {name = "LittleRaft", s = 0.9, carve = {font = Enum.Font.IndieFlower}})
+  local lk = CA.cast("TownKidBea", "LittleKid", top + V3(2, 1.0, -16), top + V3(2, 1.0, -40), A, {scale = 0.85}); CA.pose(lk, CA.POSES.hug); CA.face(lk, "shock")
   lk:PivotTo(lk:GetPivot() + V3(0, -1.4, 0))
   local spots = {}
   for i = 1, 12 do spots[#spots + 1] = {V3(64000 + ((i % 2 == 0) and -4.5 or 4.5), 5, tip.Z - 22 - i * 5), V3(64016, 80, tip.Z + 70)} end
   CA.crowd(A, spots, {poses = {"gasp"}, face = "shock", seed = 2})
-  local cam = CFrame.lookAt(V3(63999, 5.7, tip.Z - 4), top + V3(0, -42, 0))
-  return {light = "ff_gold", cam = cam, V = 84}
+  local cam = CFrame.lookAt(V3(63998, 6.3, tip.Z - 34), top + V3(0, -52, 0))
+  return {light = "ff_gold", cam = cam, V = 80}
 end
 
 -- 641 the whole sea stood up: wide from the dock past the hero
