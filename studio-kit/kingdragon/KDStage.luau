@@ -329,8 +329,8 @@ function G.frozen()
   do
     local rng3 = Random.new(4)
     for i = 0, 10 do
-      local a2 = math.rad(-75 + i * 15); local len = rng3:NextNumber(0.5, 0.95)
-      local ic = part(king, "CrownIcicle", V3(0.16, len, 0.16), hd.CFrame, C(206, 238, 255), M.Ice, Enum.PartType.Ball); ic.Transparency = 0.1
+      local a2 = math.rad(-75 + i * 15); local len = rng3:NextNumber(0.22, 0.42)
+      local ic = part(king, "CrownIcicle", V3(0.09, len, 0.09), hd.CFrame, C(206, 238, 255), M.Ice, Enum.PartType.Ball); ic.Transparency = 0.1
       weld(king, "Head", ic, CF(math.sin(a2) * hs.X * 0.52, hs.Y * 0.5 - 0.02 - len * 0.5, -math.cos(a2) * hs.Z * 0.52))
     end
     local nose = ball(king, "BlueNose", V3(0.34, 0.3, 0.3), hd.CFrame, C(96, 150, 232), M.SmoothPlastic); weld(king, "Head", nose, CF(0, -hs.Y * 0.04, -hs.Z * 0.5 - 0.02))
@@ -394,12 +394,9 @@ function G.window()
     end
   end
   -- throne-room interior seen through the window: gold-striped tapestries, a crest, sconces, a chandelier, a long carpet, a bookshelf
-  for i = -3, 3 do part(m, "TapestryStripe", V3(1.4, 38, 0.3), at(i * 5.4, 70, -21.4), (i % 2 == 0) and C(214, 168, 62) or C(96, 36, 52), M.Fabric) end
-  ball(m, "CrestDisc", V3(5, 5, 0.5), at(9, 73, -21), C(236, 190, 70), M.SmoothPlastic)
-  ball(m, "CrestDisc", V3(5, 5, 0.5), at(-9, 73, -21), C(236, 190, 70), M.SmoothPlastic)
+  for i = -3, 3 do part(m, "TapestryStripe", V3(1.4, 38, 0.3), at(i * 5.4, 70, -21.4), (i % 2 == 0) and C(150, 112, 70) or C(96, 36, 52), M.Fabric) end
   for _, sx in ipairs({-15, 15}) do local sc = ball(m, "Sconce", V3(1.8, 2.4, 1.8), at(sx, 70, -16), C(255, 176, 80), M.Neon); light(sc, C(255, 190, 110), 1.6, 26) end
   for k = 0, 7 do local a = k * pi / 4; ball(m, "ChandBulb", V3(0.9, 1.2, 0.9), at(math.cos(a) * 3.2, 75.4, -11 + math.sin(a) * 3.2), C(255, 226, 150), M.Neon) end
-  part(m, "ChandRing", V3(0.4, 7.2, 7.2), at(0, 75, -11), C(200, 160, 60), M.Metal, Enum.PartType.Cylinder).CFrame = at(0, 75, -11) * ANG(0, 0, rad(90))
   part(m, "Carpet", V3(8, 0.15, 21), at(0, 60.1, -11), C(150, 36, 46), M.Fabric)
   for r2 = 0, 3 do part(m, "ShelfBook", V3(0.8, 9, 6), at(-18.8, 66 + r2 * 4, -10), C(96 + r2 * 20, 60, 40), M.Wood) end
   -- the king leaning out of the window (looking +Z)

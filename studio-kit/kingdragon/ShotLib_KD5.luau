@@ -200,7 +200,7 @@ mk(440, "kd_dawn", function(lt, dur, S)
     X.h.sun.CFrame = CF(mp.Position + sd * 1700); X.h.sun1.CFrame = X.h.sun.CFrame; X.h.sun2.CFrame = X.h.sun.CFrame
   end
   local c = mp.Position
-  return K.cam(c + V3(lerp(-135, -92, u), lerp(-10, -4, u), lerp(14, 8, u)), c + V3(0, lerp(10, 12, u), lerp(8, 4, u))), lerp(56, 50, u), 0.003
+  return K.cam(c + V3(lerp(-110, -76, u), lerp(-10, -4, u), lerp(14, 8, u)), c + V3(0, lerp(2, 4, u), lerp(8, 4, u))), lerp(56, 50, u), 0.003
 end, {init = function(S)
   X.clear(); X.cloudSea(SKY, SKY.Y - 20, 380, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
@@ -217,18 +217,18 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   local FP = P.far
   local castle = FP + V3(0, 585, 0)
   X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.4, function(E) E:lookAt(castle) end}, {2.6, function(E) E:roar() end}}, lt, 0.6)
-  E.Model:PivotTo(CF(FP.X - 150, 600, FP.Z + 600))
+  E.Model:PivotTo(CF(FP.X - 90, 600, FP.Z + 380))
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
   local u = clamp(t / (dur + 1.0), 0, 1)
-  K.atm(0.1, 1.4, 0.55, Color3.fromRGB(255, 205, 170), Color3.fromRGB(240, 140, 90))
+  K.atm(0.3, 2.5, 1, Color3.fromRGB(255, 205, 165), Color3.fromRGB(255, 160, 90))
   if lt > dur - 0.1 then S.flashLevel = -1 else S.flashLevel = nil end
-  local cp = mp.Position + V3(lerp(0.6, 0.3, u), lerp(7.5, 6.5, u), lerp(10.5, 8.5, u))
-  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-8, -12, u), 0)), lerp(66, 52, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
+  local cp = mp.Position + V3(lerp(0.6, 0.3, u), lerp(15, 13.5, u), lerp(12, 10, u))
+  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-6, -10, u), 0)), lerp(60, 48, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
 end, {init = function(S)
   X.clear(); X.cloudSea(P.far, 470, 220, true)
-  local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(-150, 600, 600)))); X.h.E = E
+  local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(-90, 600, 380)))); X.h.E = E
 end, far = 0.03, focus = 600, focusR = 400, settle = 1.0})
 
 -- ===== 435  Our king leaned out and yelled, "That's my dragon!" (outside the tower window, the dragon blurs past at the end) =====
@@ -254,7 +254,7 @@ mk(435, "kd_window", function(lt, dur, S, t)
   E.Model:PivotTo(CF(O.X + 6 - 10 * pass, lerp(-40, 150, pass), O.Z + 14) * ANG(rad(90), 0, 0))
   local u = clamp(lt / dur, -0.2, 1.2)
   local whip = sm(dur - 0.42, dur + 0.05, lt)
-  local pos = O + V3(1.2 - 0.4 * u, 66.4, 17.0 - 1.6 * u)
-  return K.cam(pos, head + V3(0, 0.7, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), lerp(40, 35, u) + 26 * whip, 0.002 + 0.03 * whip
+  local pos = O + V3(0.9 - 0.3 * u, 65.8, 9.2 - 0.9 * u)
+  return K.cam(pos, head + V3(0, 0.7, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), lerp(34, 30, u) + 26 * whip, 0.002 + 0.03 * whip
 end, {init = function(S) X.clear(); local E = X.reg(X.Ember.new(X.folder(), CF(P.window + V3(6, -40, 14)) * ANG(rad(90), 0, 0))); X.h.E = E end, far = 0.1, focus = 22, focusR = 30})
 return L

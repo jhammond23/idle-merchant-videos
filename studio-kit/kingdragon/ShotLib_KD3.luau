@@ -123,7 +123,7 @@ mk(408, LT, function(lt, dur, S)
     place(h, R(hx, 0.3, -46.5), R(hx, 0, -60), hy(h)); M.idle(h, lt)
     K.over(h, {rs = {rad(150 + 12 * sin(lt * 6)), 0, rad(-8)}, re = {rad(-12), 0, 0}, neck = {rad(-12), 0, 0}}); K.face(h, "smile")
   end
-  return K.cam(R(lerp(18, 4, u), 11, -24), R(lerp(-14, -26, u), 12, -48)), 52, 0.002
+  return K.cam(R(lerp(-10, -5, u), 3.2, -33), R(lerp(-32, -18, u), 6, -47)), 62, 0.002
 end, {init = cutInit({wall = true, door = true}), far = 0.2, focus = 26, focusR = 20})
 
 -- ===== 410  It had never seen any of them. (extreme close-up on the eye, drifts up to the ceiling) =====
@@ -142,7 +142,7 @@ mk(410, LT, function(lt, dur, S)
     X.h.refl[#X.h.refl + 1] = X.part("ReflWave", V3(0.9, 0.12, 0.06), CF(gp), Color3.fromRGB(130, 190, 250), Enum.Material.Neon, Enum.PartType.Block, 0.15)
   end
   local look = gcf.LookVector; local rt, up = gcf.RightVector, gcf.UpVector
-  local nrm = (look * 2.0 + rt * -0.85 + up * 0.85).Unit
+  local nrm = (look * 2.0 + rt * -0.3 + up * 0.5).Unit
   local base = gp + nrm * 2.3
   local cf0 = CFrame.lookAt(base, base + nrm)
   local fade = sm(0.7, 1.3, lt)
@@ -151,7 +151,7 @@ mk(410, LT, function(lt, dur, S)
   for i = 1, 8 do local a = (i - 1) / 8 * pi * 2; X.h.refl[i + 1].CFrame = cf0 * ANG(0, 0, a) * CF(0.72, 0, 0); X.h.refl[i + 1].Transparency = 1 - 0.9 * fade end
   X.h.refl[nr - 1].CFrame = cf0 * CF(0.15, -0.8, 0); X.h.refl[nr - 1].Transparency = 1 - 0.85 * fade
   X.h.refl[nr].CFrame = cf0 * CF(0.3, -1.0, 0); X.h.refl[nr].Transparency = 1 - 0.85 * fade
-  return K.cam(gp + gcf.LookVector * (11 - 1.5 * u) + gcf.RightVector * 0.8 + V3(0, 0.4, 0), gp + up * (0.4 * u)), 32 - 4 * u, 0.0015
+  return K.cam(gp + gcf.LookVector * (14 - 1.5 * u) + gcf.RightVector * -0.6 + V3(0, 1.2, 0), gp + up * (0.4 * u)), 30 - 4 * u, 0.0015
 end, {init = cutInit(), far = 0.1, focus = 7, focusR = 2.5})
 
 -- ===== 411  In three years, it never said a single word. (wide two-shot from the floor; the kid chats, the dragon blinks) =====
