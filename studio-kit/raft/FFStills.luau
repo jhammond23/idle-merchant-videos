@@ -120,13 +120,13 @@ local function kidRaft(A, pos, yaw)
 end
 ST.kidRaft = kidRaft
 ST.S.harbor = function(A)
-  pierCrowd(A, 50, {"laugh", "point", "laugh2", "cheer"}, nil, 5)
+  pierCrowd(A, 110, {"laugh", "point", "laugh2", "cheer"}, nil, 5)
   local raft, kid = kidRaft(A, V3(64000, 0.4, O.pierEnd.Z + 12), 0)
   CA.heroFace(kid, "overlooked")
   local son = CA.captainSon(A, V3(64000, 5, O.pierEnd.Z - 4), V3(64000, 5, O.pierEnd.Z + 20))
   CA.face(son, "smug")
-  local cam = CFrame.lookAt(V3(64070, 62, -1760), V3(63995, 6, -1960))
-  return {light = "ff_gold", cam = cam, V = 72}
+  local cam = CFrame.lookAt(V3(64034, 34, -1808), V3(63992, 10, -1975))
+  return {light = "ff_gold", cam = cam, V = 70}
 end
 
 -- 610 the king laughing on his balcony

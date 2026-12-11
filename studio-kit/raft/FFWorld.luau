@@ -331,11 +331,11 @@ function W.harbor()
   for x = 63680, 64320, 64 do W.flagPole(H, V3(x, 6, qz + 6), 18, BUNT[(x / 64) % #BUNT + 1]) end
   W.lighthouse(H, V3(64600, 50, qz - 20))
   local rng = Random.new(5)
-  for i = 1, 70 do
-    local px, pz = rng:NextNumber(63300, 64800), rng:NextNumber(qz - 480, qz - 260)
+  for i = 1, 420 do
+    local px, pz = rng:NextNumber(63200, 64900), rng:NextNumber(qz - 700, qz - 230)
     local res = workspace:Raycast(V3(px, 400, pz), V3(0, -500, 0))
-    if res and res.Instance == T and res.Material ~= M.Water then W.tree(H, res.Position, rng:NextNumber(0.9, 1.6), (i % 3 == 0) and "cypress" or nil) end
-    if i % 10 == 0 then task.wait() end
+    if res and res.Instance == T and res.Material ~= M.Water and res.Position.Y > 40 then W.tree(H, res.Position, rng:NextNumber(1.6, 3.0), (i % 3 == 0) and "cypress" or nil) end
+    if i % 30 == 0 then task.wait() end
   end
   W.boats(H)
   return "harbor"
