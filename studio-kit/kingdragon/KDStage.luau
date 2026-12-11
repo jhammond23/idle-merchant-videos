@@ -376,7 +376,7 @@ function G.window()
     part(m, "Chimney", V3(2, 5, 2), at(x + w * 0.25, hgt + 4.4, z + 1), C(130, 90, 76), M.Brick)
     part(m, "Door", V3(2.6, 4, 0.4), at(x, 2, z - w * 0.45 - 0.2), C(100, 66, 40), M.WoodPlanks)
   end
-  for i = 1, 12 do local a = i / 12 * math.pi * 0.9 + 0.1; part(m, "Peak", V3(300, 520, 300), at(math.cos(a) * 1300 - 200, 120, 1100 + math.sin(a) * 500), C(120, 134, 156), M.Slate, Enum.PartType.Ball) end
+  for i = 1, 16 do local a = i / 12 * math.pi * 0.9 + 0.1; part(m, "Peak", V3(300, 520, 300), at(math.cos(a) * 1300 - 200, 120, 1100 + math.sin(a) * 500), C(120, 134, 156), M.Slate, Enum.PartType.Ball) end
   -- stone block facing around the window (rough, varied), so the wall reads as real masonry
   do
     local PAL = {C(176, 168, 158), C(160, 152, 146), C(190, 180, 166), C(148, 140, 136), C(182, 172, 160)}
@@ -433,9 +433,9 @@ function G.far()
       local a = i / 14 * pi * 2 + 0.2; local r = 142; local d = rr2:NextNumber(60, 95)
       ball(m, "RimRock", V3(d, d, d), at(r * cos(a), 566 + rr2:NextNumber(-10, 6), r * sin(a)), rock[1 + (i + 1) % 3], M.Slate)
     end
-    for i = 1, 12 do
-      local a = pi * (0.12 + 0.76 * (i - 1) / 11) + rr2:NextNumber(-0.05, 0.05); local r = 178 + rr2:NextNumber(0, 14); local d = rr2:NextNumber(14, 26)
-      local gpart = ball(m, "RimGlow", V3(d, d, d), at(r * cos(a), 540 + rr2:NextNumber(0, 62), r * sin(a)), C(255, 122, 28), M.Neon)
+    for i = 1, 16 do
+      local a = pi * (0.12 + 0.76 * (i - 1) / 15) + rr2:NextNumber(-0.04, 0.04); local r = 178 + rr2:NextNumber(0, 14); local d = rr2:NextNumber(7, 13)
+      local gpart = ball(m, "RimGlow", V3(d, d, d), at(r * cos(a), 540 + rr2:NextNumber(0, 62), r * sin(a)), C(255, 96, 18), M.Neon)
       gpart.CastShadow = false
     end
   end
@@ -465,7 +465,7 @@ function G.far()
     local pk = ball(m, "FurnaceGlow", V3(rg:NextNumber(16, 34), rg:NextNumber(6, 12), rg:NextNumber(16, 34)), at(sin(a) * 260 * f * 0.97, yy, cos(a) * 220 * f * 0.97 + 4), C(255, 96, 20), M.Neon)
     pk.Transparency = 0.1
   end
-  for i = 1, 12 do
+  for i = 1, 16 do
     local a = rg:NextNumber(-1.2, 1.2); local yy = 490 + i * 5
     local f = math.sqrt(math.max(0, 1 - ((yy - 450) / 120) ^ 2))
     local ck = part(m, "FurnaceCrack", V3(3.5, 1.2, rg:NextNumber(20, 48)), at(sin(a) * 262 * f, yy, cos(a) * 222 * f + 6) * ANG(0, a, rad(rg:NextNumber(-25, 25))), C(255, 120, 30), M.Neon)
