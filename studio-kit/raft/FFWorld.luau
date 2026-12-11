@@ -148,6 +148,46 @@ function W.raft(par, cf, o)
   return m
 end
 
+-- the carving built letter group by letter group, so the last O can be half-done (frac 0..1 of its width).
+-- Clip frame "OClip" (attribute W = full O width in px) is what the film animates.
+function W.carvePartial(deck, frac, o)
+  o = o or {}
+  local TS = game:GetService("TextService")
+  local font = o.font or Enum.Font.PermanentMarker
+  local ppu = 26
+  local g = Instance.new("SurfaceGui"); g.Name = "CarveGui"; g.Face = Enum.NormalId.Top; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = ppu
+  g.LightInfluence = 1; g.ClipsDescendants = false
+  local W0, H0 = deck.Size.X * ppu, deck.Size.Z * ppu
+  local size = 120
+  local function w(txt, sz) return TS:GetTextSize(txt, sz or size, font, Vector2.new(4000, 4000)).X end
+  while size > 10 and (math.max(w("FISH"), w("FOOD")) > W0 * 0.86 or size * 2 * 0.86 > H0 * 0.9) do size = size - 2 end
+  local lh = size * 0.86
+  local y1 = H0 / 2 - lh + 2; local y2 = H0 / 2 - 2
+  local function lab(par, txt, x, y, ww)
+    local out = {}
+    for k = 1, 2 do
+      local t = Instance.new("TextLabel"); t.BackgroundTransparency = 1; t.Text = txt; t.Font = font; t.TextSize = size; t.TextScaled = false
+      t.TextXAlignment = Enum.TextXAlignment.Left; t.TextYAlignment = Enum.TextYAlignment.Top
+      t.Size = UDim2.fromOffset(ww + 8, lh + 10)
+      if k == 1 then t.Position = UDim2.fromOffset(x + 2, y + 2); t.TextColor3 = C(236, 214, 176); t.TextTransparency = 0.45; t.ZIndex = 1
+      else t.Position = UDim2.fromOffset(x, y); t.TextColor3 = C(34, 18, 8); t.TextStrokeColor3 = C(20, 10, 4); t.TextStrokeTransparency = 0.55; t.ZIndex = 2 end
+      t.Parent = par; out[k] = t
+    end
+    return out
+  end
+  lab(g, "FISH", (W0 - w("FISH")) / 2, y1, w("FISH"))
+  local wl = w("FOOD"); local x2 = (W0 - wl) / 2
+  local wFO, wFOO = w("FO"), w("FOO")
+  lab(g, "FO", x2, y2, wFO)
+  local clip = Instance.new("Frame"); clip.Name = "OClip"; clip.BackgroundTransparency = 1; clip.ClipsDescendants = true
+  clip.Position = UDim2.fromOffset(x2 + wFO, y2 - 4); clip.Size = UDim2.fromOffset((wFOO - wFO) * frac, lh + 16)
+  clip:SetAttribute("W", wFOO - wFO); clip.Parent = g
+  local ls = lab(clip, "O", 0, 4, wFOO - wFO)
+  g:SetAttribute("OX", x2 + wFO); g:SetAttribute("OY", y2); g:SetAttribute("Size", size); g:SetAttribute("W0", W0); g:SetAttribute("H0", H0)
+  g.Parent = deck
+  return g, clip
+end
+
 -- bunting string between two points: triangular pennants on a sagging line
 local BUNT = {C(232, 64, 58), C(255, 206, 60), C(52, 140, 220), C(255, 255, 250), C(60, 180, 110), C(240, 120, 40), C(180, 70, 170)}
 W.BUNT = BUNT

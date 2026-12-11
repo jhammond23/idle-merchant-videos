@@ -1,0 +1,630 @@
+-- ReplicatedStorage.ShotLib_FF (Claude, 12-11): the filmed shots of "FISH FOOD" that need no finished serpent.
+-- Keys 601-655 = shot numbers. Times come from FFCommon.LS (the real voice). Every fn runs on LOCAL seconds (lt = -0.5 .. dur+0.5).
+-- People are animated with Motion (Roblox R15 idle / laugh / point / cheer / wave, sampled at story time); talking via FF_LipSync.
+local L = {}
+local RS = game:GetService("ReplicatedStorage")
+local Lg = game:GetService("Lighting")
+local K = require(RS:WaitForChild("FFCommon"):Clone())
+local S0 = require(RS:WaitForChild("ShotCore")); K.regLights(S0)
+local M = require(RS:WaitForChild("Motion"))
+local HF = require(RS:WaitForChild("HeroFaceKit"))
+local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
+local C = Color3.fromRGB
+local rad, sin, cos, clamp, pi, abs = math.rad, math.sin, math.cos, math.clamp, math.pi, math.abs
+local O = K.O
+local function sm(a, b, t) local x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x) end
+local function eout(x) x = clamp(x, 0, 1); return 1 - (1 - x) ^ 2.6 end
+local function ein(x) x = clamp(x, 0, 1); return x ^ 2.2 end
+local function lerp(a, b, x) return a + (b - a) * x end
+local function look(a, b, up) return CFrame.lookAt(a, b, up or Vector3.yAxis) end
+
+-- ===== lip sync for the in-scene lines (FF_LipSync) =====
+if not M._ffLips then
+  M._ffLips = true
+  local LSD
+  function M.lipAt(who, t)
+    LSD = LSD or require(RS:WaitForChild("FF_LipSync"))
+    for _, w in ipairs(LSD) do
+      if w.who == who and t >= w.t0 and t < w.t1 then
+        local x = (t - w.t0) * 100; local i = math.floor(x); local f = x - i
+        local function g(a) local v0, v1 = a[i + 1] or 0, a[i + 2] or 0; return (v0 + (v1 - v0) * f) / 99 end
+        return g(w.jaw), g(w["round"]), g(w.wide), true
+      end
+    end
+    return 0, 0, 0, false
+  end
+end
+-- the hero's talking face set (HeroFaceKit grin0/1/2/O) from the lip values
+local function heroTalk(m, t, rest)
+  local j, r, w, on = M.lipAt("Hero", t)
+  local name = rest or "grin0"
+  if on then
+    if r > 0.45 and j > 0.25 then name = "grinO" elseif j > 0.45 then name = "grin2" elseif j > 0.14 then name = "grin1" else name = "grin0" end
+  end
+  if m:GetAttribute("HeroFace") ~= name then pcall(HF.set, m, name) end
+end
+
+-- ===== poses (radians; shoulder/hip +X = forward, elbow/knee flex, neck +X = look up, waist -X = lean forward) =====
+local P = {
+  hug = {neck = {-0.35, 0, 0}, waist = {0.2, 0, 0}, rs = {0.9, 0, 0.5}, re = {1.2, 0, 0}, ls = {0.9, 0, -0.5}, le = {1.2, 0, 0}, rh = {1.5, 0, 0.1}, lh = {1.5, 0, -0.1}, rk = {-2.2, 0, 0}, lk = {-2.2, 0, 0}},
+  sitLook = {neck = {0.35, 0, 0}, waist = {0.12, 0, 0}, rs = {0.9, 0, 0.5}, re = {1.2, 0, 0}, ls = {0.9, 0, -0.5}, le = {1.2, 0, 0}, rh = {1.5, 0, 0.1}, lh = {1.5, 0, -0.1}, rk = {-2.2, 0, 0}, lk = {-2.2, 0, 0}},
+  kneel = {waist = {-0.35, 0, 0}, neck = {-0.3, 0, 0}, rs = {0.95, 0, 0.18}, re = {0.3, 0, 0}, ls = {0.95, 0, -0.18}, le = {0.3, 0, 0}, rh = {1.35, 0, 0.12}, lh = {1.35, 0, -0.12}, rk = {-2.3, 0, 0}, lk = {-2.3, 0, 0}},
+  arms = {rs = {0.75, 0, -0.55}, re = {1.9, 0, 0}, ls = {0.75, 0, 0.55}, le = {1.9, 0, 0}},
+  gasp = {waist = {0.12, 0, 0}, neck = {0.12, 0, 0}, rs = {0.5, 0, 0.25}, re = {1.4, 0, 0}, ls = {0.5, 0, -0.25}, le = {1.4, 0, 0}},
+}
+L.P = P
+
+-- ===== shot factory =====
+local PAD = 0.5
+local function mk(n, light, fn, o)
+  o = o or {}
+  local t0, t1 = K.LS[n - 600], K.LS[n - 599]
+  L[n] = {t0 = t0 - PAD, t1 = t1 + PAD, light = light, settle = o.settle or 1.5, need = o.need, quick = o.quick,
+    far = o.far or 0.25, focusR = o.focusR or 40,
+    focus = function(t, S) local d = o.focus; if type(d) == "function" then return d(t - t0, t1 - t0, S) end; return d or 60 end,
+    init = function(S)
+      pcall(function() workspace.Terrain.Decoration = false end)
+      S._ffLt = nil; S._ffOver = nil
+      K.light(light, o.over)
+      if _G.FF_LASTLIGHT ~= light then _G.FF_LASTLIGHT = light; task.wait(o.probe or 7) end
+      if o.init then o.init(S, t1 - t0, t0) end
+    end,
+    update = function(t, k, S)
+      K.light(S._ffLt or light, S._ffOver or o.over)
+      return fn(t - t0, t1 - t0, S, t)
+    end}
+  return L[n]
+end
+L.mk = mk
+
+-- ===== helpers =====
+local function act(S, n) return S.stage:FindFirstChild(n, true) end
+local function mark(S, key) local m = S.stage:FindFirstChild("Marks"); return m and m:GetAttribute(key) end
+local function humans(folder, out, center, r)
+  out = out or {}
+  if folder then for _, m in ipairs(folder:GetChildren()) do
+    if m:IsA("Model") and m:FindFirstChildOfClass("Humanoid") and (not center or (m:GetPivot().Position - center).Magnitude < r) then out[#out + 1] = m end
+  end end
+  return out
+end
+local function town(center, r) return humans(workspace.FF:FindFirstChild("Town"), nil, center, r) end
+local function isles(center, r) return humans(workspace.FF:FindFirstChild("Isles"), nil, center, r) end
+local function prefixed(S, pre) local l = {}; for _, m in ipairs(S.stage:GetChildren()) do if m:IsA("Model") and m.Name:sub(1, #pre) == pre and m:FindFirstChildOfClass("Humanoid") then l[#l + 1] = m end end; return l end
+local ANIMS = {"idle", "laugh", "point", "cheer", "wave"}
+local FACE = {laugh = "laugh", point = "laugh", cheer = "smile", wave = "smile", idle = "smile", gasp = "shock", arms = "smile"}
+-- give every member of list a mood from mix ({{mood, weight}, ...}); gestures start at ts0 + a per-person jitter
+local function crowd(S, list, mix, ts0, jitter, face)
+  local cr = {}
+  local tot = 0; for _, e in ipairs(mix) do tot = tot + e[2] end
+  for i, m in ipairs(list) do
+    local sd = m:GetAttribute("Seed") or (i * 0.37)
+    local r = ((i * 0.6180339 + sd * 0.13) % 1) * tot
+    local mood = mix[1][1]
+    for _, e in ipairs(mix) do if r < e[2] then mood = e[1]; break end; r = r - e[2] end
+    cr[#cr + 1] = {m = m, sd = sd, mood = mood, ts = (ts0 or 0) + ((sd * 0.37) % 1) * (jitter or 0.6)}
+    pcall(S.face, m, face or FACE[mood] or "smile")
+  end
+  return cr
+end
+local function prep(list, timeout) M.preload(list, ANIMS, timeout or 10) end
+-- per frame: o.look = world point heads turn to; o.freeze = story time when everyone stops (laughs hold, faces go to shock)
+local function tick(S, cr, t, o)
+  o = o or {}
+  for _, c in ipairs(cr) do
+    local m, sd, mood, ts = c.m, c.sd, c.mood, c.ts
+    local hold = o.freeze and (t > o.freeze) and (o.freeze - ts) or nil
+    if mood == "laugh" then M.gesture(m, t, "laugh", ts, {loop = true, seed = sd, holdAt = hold})
+    elseif mood == "point" then M.gesture(m, t, "point", ts, {seed = sd, holdAt = hold or 0.85, holdEnd = true})
+    elseif mood == "cheer" then M.gesture(m, t, "cheer", ts, {loop = true, seed = sd, holdAt = hold})
+    elseif mood == "wave" then M.gesture(m, t, "wave", ts, {loop = true, seed = sd, holdAt = hold})
+    elseif mood == "gasp" then M.idle(m, t, sd); M.over(m, P.gasp)
+    elseif mood == "arms" then M.idle(m, t, sd); M.over(m, P.arms)
+    else M.idle(m, t, sd) end
+    if o.look and (mood == "idle" or mood == "gasp" or mood == "arms" or (hold and mood ~= "point")) then M.lookAt(m, o.look, 0.55) end
+    if o.freeze and t > o.freeze and not c.frozen then c.frozen = true; pcall(S.face, m, "shock") end
+  end
+end
+local function kidFace(S, m, name) if m then pcall(HF.prepareHead, m); pcall(HF.set, m, name) end end
+local function idle(m, t, sd, over) if m then M.idle(m, t, sd or 0); if over then M.over(m, over) end end end
+-- rigid follow: keep a model at a fixed offset from a moving frame
+local function follow(m, base, off) if m then m:PivotTo(base * off) end end
+
+-- the harbor opening: the kid on his raft on the pier-tip boards, the smug son beside him
+local function opening(S, t, kidPose)
+  local kid, son = act(S, "HeroKid"), act(S, "CaptainSon")
+  idle(kid, t, 1.3, kidPose or P.hug)
+  if son then
+    M.idle(son, t, 0.4)
+    local tap = sin(t * 7) * 0.22
+    M.over(son, {rs = {0.55 + tap, 0, 0.12}, re = {1.25 + tap * 0.5, 0, 0}, ls = {0.45, 0, -0.1}, le = {1.3, 0, 0}, neck = {0.06, 0.25, 0}})
+  end
+end
+local function openingInit(S, mix, center, r, ts0, kidF)
+  S._cr = crowd(S, town(center or V3(64000, 5, -1950), r or 260), mix, ts0, 0.9)
+  local list = {}; for _, c in ipairs(S._cr) do list[#list + 1] = c.m end
+  local kid, son = act(S, "HeroKid"), act(S, "CaptainSon")
+  if kid then list[#list + 1] = kid end; if son then list[#list + 1] = son end
+  prep(list)
+  kidFace(S, kid, kidF or "overlooked")
+  if son then pcall(S.face, son, "smug") end
+end
+
+-- ================= 602  the weakest kid gets  (high crane over the bunting, sinking) =================
+mk(602, "ff_gold", function(lt, dur, S, t)
+  opening(S, t)
+  tick(S, S._cr, t)
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = V3(64017, 31, -1779):Lerp(V3(64012, 19, -1793), u)
+  local tgt = V3(63991, 8, -1990):Lerp(V3(63988, 12, -1990), u)
+  return look(pos, tgt), 64, 0.0015
+end, {need = {"HeroKid", "CaptainSon"}, focus = 90, focusR = 220, far = 0.08,
+  init = function(S) openingInit(S, {{"cheer", 3}, {"wave", 2}, {"idle", 2}, {"laugh", 1}}, nil, 300, -1.5, "overlooked") end})
+
+-- ================= 603  pushed out to sea on a raft.  (low over the water, pushing in at the pier tip) =================
+mk(603, "ff_gold", function(lt, dur, S, t)
+  opening(S, t)
+  tick(S, S._cr, t)
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = V3(64003.5, 2.3, -1789):Lerp(V3(64002, 2.8, -1814), u)
+  return look(pos, V3(63999.5, 7.6, -1860)), 50, 0.002
+end, {need = {"HeroKid"}, focus = function(lt) return 44 - 22 * sm(-0.4, 2.1, lt) end, focusR = 30, far = 0.25,
+  init = function(S) openingInit(S, {{"laugh", 4}, {"point", 3}, {"idle", 1}}, nil, 300, 1.6, "overlooked") end})
+
+-- ================= 604  This year, it was me.  (slow push down onto the kid on his raft) =================
+mk(604, "ff_gold", function(lt, dur, S, t)
+  opening(S, t, P.sitLook)
+  tick(S, S._cr, t)
+  local H = mark(S, "kidHead")
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = H + V3(0.9, 3.4, -6.6):Lerp(V3(0.5, 2.3, -4.3), u)
+  return look(pos, H + V3(0, -0.5, 0)), 44, 0.0015
+end, {need = {"HeroKid"}, focus = function(lt, dur) return 7.4 - 2.6 * sm(-0.4, dur + 0.4, lt) end, focusR = 1.6, far = 0.55,
+  init = function(S) openingInit(S, {{"laugh", 3}, {"point", 1}, {"idle", 1}}, V3(64000, 5, -1880), 70, 0, "overlooked") end})
+
+-- ================= 605  The captain's son  (low angle up at him against the bunting) =================
+mk(605, "ff_gold", function(lt, dur, S, t)
+  opening(S, t)
+  tick(S, S._cr, t)
+  local H = mark(S, "sonHead")
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = H + V3(-3.2, -4.6, 3.6):Lerp(V3(-2.7, -4.4, 3.0), u)
+  return look(pos, H + V3(0, -0.4, 0)), 46, 0.0015
+end, {need = {"CaptainSon"}, focus = 5.5, focusR = 2.5, far = 0.45,
+  init = function(S) openingInit(S, {{"laugh", 3}, {"cheer", 1}, {"idle", 1}}, V3(64000, 5, -1900), 120, 0, "overlooked") end})
+
+-- ================= 606  carved two words into my raft.  (macro over the planks: FISH FO and the O being carved) =================
+mk(606, "ff_gold", function(lt, dur, S, t)
+  local son = act(S, "CaptainSon")
+  if son then
+    M.idle(son, t, 0.4)
+    local w = t * 9
+    M.over(son, {waist = {-0.5, 0.15, 0}, neck = {0.25, 0.35, 0}, rh = {1.25, 0, 0.12}, lh = {1.25, 0, -0.12}, rk = {-2.0, 0, 0}, lk = {-2.0, 0, 0},
+      rs = {0.95 + 0.12 * sin(w), 0, 0.18 + 0.08 * cos(w)}, re = {0.85 + 0.12 * cos(w), 0, 0}, ls = {0.55, 0, -0.35}, le = {1.0, 0, 0}})
+  end
+  -- the O grows as he scrapes
+  local deck = S._deck
+  if deck then
+    local clip = deck:FindFirstChild("OClip", true)
+    if clip then local f = lerp(0.18, 0.62, sm(-0.3, dur + 0.2, lt)); clip.Size = UDim2.fromOffset(clip:GetAttribute("W") * f, clip.Size.Y.Offset) end
+  end
+  local D = mark(S, "deckTop")
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = D + V3(-0.6 + 0.5 * u, 7.4 - 0.6 * u, 4.4)
+  return look(pos, D + V3(0.7, 0, -0.1), V3(0, 0, -1)), 56, 0.0012
+end, {need = {"CaptainSon", "HeroRaft"}, focus = 8.4, focusR = 4, far = 0.3,
+  init = function(S)
+    local son = act(S, "CaptainSon"); prep({son}); pcall(S.face, son, "smug")
+    local r = act(S, "HeroRaft"); S._deck = r and r:FindFirstChild("Deck")
+  end})
+
+-- ================= 607  Fish food.  (straight down: the finished carving fills the frame, the kid at the edge) =================
+mk(607, "ff_gold", function(lt, dur, S, t)
+  local kid = act(S, "HeroKid")
+  idle(kid, t, 1.3, {neck = {-0.6, 0, 0}, waist = {-0.2, 0, 0}, rs = {0.9, 0, 0.5}, re = {1.2, 0, 0}, ls = {0.9, 0, -0.5}, le = {1.2, 0, 0}, rh = {1.5, 0, 0.1}, lh = {1.5, 0, -0.1}, rk = {-2.2, 0, 0}, lk = {-2.2, 0, 0}})
+  local R = mark(S, "raft")
+  local u = sm(-0.4, dur + 0.4, lt)
+  local ang = rad(-4 + 6 * u)
+  local pos = R + V3(0, 10.2 - 1.6 * u, 1.0)
+  return look(pos, R + V3(0, 0.7, 0.6), V3(sin(ang), 0, -cos(ang))), 56, 0.001
+end, {need = {"HeroKid", "HeroRaft"}, focus = 9.5, focusR = 6, far = 0.15,
+  init = function(S) local kid = act(S, "HeroKid"); prep({kid}); kidFace(S, kid, "hurt") end})
+
+-- ================= 608  Then he kicked my raft off the dock,  (low on the boards: the boot huge in front, the raft tipping off, the crowd laughing) =================
+local function kickRaft(S, lt, tKick)
+  local raft, kid = act(S, "HeroRaft") or act(S, "KidRaft"), act(S, "HeroKid") or act(S, "LittleKid")
+  if not raft then return end
+  S._r0 = S._r0 or raft:GetPivot()
+  if kid and not S._kOff then S._kOff = S._r0:ToObjectSpace(kid:GetPivot()) end
+  local u = clamp((lt - tKick) / 1.0, 0, 1)
+  local slide = 3.2 * sm(0, 0.35, u) + 5.0 * sm(0.3, 1, u)
+  local drop = 5.0 * clamp((u - 0.35) / 0.55, 0, 1) ^ 2
+  local roll = rad(38) * sm(0.25, 0.7, u) - rad(30) * sm(0.85, 1, u)
+  local after = math.max(0, lt - tKick - 1.0)
+  local p0 = S._r0.Position
+  local cf = CF(p0.X - slide - after * 1.2, p0.Y - drop + (u >= 1 and sin(after * 6) * 0.12 or 0), p0.Z) * (S._r0 - S._r0.Position) * ANG(0, 0, 0)
+  cf = CF(cf.Position) * ANG(0, 0, roll) * (S._r0 - S._r0.Position)
+  raft:PivotTo(cf)
+  if kid then kid:PivotTo(cf * S._kOff) end
+  if u > 0.82 and not S._splashed then S._splashed = true; S.emit("KickSplash", 90) end
+  return u
+end
+local function kickLeg(m, lt, tKick, sd, t)
+  if not m then return end
+  M.idle(m, t, sd)
+  local wind = sm(tKick - 0.45, tKick - 0.12, lt) * (1 - sm(tKick - 0.12, tKick, lt))
+  local swing = sm(tKick - 0.12, tKick + 0.05, lt) * (1 - sm(tKick + 0.7, tKick + 1.2, lt))
+  local rh = -0.65 * wind + 1.45 * swing
+  local rk = -1.0 * wind - 0.1 * swing
+  M.over(m, {rh = {rh, 0, 0}, rk = {rk, 0, 0}, lh = {-0.2 * swing, 0, 0}, lk = {-0.25 * swing, 0, 0}, waist = {0.18 * swing, 0, 0},
+    rs = {-0.7 * swing, 0, 0.45}, ls = {0.9 * swing + 0.2, 0, -0.4}, le = {0.6, 0, 0}, neck = {-0.2 * swing, 0, 0}})
+end
+mk(608, "ff_gold", function(lt, dur, S, t)
+  local son, kid = act(S, "CaptainSon"), act(S, "HeroKid")
+  kickLeg(son, lt, 0.32, 0.4, t)
+  kickRaft(S, lt, 0.36)
+  if kid then M.idle(kid, t, 1.3); M.over(kid, {neck = {0.2, 0.3, 0}, waist = {0.25, 0, 0}, rs = {2.4 + 0.35 * sin(t * 15), 0, 0.5}, re = {0.4, 0, 0}, ls = {2.1 + 0.35 * cos(t * 13), 0, -0.6}, le = {0.5, 0, 0}, rh = {1.5, 0, 0.1}, lh = {1.5, 0, -0.1}, rk = {-2.0, 0, 0}, lk = {-1.6, 0, 0}}) end
+  tick(S, S._cr, t)
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = V3(63999.4, 5.75, -1851.6):Lerp(V3(63999.0, 5.7, -1852.2), u)
+  return look(pos, V3(63992.0, 7.6, -1867.0)), 58, 0.002 + 0.012 * math.exp(-((lt - 0.38) / 0.08) ^ 2)
+end, {need = {"HeroKid", "CaptainSon", "HeroRaft"}, focus = 7, focusR = 5, far = 0.35,
+  init = function(S)
+    S._r0 = nil; S._kOff = nil; S._splashed = nil
+    openingInit(S, {{"laugh", 5}, {"point", 3}, {"idle", 1}}, V3(64000, 5, -1900), 120, -1, "shocked")
+    pcall(S.face, act(S, "CaptainSon"), "laugh")
+  end})
+
+-- ================= 609  and the whole town laughed.  (whip pan, then a long lens along the quay's wall of laughing faces) =================
+mk(609, "ff_gold", function(lt, dur, S, t)
+  tick(S, S._cr, t)
+  local w = 1 - eout((lt + 0.05) / 0.32)
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = V3(64041, 8.2, -2030.5):Lerp(V3(64037, 8.0, -2031.5), u)
+  local cf = look(pos, V3(63956, 7.4, -2046)) * ANG(0, rad(-55) * w, 0)
+  return cf, 21, 0.002 + 0.02 * w
+end, {focus = function(lt) return 44 end, focusR = 22, far = 0.45,
+  init = function(S)
+    S._cr = crowd(S, town(V3(64000, 6, -2050), 75), {{"laugh", 6}, {"point", 3}}, 0.2, 0.5)
+    local l = {}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
+  end})
+
+-- ================= 610 / 642  the king on his balcony =================
+local function balconyInit(S, mixFg, ts0)
+  local king, her = act(S, "King"), act(S, "Herald")
+  S._cr = crowd(S, prefixed(S, "Fg"), mixFg, ts0, 0.4)
+  local l = {king, her}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end
+  prep(l)
+  pcall(S.face, king, "laugh"); pcall(S.face, her, "laugh")
+end
+mk(610, "ff_gold", function(lt, dur, S, t)
+  local king, her = act(S, "King"), act(S, "Herald")
+  if king then M.gesture(king, t, "laugh", K.LS[10] - 0.6, {loop = true, seed = 0.2}) end
+  if her then M.gesture(her, t, "point", K.LS[10] - 0.3, {seed = 0.5, holdAt = 0.85, holdEnd = true}) end
+  tick(S, S._cr, t)
+  local cp = mark(S, "camPos"); local KP = mark(S, "king")
+  local z = eout((lt - 0.02) / 0.22)
+  local tgt = (KP + V3(-4, -16, 14)):Lerp(KP + V3(0, 4.2, 0), z)
+  local V = lerp(78, 44, z)
+  return look(cp + V3(0, 0, 0) * z, tgt), V, 0.002 + 0.012 * math.exp(-((lt - 0.2) / 0.08) ^ 2)
+end, {need = {"King", "Herald"}, focus = function() return 17.6 end, focusR = 3, far = 0.4,
+  init = function(S) balconyInit(S, {{"laugh", 3}, {"cheer", 2}, {"point", 2}}, K.LS[10] - 1) end})
+mk(642, "ff_clear", function(lt, dur, S, t)
+  local king, her = act(S, "King"), act(S, "Herald")
+  local stop = 66.48
+  if king then M.gesture(king, t, "laugh", 64.9, {loop = true, seed = 0.2, holdAt = (t > stop) and (stop - 64.9) or nil}) end
+  if her then M.gesture(her, t, "point", 65.3, {seed = 0.5, holdAt = 0.85, holdEnd = true}) end
+  if king and t > stop and not S._kf then S._kf = true; pcall(S.face, king, "shock") end
+  tick(S, S._cr, t, {freeze = stop + 0.12, look = V3(64100, 60, -1500)})
+  -- the shadow of the standing sea sweeps over the balcony from the harbor side
+  local occ = act(S, "WaveOccluder")
+  if occ and S._sun then
+    local KP = mark(S, "king")
+    local Hh = 260
+    local base = KP + V3(S._sun.X, 0, S._sun.Z) * (Hh / math.max(S._sun.Y, 0.2))
+    local off = lerp(470, 250, sm(-0.3, 1.0, lt))
+    occ.CFrame = CF(base.X, KP.Y + Hh, base.Z + off)
+  end
+  local cp = mark(S, "camPos"); local KP = mark(S, "king")
+  local u = sm(-0.4, dur + 0.4, lt)
+  return look(cp + V3(0.3, 0.1, -0.8) * u, KP + V3(0, 4.3, 0)), 44, 0.0015
+end, {need = {"King", "Herald", "WaveOccluder"}, focus = function() return 17.6 end, focusR = 3, far = 0.4,
+  init = function(S)
+    S._kf = nil
+    balconyInit(S, {{"laugh", 4}, {"cheer", 1}, {"point", 2}}, 65.0)
+    S._sun = Lg:GetSunDirection()
+  end})
+
+-- ================= 611  For two days, I drifted.  (top-down that rises; day to sunset; gulls) =================
+local GOLD, SUN = K.PRE.ff_gold, K.PRE.ff_sunset
+local function lerpPre(a, b, x)
+  local o = {}
+  for k, v in pairs(a) do
+    local w = b[k]
+    if type(v) == "number" and type(w) == "number" then o[k] = lerp(v, w, x)
+    elseif typeof(v) == "Color3" and typeof(w) == "Color3" then o[k] = v:Lerp(w, x)
+    elseif type(v) == "table" and type(w) == "table" then
+      local q = {}; for i = 1, math.max(#v, #w) do local p, r = v[i], w[i]; if type(p) == "number" and type(r) == "number" then q[i] = lerp(p, r, x) elseif typeof(p) == "Color3" and typeof(r) == "Color3" then q[i] = p:Lerp(r, x) else q[i] = (x < 0.5) and p or r end end; o[k] = q
+    else o[k] = (x < 0.5) and v or w end
+  end
+  return o
+end
+mk(611, "ff_gold", function(lt, dur, S, t)
+  local u = sm(-0.5, dur + 0.5, lt)
+  S._ffOver = lerpPre(GOLD, SUN, u)
+  local R = mark(S, "raft")
+  local raft, kid = act(S, "HeroRaft"), act(S, "HeroKid")
+  if raft then
+    S._r0 = S._r0 or raft:GetPivot()
+    if kid and not S._kOff then S._kOff = S._r0:ToObjectSpace(kid:GetPivot()) end
+    local cf = CF(S._r0.Position + V3(sin(lt * 0.9) * 3, sin(lt * 2.1) * 0.1, lt * 2.5)) * ANG(0, 0.5 * u, 0) * (S._r0 - S._r0.Position)
+    raft:PivotTo(cf); if kid then kid:PivotTo(cf * S._kOff); M.idle(kid, t, 2); M.over(kid, {rs = {0.2, 0, 1.3}, ls = {0.2, 0, -1.3}, re = {0.3, 0, 0}, le = {0.3, 0, 0}, rh = {0.1, 0, 0.18}, lh = {0.1, 0, -0.18}}) end
+  end
+  -- gulls stream past under the rising camera (time-lapse speed)
+  for i = 1, 5 do
+    local g = act(S, "Gull" .. i)
+    if g then
+      local ph = i * 1.7
+      local dir = V3(cos(ph), 0, sin(ph))
+      local side = V3(-dir.Z, 0, dir.X)
+      local p = R + dir * (-140 + ((lt * 95 + i * 47) % 280)) + side * ((i - 3) * 14) + V3(0, 18 + i * 7, 0)
+      local flap = sin(t * 22 + i) * 0.55
+      local bcf = CFrame.lookAt(p, p + dir)
+      local b = g:FindFirstChild("Body"); if b then b.CFrame = bcf end
+      local wl, wr = g:FindFirstChild("WingL"), g:FindFirstChild("WingR")
+      local tl, tr = g:FindFirstChild("TipL"), g:FindFirstChild("TipR")
+      if wl then wl.CFrame = bcf * CF(-0.3, 0, 0) * ANG(0, 0, flap) * CF(-1.3, 0, 0) end
+      if wr then wr.CFrame = bcf * CF(0.3, 0, 0) * ANG(0, 0, -flap) * CF(1.3, 0, 0) end
+      if tl then tl.CFrame = bcf * CF(-0.3, 0, 0) * ANG(0, 0, flap) * CF(-2.9, 0, 0) * ANG(0, 0, flap * 0.6) end
+      if tr then tr.CFrame = bcf * CF(0.3, 0, 0) * ANG(0, 0, -flap) * CF(2.9, 0, 0) * ANG(0, 0, -flap * 0.6) end
+    end
+  end
+  local h = lerp(34, 420, ein(u))
+  local ang = 0.35 * u
+  local c = (raft and raft:GetPivot().Position) or R
+  return look(c + V3(0, h, 0.01), c, V3(sin(ang), 0, -cos(ang))), 60, 0.001
+end, {need = {"HeroRaft", "HeroKid", "Gull1"}, focus = function(lt, dur) return lerp(34, 420, ein(sm(-0.5, dur + 0.5, lt))) end, focusR = 200, far = 0.05,
+  init = function(S) S._r0 = nil; S._kOff = nil; local kid = act(S, "HeroKid"); prep({kid}); kidFace(S, kid, "overlooked") end})
+
+-- ================= 612  On the third night,  (water level, the moon path, the raft a silhouette) =================
+mk(612, "ff_night", function(lt, dur, S, t)
+  local R, md = mark(S, "raft"), mark(S, "moonDir")
+  local f = V3(md.X, 0, md.Z).Unit
+  local side = V3(-f.Z, 0, f.X)
+  local u = sm(-0.4, dur + 0.4, lt)
+  local kid = act(S, "HeroKid"); idle(kid, t, 1.3, P.sitLook)
+  local raft = act(S, "HeroRaft")
+  if raft then S._r0 = S._r0 or raft:GetPivot(); raft:PivotTo(S._r0 * CF(0, sin(t * 1.6) * 0.06, 0) * ANG(sin(t * 1.3) * 0.02, 0, cos(t * 1.1) * 0.02)) end
+  local pos = R - f * lerp(64, 56, u) + side * 4 + V3(0, 1.5, 0)
+  local el = math.asin(clamp(md.Y, -1, 1))
+  local tgt = R + f * 300 + V3(0, 300 * math.tan(el) * 0.62, 0)
+  return look(pos, tgt), 60, 0.001
+end, {need = {"HeroKid", "HeroRaft"}, focus = 60, focusR = 200, far = 0.05,
+  over = {cloud = {0.12, 0.3, C(80, 100, 150)}, ex = 0.9},
+  init = function(S) S._r0 = nil; local kid = act(S, "HeroKid"); prep({kid}); kidFace(S, kid, "overlooked") end})
+
+-- ================= 613  a shadow bigger than the harbor  (top-down, held still; the shape slides under the lantern speck) =================
+mk(613, "ff_night", function(lt, dur, S, t)
+  local sh = act(S, "Shadow")
+  if sh then
+    S._s0 = S._s0 or sh:GetPivot()
+    local u = sm(-0.5, dur + 0.5, lt)
+    sh:PivotTo(S._s0 + V3(0, 0, 300 * (1 - u)))
+    if S._spk then for i = (math.floor(t * 30) % 3) + 1, #S._spk, 3 do S._spk[i].Transparency = 0.05 + ((i * 7.3 + t * 3.1) % 1) * 0.5 end end
+  end
+  local kid = act(S, "HeroKid"); idle(kid, t, 1.3, P.sitLook)
+  local cf = mark(S, "camCF")
+  return cf, (mark(S, "camV") or 62) * (1 - 0.025 * sm(-0.5, dur + 0.5, lt)), 0.0006
+end, {need = {"Shadow", "HeroKid"}, focus = 1100, focusR = 2000, far = 0,
+  over = {ex = 0.55, sat = -0.1, amb = C(50, 64, 100), out = C(70, 90, 140), cloud = {0, 0.3, C(90, 110, 160)}, water = {C(16, 44, 78), 0.3, 0.55, 0.04, 4}, bloom = 0.7, bthr = 0.9},
+  init = function(S)
+    S._s0 = nil
+    local sh = act(S, "Shadow"); S._spk = {}
+    if sh then for _, d in ipairs(sh:GetChildren()) do if d.Name == "Biolum" then S._spk[#S._spk + 1] = d end end end
+    local kid = act(S, "HeroKid"); prep({kid})
+  end})
+
+-- ================= 616  It was bigger  (close-up from the water's edge: the kid's face lit gold from below) =================
+mk(616, "ff_night", function(lt, dur, S, t)
+  local kid = act(S, "HeroKid")
+  idle(kid, t, 1.3, {waist = {-0.3, 0, 0}, neck = {-0.42, 0, 0}, rs = {1.0, 0, 0.2}, re = {0.35, 0, 0}, ls = {1.0, 0, -0.2}, le = {0.35, 0, 0}, rh = {1.4, 0, 0.12}, lh = {1.4, 0, -0.12}, rk = {-2.3, 0, 0}, lk = {-2.3, 0, 0}})
+  local g = act(S, "GoldUp"); local l = g and g:FindFirstChildOfClass("SpotLight")
+  local up = sm(-0.4, 0.3, lt)
+  if l then l.Brightness = 7 * up * (1 + 0.08 * sin(t * 9)) end
+  local eg = act(S, "EyeGlow"); if eg then eg.Transparency = lerp(0.85, 0.3, up) end
+  local H = mark(S, "kidHead")
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = H + V3(0.9, -2.9, 4.0):Lerp(V3(0.7, -2.6, 3.4), u)
+  return look(pos, H + V3(0, -0.15, 0)), 40, 0.001
+end, {need = {"HeroKid", "GoldUp"}, focus = 4.9, focusR = 1.6, far = 0.55,
+  over = {ex = 0.6},
+  init = function(S) local kid = act(S, "HeroKid"); prep({kid}); kidFace(S, kid, "shocked") end})
+
+-- ================= 621  On the beach were hundreds of kids.  (crane down out of the pink dawn sky to the crowded beach) =================
+mk(621, "ff_dawn", function(lt, dur, S, t)
+  tick(S, S._cr, t)
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = V3(64004, 230, 770):Lerp(V3(64012, 52, 880), u)
+  local tgt = V3(64000, 420, 1500):Lerp(V3(64000, 8, 1275), sm(0.05, 0.95, u))
+  return look(pos, tgt), 66, 0.0015
+end, {focus = 400, focusR = 600, far = 0.04,
+  init = function(S)
+    S._cr = crowd(S, isles(), {{"cheer", 3}, {"wave", 3}, {"idle", 2}}, 26.5, 1.2)
+    local l = {}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
+  end})
+
+-- ================= 622  Every weakest kid this town ever pushed out.  (dolly along a line of grinning faces of every age) =================
+mk(622, "ff_dawn", function(lt, dur, S, t)
+  tick(S, S._cr, t)
+  local Lc = O.lagoon
+  local mid = mark(S, "mid")
+  local u = sm(-0.4, dur + 0.4, lt)
+  local a = rad(lerp(82.5, 91.5, u))
+  local rr = 238.5
+  local pos = V3(Lc.X + cos(a) * rr, mid.Y + 4.4, Lc.Z + sin(a) * rr)
+  local a2 = a + rad(5.5)
+  local tgt = V3(Lc.X + cos(a2) * 247.5, mid.Y + 4.0, Lc.Z + sin(a2) * 247.5)
+  return look(pos, tgt), 48, 0.0015
+end, {focus = 12, focusR = 7, far = 0.35,
+  init = function(S)
+    local l = prefixed(S, "Line")
+    S._cr = crowd(S, l, {{"idle", 3}, {"arms", 2}, {"wave", 2}}, 29.5, 1.0, "smile")
+    prep(l)
+  end})
+
+-- ================= 624  And every raft on that beach  (high along the raft fence) =================
+mk(624, "ff_dawn", function(lt, dur, S, t)
+  tick(S, S._cr, t)
+  local p, q = mark(S, "p"), mark(S, "q")
+  local u = sm(-0.4, dur + 0.4, lt)
+  local dir = V3(q.X - p.X, 0, q.Z - p.Z).Unit
+  local pos = p + V3(0, 13.5 - 2 * u, 0) + dir * (6 * u)
+  return look(pos, q + V3(0, 2.5, 0) + dir * (4 * u)), 54, 0.0015
+end, {focus = 30, focusR = 40, far = 0.2,
+  init = function(S)
+    local l = prefixed(S, "Fence")
+    local more = isles(mark(S, "p"), 40)
+    for _, m in ipairs(more) do l[#l + 1] = m end
+    S._cr = crowd(S, l, {{"point", 3}, {"cheer", 2}, {"idle", 2}, {"wave", 1}}, 34.3, 0.8)
+    prep(l)
+  end})
+
+-- ================= 625  said the same two words.  (macro along the carved rafts, rack focus) =================
+mk(625, "ff_dawn", function(lt, dur, S, t)
+  local Lc = O.lagoon
+  local p = mark(S, "p")
+  local u = sm(-0.4, dur + 0.4, lt)
+  local a = rad(lerp(93.2, 96.4, u))
+  local pos = V3(Lc.X + cos(a) * 261, p.Y + 4.2, Lc.Z + sin(a) * 261)
+  local a2 = a + rad(lerp(1.6, 2.2, u))
+  local tgt = V3(Lc.X + cos(a2) * 270, p.Y + 4.0, Lc.Z + sin(a2) * 270)
+  return look(pos, tgt), 42, 0.001
+end, {focus = function(lt, dur) return lerp(9.5, 13.5, sm(0.2, dur - 0.2, lt)) end, focusR = 1.4, far = 0.8})
+
+-- ================= 632  The captain's son was the captain now, and he was kicking  (mirror of 608) =================
+mk(632, "ff_gold", function(lt, dur, S, t)
+  local cap, kid = act(S, "Captain"), act(S, "LittleKid")
+  local tK = 49.33 - K.LS[32]
+  kickLeg(cap, lt, tK, 0.7, t)
+  if lt < tK - 0.5 then M.over(cap, {rs = {0.25, 0, 0.35}, ls = {0.25, 0, -0.35}, re = {0.3, 0, 0}, le = {0.3, 0, 0}, neck = {0.12, 0.2, 0}}) end
+  kickRaft(S, lt, tK + 0.04)
+  if kid then M.idle(kid, t, 1.3); M.over(kid, P.hug) end
+  tick(S, S._cr, t)
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = V3(63999.6, 5.9, -1850.4):Lerp(V3(63999.2, 5.8, -1851.4), u)
+  return look(pos, V3(63993.0, 8.6, -1866.0)), 60, 0.002 + 0.012 * math.exp(-((lt - tK - 0.02) / 0.08) ^ 2)
+end, {need = {"Captain", "LittleKid", "HeroRaft"}, focus = 8, focusR = 5, far = 0.35,
+  init = function(S)
+    S._r0 = nil; S._kOff = nil; S._splashed = nil
+    S._cr = crowd(S, town(V3(64000, 5, -1900), 120), {{"laugh", 4}, {"point", 2}, {"cheer", 1}}, 47.5, 0.9)
+    local l = {act(S, "Captain"), act(S, "LittleKid")}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
+    pcall(S.face, act(S, "Captain"), "smug"); pcall(S.face, act(S, "LittleKid"), "shock")
+  end})
+
+-- ================= 633  this year's weakest kid out to sea.  (from the water: the raft in front, the laughing town and the king behind) =================
+mk(633, "ff_gold", function(lt, dur, S, t)
+  local raft, kid, king, cap = act(S, "KidRaft"), act(S, "LittleKid"), act(S, "King"), act(S, "Captain")
+  if raft then
+    S._r0 = S._r0 or raft:GetPivot()
+    if kid and not S._kOff then S._kOff = S._r0:ToObjectSpace(kid:GetPivot()) end
+    local d = V3(0.58, 0, 0.81)
+    local cf = CF(S._r0.Position + d * (4.5 * sm(-0.6, dur + 0.6, lt)) + V3(0, sin(t * 2.2) * 0.1, 0)) * ANG(sin(t * 1.7) * 0.04, 0.1 * lt, cos(t * 1.5) * 0.04) * (S._r0 - S._r0.Position)
+    raft:PivotTo(cf); if kid then kid:PivotTo(cf * S._kOff) end
+  end
+  if kid then M.idle(kid, t, 1.3); M.over(kid, {neck = {0.15, -0.6, 0}, rs = {0.9, 0, 0.5}, re = {1.2, 0, 0}, ls = {0.9, 0, -0.5}, le = {1.2, 0, 0}, rh = {1.5, 0, 0.1}, lh = {1.5, 0, -0.1}, rk = {-2.2, 0, 0}, lk = {-2.2, 0, 0}}) end
+  if king then M.gesture(king, t, "laugh", 49.0, {loop = true, seed = 0.2}) end
+  if cap then M.gesture(cap, t, "laugh", 49.4, {loop = true, seed = 0.6}) end
+  tick(S, S._cr, t)
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = V3(64005.5, 1.7, -1831.0):Lerp(V3(64004.5, 1.9, -1832.5), u)
+  return look(pos, V3(63930, 13.5, -1935)), 40, 0.0015
+end, {need = {"KidRaft", "LittleKid", "King", "Captain"}, focus = 26, focusR = 18, far = 0.12,
+  init = function(S)
+    S._r0 = nil; S._kOff = nil
+    S._cr = crowd(S, town(V3(64000, 5, -1950), 260), {{"laugh", 5}, {"point", 3}}, 49.0, 0.8)
+    local l = {act(S, "LittleKid"), act(S, "King"), act(S, "Captain")}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
+    pcall(S.face, act(S, "LittleKid"), "shock"); pcall(S.face, act(S, "King"), "laugh"); pcall(S.face, act(S, "Captain"), "laugh")
+  end})
+
+-- ================= 634  The kid's raft stopped dead.  (medium on the raft; it stops, a ripple ring; the laughter dies) =================
+mk(634, "ff_gold", function(lt, dur, S, t)
+  local raft, kid, cap = act(S, "KidRaft"), act(S, "LittleKid"), act(S, "Captain")
+  local stop = 52.67 - K.LS[34]
+  if raft then
+    S._r0 = S._r0 or raft:GetPivot()
+    if kid and not S._kOff then S._kOff = S._r0:ToObjectSpace(kid:GetPivot()) end
+    local d = V3(-0.58, 0, 0.81)
+    local tt = math.min(lt, stop)
+    local s = (tt - stop) * 2.6
+    local jolt = (lt > stop) and (math.exp(-(lt - stop) * 6) * sin((lt - stop) * 30) * 0.18) or 0
+    local cf = CF(S._r0.Position + d * s + V3(0, sin(t * 2.2) * 0.08 * (lt < stop and 1 or 0.2), 0)) * ANG(jolt, 0, 0) * (S._r0 - S._r0.Position)
+    raft:PivotTo(cf); if kid then kid:PivotTo(cf * S._kOff) end
+  end
+  if kid then
+    M.idle(kid, t, 1.3)
+    local j = (lt > stop) and math.exp(-(lt - stop) * 5) or 0
+    M.over(kid, {waist = {-0.5 * j, 0, 0}, neck = {-0.35 - 0.2 * j, 0.3, 0}, rs = {0.9, 0, 0.5}, re = {1.2, 0, 0}, ls = {0.9, 0, -0.5}, le = {1.2, 0, 0}, rh = {1.5, 0, 0.1}, lh = {1.5, 0, -0.1}, rk = {-2.2, 0, 0}, lk = {-2.2, 0, 0}})
+  end
+  for i = 1, 3 do
+    local r = act(S, i == 1 and "Ripple" or ("Ripple" .. i))
+    if r then
+      local x = clamp((lt - stop - (i - 1) * 0.22) / 1.3, 0, 1)
+      local R = 4 + 34 * eout(x)
+      local p = raft and raft:GetPivot().Position or mark(S, "raft")
+      r.Size = V3(0.12, R, R); r.CFrame = CF(p.X, 0.55, p.Z) * ANG(0, 0, rad(90))
+      r.Transparency = (x <= 0 or x >= 1) and 1 or lerp(0.35, 1, x)
+    end
+  end
+  local stopT = K.LS[34] + stop
+  if cap then M.gesture(cap, t, "laugh", 51.2, {loop = true, seed = 0.6, holdAt = (t > stopT + 0.1) and (stopT + 0.1 - 51.2) or nil}) end
+  if cap and t > stopT + 0.1 and not S._cf then S._cf = true; pcall(S.face, cap, "shock") end
+  tick(S, S._cr, t, {freeze = stopT + 0.15, look = mark(S, "raft")})
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = V3(63958, 2.4, -1821):Lerp(V3(63960, 2.3, -1824), u)
+  return look(pos, V3(63982, 4.2, -1852)), 46, 0.0015
+end, {need = {"KidRaft", "LittleKid", "Captain"}, focus = 22, focusR = 10, far = 0.25,
+  init = function(S)
+    S._r0 = nil; S._kOff = nil; S._cf = nil
+    S._cr = crowd(S, town(V3(64000, 5, -1900), 120), {{"laugh", 5}, {"point", 3}}, 51.0, 0.6)
+    local l = {act(S, "LittleKid"), act(S, "Captain")}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
+    pcall(S.face, act(S, "LittleKid"), "shock"); pcall(S.face, act(S, "Captain"), "laugh")
+  end})
+
+-- ================= 638  "You were the weakest!"  (tight, slightly low: the pale captain points up at the hero, mouth moving) =================
+mk(638, "ff_gold", function(lt, dur, S, t)
+  local cap = act(S, "Captain")
+  if cap then
+    M.idle(cap, t, 0.7)
+    local jit = sin(t * 23) * 0.04
+    M.over(cap, {rs = {2.25 + jit, 0, 0.08}, re = {0.04, 0, 0}, ls = {-0.35, 0, -1.05}, le = {0.15, 0, 0}, waist = {0.16, 0, 0}, neck = {0.32, 0.12, 0}})
+    pcall(S.face, cap, "shock")
+    M.talk(cap, t, "Captain", 1.2)
+  end
+  local H = mark(S, "capHead")
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = H + V3(4.3, -1.8, 7.2):Lerp(V3(3.8, -1.6, 6.1), u)
+  return look(pos, H + V3(0.6, 0.6, 0)), 42, 0.002
+end, {need = {"Captain"}, focus = function(lt, dur) return 8.4 - 1.2 * sm(-0.4, dur + 0.4, lt) end, focusR = 2.6, far = 0.5,
+  init = function(S) prep({act(S, "Captain")}) end})
+
+-- ================= 639 / 640  the grown hero, calm, on his serpent's head =================
+local function heroInit(S) local h = act(S, "HeroOld"); prep({h}); pcall(HF.prepareHead, h); pcall(HF.set, h, "grin0") end
+mk(639, "ff_gold", function(lt, dur, S, t)
+  local h = act(S, "HeroOld")
+  if h then idle(h, t, 0.9, {neck = {-0.12, 0.05, 0}, rs = {0.08, 0, 0.12}, ls = {0.08, 0, -0.12}}); heroTalk(h, t, "grin0") end
+  local H, lk = mark(S, "heroHead"), mark(S, "look")
+  local f = V3(lk.X - H.X, 0, lk.Z - H.Z).Unit; local side = V3(-f.Z, 0, f.X)
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = H + f * lerp(7.4, 6.6, u) + side * 1.6 + V3(0, -3.5, 0)
+  return look(pos, H + V3(0, -0.25, 0)), 42, 0.0015
+end, {need = {"HeroOld"}, focus = 7.8, focusR = 2.5, far = 0.3, init = heroInit})
+mk(640, "ff_gold", function(lt, dur, S, t)
+  local h = act(S, "HeroOld")
+  if h then idle(h, t, 0.9, {neck = {0.02, 0.1, 0}, rs = {0.08, 0, 0.12}, ls = {0.08, 0, -0.12}}); heroTalk(h, t, (t > 63.0) and "winning" or "grin0") end
+  local H, lk = mark(S, "heroHead"), mark(S, "look")
+  local f = V3(lk.X - H.X, 0, lk.Z - H.Z).Unit; local side = V3(-f.Z, 0, f.X)
+  local u = sm(-0.4, dur - 0.6, lt)
+  local pos = H + f * lerp(9.6, 7.6, u) + side * 1.4 + V3(0, 0.2, 0)
+  return look(pos, H + V3(0, -0.9, 0)), 40, 0.001
+end, {need = {"HeroOld"}, focus = function(lt, dur) return lerp(9.7, 7.7, sm(-0.4, dur - 0.6, lt)) end, focusR = 2.5, far = 0.35, init = heroInit})
+
+return L

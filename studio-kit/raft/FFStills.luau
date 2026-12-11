@@ -540,6 +540,8 @@ local function extraBunting(A)
   for z = qz + 25, O.pierEnd.Z - 20, 14 do W.bunting(A, V3(63993.8, 19, z), V3(64006.2, 19, z + 14), {seed = z + 7, sag = 2, fh = 2.2}) end
 end
 
+ST.quayCrowd = quayCrowd
+ST.extraBunting = extraBunting
 ST.S.harbor2 = function(A)
   local qz = O.quay.Z
   pierCrowd(A, 130, {"laugh", "point", "laugh2", "cheer"}, nil, 5)

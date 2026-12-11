@@ -42,6 +42,13 @@ local function weld(m, limbName, p, off)
   return p
 end
 CA.weld = weld
+-- ellipsoid (non-uniform sphere): a block with a Sphere SpecialMesh that fills the part
+local function ell(par, name, size, col, mat)
+  local p = part(par, name, size, CF(), col, mat)
+  local sm = Instance.new("SpecialMesh"); sm.MeshType = Enum.MeshType.Sphere; sm.Parent = p
+  return p
+end
+CA.ell = ell
 local function sz(m, n) local p = m:FindFirstChild(n); return p and p.Size or V3(2, 2, 1) end
 
 -- ===== poses (Motor6D.Transform) =====
@@ -280,17 +287,168 @@ function CA.heroOld(par, pos, face)
   return m
 end
 function CA.captainSon(par, pos, face) local m = CA.cast("TownKidPip", "CaptainSon", pos, face, par); CA.tabard(m, C(34, 70, 160), C(236, 196, 80)); CA.nail(m); return m end
+-- the grown captain's tailored long coat (lapels, collar, double row of gold buttons, belt with buckle, gold epaulettes, long skirts, cuffs)
+function CA.coat2(m)
+  local navy, navy2, gold, white, leather = C(26, 40, 92), C(40, 58, 124), C(232, 188, 72), C(240, 236, 226), C(70, 44, 26)
+  local u = sz(m, "UpperTorso"); local l = sz(m, "LowerTorso")
+  -- body of the coat: a shell slightly bigger than the torso
+  local sh = part(m, "CoatBody", V3(u.X + 0.16, u.Y + 0.06, u.Z + 0.16), CF(), navy, M.Fabric)
+  weld(m, "UpperTorso", sh, CF(0, 0.02, 0))
+  local wa = part(m, "CoatWaist", V3(l.X + 0.18, l.Y + 0.04, l.Z + 0.18), CF(), navy, M.Fabric)
+  weld(m, "LowerTorso", wa, CF())
+  -- white waistcoat showing in the V between the lapels
+  local wc = part(m, "Waistcoat", V3(u.X * 0.34, u.Y * 0.62, 0.06), CF(), white, M.Fabric)
+  weld(m, "UpperTorso", wc, CF(0, u.Y * 0.18, -(u.Z / 2 + 0.1)))
+  for _, sx in ipairs({-1, 1}) do
+    -- lapel: a turned-back wedge from the shoulder down to the chest, lighter blue, gold piping
+    local lp = part(m, "Lapel", V3(u.X * 0.2, u.Y * 0.66, 0.08), CF(), navy2, M.Fabric)
+    weld(m, "UpperTorso", lp, CF(sx * u.X * 0.2, u.Y * 0.16, -(u.Z / 2 + 0.13)) * ANG(0, 0, rad(sx * 16)))
+    local pip = part(m, "LapelPiping", V3(0.06, u.Y * 0.66, 0.09), CF(), gold, M.Fabric)
+    weld(m, "UpperTorso", pip, CF(sx * u.X * 0.3, u.Y * 0.16, -(u.Z / 2 + 0.14)) * ANG(0, 0, rad(sx * 16)))
+    -- standing collar
+    local col = part(m, "Collar", V3(u.X * 0.32, 0.34, u.Z * 0.5), CF(), navy2, M.Fabric)
+    weld(m, "UpperTorso", col, CF(sx * u.X * 0.22, u.Y * 0.56, 0.05) * ANG(0, 0, rad(-sx * 12)))
+    -- double row of gold buttons
+    for i = 0, 3 do local b = ball(m, "Button", 0.24, V3(), gold, M.Metal); weld(m, "UpperTorso", b, CF(sx * u.X * 0.2, u.Y * 0.08 - i * u.Y * 0.17, -(u.Z / 2 + 0.17))) end
+    -- epaulette: a gold pad with a fringe hanging off the shoulder
+    local ep = part(m, "Epaulette", V3(u.X * 0.34, 0.22, u.Z * 0.95), CF(), gold, M.Metal)
+    weld(m, "UpperTorso", ep, CF(sx * u.X * 0.46, u.Y * 0.53, 0))
+    local epb = ell(m, "EpauletteBoss", V3(0.5, 0.26, 0.5), gold, M.Metal)
+    weld(m, "UpperTorso", epb, CF(sx * u.X * 0.5, u.Y * 0.6, 0))
+    for i = 0, 7 do local f = part(m, "Fringe", V3(0.07, 0.55, 0.07), CF(), gold, M.Fabric); weld(m, "UpperTorso", f, CF(sx * (u.X * 0.64), u.Y * 0.34, -u.Z * 0.42 + i * u.Z * 0.12)) end
+    -- long skirts: front panel split, back panel, down to the knee
+    local sk = part(m, "CoatSkirt", V3(l.X * 0.5, l.Y * 3.4, 0.12), CF(), navy, M.Fabric)
+    weld(m, "LowerTorso", sk, CF(sx * l.X * 0.27, -l.Y * 1.45, -(l.Z / 2 + 0.1)) * ANG(rad(4), 0, rad(sx * 3)))
+    local skb = part(m, "CoatSkirtBack", V3(l.X * 0.52, l.Y * 3.6, 0.12), CF(), navy, M.Fabric)
+    weld(m, "LowerTorso", skb, CF(sx * l.X * 0.27, -l.Y * 1.5, l.Z / 2 + 0.1) * ANG(rad(-6), 0, rad(sx * 3)))
+    local sks = part(m, "CoatSkirtSide", V3(0.12, l.Y * 3.4, l.Z + 0.2), CF(), navy, M.Fabric)
+    weld(m, "LowerTorso", sks, CF(sx * (l.X / 2 + 0.12), -l.Y * 1.45, 0) * ANG(0, 0, rad(sx * 4)))
+    local hem = part(m, "SkirtHem", V3(l.X * 0.5, 0.12, 0.14), CF(), gold, M.Fabric)
+    weld(m, "LowerTorso", hem, CF(sx * l.X * 0.27, -l.Y * 3.1, -(l.Z / 2 + 0.17)) * ANG(rad(4), 0, rad(sx * 3)))
+  end
+  -- belt with a gold buckle over the coat
+  local belt = part(m, "Belt", V3(l.X + 0.3, 0.32, l.Z + 0.3), CF(), leather, M.Leather)
+  weld(m, "LowerTorso", belt, CF(0, l.Y * 0.36, 0))
+  local bk = part(m, "Buckle", V3(0.5, 0.42, 0.08), CF(), gold, M.Metal)
+  weld(m, "LowerTorso", bk, CF(0, l.Y * 0.36, -(l.Z / 2 + 0.2)))
+  local bki = part(m, "BuckleIn", V3(0.3, 0.24, 0.09), CF(), leather, M.Leather)
+  weld(m, "LowerTorso", bki, CF(0, l.Y * 0.36, -(l.Z / 2 + 0.21)))
+  -- sleeves with big gold cuffs
+  for _, arm in ipairs({"LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm"}) do
+    local a = sz(m, arm)
+    local sl = part(m, "Sleeve", a + V3(0.14, 0.02, 0.14), CF(), navy, M.Fabric)
+    weld(m, arm, sl, CF())
+    if arm:find("Lower") then
+      local c = part(m, "Cuff", V3(a.X + 0.26, 0.42, a.Z + 0.26), CF(), navy2, M.Fabric); weld(m, arm, c, CF(0, -a.Y * 0.32, 0))
+      local ct = part(m, "CuffTrim", V3(a.X + 0.28, 0.08, a.Z + 0.28), CF(), gold, M.Fabric); weld(m, arm, ct, CF(0, -a.Y * 0.15, 0))
+    end
+  end
+end
+-- a real tricorn: low round crown, three brims turned UP, a point at the front, gold edging and a cockade
+function CA.tricorn2(m)
+  local h = m:FindFirstChild("Head"); if not h then return end
+  local s = h.Size
+  local navy, gold = C(20, 26, 58), C(232, 188, 72)
+  local crown = part(m, "HatCrown", V3(s.Y * 0.42, s.X * 0.98, s.Z * 0.98), CF(), navy, M.Fabric, Enum.PartType.Cylinder)
+  weld(m, "Head", crown, CF(0, s.Y * 0.6, 0.02) * ANG(0, 0, rad(90)))
+  local top = ell(m, "HatTop", V3(s.X * 0.98, s.Y * 0.32, s.Z * 0.98), navy, M.Fabric)
+  weld(m, "Head", top, CF(0, s.Y * 0.8, 0.02))
+  -- triangle corners (top view): front point, back-left, back-right; each brim is a side of the triangle, turned up
+  local R = s.X * 0.95
+  local P = {V3(0, 0, -R * 1.12), V3(-R * 0.98, 0, R * 0.62), V3(R * 0.98, 0, R * 0.62)}
+  for i = 1, 3 do
+    local a, b = P[i], P[i % 3 + 1]
+    local mid = (a + b) / 2; local len = (b - a).Magnitude
+    local out = V3(mid.X, 0, mid.Z).Unit
+    local cfb = CFrame.lookAt(V3(0, s.Y * 0.5, 0) + mid, V3(0, s.Y * 0.5, 0) + mid + (b - a)) -- Z along the side
+    local br = part(m, "HatBrim", V3(0.16, s.Y * 0.62, len + 0.3), CF(), navy, M.Fabric)
+    -- tilt up: rotate about the side axis so the brim leans outward ~25 deg from vertical
+    local sideCF = cfb * ANG(0, 0, 0)
+    local lean = (sideCF.RightVector:Dot(out) > 0) and rad(25) or rad(-25)
+    weld(m, "Head", br, sideCF * ANG(0, 0, -lean) * CF(0, s.Y * 0.22, 0))
+    local tr = part(m, "HatEdge", V3(0.2, 0.1, len + 0.34), CF(), gold, M.Metal)
+    weld(m, "Head", tr, sideCF * ANG(0, 0, -lean) * CF(0, s.Y * 0.53, 0))
+  end
+  -- cockade on the left front brim
+  local ck = part(m, "Cockade", V3(0.1, 0.5, 0.5), CF(), C(240, 240, 240), M.Fabric, Enum.PartType.Cylinder)
+  weld(m, "Head", ck, CF(-R * 0.5, s.Y * 0.95, -R * 0.35) * ANG(0, rad(-30), 0))
+  local ckc = part(m, "CockadeC", V3(0.12, 0.24, 0.24), CF(), gold, M.Metal, Enum.PartType.Cylinder)
+  weld(m, "Head", ckc, CF(-R * 0.5, s.Y * 0.95, -R * 0.37) * ANG(0, rad(-30), 0))
+end
+-- sideburns in the hair colour (same black as the boy's hair)
+function CA.sideburns(m, col)
+  local h = m:FindFirstChild("Head"); if not h then return end
+  local s = h.Size
+  for _, sx in ipairs({-1, 1}) do
+    local sb = part(m, "Sideburn", V3(0.12, s.Y * 0.36, s.Z * 0.2), CF(), col or C(28, 22, 20), M.Fabric)
+    weld(m, "Head", sb, CF(sx * (s.X / 2 + 0.02), s.Y * 0.0, -s.Z * 0.12))
+  end
+end
+-- an index finger sticking out of the right hand (the house hands are open mittens)
+function CA.finger(m, side)
+  local hand = m:FindFirstChild((side or "Right") .. "Hand"); if not hand then return end
+  local hs = hand.Size
+  local skin = hand.Color
+  local f = part(m, "IndexFinger", V3(hs.X * 0.28, hs.Y * 0.75, hs.Z * 0.3), CF(), skin, M.SmoothPlastic)
+  weld(m, (side or "Right") .. "Hand", f, CF(0, -hs.Y * 0.75, -hs.Z * 0.12))
+end
 function CA.captain(par, pos, face)
   local m = CA.cast("TownKidPip", "Captain", pos, face, par, {scale = 1.22})
-  -- grown up: the boyhood green cap gives way to the tricorn
-  for _, c in ipairs(m:GetChildren()) do if c:IsA("Accessory") and c.AccessoryType == Enum.AccessoryType.Hat then c:Destroy() end end
-  CA.coat(m); CA.tricorn(m); return m
+  -- grown up: the boyhood green cap gives way to the tricorn; the pouch goes under the coat
+  for _, c in ipairs(m:GetChildren()) do if c:IsA("Accessory") then local ok, t = pcall(function() return c.AccessoryType end); if ok and (t == Enum.AccessoryType.Hat or t == Enum.AccessoryType.Waist) then c:Destroy() end end end
+  CA.coat2(m); CA.tricorn2(m); CA.sideburns(m); CA.finger(m, "Right")
+  return m
 end
 function CA.king(par, pos, face) return CA.cast("King", "King", pos, face, par) end
 function CA.oldRider(par, pos, face) local m = CA.cast("OldSage", "FirstExile", pos, face, par); CA.beard(m); CA.ropeBelt(m); return m end
 
 -- crowd: n people around points pts (list of {pos, face}) with pose names and faces
-CA.TOWN = {"Farmer", "Grandma", "Bard", "Baker", "Blacksmith", "Merchant", "TownKidFinn", "TownKidNell", "TownKidBea", "OldSage", "Herald", "Mira", "Prince", "Princess", "Queen", "Brick", "Wizard", "FriendlyWitch", "GuardEast", "GuardWest", "Bandit", "KnightSilver", "KnightAzure"}
+-- townsfolk, fishermen and kids only (no wizards, witches, knights, guards or royals in the harbor crowd)
+CA.TOWN = {"Farmer", "Grandma", "Bard", "Baker", "Blacksmith", "Merchant", "TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Brick", "CaptainMax", "Farmer", "Merchant", "TownKidFinn", "TownKidBea"}
+local KNIT = {C(176, 40, 44), C(32, 52, 96), C(214, 160, 40), C(60, 110, 70), C(120, 70, 50), C(200, 200, 196)}
+-- fisherman dressing: knit watch cap, yellow sou'wester or a neckerchief (only on heads without a hat)
+function CA.fisher(m, rng)
+  local h = m:FindFirstChild("Head"); if not h then return end
+  local hasHat = false
+  for _, c in ipairs(m:GetChildren()) do if c:IsA("Accessory") then local ok, t = pcall(function() return c.AccessoryType end); if ok and t == Enum.AccessoryType.Hat then hasHat = true end end end
+  local s = h.Size
+  local r = rng:NextNumber()
+  if not hasHat and r < 0.45 then
+    local col = KNIT[rng:NextInteger(1, #KNIT)]
+    local cap = ell(m, "KnitCap", V3(s.X * 1.08, s.Y * 0.62, s.Z * 1.08), col, M.Fabric)
+    weld(m, "Head", cap, CF(0, s.Y * 0.36, 0.02))
+    local cuff = part(m, "KnitCuff", V3(0.3, s.X * 1.1, s.Z * 1.1), CF(), col:Lerp(C(0, 0, 0), 0.15), M.Fabric, Enum.PartType.Cylinder)
+    weld(m, "Head", cuff, CF(0, s.Y * 0.24, 0.02) * ANG(0, 0, rad(90)))
+  elseif not hasHat and r < 0.6 then
+    local y = C(236, 196, 40)
+    local cr = part(m, "SouWester", V3(s.Y * 0.5, s.X * 1.05, s.Z * 1.05), CF(), y, M.SmoothPlastic, Enum.PartType.Cylinder)
+    weld(m, "Head", cr, CF(0, s.Y * 0.42, 0) * ANG(0, 0, rad(90)))
+    local br = part(m, "SouBrim", V3(0.12, s.X * 1.75, s.Z * 1.9), CF(), y, M.SmoothPlastic, Enum.PartType.Cylinder)
+    weld(m, "Head", br, CF(0, s.Y * 0.22, 0.12) * ANG(rad(-8), 0, rad(90)))
+  end
+  if rng:NextNumber() < 0.35 then
+    local u = sz(m, "UpperTorso")
+    local nk = part(m, "Neckerchief", V3(u.X * 0.7, 0.3, u.Z * 1.08), CF(), KNIT[rng:NextInteger(1, #KNIT)], M.Fabric)
+    weld(m, "UpperTorso", nk, CF(0, u.Y * 0.45, 0))
+  end
+end
+-- unposed townsfolk (for Play: Motion animates them). spots = {{pos, face}} ; returns the list
+function CA.townsfolk(par, spots, o)
+  o = o or {}
+  local rng = Random.new(o.seed or 11)
+  local out = {}
+  for i, sp in ipairs(spots) do
+    local nm = (o.names or CA.TOWN)[rng:NextInteger(1, #(o.names or CA.TOWN))]
+    local ok, m = pcall(CA.cast, nm, (o.prefix or "Town") .. i, sp[1], sp[2], par, {scale = sp[3] or 1})
+    if ok and m then
+      if o.fisher ~= false then CA.fisher(m, rng) end
+      m:SetAttribute("Seed", rng:NextNumber(0, 10)); m:SetAttribute("Base", sp[1])
+      out[#out + 1] = m
+    end
+    if i % 10 == 0 then task.wait() end
+  end
+  return out
+end
 function CA.crowd(par, spots, o)
   o = o or {}
   local rng = Random.new(o.seed or 11)
