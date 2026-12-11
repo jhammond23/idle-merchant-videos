@@ -345,4 +345,18 @@ function ST.run(name)
   return name .. " ok " .. (r.info or "")
 end
 function ST.aim() local r = _G.FFLAST; if r then K.light(r.light, r.over); K.setCam(r.cam, r.V) end; return "aim" end
+-- hold the FF camera + light for a few seconds (another user of this Studio moves the camera between calls)
+function ST.hold(sec)
+  local r = _G.FFLAST; if not r then return "nothing" end
+  if _G.FFHOLD then _G.FFHOLD:Disconnect() end
+  local t0 = os.clock()
+  K.light(r.light, r.over); K.setCam(r.cam, r.V)
+  _G.FFHOLD = game:GetService("RunService").Heartbeat:Connect(function()
+    if os.clock() - t0 > (sec or 4) then _G.FFHOLD:Disconnect(); _G.FFHOLD = nil; return end
+    local L = game:GetService("Lighting")
+    if math.abs(L.ClockTime - (K.PRE[r.light].clock)) > 0.01 then K.light(r.light, r.over) end
+    K.setCam(r.cam, r.V)
+  end)
+  return "hold"
+end
 return ST
