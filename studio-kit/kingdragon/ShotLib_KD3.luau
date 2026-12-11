@@ -51,9 +51,10 @@ mk(403, LT, function(lt, dur, S)
   X.h.castle:seek(1.35 + math.max(lt, 0))
   if h then place(h, KID, KID + V3(0, 0, -20), hy(h)); M.idle(h, lt); K.face(h, "deadpan") end
   local a = sm(0.9, 1.7, lt)
-  local pos = R(lerp(4.4, 6.5, a), lerp(4.6, 7.5, a), lerp(-53, -46, a))
-  local tgt = R(lerp(3.6, 11, a), lerp(4.8, 8.6, a), lerp(-44, -31, a))
-  return K.cam(pos, tgt), lerp(34, 30, a), 0.002
+  local gp, gcf = E.LeftGaze.WorldPosition, E.LeftGaze.WorldCFrame
+  local pos = R(4.4, 4.6, -53):Lerp(gp + gcf.LookVector * 10 + gcf.RightVector * 1.2, a)
+  local tgt = R(3.6, 4.8, -44):Lerp(gp, a)
+  return K.cam(pos, tgt), lerp(34, 24, a), 0.002
 end, {init = cutInit(), far = 0.5, focus = 9, focusR = 3})
 
 -- ===== 405  a bucket of fish and a dragon that sneezes fire (low angle up at the nostrils, snap zoom) =====
@@ -121,7 +122,8 @@ mk(410, LT, function(lt, dur, S)
   X.cues(E, {{-0.5, function(E) E:eyeOpen() end}, {0.7, function(E) E:lookAt(R(8, 60, -20)) end}}, lt, 0.9)
   X.h.castle:seek(1.35 + math.max(lt, 0))
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(R(9 - 0.6 * u, 9.2, -36 + 1.2 * u), R(13, 9.1 + 0.6 * u, -30)), 20 - 3 * u, 0.0015
+  local gp, gcf = E.LeftGaze.WorldPosition, E.LeftGaze.WorldCFrame
+  return K.cam(gp + gcf.LookVector * (8 - 2 * u) + gcf.RightVector * 0.8, gp), 20 - 3 * u, 0.0015
 end, {init = cutInit(), far = 0.1, focus = 7, focusR = 2.5})
 
 -- ===== 411  In three years, it never said a single word. (wide two-shot from the floor; the kid chats, the dragon blinks) =====
