@@ -288,7 +288,7 @@ ST.S.island = function(A)
   local spots = {}
   local rng = Random.new(8)
   for i = 1, 150 do
-    local a = rad(rng:NextNumber(48, 132)); local rr = rng:NextNumber(228, 272)
+    local a = rad(rng:NextNumber(48, 132)); local rr = rng:NextNumber(222, 256)
     local x, z = L.X + cos(a) * rr, L.Z + sin(a) * rr
     local g = W.ground(x, z)
     if g.Y > 0.5 then spots[#spots + 1] = {g, V3(L.X, g.Y, L.Z - 200), (i % 5 == 0) and rng:NextNumber(1.15, 1.3) or rng:NextNumber(0.72, 1.05)} end
@@ -330,17 +330,15 @@ end
 -- 624 the raft fence
 ST.S.fence = function(A)
   local L = O.lagoon
-  local a = rad(70)
-  local p = V3(L.X + cos(a) * 300, 0, L.Z + sin(a) * 300)
-  local g = W.ground(p.X, p.Z)
-  local b = rad(100)
-  local q = V3(L.X + cos(b) * 318, 0, L.Z + sin(b) * 318)
-  local kids = {}
   local rng = Random.new(3)
-  for i = 1, 6 do local aa = rad(75 + i * 4); local x, z = L.X + cos(aa) * 300, L.Z + sin(aa) * 300; kids[#kids + 1] = {W.ground(x, z), V3(L.X, 0, L.Z), rng:NextNumber(0.8, 1.1)} end
+  local kids = {}
+  for i = 1, 7 do local aa = rad(84 + i * 3.2); local x, z = L.X + cos(aa) * 258, L.Z + sin(aa) * 258; kids[#kids + 1] = {W.ground(x, z), V3(L.X, 0, L.Z), rng:NextNumber(0.75, 1.1)} end
   CA.islanders(A, kids, {seed = 9, poses = {"point", "arms", "hero"}})
-  local cam = CFrame.lookAt(g + V3(0, 7, 0), W.ground(q.X, q.Z) + V3(0, 5, 0))
-  return {light = "ff_dawn", cam = cam, V = 52}
+  local a0, a1 = rad(80), rad(112)
+  local p = W.ground(L.X + cos(a0) * 252, L.Z + sin(a0) * 252)
+  local q = W.ground(L.X + cos(a1) * 268, L.Z + sin(a1) * 268)
+  local cam = CFrame.lookAt(p + V3(0, 6.5, 0), q + V3(0, 3.5, 0))
+  return {light = "ff_dawn", cam = cam, V = 58}
 end
 
 -- 631 fog return: rear rider shot, the harbor appears

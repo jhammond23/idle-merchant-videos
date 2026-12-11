@@ -566,19 +566,19 @@ function W.islandSet()
   local V = K.folder("Village", I)
   for i = 0, 13 do
     local a = rad(52 + i * 5.8 + rng:NextNumber(-1, 1))
-    local rr = 282 + rng:NextNumber(-8, 8)
+    local rr = 304 + rng:NextNumber(-6, 6)
     local x, z = L.X + math.cos(a) * rr, L.Z + math.sin(a) * rr
     local g = ground(x, z)
     if g.Y > 1 then W.hut(V, g, math.deg(math.atan2(L.X - x, L.Z - z)) + 180, rng:NextNumber(1.1, 1.4), i) end
   end
   -- the raft fence along the top of the south beach (an arc)
   local pts = {}
-  for a = 36, 144, 6 do local ang = rad(a); pts[#pts + 1] = V3(L.X + math.cos(ang) * 318, 0, L.Z + math.sin(ang) * 318) end
+  for a = 34, 146, 5 do local ang = rad(a); pts[#pts + 1] = V3(L.X + math.cos(ang) * 270, 0, L.Z + math.sin(ang) * 270) end
   W.raftFence(I, pts)
   -- canoes, campfire, drying nets on the sand
   for i = 1, 8 do
     local a = rad(40 + i * 13)
-    local x, z = L.X + math.cos(a) * 252, L.Z + math.sin(a) * 252
+    local x, z = L.X + math.cos(a) * 238, L.Z + math.sin(a) * 238
     local g = ground(x, z)
     W.canoe(I, CF(g + V3(0, 0.8, 0)) * ANG(0, a, 0), ({C(150, 100, 60), C(60, 120, 150), C(170, 70, 50)})[(i % 3) + 1])
   end
