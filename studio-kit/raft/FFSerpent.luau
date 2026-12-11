@@ -95,7 +95,7 @@ function SP.paint(par, m, from, o)
   for _, dy in ipairs(o.stripes == false and {} or {0.62, -0.62}) do
     local s = K.part(par, "PaintSwipe", V3((o.w or 10) * 0.9, (o.h or 4) * 0.12, 0.05), cf * CF(0, dy * (o.h or 4), 0) * ANG(0, 0, rad(dy > 0 and -3 or 4)), C(255, 255, 255), M.SmoothPlastic)
     s.Transparency = 1; s.CastShadow = false
-    s.CFrame = s.CFrame + nf * 0.05
+    s.CFrame = s.CFrame + nf * 1.4
     local g2 = Instance.new("SurfaceGui"); g2.Face = Enum.NormalId.Back; g2.LightInfluence = 0.7; g2.Brightness = 1.2
     local fr = Instance.new("Frame"); fr.Size = UDim2.fromScale(1, 1); fr.BackgroundColor3 = o.col2 or C(240, 70, 60); fr.BorderSizePixel = 0; fr.Parent = g2
     local cr = Instance.new("UICorner"); cr.CornerRadius = UDim.new(0.5, 0); cr.Parent = fr
