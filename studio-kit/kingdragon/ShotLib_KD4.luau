@@ -331,6 +331,10 @@ mk(432, LT, function(lt, dur, S)
   local mid = p:Lerp(mz, 0.45)
   -- face to face: in front of the lowered head along its gaze, just behind the kid, who is small in the foreground
   local fd = (mz - p); fd = fd.Magnitude > 0.1 and fd.Unit or cf.LookVector
+  if not workspace:GetAttribute("K432M") then
+    -- head lies lowered beside the kid; profile from the jaw side: nostril, eye, open mouth
+    return K.cam(V3(47994, 8, -131) + V3(0, 0.6 * u, -1.5 * u), V3(47983, 9.5, -111)), lerp(42, 38, u), 0.002
+  end
   do
     local m2 = workspace:GetAttribute("K432M") or "0"
     local t2 = string.split(m2, ",")
