@@ -310,19 +310,21 @@ end
 ST.S.lagoon = function(A)
   local L = O.lagoon
   local rng = Random.new(12)
-  local cam0 = V3(L.X + 30, 9, L.Z - 236)
+  local cam0 = V3(L.X + 20, 26, L.Z - 250)
   local n = 0
-  for i = 1, 42 do
-    local x, z = L.X + rng:NextNumber(-230, 230), L.Z + rng:NextNumber(-150, 220)
-    local d = (V3(x, 0, z) - cam0).Magnitude
-    if d > 55 then
-      local yaw = math.deg(math.atan2(-(cam0.X - x), -(cam0.Z - z))) + rng:NextNumber(-30, 30)
-      serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(x, 0, z), yaw, rng:NextNumber(30, 46), {rider = true, rate = 30, pose = (i % 3 == 0) and "cheer" or "hero"})
+  for row = 0, 5 do
+    local z = L.Z - 175 + row * 62
+    local cnt = 4 + row
+    for k = 1, cnt do
+      local x = L.X + (k - (cnt + 1) / 2) * (300 / cnt) + rng:NextNumber(-14, 14)
+      local zz = z + rng:NextNumber(-14, 14)
+      local yaw = math.deg(math.atan2(-(cam0.X - x), -(cam0.Z - zz))) + rng:NextNumber(-35, 35)
+      serp(A, SP.ARMY[rng:NextInteger(1, #SP.ARMY)], V3(x, 0, zz), yaw, rng:NextNumber(34, 50), {rider = true, rate = 40, pose = (n % 3 == 0) and "cheer" or "hero"})
       n = n + 1
     end
   end
-  local cam = CFrame.lookAt(cam0, V3(L.X, 26, L.Z + 40))
-  return {light = "ff_dawn", cam = cam, V = 64, info = "serpents " .. n}
+  local cam = CFrame.lookAt(cam0, V3(L.X, 6, L.Z + 60))
+  return {light = "ff_dawn", cam = cam, V = 70, info = "serpents " .. n}
 end
 
 -- 624 the raft fence
