@@ -552,23 +552,18 @@ ST.S.harbor2 = function(A)
 end
 
 ST.S.king2 = function(A)
-  local p = V3(63800, 36, -2090.2)
-  local camPos = V3(63799, 9.5, -2063)
-  local king = CA.king(A, p, V3(camPos.X, 36, camPos.Z)); CA.pose(king, CA.POSES.kinglean); CA.face(king, "laugh")
-  local h = CA.cast("Herald", "Herald", p + V3(7, 0, -1), V3(camPos.X, 36, camPos.Z), A); CA.pose(h, CA.POSES.laugh); CA.face(h, "laugh")
-  local q = CA.cast("Queen", "Queen", p + V3(-6.5, 0, -1), V3(camPos.X, 36, camPos.Z), A); CA.pose(q, CA.POSES.laugh2); CA.face(q, "laugh")
-  -- the laughing crowd below (around the camera, arms up, out of focus) and further along the street
+  local p = V3(63800, 36, -2091.5)
+  local camPos = p + V3(3.5, 13, 16.5)
+  local king = CA.king(A, p, V3(camPos.X, 36, camPos.Z)); CA.pose(king, CA.POSES.kinglaugh); CA.face(king, "laugh")
+  local h = CA.cast("Herald", "Herald", p + V3(7, 0, -2), V3(63990, 36, -1900), A); CA.pose(h, CA.POSES.point); CA.face(h, "laugh")
+  local q = CA.cast("Queen", "Queen", p + V3(-6.5, 0, -2), V3(63990, 36, -1900), A); CA.pose(q, CA.POSES.laugh2); CA.face(q, "laugh")
   local rng = Random.new(4)
   local spots = {}
-  for i = 1, 14 do
-    local a = rad(i * 25.7 + rng:NextNumber(-8, 8)); local d = rng:NextNumber(3.2, 7)
-    spots[#spots + 1] = {V3(camPos.X + math.cos(a) * d, 6, camPos.Z + math.sin(a) * d * 0.7 - 2), V3(63800, 40, -2093)}
-  end
-  for i = 1, 26 do spots[#spots + 1] = {V3(63799 + rng:NextNumber(-14, 14), 6, -2078 + rng:NextNumber(-2, 10)), V3(63800, 40, -2093)} end
-  CA.crowd(A, spots, {poses = {"point", "cheer", "laugh2", "point"}, seed = 3})
-  local tgt = p + V3(0, 4.2, 2)
-  local cam = CFrame.lookAt(camPos, tgt + V3(0, -3, 0))
-  return {light = "ff_gold", over = {focus = (tgt - camPos).Magnitude, focusR = 7, near = 0.9, far = 0.2}, cam = cam, V = 52}
+  for i = 1, 70 do spots[#spots + 1] = {V3(63800 + rng:NextNumber(-20, 20), 6, -2082 + rng:NextNumber(0, 40)), V3(63990, 8, -1880)} end
+  CA.crowd(A, spots, {poses = {"point", "laugh", "laugh2", "cheer"}, seed = 3})
+  local tgt = p + V3(0, 5.2, 0)
+  local cam = CFrame.lookAt(camPos, tgt + V3(0, -4, 0))
+  return {light = "ff_gold", over = {focus = (tgt - camPos).Magnitude, focusR = 5, near = 0, far = 0.75}, cam = cam, V = 46}
 end
 
 ST.S.nighttop2 = function(A)
