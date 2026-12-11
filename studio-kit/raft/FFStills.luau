@@ -596,36 +596,56 @@ ST.S.nighttop2 = function(A)
     f.Transparency = rng:NextNumber(0.05, 0.6); f.CastShadow = false
     if i % 150 == 0 then task.wait() end
   end
-  -- THE SHADOW: a huge dark serpent silhouette just under the surface, an S-curve that passes right under the raft
-  local pts = {}
-  for k = 0, 60 do
-    local u = k / 60
-    local x = P.X - 230 + u * 460
-    local z = P.Z + 60 * math.sin(u * math.pi * 1.6 + 0.4) - 20
-    pts[#pts + 1] = V3(x, -9, z)
+  -- THE SHADOW: a huge serpent silhouette just under the surface, running the long way through the frame,
+  -- the raft riding right over its neck. One-layer strips (no stacking), three widths for a soft edge.
+  local N = 70
+  local pts, rs = {}, {}
+  for k = 0, N do
+    local u = k / N
+    local z = P.Z + 270 - u * 320
+    local x = P.X + 20 + 45 * math.sin(u * math.pi * 1.5 + 0.3) * (1 - u * 0.6)
+    pts[#pts + 1] = V3(x, 0, z)
+    local r = 5 + 21 * math.sin(math.min(1, u * 1.35) * math.pi * 0.5)
+    if u > 0.78 then r = r - 5 * math.sin(math.min(1, (u - 0.78) / 0.12) * math.pi * 0.5) end
+    rs[#rs + 1] = r
   end
-  for k, q in ipairs(pts) do
-    local u = (k - 1) / (#pts - 1)
-    local r = 30 * (0.35 + 0.65 * math.sin(math.min(1, u * 1.4) * math.pi * 0.5)) * (1 - 0.7 * math.max(0, u - 0.6) / 0.4)
-    if k == #pts then r = 34 end
-    local b = K.part(A, "ShadowBody", V3(0.2, r * 2, r * 2), CF(q.X, 0.22 + (k % 5) * 0.004, q.Z) * ANG(0, 0, rad(90)), C(2, 5, 12), M.SmoothPlastic, Enum.PartType.Cylinder)
-    b.Transparency = 0.72; b.CastShadow = false
-    -- lighter-teal halo just beyond the edge + bioluminescent specks tracing the outline
-    local h = K.part(A, "ShadowHalo", V3(0.2, r * 2 + 16, r * 2 + 16), CF(q.X, 0.16, q.Z) * ANG(0, 0, rad(90)), C(40, 170, 180), M.Neon, Enum.PartType.Cylinder)
-    h.Transparency = 0.965; h.CastShadow = false
-    for j = 1, 6 do
-      local a = rng:NextNumber(0, math.pi * 2)
-      local sp = K.part(A, "Biolum", V3(1, 1, 1) * rng:NextNumber(0.9, 2.0), CF(q.X + math.cos(a) * (r + rng:NextNumber(-1, 4)), 0.4, q.Z + math.sin(a) * (r + rng:NextNumber(-1, 4))), C(90, 255, 230), M.Neon, Enum.PartType.Ball)
-      sp.CastShadow = false; sp.Transparency = rng:NextNumber(0, 0.4)
+  local layers = {{"ShadowHalo", 9, C(30, 150, 160), M.Neon, 0.87, 0.14}, {"ShadowMid", 1.5, C(4, 12, 26), M.SmoothPlastic, 0.4, 0.19}, {"ShadowCore", -0.35, C(1, 3, 8), M.SmoothPlastic, 0.25, 0.24}}
+  for _, L in ipairs(layers) do
+    for k = 1, #pts - 1 do
+      local a, b = pts[k], pts[k + 1]
+      local r = (rs[k] + rs[k + 1]) / 2
+      local w = (L[2] < 0) and r * 2 * (1 + L[2]) or r * 2 + L[2] * 2
+      local seg = K.part(A, L[1], V3(w, 0.1, (b - a).Magnitude + 0.15), CFrame.lookAt((a + b) / 2, b) + V3(0, L[6], 0), L[3], L[4])
+      seg.Transparency = L[5]; seg.CastShadow = false
     end
   end
-  -- the head (wider, darker) right under the raft
-  for k = 0, 2 do
-    local hb = K.part(A, "ShadowHead", V3(0.2, 86 - k * 14, 58 - k * 12), CF(V3(P.X + 12, 0.23 + k * 0.01, P.Z + 6)) * ANG(0, rad(-30), 0) * ANG(0, 0, rad(90)), C(2, 5, 12), M.SmoothPlastic, Enum.PartType.Cylinder)
-    hb.Transparency = 0.6; hb.CastShadow = false
+  -- the head: an oval just past the raft, a touch wider than the neck
+  local hd = pts[#pts]; local tg = (pts[#pts] - pts[#pts - 3]).Unit
+  local hc = hd + tg * 16
+  for _, L in ipairs(layers) do
+    local w = (L[2] < 0) and 46 * (1 + L[2]) or 46 + L[2] * 2
+    local h = K.part(A, L[1] .. "Head", V3(0.1, w * 1.5, w), CFrame.lookAt(hc, hc + tg) * ANG(0, rad(90), 0) * ANG(0, 0, rad(90)) + V3(0, L[6] + 0.005, 0), L[3], L[4], Enum.PartType.Cylinder)
+    h.Transparency = L[5]; h.CastShadow = false
+  end
+  -- bioluminescent specks tracing the outline (and the head)
+  for k = 2, #pts - 1 do
+    local t = (pts[k + 1] - pts[k - 1]).Unit; local nrm = V3(-t.Z, 0, t.X)
+    for _, sd in ipairs({-1, 1}) do
+      if rng:NextNumber() < 0.85 then
+        local q = pts[k] + nrm * sd * (rs[k] + rng:NextNumber(-1.5, 5)) + t * rng:NextNumber(-2, 2)
+        local sp = K.part(A, "Biolum", V3(1, 1, 1) * rng:NextNumber(0.6, 1.5), CF(q.X, 0.45, q.Z), C(110, 255, 235), M.Neon, Enum.PartType.Ball)
+        sp.CastShadow = false; sp.Transparency = rng:NextNumber(0, 0.45)
+      end
+    end
+  end
+  for i = 1, 40 do
+    local a = rng:NextNumber(0, math.pi * 2)
+    local q = hc + V3(math.cos(a) * 25, 0, 0) + tg * (math.sin(a) * 35)
+    local sp = K.part(A, "Biolum", V3(1, 1, 1) * rng:NextNumber(0.6, 1.4), CF(q.X, 0.45, q.Z), C(110, 255, 235), M.Neon, Enum.PartType.Ball)
+    sp.CastShadow = false; sp.Transparency = rng:NextNumber(0, 0.45)
   end
   local cam = CFrame.lookAt(V3(P.X + 10, 330, P.Z + 10), V3(P.X + 10, 0, P.Z + 10), V3(0, 0, -1)) * ANG(0, 0, rad(6))
-  return {light = "ff_night", over = {ex = 0.3, sat = -0.12, amb = C(50, 64, 100), out = C(70, 90, 140), cloud = {0, 0.3, C(90, 110, 160)}, water = {C(12, 34, 62), 0.45, 0.5, 0.04, 4}, bloom = 0.7, bthr = 0.9}, cam = cam, V = 62}
+  return {light = "ff_night", over = {ex = 0.55, sat = -0.1, amb = C(50, 64, 100), out = C(70, 90, 140), cloud = {0, 0.3, C(90, 110, 160)}, water = {C(16, 44, 78), 0.3, 0.55, 0.04, 4}, bloom = 0.7, bthr = 0.9}, cam = cam, V = 62}
 end
 
 ST.S.fence2 = function(A)
