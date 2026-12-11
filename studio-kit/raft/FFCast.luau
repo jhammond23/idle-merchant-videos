@@ -258,6 +258,7 @@ end
 function CA.heroKid(par, pos, face) local m = CA.cast("Hero", "HeroKid", pos, face, par, {scale = 0.92}); CA.noCape(m); CA.patches(m, 7); CA.ropeBelt(m); return m end
 function CA.heroOld(par, pos, face)
   local m = CA.cast("Hero", "HeroOld", pos, face, par, {scale = 1.18})
+  CA.heroFace(m, "determined")
   CA.ropeBelt(m, C(170, 140, 90)); CA.shellPauldron(m); CA.sash(m, "FISH FOOD")
   return m
 end
