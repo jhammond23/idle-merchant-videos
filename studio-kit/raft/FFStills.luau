@@ -287,19 +287,19 @@ ST.S.island = function(A)
   local L = O.lagoon
   local spots = {}
   local rng = Random.new(8)
-  for i = 1, 70 do
-    local a = rad(rng:NextNumber(40, 140)); local rr = rng:NextNumber(232, 270)
+  for i = 1, 150 do
+    local a = rad(rng:NextNumber(48, 132)); local rr = rng:NextNumber(228, 272)
     local x, z = L.X + cos(a) * rr, L.Z + sin(a) * rr
     local g = W.ground(x, z)
-    spots[#spots + 1] = {g, V3(L.X, g.Y, L.Z - 300), rng:NextNumber(0.75, 1.2)}
+    if g.Y > 0.5 then spots[#spots + 1] = {g, V3(L.X, g.Y, L.Z - 200), (i % 5 == 0) and rng:NextNumber(1.15, 1.3) or rng:NextNumber(0.72, 1.05)} end
   end
   CA.islanders(A, spots, {seed = 4})
-  for i = 1, 16 do
-    local a = rng:NextNumber(0, math.pi * 2); local rr = rng:NextNumber(40, 190)
-    serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(L.X + cos(a) * rr, 0, L.Z + sin(a) * rr), rng:NextNumber(0, 360), rng:NextNumber(30, 46), {rider = (i % 2 == 0) and true or nil, rate = 10, pose = "cheer"})
+  for i = 1, 14 do
+    local a = rng:NextNumber(0, math.pi * 2); local rr = rng:NextNumber(30, 200)
+    serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(L.X + cos(a) * rr, 0, L.Z + sin(a) * rr - 60), rng:NextNumber(0, 360), rng:NextNumber(30, 46), {rider = (i % 2 == 0) and true or nil, rate = 10, pose = "cheer"})
   end
-  local cam = CFrame.lookAt(V3(L.X - 110, 95, L.Z - 300), V3(L.X + 30, 14, L.Z + 230))
-  return {light = "ff_dawn", cam = cam, V = 72}
+  local cam = CFrame.lookAt(V3(L.X + 20, 34, L.Z + 40), V3(L.X, 16, L.Z + 290))
+  return {light = "ff_dawn", cam = cam, V = 70}
 end
 
 -- 623 the lagoon: dozens of serpents surface at once, riders standing on their heads

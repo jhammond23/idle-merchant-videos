@@ -551,13 +551,13 @@ function W.islandSet()
   local rng = Random.new(31)
   -- palms on the beach ring and the slopes
   local np = 0
-  for i = 1, 900 do
+  for i = 1, 1400 do
     local a = rng:NextNumber(0, math.pi * 2)
     local rr = rng:NextNumber(300, 700)
     local x, z = L.X + math.cos(a) * rr, L.Z + math.sin(a) * rr
     local g, mat = ground(x, z)
-    if g.Y > 4 and mat ~= M.Water and mat ~= M.Rock and np < 330 then
-      if rng:NextNumber() < 0.6 then W.palm(I, g, rng:NextNumber(2.0, 3.4), rng:NextNumber(0.1, 0.5), rng:NextNumber(0, 360)); np = np + 1
+    if g.Y > 4 and mat ~= M.Water and mat ~= M.Rock and np < 520 then
+      if rng:NextNumber() < 0.6 then W.palm(I, g, rng:NextNumber(1.1, 1.7), rng:NextNumber(0.1, 0.5), rng:NextNumber(0, 360)); np = np + 1
       else for k = 1, 3 do ball(I, "Bush", rng:NextNumber(8, 16), g + V3(rng:NextNumber(-6, 6), rng:NextNumber(0, 3), rng:NextNumber(-6, 6)), C(52, 118, 54):Lerp(C(110, 160, 70), rng:NextNumber()), M.Grass) end end
     end
     if i % 30 == 0 then task.wait() end
