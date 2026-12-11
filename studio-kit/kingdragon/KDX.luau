@@ -9,7 +9,7 @@ local Ember = require(bank:WaitForChild("EmberDragon"):Clone())
 local Sets = require(bank:WaitForChild("DragonSets"):Clone())
 X.Ember, X.Sets = Ember, Sets
 _G.KDX_LIVE = _G.KDX_LIVE or {}
-function X.reg(o) table.insert(_G.KDX_LIVE, o); return o end
+function X.reg(o) table.insert(_G.KDX_LIVE, o); if type(o) == "table" and o.Seat then task.wait(2.5) end; return o end
 local reg = X.reg
 function X.clear()
   local f = workspace:FindFirstChild("KDClient"); if f then f:Destroy() end
