@@ -203,9 +203,9 @@ ST.S.island = function(A)
   CA.islanders(A, spots, {seed = 4})
   for i = 1, 16 do
     local a = rng:NextNumber(0, math.pi * 2); local rr = rng:NextNumber(40, 190)
-    serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(L.X + cos(a) * rr, 0, L.Z + sin(a) * rr), rng:NextNumber(0, 360), rng:NextNumber(45, 75), {rider = (i % 2 == 0) and true or nil, rate = 10, pose = "cheer"})
+    serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(L.X + cos(a) * rr, 0, L.Z + sin(a) * rr), rng:NextNumber(0, 360), rng:NextNumber(30, 46), {rider = (i % 2 == 0) and true or nil, rate = 10, pose = "cheer"})
   end
-  local cam = CFrame.lookAt(V3(L.X + 70, 110, L.Z - 200), V3(L.X, 8, L.Z + 250))
+  local cam = CFrame.lookAt(V3(L.X - 330, 150, L.Z - 260), V3(L.X + 60, 0, L.Z + 170))
   return {light = "ff_dawn", cam = cam, V = 72}
 end
 
@@ -213,19 +213,19 @@ end
 ST.S.lagoon = function(A)
   local L = O.lagoon
   local rng = Random.new(12)
-  local cam0 = V3(L.X + 30, 7, L.Z - 245)
+  local cam0 = V3(L.X + 30, 9, L.Z - 236)
   local n = 0
   for i = 1, 42 do
     local x, z = L.X + rng:NextNumber(-230, 230), L.Z + rng:NextNumber(-150, 220)
     local d = (V3(x, 0, z) - cam0).Magnitude
     if d > 55 then
       local yaw = math.deg(math.atan2(-(cam0.X - x), -(cam0.Z - z))) + rng:NextNumber(-30, 30)
-      serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(x, 0, z), yaw, rng:NextNumber(48, 80), {rider = true, rate = 30, pose = (i % 3 == 0) and "cheer" or "hero"})
+      serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(x, 0, z), yaw, rng:NextNumber(30, 46), {rider = true, rate = 30, pose = (i % 3 == 0) and "cheer" or "hero"})
       n = n + 1
     end
   end
-  local cam = CFrame.lookAt(cam0, V3(L.X, 34, L.Z + 60))
-  return {light = "ff_dawn", cam = cam, V = 72, info = "serpents " .. n}
+  local cam = CFrame.lookAt(cam0, V3(L.X, 26, L.Z + 40))
+  return {light = "ff_dawn", cam = cam, V = 64, info = "serpents " .. n}
 end
 
 -- 624 the raft fence
