@@ -434,7 +434,7 @@ function G.far()
   Fort.keep(b)
   local function polar(r, a, y) return CF(r * sin(a), y, r * cos(a)) * ANG(0, a, 0) end
   for _, sp in ipairs({{-17, -6, 3.3, 27}, {17, -6, 3.3, 27}, {-23, -22, 2.9, 20}, {23, -22, 2.9, 20}}) do Fort.tower(b, "Flank tower", sp[1], sp[2], 2, sp[3], sp[4], true, 0) end
-  cm:ScaleTo(6.2)
+  cm:ScaleTo(3.4)
   do
     local bc, bs = cm:GetBoundingBox()
     cm:PivotTo(cm:GetPivot() + V3(O.X - bc.Position.X, 566 - (bc.Position.Y - bs.Y / 2), O.Z - bc.Position.Z))
