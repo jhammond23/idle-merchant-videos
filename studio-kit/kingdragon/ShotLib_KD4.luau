@@ -318,8 +318,8 @@ mk(433, LT, function(lt, dur, S)
   end
   local u2 = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local mount = E.RiderMount.WorldPosition
-  local pos = mount + X.dock.d * lerp(2, 9, u2) + X.dock.r * lerp(19, 13, u2) + V3(0, lerp(-13, -9, u2), 0)
-  return K.cam(pos, mount + V3(0, lerp(1, 17, sm(0.35, 1, u2)), 0)), lerp(56, 64, u2), 0.002
+  local pos = mount + X.dock.d * lerp(4, 12, u2) + X.dock.r * lerp(34, 30, u2) + V3(0, lerp(-8, -5, u2), 0)
+  return K.cam(pos, mount + V3(0, lerp(1, 15, sm(0.35, 1, u2)), 0)), lerp(60, 66, u2), 0.002
 end, {init = hbInit({town = true}), far = 0.05, focus = 14, focusR = 40})
 
 -- ===== 437  My dragon sneezed one last time, right on the king's firewood. (top-down from the dragon's head to the boat far below) =====
