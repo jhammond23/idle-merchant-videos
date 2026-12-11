@@ -731,9 +731,9 @@ ST.S.carve = function(A)
     sh.CastShadow = false
   end
   -- looking down over the planks from the open side: the words read left to right and END at the nail
-  local tgt = V3(hand.X - 2.3, deckTop, hand.Z + 0.2)
-  local cam = CFrame.lookAt(tgt + V3(0, 9.6, 5.2), tgt, V3(0, 0, -1))
-  return {light = "ff_gold", over = {focus = 10.9, focusR = 6, far = 0.25, near = 0}, cam = cam, V = 50}
+  local tgt = V3(hand.X - 2.0, deckTop, hand.Z + 0.5)
+  local cam = CFrame.lookAt(tgt + V3(0, 8.0, 4.6), tgt, V3(0, 0, -1))
+  return {light = "ff_gold", over = {focus = 9.2, focusR = 6, far = 0.25, near = 0}, cam = cam, V = 50}
 end
 
 -- 638 the grown captain, pale, pointing up: "You were the weakest!"
