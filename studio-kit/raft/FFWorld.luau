@@ -80,8 +80,7 @@ end
 -- the island: crescent beach around a lagoon that opens north, a green peak behind, sea stacks
 function W.island()
   local L = K.O.lagoon
-  T:FillCylinder(CF(L.X, -20, L.Z), 8, 300, M.Sand)
-  T:FillCylinder(CF(L.X, -14, L.Z), 6, 200, M.Sand)
+  T:FillCylinder(CF(L.X, -22, L.Z), 8, 330, M.Sand)
   for t = 0, 359, 9 do
     if math.abs(t - 270) > 32 then
       local ang = rad(t)

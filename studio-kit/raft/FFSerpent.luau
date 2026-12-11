@@ -8,10 +8,10 @@ local C = Color3.fromRGB
 local rad = math.rad
 local M = Enum.Material
 
-SP.KIND = {hero = "Serp_Hero1", hero2 = "Serp_Hero2", teal = "Serp_Teal", coral = "Serp_Coral", gold = "Serp_Gold", green = "Serp_Green", pearl = "Serp_Pearl", colossal = "Serp_Colossal2"}
+SP.KIND = {hero = "Serp_Hero2", hero2 = "Serp_Hero1", teal = "Serp_Teal", coral = "Serp_Coral", gold = "Serp_Gold", green = "Serp_Green", pearl = "Serp_Pearl", colossal = "Serp_Colossal2"}
 SP.ARMY = {"teal", "coral", "gold", "green", "pearl", "hero2"}
 -- face = yaw (deg) added so that yaw 0 makes the head face world -Z (calibrated from top-down captures)
-SP.CAL = {hero = {face = 0}, hero2 = {face = 0}, teal = {face = 0}, coral = {face = 0}, gold = {face = 0}, green = {face = 0}, pearl = {face = 0}, colossal = {face = 0}}
+SP.CAL = {hero = {face = -90}, hero2 = {face = 90}, teal = {face = 0}, coral = {face = -90}, gold = {face = 0}, green = {face = -90}, pearl = {face = -90}, colossal = {face = -56}}
 
 function SP.bank() return SS:FindFirstChild("FFBank") end
 -- place(par, kind, pos (water-line point), yaw (deg, 0 = facing -Z), height (studs, total model height), o = {sink = fraction below water})
@@ -107,9 +107,9 @@ function SP.splash(par, pos, r, o)
   o = o or {}
   local f = Instance.new("Folder"); f.Name = "Splash"; f.Parent = par
   local ring = K.part(f, "Foam", V3(0.4, r * 2.2, r * 2.2), CF(pos + V3(0, 0.15, 0)) * ANG(0, 0, rad(90)), C(240, 250, 255), M.SmoothPlastic, Enum.PartType.Cylinder)
-  ring.Transparency = o.foamT or 0.35; ring.CastShadow = false
+  ring.Transparency = o.foamT or 0.72; ring.CastShadow = false
   local inner = K.part(f, "Foam2", V3(0.45, r * 1.5, r * 1.5), CF(pos + V3(0, 0.2, 0)) * ANG(0, 0, rad(90)), C(255, 255, 255), M.SmoothPlastic, Enum.PartType.Cylinder)
-  inner.Transparency = o.innerT or 0.15; inner.CastShadow = false
+  inner.Transparency = o.innerT or 0.55; inner.CastShadow = false
   local e = K.part(f, "SprayEmit", V3(r * 1.6, 1, r * 1.6), CF(pos + V3(0, 1, 0)), C(255, 255, 255), M.SmoothPlastic)
   e.Transparency = 1; e.CastShadow = false
   K.emitter(e, "Spray", {rate = o.rate or 40, col = C(235, 248, 255), s0 = r * 0.25, s1 = r * 0.6, a0 = 0.15, a1 = 0.55, l0 = 0.8, l1 = 1.6, v0 = r * 0.6, v1 = r * 1.4, spread = 35, acc = V3(0, -r * 1.2, 0), shape = Enum.ParticleEmitterShape.Box, style = Enum.ParticleEmitterShapeStyle.Surface})
