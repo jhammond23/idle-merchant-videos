@@ -149,10 +149,21 @@ mk(424, LT, function(lt, dur, S)
   crowd(lt, "haul")
   local p, cf = eyePos(E)
   local seg = (lt < 0.95) and 0 or (lt < 1.9 and 1 or 2)
-  local side = ({-9, 7, 9})[seg + 1]
-  local dist = ({26, 22, 5})[seg + 1]
-  local cpos = p + cf.LookVector * dist + cf.RightVector * side + V3(0, ({3, 2, 0.5})[seg + 1], 0)
-  return K.cam(cpos, p), ({38, 34, 20})[seg + 1], 0.002
+  if seg == 0 then       -- the soldiers: the haul line, from just behind the dragon's head
+    local u = clamp((lt + 0.5) / 1.45, 0, 1)
+    return K.cam(W(10 - 2 * u, -9, 11), W(6, -29 - 2 * u, 7)), 42, 0.002
+  elseif seg == 1 then   -- the captain: his proud face and the huge feather
+    local ch = X.h.cap and X.h.cap:FindFirstChild("Head"); local hp = ch and ch.Position or W(16, -14, 9)
+    local toD = (W(2, -2, hp.Y) - hp) * V3(1, 0, 1); toD = toD.Magnitude > 0.1 and toD.Unit or X.dock.d
+    local u = clamp((lt - 0.95) / 0.95, 0, 1)
+    return K.cam(hp + toD * lerp(10, 8, u) + V3(0, 0.6, 0), hp + V3(0, 1.6, 0)), 30, 0.002
+  else                   -- "At me": from behind the kid's shoulder, the huge eye fills the view
+    local hp = hh and hh.Position or W(26, 0, 5.3)
+    local v = (p - hp) * V3(1, 0, 1); v = v.Magnitude > 0.1 and v.Unit or X.dock.d * -1
+    local r = V3(0, 1, 0):Cross(v)
+    local u = clamp((lt - 1.9) / 1.0, 0, 1)
+    return K.cam(hp - v * lerp(2.6, 2.1, u) + r * 1.1 + V3(0, 0.55, 0), p + V3(0, 0.2, 0)), lerp(24, 18, u), 0.0015
+  end
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
 
 -- ===== 425  Those chains never held it. (slow motion macro: a claw flexes, a giant chain link bends) =====
@@ -227,7 +238,8 @@ mk(427, LT, function(lt, dur, S)
     local wp = M.walk(h, lt, 0.3, dur - 0.5, V3(W(34, 16, 0).X, 0, W(34, 16, 0).Z), V3(W(26, 0, 0).X, 0, W(26, 0, 0).Z), {y = hy(h)}); K.face(h, "determined")
   end
   soldiers(lt, function(s, i, t) local hp = h and h:GetPivot().Position or W(26, 0, 6); local turn = sm(0.4, 1.2, t) setSol(s, s.pos, W(0, 0, 6):Lerp(V3(hp.X, 6, hp.Z), turn), {l = sin(t * 3 + i) * 0.1, r = lerp(1.4, 0.1, turn)}) end)
-  return K.cam(W(41 - 3 * u, -5 + 2 * u, 2.4), W(20, 0, 8.5)), 56 - 6 * u, 0.002
+  local hp = h and h:GetPivot().Position or W(30, 8, 5)
+  return K.cam(W(lerp(21, 19, u), -5, 2.4), hp + V3(0, 1.4, 0)), lerp(46, 36, u), 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.1, focus = 14, focusR = 20})
 
 -- ===== 428  "Go." (extreme close-up on the kid's eyes; silence) =====
@@ -289,8 +301,12 @@ mk(432, LT, function(lt, dur, S)
   local p, cf = eyePos(E)
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local mz = E.Muzzle.WorldPosition
-  local mid = p:Lerp(mz, 0.45)
-  return K.cam(mid + cf.LookVector * lerp(24, 19, u) + cf.RightVector * 12 + V3(0, 1, 0), mid), 26, 0.002
+  local mid = p:Lerp(mz, 0.55)
+  local hp = hh and hh.Position or W(26, 0, 5.3)
+  local v = (hp - mid) * V3(1, 0, 1); v = v.Magnitude > 0.1 and v.Unit or X.dock.d
+  local r = V3(0, 1, 0):Cross(v)
+  -- face to face: behind and beside the kid, looking up into the lowered head; the kid small at the bottom of the frame
+  return K.cam(hp + v * lerp(7.5, 6.2, u) + r * 1.0 + V3(0, -0.2, 0), mid + V3(0, 1.6, 0)), lerp(52, 46, u), 0.002
 end, {init = hbInit({town = true}), far = 0.1, focus = 25, focusR = 12})
 
 -- ===== 433  I climbed on and pointed. "Up." (the kid climbs the snout to the neck and points straight up; tilt up to the sky) =====
@@ -313,8 +329,8 @@ mk(433, LT, function(lt, dur, S)
   end
   local u2 = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local mount = E.RiderMount.WorldPosition
-  local pos = mount + X.dock.d * lerp(30, 24, u2) + X.dock.r * lerp(20, 10, u2) + V3(0, -30, 0)
-  return K.cam(pos, mount + V3(0, lerp(0, 14, sm(0.3, 1, u2)), 0)), lerp(60, 66, u2), 0.002
+  local pos = mount + X.dock.d * lerp(2, 9, u2) + X.dock.r * lerp(19, 13, u2) + V3(0, lerp(-13, -9, u2), 0)
+  return K.cam(pos, mount + V3(0, lerp(1, 17, sm(0.35, 1, u2)), 0)), lerp(56, 64, u2), 0.002
 end, {init = hbInit({town = true}), far = 0.05, focus = 14, focusR = 40})
 
 -- ===== 437  My dragon sneezed one last time, right on the king's firewood. (top-down from the dragon's head to the boat far below) =====
@@ -331,6 +347,8 @@ mk(437, LT, function(lt, dur, S)
   return K.cam(p - cf.LookVector * 10 + V3(0, 34 - 6 * u, 0), X.dock.o.fuel), 60, 0.002 + 0.02 * sh
 end, {init = hbInit({noShip = false, town = false, init = function(S, dur, H)
   local E = X.h.E; if E then E.Model:PivotTo(E.Model:GetPivot() * CF(0, 86, 0) * ANG(rad(12), 0, 0)) end
+  local fu = X.dock.o.fuel; local D = require(RS:WaitForChild("KDDress"))
+  D.sailboats(X.folder(), V3(fu.X, 0, fu.Z), 9, 50, 150, function(p) return (p - V3(fu.X, 0, fu.Z)).Magnitude < 36 or (p.X < OH.X + 14 and p.Z < OH.Z - 80 and p.Z > OH.Z - 176) end)
 end}), far = 0.05, focus = 60, focusR = 60, settle = 1.0})
 
 -- ===== 438  It went up like the biggest campfire in the world. (the boat erupts; the town cheers and roasts fish) =====

@@ -87,13 +87,19 @@ mk(419, "kd_basement", function(lt, dur, S)
     end
   end
   local top = cap and cap:FindFirstChild("FeatherTip", true)
-  if lt < 2.0 then
+  local ch = cap and cap:FindFirstChild("Head"); local hp = ch and ch.Position or (OC + V3(-2, 8, -42))
+  local front = V3(0.25, 0, -1).Unit                                 -- the captain faces -Z
+  if lt < 2.0 then            -- proud: his face and the huge feather above it
     local u = clamp((lt + 0.5) / 2.5, 0, 1)
-    return K.cam(OC + V3(-4.2 + 1.2 * u, 3.6, -52), OC + V3(-2, 7.6 + 1.2 * u, -42)), 36, 0.002
+    return K.cam(hp + front * lerp(14, 12, u) + V3(0, 0.4, 0), hp + V3(0, 2.4, 0)), 32, 0.002
+  elseif lt < tOut then       -- the feather burns like a candle on his helmet
+    local p = top and top.Position or (hp + V3(0, 4, 0))
+    local u = clamp((lt - 2.0) / 1.3, 0, 1)
+    return K.cam(p + front * lerp(8.5, 7.0, u) + V3(0.6, -0.4, 0), p + V3(0, -1.2, 0)), 30, 0.002 + 0.015 * math.exp(-((lt - 2.3) / 0.15) ^ 2)
+  else                        -- he puffs it out: back on the face, soot drifting up
+    local u = clamp((lt - tOut) / 1.0, 0, 1)
+    return K.cam(hp + front * lerp(10, 8.2, u) + V3(0, 0.4, 0), hp + V3(0, 1.8, 0)), 30, 0.002
   end
-  local p = top and top.Position or (OC + V3(-2, 12, -42))
-  local u = clamp((lt - 2.0) / 1.9, 0, 1)
-  return K.cam(p + V3(3.4 - 0.8 * u, 0.5, -7), p + V3(0, -0.5, 0)), 28, 0.002 + 0.015 * math.exp(-((lt - 2.3) / 0.15) ^ 2)
 end, {init = function(S) X.clear(); X.cutaway() end, far = 0.15, focus = 10, focusR = 8})
 
 -- ===== 420  But it didn't fight. (ropes and hooks fly over the dragon; its eyes stay on the kid) =====
@@ -137,20 +143,23 @@ local function winEmber(root)
   local E = X.reg(X.Ember.new(F, root)); X.h.E = E; return E
 end
 
--- ===== 434  We shot straight past the throne room window. (rider POV on the neck, rocketing up the wall) =====
+-- ===== 434  We shot straight past the throne room window. (rider POV: rocketing up the castle wall in daylight; stone blurs by, the window rushes past) =====
 mk(434, "kd_window", function(lt, dur, S)
   local E = X.h.E
-  local t = lt + 0.5
-  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}}, lt, 0.3)
   local W0 = P.window
-  local y = lerp(20, 126, sm(-0.5, dur + 0.5, lt) ^ 1.15)
-  E.Model:PivotTo(CF(W0.X + 4, y, W0.Z + 40) * ANG(rad(88), 0, 0))
-  local hero = X.act(S, "Hero")
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}}, lt, 0.3)
+  local sk = game.Lighting:FindFirstChildOfClass("Sky"); if sk then sk.SunAngularSize = 3 end
+  local want = lerp(24, 122, sm(-0.5, dur + 0.5, lt) ^ 1.12)        -- the rider's height; the window (62-75) rushes past in the middle of the shot
+  local root = CF(W0.X + 12.5, want - 6, W0.Z + 21) * ANG(rad(88), 0, 0)
+  E.Model:PivotTo(root)
   local mp = E.RiderMount.WorldCFrame
-  if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * ANG(rad(-10), 0, 0)); M.idle(hero, lt); K.face(hero, "determined") end
-  local cp = W0 + V3(-30 + 8 * sm(-0.5, dur + 0.5, lt), 38, 92)
-  return K.cam(cp, mp.Position + V3(0, 8, -4)), 62, 0.004 + 0.01 * sin(t * 30)
-end, {init = function(S) winEmber(CF(P.window + V3(4, 20, 40)) * ANG(rad(88), 0, 0)) end, far = 0.02, focus = 20, focusR = 80, settle = 1.0})
+  E.Model:PivotTo(root + V3(0, want - mp.Position.Y, 0))
+  mp = E.RiderMount.WorldCFrame
+  local hero = X.act(S, "Hero")
+  if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * ANG(rad(-6), 0, 0)); M.idle(hero, lt); K.face(hero, "determined") end
+  local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
+  return K.cam(mp.Position + V3(-3.4, 2.6, 8.8), mp.Position + V3(2.6, lerp(17, 21, u), -4)), lerp(70, 62, u), 0.006 + 0.01 * sin(lt * 32)
+end, {init = function(S) winEmber(CF(P.window + V3(12.5, 18, 21)) * ANG(rad(88), 0, 0)) end, far = 0.02, focus = 20, focusR = 80, settle = 1.0})
 
 -- ===== 436  "You sold it," I said. "Enjoy your firewood." (the kid hovers at the window on the dragon, totally calm, points down) =====
 mk(436, "kd_window", function(lt, dur, S)
@@ -167,9 +176,9 @@ mk(436, "kd_window", function(lt, dur, S)
   return K.cam(mp.Position + V3(-5 + 2 * u, -3.4, 13), mp.Position + V3(0, 1.8, 0)), 44, 0.002
 end, {init = function(S) winEmber(CF(P.window + V3(4, 49, 44)) * ANG(rad(8), 0, 0)) end, far = 0.1, focus = 14, focusR = 14, settle = 1.0})
 
--- ===== 440  And my dragon finally saw the sky. (sunrise above a sea of clouds; it bursts out with wings wide and the kid on its neck) =====
+-- ===== 440  And my dragon finally saw the sky. (golden sunrise over a sea of clouds; it bursts out with wings wide and the kid on its neck; side tracking shot) =====
 local SKY = X.O.sky
-mk(440, "kd_awe", function(lt, dur, S)
+mk(440, "kd_dawn", function(lt, dur, S)
   local E = X.h.E
   local t = lt + 0.5
   X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:takeOff() end}}, lt, 0.5)
@@ -179,31 +188,42 @@ mk(440, "kd_awe", function(lt, dur, S)
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
-  local ang = rad(lerp(-20, 35, u))
+  local L = game.Lighting
+  local sr = L:FindFirstChildOfClass("SunRaysEffect"); if sr then sr.Intensity = 0.32; sr.Spread = 0.9 end
+  local sd = L:GetSunDirection()
+  if X.h.sun then
+    X.h.sun.CFrame = CF(mp.Position + sd * 2600); X.h.sun1.CFrame = X.h.sun.CFrame; X.h.sun2.CFrame = X.h.sun.CFrame
+  end
   local c = mp.Position
-  return K.cam(c + V3(sin(ang) * 36, 3 + 5 * u, cos(ang) * 36), c + V3(0, 2, 0)), 52, 0.003
+  return K.cam(c + V3(lerp(-6, 4, u), lerp(2, 7, u), lerp(104, 74, u)), c + V3(lerp(-12, -8, u), lerp(1, 5, u), 0)), lerp(54, 50, u), 0.003
 end, {init = function(S)
-  X.clear(); X.cloudSea(SKY, SKY.Y - 20, 240, true)
+  X.clear(); X.cloudSea(SKY, SKY.Y - 20, 380, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
+  X.h.sun = X.part("DawnSun", V3(340, 340, 340), CF(SKY), Color3.fromRGB(255, 236, 170), Enum.Material.Neon, Enum.PartType.Ball)
+  X.h.sun1 = X.part("DawnSunHalo", V3(700, 700, 700), CF(SKY), Color3.fromRGB(255, 200, 120), Enum.Material.Neon, Enum.PartType.Ball, 0.84)
+  X.h.sun2 = X.part("DawnSunHalo2", V3(1300, 1300, 1300), CF(SKY), Color3.fromRGB(255, 180, 110), Enum.Material.Neon, Enum.PartType.Ball, 0.94)
+  X.h.sun.CastShadow = false; X.h.sun1.CastShadow = false; X.h.sun2.CastShadow = false
 end, far = 0.03, focus = 120, focusR = 200, settle = 1.0})
 
--- ===== 441  Then, far away, under another king's castle, something roared back. (cut to black on the roar) =====
+-- ===== 441  Then, far away, under another king's castle, something roared back. (over the kid's and Ember's shoulders toward the distant castle on its peak, glowing beneath; cut to black on the roar) =====
 mk(441, "kd_cloudsky", function(lt, dur, S)
   local E = X.h.E
   local t = lt + 0.5
   local FP = P.far
-  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.4, function(E) E:lookAt(FP + V3(0, 560, 0)) end}, {2.6, function(E) E:roar() end}}, lt, 0.6)
-  E.Model:PivotTo(CF(FP.X + 0, 640, FP.Z + 430) * ANG(0, 0, 0))
+  local castle = FP + V3(0, 585, 0)
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.4, function(E) E:lookAt(castle) end}, {2.6, function(E) E:roar() end}}, lt, 0.6)
+  E.Model:PivotTo(CF(FP.X - 36, 600, FP.Z + 600))
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
-  if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * ANG(0, rad(180), 0)); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
+  if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
   local u = clamp(t / (dur + 1.0), 0, 1)
   if lt > dur - 0.1 then S.flashLevel = -1 else S.flashLevel = nil end
-  return K.cam(mp.Position + V3(7 - 2 * u, 12 - 2 * u, 30 - 6 * u), FP + V3(0, 556, 0)), lerp(60, 46, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
+  local cp = mp.Position + V3(lerp(5.5, 3.2, u), lerp(8, 6, u), lerp(14, 8.5, u))
+  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-4, -8, u), 0)), lerp(50, 38, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
 end, {init = function(S)
-  X.clear(); X.cloudSea(P.far, 470, 160)
-  local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(0, 640, 430)))); X.h.E = E
-end, far = 0.03, focus = 400, focusR = 400, settle = 1.0})
+  X.clear(); X.cloudSea(P.far, 470, 220, true)
+  local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(-36, 600, 600)))); X.h.E = E
+end, far = 0.03, focus = 600, focusR = 400, settle = 1.0})
 
 -- ===== 435  Our king leaned out and yelled, "That's my dragon!" (outside the tower window, the dragon blurs past at the end) =====
 mk(435, "kd_window", function(lt, dur, S, t)
@@ -217,7 +237,7 @@ mk(435, "kd_window", function(lt, dur, S, t)
     local yell = (t >= 83.2 and t < 84.4)
     local fl = sin(lt * 15)
     K.over(king, {waist = {rad(-36) * lean, 0, 0}, neck = {rad(14) * lean, rad(6) * sin(lt * 9) * lean, rad(10 + 7 * sin(lt * 11)) * lean},
-      rs = {rad(150 + 14 * fl), 0, rad(-28)}, ls = {rad(150 - 14 * fl), 0, rad(28)}, re = {rad(20), 0, 0}, le = {rad(20), 0, 0}})
+      rs = {rad(52 + 8 * fl), 0, rad(-16)}, ls = {rad(52 - 8 * fl), 0, rad(16)}, re = {rad(12), 0, 0}, le = {rad(12), 0, 0}})
     K.face(king, yell and "shout" or "angry")
     M.talk(king, t, "King", 1.0)
     local h = king:FindFirstChild("Head"); if h then head = h.Position end
@@ -227,7 +247,7 @@ mk(435, "kd_window", function(lt, dur, S, t)
   E.Model:PivotTo(CF(O.X + 6 - 10 * pass, lerp(-40, 150, pass), O.Z + 14) * ANG(rad(90), 0, 0))
   local u = clamp(lt / dur, -0.2, 1.2)
   local whip = sm(dur - 0.42, dur + 0.05, lt)
-  local pos = O + V3(2.6 - 0.8 * u, 65.6, 11.0 - 1.8 * u)
-  return K.cam(pos, head + V3(0, 0.1, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), lerp(34, 29, u) + 26 * whip, 0.002 + 0.03 * whip
+  local pos = O + V3(1.8 - 0.6 * u, 66.0, 16.2 - 2.2 * u)
+  return K.cam(pos, head + V3(0, 1.0, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), lerp(38, 33, u) + 26 * whip, 0.002 + 0.03 * whip
 end, {init = function(S) X.clear(); local E = X.reg(X.Ember.new(X.folder(), CF(P.window + V3(6, -40, 14)) * ANG(rad(90), 0, 0))); X.h.E = E end, far = 0.1, focus = 22, focusR = 30})
 return L

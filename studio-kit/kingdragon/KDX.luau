@@ -103,25 +103,81 @@ function X.clear() Dress.stop(); X.fired = 0; X.lastT = 0; for _, o in ipairs(_G
 function X.part(name, size, cf, col, mat, shape, tr)
   local p = sp(X.folder(), name, size, col, mat, shape); p.CFrame = cf; if tr then p.Transparency = tr end; return p
 end
--- front wall of the furnace room (z = -49) with a small doorway; chalk drawings revealed by X.chalk(frac)
+-- front wall of the furnace room (z = -49): rough stone blocks, a small doorway, and a COLOURED chalk mural revealed by X.chalk(frac)
 function X.frontWall(withDoor)
   local O = X.O.cut; local C = Color3.fromRGB
-  local stone = C(176, 172, 168)
-  local function w(x, y, z, sx, sy) X.part("FrontWall", V3(sx, sy, 3), CF(O.X + x, y, O.Z + z), stone, Enum.Material.Slate) end
+  local mortar = C(74, 66, 62)
+  local function w(x, y, z, sx, sy) X.part("FrontWall", V3(sx, sy, 3), CF(O.X + x, y, O.Z + z), mortar, Enum.Material.Slate) end
   if withDoor then
     w(-31.5, 18.5, -49.5, 61, 37); w(34.5, 18.5, -49.5, 55, 37); w(3, 24.5, -49.5, 8, 25)
     X.part("DoorGlow", V3(8, 12, 0.3), CF(O.X + 3, 6, O.Z - 52.2), C(255, 244, 214), Enum.Material.Neon)
   else w(0, 18.5, -49.5, 130, 37) end
+  -- stone blocks, offset courses, varied colours (the mortar shows between them)
+  local PAL = {C(168, 158, 148), C(150, 142, 136), C(184, 172, 156), C(138, 130, 126), C(176, 164, 150), C(158, 148, 142)}
+  local rng = Random.new(21)
+  local zf = O.Z - 48.0
+  local row = 0
+  local y = 0
+  while y < 36.5 do
+    local h = rng:NextNumber(3.7, 4.5); local x = -62 + ((row % 2) * 4.0)
+    while x < 62 do
+      local wd = rng:NextNumber(6.5, 10.5)
+      local cx, cy = x + wd / 2, y + h / 2
+      local inDoor = withDoor and (cx + wd / 2 > -1.5) and (cx - wd / 2 < 7.5) and (cy - h / 2 < 12.2)
+      if not inDoor then
+        local p = X.part("Block", V3(wd - 0.45, h - 0.45, 0.7), CF(O.X + cx, cy, zf + 0.15), PAL[rng:NextInteger(1, #PAL)], Enum.Material.Cobblestone)
+      end
+      x = x + wd
+    end
+    y = y + h; row = row + 1
+  end
+  if withDoor then   -- stone arch trim round the doorway
+    X.part("DoorTrim", V3(1.2, 13, 1.2), CF(O.X - 1.6, 6.5, zf + 0.95), C(120, 96, 76), Enum.Material.Wood)
+    X.part("DoorTrim", V3(1.2, 13, 1.2), CF(O.X + 7.6, 6.5, zf + 0.95), C(120, 96, 76), Enum.Material.Wood)
+    X.part("DoorTrim", V3(10.4, 1.4, 1.2), CF(O.X + 3, 13, zf + 0.95), C(120, 96, 76), Enum.Material.Wood)
+  end
+  -- the mural: each element is a group of parts; X.chalk(frac) reveals them in order (sun, sea, boat, clouds, houses, birds)
   X.h.chalk = {}
-  local function line(a, b) local d = b - a; local p = X.part("Chalk", V3(0.35, 0.35, d.Magnitude), CFrame.lookAt((a + b) / 2, b), C(255, 255, 250), Enum.Material.Neon); p.Transparency = 1; X.h.chalk[#X.h.chalk + 1] = p end
-  local z = O.Z - 47.9
-  local sx, sy = O.X - 38, 22
-  for k = 0, 11 do local a = k / 12 * math.pi * 2; line(V3(sx + math.cos(a) * 3, sy + math.sin(a) * 3, z), V3(sx + math.cos(a) * 6, sy + math.sin(a) * 6, z)) end
-  for k = 0, 15 do local a = k / 16 * math.pi * 2; local a2 = (k + 1) / 16 * math.pi * 2; line(V3(sx + math.cos(a) * 3, sy + math.sin(a) * 3, z), V3(sx + math.cos(a2) * 3, sy + math.sin(a2) * 3, z)) end
-  for r = 0, 2 do for k = 0, 5 do line(V3(O.X - 24 + k * 3, 14 - r * 3.2 + (k % 2) * 1.4, z), V3(O.X - 24 + (k + 1) * 3, 14 - r * 3.2 + ((k + 1) % 2) * 1.4, z)) end end
-  for k = 0, 9 do local a = k / 10 * math.pi; local a2 = (k + 1) / 10 * math.pi; line(V3(O.X - 8 + math.cos(a) * 6, 25 + math.sin(a) * 3.5, z), V3(O.X - 8 + math.cos(a2) * 6, 25 + math.sin(a2) * 3.5, z)) end
-  for _, q in ipairs({{-46, 4, -46, 9}, {-46, 9, -43, 12}, {-43, 12, -40, 9}, {-40, 9, -40, 4}, {-40, 4, -46, 4}}) do line(V3(O.X + q[1], q[2], z), V3(O.X + q[3], q[4], z)) end
-  for k = 0, 8 do line(V3(O.X + 22 + k * 1.6, 8 + (k % 3) * 2, z), V3(O.X + 23.6 + k * 1.6, 10 + (k % 2) * 3, z)) end
+  local z = zf + 0.78
+  local function el(name, size, cf, col, shape)
+    local p = X.part(name, size, cf, col, Enum.Material.SmoothPlastic, shape); p.Transparency = 1; p.CastShadow = false
+    X.h.chalk[#X.h.chalk + 1] = p; return p
+  end
+  local function bar(a, b, wd, col)
+    local d = b - a; el("Chalk", V3(wd, 0.35, d.Magnitude), CFrame.lookAt((a + b) / 2, b), col)
+  end
+  local YEL, ORG, BLU, LBL, WHT, RED, GRN, BRN, PNK = C(255, 218, 64), C(255, 150, 40), C(60, 140, 235), C(130, 190, 250), C(250, 250, 245), C(232, 70, 60), C(90, 190, 96), C(150, 96, 54), C(250, 140, 170)
+  -- sun (far left, big)
+  local sx, sy = O.X - 40, 25
+  el("ChalkSun", V3(0.35, 9, 9), CF(sx, sy, z) * ANG(0, math.rad(90), 0), YEL, Enum.PartType.Cylinder)
+  for k = 0, 11 do local a = k / 12 * math.pi * 2; bar(V3(sx + math.cos(a) * 6, sy + math.sin(a) * 6, z), V3(sx + math.cos(a) * 9.6, sy + math.sin(a) * 9.6, z), 0.9, ORG) end
+  -- waves: three rows of blue zigzags
+  for r = 0, 2 do for k = 0, 7 do
+    local x0 = O.X - 30 + k * 3.4
+    bar(V3(x0, 12.2 - r * 3.4, z), V3(x0 + 1.7, 14.0 - r * 3.4, z), 0.8, (r == 1) and LBL or BLU); bar(V3(x0 + 1.7, 14.0 - r * 3.4, z), V3(x0 + 3.4, 12.2 - r * 3.4, z), 0.8, (r == 1) and LBL or BLU)
+  end end
+  -- boat on the waves
+  local bx, by = O.X - 18, 15.2
+  el("Hull", V3(7.5, 1.6, 0.35), CF(bx, by, z), BRN); el("Hull", V3(5.6, 1.0, 0.35), CF(bx, by - 0.9, z), BRN)
+  el("Mast", V3(0.35, 7, 0.35), CF(bx, by + 4.4, z), BRN)
+  el("Sail", V3(3.6, 5.2, 0.3), CF(bx + 1.9, by + 4.6, z), WHT); el("SailB", V3(2.8, 3.6, 0.3), CF(bx - 1.6, by + 3.8, z), RED)
+  -- clouds (white puffs) and a few birds
+  for _, c in ipairs({{-10, 28}, {2, 31}, {12, 27}}) do
+    for i = 0, 3 do el("Cloud", V3(4.8 - i * 0.4, 2.8 + (i % 2) * 0.7, 0.35), CF(O.X + c[1] + (i - 1.5) * 2.7, c[2] + (i % 2) * 0.9, z), WHT, Enum.PartType.Ball) end
+  end
+  for _, b in ipairs({{-2, 22}, {6, 24.5}, {16, 22.5}}) do bar(V3(O.X + b[1] - 1.2, b[2] + 0.6, z), V3(O.X + b[1], b[2], z), 0.4, C(40, 40, 50)); bar(V3(O.X + b[1], b[2], z), V3(O.X + b[1] + 1.2, b[2] + 0.6, z), 0.4, C(40, 40, 50)) end
+  -- houses and trees (left of the door and right), little chalk village
+  local function house(hx, hy, wd, ht, roof, wall)
+    el("HouseWall", V3(wd, ht, 0.35), CF(hx, hy + ht / 2, z), wall)
+    el("HouseRoof", V3(wd * 1.25, ht * 0.5, 0.3), CF(hx, hy + ht + ht * 0.22, z), roof)
+    el("HouseDoor", V3(wd * 0.28, ht * 0.5, 0.3), CF(hx, hy + ht * 0.25, z - 0.05), BRN)
+    el("HouseWin", V3(wd * 0.22, wd * 0.22, 0.3), CF(hx + wd * 0.28, hy + ht * 0.62, z - 0.05), YEL)
+  end
+  house(O.X - 46, 3, 6, 5, RED, PNK); house(O.X - 38, 3, 5, 4, BLU, WHT)
+  house(O.X + 18, 3, 7, 6, RED, YEL); house(O.X + 28, 3, 5.5, 5, GRN, WHT); house(O.X + 38, 3, 7, 5.5, BLU, PNK)
+  for _, tx in ipairs({O.X - 31, O.X + 46}) do el("TreeTrunk", V3(0.8, 3, 0.3), CF(tx, 4.5, z), BRN); el("TreeTop", V3(4.6, 4.6, 0.3), CF(tx, 8, z), GRN, Enum.PartType.Ball) end
+  -- a chalk sun-in-the-corner flower row
+  for i = 0, 5 do el("Flower", V3(1.2, 1.2, 0.3), CF(O.X + 8 + i * 1.8, 2.2 + (i % 2) * 0.6, z), (i % 2 == 0) and PNK or YEL, Enum.PartType.Ball) end
 end
 function X.chalk(frac) local c = X.h.chalk; if not c then return end; local n = math.floor(frac * #c + 0.5); for i, p in ipairs(c) do p.Transparency = (i <= n) and 0 or 1 end end
 function X.puff(pos, col, n, size, life)
@@ -165,6 +221,6 @@ function X.helix(s)
 end
 -- big cloud sea: white puffs, peach-lit
 function X.cloudSea(center, topY, n, white)
-  return Dress.sky(X.folder(), center, topY, n)
+  return Dress.sky(X.folder(), center, topY, n, white)
 end
 return X

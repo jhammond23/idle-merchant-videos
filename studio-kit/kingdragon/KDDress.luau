@@ -196,15 +196,15 @@ function D.cut(F, O)
 end
 
 -- ===== CLOUD SEA: three billow layers, bright tops and blue-grey bellies; sunlit rim cones; distant peaks =====
-function D.sky(F, center, topY, n)
+function D.sky(F, center, topY, n, warm)
   local m = Instance.new("Model"); m.Name = "CloudSea"; m.Parent = F
   local rng = Random.new(5)
-  P(m, "CloudFloor", V3(3400, 40, 3400), CF(center.X, topY - 70, center.Z), C(236, 244, 255), M.SmoothPlastic).CastShadow = false
+  P(m, "CloudFloor", V3(3400, 40, 3400), CF(center.X, topY - 70, center.Z), warm and C(255, 232, 214) or C(236, 244, 255), M.SmoothPlastic).CastShadow = false
   local function billow(x, z, y, r, tint)
-    local col = C(255, 255, 255):Lerp(tint, rng:NextNumber(0, 0.5))
+    local col = C(255, 255, 255):Lerp(warm and C(255, 214, 176) or tint, rng:NextNumber(0, 0.5))
     local b = P(m, "Cloud", V3(r * 2.2, r * 0.8, r * 1.9), CF(x, y, z), col, M.SmoothPlastic, Enum.PartType.Ball); b.CastShadow = false
     -- belly: darker, bluer
-    local u = P(m, "Belly", V3(r * 2.1, r * 0.5, r * 1.8), CF(x, y - r * 0.28, z), C(196, 212, 236), M.SmoothPlastic, Enum.PartType.Ball); u.CastShadow = false
+    local u = P(m, "Belly", V3(r * 2.1, r * 0.5, r * 1.8), CF(x, y - r * 0.28, z), warm and C(238, 196, 190) or C(196, 212, 236), M.SmoothPlastic, Enum.PartType.Ball); u.CastShadow = false
   end
   for i = 1, (n or 240) do
     local r = rng:NextNumber(34, 110)
@@ -219,6 +219,37 @@ function D.sky(F, center, topY, n)
     local h = rng:NextNumber(220, 380)
     P(m, "Peak", V3(260, h * 2, 260), CF(center.X + cos(a) * rr, topY + h * 0.15, center.Z + sin(a) * rr), C(150, 164, 190), M.Slate, Enum.PartType.Ball)
     P(m, "PeakSnow", V3(120, h * 0.6, 120), CF(center.X + cos(a) * rr, topY + h * 0.95, center.Z + sin(a) * rr), C(246, 250, 255), M.Snow, Enum.PartType.Ball)
+  end
+  return m
+end
+
+
+-- ===== little sailboats, wakes and floating crates on the open water (top-down shots): c = water point to scatter around =====
+function D.sailboats(F, c, n, rmin, rmax, skip)
+  local m = Instance.new("Model"); m.Name = "Sailboats"; m.Parent = F
+  local rng = Random.new(31)
+  local SAILS = {C(250, 248, 240), C(232, 80, 70), C(250, 214, 90), C(120, 176, 236)}
+  local made = 0
+  for i = 1, n * 4 do
+    if made >= n then break end
+    local a = rng:NextNumber(0, 2 * pi); local r = rng:NextNumber(rmin, rmax)
+    local p = V3(c.X + cos(a) * r, 0.9, c.Z + sin(a) * r)
+    if not (skip and skip(p)) then
+      made = made + 1
+      local yaw = rng:NextNumber(0, 2 * pi); local base = CF(p) * ANG(0, yaw, 0)
+      P(m, "Hull", V3(5.2, 1.9, 13), base * CF(0, 0.2, 0), C(150, 100, 60), M.WoodPlanks, Enum.PartType.Block)
+      P(m, "HullBow", V3(5.2, 1.9, 5), base * CF(0, 0.2, -8.2) * ANG(0, rad(0), 0), C(150, 100, 60), M.WoodPlanks, Enum.PartType.Ball)
+      P(m, "HullStripe", V3(5.3, 0.5, 13.2), base * CF(0, 0.9, 0), C(232, 224, 200), M.SmoothPlastic)
+      P(m, "Mast", V3(0.4, 14, 0.4), base * CF(0, 8, -1), C(110, 76, 46), M.Wood)
+      P(m, "Sail", V3(0.25, 11, 7), base * CF(0, 8.5, 2.6), SAILS[made % #SAILS + 1], M.Fabric)
+      P(m, "Jib", V3(0.2, 8, 4.4), base * CF(0, 6.5, -4.6) * ANG(rad(-6), 0, 0), SAILS[(made + 1) % #SAILS + 1], M.Fabric)
+      local wk = P(m, "Wake", V3(8, 0.1, 18), base * CF(0, -0.35, 8), C(232, 246, 255), M.SmoothPlastic); wk.Transparency = 0.55; wk.CastShadow = false
+    end
+  end
+  for i = 1, 14 do
+    local a = rng:NextNumber(0, 2 * pi); local r = rng:NextNumber(rmin * 0.8, rmax * 1.1)
+    local p = V3(c.X + cos(a) * r, 0.5, c.Z + sin(a) * r)
+    if not (skip and skip(p)) then P(m, "FloatCrate", V3(2.6, 1.6, 2.6), CF(p) * ANG(0, rng:NextNumber(0, 3), 0), C(170, 120, 70), M.WoodPlanks) end
   end
   return m
 end

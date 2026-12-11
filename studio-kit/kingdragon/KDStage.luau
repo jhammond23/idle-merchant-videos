@@ -367,6 +367,31 @@ function G.window()
     part(m, "Door", V3(2.6, 4, 0.4), at(x, 2, z - w * 0.45 - 0.2), C(100, 66, 40), M.WoodPlanks)
   end
   for i = 1, 12 do local a = i / 12 * math.pi * 0.9 + 0.1; part(m, "Peak", V3(300, 520, 300), at(math.cos(a) * 1300 - 200, 120, 1100 + math.sin(a) * 500), C(120, 134, 156), M.Slate, Enum.PartType.Ball) end
+  -- stone block facing around the window (rough, varied), so the wall reads as real masonry
+  do
+    local PAL = {C(176, 168, 158), C(160, 152, 146), C(190, 180, 166), C(148, 140, 136), C(182, 172, 160)}
+    local rng2 = Random.new(5)
+    local y = 14; local row = 0
+    while y < 124 do
+      local h = rng2:NextNumber(4.2, 5.4); local x = -44 + (row % 2) * 4.5
+      while x < 44 do
+        local w = rng2:NextNumber(7, 11); local cx, cy = x + w / 2, y + h / 2
+        local inWin = (cx + w / 2 > -7.2) and (cx - w / 2 < 7.2) and (cy + h / 2 > 60.5) and (cy - h / 2 < 77)
+        if not inWin then part(m, "FaceBlock", V3(w - 0.5, h - 0.5, 0.7), at(cx, cy, 1.7), PAL[rng2:NextInteger(1, #PAL)], M.Cobblestone) end
+        x = x + w
+      end
+      y = y + h; row = row + 1
+    end
+  end
+  -- throne-room interior seen through the window: gold-striped tapestries, a crest, sconces, a chandelier, a long carpet, a bookshelf
+  for i = -3, 3 do part(m, "TapestryStripe", V3(1.4, 38, 0.3), at(i * 5.4, 70, -21.4), (i % 2 == 0) and C(214, 168, 62) or C(96, 36, 52), M.Fabric) end
+  ball(m, "CrestDisc", V3(9, 9, 0.5), at(0, 72, -21), C(236, 190, 70), M.Neon).Transparency = 0.1
+  part(m, "CrestBar", V3(1.4, 6, 0.6), at(0, 72, -20.7), C(120, 40, 50), M.Fabric); part(m, "CrestBar", V3(6, 1.4, 0.6), at(0, 73, -20.7), C(120, 40, 50), M.Fabric)
+  for _, sx in ipairs({-15, 15}) do local sc = ball(m, "Sconce", V3(1.8, 2.4, 1.8), at(sx, 70, -16), C(255, 176, 80), M.Neon); light(sc, C(255, 190, 110), 1.6, 26) end
+  for k = 0, 7 do local a = k * pi / 4; ball(m, "ChandBulb", V3(0.9, 1.2, 0.9), at(math.cos(a) * 3.2, 75.4, -11 + math.sin(a) * 3.2), C(255, 226, 150), M.Neon) end
+  part(m, "ChandRing", V3(7.2, 0.4, 7.2), at(0, 75, -11), C(200, 160, 60), M.Metal, Enum.PartType.Cylinder).CFrame = at(0, 75, -11) * ANG(0, 0, rad(90))
+  part(m, "Carpet", V3(8, 0.15, 21), at(0, 60.1, -11), C(150, 36, 46), M.Fabric)
+  for r2 = 0, 3 do part(m, "ShelfBook", V3(0.8, 9, 6), at(-18.8, 66 + r2 * 4, -10), C(96 + r2 * 20, 60, 40), M.Wood) end
   -- the king leaning out of the window (looking +Z)
   local king = cast("King", "King", O + V3(0, 59.8, -0.4), O + V3(0, 60, 100), m)
   return m, king
@@ -403,6 +428,9 @@ function G.far()
   local gl = ball(m, "GroundGlow", V3(220, 30, 180), at(0, 470, 0), C(255, 120, 40), M.Neon); gl.Transparency = 0.3
   light(gl, C(255, 150, 70), 8, 140)
   emitter(gl, "Embers", {rate = 12, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 150, 60), s0 = 3, s1 = 0.5, a0 = 0, l0 = 4, l1 = 6, v0 = 8, v1 = 16, spread = 30, le = 1, li = 0})
+  local gd = ball(m, "GlowDisc", V3(560, 22, 460), at(0, 448, 0), C(255, 120, 32), M.Neon); gd.Transparency = 0.15
+  local gd2 = ball(m, "GlowDisc2", V3(900, 40, 760), at(0, 430, 0), C(255, 150, 60), M.Neon); gd2.Transparency = 0.6
+  for i = 0, 9 do local a = i / 10 * pi * 2; local sh = part(m, "GlowShaft", V3(16, 190, 16), at(cos(a) * 130, 540, sin(a) * 100) * ANG(sin(a) * 0.2, 0, cos(a) * 0.2), C(255, 150, 60), M.Neon); sh.Transparency = 0.88 end
   -- a river of faint orange cracks down the mountain
   for i = 1, 14 do part(m, "Crack", V3(2, 1, 40 + i * 4), at(math.sin(i) * 80, 440 - i * 24, 120 + i * 40) * ANG(0, rad(i * 21), 0), C(255, 120, 40), M.Neon).Transparency = 0.45 end
   return m
