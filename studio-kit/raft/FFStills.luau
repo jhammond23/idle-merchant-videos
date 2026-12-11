@@ -251,14 +251,14 @@ function ST.eyeNeon(A, pos, d, look, open)
     local x = K.part(f, n, V3(0.4, dd, dd), cf * CF(0, 0, -z) * ANG(0, rad(90), 0), col, mat, Enum.PartType.Cylinder)
     x.CastShadow = false; if tr then x.Transparency = tr end; return x
   end
-  disc("Glow", d * 1.35, 0, C(255, 140, 30), M.Neon, 0.6)
-  disc("Rim", d * 1.06, 0.2, C(150, 66, 8), M.Neon)
-  disc("Iris", d, 0.4, C(255, 170, 30), M.Neon)
-  disc("IrisMid", d * 0.68, 0.6, C(255, 214, 90), M.Neon)
-  disc("IrisCore", d * 0.34, 0.8, C(255, 246, 200), M.Neon)
+  disc("Glow", d * 1.35, 0, C(150, 60, 8), M.Neon, 0.7)
+  disc("Rim", d * 1.06, 0.2, C(90, 34, 4), M.Neon)
+  disc("Iris", d, 0.4, C(210, 104, 8), M.Neon)
+  disc("IrisMid", d * 0.68, 0.6, C(236, 150, 30), M.Neon)
+  disc("IrisCore", d * 0.34, 0.8, C(250, 196, 90), M.Neon)
   for k = 0, 17 do
     local a = rad(k * 20)
-    local s = K.part(f, "Fleck", V3(d * 0.025, d * 0.3, 0.3), cf * CF(math.cos(a) * d * 0.33, math.sin(a) * d * 0.33, -0.9) * ANG(0, 0, a + rad(90)), (k % 2 == 0) and C(255, 240, 190) or C(190, 100, 20), M.Neon); s.CastShadow = false
+    local s = K.part(f, "Fleck", V3(d * 0.025, d * 0.3, 0.3), cf * CF(math.cos(a) * d * 0.33, math.sin(a) * d * 0.33, -0.9) * ANG(0, 0, a + rad(90)), (k % 2 == 0) and C(250, 190, 90) or C(120, 50, 6), M.Neon); s.CastShadow = false
   end
   local pu = K.part(f, "Pupil", V3(d * 0.13, d * 0.74 * (open or 0.85), 0.5), cf * CF(0, 0, -1.1), C(4, 4, 8), M.SmoothPlastic); pu.CastShadow = false
   local pc = K.part(f, "PupilEndA", V3(0.5, d * 0.13, d * 0.13), cf * CF(0, d * 0.37 * (open or 0.85), -1.1) * ANG(0, rad(90), 0), C(4, 4, 8), M.SmoothPlastic, Enum.PartType.Cylinder)
@@ -279,7 +279,7 @@ ST.S.eyetop = function(A)
   ST.eyeNeon(A, V3(P.X + 1, -7, P.Z + 2), 30, V3(P.X + 1, 100, P.Z - 30), 0.85)
   local lk = K.part(A, "KidUnderLight", V3(1, 1, 1), CF(P.X, -1, P.Z), C(255, 255, 255), M.SmoothPlastic); lk.Transparency = 1
   local sl = Instance.new("SpotLight"); sl.Face = Enum.NormalId.Top; sl.Color = C(255, 190, 80); sl.Brightness = 5; sl.Range = 14; sl.Angle = 80; sl.Parent = lk
-  local cam = CFrame.lookAt(V3(P.X + 16, 30, P.Z - 30), V3(P.X + 1, -4, P.Z + 3))
+  local cam = CFrame.lookAt(V3(P.X + 12, 46, P.Z - 26), V3(P.X + 1, -4, P.Z + 1))
   return {light = "ff_night", over = {water = {C(20, 60, 110), 0.95, 0.35, 0.05, 4}}, cam = cam, V = 66}
 end
 
