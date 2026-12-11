@@ -198,8 +198,8 @@ mk(603, "ff_gold", function(lt, dur, S, t)
   opening(S, t)
   tick(S, S._cr, t)
   local u = sm(-0.4, dur + 0.4, lt)
-  local pos = V3(64003.5, 6.3, -1796):Lerp(V3(64002, 6.6, -1818), u)
-  return look(pos, V3(63999.5, 8.2, -1862)), 50, 0.002
+  local pos = V3(64003.5, 10.8, -1798):Lerp(V3(64002, 10.4, -1820), u)
+  return look(pos, V3(63999.5, 7.0, -1862)), 50, 0.002
 end, {need = {"HeroKid"}, focus = function(lt) return 44 - 22 * sm(-0.4, 2.1, lt) end, focusR = 30, far = 0.25,
   init = function(S) openingInit(S, {{"laugh", 4}, {"point", 3}, {"idle", 1}}, nil, 300, 1.6, "overlooked") end})
 
@@ -220,7 +220,7 @@ mk(605, "ff_gold", function(lt, dur, S, t)
   tick(S, S._cr, t)
   local H = mark(S, "sonHead")
   local u = sm(-0.4, dur + 0.4, lt)
-  local pos = H + V3(-3.0, -3.5, 3.5):Lerp(V3(-2.6, -3.3, 2.9), u)
+  local pos = H + V3(2.6, -3.2, 4.4):Lerp(V3(2.2, -3.0, 3.8), u)
   return look(pos, H + V3(0, -0.4, 0)), 46, 0.0015
 end, {need = {"CaptainSon"}, focus = 5.5, focusR = 2.5, far = 0.45,
   init = function(S) openingInit(S, {{"laugh", 3}, {"cheer", 1}, {"idle", 1}}, V3(64000, 5, -1900), 120, 0, "overlooked") end})
@@ -299,9 +299,9 @@ mk(608, "ff_gold", function(lt, dur, S, t)
   if kid then M.idle(kid, t, 1.3); M.over(kid, {neck = {0.2, 0.3, 0}, waist = {0.25, 0, 0}, rs = {2.4 + 0.35 * sin(t * 15), 0, 0.5}, re = {0.4, 0, 0}, ls = {2.1 + 0.35 * cos(t * 13), 0, -0.6}, le = {0.5, 0, 0}, rh = {1.5, 0, 0.1}, lh = {1.5, 0, -0.1}, rk = {-2.0, 0, 0}, lk = {-1.6, 0, 0}}) end
   tick(S, S._cr, t)
   local u = sm(-0.4, dur + 0.4, lt)
-  local c = mark(S, "cam")
-  local pos = c + V3(0.1 * u, 0.08 * u, 0.3 * u)
-  return look(pos, c + V3(-13.4, 3.0, -14.9)), 80, 0.002 + 0.012 * math.exp(-((lt - 0.38) / 0.08) ^ 2)
+  local c = mark(S, "cam") + V3(-0.8, -0.75, -0.8)
+  local pos = c + V3(0.1 * u, 0.06 * u, 0.3 * u)
+  return look(pos, c + V3(-13.4, 3.4, -14.9)), 76, 0.002 + 0.012 * math.exp(-((lt - 0.38) / 0.08) ^ 2)
 end, {need = {"HeroKid", "CaptainSon", "HeroRaft"}, focus = 9, focusR = 7, far = 0.3,
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._splashed = nil
@@ -384,7 +384,7 @@ local function lerpPre(a, b, x)
 end
 mk(611, "ff_gold", function(lt, dur, S, t)
   local u = sm(-0.5, dur + 0.5, lt)
-  S._ffOver = lerpPre(GOLD, SUN, u)
+  S._ffOver = lerpPre(GOLD, SUN, 0.7 * u); S._ffOver.ex = (S._ffOver.ex or 0) + 0.45 * u
   local R = mark(S, "raft")
   local raft, kid = act(S, "HeroRaft"), act(S, "HeroKid")
   if raft then
@@ -412,11 +412,11 @@ mk(611, "ff_gold", function(lt, dur, S, t)
       if tr then tr.CFrame = bcf * CF(0.3, 0, 0) * ANG(0, 0, -flap) * CF(2.9, 0, 0) * ANG(0, 0, -flap * 0.6) end
     end
   end
-  local h = lerp(34, 420, ein(u))
+  local h = lerp(34, 300, ein(u))
   local ang = 0.35 * u
   local c = (raft and raft:GetPivot().Position) or R
   return look(c + V3(0, h, 0.01), c, V3(sin(ang), 0, -cos(ang))), 60, 0.001
-end, {need = {"HeroRaft", "HeroKid", "Gull1"}, focus = function(lt, dur) return lerp(34, 420, ein(sm(-0.5, dur + 0.5, lt))) end, focusR = 200, far = 0.05,
+end, {need = {"HeroRaft", "HeroKid", "Gull1"}, focus = function(lt, dur) return lerp(34, 300, ein(sm(-0.5, dur + 0.5, lt))) end, focusR = 200, far = 0.05,
   init = function(S) S._r0 = nil; S._kOff = nil; local kid = act(S, "HeroKid"); prep({kid}); kidFace(S, kid, "overlooked") end})
 
 -- ================= 612  On the third night,  (water level, the moon path, the raft a silhouette) =================
@@ -552,14 +552,16 @@ mk(632, "ff_gold", function(lt, dur, S, t)
   local u = sm(-0.4, dur + 0.4, lt)
   local c = mark(S, "cam")
   local pos = c + V3(0.1 * u, 0.08 * u, 0.3 * u)
-  -- first the grown captain himself (low, looking up at the coat and tricorn), then a whip down to the boot: the mirror of 608
+  -- first the grown captain himself (low, from the front: coat, tricorn, smug), then a whip to the boot angle: the mirror of 608
   local H = mark(S, "capHead")
-  local w = sm(tK - 0.5, tK - 0.18, lt)
-  local tA = H + V3(0, -0.6, 0)
-  local tB = c + V3(-13.4, 4.2, -14.9)
-  local dirA, dirB = (tA - pos).Unit, (tB - pos).Unit
-  local dir = dirA:Lerp(dirB, w).Unit
-  return look(pos, pos + dir * 20), lerp(58, 80, w), 0.002 + 0.006 * math.sin(math.pi * w) + 0.012 * math.exp(-((lt - tK - 0.02) / 0.08) ^ 2)
+  local w = sm(tK - 0.42, tK - 0.12, lt)
+  local cB = c + V3(-0.8, -0.75, -0.8)
+  local pA = V3(63992.2, 6.0, -1854.2) + V3(0.3 * u, 0, -0.2 * u)
+  local tA = H + V3(0, -1.2, 0)
+  local tB = cB + V3(-13.4, 4.0, -14.9)
+  local pos = pA:Lerp(cB, w)
+  local tgt = tA:Lerp(tB, w)
+  return look(pos, tgt), lerp(56, 76, w), 0.002 + 0.008 * math.sin(math.pi * w) + 0.012 * math.exp(-((lt - tK - 0.02) / 0.08) ^ 2)
 end, {need = {"Captain", "LittleKid", "HeroRaft"}, focus = 9.5, focusR = 7, far = 0.3,
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._splashed = nil
