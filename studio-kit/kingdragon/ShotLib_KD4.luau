@@ -324,7 +324,7 @@ mk(432, LT, function(lt, dur, S)
   -- face to face: in front of the lowered head along its gaze, just behind the kid, who is small in the foreground
   local fd = (mz - p); fd = fd.Magnitude > 0.1 and fd.Unit or cf.LookVector
   do
-    local m2 = workspace:GetAttribute("K432M") or "22,7,2"
+    local m2 = workspace:GetAttribute("K432M") or "0"
     local t2 = string.split(m2, ",")
     if t2[1] ~= "0" then
       local fdist, sd2, up2 = tonumber(t2[1]), tonumber(t2[2]), tonumber(t2[3])
