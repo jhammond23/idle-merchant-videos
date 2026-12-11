@@ -63,29 +63,9 @@ end
 function CA.pose(m, spec)
   local rots = {}
   for k, v in pairs(spec) do rots[J[k] or k] = ANG(v[1] or 0, v[2] or 0, v[3] or 0) end
-  if RunSvc:IsRunning() then
-    for _, e in ipairs(joints(m)) do local r = rots[e.j.Name]; if r then e.j.Transform = r end end
-    return
+  for _, d in ipairs(m:GetDescendants()) do
+    if (d:IsA("AnimationConstraint") or d:IsA("Motor6D")) and rots[d.Name] then d.Transform = rots[d.Name] end
   end
-  local list = joints(m)
-  local root = m:FindFirstChild("HumanoidRootPart")
-  local rest = {}
-  for i, e in ipairs(list) do rest[i] = e.p0.CFrame:ToObjectSpace(e.p1.CFrame) end
-  local newCF = {[root] = root.CFrame}
-  local order = {}
-  local progress = true
-  while progress do
-    progress = false
-    for i, e in ipairs(list) do
-      if newCF[e.p0] and not newCF[e.p1] then
-        local J0 = e.a0 and e.a0.CFrame or e.j.C0
-        local r = rots[e.j.Name] or CF()
-        newCF[e.p1] = newCF[e.p0] * J0 * r * J0:Inverse() * rest[i]
-        order[#order + 1] = e.p1; progress = true
-      end
-    end
-  end
-  for _, p in ipairs(order) do p.CFrame = newCF[p] end
 end
 CA.POSES = {
   laugh = {neck = {0.35, 0, 0}, waist = {0.18, 0, 0}, rs = {1.4, 0, 0.2}, re = {0.3, 0, 0}, ls = {0.35, 0, -0.5}, le = {1.4, 0, 0}},
