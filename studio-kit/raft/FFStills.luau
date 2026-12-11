@@ -426,7 +426,7 @@ ST.S.seaup = function(A)
   local spots = {}
   for i = 1, 10 do spots[#spots + 1] = {V3(64000 + ((i % 2 == 0) and -4.5 or 4.5), 5, tip.Z - 20 + i * 1.6), V3(64020, 80, tip.Z + 300)} end
   CA.crowd(A, spots, {poses = {"gasp", "point"}, face = "shock", seed = 7})
-  local cam = CFrame.lookAt(V3(63994, 16, tip.Z - 70), V3(64012, 92, WZ))
+  local cam = CFrame.lookAt(V3(64000, 24, tip.Z - 62), V3(64012, 96, WZ))
   return {light = "ff_clear", cam = cam, V = 76}
 end
 
