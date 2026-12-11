@@ -181,7 +181,7 @@ mk(440, "kd_awe", function(lt, dur, S)
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
   local ang = rad(lerp(-20, 35, u))
   local c = mp.Position
-  return K.cam(c + V3(sin(ang) * 46, 3 + 6 * u, cos(ang) * 46), c + V3(0, 2, 0)), 56, 0.003
+  return K.cam(c + V3(sin(ang) * 36, 3 + 5 * u, cos(ang) * 36), c + V3(0, 2, 0)), 52, 0.003
 end, {init = function(S)
   X.clear(); X.cloudSea(SKY, SKY.Y - 20, 240, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
