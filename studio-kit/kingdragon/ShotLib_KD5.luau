@@ -71,6 +71,7 @@ mk(419, "kd_basement", function(lt, dur, S)
   X.h.castle:seek(1.35 + math.max(lt, 0))
   local tIg, tOut = 2.25, 3.3
   if cap then
+    for _, ac in ipairs(cap:GetChildren()) do if ac:IsA("Accessory") and ac.Name:find("Helmet") then ac:Destroy() end end   -- bare head: the face reads under the plume
     pivot(cap, OC + V3(-2, 0.3, -42), OC + V3(0, 0, -100), 0.3 + (cap:GetAttribute("Hip") or 3)); M.idle(cap, lt, 3); K.over(cap, {neck = {rad(-3), 0, 0}})
     K.face(cap, lt < tIg and "smug" or (lt < tOut and "shock" or "open"))
     local tip = cap:FindFirstChild("FeatherTip", true)
