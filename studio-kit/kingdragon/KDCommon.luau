@@ -13,7 +13,7 @@ K.GO, K.SNAP, K.WHICH = 66.665, 67.81, 76.63
 -- set origins (all far from the other worlds; StreamingEnabled is off). Each shot stages only its own set(s).
 K.P = {
   bake = V3(40000, 0, 0), throne = V3(40600, 0, 0), frozen = V3(40600, 0, 500), window = V3(41200, 0, 0), harbor = V3(41800, 0, 0),
-  cliff = V3(42400, 0, 0), field = V3(43000, 0, 0), basement = V3(43600, 0, 0), sky = V3(44200, 2400, 0), far = V3(44800, 0, 0), forge = V3(45400, 0, 0), stairs = V3(46000, 0, 0),
+  cliff = V3(42400, 0, 0), field = V3(43000, 0, 0), basement = V3(43600, 0, 0), sky = V3(44200, 2400, 0), far = V3(44800, 0, 0), forge = V3(45400, 0, 0), stairs = V3(46000, 0, 0), cut = V3(47000, 0, 0), hb = V3(48000, 0, 0), st2 = V3(49000, 0, 0), fg2 = V3(50000, 0, 0), sky2 = V3(51000, 3000, 0), far2 = V3(52000, 0, 0),
 }
 K.FOCUS = V3(40000, 10, 0)
 
@@ -100,7 +100,7 @@ function K.mk(L, n, light, fn, o)
     init = function(S) pcall(function() workspace.Terrain.Decoration = false end)
       if _G.KD_LASTLIGHT ~= light then _G.KD_LASTLIGHT = light; if o.probe then task.wait(o.probe) end end   -- the lighting probe lags ~8 s behind a new preset: let it settle before the take
       if o.init then o.init(S, t1 - t0, t0) end end,
-    update = function(t, k, S) S.light(S._kdLt or light); return fn(t - t0, t1 - t0, S, t) end}   -- re-apply the preset every frame: something resets the lighting mid-take
+    update = function(t, k, S) S.light(S._kdLt or light); if _G.KDCAM then local c = _G.KDCAM; return K.cam(c[1], c[2]), c[3] or 60, 0.002 end; return fn(t - t0, t1 - t0, S, t) end}   -- re-apply the preset every frame: something resets the lighting mid-take
   return L[n]
 end
 -- joint override: Motion.over in play, plus a direct Transform in Edit (previews)

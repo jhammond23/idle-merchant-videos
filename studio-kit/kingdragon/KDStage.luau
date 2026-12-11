@@ -434,4 +434,5 @@ S[435] = function() G.window() end
 S[439] = function() G.frozen() end
 S[441] = function() G.far(); G.sky() end
 for _, n in ipairs({401, 402, 403, 405, 406, 407, 408, 410, 411, 413, 420, 423}) do S[n] = function() G.basement(true) end end
+setmetatable(S, {__index = function() return function() end end})
 return G
