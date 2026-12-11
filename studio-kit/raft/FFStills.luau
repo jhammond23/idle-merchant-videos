@@ -719,6 +719,7 @@ ST.S.carve = function(A)
   local rcY = 5 + 0.62
   local raft = W.raft(A, CF(V3(hand.X - 2.6, rcY, hand.Z + 0.4)) * ANG(0, rad(90), 0), {name = "HeroRaft", s = 1, carve = {text = "FISH F", font = Enum.Font.PermanentMarker, rot = 180}})
   local deckTop = rcY + 0.71
+  for _, d in ipairs(raft:GetDescendants()) do if d:IsA("TextLabel") then d.TextWrapped = false; d.Text = "FISH F" end end -- one line: the last F ends at the nail
   -- an iron nail held point-down, its tip biting the plank at the end of the last letter
   local tip = V3(hand.X - 0.2, deckTop, hand.Z + 0.1)
   local top = hand + V3(0, 0.3, 0)
@@ -732,7 +733,7 @@ ST.S.carve = function(A)
   -- looking down over the planks from the open side: the words read left to right and END at the nail
   local tgt = V3(hand.X - 2.3, deckTop, hand.Z + 0.2)
   local cam = CFrame.lookAt(tgt + V3(0, 9.6, 5.2), tgt, V3(0, 0, -1))
-  return {light = "ff_gold", over = {focus = 10.9, focusR = 3.5, far = 0.4, near = 0}, cam = cam, V = 52}
+  return {light = "ff_gold", over = {focus = 10.9, focusR = 6, far = 0.25, near = 0}, cam = cam, V = 50}
 end
 
 -- 638 the grown captain, pale, pointing up: "You were the weakest!"
