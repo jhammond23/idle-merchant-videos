@@ -56,6 +56,7 @@ function W.purge() local f = workspace:FindFirstChild("FF"); if f then f:Destroy
 -- coast: the town hill north of the quay, two headlands, hills behind
 function W.coast()
   local qz = K.O.quay.Z
+  for x = 61800, 66399, 1150 do T:FillBlock(CF(x + 575, 150, -2676), V3(1150, 400, 1248), M.Air); task.wait() end
   T:FillBlock(CF(64000, -19, qz - 600), V3(2600, 50, 1196), M.Ground)
   T:FillBlock(CF(64000, -26, qz + 120), V3(900, 8, 240), M.Sand)
   for _, row in ipairs({{-2100, 6}, {-2140, 16}, {-2178, 26}, {-2216, 36}, {-2254, 46}}) do
@@ -72,7 +73,7 @@ function W.coast()
   T:FillBall(V3(64600, -40, qz - 10), 120, M.Grass)
   for x = 62000, 63300, 130 do T:FillBall(V3(x, -70, qz - 20 + ((x / 130) % 3) * 30), 110, M.Rock) end
   for x = 64750, 66200, 130 do T:FillBall(V3(x, -70, qz - 10 + ((x / 130) % 3) * 30), 110, M.Rock) end
-  for x = 62000, 66200, 200 do T:FillBall(V3(x, -30, qz - 160), 140, M.Grass) end
+  for x = 62000, 66200, 200 do if x < 63250 or x > 64750 then T:FillBall(V3(x, -30, qz - 160), 140, M.Grass) end end
   return "coast"
 end
 
