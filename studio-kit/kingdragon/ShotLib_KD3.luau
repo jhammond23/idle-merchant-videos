@@ -155,8 +155,8 @@ local function openFrame(S, T, cpos, clook)
   for k, b in ipairs(H.leafBands) do b.CFrame = lcf * CF(0, -4.2 + k * 3.0, 0); b.Transparency = wa end
   local open = T >= BANG
   H.glow.Transparency = open and 0 or 1
-  H.doorLight.Brightness = open and (1.2 + 3 * math.exp(-(T - BANG) / 0.5)) or 0
-  H.doorLight.Parent.Position = R(3, 7, -51)
+  H.doorLight.Brightness = open and (0.5 + 1.4 * math.exp(-(T - BANG) / 0.4)) or 0
+  H.doorLight.Parent.Position = R(3, 7, -60)
   -- the kid steps through with the bucket
   local h = H.hero
   if h then
