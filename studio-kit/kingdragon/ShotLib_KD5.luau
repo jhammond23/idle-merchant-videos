@@ -181,7 +181,7 @@ mk(440, "kd_cloudsky", function(lt, dur, S)
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
   local ang = rad(lerp(-20, 35, u))
   local c = mp.Position
-  return K.cam(c + V3(sin(ang) * 120, 4 + 10 * u, cos(ang) * 120), c + V3(0, 6, 0)), 58, 0.003
+  return K.cam(c + V3(sin(ang) * 80, 4 + 10 * u, cos(ang) * 80), c + V3(0, 6, 0)), 58, 0.003
 end, {init = function(S)
   X.clear(); X.cloudSea(SKY, SKY.Y - 20, 240)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
@@ -199,7 +199,7 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * ANG(0, rad(180), 0)); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
   local u = clamp(t / (dur + 1.0), 0, 1)
   if lt > dur - 0.1 then S.flashLevel = -1 else S.flashLevel = nil end
-  return K.cam(mp.Position + V3(4.5 - 1.5 * u, 3.2, 7 - 2 * u), FP + V3(0, 560, 0)), lerp(58, 46, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
+  return K.cam(mp.Position + V3(7 - 2 * u, 12 - 2 * u, 30 - 6 * u), FP + V3(0, 556, 0)), lerp(60, 46, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
 end, {init = function(S)
   X.clear(); X.cloudSea(P.far, 470, 160)
   local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(0, 640, 430)))); X.h.E = E
