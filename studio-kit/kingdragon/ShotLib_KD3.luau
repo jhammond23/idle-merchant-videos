@@ -68,8 +68,8 @@ mk(405, LT, function(lt, dur, S)
   X.cues(E, {{0.9, function(E) E:sniff() end}}, lt, 0.65 + math.max(lt, 0) * 0.5); X.h.castle:seek(1.35 + math.max(lt, 0))
   if h then place(h, R(0.5, 0.3, -47), R(6, 0, -34), hy(h)); M.idle(h, lt); K.face(h, "deadpan"); K.over(h, {ls = {rad(160), 0, rad(8)}, le = {rad(-10), 0, 0}}) end
   local z = sm(1.95, 2.2, lt)
-  local pos = R(4, 0.8, -60 + 8 * sm(0, 3.4, lt))
-  return K.cam(pos, R(6.5, 5.2, -38.3)), lerp(58, 26, z), 0.002 + 0.01 * math.exp(-((lt - 2.2) / 0.1) ^ 2)
+  local pos = R(-8 + 3 * sm(0, 3.4, lt), 4.6, -56 + 2 * sm(0, 3.4, lt))
+  return K.cam(pos, R(4.5, 4.6, -41)), lerp(54, 30, z), 0.002 + 0.01 * math.exp(-((lt - 2.2) / 0.1) ^ 2)
 end, {init = cutInit(), far = 0.2, focus = 16, focusR = 14})
 
 -- ===== 406  first night: sniffed, sneezed, eyebrows gone (symmetrical, deadpan) =====
