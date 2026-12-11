@@ -402,7 +402,7 @@ function W.palace(H)
     ball(P, "BalRing", 0.62, b0 + V3(0, 2.4, 0), marble, M.Marble)
     part(P, "BalCap", V3(1.0, 0.3, 1.0), CF(b0 + V3(0, 2.72, 0)), marble, M.Marble)
   end
-  st("Rail", V3(34.6, 0.9, 1.6), CF(base + V3(10, by + 3.3, 11.4)))
+  part(P, "Rail", V3(34.6, 0.6, 1.7), CF(base + V3(10, by + 3.2, 11.4)), marble, M.Marble)
   part(P, "RailMould", V3(35, 0.3, 1.9), CF(base + V3(10, by + 2.85, 11.4)), marble, M.Marble)
   for _, x in ipairs({-7.2, 27.2}) do st("Newel", V3(1.8, 4.2, 1.8), CF(base + V3(x, by + 2.1, 11.4))); ball(P, "NewelBall", 1.4, base + V3(x, by + 4.9, 11.4), C(236, 196, 90), M.Metal) end
   st("BalconyCorbel", V3(34, 2.4, 3), CF(base + V3(10, by - 2.6, 10.6)))

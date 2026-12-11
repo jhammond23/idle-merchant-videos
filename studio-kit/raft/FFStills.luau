@@ -560,11 +560,15 @@ ST.S.king2 = function(A)
   local dir = (p - camPos); dir = V3(dir.X, 0, dir.Z).Unit
   local side = V3(-dir.Z, 0, dir.X)
   local fg = {}
-  for i = 1, 6 do
-    local q = camPos + dir * (5.5 + (i % 2) * 1.6) + side * ((i - 3.5) * 1.9)
-    fg[#fg + 1] = {V3(q.X, camPos.Y - 7.4 - (i % 3) * 0.4, q.Z), V3(p.X, 40, p.Z)}
+  for i = 1, 7 do
+    local q = camPos + dir * (4.6 + (i % 2) * 1.2) + side * ((i - 4) * 1.7)
+    fg[#fg + 1] = {V3(q.X, camPos.Y - 6.3 - (i % 3) * 0.35, q.Z), V3(p.X, 40, p.Z)}
   end
-  CA.crowd(A, fg, {poses = {"point", "cheer", "laugh2", "point", "cheer", "laugh"}, seed = 12})
+  for i = 1, 8 do
+    local q = camPos + dir * 8.2 + side * ((i - 4.5) * 2.1)
+    fg[#fg + 1] = {V3(q.X, camPos.Y - 5.6 - (i % 2) * 0.4, q.Z), V3(p.X, 40, p.Z)}
+  end
+  CA.crowd(A, fg, {poses = {"point", "cheer", "laugh2", "point", "cheer", "laugh", "cheer", "laugh2", "point", "cheer", "laugh", "laugh2", "cheer", "point", "laugh"}, seed = 12})
   local tgt = p + V3(0, 5.0, 0)
   local cam = CFrame.lookAt(camPos, tgt + V3(0, -0.8, 0))
   return {light = "ff_gold", over = {focus = (tgt - camPos).Magnitude, focusR = 3, near = 0.9, far = 0.4}, cam = cam, V = 44}
