@@ -187,11 +187,11 @@ mk(440, "kd_dawn", function(lt, dur, S)
   local t = lt + 0.5
   X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:takeOff() end}}, lt, 0.5)
   local u = clamp(t / (dur + 1.0), 0, 1)
-  local K440 = {14, -4, -70, 10, 6}
+  local K440 = {8, -2, -120, 40, -70}
   do local ov = workspace:GetAttribute("K440"); if ov then K440 = {}; for _, v in ipairs(string.split(ov, ",")) do table.insert(K440, tonumber(v)) end end end
   local root = CF(SKY.X, SKY.Y - 60 + 85 * eout(u), SKY.Z - 30 + 60 * u) * ANG(rad(K440[1] + K440[2] * u), rad(180), 0)
   E.Model:PivotTo(root)
-  K.atm(0.1, 1.0, 1, Color3.fromRGB(255, 212, 165), Color3.fromRGB(255, 160, 80))
+  K.atm(0.08, 0.6, 1, Color3.fromRGB(255, 244, 232), Color3.fromRGB(255, 205, 150))
   local sk = game.Lighting:FindFirstChildOfClass("Sky"); if sk then sk.SunAngularSize = 4 end
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
