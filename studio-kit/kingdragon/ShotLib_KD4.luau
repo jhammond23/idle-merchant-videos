@@ -157,9 +157,13 @@ mk(424, LT, function(lt, dur, S)
     end
     local gp0 = E.LeftGaze.WorldPosition
     local dir = (hh.Position - gp0).Unit
-    local base = gp0 + dir * 2.3 + V3(0, 0.25, 0)
-    local cf0 = CFrame.lookAt(base, base + dir)
-    X.h.kr[1].CFrame = cf0 * CF(0, -0.22, 0); X.h.kr[2].CFrame = cf0 * CF(0, 0.2, 0); X.h.kr[3].CFrame = cf0 * CF(0, 0.34, 0)
+    local gr0 = E.RightGaze.WorldPosition
+    local outv = V3(gp0.X - gr0.X, 0, gp0.Z - gr0.Z).Unit
+    local nrm = (outv * 0.75 + dir * 0.65).Unit
+    local base = gp0 + nrm * 2.2
+    local cf0 = CFrame.lookAt(base, base + nrm)
+    X.h.kr[1].Size = V3(0.9, 1.3, 0.2); X.h.kr[2].Size = V3(0.7, 0.7, 0.7); X.h.kr[3].Size = V3(0.8, 0.36, 0.8)
+    X.h.kr[1].CFrame = cf0 * CF(0, -0.55, 0); X.h.kr[2].CFrame = cf0 * CF(0, 0.5, 0); X.h.kr[3].CFrame = cf0 * CF(0, 0.85, 0)
     local vis = (lt >= 1.9) and 0.05 or 1
     for _, q in ipairs(X.h.kr) do q.Transparency = vis end
   end
@@ -173,7 +177,7 @@ mk(424, LT, function(lt, dur, S)
     -- last cut: from the kid's side, straight at the eye so the kid shows in the reflection
     local gp1 = E.LeftGaze.WorldPosition
     local dk = (hh.Position - gp1).Unit
-    local d2, s2 = 10, 3
+    local d2, s2 = 8, 2
     if ov then local t = string.split(ov, ","); d2, s2 = tonumber(t[1]) or d2, tonumber(t[2]) or s2 end
     local gr = E.RightGaze.WorldPosition
     local out = V3(gp1.X - gr.X, 0, gp1.Z - gr.Z).Unit
