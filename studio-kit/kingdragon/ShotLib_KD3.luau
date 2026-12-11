@@ -33,10 +33,10 @@ end end
 local LIGHTSVC = game:GetService("Lighting")
 local C3 = Color3.fromRGB
 local OPENB = {[401] = 0, [402] = 3.378, [403] = 6.165}
-local KFT = {0, 1.6, 3.38, 4.2, 4.8, 5.35, 5.85, 6.25, 6.9, 7.77, 8.4}
-local KFP = {R(0, 52, -158), R(2, 42, -136), R(20, 19, -104), R(54, 8, -62), R(53, 5, -34), R(36, 11, -25), R(17, 15, -19), R(12, 13, -20), R(10.5, 12, -24), R(8, 11, -29), R(7, 10.5, -32)}
-local KFQ = {R(0, 50, 0), R(0, 32, -4), R(28, 10, -14), R(47, 4, -20), R(40, 5, -19), R(22, 14, -16), R(10, 17, -14), R(4, 9, -46), R(3.5, 8, -48), R(3, 8, -48), R(3, 8, -48)}
-local KFF = {60, 58, 56, 54, 52, 50, 48, 46, 44, 42, 41}
+local KFT = {0, 1.6, 3.38, 4.2, 4.75, 5.2, 5.55, 5.9, 6.25, 6.9, 7.77, 8.4}
+local KFP = {R(0, 52, -158), R(-4, 42, -136), R(-26, 18, -106), R(-58, 8, -62), R(-56, 6, -40), R(-42, 8, -29), R(-28, 14, -28), R(-17, 18, -29), R(-17, 16, -31), R(-17, 15, -32), R(-15, 13, -33), R(-14, 12.5, -34)}
+local KFQ = {R(0, 50, 0), R(0, 32, -4), R(-20, 8, -14), R(-50, 3, -24), R(-44, 4, -21), R(-28, 8, -20), R(-14, 15, -19), R(-3, 18, -17), R(3, 7, -46), R(3, 7, -48), R(3, 7, -48), R(3, 7, -48)}
+local KFF = {60, 58, 56, 54, 52, 50, 48, 46, 44, 42, 41, 40}
 local function hz(arr, T, isNum)
   local n = #KFT
   T = clamp(T, KFT[1], KFT[n])
@@ -160,7 +160,7 @@ local function openFrame(S, T, cpos, clook)
   -- the kid steps through with the bucket
   local h = H.hero
   if h then
-    if T >= BANG + 0.12 then M.walk(h, T, BANG + 0.12, 8.6, V3(O.X + 3, 0, O.Z - 56), V3(O.X + 3.5, 0, O.Z - 33), {y = hy(h)}); K.face(h, "deadpan")
+    if T >= BANG + 0.12 then M.walk(h, T, BANG + 0.12, 8.0, V3(O.X + 3, 0, O.Z - 54), V3(O.X + 3, 0, O.Z - 44.5), {y = hy(h)}); K.face(h, "deadpan")
     else h:PivotTo(CF(O.X + 3, -300, O.Z - 60)) end
   end
   -- folk on top
@@ -182,6 +182,7 @@ local function openCam(T)
   if sh > 0 then pos = pos + V3(sin(T * 71) * sh, cos(T * 83) * sh, sin(T * 59) * sh * 0.5) end
   return pos, tgt, fov
 end
+_G.KD_OPENCAM = openCam
 for _, n in ipairs({401, 402, 403}) do
   mk(n, "kd_day", function(lt, dur, S)
     local T = tonumber(workspace:GetAttribute("KDTT")) or (lt + OPENB[n])
