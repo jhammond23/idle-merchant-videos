@@ -295,7 +295,7 @@ mk(432, LT, function(lt, dur, S)
   local v = (hp - mid) * V3(1, 0, 1); v = v.Magnitude > 0.1 and v.Unit or X.dock.d
   local r = V3(0, 1, 0):Cross(v)
   -- face to face: behind and beside the kid, looking up into the lowered head; the kid small at the bottom of the frame
-  return K.cam(hp + v * lerp(7.5, 6.2, u) + r * 1.0 + V3(0, -0.2, 0), mid + V3(0, 1.6, 0)), lerp(52, 46, u), 0.002
+  return K.cam(hp - v * lerp(6.5, 5.2, u) + r * 0.9 + V3(0, 1.1, 0), mid + V3(0, 0.6, 0)), lerp(52, 46, u), 0.002
 end, {init = hbInit({town = true}), far = 0.1, focus = 25, focusR = 12})
 
 -- ===== 433  I climbed on and pointed. "Up." (the kid climbs the snout to the neck and points straight up; tilt up to the sky) =====
