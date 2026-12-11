@@ -375,9 +375,9 @@ mk(433, LT, function(lt, dur, S)
   end
   local u2 = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local mount = E.RiderMount.WorldPosition
-  local cr = tonumber(workspace:GetAttribute("K433")) or 6
-  local cd = tonumber(workspace:GetAttribute("K433D")) or 46
-  local cy = tonumber(workspace:GetAttribute("K433Y")) or 4
+  local cr = tonumber(workspace:GetAttribute("K433")) or 95
+  local cd = tonumber(workspace:GetAttribute("K433D")) or 0
+  local cy = tonumber(workspace:GetAttribute("K433Y")) or -6
   local pos = mount + X.dock.d * lerp(cd, cd - 4, u2) + X.dock.r * lerp(cr, cr - 4, u2) + V3(0, lerp(cy, cy + 3, u2), 0)
   local aimP = mount + V3(0, lerp(1, 15, sm(0.35, 1, u2)), 0)
   local hd = h and h:FindFirstChild("Head")
