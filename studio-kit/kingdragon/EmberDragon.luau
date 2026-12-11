@@ -1118,8 +1118,8 @@ local function construct(parent,cframe)
         if target~=nil then at(target) end
         if gaze~=target then refocus() end;gaze=target;begin();render();return self
     end
-    function api:lowerHead(target)
-        at(target);if gaze~=target then refocus() end;lower=target;gaze=target;pose("lower");blend("lower",1,1.75,0);blend("awake",1,.52,1);return self
+    function api:lowerHead(target,amount)
+        at(target);if gaze~=target then refocus() end;lower=target;gaze=target;pose("lower");blend("lower",tonumber(workspace:GetAttribute("KLOW")) or amount or 1,1.75,0);blend("awake",1,.52,1);return self
     end
     function api:speak(duration) pose("speak");action.duration=math.max(.05,duration or 1);return self end
     function api:rise() pose("rise");blend("coil",0,2.18,0);blend("lower",0,2.18,0);blend("awake",1,.6,1);return self end

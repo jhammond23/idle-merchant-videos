@@ -304,7 +304,7 @@ end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 100, fo
 mk(431, LT, function(lt, dur, S)
   local E = X.h.E
   local hh = heroHead()
-  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.2, function(E) E:lowerHead(hh) end}}, lt, 1.0)
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.2, function(E) E:lowerHead(hh, 0.5) end}}, lt, 1.0)
   townDo(lt, function(m, i, t) M.idle(m, t, i); K.face(m, "shock") end)
   if X.h.hero then M.idle(X.h.hero, lt); K.face(X.h.hero, "determined") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
