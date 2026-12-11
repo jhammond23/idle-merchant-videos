@@ -707,8 +707,8 @@ ST.S.kick = function(A)
     spots[#spots + 1] = {V3(64000 + side * (3.4 + row * 1.5), 5, z1 - 4.5 - math.floor((i - 1) / 2) * 1.5), V3(64000 + side * 0.5, 5, z1 + 4)}
   end
   CA.crowd(A, spots, {poses = {"laugh", "point", "laugh2", "laugh", "point"}, seed = 8})
-  local cam = CFrame.lookAt(V3(64008.5, 3.6, z1 + 7.5), V3(63999.5, 6.9, z1 - 3.5))
-  return {light = "ff_gold", over = {focus = 11, focusR = 5, far = 0.3}, cam = cam, V = 60}
+  local cam = CFrame.lookAt(V3(64002.2, 5.6, z1 + 12.5), V3(64000, 7.6, z1 - 3))
+  return {light = "ff_gold", over = {focus = 13, focusR = 5, far = 0.25}, cam = cam, V = 56}
 end
 
 -- 606 the carving: a nail scrapes FISH F... into the raft deck, curls of wood
