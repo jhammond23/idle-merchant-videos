@@ -20,16 +20,16 @@ function ST.act()
   return a
 end
 -- terrain extras that a still adds (the wall of water, the bulge); removed by ST.clearExtras()
-ST.extras = {}
+_G.FFEXTRAS = _G.FFEXTRAS or {}
 function ST.clearExtras()
-  for _, e in ipairs(ST.extras) do T:FillBlock(e[1], e[2], M.Air) end
-  ST.extras = {}
+  for _, e in ipairs(_G.FFEXTRAS) do T:FillBlock(e[1], e[2], M.Air) end
+  _G.FFEXTRAS = {}
 end
-local function waterBlock(cf, size) T:FillBlock(cf, size, M.Water); ST.extras[#ST.extras + 1] = {cf, size} end
+local function waterBlock(cf, size) T:FillBlock(cf, size, M.Water); table.insert(_G.FFEXTRAS, {cf, size}) end
 local function waterBall(c, r)
   T:FillBall(c, r, M.Water)
   local top = c.Y + r
-  if top > 0 then ST.extras[#ST.extras + 1] = {CF(c.X, top / 2 + 0.01, c.Z), V3(r * 2 + 8, top + 0.02, r * 2 + 8)} end
+  if top > 0 then table.insert(_G.FFEXTRAS, {CF(c.X, top / 2 + 0.01, c.Z), V3(r * 2 + 8, top + 0.02, r * 2 + 8)}) end
 end
 
 -- serpent with an optional rider standing on its head top
