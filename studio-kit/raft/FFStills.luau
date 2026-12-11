@@ -756,8 +756,9 @@ ST.S.heroclose = function(A)
   CA.freeze(hero)
   local hp = hero:FindFirstChild("Head").Position
   local fwd = V3(64000, hp.Y, tip.Z - 200) - hp; fwd = fwd.Unit
-  local cam = CFrame.lookAt(hp + fwd * 6.5 + V3(1.2, -0.6, 0), hp + V3(0, 0.1, 0))
-  return {light = "ff_gold", over = {focus = 6.6, focusR = 2.5, far = 0.45}, cam = cam, V = 36, play = true}
+  -- face and hair render fine in Edit here (no HeroFaceKit call), so this is an Edit capture; level camera puts the calm sea horizon behind his shoulders
+  local cam = CFrame.lookAt(hp + fwd * 8.2 + V3(1.4, 0.2, 0), hp + V3(0, -0.9, 0))
+  return {light = "ff_gold", over = {focus = 8.3, focusR = 2.5, far = 0.35}, cam = cam, V = 40}
 end
 
 -- 628 training: the kid tumbles off a (stand-in) serpent's head into the lagoon, big comic splash
