@@ -397,8 +397,8 @@ function G.far()
     part(m, "TowerRoof", V3(30, 34, 30), at(t[1], y0 + 96, t[2]), roof, M.Slate, Enum.PartType.Ball)
   end
   part(m, "WallA", V3(140, 34, 6), at(0, y0 + 17, 55), wall, M.Limestone); part(m, "WallB", V3(6, 34, 100), at(-62, y0 + 17, 8), wall, M.Limestone); part(m, "WallC", V3(6, 34, 100), at(62, y0 + 17, 8), wall, M.Limestone)
-  for wi = 0, 17 do local wx = -24 + (wi % 6) * 9.6; local wy = y0 + 22 + math.floor(wi / 6) * 26; part(m, "KeepWindow", V3(4, 9, 1), at(wx, wy, -25.5), C(255, 190, 80), M.Neon) end
-  for _, tw in ipairs({{-70, -20}, {70, -20}, {-52, 30}, {52, 30}, {0, 55}}) do for wy = 20, 70, 25 do part(m, "TowerWindow", V3(3.5, 8, 3.5), at(tw[1], y0 + wy, tw[2] - 13.5), C(255, 190, 80), M.Neon) end end
+  for wi = 0, 17 do local wx = -24 + (wi % 6) * 9.6; local wy = y0 + 22 + math.floor(wi / 6) * 26; part(m, "KeepWindow", V3(4, 9, 1), at(wx, wy, 25.5), C(255, 190, 80), M.Neon) end
+  for _, tw in ipairs({{-70, -20}, {70, -20}, {-52, 30}, {52, 30}, {0, 55}}) do for wy = 20, 70, 25 do part(m, "TowerWindow", V3(3.5, 8, 3.5), at(tw[1], y0 + wy, tw[2] + 13.5), C(255, 190, 80), M.Neon) end end
   -- the faint orange glow in the ground under the castle
   local gl = ball(m, "GroundGlow", V3(220, 30, 180), at(0, 470, 0), C(255, 120, 40), M.Neon); gl.Transparency = 0.3
   light(gl, C(255, 150, 70), 8, 140)
