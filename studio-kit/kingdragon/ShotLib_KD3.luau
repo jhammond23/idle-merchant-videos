@@ -84,8 +84,8 @@ mk(406, LT, function(lt, dur, S)
     X.h.fb = X.part("FireBall", V3(22, 22, 22), CF(pos), Color3.fromRGB(255, 120, 24), Enum.Material.Neon, Enum.PartType.Ball, 1)
     X.h.fb2 = X.part("FireCore", V3(14, 14, 14), CF(pos), Color3.fromRGB(255, 226, 120), Enum.Material.Neon, Enum.PartType.Ball, 1)
   end
-  X.h.fb.CFrame = CF(pos + V3(0, 0, 5)); X.h.fb.Transparency = 1 - clamp(fl * 1.3, 0, 1) * 0.9
-  X.h.fb2.CFrame = CF(pos + V3(0, 0, 4)); X.h.fb2.Transparency = 1 - clamp(fl * 1.3, 0, 1) * 0.95
+  X.h.fb.CFrame = CF(pos + V3(0, 0, 13)); X.h.fb.Transparency = 1 - clamp(fl * 1.3, 0, 1) * 0.9
+  X.h.fb2.CFrame = CF(pos + V3(0, 0, 11)); X.h.fb2.Transparency = 1 - clamp(fl * 1.3, 0, 1) * 0.95
   if X.h.sooted then soot(h, true) end
   if lt >= 2.15 and not X.h.sooted then X.h.sooted = true; soot(h, true); X.puff(KID + V3(0, 5.5, -1), Color3.fromRGB(60, 56, 54), 26, 2.2, 1.6) end
   return K.cam(pos, R(3.4, 5.4, -44)), 40, 0.002 + 0.03 * math.exp(-((lt - 1.95) / 0.3) ^ 2)
