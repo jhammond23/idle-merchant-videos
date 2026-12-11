@@ -379,7 +379,10 @@ mk(433, LT, function(lt, dur, S)
   local cd = tonumber(workspace:GetAttribute("K433D")) or 46
   local cy = tonumber(workspace:GetAttribute("K433Y")) or 4
   local pos = mount + X.dock.d * lerp(cd, cd - 4, u2) + X.dock.r * lerp(cr, cr - 4, u2) + V3(0, lerp(cy, cy + 3, u2), 0)
-  return K.cam(pos, mount + V3(0, lerp(1, 15, sm(0.35, 1, u2)), 0)), lerp(60, 66, u2), 0.002
+  local aimP = mount + V3(0, lerp(1, 15, sm(0.35, 1, u2)), 0)
+  local hd = h and h:FindFirstChild("Head")
+  if hd then aimP = hd.Position + V3(0, 2, 0) end
+  return K.cam(pos + V3(0, 6, 0), aimP), lerp(46, 42, u2), 0.002
 end, {init = hbInit({town = true}), far = 0.05, focus = 14, focusR = 40})
 
 -- ===== 437  My dragon sneezed one last time, right on the king's firewood. (top-down from the dragon's head to the boat far below) =====
