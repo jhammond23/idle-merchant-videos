@@ -462,17 +462,26 @@ end
 
 -- 655 the colossal: bigger than the island, a tiny old rider on top
 ST.S.colossal = function(A)
-  local Cpos = O.colossal
-  local m = SP.place(A, "colossal", V3(Cpos.X, 0, Cpos.Z), 95, 1500, {sink = 0.18})
-  waterBall(V3(Cpos.X, -520, Cpos.Z), 640)
-  for i = 1, 10 do local a = rad(i * 36); SP.splash(A, V3(Cpos.X + cos(a) * 380, 60, Cpos.Z + sin(a) * 300), 120, {rate = 25, foamT = 1, innerT = 1}) end
+  local Cpos = V3(64230, 0, 2380)
+  local m = SP.place(A, "colossal", Cpos, 180, 1350, {sink = 0.12})
+  local cf, sz = m:GetBoundingBox()
+  waterBall(V3(Cpos.X, -560, Cpos.Z - 120), 660)
+  for i = 1, 12 do local a = rad(i * 30); SP.splash(A, V3(Cpos.X + cos(a) * 420, 90, Cpos.Z - 120 + sin(a) * 320), 140, {rate = 25, foamT = 1, innerT = 1}) end
   local top = SP.top(m, {n = 40})
   local old = CA.oldRider(A, top, top + V3(0, 0, -100))
-  old:ScaleTo(old:GetScale() * 4); CA.place(old, top, top + V3(0, 0, -100))
-  local staff = K.part(A, "Lantern", V3(6, 6, 6), CF(top + V3(8, 30, 0)), C(255, 230, 150), M.Neon, Enum.PartType.Ball)
-  K.plight(staff, C(255, 220, 140), 6, 120)
-  local cam = CFrame.lookAt(V3(64000, 150, -1500), V3(64120, 420, 2200))
-  return {light = "ff_storm", over = {atmD = 0.16, haze = 1.4}, cam = cam, V = 58, info = "top " .. tostring(top)}
+  old:ScaleTo(old:GetScale() * 5); old:SetAttribute("Hip", old:GetAttribute("Hip") * 5); CA.place(old, top, top + V3(0, 0, -100))
+  local lan = K.part(A, "Lantern", V3(10, 10, 10), CF(top + V3(12, 36, 0)), C(255, 230, 150), M.Neon, Enum.PartType.Ball)
+  K.plight(lan, C(255, 220, 140), 8, 160)
+  -- the one great eye: a cyan glow on the face toward the island
+  local camPos = V3(63960, 46, 300)
+  local hit = SP.surface(m, camPos, 0.8)
+  if hit then
+    local e = K.part(A, "EyeGlow", V3(70, 70, 70), CF(hit.Position + (camPos - hit.Position).Unit * 20), C(120, 255, 240), M.Neon, Enum.PartType.Ball)
+    e.Transparency = 0.55; e.CastShadow = false
+    K.plight(e, C(120, 255, 240), 6, 400)
+  end
+  local cam = CFrame.lookAt(camPos, V3(64190, 480, Cpos.Z))
+  return {light = "ff_storm", over = {atmD = 0.07, haze = 0.7, off = 0.05}, cam = cam, V = 74, info = "top " .. tostring(top) .. " h " .. sz.Y}
 end
 
 -- extras: the kid on the raft at the pier tip (604) and the carved words (607)
