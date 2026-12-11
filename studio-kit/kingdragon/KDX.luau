@@ -8,6 +8,9 @@ local bank = RS:WaitForChild("EmberStory")
 local Ember = require(bank:WaitForChild("EmberDragon"):Clone())
 local Sets = require(bank:WaitForChild("DragonSets"):Clone())
 X.Ember, X.Sets = Ember, Sets
+_G.KDX_LIVE = _G.KDX_LIVE or {}
+function X.reg(o) table.insert(_G.KDX_LIVE, o); return o end
+local reg = X.reg
 function X.clear()
   local f = workspace:FindFirstChild("KDClient"); if f then f:Destroy() end
   f = Instance.new("Folder"); f.Name = "KDClient"; f.Parent = workspace; X.F = f; X.h = {}
@@ -18,8 +21,8 @@ X.h = {}
 -- frame 0: cutaway castle + coiled, chained Ember
 function X.cutaway()
   local F = X.folder()
-  local castle = Sets.castleCutaway(F, CF(X.O.cut))
-  local ember = Ember.new(F, castle.Marks.Ember)
+  local castle = reg(Sets.castleCutaway(F, CF(X.O.cut)))
+  local ember = reg(Ember.new(F, castle.Marks.Ember))
   ember:coil():seek(2.45); ember:chainsAdd(6):seek(0.24); ember:glow(1.12):seek(0.65); castle:seek(1.35)
   X.h.castle, X.h.ember = castle, ember
   return castle, ember
@@ -31,15 +34,15 @@ local function P3(a, b, c) return V3(a, b, c) end
 function X.harbor(opts)
   opts = opts or {}
   local F = X.folder()
-  local H = Sets.harbor(F, CF(X.O.hb))
+  local H = reg(Sets.harbor(F, CF(X.O.hb)))
   local o = {H = H}
-  if not opts.noShip then o.ship = Sets.ironShip(F, H.Marks.Ship) end
-  if not opts.noBoat then o.boat = Sets.firewoodBoat(F, H.Marks.Firewood) end
+  if not opts.noShip then o.ship = reg(Sets.ironShip(F, H.Marks.Ship)) end
+  if not opts.noBoat then o.boat = reg(Sets.firewoodBoat(F, H.Marks.Firewood)) end
   local floor = H.Marks.DragonQuay.Position
   o.floor = floor
   o.fuel = o.boat and o.boat.Marks.Firewood.Position or (H.Marks.Firewood.Position + V3(0, 17, 0))
   if not opts.noEmber then
-    o.E = Ember.new(F, CFrame.lookAt(floor, V3(o.fuel.X, floor.Y, o.fuel.Z)))
+    o.E = reg(Ember.new(F, CFrame.lookAt(floor, V3(o.fuel.X, floor.Y, o.fuel.Z))))
   end
   X.h.H, X.h.ship, X.h.boat, X.h.E = H, o.ship, o.boat, o.E
   return o
@@ -90,7 +93,7 @@ function X.cues(E, list, lt, pre)
   if n == 0 then E:seek(pre or 0) else E:seek(lt - X.lastT) end
 end
 local clear0 = X.clear
-function X.clear() X.fired = 0; X.lastT = 0; return clear0() end
+function X.clear() X.fired = 0; X.lastT = 0; for _, o in ipairs(_G.KDX_LIVE) do pcall(function() o:destroy() end) end; _G.KDX_LIVE = {}; return clear0() end
 function X.part(name, size, cf, col, mat, shape, tr)
   local p = sp(X.folder(), name, size, col, mat, shape); p.CFrame = cf; if tr then p.Transparency = tr end; return p
 end
@@ -140,11 +143,11 @@ function X.act(S, n) return S.stage:FindFirstChild(n, true) end
 
 -- forge (Astra): blacksmiths hammer the giant link
 function X.forge()
-  local F = X.folder(); local set = Sets.forge(F, CF(X.O.forge)); X.h.forge = set; return set
+  local F = X.folder(); local set = reg(Sets.forge(F, CF(X.O.forge))); X.h.forge = set; return set
 end
 -- spiral stairs (Astra) + helix math: s in 0..1 from the cellar landing (0) to the top landing (1)
 function X.stairs()
-  local F = X.folder(); local set = Sets.spiralStairs(F, CF(X.O.stairs)); X.h.stairs = set; return set
+  local F = X.folder(); local set = reg(Sets.spiralStairs(F, CF(X.O.stairs))); X.h.stairs = set; return set
 end
 function X.helix(s)
   local y = 0.4 + s * 42.8

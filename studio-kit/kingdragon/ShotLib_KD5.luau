@@ -133,7 +133,7 @@ end, far = 0.15, focus = 60, focusR = 60})
 local function winEmber(root)
   X.clear()
   local F = X.folder()
-  local E = X.Ember.new(F, root); X.h.E = E; return E
+  local E = X.reg(X.Ember.new(F, root)); X.h.E = E; return E
 end
 
 -- ===== 434  We shot straight past the throne room window. (rider POV on the neck, rocketing up the wall) =====
@@ -183,7 +183,7 @@ mk(440, "kd_cloudsky", function(lt, dur, S)
   return K.cam(c + V3(sin(ang) * 120, 4 + 10 * u, cos(ang) * 120), c + V3(0, 6, 0)), 58, 0.003
 end, {init = function(S)
   X.clear(); X.cloudSea(SKY, SKY.Y - 20, 240)
-  local E = X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0))); X.h.E = E
+  local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
 end, far = 0.03, focus = 120, focusR = 200, settle = 1.0})
 
 -- ===== 441  Then, far away, under another king's castle, something roared back. (cut to black on the roar) =====
@@ -201,6 +201,6 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   return K.cam(mp.Position + V3(4.5 - 1.5 * u, 3.2, 7 - 2 * u), FP + V3(0, 560, 0)), lerp(58, 46, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
 end, {init = function(S)
   X.clear(); X.cloudSea(P.far, 470, 160)
-  local E = X.Ember.new(X.folder(), CF(P.far + V3(0, 640, 430))); X.h.E = E
+  local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(0, 640, 430)))); X.h.E = E
 end, far = 0.03, focus = 400, focusR = 400, settle = 1.0})
 return L
