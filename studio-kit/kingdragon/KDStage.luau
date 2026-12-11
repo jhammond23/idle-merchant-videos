@@ -421,7 +421,19 @@ function G.far()
   ball(m, "Crag1", V3(520, 240, 440), at(0, 450, 0), rock[1], M.Slate)
   ball(m, "Crag2", V3(380, 190, 330), at(0, 510, 0), rock[2], M.Slate)
   ball(m, "Crag3", V3(280, 150, 250), at(0, 548, 0), rock[3], M.Slate)
-  ball(m, "Plateau", V3(340, 80, 230), at(0, 592, 0), rock[3], M.Slate)
+  part(m, "Plateau", V3(26, 228, 228), at(0, 608, 0) * ANG(0, 0, rad(90)), rock[3], M.Slate, Enum.PartType.Cylinder)
+  part(m, "PlateauStep", V3(44, 275, 275), at(0, 580, 0) * ANG(0, 0, rad(90)), rock[2], M.Slate, Enum.PartType.Cylinder)
+  do
+    local rr2 = Random.new(11)
+    for i = 1, 22 do
+      local a = i / 22 * pi * 2; local r = 114 + rr2:NextNumber(-4, 8); local d = rr2:NextNumber(46, 74)
+      ball(m, "RimRock", V3(d, d, d), at(r * cos(a), 596 + rr2:NextNumber(-8, 4), r * sin(a)), rock[1 + i % 3], M.Slate)
+    end
+    for i = 1, 14 do
+      local a = i / 14 * pi * 2 + 0.2; local r = 142; local d = rr2:NextNumber(60, 95)
+      ball(m, "RimRock", V3(d, d, d), at(r * cos(a), 566 + rr2:NextNumber(-10, 6), r * sin(a)), rock[1 + (i + 1) % 3], M.Slate)
+    end
+  end
   local rg = Random.new(7)
   for i = 1, 9 do
     local a = i / 9 * pi * 2 + rg:NextNumber(-0.2, 0.2); local rr = rg:NextNumber(150, 215)
