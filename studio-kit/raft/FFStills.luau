@@ -349,7 +349,7 @@ ST.S.fog = function(A)
   CA.pose(hero, CA.POSES.arms)
   local pos = top + V3(10, 12, 34)
   local cam = CFrame.lookAt(pos, V3(63990, 10, -2080))
-  return {light = "ff_fog", over = {atmD = 0.46, haze = 2.1, off = 0.25}, cam = cam, V = 64}
+  return {light = "ff_fog", cam = cam, V = 64}
 end
 
 -- 635 the eruption: extreme low angle from the dock boards
