@@ -149,8 +149,8 @@ mk(424, LT, function(lt, dur, S)
   crowd(lt, "haul")
   local p, cf = eyePos(E)
   local seg = (lt < 0.95) and 0 or (lt < 1.9 and 1 or 2)
-  local side = ({-9, 7, 0})[seg + 1]
-  local dist = ({26, 22, 15})[seg + 1]
+  local side = ({-9, 7, 9})[seg + 1]
+  local dist = ({26, 22, 5})[seg + 1]
   local cpos = p + cf.LookVector * dist + cf.RightVector * side + V3(0, ({3, 2, 0.5})[seg + 1], 0)
   return K.cam(cpos, p), ({38, 34, 20})[seg + 1], 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
