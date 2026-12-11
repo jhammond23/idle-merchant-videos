@@ -457,8 +457,7 @@ function ST.hold(sec, prev)
       if prev then K.unsnap(prev) end
       return
     end
-    local L = game:GetService("Lighting")
-    if math.abs(L.ClockTime - (r.over and r.over.clock or K.PRE[r.light].clock)) > 0.01 then K.light(r.light, r.over) end
+    K.light(r.light, r.over)
     K.setCam(r.cam, r.V)
   end)
   return "hold"
