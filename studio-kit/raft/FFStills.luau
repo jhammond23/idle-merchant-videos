@@ -84,13 +84,13 @@ end
 -- 601 frame 0: the grown hero on his serpent's head, the whole sea of serpents rising behind
 ST.S.f0 = function(A)
   local H = V3(64000, 0, -1250)
-  local m, hero, top = serp(A, "hero", H, 180, 112, {rider = "hero", pose = "hero", face = V3(64000, 100, -1500), sink = 0.08})
-  ST.armada(A, {n = 130, z0 = -1190, z1 = -380, x0 = 63450, x1 = 64550, yaw = 180, h0 = 70, h1 = 150, riderNear = V3(64000, 0, -1080), riderR = 150, seed = 3, clear = H, clearR = 45})
+  local m, hero, top = serp(A, "hero", H, -25, 112, {rider = "hero", pose = "hero", face = V3(64010, 100, -1400), sink = 0.08})
+  ST.armada(A, {n = 130, z0 = -1190, z1 = -380, x0 = 63450, x1 = 64550, yaw = 0, h0 = 70, h1 = 150, riderNear = V3(64000, 0, -1080), riderR = 150, seed = 3, clear = H, clearR = 45})
   waterBlock(CF(64000, 30, -360), V3(2400, 60, 80))
   for x = 62900, 65100, 220 do SP.splash(A, V3(x, 60, -360), 60, {rate = 30, foamT = 1, innerT = 1}) end
   CA.heroFace(hero, "determined")
-  local cam = CFrame.lookAt(V3(64012, 58, -1350), top + V3(0, -14, 0))
-  return {light = "ff_f0", cam = cam, V = 80, info = "top " .. tostring(top)}
+  local cam = CFrame.lookAt(top + V3(14, -16, -46), top + V3(0, 1, 0))
+  return {light = "ff_f0", cam = cam, V = 74, info = "top " .. tostring(top)}
 end
 
 -- 602 festival harbor wide: the crowd on the pier and quay, the tiny raft at the pier tip

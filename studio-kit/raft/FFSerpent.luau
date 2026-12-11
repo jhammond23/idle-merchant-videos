@@ -21,9 +21,9 @@ function SP.place(par, kind, pos, yaw, height, o)
   local m = src:Clone()
   local _, s0 = m:GetBoundingBox()
   m:ScaleTo(m:GetScale() * (height / s0.Y))
-  local cal = SP.CAL[kind] or {face = 0}
+  local face = src:GetAttribute("Face") or (SP.CAL[kind] or {face = 0}).face
   local pv = m:GetPivot()
-  m:PivotTo(CF(pos) * ANG(0, rad((yaw or 0) + cal.face), 0) * (pv - pv.Position))
+  m:PivotTo(CF(pos) * ANG(0, rad((yaw or 0) + face), 0) * (pv - pv.Position))
   local cf, sz = m:GetBoundingBox()
   m:PivotTo(m:GetPivot() + V3(pos.X - cf.Position.X, pos.Y - (cf.Position.Y - sz.Y / 2) - (o.sink or 0.1) * sz.Y, pos.Z - cf.Position.Z))
   m:SetAttribute("Kind", kind)
