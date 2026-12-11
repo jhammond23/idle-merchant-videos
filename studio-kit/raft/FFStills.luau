@@ -185,25 +185,38 @@ function ST.freckles(A, m, n, d)
 end
 
 -- 615 underwater: the raft's silhouette above, a golden eye the size of a house opens below
+-- the giant eye: an illustrated glowing eye on a SurfaceGui (radial layers, slit pupil, glint), set in a dark socket
+local function circ(par, size, col, z, tr)
+  local f = Instance.new("Frame"); f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.fromScale(0.5, 0.5); f.Size = UDim2.fromScale(size, size)
+  f.BackgroundColor3 = col; f.BorderSizePixel = 0; f.ZIndex = z; f.BackgroundTransparency = tr or 0
+  local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0.5, 0); c.Parent = f
+  f.Parent = par; return f
+end
 function ST.eye(A, pos, d, look, open)
   local f = Instance.new("Model"); f.Name = "GiantEye"; f.Parent = A
   local cf = CFrame.lookAt(pos, look)
-  local function disc(n, dd, z, col, mat, tr)
-    local x = K.part(f, n, V3(0.4, dd, dd), cf * CF(0, 0, -z) * ANG(0, rad(90), 0), col, mat, Enum.PartType.Cylinder)
-    x.CastShadow = false; if tr then x.Transparency = tr end; return x
+  local skin = K.part(f, "Socket", V3(d * 1.5, d * 1.5, d * 1.5), cf * CF(0, 0, d * 0.5), C(10, 16, 32), M.SmoothPlastic, Enum.PartType.Ball); skin.CastShadow = false
+  local board = K.part(f, "EyeBoard", V3(d * 1.3, d * 1.3, 0.2), cf * CF(0, 0, -d * 0.2), C(0, 0, 0), M.SmoothPlastic); board.Transparency = 1; board.CastShadow = false
+  local g = Instance.new("SurfaceGui"); g.Face = Enum.NormalId.Front; g.CanvasSize = Vector2.new(1024, 1024); g.LightInfluence = 0; g.Brightness = 2.2; g.Parent = board
+  circ(g, 1.0, C(255, 150, 30), 1, 0.75)
+  circ(g, 0.9, C(255, 170, 40), 2, 0.45)
+  local iris = circ(g, 0.8, C(255, 255, 255), 3)
+  local gr = Instance.new("UIGradient"); gr.Rotation = 90
+  gr.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, C(255, 236, 150)), ColorSequenceKeypoint.new(0.5, C(255, 180, 40)), ColorSequenceKeypoint.new(1, C(200, 90, 10))}); gr.Parent = iris
+  local st = Instance.new("UIStroke"); st.Thickness = 18; st.Color = C(110, 40, 6); st.Parent = iris
+  for k = 0, 23 do
+    local r = Instance.new("Frame"); r.AnchorPoint = Vector2.new(0.5, 0.5); r.Size = UDim2.fromScale(0.012, 0.34); r.Rotation = k * 15
+    local a = math.rad(k * 15); r.Position = UDim2.fromScale(0.5 + math.sin(a) * 0.24, 0.5 - math.cos(a) * 0.24)
+    r.BackgroundColor3 = (k % 2 == 0) and C(255, 246, 200) or C(190, 100, 20); r.BackgroundTransparency = 0.35; r.BorderSizePixel = 0; r.ZIndex = 4; r.Parent = g
   end
-  local skin = K.part(f, "Socket", V3(d * 1.5, d * 1.5, d * 1.5), cf * CF(0, 0, d * 0.45), C(8, 12, 24), M.SmoothPlastic, Enum.PartType.Ball); skin.CastShadow = false
-  disc("Rim", d * 1.08, d * 0.3, C(120, 60, 10), M.Neon)
-  local iris = disc("Iris", d, d * 0.31, C(255, 176, 30), M.Neon)
-  disc("IrisMid", d * 0.72, d * 0.32, C(255, 214, 90), M.Neon)
-  disc("IrisCore", d * 0.4, d * 0.33, C(255, 244, 190), M.Neon)
-  for k = 0, 11 do
-    local a = rad(k * 30)
-    local s = K.part(f, "Fleck", V3(d * 0.04, d * 0.36, 0.3), cf * CF(math.cos(a) * d * 0.3, math.sin(a) * d * 0.3, -d * 0.335) * ANG(0, 0, a + rad(90)), C(200, 110, 20), M.Neon); s.CastShadow = false
-  end
-  local pu = K.part(f, "Pupil", V3(d * 0.14, d * 0.78 * (open or 0.8), 0.4), cf * CF(0, 0, -d * 0.345), C(4, 4, 8), M.SmoothPlastic); pu.CastShadow = false
-  local g1 = K.part(f, "Glint", V3(d * 0.1, d * 0.1, d * 0.1), cf * CF(d * 0.16, d * 0.2, -d * 0.36), C(255, 255, 255), M.Neon, Enum.PartType.Ball); g1.CastShadow = false
-  K.plight(iris, C(255, 186, 70), 2, d * 3)
+  circ(g, 0.36, C(255, 250, 220), 5, 0.55)
+  local pu = Instance.new("Frame"); pu.AnchorPoint = Vector2.new(0.5, 0.5); pu.Position = UDim2.fromScale(0.5, 0.5); pu.Size = UDim2.fromScale(0.13, 0.66 * (open or 0.85))
+  pu.BackgroundColor3 = C(6, 4, 10); pu.BorderSizePixel = 0; pu.ZIndex = 6; pu.Parent = g
+  local pc = Instance.new("UICorner"); pc.CornerRadius = UDim.new(0.5, 0); pc.Parent = pu
+  local gl = circ(g, 0.11, C(255, 255, 255), 7); gl.Position = UDim2.fromScale(0.64, 0.33)
+  local gl2 = circ(g, 0.05, C(255, 255, 255), 7); gl2.Position = UDim2.fromScale(0.36, 0.66)
+  local lp = K.part(f, "EyeLight", V3(1, 1, 1), cf * CF(0, 0, -d * 0.6), C(255, 255, 255), M.SmoothPlastic); lp.Transparency = 1
+  K.plight(lp, C(255, 186, 70), 1.2, d * 2.2)
   local be = K.part(f, "BubbleEmit", V3(d, 1, d), cf * CF(0, d * 0.5, -d * 0.2), C(255, 255, 255), M.SmoothPlastic); be.Transparency = 1
   K.emitter(be, "Bubbles", {rate = 20, col = C(200, 230, 255), s0 = 0.4, s1 = 0.8, a0 = 0.3, a1 = 0.6, l0 = 3, l1 = 6, v0 = 3, v1 = 6, spread = 25, le = 0.5, tex = "rbxasset://textures/particles/sparkles_main.dds"})
   return f
@@ -215,10 +228,10 @@ ST.S.eye = function(A)
   local m = SP.place(A, "hero", V3(P.X + 30, -60, P.Z + 140), 200, 300, {sink = 0.5})
   for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.TextureID = ""; d.Color = C(10, 16, 34) end end
   local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -40 - (cf.Position.Y + sz.Y / 2), 0))
-  local camPos = V3(P.X + 46, -24, P.Z - 40)
-  ST.eye(A, V3(P.X - 4, -34, P.Z + 10), 26, camPos + V3(0, 30, 0), 0.8)
-  local cam = CFrame.lookAt(camPos, V3(P.X - 2, -10, P.Z + 6))
-  return {light = "ff_under", cam = cam, V = 74}
+  local camPos = V3(P.X + 40, -30, P.Z - 44)
+  ST.eye(A, V3(P.X - 4, -30, P.Z + 12), 24, camPos + V3(0, 16, 0), 0.85)
+  local cam = CFrame.lookAt(camPos, V3(P.X - 1, -12, P.Z + 4))
+  return {light = "ff_under", over = {water = {C(14, 52, 96), 0.9, 0.2, 0.05, 4}}, cam = cam, V = 76}
 end
 
 -- 621 island dawn reveal
