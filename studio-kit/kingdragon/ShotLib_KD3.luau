@@ -142,7 +142,7 @@ mk(410, LT, function(lt, dur, S)
     X.h.refl[#X.h.refl + 1] = X.part("ReflWave", V3(0.9, 0.12, 0.06), CF(gp), Color3.fromRGB(130, 190, 250), Enum.Material.Neon, Enum.PartType.Block, 0.15)
   end
   local look = gcf.LookVector; local rt, up = gcf.RightVector, gcf.UpVector
-  local nrm = (look * 2.0 + rt * -0.3 + up * 0.5).Unit
+  local nrm = (look * 2.0 + rt * 0.45 + up * -0.2).Unit
   local base = gp + nrm * 2.3
   local cf0 = CFrame.lookAt(base, base + nrm)
   local fade = sm(0.7, 1.3, lt)
