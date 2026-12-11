@@ -227,7 +227,7 @@ mk(435, "kd_window", function(lt, dur, S, t)
   E.Model:PivotTo(CF(O.X + 6 - 10 * pass, lerp(-40, 150, pass), O.Z + 14) * ANG(rad(90), 0, 0))
   local u = clamp(lt / dur, -0.2, 1.2)
   local whip = sm(dur - 0.42, dur + 0.05, lt)
-  local pos = O + V3(3.4 - 1.2 * u, 65.5, 14.5 - 2.5 * u)
-  return K.cam(pos, head + V3(0, 0.3, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), 56, 0.002 + 0.03 * whip
+  local pos = O + V3(2.6 - 0.8 * u, 65.6, 11.0 - 1.8 * u)
+  return K.cam(pos, head + V3(0, 0.1, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), lerp(34, 29, u) + 26 * whip, 0.002 + 0.03 * whip
 end, {init = function(S) X.clear(); local E = X.reg(X.Ember.new(X.folder(), CF(P.window + V3(6, -40, 14)) * ANG(rad(90), 0, 0))); X.h.E = E end, far = 0.1, focus = 22, focusR = 30})
 return L
