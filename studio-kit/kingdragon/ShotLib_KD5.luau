@@ -187,9 +187,11 @@ mk(440, "kd_dawn", function(lt, dur, S)
   local t = lt + 0.5
   X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:takeOff() end}}, lt, 0.5)
   local u = clamp(t / (dur + 1.0), 0, 1)
-  local root = CF(SKY.X, SKY.Y - 60 + 85 * eout(u), SKY.Z - 30 + 60 * u) * ANG(-rad(50 - 25 * u), rad(180), 0)
+  local K440 = {14, -4, -70, 10, 6}
+  do local ov = workspace:GetAttribute("K440"); if ov then K440 = {}; for _, v in ipairs(string.split(ov, ",")) do table.insert(K440, tonumber(v)) end end end
+  local root = CF(SKY.X, SKY.Y - 60 + 85 * eout(u), SKY.Z - 30 + 60 * u) * ANG(rad(K440[1] + K440[2] * u), rad(180), 0)
   E.Model:PivotTo(root)
-  K.atm(0.34, 3.2, 1, Color3.fromRGB(255, 212, 165), Color3.fromRGB(255, 160, 80))
+  K.atm(0.1, 1.0, 1, Color3.fromRGB(255, 212, 165), Color3.fromRGB(255, 160, 80))
   local sk = game.Lighting:FindFirstChildOfClass("Sky"); if sk then sk.SunAngularSize = 4 end
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
@@ -201,7 +203,7 @@ mk(440, "kd_dawn", function(lt, dur, S)
     X.h.sun.CFrame = CF(mp.Position + sd * 1700); X.h.sun1.CFrame = X.h.sun.CFrame; X.h.sun2.CFrame = X.h.sun.CFrame
   end
   local c = mp.Position
-  return K.cam(c + V3(lerp(-92, -74, u), lerp(34, 26, u), lerp(16, 8, u)), c + V3(0, lerp(2, 6, u), lerp(8, 4, u))), lerp(62, 58, u), 0.003
+  return K.cam(c + V3(K440[3] * (1 - 0.15 * u), K440[4], K440[5]), c + V3(0, 1.5, 3)), lerp(60, 54, u), 0.003
 end, {init = function(S)
   X.clear(); X.cloudSea(SKY, SKY.Y - 20, 520, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
