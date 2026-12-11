@@ -156,9 +156,12 @@ ST.S.nighttop = function(A)
   local P = O.night
   local raft, kid = kidRaft(A, V3(P.X, 0.4, P.Z), 20)
   CA.pose(kid, CA.POSES.sitlook)
-  local m = SP.place(A, "hero", V3(P.X - 40, -26, P.Z + 30), 60, 420, {sink = 0.92})
-  for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.Color = C(10, 14, 26) end end
-  local cam = CFrame.lookAt(V3(P.X, 260, P.Z), V3(P.X, 0, P.Z), V3(0, 0, -1)) * ANG(0, 0, rad(8))
+  local m = SP.place(A, "hero", V3(P.X - 60, -26, P.Z + 40), 60, 460, {sink = 0.5})
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.TextureID = ""; d.Color = C(6, 8, 16) end end
+  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -18 - (cf.Position.Y + sz.Y / 2), 0))
+  local lan = K.part(A, "RaftLantern", V3(0.7, 1, 0.7), CF(P.X + 1.6, 2.2, P.Z + 1.2), C(255, 200, 110), M.Neon)
+  K.plight(lan, C(255, 190, 110), 2.5, 22)
+  local cam = CFrame.lookAt(V3(P.X, 300, P.Z), V3(P.X, 0, P.Z), V3(0, 0, -1)) * ANG(0, 0, rad(8))
   return {light = "ff_night", cam = cam, V = 60}
 end
 
