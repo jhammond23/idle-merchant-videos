@@ -334,11 +334,11 @@ ST.S.fence = function(A)
   local kids = {}
   for i = 1, 7 do local aa = rad(84 + i * 3.2); local x, z = L.X + cos(aa) * 258, L.Z + sin(aa) * 258; kids[#kids + 1] = {W.ground(x, z), V3(L.X, 0, L.Z), rng:NextNumber(0.75, 1.1)} end
   CA.islanders(A, kids, {seed = 9, poses = {"point", "arms", "hero"}})
-  local a0, a1 = rad(80), rad(112)
-  local p = W.ground(L.X + cos(a0) * 252, L.Z + sin(a0) * 252)
-  local q = W.ground(L.X + cos(a1) * 268, L.Z + sin(a1) * 268)
-  local cam = CFrame.lookAt(p + V3(0, 6.5, 0), q + V3(0, 3.5, 0))
-  return {light = "ff_dawn", cam = cam, V = 58}
+  local a0, a1 = rad(89), rad(97)
+  local p = W.ground(L.X + cos(a0) * 249, L.Z + sin(a0) * 249)
+  local q = W.ground(L.X + cos(a1) * 270, L.Z + sin(a1) * 270)
+  local cam = CFrame.lookAt(p + V3(0, 5.5, 0), q + V3(0, 4.2, 0))
+  return {light = "ff_dawn", cam = cam, V = 50}
 end
 
 -- 631 fog return: rear rider shot, the harbor appears
