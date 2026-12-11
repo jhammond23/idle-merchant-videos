@@ -329,9 +329,9 @@ function G.frozen()
     local ic = part(king, "CrownIcicle", V3(0.28, 1.1, 0.28), hd.CFrame, C(206, 238, 255), M.Ice, Enum.PartType.Ball); ic.Transparency = 0.12
     weld(king, "Head", ic, CF(off[1], hs.Y * 0.5 - 0.1, off[2]))
   end
-  local cap = ball(king, "CrownSnow", V3(hs.X * 1.0, 0.6, hs.Z * 1.0), hd.CFrame, C(246, 250, 255), M.Snow); weld(king, "Head", cap, CF(0, hs.Y * 0.5 + 1.15, 0))
+  -- (crown snow cap removed: it read as a white blob)
   local mp = part(king, "BreathPoint", V3(0.2, 0.2, 0.2), hd.CFrame, C(255, 255, 255)); mp.Transparency = 1; weld(king, "Head", mp, CF(0, -hs.Y * 0.2, -hs.Z * 0.55))
-  emitter(mp, "Breath", {rate = 0, col = C(235, 245, 255), s0 = 0.5, s1 = 2.4, a0 = 0.35, a1 = 0.7, l0 = 1.2, l1 = 1.8, v0 = 2, v1 = 4, spread = 12, dir = Enum.NormalId.Front, acc = V3(0, 1.2, 0), li = 0.6})
+  emitter(mp, "Breath", {rate = 0, col = C(235, 245, 255), s0 = 0.3, s1 = 1.3, a0 = 0.62, a1 = 1.0, l0 = 0.8, l1 = 1.2, v0 = 2, v1 = 4, spread = 10, dir = Enum.NormalId.Front, acc = V3(0, 1.0, 0), li = 0.4})
   return k, king
 end
 
