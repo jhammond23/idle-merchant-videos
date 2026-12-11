@@ -194,8 +194,9 @@ mk(428, LT, function(lt, dur, S)
   local h = X.h.hero
   if h then K.face(h, "determined"); M.talk(h, K.LS[28] + lt, "Hero") end
   local head = W(26, 0, 4.7)
+  local hd = h and h:FindFirstChild("Head"); if hd then head = hd.Position + V3(0, 0.1, 0) end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(head - X.dock.d * (3.6 - 0.5 * u) + V3(0, 0.0, 0), head), 15, 0.001
+  return K.cam(head - X.dock.d * (5.2 - 0.6 * u), head), 21, 0.001
 end, {init = hbInit({soldiers = true, town = true}), far = 0.4, focus = 3.4, focusR = 1.2})
 
 -- ===== 429  SHARE MOMENT: every chain snaps at once, the wings open. Extreme low wide shot from the dock boards. =====
