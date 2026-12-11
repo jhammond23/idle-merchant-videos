@@ -136,6 +136,7 @@ end, {init = function(S)
   end
 end, far = 0.15, focus = 60, focusR = 60})
 
+local function dayAtm() K.atm(0.28, 2.0, 1, Color3.fromRGB(205, 224, 248), Color3.fromRGB(175, 205, 240)); local sk = game.Lighting:FindFirstChildOfClass("Sky"); if sk then sk.SunAngularSize = 3 end end
 -- ===== window helpers (434 / 436): Ember hovering outside the throne-room tower =====
 local function winEmber(root)
   X.clear()
@@ -148,22 +149,24 @@ mk(434, "kd_window", function(lt, dur, S)
   local E = X.h.E
   local W0 = P.window
   X.cues(E, {{-0.5, function(E) E:wingsOpen() end}}, lt, 0.3)
-  local sk = game.Lighting:FindFirstChildOfClass("Sky"); if sk then sk.SunAngularSize = 3 end
+  dayAtm()
   local want = lerp(24, 122, sm(-0.5, dur + 0.5, lt) ^ 1.12)        -- the rider's height; the window (62-75) rushes past in the middle of the shot
-  local root = CF(W0.X + 12.5, want - 6, W0.Z + 21) * ANG(rad(88), 0, 0)
+  local root = CF(W0.X + 5, want - 6, W0.Z + 23) * ANG(0, rad(90), 0) * ANG(rad(88), 0, 0)   -- back toward +X, left flank to the wall
   E.Model:PivotTo(root)
   local mp = E.RiderMount.WorldCFrame
   E.Model:PivotTo(root + V3(0, want - mp.Position.Y, 0))
   mp = E.RiderMount.WorldCFrame
   local hero = X.act(S, "Hero")
-  if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * ANG(rad(-6), 0, 0)); M.idle(hero, lt); K.face(hero, "determined") end
+  if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "determined") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(mp.Position + V3(-3.4, 2.6, 8.8), mp.Position + V3(2.6, lerp(17, 21, u), -4)), lerp(70, 62, u), 0.006 + 0.01 * sin(lt * 32)
-end, {init = function(S) winEmber(CF(P.window + V3(12.5, 18, 21)) * ANG(rad(88), 0, 0)) end, far = 0.02, focus = 20, focusR = 80, settle = 1.0})
+  local c = mp.Position
+  return K.cam(c + V3(2.6, 3.4, 2.5), c + V3(-9, lerp(6, 12, u), -22)), lerp(70, 62, u), 0.006 + 0.01 * sin(lt * 32)
+end, {init = function(S) winEmber(CF(P.window + V3(5, 18, 23)) * ANG(0, rad(90), 0) * ANG(rad(88), 0, 0)) end, far = 0.02, focus = 20, focusR = 80, settle = 1.0})
 
 -- ===== 436  "You sold it," I said. "Enjoy your firewood." (the kid hovers at the window on the dragon, totally calm, points down) =====
 mk(436, "kd_window", function(lt, dur, S)
   local E = X.h.E
+  dayAtm()
   X.cues(E, {{-0.5, function(E) E:wingsOpen() end}}, lt, 0.6 + math.max(lt, 0) * 0.5)
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
@@ -232,6 +235,7 @@ end, far = 0.03, focus = 600, focusR = 400, settle = 1.0})
 mk(435, "kd_window", function(lt, dur, S, t)
   local O = P.window
   local E = X.h.E
+  dayAtm()
   local king = X.act(S, "King")
   local head = O + V3(0, 65.0, 2.4)
   if king then
