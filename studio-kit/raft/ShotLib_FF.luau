@@ -492,16 +492,16 @@ mk(622, "ff_dawn", function(lt, dur, S, t)
   local Lc = O.lagoon
   local mid = mark(S, "mid")
   local u = sm(-0.4, dur + 0.4, lt)
-  local a = rad(lerp(83.0, 91.0, u))
-  local rr = 240.0
-  local pos = V3(Lc.X + cos(a) * rr, mid.Y + 4.4, Lc.Z + sin(a) * rr)
-  local a2 = a + rad(0.9)
-  local tgt = V3(Lc.X + cos(a2) * 247.5, mid.Y + 4.1, Lc.Z + sin(a2) * 247.5)
-  return look(pos, tgt), 46, 0.0015
-end, {focus = 9, focusR = 5, far = 0.4,
+  local a = rad(lerp(81.5, 90.5, u))
+  local rr = 235.5
+  local pos = V3(Lc.X + cos(a) * rr, mid.Y + 4.9, Lc.Z + sin(a) * rr)
+  local a2 = a + rad(2.4)
+  local tgt = V3(Lc.X + cos(a2) * 247.5, mid.Y + 4.0, Lc.Z + sin(a2) * 247.5)
+  return look(pos, tgt), 50, 0.0015
+end, {focus = 15, focusR = 7, far = 0.35,
   init = function(S)
     local Lc = O.lagoon
-    local pts = {}; for a = 79, 102, 1.5 do for _, rr in ipairs({238, 244, 250}) do pts[#pts + 1] = V3(Lc.X + cos(rad(a)) * rr, 0, Lc.Z + sin(rad(a)) * rr) end end
+    local pts = {}; for a = 78, 102, 1.5 do for _, rr in ipairs({232, 238, 244, 250}) do pts[#pts + 1] = V3(Lc.X + cos(rad(a)) * rr, 0, Lc.Z + sin(rad(a)) * rr) end end
     hideNear("Isles", pts, 5.5)
     local l = prefixed(S, "Line")
     S._cr = crowd(S, l, {{"idle", 3}, {"arms", 2}, {"wave", 2}}, 29.5, 1.0, "smile")
