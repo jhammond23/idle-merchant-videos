@@ -98,7 +98,7 @@ function K.mk(L, n, light, fn, o)
     far = o.far, focusR = o.focusR,
     focus = o.focus and function(t, S) local d = o.focus; if type(d) == "function" then return d(t - t0, t1 - t0, S) end return d end or nil,
     init = function(S) pcall(function() workspace.Terrain.Decoration = false end)
-      if _G.KD_LASTLIGHT ~= light then _G.KD_LASTLIGHT = light; if o.probe then task.wait(o.probe) end end   -- the lighting probe lags ~8 s behind a new preset: let it settle before the take
+      if _G.KD_LASTLIGHT ~= light then _G.KD_LASTLIGHT = light; if o.noprobe ~= true then task.wait(o.probe or 9) end end   -- the lighting probe lags ~8 s behind a new preset: let it settle before the take
       if o.init then o.init(S, t1 - t0, t0) end end,
     update = function(t, k, S) S.light(S._kdLt or light); local ca = workspace:GetAttribute("KDCAM"); if ca then local n = {}; for w in ca:gmatch("[%-%d%.]+") do n[#n + 1] = tonumber(w) end; return K.cam(V3(n[1], n[2], n[3]), V3(n[4], n[5], n[6])), n[7] or 60, 0.002 end; return fn(t - t0, t1 - t0, S, t) end}   -- re-apply the preset every frame: something resets the lighting mid-take
   return L[n]

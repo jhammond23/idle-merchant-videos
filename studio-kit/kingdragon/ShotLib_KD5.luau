@@ -17,12 +17,13 @@ local function show(m, names, on) for _, n in ipairs(names) do for _, d in ipair
 local function tint(m, names, col, ...) for _, n in ipairs(names) do for _, d in ipairs(m:GetDescendants()) do if d.Name == n and d:IsA("BasePart") then d.Color = col end end end end
 
 -- ===== 412  And every year, the king added another chain. (forge; hard cut on the hammer hit) =====
-mk(412, "kd_forge", function(lt, dur, S)
+mk(412, "kd_basement", function(lt, dur, S)
   local f = X.h.forge
   f:seek(1.05 + lt + 0.5)
-  local A = f.Marks.Anvil.Position
+  local sh = f.Shots[2]
+  local fp = sh.Focus.Position
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(A + V3(2.5 - 1.5 * u, 1.6, -12 + 2.5 * u), A + V3(0, 6.8, 0)), 58 - 6 * u, 0.002 + 0.015 * math.exp(-(((lt + 0.5) % 1.72 - 0.2) / 0.12) ^ 2)
+  return K.cam(sh.CFrame.Position + V3(1.0 - 1.5 * u, -5.2, 2.0 - 1.5 * u), fp + V3(0, 0.6, 0)), 50 - 6 * u, 0.002 + 0.015 * math.exp(-(((lt + 0.5) % 1.72 - 0.2) / 0.12) ^ 2)
 end, {init = function(S) X.clear(); X.forge() end, far = 0.1, focus = 12, focusR = 15})
 
 -- ===== 416  the king shakes hands with a foreign envoy; pan to the boat stacked with logs =====
