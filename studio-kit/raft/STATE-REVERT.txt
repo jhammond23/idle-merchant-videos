@@ -1,0 +1,12 @@
+Studio cc097487-f1f0-4c43-872b-80a2bc3a31d9 (open file: GH-Bank.rbxl, title StudioBank.rbxl) -- changes by the FF (Fish Food / The Raft) builder, 12-11
+NOTHING SAVED, NOTHING PUBLISHED. All FF content can be removed with these steps:
+ 1. ADDED workspace.FF (folder with every FF set, cast clone, serpent, lab part).            REVERT: workspace.FF:Destroy()
+ 2. ADDED ModuleScripts RS.FFCommon, RS.FFSerpent, RS.FFWorld, RS.FFStills, SS.FFInstall.    REVERT: delete them
+ 3. ADDED MaterialService.AssistantMaterials "Material: FF_*" folders (generate_material: FF_Scales, FF_Driftwood, FF_Thatch, FF_Belly, FF_Fin, FF_QuayStone, FF_Plaster, FF_RoofTiles, FF_AncientScales). REVERT: delete the FF_ ones
+ 4. TERRAIN: ocean water + coast + island ONLY inside X 57000..71000, Z -3000..6200 (far from every bank world).
+    REVERT: workspace.Terrain:FillBlock(CFrame.new(64000,-100,1600), Vector3.new(14000,600,9200), Enum.Material.Air) (in chunks)
+ 5. Lighting: K.light() rewrites Lighting/Atmosphere/Clouds/ColorCorrection/Bloom/SunRays/Sky stars+moon and Terrain water colour per still.
+    Original values: ClockTime 15.85, Atmosphere d0.19 haze1.02 glare0.10 col(0.788,0.749,0.635) decay(0.51,0.58,0.616), Clouds cover0.35 dens0.52 col(0.89,0.88,0.87),
+    water col(0.2196,0.4235,0.4549) transp0.34 refl0.16 wave0.132 speed10.5, Sky stars0 moon9 sun14.  REVERT: run FFWorld.restoreLight()
+ 6. Generated meshes (generate_mesh tests) parked in workspace.FF.Lab (GenHeadA/Coral/Pearl/Colossal): not used in the film.
+ 7. Workspace attributes / StageModule / ShotLib_* : UNCHANGED in Gate 1 (stills are Edit-mode captures).
