@@ -763,32 +763,31 @@ end
 
 -- 628 training: the kid tumbles off a (stand-in) serpent's head into the lagoon, big comic splash
 ST.S.splashfall = function(A)
+  -- 628 "and how to fall off": side-on, locked wide. The teacher laughs on the (stand-in) teal head; the kid tumbles off into a big comic splash.
   local L = O.lagoon
-  local P = V3(L.X - 40, 0, L.Z + 20)
-  local m = serp(A, "teal", P, 30, 0.75, {rise = 0.45, arc = 0.4, splash = 1})
-  local kid = CA.heroKid(A, P + V3(-10, 9, -16), P + V3(-30, 9, -10)); CA.pose(kid, CA.POSES.tumble)
+  local P = V3(L.X - 30, 0, L.Z + 60)
+  local m, teacher, top = serp(A, "teal", P, 0, 0.75, {rise = 0.5, arc = 0.3, splash = 0.6, rider = "Mira", pose = "laugh2"})
+  if teacher then CA.face(teacher, "laugh") end
+  local kidPos = top + V3(5.5, -(top.Y - 3) * 0.48, -1.5)
+  local kid = CA.heroKid(A, kidPos, kidPos + V3(-10, 0, 3)); CA.pose(kid, CA.POSES.tumble); CA.face(kid, "shock")
   kid:PivotTo(kid:GetPivot() * ANG(rad(25), 0, rad(-35)))
-  -- splash crown under him
-  local c = P + V3(-11, 0, -17)
+  local c = V3(top.X + 7.5, 0, top.Z - 2.5)
   local rng = Random.new(6)
   local f = Instance.new("Folder"); f.Name = "SplashCrown"; f.Parent = A
-  for i = 1, 18 do
-    local a = rad(i * 20 + rng:NextNumber(-6, 6)); local h = rng:NextNumber(3.5, 8)
-    local base = c + V3(math.cos(a) * 3.2, 0, math.sin(a) * 3.2)
-    local sp = K.part(f, "Spike", V3(0.9, h, 0.9), CFrame.lookAt(base, base + V3(math.cos(a), 0, math.sin(a))) * ANG(rad(-70), 0, 0) * CF(0, h / 2, 0), C(240, 250, 255), M.SmoothPlastic)
+  for i = 1, 22 do
+    local a = rad(i * (360 / 22) + rng:NextNumber(-6, 6)); local h = rng:NextNumber(2.5, 6)
+    local base = c + V3(math.cos(a) * 2.6, 0, math.sin(a) * 2.6)
+    local sp = K.part(f, "Spike", V3(0.7, h, 0.7), CFrame.lookAt(base, base + V3(math.cos(a), 0, math.sin(a))) * ANG(rad(-70), 0, 0) * CF(0, h / 2, 0), C(240, 250, 255), M.SmoothPlastic)
     sp.Transparency = 0.15; sp.CastShadow = false
     local tipp = (sp.CFrame * CF(0, h / 2, 0)).Position
-    K.ball(f, "Drop", rng:NextNumber(0.5, 1.1), tipp + V3(0, rng:NextNumber(0.3, 1.5), 0), C(245, 252, 255), M.SmoothPlastic).Transparency = 0.1
+    K.ball(f, "Drop", rng:NextNumber(0.4, 0.9), tipp + V3(0, rng:NextNumber(0.3, 1.5), 0), C(245, 252, 255), M.SmoothPlastic).Transparency = 0.1
   end
-  for i = 1, 40 do K.ball(f, "Drop", rng:NextNumber(0.25, 0.7), c + V3(rng:NextNumber(-7, 7), rng:NextNumber(2, 11), rng:NextNumber(-7, 7)), C(245, 252, 255), M.SmoothPlastic).Transparency = 0.15 end
-  local foam = K.part(f, "Foam", V3(0.4, 14, 14), CF(c + V3(0, 0.25, 0)) * ANG(0, 0, rad(90)), C(250, 252, 255), M.SmoothPlastic, Enum.PartType.Cylinder); foam.Transparency = 0.2
-  local foam2 = K.part(f, "Foam2", V3(0.35, 24, 24), CF(c + V3(0, 0.2, 0)) * ANG(0, 0, rad(90)), C(250, 252, 255), M.SmoothPlastic, Enum.PartType.Cylinder); foam2.Transparency = 0.6
-  -- island riders watching and laughing from the beach
-  local spots = {}
-  for i = 1, 10 do local aa = rad(70 + i * 4); spots[#spots + 1] = {W.ground(L.X + cos(aa) * 236, L.Z + sin(aa) * 236), c, 1} end
-  CA.islanders(A, spots, {seed = 7, poses = {"laugh", "cheer", "point"}, face = "laugh"})
-  local cam = CFrame.lookAt(c + V3(14, 5, -30), c + V3(-2, 5, 0))
-  return {light = "ff_dawn", cam = cam, V = 64}
+  for i = 1, 50 do K.ball(f, "Drop", rng:NextNumber(0.2, 0.6), c + V3(rng:NextNumber(-6, 6), rng:NextNumber(1.5, 10), rng:NextNumber(-6, 6)), C(245, 252, 255), M.SmoothPlastic).Transparency = 0.15 end
+  local foam = K.part(f, "Foam", V3(0.4, 10, 10), CF(c + V3(0, 0.25, 0)) * ANG(0, 0, rad(90)), C(250, 252, 255), M.SmoothPlastic, Enum.PartType.Cylinder); foam.Transparency = 0.2
+  local foam2 = K.part(f, "Foam2", V3(0.35, 17, 17), CF(c + V3(0, 0.2, 0)) * ANG(0, 0, rad(90)), C(250, 252, 255), M.SmoothPlastic, Enum.PartType.Cylinder); foam2.Transparency = 0.6
+  local mid = V3(top.X + 3.5, top.Y * 0.5, top.Z - 1.5)
+  local cam = CFrame.lookAt(mid + V3(46, 1.5, 7), mid)
+  return {light = "ff_dawn", cam = cam, V = 58}
 end
 
 function ST.run(name)
