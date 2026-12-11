@@ -190,17 +190,17 @@ end, far = 0.03, focus = 120, focusR = 200, settle = 1.0})
 mk(441, "kd_cloudsky", function(lt, dur, S)
   local E = X.h.E
   local t = lt + 0.5
-  local FP = P.far2
-  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.4, function(E) E:lookAt(FP + V3(0, 470, -600)) end}, {2.6, function(E) E:roar() end}}, lt, 0.6)
-  E.Model:PivotTo(CF(FP.X + 0, 620, FP.Z + 700) * ANG(0, 0, 0))
+  local FP = P.far
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.4, function(E) E:lookAt(FP + V3(0, 560, 0)) end}, {2.6, function(E) E:roar() end}}, lt, 0.6)
+  E.Model:PivotTo(CF(FP.X + 0, 640, FP.Z + 430) * ANG(0, 0, 0))
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * ANG(0, rad(180), 0)); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
   local u = clamp(t / (dur + 1.0), 0, 1)
   if lt > dur - 0.1 then S.flashLevel = -1 else S.flashLevel = nil end
-  return K.cam(mp.Position + V3(4.5 - 1.5 * u, 3.2, 7 - 2 * u), FP + V3(0, 480, -300)), lerp(58, 46, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
+  return K.cam(mp.Position + V3(4.5 - 1.5 * u, 3.2, 7 - 2 * u), FP + V3(0, 560, 0)), lerp(58, 46, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
 end, {init = function(S)
-  X.clear(); X.cloudSea(P.far2, 520, 160)
-  local E = X.Ember.new(X.folder(), CF(P.far2 + V3(0, 620, 700))); X.h.E = E
+  X.clear(); X.cloudSea(P.far, 470, 160)
+  local E = X.Ember.new(X.folder(), CF(P.far + V3(0, 640, 430))); X.h.E = E
 end, far = 0.03, focus = 400, focusR = 400, settle = 1.0})
 return L
