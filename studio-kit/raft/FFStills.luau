@@ -57,6 +57,15 @@ local function serp(A, kind, pos, yaw, h, o)
 end
 ST.serp = serp
 
+-- camera relative to a serpent's head top: fwd = the serpent's facing (yaw), positive d = in front of the face
+function ST.rel(top, yaw, d, dy, side, look)
+  local f = (CF() * ANG(0, rad(yaw), 0)).LookVector
+  local r = V3(-f.Z, 0, f.X)
+  local pos = top + f * d + V3(0, dy, 0) + r * (side or 0)
+  local tgt = top + (look or V3(0, 3, 0))
+  return CFrame.lookAt(pos, tgt)
+end
+
 -- ===== the armada (used by f0, sea standing up, aerial, paint) =====
 function ST.armada(A, o)
   o = o or {}
@@ -89,8 +98,8 @@ ST.S.f0 = function(A)
   waterBlock(CF(64000, 30, -360), V3(2400, 60, 80))
   for x = 62900, 65100, 220 do SP.splash(A, V3(x, 60, -360), 60, {rate = 30, foamT = 1, innerT = 1}) end
   CA.heroFace(hero, "determined")
-  local cam = CFrame.lookAt(top + V3(14, -16, -46), top + V3(0, 1, 0))
-  return {light = "ff_f0", cam = cam, V = 74, info = "top " .. tostring(top)}
+  local cam = ST.rel(top, -25, 34, -10, 9, V3(0, 6, 0))
+  return {light = "ff_f0", cam = cam, V = 72, info = "top " .. tostring(top)}
 end
 
 -- 602 festival harbor wide: the crowd on the pier and quay, the tiny raft at the pier tip
