@@ -284,7 +284,7 @@ mk(437, LT, function(lt, dur, S)
   local p, cf = eyePos(E)
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local sh = math.exp(-((lt - 2.3) / 0.25) ^ 2)
-  return K.cam(p - cf.LookVector * 14 + V3(0, 16 - 4 * u, 0), X.dock.o.fuel), 56, 0.002 + 0.02 * sh
+  return K.cam(p - cf.LookVector * 10 + V3(0, 34 - 6 * u, 0), X.dock.o.fuel), 60, 0.002 + 0.02 * sh
 end, {init = hbInit({noShip = false, town = false, init = function(S, dur, H)
   local E = X.h.E; if E then E.Model:PivotTo(E.Model:GetPivot() * CF(0, 86, 0) * ANG(rad(12), 0, 0)) end
 end}), far = 0.05, focus = 60, focusR = 60, settle = 1.0})
