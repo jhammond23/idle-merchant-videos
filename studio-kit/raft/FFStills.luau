@@ -188,20 +188,24 @@ end
 function ST.eye(A, pos, d, look, open)
   local f = Instance.new("Model"); f.Name = "GiantEye"; f.Parent = A
   local cf = CFrame.lookAt(pos, look)
-  local function p(n, size, off, col, mat, shape) local x = K.part(f, n, size, cf * off, col, mat, shape); x.CastShadow = false; return x end
-  p("Sclera", V3(d, d, d), CF(), C(40, 30, 10), M.SmoothPlastic, Enum.PartType.Ball)
-  local iris = p("Iris", V3(0.4, d * 0.82, d * 0.82), CF(0, 0, -d * 0.36) * ANG(0, rad(90), 0), C(255, 186, 40), M.Neon, Enum.PartType.Cylinder)
-  p("IrisRing", V3(0.3, d * 0.9, d * 0.9), CF(0, 0, -d * 0.34) * ANG(0, rad(90), 0), C(140, 70, 10), M.Neon, Enum.PartType.Cylinder)
-  p("IrisInner", V3(0.45, d * 0.5, d * 0.5), CF(0, 0, -d * 0.37) * ANG(0, rad(90), 0), C(255, 236, 140), M.Neon, Enum.PartType.Cylinder)
-  p("Pupil", V3(d * 0.16, d * 0.62, 0.5), CF(0, 0, -d * 0.385), C(5, 5, 8), M.SmoothPlastic)
-  p("Glint", V3(d * 0.09, d * 0.09, d * 0.09), CF(d * 0.15, d * 0.18, -d * 0.4), C(255, 255, 255), M.Neon, Enum.PartType.Ball)
-  local o = open or 0.7
-  p("LidU", V3(d * 1.25, d * 1.25, d * 1.25), CF(0, d * (0.2 + 0.52 * o), d * 0.05), C(14, 22, 44), M.SmoothPlastic, Enum.PartType.Ball)
-  p("LidL", V3(d * 1.22, d * 1.22, d * 1.22), CF(0, -d * (0.25 + 0.5 * o), d * 0.06), C(14, 22, 44), M.SmoothPlastic, Enum.PartType.Ball)
-  local l = K.plight(iris, C(255, 190, 80), 8, d * 7)
-  local g = Instance.new("SurfaceLight"); g.Face = Enum.NormalId.Right; g.Color = C(255, 190, 80); g.Brightness = 6; g.Range = d * 6; g.Angle = 80; g.Parent = iris
-  K.emitter(p("BubbleEmit", V3(d, 1, d), CF(0, d * 0.6, -d * 0.2), C(255, 255, 255), M.SmoothPlastic), "Bubbles", {rate = 20, col = C(200, 230, 255), s0 = 0.4, s1 = 0.8, a0 = 0.3, a1 = 0.6, l0 = 3, l1 = 6, v0 = 3, v1 = 6, spread = 25, le = 0.5, tex = "rbxasset://textures/particles/sparkles_main.dds"})
-  f:FindFirstChild("BubbleEmit").Transparency = 1
+  local function disc(n, dd, z, col, mat, tr)
+    local x = K.part(f, n, V3(0.4, dd, dd), cf * CF(0, 0, -z) * ANG(0, rad(90), 0), col, mat, Enum.PartType.Cylinder)
+    x.CastShadow = false; if tr then x.Transparency = tr end; return x
+  end
+  local skin = K.part(f, "Socket", V3(d * 1.5, d * 1.5, d * 1.5), cf * CF(0, 0, d * 0.45), C(8, 12, 24), M.SmoothPlastic, Enum.PartType.Ball); skin.CastShadow = false
+  disc("Rim", d * 1.08, d * 0.3, C(120, 60, 10), M.Neon)
+  local iris = disc("Iris", d, d * 0.31, C(255, 176, 30), M.Neon)
+  disc("IrisMid", d * 0.72, d * 0.32, C(255, 214, 90), M.Neon)
+  disc("IrisCore", d * 0.4, d * 0.33, C(255, 244, 190), M.Neon)
+  for k = 0, 11 do
+    local a = rad(k * 30)
+    local s = K.part(f, "Fleck", V3(d * 0.04, d * 0.36, 0.3), cf * CF(math.cos(a) * d * 0.3, math.sin(a) * d * 0.3, -d * 0.335) * ANG(0, 0, a + rad(90)), C(200, 110, 20), M.Neon); s.CastShadow = false
+  end
+  local pu = K.part(f, "Pupil", V3(d * 0.14, d * 0.78 * (open or 0.8), 0.4), cf * CF(0, 0, -d * 0.345), C(4, 4, 8), M.SmoothPlastic); pu.CastShadow = false
+  local g1 = K.part(f, "Glint", V3(d * 0.1, d * 0.1, d * 0.1), cf * CF(d * 0.16, d * 0.2, -d * 0.36), C(255, 255, 255), M.Neon, Enum.PartType.Ball); g1.CastShadow = false
+  K.plight(iris, C(255, 186, 70), 2, d * 3)
+  local be = K.part(f, "BubbleEmit", V3(d, 1, d), cf * CF(0, d * 0.5, -d * 0.2), C(255, 255, 255), M.SmoothPlastic); be.Transparency = 1
+  K.emitter(be, "Bubbles", {rate = 20, col = C(200, 230, 255), s0 = 0.4, s1 = 0.8, a0 = 0.3, a1 = 0.6, l0 = 3, l1 = 6, v0 = 3, v1 = 6, spread = 25, le = 0.5, tex = "rbxasset://textures/particles/sparkles_main.dds"})
   return f
 end
 ST.S.eye = function(A)
@@ -210,12 +214,11 @@ ST.S.eye = function(A)
   CA.pose(kid, CA.POSES.sitlook)
   local m = SP.place(A, "hero", V3(P.X + 30, -60, P.Z + 140), 200, 300, {sink = 0.5})
   for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.TextureID = ""; d.Color = C(10, 16, 34) end end
-  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -26 - (cf.Position.Y + sz.Y / 2), 0))
-  local camPos = V3(P.X + 34, -96, P.Z - 34)
-  local e = ST.eye(A, V3(P.X - 2, -40, P.Z + 6), 20, camPos, 0.8)
-  for _, d in ipairs(e:GetDescendants()) do if d:IsA("PointLight") then d.Brightness = 2.5; d.Range = 60 elseif d:IsA("SurfaceLight") then d:Destroy() end end
-  local cam = CFrame.lookAt(camPos, V3(P.X, -18, P.Z + 4))
-  return {light = "ff_under", cam = cam, V = 70}
+  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -40 - (cf.Position.Y + sz.Y / 2), 0))
+  local camPos = V3(P.X + 46, -24, P.Z - 40)
+  ST.eye(A, V3(P.X - 4, -34, P.Z + 10), 26, camPos + V3(0, 30, 0), 0.8)
+  local cam = CFrame.lookAt(camPos, V3(P.X - 2, -10, P.Z + 6))
+  return {light = "ff_under", cam = cam, V = 74}
 end
 
 -- 621 island dawn reveal
