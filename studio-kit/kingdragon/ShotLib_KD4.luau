@@ -184,7 +184,7 @@ mk(427, LT, function(lt, dur, S)
     local wp = M.walk(h, lt, 0.3, dur - 0.5, V3(W(34, 16, 0).X, 0, W(34, 16, 0).Z), V3(W(26, 0, 0).X, 0, W(26, 0, 0).Z), {y = hy(h)}); K.face(h, "determined")
   end
   soldiers(lt, function(s, i, t) local hp = h and h:GetPivot().Position or W(26, 0, 6); local turn = sm(0.4, 1.2, t) setSol(s, s.pos, W(0, 0, 6):Lerp(V3(hp.X, 6, hp.Z), turn), {l = sin(t * 3 + i) * 0.1, r = lerp(1.4, 0.1, turn)}) end)
-  return K.cam(W(16 - 2 * u, 7, 1.6), W(26, 0, 6.5)), 52 - 6 * u, 0.002
+  return K.cam(W(41 - 3 * u, -5 + 2 * u, 2.4), W(20, 0, 8.5)), 56 - 6 * u, 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.1, focus = 14, focusR = 20})
 
 -- ===== 428  "Go." (extreme close-up on the kid's eyes; silence) =====
