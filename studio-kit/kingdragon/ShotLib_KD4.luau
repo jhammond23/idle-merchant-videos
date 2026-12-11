@@ -234,10 +234,7 @@ mk(431, LT, function(lt, dur, S)
   townDo(lt, function(m, i, t) M.idle(m, t, i); K.face(m, "shock") end)
   if X.h.hero then M.idle(X.h.hero, lt); K.face(X.h.hero, "determined") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  local p, cf = eyePos(E)
-  local kid = W(26, 0, 5)
-  local mid = p:Lerp(kid, 0.45)
-  return K.cam(mid + cf.LookVector * lerp(46, 38, u) + cf.RightVector * 20 + V3(0, 2, 0), mid), lerp(58, 50, u), 0.002
+  return K.cam(W(40 - 6 * u, -50 + 6 * u, 9), W(20, 0, 14 + 4 * u)), lerp(58, 50, u), 0.002
 end, {init = hbInit({town = true}), far = 0.1, focus = 22, focusR = 20})
 
 -- ===== 432  "Which way?" (its mouth moves on the line; close-up on the eye and mouth, warm ember caption later) =====
