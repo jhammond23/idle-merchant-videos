@@ -434,7 +434,7 @@ function G.far()
       ball(m, "RimRock", V3(d, d, d), at(r * cos(a), 566 + rr2:NextNumber(-10, 6), r * sin(a)), rock[1 + (i + 1) % 3], M.Slate)
     end
     for i = 1, 12 do
-      local a = pi * (0.12 + 0.76 * (i - 1) / 11) + rr2:NextNumber(-0.05, 0.05); local r = 150 + rr2:NextNumber(0, 20); local d = rr2:NextNumber(14, 26)
+      local a = pi * (0.12 + 0.76 * (i - 1) / 11) + rr2:NextNumber(-0.05, 0.05); local r = 178 + rr2:NextNumber(0, 14); local d = rr2:NextNumber(14, 26)
       local gpart = ball(m, "RimGlow", V3(d, d, d), at(r * cos(a), 540 + rr2:NextNumber(0, 62), r * sin(a)), C(255, 122, 28), M.Neon)
       gpart.CastShadow = false
     end
