@@ -417,7 +417,7 @@ function G.far()
   local O = P.far; local m = model("FarCastle")
   local function at(x, y, z) return CF(O.X + x, O.Y + y, O.Z + z) end
   -- the peak: stacked rock, a pedestal, side crags (the cloud sea tops out at y 470)
-  local rock = {C(96, 90, 98), C(118, 108, 108), C(140, 126, 118)}
+  local rock = {C(120, 106, 104), C(140, 122, 114), C(160, 140, 126)}
   ball(m, "Crag1", V3(520, 240, 440), at(0, 450, 0), rock[1], M.Slate)
   ball(m, "Crag2", V3(380, 190, 330), at(0, 510, 0), rock[2], M.Slate)
   ball(m, "Crag3", V3(280, 150, 250), at(0, 548, 0), rock[3], M.Slate)
@@ -433,26 +433,19 @@ function G.far()
   local b = Mas.at(cm, CF(O.X, 566, O.Z))
   Fort.keep(b)
   local function polar(r, a, y) return CF(r * sin(a), y, r * cos(a)) * ANG(0, a, 0) end
-  local wallg = b:group("Curtain wall")
-  for i = 0, 47 do
-    local a = i / 48 * pi * 2
-    if math.abs(((a + pi) % (2 * pi)) - pi) > 0.3 then
-      wallg:p("Wall", V3(3.7, 11, 2.2), polar(26, a, 7.5), "lilac", M.Slate)
-      if i % 2 == 0 then wallg:p("Merlon", V3(2.2, 2.4, 2.4), polar(26.4, a, 14.2), "chalk", M.Slate) end
-    end
+  for _, sp in ipairs({{-17, -6, 3.3, 27}, {17, -6, 3.3, 27}, {-23, -22, 2.9, 20}, {23, -22, 2.9, 20}}) do Fort.tower(b, "Flank tower", sp[1], sp[2], 2, sp[3], sp[4], true, 0) end
+  cm:ScaleTo(6.2)
+  do
+    local bc, bs = cm:GetBoundingBox()
+    cm:PivotTo(cm:GetPivot() + V3(O.X - bc.Position.X, 566 - (bc.Position.Y - bs.Y / 2), O.Z - bc.Position.Z))
   end
-  for _, deg in ipairs({-52, 52, -125, 125, 180}) do
-    local a = rad(deg); Fort.tower(b, "Watchtower", 26 * sin(a), 26 * cos(a), 2, 3.1, 16, true, a)
-  end
-  for _, k in ipairs({-1, 1}) do Fort.tower(b, "Gate tower", k * 8.5, 27, 2, 3.4, 15, true, 0) end
-  cm:ScaleTo(4.4)
   for _, d in ipairs(cm:GetDescendants()) do if d:IsA("BasePart") then d.CanCollide = false; d.CanQuery = false; d.CanTouch = false; d.CastShadow = false end end
   -- window glow on the keep
   -- the furnace glow in the rock under the castle: bright orange pockets and cracks on the near face, plus light
   for i = 1, 22 do
     local a = rg:NextNumber(-1.25, 1.25); local yy = rg:NextNumber(488, 556)
     local f = math.sqrt(math.max(0, 1 - ((yy - 450) / 120) ^ 2))
-    local pk = ball(m, "FurnaceGlow", V3(rg:NextNumber(10, 24), rg:NextNumber(4, 9), rg:NextNumber(10, 24)), at(sin(a) * 260 * f * 0.97, yy, cos(a) * 220 * f * 0.97 + 4), C(255, 96, 20), M.Neon)
+    local pk = ball(m, "FurnaceGlow", V3(rg:NextNumber(16, 34), rg:NextNumber(6, 12), rg:NextNumber(16, 34)), at(sin(a) * 260 * f * 0.97, yy, cos(a) * 220 * f * 0.97 + 4), C(255, 96, 20), M.Neon)
     pk.Transparency = 0.1
   end
   for i = 1, 12 do
@@ -460,9 +453,8 @@ function G.far()
     local f = math.sqrt(math.max(0, 1 - ((yy - 450) / 120) ^ 2))
     local ck = part(m, "FurnaceCrack", V3(3.5, 1.2, rg:NextNumber(20, 48)), at(sin(a) * 262 * f, yy, cos(a) * 222 * f + 6) * ANG(0, a, rad(rg:NextNumber(-25, 25))), C(255, 120, 30), M.Neon)
   end
-  local gl = ball(m, "GroundGlow", V3(300, 70, 120), at(0, 520, 190), C(255, 120, 40), M.Neon); gl.Transparency = 0.55
-  light(gl, C(255, 140, 60), 10, 160)
-  local gl2 = ball(m, "GroundGlow2", V3(240, 50, 90), at(0, 560, 140), C(255, 150, 60), M.Neon); gl2.Transparency = 0.6
+  local gl = ball(m, "GroundGlow", V3(60, 20, 40), at(0, 520, 180), C(255, 120, 40), M.Neon); gl.Transparency = 0.7
+  light(gl, C(255, 140, 60), 6, 120)
   emitter(gl, "Embers", {rate = 14, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 150, 60), s0 = 3, s1 = 0.5, a0 = 0, l0 = 4, l1 = 6, v0 = 8, v1 = 16, spread = 30, le = 1, li = 0})
   return m
 end
