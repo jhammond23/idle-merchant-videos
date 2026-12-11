@@ -48,12 +48,12 @@ function G.buildTown()
     end
   end
   -- quay: a deep jittered crowd facing the pier tip
-  for row = 0, 7 do
-    local z = O.quay.Z + 11 - row * 2.6
+  for row = 0, 4 do
+    local z = O.quay.Z + 11 - row * 2.8
     local x = 63946 + rng:NextNumber(0, 1.5)
     while x < 64056 do
       if math.abs(x - 64000) > 7.5 or row > 2 then spots[#spots + 1] = {V3(x + rng:NextNumber(-0.4, 0.4), 6, z + rng:NextNumber(-0.5, 0.5)), V3(64000 + (x - 64000) * 0.3, 6, O.pierEnd.Z)} end
-      x = x + rng:NextNumber(2.2, 3.0) + row * 0.15
+      x = x + rng:NextNumber(2.5, 3.3) + row * 0.25
     end
   end
   local list = CA.townsfolk(T, spots, {seed = 15, prefix = "Town"})
