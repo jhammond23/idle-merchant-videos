@@ -137,9 +137,11 @@ function W.raft(par, cf, o)
   m.PrimaryPart = deck
   if o.carve ~= false then
     local cv = o.carve or {}
-    local g, t = K.label(deck, Enum.NormalId.Top, cv.text or "FISH FOOD", {font = cv.font or Enum.Font.PermanentMarker, col = cv.col or C(58, 34, 20), ppu = 60, li = 1})
+    local g, t = K.label(deck, Enum.NormalId.Top, cv.text or "FISH\nFOOD", {font = cv.font or Enum.Font.PermanentMarker, col = cv.col or C(34, 18, 8), ppu = 60, li = 1, stroke = C(20, 10, 4), strokeT = 0.55})
     t.Rotation = cv.rot or 0
-    t.TextTransparency = cv.tt or 0.05
+    t.TextTransparency = cv.tt or 0
+    t.LineHeight = 0.86
+    local pad = Instance.new("UIPadding"); pad.PaddingLeft = UDim.new(0.04, 0); pad.PaddingRight = UDim.new(0.04, 0); pad.PaddingTop = UDim.new(0.03, 0); pad.PaddingBottom = UDim.new(0.03, 0); pad.Parent = t
     local hl = t:Clone(); hl.TextColor3 = C(236, 214, 176); hl.TextTransparency = 0.45; hl.Position = UDim2.fromOffset(2, 2); hl.ZIndex = 0; hl.Parent = g
     t.ZIndex = 2
   end
