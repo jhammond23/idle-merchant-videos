@@ -99,7 +99,8 @@ ST.S.f0 = function(A)
   for x = 62900, 65100, 220 do SP.splash(A, V3(x, 60, -360), 60, {rate = 30, foamT = 1, innerT = 1}) end
   CA.heroFace(hero, "determined")
   hero:ScaleTo(hero:GetScale() * 1.45); hero:SetAttribute("Hip", hero:GetAttribute("Hip") * 1.45); CA.place(hero, top, top + (CF() * ANG(0, rad(-25), 0)).LookVector * 50)
-  local cam = ST.rel(top, -25, 60, -36, 16, V3(0, 9, 0))
+  local f = (CF() * ANG(0, rad(-25), 0)).LookVector
+  local cam = CFrame.lookAt(top + f * 58 + V3(0, 2, 0) + V3(-f.Z, 0, f.X) * 22, top - f * 70 + V3(0, -22, 0))
   return {light = "ff_f0", cam = cam, V = 72, info = "top " .. tostring(top)}
 end
 
