@@ -224,8 +224,8 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   local u = clamp(t / (dur + 1.0), 0, 1)
   K.atm(0.3, 2.5, 1, Color3.fromRGB(255, 205, 165), Color3.fromRGB(255, 160, 90))
   if lt > dur - 0.1 then S.flashLevel = -1 else S.flashLevel = nil end
-  local cp = mp.Position + V3(lerp(0.6, 0.3, u), lerp(15, 13.5, u), lerp(12, 10, u))
-  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-6, -10, u), 0)), lerp(60, 48, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
+  local cp = mp.Position + V3(lerp(-3, -1, u), lerp(22, 20, u), lerp(18, 15, u))
+  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-20, -24, u), 0)), lerp(56, 46, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
 end, {init = function(S)
   X.clear(); X.cloudSea(P.far, 470, 220, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(-90, 600, 380)))); X.h.E = E
