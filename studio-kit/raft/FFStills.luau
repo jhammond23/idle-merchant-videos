@@ -541,12 +541,12 @@ end
 
 ST.S.harbor2 = function(A)
   local qz = O.quay.Z
-  pierCrowd(A, 120, {"laugh", "point", "laugh2", "cheer"}, nil, 5)
-  quayCrowd(A, 170, {"laugh", "point", "laugh2", "cheer"}, nil, 15, 63760, 64240, qz - 30, qz + 11)
+  pierCrowd(A, 130, {"laugh", "point", "laugh2", "cheer"}, nil, 5)
+  quayCrowd(A, 150, {"laugh", "point", "laugh2", "cheer"}, nil, 15, 63935, 64075, qz - 34, qz + 12)
   extraBunting(A)
   local raft, kid = kidRaft(A, V3(64000, 0.4, O.pierEnd.Z + 12), 0)
   local son = CA.captainSon(A, V3(64000, 5, O.pierEnd.Z - 4), V3(64000, 5, O.pierEnd.Z + 20)); CA.face(son, "smug")
-  local cam = CFrame.lookAt(V3(64034, 58, -2140), V3(63999, 0, -1850))
+  local cam = CFrame.lookAt(V3(64030, 40, -2104), V3(63999, 0, -1850))
   return {light = "ff_gold", cam = cam, V = 64}
 end
 
