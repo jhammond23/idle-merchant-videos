@@ -546,8 +546,8 @@ ST.S.harbor2 = function(A)
   extraBunting(A)
   local raft, kid = kidRaft(A, V3(64000, 0.4, O.pierEnd.Z + 12), 0)
   local son = CA.captainSon(A, V3(64000, 5, O.pierEnd.Z - 4), V3(64000, 5, O.pierEnd.Z + 20)); CA.face(son, "smug")
-  local cam = CFrame.lookAt(V3(64012, 34, -2084), V3(63999, 2, -1850))
-  return {light = "ff_gold", cam = cam, V = 62}
+  local cam = CFrame.lookAt(V3(64034, 24, -1806), V3(63990, 9, -1990))
+  return {light = "ff_gold", cam = cam, V = 64}
 end
 
 ST.S.king2 = function(A)
