@@ -356,6 +356,9 @@ function G.window()
   part(m, "FrameL", V3(1.6, 12.6, 2), at(-5.8, 68.6, 1.2), trim, M.Limestone); part(m, "FrameR", V3(1.6, 12.6, 2), at(5.8, 68.6, 1.2), trim, M.Limestone)
   part(m, "Lintel", V3(14, 1.8, 2), at(0, 75.4, 1.2), trim, M.Limestone)
   for _, s2 in ipairs({-1, 1}) do part(m, "Pennant", V3(0.4, 14, 5), at(s2 * 16, 80, 2.4), C(176, 52, 66), M.Fabric) end
+  -- narrower opening: stone jambs and a low lintel, so the shouting face sits framed in the window
+  for _, sx in ipairs({-1, 1}) do part(m, "JambIn", V3(2.0, 13, 2.2), at(sx * 4.1, 68.5, 1.0), C(170, 160, 150), M.Cobblestone) end
+  part(m, "LintelIn", V3(10.4, 2.4, 2.2), at(0, 73.4, 1.0), C(176, 166, 154), M.Cobblestone)
   -- warm room behind
   part(m, "RoomBack", V3(40, 40, 1), at(0, 70, -22), C(130, 70, 80), M.Fabric); part(m, "RoomFloor", V3(40, 1, 22), at(0, 59.5, -11), C(120, 90, 70), M.WoodPlanks)
   part(m, "RoomCeil", V3(40, 1, 22), at(0, 79, -11), C(100, 80, 70), M.WoodPlanks); part(m, "RoomSideL", V3(1, 40, 22), at(-20, 70, -11), C(130, 70, 80), M.Fabric); part(m, "RoomSideR", V3(1, 40, 22), at(20, 70, -11), C(130, 70, 80), M.Fabric)
@@ -378,10 +381,10 @@ function G.window()
   do
     local PAL = {C(176, 168, 158), C(160, 152, 146), C(190, 180, 166), C(148, 140, 136), C(182, 172, 160)}
     local rng2 = Random.new(5)
-    local y = 14; local row = 0
-    while y < 124 do
-      local h = rng2:NextNumber(4.2, 5.4); local x = -44 + (row % 2) * 4.5
-      while x < 44 do
+    local y = 6; local row = 0
+    while y < 138 do
+      local h = rng2:NextNumber(4.2, 5.4); local x = -76 + (row % 2) * 4.5
+      while x < 76 do
         local w = rng2:NextNumber(7, 11); local cx, cy = x + w / 2, y + h / 2
         local inWin = (cx + w / 2 > -7.2) and (cx - w / 2 < 7.2) and (cy + h / 2 > 60.5) and (cy - h / 2 < 77)
         if not inWin then part(m, "FaceBlock", V3(w - 0.5, h - 0.5, 0.7), at(cx, cy, 1.7), PAL[rng2:NextInteger(1, #PAL)], M.Cobblestone) end
@@ -392,8 +395,8 @@ function G.window()
   end
   -- throne-room interior seen through the window: gold-striped tapestries, a crest, sconces, a chandelier, a long carpet, a bookshelf
   for i = -3, 3 do part(m, "TapestryStripe", V3(1.4, 38, 0.3), at(i * 5.4, 70, -21.4), (i % 2 == 0) and C(214, 168, 62) or C(96, 36, 52), M.Fabric) end
-  ball(m, "CrestDisc", V3(9, 9, 0.5), at(0, 72, -21), C(236, 190, 70), M.Neon).Transparency = 0.1
-  part(m, "CrestBar", V3(1.4, 6, 0.6), at(0, 72, -20.7), C(120, 40, 50), M.Fabric); part(m, "CrestBar", V3(6, 1.4, 0.6), at(0, 73, -20.7), C(120, 40, 50), M.Fabric)
+  ball(m, "CrestDisc", V3(5, 5, 0.5), at(9, 73, -21), C(236, 190, 70), M.SmoothPlastic)
+  ball(m, "CrestDisc", V3(5, 5, 0.5), at(-9, 73, -21), C(236, 190, 70), M.SmoothPlastic)
   for _, sx in ipairs({-15, 15}) do local sc = ball(m, "Sconce", V3(1.8, 2.4, 1.8), at(sx, 70, -16), C(255, 176, 80), M.Neon); light(sc, C(255, 190, 110), 1.6, 26) end
   for k = 0, 7 do local a = k * pi / 4; ball(m, "ChandBulb", V3(0.9, 1.2, 0.9), at(math.cos(a) * 3.2, 75.4, -11 + math.sin(a) * 3.2), C(255, 226, 150), M.Neon) end
   part(m, "ChandRing", V3(0.4, 7.2, 7.2), at(0, 75, -11), C(200, 160, 60), M.Metal, Enum.PartType.Cylinder).CFrame = at(0, 75, -11) * ANG(0, 0, rad(90))

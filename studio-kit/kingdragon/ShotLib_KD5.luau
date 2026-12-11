@@ -71,7 +71,7 @@ mk(419, "kd_basement", function(lt, dur, S)
   X.h.castle:seek(1.35 + math.max(lt, 0))
   local tIg, tOut = 2.25, 3.3
   if cap then
-    pivot(cap, OC + V3(-2, 0.3, -42), OC + V3(0, 0, -100), 0.3 + (cap:GetAttribute("Hip") or 3)); M.idle(cap, lt, 3)
+    pivot(cap, OC + V3(-2, 0.3, -42), OC + V3(0, 0, -100), 0.3 + (cap:GetAttribute("Hip") or 3)); M.idle(cap, lt, 3); K.over(cap, {neck = {rad(-3), 0, 0}})
     K.face(cap, lt < tIg and "smug" or (lt < tOut and "shock" or "open"))
     local tip = cap:FindFirstChild("FeatherTip", true)
     if lt >= tIg and not X.h.fire then
@@ -160,7 +160,7 @@ mk(434, "kd_window", function(lt, dur, S)
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "determined") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local c = mp.Position
-  return K.cam(c + V3(2.6, 3.4, 2.5), c + V3(-9, lerp(6, 12, u), -22)), lerp(70, 62, u), 0.006 + 0.01 * sin(lt * 32)
+  return K.cam(c + V3(lerp(26, 21, u), -3, lerp(13, 10, u)), c + V3(-17, lerp(9, 14, u), -28)), lerp(72, 66, u), 0.006 + 0.01 * sin(lt * 32)
 end, {init = function(S) winEmber(CF(P.window + V3(5, 18, 23)) * ANG(0, rad(90), 0) * ANG(rad(88), 0, 0)) end, far = 0.02, focus = 20, focusR = 80, settle = 1.0})
 
 -- ===== 436  "You sold it," I said. "Enjoy your firewood." (the kid hovers at the window on the dragon, totally calm, points down) =====
@@ -188,7 +188,7 @@ mk(440, "kd_dawn", function(lt, dur, S)
   local u = clamp(t / (dur + 1.0), 0, 1)
   local root = CF(SKY.X, SKY.Y - 70 + 130 * eout(u), SKY.Z - 30 + 60 * u) * ANG(-rad(60 - 30 * u), rad(180), 0)
   E.Model:PivotTo(root)
-  K.atm(0.3, 2.5, 1, Color3.fromRGB(255, 225, 190), Color3.fromRGB(255, 190, 120))
+  K.atm(0.24, 1.8, 1, Color3.fromRGB(255, 212, 165), Color3.fromRGB(255, 160, 80))
   local sk = game.Lighting:FindFirstChildOfClass("Sky"); if sk then sk.SunAngularSize = 4 end
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
@@ -197,16 +197,16 @@ mk(440, "kd_dawn", function(lt, dur, S)
   local sr = L:FindFirstChildOfClass("SunRaysEffect"); if sr then sr.Intensity = 0.32; sr.Spread = 0.9 end
   local sd = L:GetSunDirection()
   if X.h.sun then
-    X.h.sun.CFrame = CF(mp.Position + sd * 2600); X.h.sun1.CFrame = X.h.sun.CFrame; X.h.sun2.CFrame = X.h.sun.CFrame
+    X.h.sun.CFrame = CF(mp.Position + sd * 1700); X.h.sun1.CFrame = X.h.sun.CFrame; X.h.sun2.CFrame = X.h.sun.CFrame
   end
   local c = mp.Position
   return K.cam(c + V3(lerp(-135, -92, u), lerp(-10, -4, u), lerp(14, 8, u)), c + V3(0, lerp(10, 12, u), lerp(8, 4, u))), lerp(56, 50, u), 0.003
 end, {init = function(S)
   X.clear(); X.cloudSea(SKY, SKY.Y - 20, 380, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
-  X.h.sun = X.part("DawnSun", V3(340, 340, 340), CF(SKY), Color3.fromRGB(255, 236, 170), Enum.Material.Neon, Enum.PartType.Ball)
-  X.h.sun1 = X.part("DawnSunHalo", V3(700, 700, 700), CF(SKY), Color3.fromRGB(255, 200, 120), Enum.Material.Neon, Enum.PartType.Ball, 0.84)
-  X.h.sun2 = X.part("DawnSunHalo2", V3(1300, 1300, 1300), CF(SKY), Color3.fromRGB(255, 180, 110), Enum.Material.Neon, Enum.PartType.Ball, 0.94)
+  X.h.sun = X.part("DawnSun", V3(260, 260, 260), CF(SKY), Color3.fromRGB(255, 236, 170), Enum.Material.Neon, Enum.PartType.Ball)
+  X.h.sun1 = X.part("DawnSunHalo", V3(520, 520, 520), CF(SKY), Color3.fromRGB(255, 200, 120), Enum.Material.Neon, Enum.PartType.Ball, 0.84)
+  X.h.sun2 = X.part("DawnSunHalo2", V3(960, 960, 960), CF(SKY), Color3.fromRGB(255, 180, 110), Enum.Material.Neon, Enum.PartType.Ball, 0.94)
   X.h.sun.CastShadow = false; X.h.sun1.CastShadow = false; X.h.sun2.CastShadow = false
 end, far = 0.03, focus = 120, focusR = 200, settle = 1.0})
 
@@ -217,18 +217,18 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   local FP = P.far
   local castle = FP + V3(0, 585, 0)
   X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.4, function(E) E:lookAt(castle) end}, {2.6, function(E) E:roar() end}}, lt, 0.6)
-  E.Model:PivotTo(CF(FP.X - 36, 600, FP.Z + 600))
+  E.Model:PivotTo(CF(FP.X - 150, 600, FP.Z + 600))
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
   local u = clamp(t / (dur + 1.0), 0, 1)
   K.atm(0.1, 1.4, 0.55, Color3.fromRGB(255, 205, 170), Color3.fromRGB(240, 140, 90))
   if lt > dur - 0.1 then S.flashLevel = -1 else S.flashLevel = nil end
-  local cp = mp.Position + V3(lerp(5.5, 3.2, u), lerp(8, 6, u), lerp(14, 8.5, u))
-  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-4, -8, u), 0)), lerp(50, 38, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
+  local cp = mp.Position + V3(lerp(0.6, 0.3, u), lerp(7.5, 6.5, u), lerp(10.5, 8.5, u))
+  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-8, -12, u), 0)), lerp(66, 52, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
 end, {init = function(S)
   X.clear(); X.cloudSea(P.far, 470, 220, true)
-  local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(-36, 600, 600)))); X.h.E = E
+  local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(-150, 600, 600)))); X.h.E = E
 end, far = 0.03, focus = 600, focusR = 400, settle = 1.0})
 
 -- ===== 435  Our king leaned out and yelled, "That's my dragon!" (outside the tower window, the dragon blurs past at the end) =====
@@ -254,7 +254,7 @@ mk(435, "kd_window", function(lt, dur, S, t)
   E.Model:PivotTo(CF(O.X + 6 - 10 * pass, lerp(-40, 150, pass), O.Z + 14) * ANG(rad(90), 0, 0))
   local u = clamp(lt / dur, -0.2, 1.2)
   local whip = sm(dur - 0.42, dur + 0.05, lt)
-  local pos = O + V3(1.8 - 0.6 * u, 66.0, 16.2 - 2.2 * u)
-  return K.cam(pos, head + V3(0, 1.0, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), lerp(38, 33, u) + 26 * whip, 0.002 + 0.03 * whip
+  local pos = O + V3(1.2 - 0.4 * u, 66.4, 17.0 - 1.6 * u)
+  return K.cam(pos, head + V3(0, 0.7, 0), rad(75) * whip, rad(8) * whip, rad(6) * whip), lerp(40, 35, u) + 26 * whip, 0.002 + 0.03 * whip
 end, {init = function(S) X.clear(); local E = X.reg(X.Ember.new(X.folder(), CF(P.window + V3(6, -40, 14)) * ANG(rad(90), 0, 0))); X.h.E = E end, far = 0.1, focus = 22, focusR = 30})
 return L

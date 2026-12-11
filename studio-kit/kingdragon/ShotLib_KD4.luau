@@ -149,14 +149,16 @@ mk(424, LT, function(lt, dur, S)
   crowd(lt, "haul")
   local p, cf = eyePos(E)
   local seg = (lt < 0.95) and 0 or (lt < 1.9 and 1 or 2)
-  if seg == 0 then       -- the soldiers: the haul line, from just behind the dragon's head
+  if seg == 0 then       -- the soldiers: the haul line along the quay, seen from the dragon's shoulder height
     local u = clamp((lt + 0.5) / 1.45, 0, 1)
-    return K.cam(W(10 - 2 * u, -9, 11), W(6, -29 - 2 * u, 7)), 42, 0.002
-  elseif seg == 1 then   -- the captain: his proud face and the huge feather
-    local ch = X.h.cap and X.h.cap:FindFirstChild("Head"); local hp = ch and ch.Position or W(16, -14, 9)
-    local toD = (W(2, -2, hp.Y) - hp) * V3(1, 0, 1); toD = toD.Magnitude > 0.1 and toD.Unit or X.dock.d
+    return K.cam(W(lerp(46, 40, u), -26, lerp(23, 19, u)), W(8, -30, 6)), 46, 0.002
+  elseif seg == 1 then   -- the captain: his proud face and the huge feather (he turns to face us for the cut)
+    local cap = X.h.cap
+    local campos = W(27, -23, 8.5)
+    if cap then place(cap, W(16, -14, 6), campos) end
+    local ch = cap and cap:FindFirstChild("Head"); local hp = ch and ch.Position or W(16, -14, 9)
     local u = clamp((lt - 0.95) / 0.95, 0, 1)
-    return K.cam(hp + toD * lerp(10, 8, u) + V3(0, 0.6, 0), hp + V3(0, 1.6, 0)), 30, 0.002
+    return K.cam(W(lerp(28, 25.5, u), lerp(-24, -22, u), 8.5), hp + V3(0, 1.8, 0)), 30, 0.002
   else                   -- "At me": from behind the kid's shoulder, the huge eye fills the view
     local hp = hh and hh.Position or W(26, 0, 5.3)
     local v = (p - hp) * V3(1, 0, 1); v = v.Magnitude > 0.1 and v.Unit or X.dock.d * -1
