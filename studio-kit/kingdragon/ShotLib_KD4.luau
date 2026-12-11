@@ -316,7 +316,7 @@ mk(431, LT, function(lt, dur, S)
   townDo(lt, function(m, i, t) M.idle(m, t, i); K.face(m, "shock") end)
   if X.h.hero then M.idle(X.h.hero, lt); K.face(X.h.hero, "determined") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(W(40 - 6 * u, -50 + 6 * u, 9), W(20, 0, 14 + 4 * u)), lerp(58, 50, u), 0.002
+  return K.cam(W(40 - 6 * u, -50 + 6 * u, 9), W(20, 0, 14 + 4 * u) + V3(0.65, 0, 0.76) * 13), lerp(62, 54, u), 0.002
 end, {init = hbInit({town = true}), far = 0.1, focus = 22, focusR = 20})
 
 -- ===== 432  "Which way?" (its mouth moves on the line; close-up on the eye and mouth, warm ember caption later) =====
@@ -371,7 +371,8 @@ mk(433, LT, function(lt, dur, S)
   end
   local u2 = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local mount = E.RiderMount.WorldPosition
-  local pos = mount + X.dock.d * lerp(4, 12, u2) + X.dock.r * lerp(34, 30, u2) + V3(0, lerp(-8, -5, u2), 0)
+  local cr = tonumber(workspace:GetAttribute("K433")) or 46
+  local pos = mount + X.dock.d * lerp(2, 8, u2) + X.dock.r * lerp(cr, cr - 4, u2) + V3(0, lerp(-3, 0, u2), 0)
   return K.cam(pos, mount + V3(0, lerp(1, 15, sm(0.35, 1, u2)), 0)), lerp(60, 66, u2), 0.002
 end, {init = hbInit({town = true}), far = 0.05, focus = 14, focusR = 40})
 
