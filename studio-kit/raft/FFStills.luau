@@ -243,6 +243,22 @@ ST.S.eye = function(A)
   return {light = "ff_under", over = {water = {C(30, 80, 140), 0.92, 0.1, 0.05, 4}, bloom = 0.35, bthr = 1.4, ex = 1.1}, cam = cam, V = 80}
 end
 
+-- 617 (Gate 1 "eye under the raft"): above the glassy night water, the raft sits over a giant glowing eye
+ST.S.eyetop = function(A)
+  local P = O.night
+  local raft, kid = kidRaft(A, V3(P.X, 0.4, P.Z), 20)
+  CA.pose(kid, CA.POSES.sitlook); CA.heroFace(kid, "shocked")
+  local m = SP.place(A, "hero", V3(P.X + 20, -60, P.Z + 60), 200, 300, {sink = 0.5})
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.TextureID = ""; d.Color = C(12, 20, 40) end end
+  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -16 - (cf.Position.Y + sz.Y / 2), 0))
+  ST.freckles(A, m, 160, 1.8)
+  ST.eye(A, V3(P.X + 1, -9, P.Z + 2), 30, V3(P.X + 1, 100, P.Z + 2), 0.85)
+  local lk = K.part(A, "KidUnderLight", V3(1, 1, 1), CF(P.X, -1, P.Z), C(255, 255, 255), M.SmoothPlastic); lk.Transparency = 1
+  local sl = Instance.new("SpotLight"); sl.Face = Enum.NormalId.Top; sl.Color = C(255, 190, 80); sl.Brightness = 5; sl.Range = 14; sl.Angle = 80; sl.Parent = lk
+  local cam = CFrame.lookAt(V3(P.X + 16, 30, P.Z - 30), V3(P.X + 1, -4, P.Z + 3))
+  return {light = "ff_night", over = {water = {C(20, 60, 110), 0.95, 0.35, 0.05, 4}}, cam = cam, V = 66}
+end
+
 -- 621 island dawn reveal
 ST.S.island = function(A)
   local L = O.lagoon
