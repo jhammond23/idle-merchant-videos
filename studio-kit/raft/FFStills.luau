@@ -667,21 +667,22 @@ ST.S.nighttop2 = function(A)
 end
 
 ST.S.fence2 = function(A)
+  -- low and close along the fence line: the carved rafts recede diagonally, islanders at medium size in front
   local L = O.lagoon
   local rng = Random.new(13)
   local kids = {}
-  for i = 1, 14 do
-    local aa = rad(84 + i * 1.9 + rng:NextNumber(-0.4, 0.4)); local rr = 262 + rng:NextNumber(-3, 5)
+  for i = 1, 16 do
+    local aa = rad(88.2 + i * 1.45 + rng:NextNumber(-0.25, 0.25)); local rr = 263.5 + rng:NextNumber(-1.5, 1.5)
     local x, z = L.X + cos(aa) * rr, L.Z + sin(aa) * rr
-    local face = (i % 3 == 0) and V3(L.X + cos(aa) * 300, 0, L.Z + sin(aa) * 300) or V3(L.X, 0, L.Z)
+    local face = (i % 3 == 0) and V3(L.X + cos(aa) * 300, 0, L.Z + sin(aa) * 300) or V3(L.X + cos(aa - 0.06) * 240, 0, L.Z + sin(aa - 0.06) * 240)
     kids[#kids + 1] = {W.ground(x, z), face, (i % 4 == 0) and rng:NextNumber(1.1, 1.25) or rng:NextNumber(0.72, 1.0)}
   end
-  CA.islanders(A, kids, {seed = 19, poses = {"point", "arms", "hero", "cheer", "point"}})
-  local a0, a1 = rad(80), rad(100)
-  local p = W.ground(L.X + cos(a0) * 232, L.Z + sin(a0) * 232)
-  local q = W.ground(L.X + cos(a1) * 268, L.Z + sin(a1) * 268)
-  local cam = CFrame.lookAt(p + V3(0, 9, 0), q + V3(0, 4.5, 0))
-  return {light = "ff_dawn", cam = cam, V = 58}
+  CA.islanders(A, kids, {seed = 19, poses = {"point", "arms", "hero", "cheer", "point", "laugh2"}})
+  local a0, a1 = rad(86), rad(97)
+  local p = W.ground(L.X + cos(a0) * 251, L.Z + sin(a0) * 251)
+  local q = W.ground(L.X + cos(a1) * 267, L.Z + sin(a1) * 267)
+  local cam = CFrame.lookAt(p + V3(0, 5.2, 0), q + V3(0, 4.6, 0))
+  return {light = "ff_dawn", over = {focus = 22, focusR = 30, near = 0, far = 0.25}, cam = cam, V = 50}
 end
 
 -- 608 the boot shoves the raft off the pier tip; the town laughs behind
