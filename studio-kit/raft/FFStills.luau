@@ -609,23 +609,36 @@ ST.S.nighttop2 = function(A)
     if u > 0.78 then r = r - 5 * math.sin(math.min(1, (u - 0.78) / 0.12) * math.pi * 0.5) end
     rs[#rs + 1] = r
   end
-  local layers = {{"ShadowHalo", 9, C(30, 150, 160), M.Neon, 0.87, 0.14}, {"ShadowMid", 1.5, C(4, 12, 26), M.SmoothPlastic, 0.4, 0.19}, {"ShadowCore", -0.35, C(1, 3, 8), M.SmoothPlastic, 0.25, 0.24}}
-  for _, L in ipairs(layers) do
-    for k = 1, #pts - 1 do
-      local a, b = pts[k], pts[k + 1]
-      local r = (rs[k] + rs[k + 1]) / 2
-      local w = (L[2] < 0) and r * 2 * (1 + L[2]) or r * 2 + L[2] * 2
-      local seg = K.part(A, L[1], V3(w, 0.1, (b - a).Magnitude + 0.15), CFrame.lookAt((a + b) / 2, b) + V3(0, L[6], 0), L[3], L[4])
-      seg.Transparency = L[5]; seg.CastShadow = false
-    end
+  -- smooth ribbons: a chain of camera-facing Beams (Bezier between attachments whose X axis follows the spine)
+  local hold = K.part(A, "ShadowRig", V3(1, 1, 1), CF(P.X, -30, P.Z), C(0, 0, 0), M.SmoothPlastic); hold.Transparency = 1; hold.CastShadow = false
+  local tgEnd = (pts[#pts] - pts[#pts - 3]).Unit
+  local hc = pts[#pts] + tgEnd * 16
+  local ctrl = {}
+  for k = 1, #pts, 7 do ctrl[#ctrl + 1] = {pts[k], rs[k] * 2} end
+  if (ctrl[#ctrl][1] - pts[#pts]).Magnitude > 1 then ctrl[#ctrl + 1] = {pts[#pts], rs[#rs] * 2} end
+  ctrl[#ctrl + 1] = {pts[#pts] + tgEnd * 14, 50}
+  ctrl[#ctrl + 1] = {pts[#pts] + tgEnd * 40, 12}
+  local att = {}
+  for c = 1, #ctrl do
+    local a = ctrl[math.max(1, c - 1)][1]; local b = ctrl[math.min(#ctrl, c + 1)][1]
+    local t = (b - a).Unit
+    local at = Instance.new("Attachment"); at.Parent = hold
+    at.WorldCFrame = CFrame.fromMatrix(ctrl[c][1] + V3(0, 0.3, 0), t, Vector3.yAxis)
+    att[c] = at
   end
-  -- the head: an oval just past the raft, a touch wider than the neck
-  local hd = pts[#pts]; local tg = (pts[#pts] - pts[#pts - 3]).Unit
-  local hc = hd + tg * 16
+  local layers = {{"ShadowHalo", function(w) return w + 18 end, C(40, 170, 180), 0.8, 1, 1}, {"ShadowMid", function(w) return w end, C(3, 10, 22), 0.3, 0, 2}, {"ShadowCore", function(w) return w * 0.55 end, C(0, 2, 6), 0.15, 0, 3}}
   for _, L in ipairs(layers) do
-    local w = (L[2] < 0) and 46 * (1 + L[2]) or 46 + L[2] * 2
-    local h = K.part(A, L[1] .. "Head", V3(0.1, w * 1.5, w), CFrame.lookAt(hc, hc + tg) * ANG(0, rad(90), 0) * ANG(0, 0, rad(90)) + V3(0, L[6] + 0.005, 0), L[3], L[4], Enum.PartType.Cylinder)
-    h.Transparency = L[5]; h.CastShadow = false
+    for c = 1, #ctrl - 1 do
+      local bm = Instance.new("Beam"); bm.Name = L[1]
+      bm.Attachment0 = att[c]; bm.Attachment1 = att[c + 1]
+      local d = (ctrl[c + 1][1] - ctrl[c][1]).Magnitude
+      bm.CurveSize0 = d / 3; bm.CurveSize1 = d / 3
+      bm.Width0 = L[2](ctrl[c][2]); bm.Width1 = L[2](ctrl[c + 1][2])
+      bm.FaceCamera = true; bm.Segments = 24
+      bm.Color = ColorSequence.new(L[3]); bm.Transparency = NumberSequence.new(L[4])
+      bm.LightEmission = L[5]; bm.LightInfluence = 0; bm.ZOffset = L[6]
+      bm.Parent = hold
+    end
   end
   -- bioluminescent specks tracing the outline (and the head)
   for k = 2, #pts - 1 do
@@ -638,9 +651,11 @@ ST.S.nighttop2 = function(A)
       end
     end
   end
+  local hn = V3(-tgEnd.Z, 0, tgEnd.X)
   for i = 1, 40 do
-    local a = rng:NextNumber(0, math.pi * 2)
-    local q = hc + V3(math.cos(a) * 25, 0, 0) + tg * (math.sin(a) * 35)
+    local f = rng:NextNumber(0, 40)
+    local hw = (f < 14) and (rs[#rs] + (25 - rs[#rs]) * f / 14) or (25 - 19 * (f - 14) / 26)
+    local q = pts[#pts] + tgEnd * f + hn * ((i % 2 == 0) and 1 or -1) * (hw + rng:NextNumber(0, 4))
     local sp = K.part(A, "Biolum", V3(1, 1, 1) * rng:NextNumber(0.6, 1.4), CF(q.X, 0.45, q.Z), C(110, 255, 235), M.Neon, Enum.PartType.Ball)
     sp.CastShadow = false; sp.Transparency = rng:NextNumber(0, 0.45)
   end
