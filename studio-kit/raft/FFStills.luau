@@ -136,7 +136,7 @@ ST.S.king = function(A)
   CA.pose(king, CA.POSES.laugh2); CA.face(king, "laugh")
   local q = CA.cast("Queen", "Queen", p + V3(-7, 0, -1), V3(63990, 36, -1900), A); CA.pose(q, CA.POSES.laugh); CA.face(q, "laugh")
   local h = CA.cast("Herald", "Herald", p + V3(8, 0, -2), V3(63990, 36, -1900), A); CA.pose(h, CA.POSES.point); CA.face(h, "laugh")
-  local cam = CFrame.lookAt(p + V3(7, 4.6, 17), p + V3(0, 5.8, 0))
+  local cam = CFrame.lookAt(p + V3(17, 1.2, 13), p + V3(-1, 5.6, 0))
   return {light = "ff_gold", cam = cam, V = 40}
 end
 
@@ -341,7 +341,8 @@ function ST.run(name)
   local r = ST.S[name](A)
   K.light(r.light, r.over)
   K.setCam(r.cam, r.V)
+  _G.FFLAST = r
   return name .. " ok " .. (r.info or "")
 end
-function ST.cam(name, cam, V, light, over) K.light(light, over); K.setCam(cam, V) end
+function ST.aim() local r = _G.FFLAST; if r then K.light(r.light, r.over); K.setCam(r.cam, r.V) end; return "aim" end
 return ST
