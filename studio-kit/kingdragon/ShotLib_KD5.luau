@@ -200,7 +200,7 @@ mk(440, "kd_dawn", function(lt, dur, S)
     X.h.sun.CFrame = CF(mp.Position + sd * 1700); X.h.sun1.CFrame = X.h.sun.CFrame; X.h.sun2.CFrame = X.h.sun.CFrame
   end
   local c = mp.Position
-  return K.cam(c + V3(lerp(-88, -60, u), lerp(-12, -6, u), lerp(14, 8, u)), c + V3(0, lerp(7, 10, u), lerp(8, 4, u))), lerp(56, 50, u), 0.003
+  return K.cam(c + V3(lerp(-104, -82, u), lerp(-18, -12, u), lerp(14, 8, u)), c + V3(0, lerp(4, 7, u), lerp(8, 4, u))), lerp(64, 58, u), 0.003
 end, {init = function(S)
   X.clear(); X.cloudSea(SKY, SKY.Y - 20, 380, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
