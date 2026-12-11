@@ -356,7 +356,17 @@ function G.window()
   -- far ground and sea so the drop reads
   part(m, "Ground", V3(2400, 2, 2400), at(0, -1, 1200), C(110, 160, 84), M.Grass)
   for i = 1, 14 do ball(m, "Hill", V3(260, 70, 220), at(-700 + i * 100, -20, 900), C(118 + (i % 3) * 8, 164, 96), M.Grass) end
-  for i = 1, 36 do local x, z = ((i * 53) % 500) - 250, 90 + ((i * 97) % 600); part(m, "Roof", V3(16, 8, 16), at(x, 10, z), C(190, 84, 60), M.Slate); part(m, "Hut", V3(14, 8, 14), at(x, 4, z), C(236, 214, 176), M.SmoothPlastic) end
+  for i = 1, 44 do
+    local x, z = ((i * 53) % 560) - 280, 90 + ((i * 97) % 640)
+    local w, hgt = 14 + (i % 3) * 3, 7 + (i % 4)
+    local wall = C(232 - (i % 5) * 9, 208 - (i % 4) * 8, 172 - (i % 3) * 10)
+    part(m, "Hut", V3(w, hgt, w * 0.9), at(x, hgt / 2, z), wall, M.Plaster)
+    part(m, "Roof", V3(w + 3, 3.4, w * 0.9 + 3), at(x, hgt + 1.4, z), C(176 + (i % 3) * 14, 82, 58), M.ClayRoofTiles)
+    part(m, "RoofRidge", V3(w + 3.4, 1.6, 3), at(x, hgt + 3.8, z), C(150, 66, 48), M.ClayRoofTiles)
+    part(m, "Chimney", V3(2, 5, 2), at(x + w * 0.25, hgt + 4.4, z + 1), C(130, 90, 76), M.Brick)
+    part(m, "Door", V3(2.6, 4, 0.4), at(x, 2, z - w * 0.45 - 0.2), C(100, 66, 40), M.WoodPlanks)
+  end
+  for i = 1, 12 do local a = i / 12 * math.pi * 0.9 + 0.1; part(m, "Peak", V3(300, 520, 300), at(math.cos(a) * 1300 - 200, 120, 1100 + math.sin(a) * 500), C(120, 134, 156), M.Slate, Enum.PartType.Ball) end
   -- the king leaning out of the window (looking +Z)
   local king = cast("King", "King", O + V3(0, 59.8, -0.4), O + V3(0, 60, 100), m)
   return m, king

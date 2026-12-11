@@ -25,6 +25,7 @@ function X.cutaway()
   local ember = reg(Ember.new(F, castle.Marks.Ember))
   ember:coil():seek(2.45); ember:chainsAdd(6):seek(0.24); ember:glow(1.12):seek(0.65); castle:seek(1.35)
   X.h.castle, X.h.ember = castle, ember
+  Dress.cut(F, X.O.cut)
   return castle, ember
 end
 
@@ -45,6 +46,7 @@ function X.harbor(opts)
     o.E = reg(Ember.new(F, CFrame.lookAt(floor, V3(o.fuel.X, floor.Y, o.fuel.Z))))
   end
   X.h.H, X.h.ship, X.h.boat, X.h.E = H, o.ship, o.boat, o.E
+  Dress.harbor(F, X.O.hb)
   return o
 end
 -- ===== soldier: light client-side figure (10 parts) with a tall plume =====
@@ -54,19 +56,23 @@ local function sp(par, name, size, col, mat, shape)
   if shape then p.Shape = shape end; p.Parent = par; return p
 end
 local Cc = Color3.fromRGB
+local Dress = require(game:GetService("ReplicatedStorage"):WaitForChild("KDDress"))
 local PLUMES = {Cc(235, 50, 50), Cc(255, 245, 235), Cc(235, 50, 50), Cc(250, 190, 40)}
 -- returns object with :set(cf, a) where a = {l=legswing, r=armswing, tilt=...}; root cf at the pelvis centre, facing -Z
 function X.soldier(par, idx, scale)
   scale = scale or 1
   local m = Instance.new("Model"); m.Name = "Soldier" .. idx
-  local iron, cloth = Cc(150, 156, 168), Cc(70, 76, 96)
-  local skin = Cc(240, 190, 150)
+  local TUN = {Cc(64, 78, 120), Cc(110, 44, 52), Cc(54, 96, 80), Cc(96, 84, 60), Cc(80, 60, 110), Cc(60, 70, 74)}
+  local IRON = {Cc(150, 156, 168), Cc(128, 134, 146), Cc(170, 170, 176), Cc(112, 118, 128)}
+  local SK = {Cc(240, 190, 150), Cc(206, 150, 112), Cc(150, 104, 76), Cc(255, 214, 180), Cc(112, 76, 56)}
+  local iron, cloth = IRON[idx % #IRON + 1], TUN[idx % #TUN + 1]
+  local skin = SK[(idx * 3) % #SK + 1]
   local o = {Model = m, scale = scale, parts = {}}
   local function add(name, size, col, mat, shape) local p = sp(m, name, size * scale, col, mat, shape); return p end
-  o.legL = add("LegL", V3(0.9, 2.2, 0.9), cloth); o.legR = add("LegR", V3(0.9, 2.2, 0.9), cloth)
+  o.legL = add("LegL", V3(0.9, 2.2, 0.9), cloth, Enum.Material.Fabric); o.legR = add("LegR", V3(0.9, 2.2, 0.9), cloth, Enum.Material.Fabric)
   o.torso = add("Torso", V3(2, 2.2, 1.1), iron, Enum.Material.Metal)
   o.armL = add("ArmL", V3(0.8, 2.0, 0.8), iron, Enum.Material.Metal); o.armR = add("ArmR", V3(0.8, 2.0, 0.8), iron, Enum.Material.Metal)
-  o.head = add("Head", V3(1.3, 1.3, 1.3), skin, Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+  o.head = add("Head", V3(1.3, 1.3, 1.3), skin, Enum.Material.Leather, Enum.PartType.Ball)
   o.helm = add("Helm", V3(1.6, 1.3, 1.6), iron, Enum.Material.Metal, Enum.PartType.Ball)
   o.plume = add("Plume", V3(0.35, 2.6, 1.2), PLUMES[idx % #PLUMES + 1], Enum.Material.Fabric)
   o.sash = add("Sash", V3(2.05, 0.4, 1.15), PLUMES[(idx + 2) % #PLUMES + 1], Enum.Material.Fabric)
@@ -93,7 +99,7 @@ function X.cues(E, list, lt, pre)
   if n == 0 then E:seek(pre or 0) else E:seek(lt - X.lastT) end
 end
 local clear0 = X.clear
-function X.clear() X.fired = 0; X.lastT = 0; for _, o in ipairs(_G.KDX_LIVE) do pcall(function() o:destroy() end) end; _G.KDX_LIVE = {}; return clear0() end
+function X.clear() Dress.stop(); X.fired = 0; X.lastT = 0; for _, o in ipairs(_G.KDX_LIVE) do pcall(function() o:destroy() end) end; _G.KDX_LIVE = {}; return clear0() end
 function X.part(name, size, cf, col, mat, shape, tr)
   local p = sp(X.folder(), name, size, col, mat, shape); p.CFrame = cf; if tr then p.Transparency = tr end; return p
 end
@@ -159,15 +165,6 @@ function X.helix(s)
 end
 -- big cloud sea: white puffs, peach-lit
 function X.cloudSea(center, topY, n, white)
-  local rng = Random.new(5); local F = X.folder()
-  local m = Instance.new("Model"); m.Name = "CloudSea"; m.Parent = F
-  for i = 1, (n or 260) do
-    local r = rng:NextNumber(30, 95)
-    local p = sp(m, "Cloud", V3(r * 2.2, r * 0.9, r * 1.9), (white and Color3.fromRGB(255, 255, 255):Lerp(Color3.fromRGB(226, 236, 252), rng:NextNumber(0, 0.6)) or Color3.fromRGB(255, 244, 236):Lerp(Color3.fromRGB(255, 214, 190), rng:NextNumber(0, 0.5))), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
-    p.CFrame = CF(center.X + rng:NextNumber(-1100, 1100), topY - r * 0.35 + rng:NextNumber(-12, 6), center.Z + rng:NextNumber(-1100, 1100))
-    p.CastShadow = false
-  end
-  local floor = sp(m, "CloudFloor", V3(3000, 40, 3000), (white and Color3.fromRGB(246, 250, 255) or Color3.fromRGB(255, 232, 214)), Enum.Material.SmoothPlastic); floor.CFrame = CF(center.X, topY - 60, center.Z); floor.CastShadow = false
-  return m
+  return Dress.sky(X.folder(), center, topY, n)
 end
 return X
