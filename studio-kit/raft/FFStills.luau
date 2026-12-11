@@ -553,17 +553,16 @@ end
 
 ST.S.king2 = function(A)
   local p = V3(63800, 36, -2091.5)
-  local camPos = p + V3(4, 19, 29)
-  local king = CA.king(A, p, V3(camPos.X, 36, camPos.Z)); CA.pose(king, CA.POSES.kinglaugh); CA.face(king, "laugh")
-  local h = CA.cast("Herald", "Herald", p + V3(7, 0, -2), V3(63990, 36, -1900), A); CA.pose(h, CA.POSES.point); CA.face(h, "laugh")
-  local q = CA.cast("Queen", "Queen", p + V3(-6.5, 0, -2), V3(63990, 36, -1900), A); CA.pose(q, CA.POSES.laugh2); CA.face(q, "laugh")
+  local camPos = V3(63826, 40, -2068)
+  local king = CA.king(A, p, V3(63830, 36, -2050)); CA.pose(king, CA.POSES.kinglaugh); CA.face(king, "laugh")
+  local h = CA.cast("Herald", "Herald", p + V3(-7, 0, -2), V3(63990, 36, -1900), A); CA.pose(h, CA.POSES.point); CA.face(h, "laugh")
   local rng = Random.new(4)
   local spots = {}
-  for i = 1, 70 do spots[#spots + 1] = {V3(63800 + rng:NextNumber(-20, 20), 6, -2082 + rng:NextNumber(0, 40)), V3(63990, 8, -1880)} end
+  for i = 1, 90 do spots[#spots + 1] = {V3(63806 + rng:NextNumber(-14, 22), 6, -2080 + rng:NextNumber(0, 34)), V3(63990, 8, -1880)} end
   CA.crowd(A, spots, {poses = {"point", "laugh", "laugh2", "cheer"}, seed = 3})
   local tgt = p + V3(0, 5.2, 0)
-  local cam = CFrame.lookAt(camPos, tgt + V3(0, -9, 0))
-  return {light = "ff_gold", over = {focus = (tgt - camPos).Magnitude, focusR = 5, near = 0, far = 0.8}, cam = cam, V = 44}
+  local cam = CFrame.lookAt(camPos, tgt + V3(6, -12, 8))
+  return {light = "ff_gold", over = {focus = (tgt - camPos).Magnitude, focusR = 6, near = 0, far = 0.85}, cam = cam, V = 66}
 end
 
 ST.S.nighttop2 = function(A)
