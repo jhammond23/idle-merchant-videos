@@ -15,3 +15,9 @@ PURGED 12-11 ~15:05 CT (after Gate 1 notes): in cc097487 workspace.FF destroyed;
 the 9 MaterialService.AssistantMaterials "Material: FF_*" folders deleted; all terrain in X 57000..71000, Z -3200..6200, y -200..380 set to Air (sample check: 79,800 voxels, 0 non-air);
 Terrain water props restored to the values read at session start (col 0.2196,0.4235,0.4549 / transp 0.34 / refl 0.16 / wave 0.132 / speed 10.5).
 No GH_* object, camera or Lighting property touched by the purge (GH_Gate1 still 77,558 descendants). cc097487 and 86802523 are not to be used again by FF.
+
+## 2026-12-11 FF-Bank (studio 872b2f34, C:/Users/jake2/Downloads/roblox/story-videos/raft/FF-Bank.rbxl)
+- Kit installed via SS.FFInstall; RS: FFCommon, FFWorld, FFSerpent (splash/waterfall helpers only), FFSerpentsStub, FFCast, FFStills; SS: FFInstall, FFGo.
+- workspace.FF = world (ocean/coast/harbor/island/islandSet, ~28.6k parts incl. Act) + FF terrain. Palace Rail recoloured to marble live.
+- Workspace attributes untouched (Seq=1, StageModule=Lev3Stage, Slow=3, Preroll=8). No Play session used.
+- Saved once to FF-Bank.rbxl (the only file we may save). No generate_* calls. RS.Serpents (Astra's module) not installed yet: FFStills falls back to RS.FFSerpentsStub.
