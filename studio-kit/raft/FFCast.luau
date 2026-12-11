@@ -280,7 +280,12 @@ function CA.heroOld(par, pos, face)
   return m
 end
 function CA.captainSon(par, pos, face) local m = CA.cast("TownKidPip", "CaptainSon", pos, face, par); CA.tabard(m, C(34, 70, 160), C(236, 196, 80)); CA.nail(m); return m end
-function CA.captain(par, pos, face) local m = CA.cast("TownKidPip", "Captain", pos, face, par, {scale = 1.22}); CA.coat(m); CA.tricorn(m); return m end
+function CA.captain(par, pos, face)
+  local m = CA.cast("TownKidPip", "Captain", pos, face, par, {scale = 1.22})
+  -- grown up: the boyhood green cap gives way to the tricorn
+  for _, c in ipairs(m:GetChildren()) do if c:IsA("Accessory") and c.AccessoryType == Enum.AccessoryType.Hat then c:Destroy() end end
+  CA.coat(m); CA.tricorn(m); return m
+end
 function CA.king(par, pos, face) return CA.cast("King", "King", pos, face, par) end
 function CA.oldRider(par, pos, face) local m = CA.cast("OldSage", "FirstExile", pos, face, par); CA.beard(m); CA.ropeBelt(m); return m end
 
