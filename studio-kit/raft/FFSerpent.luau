@@ -117,17 +117,22 @@ function SP.splash(par, pos, r, o)
   return f
 end
 
--- waterfall pouring off a lifted head: falling streams + sheets + mist at the base
+-- waterfall pouring off a lifted head: falling streaks on both sides of the neck (velocity-stretched), plus mist where it hits the sea
 function SP.waterfall(par, top, r, h, o)
   o = o or {}
   local f = Instance.new("Folder"); f.Name = "Waterfall"; f.Parent = par
-  local e = K.part(f, "FallEmit", V3(r * 2, 1, r * 2), CF(top), C(255, 255, 255), M.SmoothPlastic)
-  e.Transparency = 1; e.CastShadow = false
-  K.emitter(e, "Streams", {rate = o.rate or 160, col = C(215, 240, 255), s0 = r * 0.18, s1 = r * 0.35, a0 = 0.1, a1 = 0.4, l0 = 1.2, l1 = 2.0, v0 = 2, v1 = 8, spread = 70, acc = V3(0, -h * 0.9, 0), shape = Enum.ParticleEmitterShape.Box, style = Enum.ParticleEmitterShapeStyle.Surface, dir = Enum.NormalId.Top})
-  K.emitter(e, "Sheets", {rate = (o.rate or 160) * 0.4, col = C(240, 250, 255), s0 = r * 0.5, s1 = r * 0.9, a0 = 0.35, a1 = 0.7, l0 = 1.0, l1 = 1.8, v0 = 1, v1 = 4, spread = 40, acc = V3(0, -h * 0.9, 0), shape = Enum.ParticleEmitterShape.Box})
-  local base = K.part(f, "MistEmit", V3(r * 3, 1, r * 3), CF(V3(top.X, 1, top.Z)), C(255, 255, 255), M.SmoothPlastic)
+  for _, side in ipairs(o.sides or {V3(1, 0, 0), V3(-1, 0, 0), V3(0, 0, 1)}) do
+    local e = K.part(f, "FallEmit", V3(r * 0.6, 0.5, r * 0.6), CF(top + side * r), C(255, 255, 255), M.SmoothPlastic)
+    e.Transparency = 1; e.CastShadow = false
+    local pe = K.emitter(e, "Streams", {rate = (o.rate or 200) / 3, col = C(225, 244, 255), s0 = r * 0.12, s1 = r * 0.2, a0 = 0.15, a1 = 0.35, l0 = 1.6, l1 = 2.4, v0 = 4, v1 = 10, spread = 25, acc = V3(0, -h * 0.75, 0), shape = Enum.ParticleEmitterShape.Box, dir = Enum.NormalId.Top, le = 0.3})
+    pe.Orientation = Enum.ParticleOrientation.VelocityParallel
+    pe.Squash = NumberSequence.new(1.6)
+    pe.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+    local pe2 = K.emitter(e, "Drops", {rate = (o.rate or 200) / 4, col = C(240, 250, 255), s0 = r * 0.05, s1 = r * 0.03, a0 = 0, a1 = 0.2, l0 = 1.5, l1 = 2.5, v0 = 6, v1 = 16, spread = 50, acc = V3(0, -h * 0.75, 0), shape = Enum.ParticleEmitterShape.Box, le = 0.6, tex = "rbxasset://textures/particles/sparkles_main.dds"})
+  end
+  local base = K.part(f, "MistEmit", V3(r * 3, 1, r * 3), CF(V3(top.X, 2, top.Z)), C(255, 255, 255), M.SmoothPlastic)
   base.Transparency = 1; base.CastShadow = false
-  K.emitter(base, "Mist", {rate = 30, col = C(235, 245, 255), s0 = r * 0.8, s1 = r * 2.4, a0 = 0.45, a1 = 0.8, l0 = 2, l1 = 4, v0 = 3, v1 = 8, spread = 80, shape = Enum.ParticleEmitterShape.Box})
+  K.emitter(base, "Mist", {rate = 20, col = C(240, 248, 255), s0 = r * 0.8, s1 = r * 2.2, a0 = 0.55, a1 = 0.85, l0 = 2, l1 = 4, v0 = 3, v1 = 8, spread = 80, shape = Enum.ParticleEmitterShape.Box})
   return f
 end
 return SP
