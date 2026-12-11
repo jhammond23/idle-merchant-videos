@@ -127,7 +127,8 @@ mk(422, LT, function(lt, dur, S)
   local a = lerp(-28, 12, u)
   local ang = rad(a)
   local pos = W(46 * cos(ang) + 4, 46 * sin(ang), 2)
-  return K.cam(pos, W(8, 0, 58)), lerp(62, 54, u), 0.002
+  local ep = E.LeftGaze.WorldPosition
+  return K.cam(pos:Lerp(ep - X.dock.d * 24 + X.dock.r * 8, 0.0) , ep), lerp(66, 56, u), 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 40, focusR = 60})
 
 -- ===== 423  Then it looked at me. (over the dragon's shoulder, the head turns, the kid small in the middle) =====
