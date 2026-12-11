@@ -10,3 +10,8 @@ ADDED (revert = delete):
     REVERT: require(RS.FFWorld).purge()  (destroys workspace.FF and replaces every FF terrain material in that box with Air; run in Edit)
  6. Lighting objects: none added (K.light writes into the existing BankAtmosphere/BankColorCorrection/BankBloom/BankSunRays/Sky/Clouds and Terrain water props, then FFGo restores the previous values).
 UNCHANGED: workspace attributes (StageModule=KDStage etc.), every ShotLib_* module, SeqServer/SeqDirector, Bank worlds, GH_Gate1.
+
+PURGED 12-11 ~15:05 CT (after Gate 1 notes): in cc097487 workspace.FF destroyed; RS.FFCommon/FFWorld/FFSerpent/FFCast/FFStills and SS.FFInstall/FFGo/FFBank/FFBankOld deleted;
+the 9 MaterialService.AssistantMaterials "Material: FF_*" folders deleted; all terrain in X 57000..71000, Z -3200..6200, y -200..380 set to Air (sample check: 79,800 voxels, 0 non-air);
+Terrain water props restored to the values read at session start (col 0.2196,0.4235,0.4549 / transp 0.34 / refl 0.16 / wave 0.132 / speed 10.5).
+No GH_* object, camera or Lighting property touched by the purge (GH_Gate1 still 77,558 descendants). cc097487 and 86802523 are not to be used again by FF.
