@@ -504,8 +504,8 @@ ST.S.kid = function(A)
   pierCrowd(A, 30, {"laugh", "point", "laugh2"}, nil, 6)
   local raft, kid = kidRaft(A, V3(64000, 0.4, O.pierEnd.Z + 12), 0)
   CA.heroFace(kid, "overlooked")
-  local cam = CFrame.lookAt(V3(64004, 7.5, O.pierEnd.Z + 22), kid:GetPivot().Position + V3(0, 0.6, 0))
-  return {light = "ff_gold", cam = cam, V = 50}
+  local cam = CFrame.lookAt(V3(64003, 9.5, O.pierEnd.Z + 3), kid:GetPivot().Position + V3(0, 0.4, 0))
+  return {light = "ff_gold", cam = cam, V = 46}
 end
 ST.S.carved = function(A)
   local r = W.raft(A, CF(V3(64000, 0.4, O.pierEnd.Z + 12)), {name = "HeroRaft", s = 1})

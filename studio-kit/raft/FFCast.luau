@@ -245,7 +245,17 @@ function CA.beard(m)
 end
 
 -- ===== the main characters =====
-function CA.heroKid(par, pos, face) local m = CA.cast("Hero", "HeroKid", pos, face, par, {scale = 0.92}); CA.patches(m, 7); CA.ropeBelt(m); return m end
+function CA.noCape(m)
+  for _, a in ipairs(m:GetChildren()) do
+    if a:IsA("Accessory") then
+      local n = a.Name:lower()
+      local back = false; pcall(function() back = (a.AccessoryType == Enum.AccessoryType.Back) end)
+      local h = a:FindFirstChild("Handle"); local att = h and h:FindFirstChildOfClass("Attachment")
+      if back or n:find("cape") or n:find("cloak") or n:find("coat") or (att and att.Name:find("Back")) then a:Destroy() end
+    end
+  end
+end
+function CA.heroKid(par, pos, face) local m = CA.cast("Hero", "HeroKid", pos, face, par, {scale = 0.92}); CA.noCape(m); CA.patches(m, 7); CA.ropeBelt(m); return m end
 function CA.heroOld(par, pos, face)
   local m = CA.cast("Hero", "HeroOld", pos, face, par, {scale = 1.18})
   CA.ropeBelt(m, C(170, 140, 90)); CA.shellPauldron(m); CA.sash(m, "FISH FOOD")
