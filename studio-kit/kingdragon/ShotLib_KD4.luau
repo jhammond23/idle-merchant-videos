@@ -161,7 +161,7 @@ mk(424, LT, function(lt, dur, S)
     local cf0 = CFrame.lookAt(base, base + dir)
     X.h.kr[1].Size = V3(0.62, 0.9, 0.12); X.h.kr[2].Size = V3(0.46, 0.46, 0.46); X.h.kr[3].Size = V3(0.5, 0.24, 0.5)
     X.h.kr[1].CFrame = cf0 * CF(0, -0.42, 0); X.h.kr[2].CFrame = cf0 * CF(0, 0.26, 0); X.h.kr[3].CFrame = cf0 * CF(0, 0.5, 0)
-    local vis = (lt >= 1.9) and 0.05 or 1
+    local vis = 1
     for _, q in ipairs(X.h.kr) do q.Transparency = vis end
   end
   local seg = (lt < 0.95) and 0 or (lt < 1.9 and 1 or 2)
@@ -174,10 +174,13 @@ mk(424, LT, function(lt, dur, S)
     -- last cut: from the kid's side, straight at the eye so the kid shows in the reflection
     local gp1 = E.LeftGaze.WorldPosition
     local dk = (hh.Position - gp1).Unit
-    local d2, s2 = 6.2, 0.5
+    local d2, s2 = 9.5, 3
     if ov then local t = string.split(ov, ","); d2, s2 = tonumber(t[1]) or d2, tonumber(t[2]) or s2 end
-    local rr = dk:Cross(V3(0, 1, 0)).Unit
-    return K.cam(gp1 + dk * d2 + rr * s2, gp1 + dk * 1.6), 24 - 3 * math.clamp((lt - 1.9) / 1.2, 0, 1), 0.002
+    local gr = E.RightGaze.WorldPosition
+    local out = V3(gp1.X - gr.X, 0, gp1.Z - gr.Z).Unit
+    local kp = hh.Position
+    local aim = gp1:Lerp(kp, 0.36 + 0.1 * math.clamp((lt - 1.9) / 1.2, 0, 1))
+    return K.cam(gp1 + out * d2 + V3(0, s2, 0), aim), 44 - 6 * math.clamp((lt - 1.9) / 1.2, 0, 1), 0.002
   end
   return K.cam(cpos, p), ({38, 34, 24})[seg + 1], 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
