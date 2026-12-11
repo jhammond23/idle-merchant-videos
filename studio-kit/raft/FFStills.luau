@@ -158,11 +158,30 @@ ST.S.nighttop = function(A)
   CA.pose(kid, CA.POSES.sitlook)
   local m = SP.place(A, "hero", V3(P.X - 60, -26, P.Z + 40), 60, 460, {sink = 0.5})
   for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.TextureID = ""; d.Color = C(6, 8, 16) end end
-  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -18 - (cf.Position.Y + sz.Y / 2), 0))
+  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -12 - (cf.Position.Y + sz.Y / 2), 0))
+  ST.freckles(A, m, 90, 2.2)
   local lan = K.part(A, "RaftLantern", V3(0.7, 1, 0.7), CF(P.X + 1.6, 2.2, P.Z + 1.2), C(255, 200, 110), M.Neon)
   K.plight(lan, C(255, 190, 110), 2.5, 22)
   local cam = CFrame.lookAt(V3(P.X, 300, P.Z), V3(P.X, 0, P.Z), V3(0, 0, -1)) * ANG(0, 0, rad(8))
-  return {light = "ff_night", cam = cam, V = 60}
+  return {light = "ff_night", over = {water = {C(34, 80, 132), 0.72, 0.45, 0.08, 6}}, cam = cam, V = 60}
+end
+
+-- glowing aqua freckles on a serpent's back (down rays onto the mesh)
+function ST.freckles(A, m, n, d)
+  local cf, sz = m:GetBoundingBox()
+  local params = RaycastParams.new(); params.FilterType = Enum.RaycastFilterType.Include; params.FilterDescendantsInstances = {m}
+  local rng = Random.new(5)
+  local made = 0
+  for i = 1, n * 4 do
+    if made >= n then break end
+    local p = cf.Position + V3(rng:NextNumber(-sz.X / 2, sz.X / 2), sz.Y, rng:NextNumber(-sz.Z / 2, sz.Z / 2))
+    local res = workspace:Raycast(p, V3(0, -sz.Y * 2, 0), params)
+    if res then
+      local b = K.part(A, "Freckle", V3(d, d, d), CF(res.Position + V3(0, d * 0.2, 0)), C(110, 240, 255), M.Neon, Enum.PartType.Ball)
+      b.CastShadow = false; made = made + 1
+    end
+  end
+  return made
 end
 
 -- 615 underwater: the raft's silhouette above, a golden eye the size of a house opens below
