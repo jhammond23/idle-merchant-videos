@@ -148,8 +148,8 @@ mk(434, "kd_window", function(lt, dur, S)
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * ANG(rad(-10), 0, 0)); M.idle(hero, lt); K.face(hero, "determined") end
-  local cp = mp.Position + V3(0, -9, 6)
-  return K.cam(cp, cp + V3(0, 30, -9)), 78, 0.004 + 0.01 * sin(t * 30)
+  local cp = W0 + V3(-30 + 8 * sm(-0.5, dur + 0.5, lt), 38, 92)
+  return K.cam(cp, mp.Position + V3(0, 8, -4)), 62, 0.004 + 0.01 * sin(t * 30)
 end, {init = function(S) winEmber(CF(P.window + V3(4, 20, 40)) * ANG(rad(88), 0, 0)) end, far = 0.02, focus = 20, focusR = 80, settle = 1.0})
 
 -- ===== 436  "You sold it," I said. "Enjoy your firewood." (the kid hovers at the window on the dragon, totally calm, points down) =====
