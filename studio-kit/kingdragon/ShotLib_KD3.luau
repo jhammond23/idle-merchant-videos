@@ -95,17 +95,17 @@ mk(407, LT, function(lt, dur, S)
   if h then
     if not X.h.init7 then X.h.init7 = true; show(h, {"Mitt", "MittDot", "Pot", "PotRim", "PotHandle"}, false); show(h, {"Bucket", "BucketBand", "Fish", "FishTail", "FishEye"}, false) end
     if not second then
-      soot(h, true); place(h, KID, KID + V3(0, 0, -20), hy(h)); M.idle(h, lt)
+      X.h.sooted = true; soot(h, true); place(h, KID, KID + V3(0, 0, -20), hy(h)); M.idle(h, lt)
       local b = (math.abs(lt - 0.35) < 0.09 or math.abs(lt - 0.7) < 0.09)
       K.face(h, b and "laugh" or "deadpan")
     else
-      if not X.h.shown7 then X.h.shown7 = true; show(h, {"Mitt", "MittDot", "Pot", "PotRim", "PotHandle"}, true); soot(h, false) end
-      M.walk(h, lt, 1.0, dur + 0.4, V3(O.X + 3, 0, O.Z - 62), V3(O.X + 3, 0, O.Z - 46), {y = hy(h)}); K.face(h, "deadpan")
+      if not X.h.shown7 then X.h.shown7 = true; show(h, {"Mitt", "MittDot", "Pot", "PotRim", "PotHandle"}, true); X.h.sooted = false; soot(h, false) end
+      M.walk(h, lt, 1.0, dur + 0.4, V3(O.X - 12, 0, O.Z - 52), V3(O.X + 2, 0, O.Z - 46), {y = hy(h)}); K.face(h, "deadpan")
     end
   end
   if not second then return K.cam(R(3.4, 5.4, -54), R(3.4, 5.4, -44)), 40, 0.002 end
   local u = (lt - 1.0) / (dur - 0.6)
-  return K.cam(R(-2, 4.5, -48 + 3 * u), R(6, 8, -30)), 56, 0.002
+  return K.cam(R(-16 + 3 * u, 4.0, -64), R(3, 6, -42)), 50, 0.002
 end, {init = cutInit(), far = 0.2, focus = 10, focusR = 14})
 
 -- ===== 408  three years of pictures (over the dragon's shoulder; the wall fills with chalk) =====
