@@ -124,6 +124,11 @@ function K.cam(pos, target, yaw, pitch, roll)
   if yaw or pitch or roll then cf = cf * CFrame.Angles(pitch or 0, yaw or 0, roll or 0) end
   return cf
 end
+-- atmosphere override (after S.light each frame): d = density, h = haze, off = offset (1 = the sky is fully the haze colour), col / decay = Color3
+function K.atm(d, h, off, col, decay)
+  local a = game:GetService("Lighting"):FindFirstChildOfClass("Atmosphere"); if not a then return end
+  a.Density = d; a.Haze = h; a.Offset = off; if col then a.Color = col end; if decay then a.Decay = decay end
+end
 -- light switch inside a shot (once per change)
 function K.lightOnce(S, name) if S._kdLt ~= name then S._kdLt = name end end
 -- soft head/tail shake

@@ -214,6 +214,12 @@ function D.sky(F, center, topY, n, warm)
     local r = rng:NextNumber(14, 36)
     billow(center.X + rng:NextNumber(-380, 380), center.Z + rng:NextNumber(-380, 380), topY + rng:NextNumber(-4, 14), r, C(244, 246, 255))
   end
+  if warm then
+    for i = 1, 190 do -- a denser, fluffier sea round the flight path
+      local r = rng:NextNumber(18, 58)
+      billow(center.X + rng:NextNumber(-760, 760), center.Z + rng:NextNumber(-760, 760), topY + rng:NextNumber(-8, 22), r, C(250, 240, 236))
+    end
+  end
   for i = 1, 8 do -- distant peaks poking through
     local a = i / 8 * 2 * pi; local rr = 1100
     local h = rng:NextNumber(220, 380)

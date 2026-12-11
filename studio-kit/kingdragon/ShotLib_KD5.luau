@@ -183,8 +183,10 @@ mk(440, "kd_dawn", function(lt, dur, S)
   local t = lt + 0.5
   X.cues(E, {{-0.5, function(E) E:wingsOpen(); E:takeOff() end}}, lt, 0.5)
   local u = clamp(t / (dur + 1.0), 0, 1)
-  local root = CF(SKY.X + 18 - 36 * u, SKY.Y - 70 + 130 * eout(u), SKY.Z) * ANG(rad(60 - 30 * u), rad(-90), 0)
+  local root = CF(SKY.X, SKY.Y - 70 + 130 * eout(u), SKY.Z - 30 + 60 * u) * ANG(-rad(60 - 30 * u), rad(180), 0)
   E.Model:PivotTo(root)
+  K.atm(0.3, 2.5, 1, Color3.fromRGB(255, 225, 190), Color3.fromRGB(255, 190, 120))
+  local sk = game.Lighting:FindFirstChildOfClass("Sky"); if sk then sk.SunAngularSize = 4 end
   local hero = X.act(S, "Hero")
   local mp = E.RiderMount.WorldCFrame
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
@@ -195,7 +197,7 @@ mk(440, "kd_dawn", function(lt, dur, S)
     X.h.sun.CFrame = CF(mp.Position + sd * 2600); X.h.sun1.CFrame = X.h.sun.CFrame; X.h.sun2.CFrame = X.h.sun.CFrame
   end
   local c = mp.Position
-  return K.cam(c + V3(lerp(-6, 4, u), lerp(2, 7, u), lerp(104, 74, u)), c + V3(lerp(-12, -8, u), lerp(1, 5, u), 0)), lerp(54, 50, u), 0.003
+  return K.cam(c + V3(lerp(-135, -92, u), lerp(-10, -4, u), lerp(14, 8, u)), c + V3(0, lerp(10, 12, u), lerp(8, 4, u))), lerp(56, 50, u), 0.003
 end, {init = function(S)
   X.clear(); X.cloudSea(SKY, SKY.Y - 20, 380, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(SKY + V3(0, -70, 0)))); X.h.E = E
@@ -217,6 +219,7 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   local mp = E.RiderMount.WorldCFrame
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
   local u = clamp(t / (dur + 1.0), 0, 1)
+  K.atm(0.1, 1.4, 0.55, Color3.fromRGB(255, 205, 170), Color3.fromRGB(240, 140, 90))
   if lt > dur - 0.1 then S.flashLevel = -1 else S.flashLevel = nil end
   local cp = mp.Position + V3(lerp(5.5, 3.2, u), lerp(8, 6, u), lerp(14, 8.5, u))
   return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-4, -8, u), 0)), lerp(50, 38, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
