@@ -157,7 +157,7 @@ CA.POSES.calm = {neck = {0.02, 0.12, 0}, rs = {0.1, 0, 0.12}, ls = {0.1, 0, -0.1
 local PATCH = {C(150, 70, 60), C(90, 120, 150), C(170, 140, 90), C(110, 130, 80), C(200, 180, 140)}
 function CA.patches(m, seed)
   local rng = Random.new(seed or 3)
-  for _, limb in ipairs({"UpperTorso", "LowerTorso", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightUpperArm", "LeftUpperArm"}) do
+  for _, limb in ipairs(CA.PATCHLIMBS or {"LowerTorso", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg"}) do
     local s = sz(m, limb)
     for i = 1, (limb == "UpperTorso") and 3 or 1 do
       local face = rng:NextNumber() < 0.6 and -1 or 1
@@ -354,7 +354,7 @@ function CA.tricorn2(m)
   local top = ell(m, "HatTop", V3(s.X * 0.98, s.Y * 0.32, s.Z * 0.98), navy, M.Fabric)
   weld(m, "Head", top, CF(0, s.Y * 0.8, 0.02))
   -- triangle corners (top view): front point, back-left, back-right; each brim is a side of the triangle, turned up
-  local R = s.X * 0.95
+  local R = s.X * 0.8
   local P = {V3(0, 0, -R * 1.12), V3(-R * 0.98, 0, R * 0.62), V3(R * 0.98, 0, R * 0.62)}
   for i = 1, 3 do
     local a, b = P[i], P[i % 3 + 1]
@@ -404,7 +404,7 @@ function CA.oldRider(par, pos, face) local m = CA.cast("OldSage", "FirstExile", 
 
 -- crowd: n people around points pts (list of {pos, face}) with pose names and faces
 -- townsfolk, fishermen and kids only (no wizards, witches, knights, guards or royals in the harbor crowd)
-CA.TOWN = {"Farmer", "Grandma", "Bard", "Baker", "Blacksmith", "Merchant", "TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Brick", "CaptainMax", "Farmer", "Merchant", "TownKidFinn", "TownKidBea"}
+CA.TOWN = {"Farmer", "Grandma", "Bard", "Baker", "Blacksmith", "Merchant", "TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "CaptainMax", "Farmer", "Merchant", "TownKidFinn", "TownKidBea", "Grandma"}
 local KNIT = {C(176, 40, 44), C(32, 52, 96), C(214, 160, 40), C(60, 110, 70), C(120, 70, 50), C(200, 200, 196)}
 -- fisherman dressing: knit watch cap, yellow sou'wester or a neckerchief (only on heads without a hat)
 function CA.fisher(m, rng)

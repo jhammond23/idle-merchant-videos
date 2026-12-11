@@ -74,7 +74,7 @@ function G.buildIsles()
     local g = W.ground(x, z)
     if g.Y > 0.8 then spots[#spots + 1] = {g, V3(L.X + rng:NextNumber(-60, 60), g.Y, L.Z - 120), (i % 5 == 0) and rng:NextNumber(1.12, 1.3) or rng:NextNumber(0.72, 1.02)} end
   end
-  local names = {"TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Brick", "Bard", "Farmer", "Merchant", "Grandma", "CaptainMax", "TownKidFinn", "TownKidBea"}
+  local names = {"TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Bard", "Farmer", "Merchant", "Grandma", "CaptainMax", "TownKidFinn", "TownKidBea", "TownKidNell"}
   local list = CA.townsfolk(I, spots, {seed = 4, prefix = "Isle", names = names, fisher = false})
   local r2 = Random.new(5)
   for i, m in ipairs(list) do
@@ -133,10 +133,10 @@ G.SHOTS[605] = function() harborOpening() end
 
 -- 606: the carving insert. The son kneels at the raft's right side, reaching over; FISH FO + a half-carved O; curls of wood
 G.SHOTS[606] = function()
-  local raft = deckRaft(false)
+  local raft = deckRaft(false, nil, 90)
   local deck = raft:FindFirstChild("Deck")
   local g, clip = W.carvePartial(deck, 0.45)
-  local s = son(V3(R0.X + 5.1, 5, R0.Z + 1.0), V3(R0.X, 5, R0.Z + 1.0))
+  local s = son(V3(R0.X + 4.2, 5, R0.Z + 1.2), V3(R0.X, 5, R0.Z + 1.2))
   s:PivotTo(s:GetPivot() + V3(0, -1.25, 0))
   bigNail(s)
   -- curls of wood around the O
@@ -162,25 +162,28 @@ G.SHOTS[607] = function()
   marks({raft = R0, kidHead = kid.Head.Position})
 end
 
--- 608 / 632: the kick off the west edge of the pier tip (the mirror pair)
-local KR = V3(63991.6, 5.62, -1856)       -- raft centre, overhanging the west edge (x 63990)
+-- 608 / 632: the kick off the south end of the pier tip (the mirror pair). Camera low on the boards beyond the end, looking back up the pier.
+local KR = V3(63998, 5.62, -1853.4)       -- raft centre, overhanging the end (z -1850)
 G.KR = KR
-G.SHOTS[608] = function()
-  local raft = deckRaft(true, KR)
-  local kid = sitKid(V3(KR.X + 0.4, DECKTOP, KR.Z), V3(KR.X + 20, DECKTOP, KR.Z + 4))
-  local s = son(V3(KR.X + 6.4, 5, KR.Z - 0.6), V3(KR.X - 20, 5, KR.Z - 0.6))
-  bigNail(s)
-  local sp = K.part(stage(), "KickSplash", V3(6, 1, 6), CF(KR.X - 5, 0.3, KR.Z), C(255, 255, 255), M.SmoothPlastic); sp.Transparency = 1
+local function kickSplash(at)
+  local sp = K.part(stage(), "KickSplash", V3(6, 1, 6), CF(at), C(255, 255, 255), M.SmoothPlastic); sp.Transparency = 1
   K.emitter(sp, "Drops", {rate = 0, col = C(235, 248, 255), s0 = 0.5, s1 = 0.15, a0 = 0.05, a1 = 0.5, l0 = 0.7, l1 = 1.3, v0 = 10, v1 = 22, spread = 35, acc = V3(0, -50, 0), dir = Enum.NormalId.Top, le = 0.3})
   K.emitter(sp, "Mist", {rate = 0, col = C(240, 250, 255), s0 = 2, s1 = 6, a0 = 0.3, a1 = 0.85, l0 = 0.8, l1 = 1.6, v0 = 3, v1 = 8, spread = 60, acc = V3(0, -6, 0), dir = Enum.NormalId.Top})
+end
+G.SHOTS[608] = function()
+  local raft = deckRaft(true, KR)
+  local kid = sitKid(V3(KR.X - 1.2, DECKTOP, KR.Z + 1.0), V3(KR.X - 1.2, DECKTOP, KR.Z + 20))
+  local s = son(V3(KR.X + 1.4, 5, KR.Z - 5.9), V3(KR.X + 1.4, 5, KR.Z + 20))
+  bigNail(s)
+  kickSplash(V3(KR.X, 0.3, KR.Z + 7))
   marks({raft = KR, sonHead = s.Head.Position, kidHead = kid.Head.Position})
 end
 G.SHOTS[632] = function()
   local raft = deckRaft(true, KR)
-  local kid = CA.cast("TownKidNell", "LittleKid", V3(KR.X + 0.4, DECKTOP + 0.6, KR.Z), V3(KR.X + 20, DECKTOP, KR.Z + 4), stage(), {scale = 0.8})
-  CA.patches(kid, 11)
+  local kid = CA.cast("TownKidNell", "LittleKid", V3(KR.X - 1.2, DECKTOP + 0.6, KR.Z + 1.0), V3(KR.X - 1.2, DECKTOP, KR.Z + 20), stage(), {scale = 0.8})
   kid:PivotTo(kid:GetPivot() + V3(0, -1.35, 0))
-  local cap = CA.captain(stage(), V3(KR.X + 7.4, 5, KR.Z - 0.6), V3(KR.X - 20, 5, KR.Z - 0.6))
+  local cap = CA.captain(stage(), V3(KR.X + 1.4, 5, KR.Z - 6.6), V3(KR.X + 1.4, 5, KR.Z + 20))
+  kickSplash(V3(KR.X, 0.3, KR.Z + 7))
   marks({raft = KR, capHead = cap.Head.Position, kidHead = kid.Head.Position})
 end
 
@@ -196,18 +199,13 @@ local function balcony(fgPoses)
   local dir = (KP - camPos); dir = V3(dir.X, 0, dir.Z).Unit
   local side = V3(-dir.Z, 0, dir.X)
   local fg = {}
-  for i = 1, 7 do local q = camPos + dir * (5.3 + (i % 2) * 1.2) + side * ((i - 4) * 1.8); fg[#fg + 1] = {V3(q.X, camPos.Y - 7.2 - (i % 3) * 0.35, q.Z), V3(KP.X, 40, KP.Z)} end
-  for i = 1, 8 do local q = camPos + dir * 9.6 + side * ((i - 4.5) * 2.2); fg[#fg + 1] = {V3(q.X, camPos.Y - 7.3 - (i % 2) * 0.4, q.Z), V3(KP.X, 40, KP.Z)} end
+  for i = 1, 7 do local q = camPos + dir * (5.3 + (i % 2) * 1.2) + side * ((i - 4) * 1.8); fg[#fg + 1] = {V3(q.X, camPos.Y - 8.1 - (i % 3) * 0.35, q.Z), V3(KP.X, 40, KP.Z)} end
+  for i = 1, 8 do local q = camPos + dir * 9.6 + side * ((i - 4.5) * 2.2); fg[#fg + 1] = {V3(q.X, camPos.Y - 8.3 - (i % 2) * 0.4, q.Z), V3(KP.X, 40, KP.Z)} end
   CA.townsfolk(stage(), fg, {seed = 12, prefix = "Fg"})
   marks({king = KP, kingHead = king.Head.Position, camPos = camPos})
 end
 G.SHOTS[610] = function() balcony() end
-G.SHOTS[642] = function()
-  balcony()
-  -- the shadow of the standing sea: a huge occluder high up toward the sun; the client slides it across the balcony
-  local occ = K.part(stage(), "WaveOccluder", V3(900, 8, 700), CF(KP + V3(0, 260, 0)), C(20, 30, 40), M.SmoothPlastic)
-  occ.CastShadow = true; occ.Transparency = 0
-end
+G.SHOTS[642] = function() balcony() end
 
 -- 611: drifting, time-lapse (open sea, day to sunset)
 G.SHOTS[611] = function()
@@ -285,7 +283,7 @@ G.SHOTS[616] = function()
   local core = K.part(stage(), "EyeCore", V3(0.2, 14, 14), CF(P.X, -2.4, P.Z + 16) * ANG(0, 0, rad(90)), C(255, 220, 120), M.Neon, Enum.PartType.Cylinder)
   core.Transparency = 0.2; core.CastShadow = false
   local lp = K.part(stage(), "GoldUp", V3(1, 1, 1), CF(P.X, 0.2, P.Z + 3.2), C(0, 0, 0), M.SmoothPlastic); lp.Transparency = 1
-  local l = Instance.new("SpotLight"); l.Face = Enum.NormalId.Top; l.Angle = 100; l.Brightness = 0; l.Range = 18; l.Color = C(255, 180, 60); l.Shadows = false; l.Parent = lp
+  local l = Instance.new("SpotLight"); l.Face = Enum.NormalId.Top; l.Angle = 100; l.Brightness = 0; l.Range = 16; l.Color = C(255, 150, 40); l.Shadows = false; l.Parent = lp
   marks({kidHead = kid.Head.Position, raft = V3(P.X, 0.4, P.Z)})
 end
 
@@ -294,7 +292,7 @@ G.SHOTS[621] = function() marks({lagoon = O.lagoon}) end
 G.SHOTS[622] = function()
   local L = O.lagoon
   local rng = Random.new(22)
-  local names = {"TownKidBea", "Grandma", "TownKidFinn", "Mira", "Farmer", "TownKidNell", "CaptainMax", "Bard", "TownKidPip", "Merchant", "Brick", "TownKidBea", "Blacksmith", "TownKidFinn", "Mira", "Baker"}
+  local names = {"TownKidBea", "Grandma", "TownKidFinn", "Mira", "Farmer", "TownKidNell", "CaptainMax", "Bard", "TownKidFinn", "Merchant", "Baker", "TownKidBea", "Blacksmith", "TownKidNell", "Mira", "Farmer"}
   local scales = {0.72, 1.18, 0.8, 1.02, 1.22, 0.76, 1.12, 1.0, 0.86, 1.15, 0.94, 0.7, 1.2, 0.84, 1.0, 1.1}
   local pts = {}
   for i = 1, 16 do
@@ -319,15 +317,14 @@ G.SHOTS[624] = function()
     local face = (i % 3 == 0) and V3(L.X + cos(aa) * 300, 0, L.Z + sin(aa) * 300) or V3(L.X + cos(aa - 0.06) * 240, 0, L.Z + sin(aa - 0.06) * 240)
     kids[#kids + 1] = {W.ground(x, z), face, (i % 4 == 0) and rng:NextNumber(1.1, 1.25) or rng:NextNumber(0.72, 1.0)}
   end
-  local list = CA.townsfolk(stage(), kids, {seed = 19, prefix = "Fence", names = {"TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Brick", "Bard", "Farmer", "Merchant", "Grandma"}, fisher = false})
+  local list = CA.townsfolk(stage(), kids, {seed = 19, prefix = "Fence", names = {"TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Bard", "Farmer", "Merchant", "Grandma"}, fisher = false})
   for i, m in ipairs(list) do CA.ropeBelt(m); if i % 2 == 0 then CA.shellNecklace(m, i) end end
   local a0, a1 = rad(85), rad(99)
   marks({p = W.ground(L.X + cos(a0) * 243, L.Z + sin(a0) * 243), q = W.ground(L.X + cos(a1) * 268, L.Z + sin(a1) * 268)})
 end
 G.SHOTS[625] = function()
   local L = O.lagoon
-  local a = rad(95)
-  marks({p = W.ground(L.X + cos(a) * 262, L.Z + sin(a) * 262), c = V3(L.X + cos(a) * 270, 0, L.Z + sin(a) * 270)})
+  marks({p = W.ground(L.X + cos(rad(89)) * 249, L.Z + sin(rad(89)) * 249), p2 = W.ground(L.X + cos(rad(90.6)) * 249.5, L.Z + sin(rad(90.6)) * 249.5), q = W.ground(L.X + cos(rad(97)) * 270, L.Z + sin(rad(97)) * 270)})
 end
 
 -- 633 / 634: the new weakest kid drifts out; the king laughs again on the balcony behind
@@ -339,18 +336,23 @@ local function newKidRaft(pos)
   return raft, kid
 end
 G.SHOTS[633] = function()
-  local raft, kid = newKidRaft(V3(63986, 0.4, -1852))
+  local RP = V3(63993, 0.4, -1842)
+  local raft, kid = newKidRaft(RP)
   local king = CA.king(stage(), KP, V3(63990, 36, -1900))
-  local cap = CA.captain(stage(), V3(63994, 5, -1855), V3(63980, 5, -1840))
-  marks({raft = V3(63986, 0.4, -1852), kingHead = king.Head.Position})
+  local h = CA.cast("Herald", "Herald", KP + V3(7, 0, -2.5), V3(63990, 36, -1900), stage())
+  local cap = CA.captain(stage(), V3(63996, 5, -1853), V3(63993, 5, -1830))
+  marks({raft = RP, king = KP, kingHead = king.Head.Position, camPos = KP + V3(9, 3.2, 16)})
 end
 G.SHOTS[634] = function()
-  local raft, kid = newKidRaft(V3(63972, 0.4, -1838))
-  local cap = CA.captain(stage(), V3(63994, 5, -1855), V3(63970, 5, -1836))
-  local ring = K.part(stage(), "Ripple", V3(0.12, 4, 4), CF(63972, 0.5, -1838) * ANG(0, 0, rad(90)), C(235, 245, 255), M.SmoothPlastic, Enum.PartType.Cylinder)
-  ring.Transparency = 1; ring.CastShadow = false
-  for i = 2, 3 do local r = ring:Clone(); r.Name = "Ripple" .. i; r.Parent = stage() end
-  marks({raft = V3(63972, 0.4, -1838)})
+  local RP = V3(63991, 0.4, -1832)
+  local raft, kid = newKidRaft(RP)
+  local cap = CA.captain(stage(), V3(63996, 5, -1853), V3(63991, 5, -1830))
+  -- three ripple rings, each a loop of thin foam segments the client spreads out
+  for r = 1, 3 do for k = 1, 36 do
+    local sg = K.part(stage(), "Rip" .. r .. "_" .. k, V3(0.9, 0.08, 0.35), CF(RP.X, -5, RP.Z), C(240, 248, 255), M.SmoothPlastic)
+    sg.Transparency = 1; sg.CastShadow = false
+  end end
+  marks({raft = RP})
 end
 
 -- 638: the captain close-up (pale, pointing up at the hero, mouth moving)
