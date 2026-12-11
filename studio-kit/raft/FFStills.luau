@@ -561,12 +561,12 @@ ST.S.king2 = function(A)
   local side = V3(-dir.Z, 0, dir.X)
   local fg = {}
   for i = 1, 7 do
-    local q = camPos + dir * (4.6 + (i % 2) * 1.2) + side * ((i - 4) * 1.7)
-    fg[#fg + 1] = {V3(q.X, camPos.Y - 6.3 - (i % 3) * 0.35, q.Z), V3(p.X, 40, p.Z)}
+    local q = camPos + dir * (5.3 + (i % 2) * 1.2) + side * ((i - 4) * 1.8)
+    fg[#fg + 1] = {V3(q.X, camPos.Y - 7.2 - (i % 3) * 0.35, q.Z), V3(p.X, 40, p.Z)}
   end
   for i = 1, 8 do
-    local q = camPos + dir * 8.2 + side * ((i - 4.5) * 2.1)
-    fg[#fg + 1] = {V3(q.X, camPos.Y - 5.6 - (i % 2) * 0.4, q.Z), V3(p.X, 40, p.Z)}
+    local q = camPos + dir * 9.6 + side * ((i - 4.5) * 2.2)
+    fg[#fg + 1] = {V3(q.X, camPos.Y - 7.3 - (i % 2) * 0.4, q.Z), V3(p.X, 40, p.Z)}
   end
   CA.crowd(A, fg, {poses = {"point", "cheer", "laugh2", "point", "cheer", "laugh", "cheer", "laugh2", "point", "cheer", "laugh", "laugh2", "cheer", "point", "laugh"}, seed = 12})
   local tgt = p + V3(0, 5.0, 0)
