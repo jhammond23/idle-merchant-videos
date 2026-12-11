@@ -353,6 +353,23 @@ ST.S.fog = function(A)
 end
 
 -- 635 the eruption: extreme low angle from the dock boards
+-- front-most point of the head (highest band of the mesh, furthest along f)
+function ST.snout(m, f, band)
+  local cf, sz = m:GetBoundingBox()
+  local params = RaycastParams.new(); params.FilterType = Enum.RaycastFilterType.Include; params.FilterDescendantsInstances = {m}
+  local best, bestS
+  local topY = -1e9
+  local hits = {}
+  for i = 0, 40 do for j = 0, 40 do
+    local p = cf.Position + V3(-sz.X / 2 + i * sz.X / 40, sz.Y, -sz.Z / 2 + j * sz.Z / 40)
+    local res = workspace:Raycast(p, V3(0, -sz.Y * 2.2, 0), params)
+    if res then hits[#hits + 1] = res.Position; if res.Position.Y > topY then topY = res.Position.Y end end
+  end end
+  for _, h in ipairs(hits) do
+    if h.Y > topY - (band or 8) then local s = h:Dot(f); if not bestS or s > bestS then bestS = s; best = h end end
+  end
+  return best, topY
+end
 -- drop a point onto the serpent surface (ray down)
 function ST.onSurf(m, p)
   local params = RaycastParams.new(); params.FilterType = Enum.RaycastFilterType.Include; params.FilterDescendantsInstances = {m}
@@ -367,11 +384,12 @@ ST.S.erupt = function(A)
   SP.splash(A, V3(H.X, 0, H.Z), 46, {rate = 90, foamT = 0.4, innerT = 0.2})
   local top = SP.top(m, {n = 34})
   local f = (CF() * ANG(0, rad(yaw), 0)).LookVector
-  local rp = ST.onSurf(m, top + f * 7)
+  local sn = ST.snout(m, f, 9)
+  local rp = ST.onSurf(m, sn - f * 3)
   local hero = CA.heroOld(A, rp, rp + f * 40); hero:ScaleTo(hero:GetScale() * 1.3); hero:SetAttribute("Hip", hero:GetAttribute("Hip") * 1.3); CA.place(hero, rp, rp + f * 40)
   CA.pose(hero, CA.POSES.arms); CA.heroFace(hero, "determined")
   SP.waterfall(A, top + V3(0, -16, 4), 10, 110, {rate = 300})
-  local kp = ST.onSurf(m, top + f * 15)
+  local kp = ST.onSurf(m, sn - f * 2 + V3(-f.Z, 0, f.X) * 5)
   local r = W.raft(A, CF(kp + V3(0, 0.6, 0)) * ANG(0, rad(yaw + 20), 0) * ANG(rad(-16), 0, rad(6)), {name = "LittleRaft", s = 0.9, carve = {font = Enum.Font.IndieFlower}})
   local lk = CA.cast("TownKidBea", "LittleKid", kp + V3(0, 1.3, 0), kp + V3(0, 1.3, 0) + f * 30, A, {scale = 0.85}); CA.pose(lk, CA.POSES.hug); CA.face(lk, "shock")
   lk:PivotTo(lk:GetPivot() + V3(0, -1.4, 0))
