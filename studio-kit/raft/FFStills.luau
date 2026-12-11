@@ -126,7 +126,7 @@ local function kidRaft(A, pos, yaw)
   local r = W.raft(A, CF(pos) * ANG(0, rad(yaw or 0), 0), {name = "HeroRaft", s = 1})
   local kid = CA.heroKid(A, pos + V3(0, 1.2, 0), pos + V3(0, 1.2, -10))
   CA.heroFace(kid, "overlooked")
-  CA.pose(kid, CA.POSES.hug)
+  CA.pose(kid, CA.POSES.hugup)
   kid:PivotTo(kid:GetPivot() + V3(0, -1.6, 0))
   return r, kid
 end
