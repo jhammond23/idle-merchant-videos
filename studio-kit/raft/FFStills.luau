@@ -576,12 +576,12 @@ end
 
 ST.S.nighttop2 = function(A)
   local P = O.night
-  local raft, kid = kidRaft(A, V3(P.X, 0.4, P.Z), 20)
+  local raft, kid = kidRaft(A, V3(P.X, 1.0, P.Z), 20)
   CA.pose(kid, CA.POSES.sitlook)
-  local lan = K.part(A, "RaftLantern", V3(0.8, 1.2, 0.8), CF(P.X + 1.8, 2.2, P.Z + 1.4), C(255, 196, 100), M.Neon)
+  local lan = K.part(A, "RaftLantern", V3(0.8, 1.2, 0.8), CF(P.X + 1.8, 2.8, P.Z + 1.4), C(255, 196, 100), M.Neon)
   K.plight(lan, C(255, 180, 90), 4, 28)
   for k, rr in ipairs({7, 11, 16}) do
-    local glow = K.part(A, "LanternPool", V3(0.2, rr * 2, rr * 2), CF(P.X + 1, 0.3 + k * 0.02, P.Z + 1) * ANG(0, 0, rad(90)), C(255, 150, 60), M.Neon, Enum.PartType.Cylinder)
+    local glow = K.part(A, "LanternPool", V3(0.2, rr * 2, rr * 2), CF(P.X + 1, 0.75 + k * 0.02, P.Z + 1) * ANG(0, 0, rad(90)), C(255, 150, 60), M.Neon, Enum.PartType.Cylinder)
     glow.Transparency = 0.9; glow.CastShadow = false
   end
   -- moonlight glitter path: a band of tiny bright flecks running diagonally through the raft
@@ -623,10 +623,10 @@ ST.S.nighttop2 = function(A)
     local a = ctrl[math.max(1, c - 1)][1]; local b = ctrl[math.min(#ctrl, c + 1)][1]
     local t = (b - a).Unit
     local at = Instance.new("Attachment"); at.Parent = hold
-    at.WorldCFrame = CFrame.fromMatrix(ctrl[c][1] + V3(0, 0.12, 0), t, Vector3.yAxis)
+    at.WorldCFrame = CFrame.fromMatrix(ctrl[c][1] + V3(0, 0.5, 0), t, Vector3.yAxis)
     att[c] = at
   end
-  local layers = {{"ShadowHalo2", function(w) return w + 26 end, C(40, 160, 175), 0.9, 1, 0}, {"ShadowHalo", function(w) return w + 12 end, C(50, 180, 190), 0.84, 1, 0.02},
+  local layers = {{"ShadowHalo2", function(w) return w + 26 end, C(30, 110, 130), 0.86, 0, 0}, {"ShadowHalo", function(w) return w + 12 end, C(40, 150, 165), 0.8, 0, 0.02},
     {"ShadowMid", function(w) return w end, C(4, 14, 30), 0.45, 0, 0.04}, {"ShadowCore", function(w) return w * 0.6 end, C(1, 5, 14), 0.4, 0, 0.06}}
   for _, L in ipairs(layers) do
     for c = 1, #ctrl - 1 do
@@ -647,7 +647,7 @@ ST.S.nighttop2 = function(A)
     for _, sd in ipairs({-1, 1}) do
       if rng:NextNumber() < 0.85 then
         local q = pts[k] + nrm * sd * (rs[k] + rng:NextNumber(-1.5, 5)) + t * rng:NextNumber(-2, 2)
-        local sp = K.part(A, "Biolum", V3(1, 1, 1) * rng:NextNumber(0.6, 1.5), CF(q.X, 0.45, q.Z), C(110, 255, 235), M.Neon, Enum.PartType.Ball)
+        local sp = K.part(A, "Biolum", V3(1, 1, 1) * rng:NextNumber(0.6, 1.5), CF(q.X, 0.7, q.Z), C(110, 255, 235), M.Neon, Enum.PartType.Ball)
         sp.CastShadow = false; sp.Transparency = rng:NextNumber(0, 0.45)
       end
     end
@@ -657,7 +657,7 @@ ST.S.nighttop2 = function(A)
     local f = rng:NextNumber(0, 40)
     local hw = (f < 14) and (rs[#rs] + (25 - rs[#rs]) * f / 14) or (25 - 19 * (f - 14) / 26)
     local q = pts[#pts] + tgEnd * f + hn * ((i % 2 == 0) and 1 or -1) * (hw + rng:NextNumber(0, 4))
-    local sp = K.part(A, "Biolum", V3(1, 1, 1) * rng:NextNumber(0.6, 1.4), CF(q.X, 0.45, q.Z), C(110, 255, 235), M.Neon, Enum.PartType.Ball)
+    local sp = K.part(A, "Biolum", V3(1, 1, 1) * rng:NextNumber(0.6, 1.4), CF(q.X, 0.7, q.Z), C(110, 255, 235), M.Neon, Enum.PartType.Ball)
     sp.CastShadow = false; sp.Transparency = rng:NextNumber(0, 0.45)
   end
   local cam = CFrame.lookAt(V3(P.X + 10, 330, P.Z + 10), V3(P.X + 10, 0, P.Z + 10), V3(0, 0, -1)) * ANG(0, 0, rad(6))
