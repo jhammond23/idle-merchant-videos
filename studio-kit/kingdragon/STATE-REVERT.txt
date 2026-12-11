@@ -17,3 +17,5 @@ CHANGES:
 9. (12-10 night) Added RS.KDDress (set-dressing module) and KDDress = RS in SS.KDInstall MAP. Revert: delete RS.KDDress, remove it from the MAP.
 
 10. REVIEW-1 revision (12-11): no new Studio instances besides module updates (KDInstall re-run with the final sha); Studio left in Edit mode, workspace KDCAM cleared.
+
+11. Round-2 (12-11): KDInstall.Source MAP edited (Edit mode) to add KDMasonry and KDFortress; new ModuleScripts KDMasonry, KDFortress in ReplicatedStorage (copies of Astra's living-castle Masonry/Fortress, read only from the 3d-models folder). Far-castle set rebuilt in code (workspace.Stage only, cleared by KDStage.clear()). Final code sha 3cfe059cc879c423cdcb98ce52efa7f3f78c0083. workspace attrs KDCAM/K424/K432 cleared. Studio left in Edit mode, nothing saved or published.
