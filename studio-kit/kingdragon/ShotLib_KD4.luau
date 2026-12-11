@@ -86,7 +86,7 @@ local function flight(s, i, tt, tag)
     s:set(CF(land.X + drift.X, bob + 0.6, land.Z + drift.Z) * ANG(rad(-14), i, rad(8 * sin(b * 3))), {l = sin(b * 9 + i) * 0.5, r = 2.6 + sin(b * 8 + i)})
   else s:set(CF(s.pos + V3(0, 3.1, 0)), {}) end
 end
-local function eyePos(E) return E.EyeLine.WorldPosition, E.EyeLine.WorldCFrame end
+local function eyePos(E) return E.LeftGaze.WorldPosition, E.LeftGaze.WorldCFrame end
 
 -- ===== 417  the ship with a cage as big as a church sails into the harbor (extreme low angle from the dock, slow tilt up) =====
 mk(417, LT, function(lt, dur, S)
@@ -137,7 +137,7 @@ mk(423, LT, function(lt, dur, S)
   X.cues(E, {{-0.5, function(E) E:lowerHead(hh) end}}, lt, 0)
   crowd(lt, "haul")
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(W(-8 + 4 * u, 12, 44), W(26, 0, 3)), lerp(46, 38, u), 0.002
+  return K.cam(W(-6 + 4 * u, 30, 44), W(26, -2, 4)), lerp(50, 40, u), 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.1, focus = 40, focusR = 50})
 
 -- ===== 424  Not at the soldiers. Not at the captain. At me. (three eye-line cuts, ending on an extreme close-up of the eye) =====
