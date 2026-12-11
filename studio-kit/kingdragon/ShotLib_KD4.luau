@@ -176,7 +176,7 @@ mk(424, LT, function(lt, dur, S)
     local d2, s2 = 10, 1.2
     if ov then local t = string.split(ov, ","); d2, s2 = tonumber(t[1]) or d2, tonumber(t[2]) or s2 end
     local rr = dk:Cross(V3(0, 1, 0)).Unit
-    return K.cam(gp1 + dk * d2 + rr * s2, gp1 + dk * 1.5), 26 - 4 * clamp((lt - 1.9) / 1.2, 0, 1), 0.002
+    return K.cam(gp1 + dk * d2 + rr * s2, gp1 + dk * 1.5), 26 - 4 * math.clamp((lt - 1.9) / 1.2, 0, 1), 0.002
   end
   return K.cam(cpos, p), ({38, 34, 24})[seg + 1], 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
@@ -319,9 +319,17 @@ mk(432, LT, function(lt, dur, S)
   local mid = p:Lerp(mz, 0.45)
   -- face to face: in front of the lowered head along its gaze, just behind the kid, who is small in the foreground
   local fd = (mz - p); fd = fd.Magnitude > 0.1 and fd.Unit or cf.LookVector
-  local ov = workspace:GetAttribute("K432"); local dd, sd, uu = lerp(24, 20, u), 3.0, 4.0
-  if ov then local t = string.split(ov, ","); dd, sd, uu = tonumber(t[1]), tonumber(t[2]), tonumber(t[3]) end
-  return K.cam(mid + fd * dd + V3(0, 1, 0):Cross(fd).Unit * sd + V3(0, uu, 0), mid), lerp(46, 40, u), 0.002
+  local ov = workspace:GetAttribute("K432"); local bk, sd, uu = 6.5, 3.2, 0.4
+  if ov then local t = string.split(ov, ","); bk, sd, uu = tonumber(t[1]), tonumber(t[2]), tonumber(t[3]) end
+  local gz = E.LeftGaze.WorldPosition
+  if hh then
+    -- over the kid's shoulder at the lowered face: kid in the foreground, eye, nostril and mouth beyond
+    local dk = (hh.Position - gz); dk = dk.Unit
+    local rr = V3(0, 1, 0):Cross(dk).Unit
+    local tgt = gz:Lerp(mz, 0.5) + V3(0, -0.6, 0)
+    return K.cam(hh.Position + dk * bk + rr * sd + V3(0, uu, 0), tgt), lerp(38, 33, u), 0.002
+  end
+  return K.cam(mid + fd * 20 + V3(0, 4, 0), mid), 40, 0.002
 end, {init = hbInit({town = true}), far = 0.1, focus = 25, focusR = 12})
 
 -- ===== 433  I climbed on and pointed. "Up." (the kid climbs the snout to the neck and points straight up; tilt up to the sky) =====
