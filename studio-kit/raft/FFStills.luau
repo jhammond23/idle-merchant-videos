@@ -208,18 +208,14 @@ ST.S.eye = function(A)
   local P = O.night
   local raft, kid = kidRaft(A, V3(P.X, 0.4, P.Z), 20)
   CA.pose(kid, CA.POSES.sitlook)
-  -- the dark head mass around the eye (the hero serpent, huge, deep)
-  local m = SP.place(A, "hero", V3(P.X + 10, -40, P.Z + 120), 200, 360, {sink = 0.85})
-  for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.Color = C(20, 30, 60) end end
-  local camPos = V3(P.X + 26, -34, P.Z - 46)
-  ST.eye(A, V3(P.X - 2, -52, P.Z + 12), 22, camPos, 0.75)
-  -- shafts of moonlight from the surface
-  for i = 1, 5 do
-    local b = K.part(A, "MoonShaft", V3(3 + i, 120, 0.2), CF(P.X - 30 + i * 13, -40, P.Z + 20 - i * 6) * ANG(rad(12), rad(30), rad(-10 + i * 3)), C(160, 200, 255), M.Neon)
-    b.Transparency = 0.93; b.CastShadow = false
-  end
-  local cam = CFrame.lookAt(camPos, V3(P.X - 1, -22, P.Z + 6))
-  return {light = "ff_under", cam = cam, V = 78}
+  local m = SP.place(A, "hero", V3(P.X + 30, -60, P.Z + 140), 200, 300, {sink = 0.5})
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.TextureID = ""; d.Color = C(10, 16, 34) end end
+  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -26 - (cf.Position.Y + sz.Y / 2), 0))
+  local camPos = V3(P.X + 34, -96, P.Z - 34)
+  local e = ST.eye(A, V3(P.X - 2, -40, P.Z + 6), 20, camPos, 0.8)
+  for _, d in ipairs(e:GetDescendants()) do if d:IsA("PointLight") then d.Brightness = 2.5; d.Range = 60 elseif d:IsA("SurfaceLight") then d:Destroy() end end
+  local cam = CFrame.lookAt(camPos, V3(P.X, -18, P.Z + 4))
+  return {light = "ff_under", cam = cam, V = 70}
 end
 
 -- 621 island dawn reveal
