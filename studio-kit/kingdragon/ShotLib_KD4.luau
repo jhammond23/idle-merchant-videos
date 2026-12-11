@@ -156,13 +156,57 @@ mk(424, LT, function(lt, dur, S)
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
 
 -- ===== 425  Those chains never held it. (slow motion macro: a claw flexes, a giant chain link bends) =====
+local LINK = {}
+local function linkBuild()
+  local F = X.folder(); LINK.parts = {}
+  for i = 1, 40 do
+    local p = Instance.new("Part"); p.Name = "BendLink"; p.Anchored = true; p.CanCollide = false; p.CastShadow = false
+    p.Material = Enum.Material.CorrodedMetal; p.Color = Color3.fromRGB(86, 82, 84); p.Size = V3(0.8, 0.8, 0.8); p.Parent = F
+    LINK.parts[i] = p
+  end
+  LINK.hot = {}
+  for i = 1, 40 do
+    local p = Instance.new("Part"); p.Name = "BendGlow"; p.Anchored = true; p.CanCollide = false; p.CastShadow = false
+    p.Material = Enum.Material.Neon; p.Color = Color3.fromRGB(255, 120, 30); p.Transparency = 1; p.Size = V3(0.3, 0.3, 0.3); p.Parent = F
+    LINK.hot[i] = p
+  end
+end
+local function linkSet(cf, t)
+  -- stadium link: half-length a (stretches), radius b (thins), a kink in the middle as it bends
+  local st = sm(0.1, 1.6, t); local a = 2.4 + 1.6 * st; local b = 1.5 - 0.45 * st; local bend = 0.9 * sm(0.5, 2.0, t)
+  local pts = {}
+  local N = 40
+  for i = 0, N - 1 do
+    local th = i / N * 2 * pi
+    local x, y
+    local c, sn = cos(th), sin(th)
+    if c >= 0 then x = a + b * c; y = b * sn else x = -a + b * c; y = b * sn end
+    -- a bend: the whole link folds around its middle
+    local z = bend * (math.abs(x) / (a + b)) ^ 2 * 3
+    pts[i + 1] = cf:PointToWorldSpace(V3(x, y, z))
+  end
+  for i = 1, N do
+    local p0, p1 = pts[i], pts[i % N + 1]
+    local m = (p0 + p1) / 2; local len = (p1 - p0).Magnitude
+    local pt = LINK.parts[i]; pt.Size = V3(0.7 - 0.2 * st, 0.7 - 0.2 * st, len + 0.15); pt.CFrame = CFrame.lookAt(m, p1)
+    local g = LINK.hot[i]
+    local hotk = (i == 1 or i == 2 or i == 3 or i == 21 or i == 22 or i == 20) and 1 or 0
+    g.Transparency = 1 - hotk * clamp(st * 1.4, 0, 1) * 0.95
+    g.Size = V3(0.35, 0.35, len * 0.9); g.CFrame = CFrame.lookAt(m, p1)
+  end
+end
 mk(425, LT, function(lt, dur, S)
   local E = X.h.E
   X.cues(E, {{-0.5, function(E) E:chainsAdd(8, anchors(8)) end}}, lt, 0.3 + math.max(lt, 0) * 0.4)
   crowd(lt, "haul")
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(W(13 - 3 * u, -11, 2.4), W(1, -3.5, 2.0)), lerp(44, 38, u), 0.0015
-end, {init = hbInit({soldiers = true, town = true}), far = 0.2, focus = 10, focusR = 4})
+  local cam = W(13 - 3 * u, -11, 2.4)
+  local ctr = W(5.5, -6.2, 2.2)
+  if not LINK.parts or not LINK.parts[1] or not LINK.parts[1].Parent then linkBuild() end
+  local look = CFrame.lookAt(ctr, cam) * ANG(0, 0, rad(18))
+  linkSet(look, lt + 0.5)
+  return K.cam(cam, W(5.5, -6.0, 2.2)), lerp(38, 32, u), 0.0015
+end, {init = hbInit({soldiers = true, town = true}), far = 0.2, focus = 9, focusR = 4})
 
 -- ===== 426  It stayed for me. (the kid's face, a slow push) =====
 mk(426, LT, function(lt, dur, S)
