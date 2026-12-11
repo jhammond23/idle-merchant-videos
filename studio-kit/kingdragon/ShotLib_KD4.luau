@@ -193,9 +193,9 @@ mk(428, LT, function(lt, dur, S)
   X.cues(E, {}, lt, 0.5); crowd(lt, "haul")
   local h = X.h.hero
   if h then K.face(h, "determined"); M.talk(h, K.LS[28] + lt, "Hero") end
-  local head = W(26, 0, 5.3)
+  local head = W(26, 0, 4.7)
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(head - X.dock.d * (3.6 - 0.5 * u) + V3(0, 0.15, 0), head + V3(0, 0.15, 0)), 15, 0.001
+  return K.cam(head - X.dock.d * (3.6 - 0.5 * u) + V3(0, 0.0, 0), head), 15, 0.001
 end, {init = hbInit({soldiers = true, town = true}), far = 0.4, focus = 3.4, focusR = 1.2})
 
 -- ===== 429  SHARE MOMENT: every chain snaps at once, the wings open. Extreme low wide shot from the dock boards. =====
@@ -269,8 +269,8 @@ mk(433, LT, function(lt, dur, S)
   end
   local u2 = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local mount = E.RiderMount.WorldPosition
-  local pos = mount + X.dock.d * -4 + V3(0, -9, 0) + X.dock.r * 3
-  return K.cam(pos, mount + V3(0, lerp(2, 28, sm(0.2, 1, u2)), 0)), lerp(60, 70, u2), 0.002
+  local pos = mount + X.dock.d * lerp(30, 24, u2) + X.dock.r * lerp(20, 10, u2) + V3(0, -30, 0)
+  return K.cam(pos, mount + V3(0, lerp(0, 14, sm(0.3, 1, u2)), 0)), lerp(60, 66, u2), 0.002
 end, {init = hbInit({town = true}), far = 0.05, focus = 14, focusR = 40})
 
 -- ===== 437  My dragon sneezed one last time, right on the king's firewood. (top-down from the dragon's head to the boat far below) =====
