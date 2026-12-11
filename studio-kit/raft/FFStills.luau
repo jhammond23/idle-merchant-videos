@@ -197,7 +197,7 @@ function ST.eye(A, pos, d, look, open)
   local cf = CFrame.lookAt(pos, look)
   local skin = K.part(f, "Socket", V3(d * 1.5, d * 1.5, d * 1.5), cf * CF(0, 0, d * 0.5), C(10, 16, 32), M.SmoothPlastic, Enum.PartType.Ball); skin.CastShadow = false
   local board = K.part(f, "EyeBoard", V3(d * 1.3, d * 1.3, 0.2), cf * CF(0, 0, -d * 0.2), C(0, 0, 0), M.SmoothPlastic); board.Transparency = 1; board.CastShadow = false
-  local g = Instance.new("SurfaceGui"); g.Face = Enum.NormalId.Front; g.CanvasSize = Vector2.new(1024, 1024); g.LightInfluence = 0; g.Brightness = 2.2; g.Parent = board
+  local g = Instance.new("SurfaceGui"); g.Face = Enum.NormalId.Front; g.CanvasSize = Vector2.new(1024, 1024); g.LightInfluence = 0; g.Brightness = 1.15; g.Parent = board
   circ(g, 1.0, C(255, 150, 30), 1, 0.75)
   circ(g, 0.9, C(255, 170, 40), 2, 0.45)
   local iris = circ(g, 0.8, C(255, 255, 255), 3)
@@ -225,13 +225,21 @@ ST.S.eye = function(A)
   local P = O.night
   local raft, kid = kidRaft(A, V3(P.X, 0.4, P.Z), 20)
   CA.pose(kid, CA.POSES.sitlook)
-  local m = SP.place(A, "hero", V3(P.X + 30, -60, P.Z + 140), 200, 300, {sink = 0.5})
-  for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.TextureID = ""; d.Color = C(10, 16, 34) end end
-  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -40 - (cf.Position.Y + sz.Y / 2), 0))
-  local camPos = V3(P.X + 40, -30, P.Z - 44)
-  ST.eye(A, V3(P.X - 4, -30, P.Z + 12), 24, camPos + V3(0, 16, 0), 0.85)
-  local cam = CFrame.lookAt(camPos, V3(P.X - 1, -12, P.Z + 4))
-  return {light = "ff_under", over = {water = {C(14, 52, 96), 0.9, 0.2, 0.05, 4}}, cam = cam, V = 76}
+  local camPos = V3(P.X + 10, -78, P.Z - 46)
+  local rp = V3(P.X, 0, P.Z)
+  local dir = (rp - camPos).Unit
+  -- a big moon straight behind the raft (seen through the surface): the raft becomes a silhouette in its glow
+  local moon = K.part(A, "FakeMoon", V3(360, 360, 360), CF(rp + dir * 2600), C(220, 236, 255), M.Neon, Enum.PartType.Ball); moon.CastShadow = false
+  local halo = K.part(A, "MoonHalo", V3(700, 700, 700), CF(rp + dir * 2700), C(120, 160, 230), M.Neon, Enum.PartType.Ball); halo.Transparency = 0.75; halo.CastShadow = false
+  -- the serpent's head mass around the eye
+  local m = SP.place(A, "hero", V3(P.X - 20, -90, P.Z + 40), 160, 260, {sink = 0.5})
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.TextureID = ""; d.Color = C(12, 20, 40) end end
+  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -62 - (cf.Position.Y + sz.Y / 2), 0))
+  ST.freckles(A, m, 120, 1.6)
+  local ep = V3(P.X - 3, -50, P.Z + 2)
+  ST.eye(A, ep, 26, camPos, 0.85)
+  local cam = CFrame.lookAt(camPos, rp + V3(0, -14, 0) + (ep - rp) * 0.25)
+  return {light = "ff_under", over = {water = {C(30, 80, 140), 0.92, 0.1, 0.05, 4}, bloom = 0.35, bthr = 1.4, ex = 1.1}, cam = cam, V = 80}
 end
 
 -- 621 island dawn reveal
