@@ -152,4 +152,28 @@ end
 function K.rng(seed) return Random.new(seed) end
 function K.lerp(a, b, x) return a + (b - a) * x end
 function K.sm(a, b, t) local x = math.clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x) end
+-- lighting snapshot so other users of this Studio keep their look: snap() before an FF capture, unsnap() right after
+function K.snap()
+  local t = {L = {}, A = {}, C = {}, B = {}, R = {}, S = {}, CL = {}, W = {}}
+  for _, k in ipairs({"ClockTime", "Brightness", "ExposureCompensation", "Ambient", "OutdoorAmbient", "GeographicLatitude", "EnvironmentDiffuseScale", "EnvironmentSpecularScale"}) do t.L[k] = L[k] end
+  local a = L:FindFirstChildOfClass("Atmosphere"); if a then for _, k in ipairs({"Density", "Color", "Decay", "Haze", "Glare", "Offset"}) do t.A[k] = a[k] end end
+  local cc = L:FindFirstChildOfClass("ColorCorrectionEffect"); if cc then for _, k in ipairs({"TintColor", "Saturation", "Contrast", "Brightness", "Enabled"}) do t.C[k] = cc[k] end end
+  local b = L:FindFirstChildOfClass("BloomEffect"); if b then for _, k in ipairs({"Intensity", "Size", "Threshold"}) do t.B[k] = b[k] end end
+  local sr = L:FindFirstChildOfClass("SunRaysEffect"); if sr then for _, k in ipairs({"Intensity", "Spread"}) do t.R[k] = sr[k] end end
+  local sky = L:FindFirstChildOfClass("Sky"); if sky then for _, k in ipairs({"StarCount", "MoonAngularSize", "SunAngularSize"}) do t.S[k] = sky[k] end end
+  local cl = workspace.Terrain:FindFirstChildOfClass("Clouds"); if cl then for _, k in ipairs({"Cover", "Density", "Color", "Enabled"}) do t.CL[k] = cl[k] end end
+  local T = workspace.Terrain; for _, k in ipairs({"WaterColor", "WaterTransparency", "WaterReflectance", "WaterWaveSize", "WaterWaveSpeed"}) do t.W[k] = T[k] end
+  local dof = L:FindFirstChildOfClass("DepthOfFieldEffect"); if dof then t.D = {dof.Enabled, dof.FarIntensity, dof.NearIntensity, dof.FocusDistance, dof.InFocusRadius} end
+  local cam = workspace.CurrentCamera; t.cam = {cam.CFrame, cam.FieldOfView, cam.CameraType}
+  return t
+end
+function K.unsnap(t)
+  if not t then return end
+  for k, v in pairs(t.L) do L[k] = v end
+  local function put(o, tt) if o then for k, v in pairs(tt) do o[k] = v end end end
+  put(L:FindFirstChildOfClass("Atmosphere"), t.A); put(L:FindFirstChildOfClass("ColorCorrectionEffect"), t.C); put(L:FindFirstChildOfClass("BloomEffect"), t.B)
+  put(L:FindFirstChildOfClass("SunRaysEffect"), t.R); put(L:FindFirstChildOfClass("Sky"), t.S); put(workspace.Terrain:FindFirstChildOfClass("Clouds"), t.CL); put(workspace.Terrain, t.W)
+  local dof = L:FindFirstChildOfClass("DepthOfFieldEffect"); if dof and t.D then dof.Enabled, dof.FarIntensity, dof.NearIntensity, dof.FocusDistance, dof.InFocusRadius = t.D[1], t.D[2], t.D[3], t.D[4], t.D[5] end
+  local cam = workspace.CurrentCamera; cam.CFrame = t.cam[1]; cam.FieldOfView = t.cam[2]; cam.CameraType = t.cam[3]
+end
 return K

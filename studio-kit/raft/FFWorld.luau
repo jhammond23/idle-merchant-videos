@@ -1,7 +1,7 @@
 -- ReplicatedStorage.FFWorld (Claude, 12-11): builds the persistent world of "FISH FOOD" in workspace.FF (Edit mode) + terrain.
 local RS = game:GetService("ReplicatedStorage")
-local K = require(RS:WaitForChild("FFCommon"))
-local SP = require(RS:WaitForChild("FFSerpent"))
+local K = require(RS:WaitForChild("FFCommon"):Clone())
+local SP = require(RS:WaitForChild("FFSerpent"):Clone())
 local W = {}
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
 local C = Color3.fromRGB

@@ -3,7 +3,7 @@
 -- barbels, a long scaled body (textured balls) with a cream belly band, dorsal sail fins and a fluke. Colossal = one cyclops eye.
 -- build(par, o) -> model ; pose(m, headCF, pts) lays the body along a Catmull-Rom spine through pts (world) and moves every part.
 local RS = game:GetService("ReplicatedStorage")
-local K = require(RS:WaitForChild("FFCommon"))
+local K = require(RS:WaitForChild("FFCommon"):Clone())
 local SP = {}
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
 local C = Color3.fromRGB
