@@ -192,7 +192,7 @@ local function circ(par, size, col, z, tr)
   local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0.5, 0); c.Parent = f
   f.Parent = par; return f
 end
-function ST.eye(A, pos, d, look, open)
+function ST.eye(A, pos, d, look, open, look2)
   local f = Instance.new("Model"); f.Name = "GiantEye"; f.Parent = A
   local cf = CFrame.lookAt(pos, look)
   local skin = K.part(f, "Socket", V3(d * 1.5, d * 1.5, d * 1.5), cf * CF(0, 0, d * 0.5), C(10, 16, 32), M.SmoothPlastic, Enum.PartType.Ball); skin.CastShadow = false
@@ -215,8 +215,7 @@ function ST.eye(A, pos, d, look, open)
   local pc = Instance.new("UICorner"); pc.CornerRadius = UDim.new(0.5, 0); pc.Parent = pu
   local gl = circ(g, 0.11, C(255, 255, 255), 7); gl.Position = UDim2.fromScale(0.64, 0.33)
   local gl2 = circ(g, 0.05, C(255, 255, 255), 7); gl2.Position = UDim2.fromScale(0.36, 0.66)
-  local lp = K.part(f, "EyeLight", V3(1, 1, 1), cf * CF(0, 0, -d * 0.6), C(255, 255, 255), M.SmoothPlastic); lp.Transparency = 1
-  K.plight(lp, C(255, 186, 70), 1.2, d * 2.2)
+  if look2 then local lp = K.part(f, "EyeLight", V3(1, 1, 1), cf * CF(0, 0, -d * 0.6), C(255, 255, 255), M.SmoothPlastic); lp.Transparency = 1; K.plight(lp, C(255, 186, 70), 1.2, d * 1.2) end
   local be = K.part(f, "BubbleEmit", V3(d, 1, d), cf * CF(0, d * 0.5, -d * 0.2), C(255, 255, 255), M.SmoothPlastic); be.Transparency = 1
   K.emitter(be, "Bubbles", {rate = 20, col = C(200, 230, 255), s0 = 0.4, s1 = 0.8, a0 = 0.3, a1 = 0.6, l0 = 3, l1 = 6, v0 = 3, v1 = 6, spread = 25, le = 0.5, tex = "rbxasset://textures/particles/sparkles_main.dds"})
   return f
@@ -236,9 +235,11 @@ ST.S.eye = function(A)
   for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.TextureID = ""; d.Color = C(12, 20, 40) end end
   local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -62 - (cf.Position.Y + sz.Y / 2), 0))
   ST.freckles(A, m, 120, 1.6)
-  local ep = V3(P.X - 3, -50, P.Z + 2)
-  ST.eye(A, ep, 26, camPos, 0.85)
-  local cam = CFrame.lookAt(camPos, rp + V3(0, -14, 0) + (ep - rp) * 0.25)
+  local ep = V3(P.X + 7, -44, P.Z - 16)
+  ST.eye(A, ep, 24, camPos, 0.85)
+  local lk = K.part(A, "KidUnderLight", V3(1, 1, 1), CF(P.X, -3, P.Z), C(255, 255, 255), M.SmoothPlastic); lk.Transparency = 1
+  local sl = Instance.new("SpotLight"); sl.Face = Enum.NormalId.Top; sl.Color = C(255, 190, 80); sl.Brightness = 6; sl.Range = 16; sl.Angle = 70; sl.Parent = lk
+  local cam = CFrame.lookAt(camPos, rp:Lerp(ep, 0.42))
   return {light = "ff_under", over = {water = {C(30, 80, 140), 0.92, 0.1, 0.05, 4}, bloom = 0.35, bthr = 1.4, ex = 1.1}, cam = cam, V = 80}
 end
 
