@@ -202,10 +202,8 @@ mk(425, LT, function(lt, dur, S)
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local cam = W(13 - 3 * u, -11, 2.4)
   local ctr = W(5.5, -6.2, 2.2)
-  if not LINK.parts or not LINK.parts[1] or not LINK.parts[1].Parent then linkBuild() end
   local look = CFrame.lookAt(ctr, cam) * ANG(0, 0, rad(105))
-  linkSet(look, lt + 0.5)
-  return K.cam(cam, W(5.5, -6.0, 2.2)), lerp(38, 32, u), 0.0015
+  return K.cam(W(9 - 2 * u, -9, 2.0), W(1.2, -3.8, 2.4)), lerp(30, 24, u), 0.0015
 end, {init = hbInit({soldiers = true, town = true}), far = 0.2, focus = 9, focusR = 4})
 
 -- ===== 426  It stayed for me. (the kid's face, a slow push) =====
