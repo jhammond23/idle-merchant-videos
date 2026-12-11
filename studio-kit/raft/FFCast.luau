@@ -388,7 +388,7 @@ end
 function CA.finger(m, side)
   local hand = m:FindFirstChild((side or "Right") .. "Hand"); if not hand then return end
   local hs = hand.Size
-  local skin = hand.Color
+  local skin = (m:FindFirstChild("Head") and m.Head.Color) or hand.Color
   local f = part(m, "IndexFinger", V3(hs.X * 0.28, hs.Y * 0.75, hs.Z * 0.3), CF(), skin, M.SmoothPlastic)
   weld(m, (side or "Right") .. "Hand", f, CF(0, -hs.Y * 0.75, -hs.Z * 0.12))
 end

@@ -69,7 +69,7 @@ function G.buildIsles()
   local spots = {}
   for i = 1, 900 do
     if #spots >= 190 then break end
-    local a = rad(rng:NextNumber(46, 134)); local rr = rng:NextNumber(224, 263)
+    local a = rad(rng:NextNumber(64, 116)); local rr = rng:NextNumber(224, 262)
     local x, z = L.X + cos(a) * rr, L.Z + sin(a) * rr
     local g = W.ground(x, z)
     if g.Y > 0.8 then spots[#spots + 1] = {g, V3(L.X + rng:NextNumber(-60, 60), g.Y, L.Z - 120), (i % 5 == 0) and rng:NextNumber(1.12, 1.3) or rng:NextNumber(0.72, 1.02)} end
@@ -90,7 +90,7 @@ local R0 = V3(64000, 5.62, -1856)
 local DECKTOP = 6.33
 G.R0 = R0
 local function deckRaft(carve, pos, yaw)
-  return W.raft(stage(), CF(pos or R0) * ANG(0, rad(yaw or -90), 0), {name = "HeroRaft", s = 1, carve = carve and {rot = 0} or false})
+  return W.raft(stage(), CF(pos or R0) * ANG(0, rad(yaw or -90), 0), {name = "HeroRaft", s = 1, carve = carve and {rot = 180} or false})
 end
 local function sitKid(pos, face, name)
   local kid = CA.heroKid(stage(), pos + V3(0, 0.6, 0), face)
@@ -105,14 +105,14 @@ end
 local function bigNail(m)
   for _, n in ipairs({"Nail", "NailHead"}) do local x = m:FindFirstChild(n); if x then x:Destroy() end end
   local hand = m:FindFirstChild("RightHand")
-  local iron, rust = C(96, 94, 98), C(120, 78, 52)
-  local sh = K.part(m, "Nail", V3(0.24, 2.3, 0.24), CF(), iron, M.Metal, Enum.PartType.Cylinder)
-  sh.Size = V3(2.3, 0.24, 0.24)
+  local iron, rust = C(132, 132, 140), C(120, 78, 52)
+  local sh = K.part(m, "Nail", V3(0.32, 2.4, 0.32), CF(), iron, M.Metal, Enum.PartType.Cylinder)
+  sh.Size = V3(2.4, 0.32, 0.32)
   CA.weld(m, "RightHand", sh, CF(0, -0.45, -0.55) * ANG(rad(70), 0, 0) * ANG(0, 0, rad(90)))
-  local hd = K.part(m, "NailHead", V3(0.16, 0.62, 0.62), CF(), iron, M.Metal, Enum.PartType.Cylinder)
-  CA.weld(m, "RightHand", hd, CF(0, -0.45, -0.55) * ANG(rad(70), 0, 0) * CF(0, 1.15, 0) * ANG(0, 0, rad(90)))
-  local tip = K.part(m, "NailTip", V3(0.3, 0.16, 0.16), CF(), rust, M.Metal)
-  CA.weld(m, "RightHand", tip, CF(0, -0.45, -0.55) * ANG(rad(70), 0, 0) * CF(0, -1.15, 0) * ANG(0, 0, rad(90)))
+  local hd = K.part(m, "NailHead", V3(0.18, 0.82, 0.82), CF(), iron, M.Metal, Enum.PartType.Cylinder)
+  CA.weld(m, "RightHand", hd, CF(0, -0.45, -0.55) * ANG(rad(70), 0, 0) * CF(0, 1.2, 0) * ANG(0, 0, rad(90)))
+  local tip = K.part(m, "NailTip", V3(0.34, 0.2, 0.2), CF(), rust, M.Metal)
+  CA.weld(m, "RightHand", tip, CF(0, -0.45, -0.55) * ANG(rad(70), 0, 0) * CF(0, -1.2, 0) * ANG(0, 0, rad(90)))
   return sh
 end
 G.bigNail = bigNail
@@ -133,7 +133,7 @@ G.SHOTS[605] = function() harborOpening() end
 
 -- 606: the carving insert. The son kneels at the raft's right side, reaching over; FISH FO + a half-carved O; curls of wood
 G.SHOTS[606] = function()
-  local raft = deckRaft(false, nil, 90)
+  local raft = deckRaft(false, nil, -90)
   local deck = raft:FindFirstChild("Deck")
   local g, clip = W.carvePartial(deck, 0.45)
   local s = son(V3(R0.X + 4.2, 5, R0.Z + 1.2), V3(R0.X, 5, R0.Z + 1.2))
@@ -158,14 +158,14 @@ end
 -- 607: the finished carving, top-down; the kid sits at the near edge looking at it
 G.SHOTS[607] = function()
   local raft = deckRaft(true)
-  local kid = sitKid(V3(R0.X - 0.4, DECKTOP, R0.Z + 2.4), V3(R0.X, DECKTOP, R0.Z - 20))
+  local kid = sitKid(V3(R0.X - 0.6, 5.0, R0.Z + 4.9), V3(R0.X, 5.0, R0.Z - 20))
   marks({raft = R0, kidHead = kid.Head.Position})
 end
 
 -- 608 / 632: the kick off the WEST wing of the pier tip; camera low on the boards to the south, the pier crowd behind (north). The mirror pair.
 local KR = V3(63992.4, 5.62, -1860.2)     -- raft centre, overhanging the west wing edge (x 63990)
 local KD = V3(-1, 0, 0.1).Unit             -- kick direction (west, a touch toward the sea)
-local KCAM = V3(63996.9, 6.15, -1855.0)
+local KCAM = V3(63998.6, 6.5, -1856.6)
 G.KR = KR
 local function kickSplash(at)
   local sp = K.part(stage(), "KickSplash", V3(6, 1, 6), CF(at), C(255, 255, 255), M.SmoothPlastic); sp.Transparency = 1
