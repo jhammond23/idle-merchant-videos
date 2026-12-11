@@ -463,7 +463,7 @@ end
 -- 655 the colossal: bigger than the island, a tiny old rider on top
 ST.S.colossal = function(A)
   local Cpos = V3(64230, 0, 2380)
-  local m = SP.place(A, "colossal", Cpos, 0, 1500, {sink = 0.3})
+  local m = SP.place(A, "colossal", Cpos, 0, 1650, {sink = 0.24})
   local cf, sz = m:GetBoundingBox()
   waterBall(V3(Cpos.X, -470, Cpos.Z - 160), 700)
   for i = 1, 12 do local a = rad(i * 30); SP.splash(A, V3(Cpos.X + cos(a) * 420, 90, Cpos.Z - 120 + sin(a) * 320), 140, {rate = 25, foamT = 1, innerT = 1}) end
@@ -482,7 +482,10 @@ ST.S.colossal = function(A)
       if h then local cap = K.part(A, "EyeCap", V3(1, 1, 1) * sz.Y * 0.06, CF(h.Position + h.Normal * 2), C(20, 30, 54), M.Slate, Enum.PartType.Ball); cap.CastShadow = false end
     end
   end
-  local hit = SP.surface(m, camPos, EF)
+  local params = RaycastParams.new(); params.FilterType = Enum.RaycastFilterType.Include; params.FilterDescendantsInstances = {m}
+  local cf2, sz2 = m:GetBoundingBox()
+  local aim = V3(cf2.Position.X, cf2.Position.Y - sz2.Y / 2 + sz2.Y * (_G.FFEYEY or 0.8), cf2.Position.Z)
+  local hit = workspace:Raycast(camPos, (aim - camPos) * 1.5, params)
   if hit then
     local d = sz.Y * 0.13
     ST.eyeNeon(A, hit.Position + (camPos - hit.Position).Unit * 3, d, camPos, 0.8)
