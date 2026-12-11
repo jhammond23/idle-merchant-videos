@@ -46,10 +46,19 @@ local function sz(m, n) local p = m:FindFirstChild(n); return p and p.Size or V3
 
 -- ===== poses (Motor6D.Transform) =====
 local J = {neck = "Neck", waist = "Waist", ls = "LeftShoulder", rs = "RightShoulder", le = "LeftElbow", re = "RightElbow", lh = "LeftHip", rh = "RightHip", lk = "LeftKnee", rk = "RightKnee", lw = "LeftWrist", rw = "RightWrist"}
+local RunSvc = game:GetService("RunService")
 function CA.pose(m, spec)
+  local edit = not RunSvc:IsRunning()
   for k, v in pairs(spec) do
     local j = m:FindFirstChild(J[k] or k, true)
-    if j and j:IsA("Motor6D") then j.Transform = ANG(v[1] or 0, v[2] or 0, v[3] or 0) end
+    if j and j:IsA("Motor6D") then
+      local r = ANG(v[1] or 0, v[2] or 0, v[3] or 0)
+      if edit then
+        local c0 = j:GetAttribute("C0") or j.C0
+        j:SetAttribute("C0", c0)
+        j.C0 = c0 * r
+      else j.Transform = r end
+    end
   end
 end
 CA.POSES = {
