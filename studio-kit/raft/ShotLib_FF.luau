@@ -87,7 +87,10 @@ local function mk(n, light, fn, o)
     end,
     update = function(t, k, S)
       K.light(S._ffLt or light, S._ffOver or o.over)
-      return fn(t - t0, t1 - t0, S, t)
+      local a, b, c = fn(t - t0, t1 - t0, S, t)
+      local ca = workspace:GetAttribute("FFCAM")
+      if ca and ca ~= "" then local q = {}; for w in ca:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; return look(V3(q[1], q[2], q[3]), V3(q[4], q[5], q[6])), q[7] or 60, 0.001 end
+      return a, b, c
     end}
   return L[n]
 end
@@ -252,12 +255,14 @@ local function kickRaft(S, lt, tKick)
   S._r0 = S._r0 or raft:GetPivot()
   if kid and not S._kOff then S._kOff = S._r0:ToObjectSpace(kid:GetPivot()) end
   local u = clamp((lt - tKick) / 1.0, 0, 1)
+  local d = mark(S, "kickDir") or V3(0, 0, 1)
   local slide = 2.4 * sm(0, 0.3, u) + 4.6 * sm(0.25, 1, u)
   local drop = 5.0 * clamp((u - 0.3) / 0.6, 0, 1) ^ 2
   local roll = rad(34) * sm(0.2, 0.65, u) - rad(26) * sm(0.85, 1, u)
   local after = math.max(0, lt - tKick - 1.0)
-  local p0 = S._r0.Position
-  local cf = CF(p0.X, p0.Y - drop + (u >= 1 and sin(after * 6) * 0.12 or 0), p0.Z + slide + after * 1.4) * ANG(roll, 0, 0) * (S._r0 - S._r0.Position)
+  local p0 = S._r0.Position + d * (slide + after * 1.4) + V3(0, -drop + (u >= 1 and sin(after * 6) * 0.12 or 0), 0)
+  local axis = V3(d.Z, 0, -d.X)
+  local cf = CF(p0) * CFrame.fromAxisAngle(axis, roll) * (S._r0 - S._r0.Position)
   raft:PivotTo(cf)
   if kid then kid:PivotTo(cf * S._kOff) end
   if u > 0.82 and not S._splashed then S._splashed = true; S.emit("KickSplash", 90) end
@@ -280,8 +285,8 @@ mk(608, "ff_gold", function(lt, dur, S, t)
   if kid then M.idle(kid, t, 1.3); M.over(kid, {neck = {0.2, 0.3, 0}, waist = {0.25, 0, 0}, rs = {2.4 + 0.35 * sin(t * 15), 0, 0.5}, re = {0.4, 0, 0}, ls = {2.1 + 0.35 * cos(t * 13), 0, -0.6}, le = {0.5, 0, 0}, rh = {1.5, 0, 0.1}, lh = {1.5, 0, -0.1}, rk = {-2.0, 0, 0}, lk = {-1.6, 0, 0}}) end
   tick(S, S._cr, t)
   local u = sm(-0.4, dur + 0.4, lt)
-  local pos = V3(64000.6, 5.85, -1846.4):Lerp(V3(64000.3, 6.1, -1845.6), u)
-  return look(pos, V3(63998, 12.6, -1870)), 62, 0.002 + 0.012 * math.exp(-((lt - 0.38) / 0.08) ^ 2)
+  local pos = V3(63999.4, 5.75, -1853.0):Lerp(V3(63999.6, 5.85, -1852.4), u)
+  return look(pos, V3(63991, 8.8, -1872)), 62, 0.002 + 0.012 * math.exp(-((lt - 0.38) / 0.08) ^ 2)
 end, {need = {"HeroKid", "CaptainSon", "HeroRaft"}, focus = 9, focusR = 7, far = 0.3,
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._splashed = nil
@@ -521,8 +526,8 @@ mk(632, "ff_gold", function(lt, dur, S, t)
   if kid then M.idle(kid, t, 1.3); M.over(kid, P.hug) end
   tick(S, S._cr, t)
   local u = sm(-0.4, dur + 0.4, lt)
-  local pos = V3(64000.6, 5.85, -1846.4):Lerp(V3(64000.3, 6.1, -1845.6), u)
-  return look(pos, V3(63998, 12.6, -1870)), 62, 0.002 + 0.012 * math.exp(-((lt - tK - 0.02) / 0.08) ^ 2)
+  local pos = V3(63999.4, 5.75, -1853.0):Lerp(V3(63999.6, 5.85, -1852.4), u)
+  return look(pos, V3(63991, 9.6, -1872)), 62, 0.002 + 0.012 * math.exp(-((lt - tK - 0.02) / 0.08) ^ 2)
 end, {need = {"Captain", "LittleKid", "HeroRaft"}, focus = 9.5, focusR = 7, far = 0.3,
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._splashed = nil

@@ -162,29 +162,32 @@ G.SHOTS[607] = function()
   marks({raft = R0, kidHead = kid.Head.Position})
 end
 
--- 608 / 632: the kick off the south end of the pier tip (the mirror pair). Camera low on the boards beyond the end, looking back up the pier.
-local KR = V3(63998, 5.62, -1853.4)       -- raft centre, overhanging the end (z -1850)
+-- 608 / 632: the kick off the WEST edge at the north end of the pier tip, toward the harbor; the pier crowd stands right behind (the mirror pair)
+local KR = V3(63991.6, 5.62, -1861.4)     -- raft centre, overhanging the west edge (x 63990)
+local KD = V3(-0.77, 0, -0.64).Unit         -- kick direction (north-west)
 G.KR = KR
 local function kickSplash(at)
   local sp = K.part(stage(), "KickSplash", V3(6, 1, 6), CF(at), C(255, 255, 255), M.SmoothPlastic); sp.Transparency = 1
   K.emitter(sp, "Drops", {rate = 0, col = C(235, 248, 255), s0 = 0.5, s1 = 0.15, a0 = 0.05, a1 = 0.5, l0 = 0.7, l1 = 1.3, v0 = 10, v1 = 22, spread = 35, acc = V3(0, -50, 0), dir = Enum.NormalId.Top, le = 0.3})
   K.emitter(sp, "Mist", {rate = 0, col = C(240, 250, 255), s0 = 2, s1 = 6, a0 = 0.3, a1 = 0.85, l0 = 0.8, l1 = 1.6, v0 = 3, v1 = 8, spread = 60, acc = V3(0, -6, 0), dir = Enum.NormalId.Top})
 end
+local SONP = KR - KD * 5.6 + V3(0, 0, 0)
 G.SHOTS[608] = function()
-  local raft = deckRaft(true, KR)
-  local kid = sitKid(V3(KR.X - 1.2, DECKTOP, KR.Z + 1.0), V3(KR.X - 1.2, DECKTOP, KR.Z + 20))
-  local s = son(V3(KR.X + 1.4, 5, KR.Z - 5.9), V3(KR.X + 1.4, 5, KR.Z + 20))
+  local raft = deckRaft(true, KR, -90 + 40)
+  local kid = sitKid(V3(KR.X + 0.5, DECKTOP, KR.Z + 0.7), V3(KR.X + 20, DECKTOP, KR.Z + 16))
+  local s = son(V3(SONP.X, 5, SONP.Z), V3(SONP.X, 5, SONP.Z) + KD * 20)
   bigNail(s)
-  kickSplash(V3(KR.X, 0.3, KR.Z + 7))
-  marks({raft = KR, sonHead = s.Head.Position, kidHead = kid.Head.Position})
+  kickSplash(V3(KR.X, 0.3, KR.Z) + KD * 6)
+  marks({raft = KR, kickDir = KD, sonHead = s.Head.Position, kidHead = kid.Head.Position})
 end
 G.SHOTS[632] = function()
-  local raft = deckRaft(true, KR)
-  local kid = CA.cast("TownKidNell", "LittleKid", V3(KR.X - 1.2, DECKTOP + 0.6, KR.Z + 1.0), V3(KR.X - 1.2, DECKTOP, KR.Z + 20), stage(), {scale = 0.8})
+  local raft = deckRaft(true, KR, -90 + 40)
+  local kid = CA.cast("TownKidNell", "LittleKid", V3(KR.X + 0.5, DECKTOP + 0.6, KR.Z + 0.7), V3(KR.X + 20, DECKTOP, KR.Z + 16), stage(), {scale = 0.8})
   kid:PivotTo(kid:GetPivot() + V3(0, -1.35, 0))
-  local cap = CA.captain(stage(), V3(KR.X + 1.4, 5, KR.Z - 6.6), V3(KR.X + 1.4, 5, KR.Z + 20))
-  kickSplash(V3(KR.X, 0.3, KR.Z + 7))
-  marks({raft = KR, capHead = cap.Head.Position, kidHead = kid.Head.Position})
+  local cp = SONP - KD * 0.8
+  local cap = CA.captain(stage(), V3(cp.X, 5, cp.Z), V3(cp.X, 5, cp.Z) + KD * 20)
+  kickSplash(V3(KR.X, 0.3, KR.Z) + KD * 6)
+  marks({raft = KR, kickDir = KD, capHead = cap.Head.Position, kidHead = kid.Head.Position})
 end
 
 -- 609: the wall of laughing faces on the quay (persistent crowd only)
