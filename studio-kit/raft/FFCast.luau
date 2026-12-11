@@ -60,12 +60,46 @@ local function joints(m)
   end
   return list
 end
+local RunSvc = game:GetService("RunService")
+-- Play: joint.Transform. Edit (no solver): disable the joints (so CFrame writes do not drag the whole rig) and place every limb by FK from its stored rest offset.
 function CA.pose(m, spec)
   local rots = {}
   for k, v in pairs(spec) do rots[J[k] or k] = ANG(v[1] or 0, v[2] or 0, v[3] or 0) end
-  for _, d in ipairs(m:GetDescendants()) do
-    if (d:IsA("AnimationConstraint") or d:IsA("Motor6D")) and rots[d.Name] then d.Transform = rots[d.Name] end
+  if RunSvc:IsRunning() then
+    for _, d in ipairs(m:GetDescendants()) do
+      if (d:IsA("AnimationConstraint") or d:IsA("Motor6D")) and rots[d.Name] then d.Transform = rots[d.Name] end
+    end
+    return
   end
+  local list = {}
+  for _, d in ipairs(m:GetDescendants()) do
+    if d:IsA("AnimationConstraint") and d.Attachment0 and d.Attachment1 then
+      list[#list + 1] = {j = d, p0 = d.Attachment0.Parent, p1 = d.Attachment1.Parent, J0 = d.Attachment0.CFrame}
+    elseif d:IsA("Motor6D") and d.Part0 and d.Part1 then
+      list[#list + 1] = {j = d, p0 = d.Part0, p1 = d.Part1, J0 = d.C0}
+    end
+  end
+  for _, e in ipairs(list) do
+    local rest = e.j:GetAttribute("RestRel")
+    if not rest then rest = e.p0.CFrame:ToObjectSpace(e.p1.CFrame); e.j:SetAttribute("RestRel", rest) end
+    e.rest = rest
+    e.j.Enabled = false
+  end
+  local root = m:FindFirstChild("HumanoidRootPart")
+  local newCF = {[root] = root.CFrame}
+  local order = {}
+  local progress = true
+  while progress do
+    progress = false
+    for _, e in ipairs(list) do
+      if newCF[e.p0] and not newCF[e.p1] then
+        local r = rots[e.j.Name] or CF()
+        newCF[e.p1] = newCF[e.p0] * e.J0 * r * e.J0:Inverse() * e.rest
+        order[#order + 1] = e.p1; progress = true
+      end
+    end
+  end
+  for _, p in ipairs(order) do p.CFrame = newCF[p] end
 end
 CA.POSES = {
   laugh = {neck = {0.35, 0, 0}, waist = {0.18, 0, 0}, rs = {1.4, 0, 0.2}, re = {0.3, 0, 0}, ls = {0.35, 0, -0.5}, le = {1.4, 0, 0}},
