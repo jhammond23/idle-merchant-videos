@@ -298,8 +298,12 @@ ST.S.island = function(A)
   for i, s in ipairs(sp) do
     serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(L.X + s[1], 0, L.Z + s[2]), 180 + rng:NextNumber(-40, 40), s[3], {rider = true, rate = 14, pose = (i % 2 == 0) and "cheer" or "hero"})
   end
-  local cam = CFrame.lookAt(V3(L.X + 12, 10, L.Z + 70), V3(L.X, 24, L.Z + 300))
-  return {light = "ff_dawn", cam = cam, V = 72}
+  for i = 1, 10 do
+    local a = rng:NextNumber(0, math.pi * 2); local rr = rng:NextNumber(40, 170)
+    serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(L.X + cos(a) * rr, 0, L.Z + sin(a) * rr - 40), rng:NextNumber(0, 360), rng:NextNumber(30, 44), {rider = (i % 2 == 0) and true or nil, rate = 10, pose = "cheer"})
+  end
+  local cam = CFrame.lookAt(V3(L.X - 300, 120, L.Z - 230), V3(L.X + 60, 10, L.Z + 190))
+  return {light = "ff_dawn", cam = cam, V = 70}
 end
 
 -- 623 the lagoon: dozens of serpents surface at once, riders standing on their heads
