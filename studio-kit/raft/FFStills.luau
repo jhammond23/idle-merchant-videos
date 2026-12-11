@@ -440,7 +440,7 @@ end
 
 -- 643 armada aerial
 ST.S.aerial = function(A)
-  ST.armada(A, {n = 200, z0 = -1820, z1 = -500, x0 = 63300, x1 = 64700, yaw = 0, riderNear = V3(64100, 0, -1400), riderR = 230, seed = 9})
+  ST.armada(A, {n = 280, z0 = -1820, z1 = -700, x0 = 63300, x1 = 64700, yaw = 0, riderNear = V3(64200, 0, -1250), riderR = 260, seed = 9, h0 = 60, h1 = 120})
   local cam = CFrame.lookAt(V3(64340, 300, -1150), V3(64010, 0, -1820))
   return {light = "ff_clear", cam = cam, V = 66}
 end
