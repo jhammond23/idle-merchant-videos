@@ -56,7 +56,21 @@ L.P = P
 
 -- persistent crowd members too close to a camera path are moved away for that shot only (client-local), and put back at the next init
 _G.FF_HID = _G.FF_HID or {}
-local function restoreHidden() for m, cf in pairs(_G.FF_HID) do if m.Parent then m:PivotTo(cf) end end; _G.FF_HID = {} end
+local function restoreHidden()
+  for m, cf in pairs(_G.FF_HID) do if m.Parent then if m:IsA("BasePart") then m.CFrame = cf; m.Size = m:GetAttribute("OrigSize") or m.Size else m:PivotTo(cf) end end end
+  _G.FF_HID = {}
+end
+-- the pier's west rail ends before the tip (the kick shots need the wing clear)
+local function shortRail()
+  local pier = workspace.FF:FindFirstChild("Pier", true); if not pier then return end
+  for _, r in ipairs(pier:GetChildren()) do
+    if r.Name == "Rail" and r:IsA("BasePart") and r.Position.X < 64000 then
+      _G.FF_HID[r] = r.CFrame; r:SetAttribute("OrigSize", r.Size)
+      local z0 = r.Position.Z - r.Size.Z / 2; local z1 = -1867
+      r.Size = V3(r.Size.X, r.Size.Y, z1 - z0); r.CFrame = CF(r.Position.X, r.Position.Y, (z0 + z1) / 2)
+    end
+  end
+end
 local function hideNear(folderName, pts, r)
   local f = workspace.FF:FindFirstChild(folderName); if not f then return 0 end
   local n = 0
@@ -273,10 +287,10 @@ local function kickLeg(m, lt, tKick, sd, t)
   M.idle(m, t, sd)
   local wind = sm(tKick - 0.45, tKick - 0.12, lt) * (1 - sm(tKick - 0.12, tKick, lt))
   local swing = sm(tKick - 0.12, tKick + 0.05, lt) * (1 - sm(tKick + 0.7, tKick + 1.2, lt))
-  local rh = -0.65 * wind + 1.45 * swing
-  local rk = -1.0 * wind - 0.1 * swing
-  M.over(m, {rh = {rh, 0, 0}, rk = {rk, 0, 0}, lh = {-0.2 * swing, 0, 0}, lk = {-0.25 * swing, 0, 0}, waist = {0.18 * swing, 0, 0},
-    rs = {-0.7 * swing, 0, 0.45}, ls = {0.9 * swing + 0.2, 0, -0.4}, le = {0.6, 0, 0}, neck = {-0.2 * swing, 0, 0}})
+  local kh = -0.65 * wind + 1.45 * swing
+  local kk = -1.0 * wind - 0.1 * swing
+  M.over(m, {lh = {kh, 0, 0}, lk = {kk, 0, 0}, rh = {-0.2 * swing, 0, 0}, rk = {-0.25 * swing, 0, 0}, waist = {0.18 * swing, 0, 0},
+    ls = {-0.7 * swing, 0, -0.45}, rs = {0.9 * swing + 0.2, 0, 0.4}, re = {0.6, 0, 0}, neck = {-0.2 * swing, 0, 0}})
 end
 mk(608, "ff_gold", function(lt, dur, S, t)
   local son, kid = act(S, "CaptainSon"), act(S, "HeroKid")
@@ -285,11 +299,13 @@ mk(608, "ff_gold", function(lt, dur, S, t)
   if kid then M.idle(kid, t, 1.3); M.over(kid, {neck = {0.2, 0.3, 0}, waist = {0.25, 0, 0}, rs = {2.4 + 0.35 * sin(t * 15), 0, 0.5}, re = {0.4, 0, 0}, ls = {2.1 + 0.35 * cos(t * 13), 0, -0.6}, le = {0.5, 0, 0}, rh = {1.5, 0, 0.1}, lh = {1.5, 0, -0.1}, rk = {-2.0, 0, 0}, lk = {-1.6, 0, 0}}) end
   tick(S, S._cr, t)
   local u = sm(-0.4, dur + 0.4, lt)
-  local pos = V3(63999.4, 5.75, -1853.0):Lerp(V3(63999.6, 5.85, -1852.4), u)
-  return look(pos, V3(63991, 8.8, -1872)), 62, 0.002 + 0.012 * math.exp(-((lt - 0.38) / 0.08) ^ 2)
+  local c = mark(S, "cam")
+  local pos = c + V3(0.2 * u, 0.15 * u, 0.5 * u)
+  return look(pos, c + V3(-4.5, 2.6, -19.5)), 64, 0.002 + 0.012 * math.exp(-((lt - 0.38) / 0.08) ^ 2)
 end, {need = {"HeroKid", "CaptainSon", "HeroRaft"}, focus = 9, focusR = 7, far = 0.3,
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._splashed = nil
+    shortRail()
     openingInit(S, {{"laugh", 5}, {"point", 3}, {"idle", 1}}, V3(64000, 5, -1900), 120, -1, "shocked")
     pcall(S.face, act(S, "CaptainSon"), "laugh")
   end})
@@ -526,11 +542,13 @@ mk(632, "ff_gold", function(lt, dur, S, t)
   if kid then M.idle(kid, t, 1.3); M.over(kid, P.hug) end
   tick(S, S._cr, t)
   local u = sm(-0.4, dur + 0.4, lt)
-  local pos = V3(63999.4, 5.75, -1853.0):Lerp(V3(63999.6, 5.85, -1852.4), u)
-  return look(pos, V3(63991, 9.6, -1872)), 62, 0.002 + 0.012 * math.exp(-((lt - tK - 0.02) / 0.08) ^ 2)
+  local c = mark(S, "cam")
+  local pos = c + V3(0.2 * u, 0.15 * u, 0.5 * u)
+  return look(pos, c + V3(-4.5, 3.4, -19.5)), 64, 0.002 + 0.012 * math.exp(-((lt - tK - 0.02) / 0.08) ^ 2)
 end, {need = {"Captain", "LittleKid", "HeroRaft"}, focus = 9.5, focusR = 7, far = 0.3,
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._splashed = nil
+    shortRail()
     S._cr = crowd(S, town(V3(64000, 5, -1900), 120), {{"laugh", 4}, {"point", 2}, {"cheer", 1}}, 47.5, 0.9)
     local l = {act(S, "Captain"), act(S, "LittleKid")}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
     pcall(S.face, act(S, "Captain"), "smug"); pcall(S.face, act(S, "LittleKid"), "shock")
