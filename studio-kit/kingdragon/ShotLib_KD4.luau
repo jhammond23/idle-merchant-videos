@@ -93,9 +93,9 @@ mk(417, LT, function(lt, dur, S)
   local h = X.h
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   if h.ship then h.ship.Model:PivotTo(h.shipBase * CF(0, 0, 70 * (1 - eout(u)))) end
-  local pos = OH + V3(-62, 4.0, -38)
-  local tgt = OH + V3(0, lerp(12, 62, sm(0, 1, u)), 22)
-  return K.cam(pos, tgt), 62, 0.002
+  local pos = OH + V3(-72 + 4 * u, 7.6, -74)
+  local tgt = OH + V3(0, lerp(14, 58, sm(0, 1, u)), -8)
+  return K.cam(pos, tgt), 66, 0.002
 end, {init = hbInit({noEmber = true, noBoat = true, hero = false}), far = 0.05, focus = 80, focusR = 80})
 
 -- ===== 421  It let them drag it out to the ship. (aerial crane down: fifty soldiers haul, the town watches) =====
