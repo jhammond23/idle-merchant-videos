@@ -105,7 +105,7 @@ end
 local function bigNail(m)
   for _, n in ipairs({"Nail", "NailHead"}) do local x = m:FindFirstChild(n); if x then x:Destroy() end end
   local hand = m:FindFirstChild("RightHand")
-  local iron, rust = C(132, 132, 140), C(120, 78, 52)
+  local iron, rust = C(62, 64, 72), C(110, 66, 40)
   local sh = K.part(m, "Nail", V3(0.32, 2.4, 0.32), CF(), iron, M.Metal, Enum.PartType.Cylinder)
   sh.Size = V3(2.4, 0.32, 0.32)
   CA.weld(m, "RightHand", sh, CF(0, -0.45, -0.55) * ANG(rad(70), 0, 0) * ANG(0, 0, rad(90)))
@@ -147,6 +147,7 @@ G.SHOTS[606] = function()
   local dcf = deck.CFrame
   local function cw(u, v) return (dcf * CF(-deck.Size.X / 2 + u, deck.Size.Y / 2, -deck.Size.Z / 2 + v)).Position end
   local oc = cw(ox, oy)
+  oc = V3(2 * deck.Position.X - oc.X, oc.Y, 2 * deck.Position.Z - oc.Z)   -- the deck is turned -90: canvas maps mirrored
   for i = 1, 26 do
     local cp = oc + V3(rng:NextNumber(-1.3, 1.3), 0.05 + rng:NextNumber(0, 0.08), rng:NextNumber(-1.0, 1.0))
     local sh = K.part(stage(), "Shaving", V3(rng:NextNumber(0.2, 0.42), 0.04, 0.11), CF(cp) * ANG(rng:NextNumber(-0.4, 0.4), rng:NextNumber(0, 6), rng:NextNumber(-0.4, 0.4)), C(232, 204, 160), M.Wood)

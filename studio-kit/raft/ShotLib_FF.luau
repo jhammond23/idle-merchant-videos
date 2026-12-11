@@ -243,7 +243,7 @@ mk(606, "ff_gold", function(lt, dur, S, t)
   local D = mark(S, "deckTop")
   local u = sm(-0.4, dur + 0.4, lt)
   local pos = D + V3(-0.4 + 0.3 * u, 8.8 - 0.6 * u, 8.6 - 0.4 * u)
-  return look(pos, D + V3(0.9, 0.4, -0.6), V3(0, 0, -1)), 52, 0.0012
+  return look(pos + V3(-1.0, 0, 0), D + V3(-0.1, 0.4, -0.6), V3(0, 0, -1)), 54, 0.0012
 end, {need = {"CaptainSon", "HeroRaft"}, focus = 12.2, focusR = 5, far = 0.3,
   init = function(S)
     local son = act(S, "CaptainSon"); prep({son}); pcall(S.face, son, "smug")
