@@ -47,17 +47,39 @@ local function sz(m, n) local p = m:FindFirstChild(n); return p and p.Size or V3
 -- ===== poses (Motor6D.Transform) =====
 local J = {neck = "Neck", waist = "Waist", ls = "LeftShoulder", rs = "RightShoulder", le = "LeftElbow", re = "RightElbow", lh = "LeftHip", rh = "RightHip", lk = "LeftKnee", rk = "RightKnee", lw = "LeftWrist", rw = "RightWrist"}
 local RunSvc = game:GetService("RunService")
+-- joints: AnimationConstraint (Attachment0 on the parent part) or Motor6D. In Play we set Transform;
+-- in Edit (no physics) we solve forward kinematics from the root and write part CFrames directly.
+local function joints(m)
+  local list = {}
+  for _, d in ipairs(m:GetDescendants()) do
+    if d:IsA("AnimationConstraint") and d.Attachment0 and d.Attachment1 then
+      list[#list + 1] = {j = d, p0 = d.Attachment0.Parent, p1 = d.Attachment1.Parent, a0 = d.Attachment0, a1 = d.Attachment1}
+    elseif d:IsA("Motor6D") and d.Part0 and d.Part1 then
+      list[#list + 1] = {j = d, p0 = d.Part0, p1 = d.Part1}
+    end
+  end
+  return list
+end
 function CA.pose(m, spec)
-  local edit = not RunSvc:IsRunning()
-  for k, v in pairs(spec) do
-    local j = m:FindFirstChild(J[k] or k, true)
-    if j and j:IsA("Motor6D") then
-      local r = ANG(v[1] or 0, v[2] or 0, v[3] or 0)
-      if edit then
-        local c0 = j:GetAttribute("C0") or j.C0
-        j:SetAttribute("C0", c0)
-        j.C0 = c0 * r
-      else j.Transform = r end
+  local rots = {}
+  for k, v in pairs(spec) do rots[J[k] or k] = ANG(v[1] or 0, v[2] or 0, v[3] or 0) end
+  if RunSvc:IsRunning() then
+    for _, e in ipairs(joints(m)) do local r = rots[e.j.Name]; if r then e.j.Transform = r end end
+    return
+  end
+  local list = joints(m)
+  local root = m:FindFirstChild("HumanoidRootPart")
+  local done = {[root] = true}
+  local progress = true
+  while progress do
+    progress = false
+    for _, e in ipairs(list) do
+      if done[e.p0] and not done[e.p1] then
+        local r = rots[e.j.Name] or CF()
+        if e.a0 then e.p1.CFrame = e.p0.CFrame * e.a0.CFrame * r * e.a1.CFrame:Inverse()
+        else e.p1.CFrame = e.p0.CFrame * e.j.C0 * r * e.j.C1:Inverse() end
+        done[e.p1] = true; progress = true
+      end
     end
   end
 end
