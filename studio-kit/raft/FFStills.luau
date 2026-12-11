@@ -698,7 +698,7 @@ ST.S.kick = function(A)
   local raft = W.raft(A, rc, {name = "HeroRaft", s = 1})
   local kid = CA.heroKid(A, (rc * CF(0, 1.15, 0.6)).Position, (rc * CF(0, 1.15, -10)).Position)
   CA.pose(kid, {neck = {0.5, 0, 0}, waist = {0.15, 0, 0}, rs = {1.3, 0, 0.7}, re = {0.9, 0, 0}, ls = {1.3, 0, -0.7}, le = {0.9, 0, 0}, rh = {1.5, 0, 0.15}, lh = {1.5, 0, -0.15}, rk = {-2.0, 0, 0}, lk = {-2.0, 0, 0}})
-  CA.face(kid, "scared")
+  CA.face(kid, "shock")
   kid:PivotTo(kid:GetPivot() * ANG(-tilt * 0.6, 0, 0) + V3(0, -1.4, 0))
   local spots = {}
   for i = 1, 44 do
