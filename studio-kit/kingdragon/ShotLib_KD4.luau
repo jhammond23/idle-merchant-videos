@@ -44,7 +44,7 @@ local function hbInit(o) return function(S, dur)
     end
   end
   if o.town then
-    for i, n in ipairs(TOWN) do local m = act(S, n); if m then local a = 40 + (i % 3) * 4.5; local b = -44 + i * 7.6; place(m, clampPlat(W(a, b, 6)), W(0, 0, 6)); X.h["town" .. i] = m end end
+    for i, n in ipairs(TOWN) do local m = act(S, n); if m then local a = 40 + (i % 3) * 4.5; local b = ((i % 2 == 0) and 1 or -1) * (20 + (i * 5.3) % 30); place(m, clampPlat(W(a, b, 6)), W(0, 0, 6)); X.h["town" .. i] = m end end
   end
   if o.hero ~= false and X.h.hero then place(X.h.hero, W(26, 0, 6), W(0, 0, 6)) end
   if X.h.cap then place(X.h.cap, W(16, -14, 6), W(0, 0, 6)) end
@@ -210,7 +210,7 @@ mk(429, LT, function(lt, dur, S)
   end)
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local sh = math.exp(-((lt - 0.25) / 0.4) ^ 2)
-  return K.cam(W(44 - 6 * u, 20 + 6 * u, 0.7), W(-2, 0, 48 + 6 * u)), 74, 0.003 + 0.03 * sh
+  return K.cam(W(74 - 8 * u, -6 + 6 * u, 12 + 4 * u), W(0, 3, 46 + 8 * u)), 84, 0.003 + 0.03 * sh
 end, {init = hbInit({soldiers = true, town = true}), far = 0.02, focus = 60, focusR = 200, settle = 1.0})
 
 -- ===== 430  Fifty soldiers flew into the harbor like dropped toys. (high wide: splash fountains; helmets bob, the burnt feather floats by) =====

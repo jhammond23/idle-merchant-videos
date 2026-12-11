@@ -97,13 +97,12 @@ end
 -- front wall of the furnace room (z = -49) with a small doorway; chalk drawings revealed by X.chalk(frac)
 function X.frontWall(withDoor)
   local O = X.O.cut; local C = Color3.fromRGB
-  local stone = C(150, 138, 126)
-  local function w(x, y, z, sx, sy) X.part("FrontWall", V3(sx, sy, 3), CF(O.X + x, y, O.Z + z), stone, Enum.Material.Brick) end
+  local stone = C(176, 172, 168)
+  local function w(x, y, z, sx, sy) X.part("FrontWall", V3(sx, sy, 3), CF(O.X + x, y, O.Z + z), stone, Enum.Material.Slate) end
   if withDoor then
-    w(-33, 18, -49.5, 60, 37); w(40, 18, -49.5, 44, 37)
-    w(7, 28, -49.5, 8, 18)
-    X.h.door = X.part("Door", V3(7.2, 10, 0.5), CF(O.X + 3, 5, O.Z - 49.5), C(255, 236, 190), Enum.Material.Neon)
-  else w(0, 18, -49.5, 130, 37) end
+    w(-31.5, 18.5, -49.5, 61, 37); w(34.5, 18.5, -49.5, 55, 37); w(3, 24.5, -49.5, 8, 25)
+    X.part("DoorGlow", V3(8, 12, 0.3), CF(O.X + 3, 6, O.Z - 52.2), C(255, 244, 214), Enum.Material.Neon)
+  else w(0, 18.5, -49.5, 130, 37) end
   X.h.chalk = {}
   local function line(a, b) local d = b - a; local p = X.part("Chalk", V3(0.35, 0.35, d.Magnitude), CFrame.lookAt((a + b) / 2, b), C(255, 255, 250), Enum.Material.Neon); p.Transparency = 1; X.h.chalk[#X.h.chalk + 1] = p end
   local z = O.Z - 47.9

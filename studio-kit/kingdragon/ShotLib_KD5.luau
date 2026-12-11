@@ -93,7 +93,7 @@ mk(419, "kd_basement", function(lt, dur, S)
   local p = top and top.Position or (OC + V3(-2, 12, -42))
   local u = clamp((lt - 2.0) / 1.9, 0, 1)
   return K.cam(p + V3(3.4 - 0.8 * u, 0.5, -7), p + V3(0, -0.5, 0)), 28, 0.002 + 0.015 * math.exp(-((lt - 2.3) / 0.15) ^ 2)
-end, {init = function(S) X.clear(); X.cutaway(); X.frontWall(true) end, far = 0.15, focus = 10, focusR = 8})
+end, {init = function(S) X.clear(); X.cutaway() end, far = 0.15, focus = 10, focusR = 8})
 
 -- ===== 420  But it didn't fight. (ropes and hooks fly over the dragon; its eyes stay on the kid) =====
 mk(420, "kd_basement", function(lt, dur, S)

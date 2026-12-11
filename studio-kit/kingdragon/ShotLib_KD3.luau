@@ -27,7 +27,7 @@ end end
 -- ===== 401  FRAME 0: castle cutaway, crane down from the towers into the glow =====
 mk(401, "kd_day", function(lt, dur, S)
   local E, C = X.h.ember, X.h.castle
-  if E then E:seek(0.65 + math.max(lt, 0) * 0.5) end
+  if E then E:seek(1.1 + math.max(lt, 0) * 0.4) end
   if C then C:seek(1.35 + math.max(lt, 0)) end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local pos = R(-6 + 6 * u, lerp(86, 44, u), -215 + 12 * u)
@@ -41,8 +41,8 @@ mk(402, LT, function(lt, dur, S)
   X.cues(E, {}, lt, 0.65 + math.max(lt, 0) * 0.5); X.h.castle:seek(1.35 + math.max(lt, 0))
   if h then M.walk(h, lt, 0.2, dur - 0.1, V3(O.X - 30, 0, O.Z - 44), V3(O.X + 3, 0, O.Z - 44), {y = hy(h)}); K.face(h, "deadpan") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(R(-12 + 5 * u, 2.4, -60 + 7 * u), R(8, 9 - 2 * u, -36), nil, nil, nil), 50 - 4 * u, 0.002
-end, {init = cutInit({wall = true, door = true}), far = 0.2, focus = 40, focusR = 40})
+  return K.cam(R(-22 + 6 * u, 2.8, -18 - 2 * u), R(3, 5.5, -48)), 52 - 6 * u, 0.002
+end, {init = cutInit({wall = true, door = true}), far = 0.2, focus = 30, focusR = 40})
 
 -- ===== 403  That somebody was me. (kid, deadpan, bucket; the eye opens behind him and fills the frame) =====
 mk(403, LT, function(lt, dur, S)
@@ -54,7 +54,7 @@ mk(403, LT, function(lt, dur, S)
   local pos = R(lerp(4.4, 6.5, a), lerp(4.6, 7.5, a), lerp(-53, -46, a))
   local tgt = R(lerp(3.6, 11, a), lerp(4.8, 8.6, a), lerp(-44, -31, a))
   return K.cam(pos, tgt), lerp(34, 30, a), 0.002
-end, {init = cutInit({wall = true, door = true}), far = 0.5, focus = 9, focusR = 3})
+end, {init = cutInit(), far = 0.5, focus = 9, focusR = 3})
 
 -- ===== 405  a bucket of fish and a dragon that sneezes fire (low angle up at the nostrils, snap zoom) =====
 mk(405, LT, function(lt, dur, S)
@@ -64,7 +64,7 @@ mk(405, LT, function(lt, dur, S)
   local z = sm(1.95, 2.2, lt)
   local pos = R(4, 0.8, -60 + 8 * sm(0, 3.4, lt))
   return K.cam(pos, R(6.5, 5.2, -38.3)), lerp(58, 26, z), 0.002 + 0.01 * math.exp(-((lt - 2.2) / 0.1) ^ 2)
-end, {init = cutInit({wall = true}), far = 0.2, focus = 16, focusR = 14})
+end, {init = cutInit(), far = 0.2, focus = 16, focusR = 14})
 
 -- ===== 406  first night: sniffed, sneezed, eyebrows gone (symmetrical, deadpan) =====
 mk(406, LT, function(lt, dur, S)
@@ -78,7 +78,7 @@ mk(406, LT, function(lt, dur, S)
   X.h.fb.CFrame = CF(pos + V3(0, 0, 3)); X.h.fb.Transparency = 1 - clamp(fl * 1.2, 0, 1) * 0.92
   if lt >= 2.15 and not X.h.sooted then X.h.sooted = true; soot(h, true); X.puff(KID + V3(0, 5.5, -1), Color3.fromRGB(60, 56, 54), 26, 2.2, 1.6) end
   return K.cam(pos, R(3.4, 5.4, -44)), 40, 0.002 + 0.03 * math.exp(-((lt - 1.95) / 0.3) ^ 2)
-end, {init = cutInit({wall = true}), far = 0.2, focus = 10, focusR = 12})
+end, {init = cutInit(), far = 0.2, focus = 10, focusR = 12})
 
 -- ===== 407  They grew back. I came back anyway. (sooty blink, then a wide through the doorway: mitts and a pot) =====
 mk(407, LT, function(lt, dur, S)
@@ -99,7 +99,7 @@ mk(407, LT, function(lt, dur, S)
   if not second then return K.cam(R(3.4, 5.4, -54), R(3.4, 5.4, -44)), 40, 0.002 end
   local u = (lt - 1.0) / (dur - 0.6)
   return K.cam(R(-2, 4.5, -48 + 3 * u), R(6, 8, -30)), 56, 0.002
-end, {init = cutInit({wall = true, door = true}), far = 0.2, focus = 10, focusR = 14})
+end, {init = cutInit(), far = 0.2, focus = 10, focusR = 14})
 
 -- ===== 408  three years of pictures (over the dragon's shoulder; the wall fills with chalk) =====
 mk(408, LT, function(lt, dur, S)
@@ -122,7 +122,7 @@ mk(410, LT, function(lt, dur, S)
   X.h.castle:seek(1.35 + math.max(lt, 0))
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   return K.cam(R(9 - 0.6 * u, 9.2, -36 + 1.2 * u), R(13, 9.1 + 0.6 * u, -30)), 20 - 3 * u, 0.0015
-end, {init = cutInit({wall = true}), far = 0.1, focus = 7, focusR = 2.5})
+end, {init = cutInit(), far = 0.1, focus = 7, focusR = 2.5})
 
 -- ===== 411  In three years, it never said a single word. (wide two-shot from the floor; the kid chats, the dragon blinks) =====
 mk(411, LT, function(lt, dur, S)
@@ -135,7 +135,7 @@ mk(411, LT, function(lt, dur, S)
   end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   return K.cam(R(-4 + 3 * u, 2.4, -76 + 4 * u), R(4, 11, -36)), 58, 0.002
-end, {init = cutInit({wall = true}), far = 0.1, focus = 40, focusR = 40})
+end, {init = cutInit(), far = 0.1, focus = 40, focusR = 40})
 
 -- ===== 413  Every year, the dragon let him. (dozens of chains, calm, chin down next to the kid; top-down crane up) =====
 mk(413, LT, function(lt, dur, S)
