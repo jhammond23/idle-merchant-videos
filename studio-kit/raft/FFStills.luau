@@ -243,6 +243,30 @@ ST.S.eye = function(A)
   return {light = "ff_under", over = {water = {C(30, 80, 140), 0.92, 0.1, 0.05, 4}, bloom = 0.35, bthr = 1.4, ex = 1.1}, cam = cam, V = 80}
 end
 
+-- neon disc eye (reads through water from above)
+function ST.eyeNeon(A, pos, d, look, open)
+  local f = Instance.new("Model"); f.Name = "GiantEyeN"; f.Parent = A
+  local cf = CFrame.lookAt(pos, look)
+  local function disc(n, dd, z, col, mat, tr)
+    local x = K.part(f, n, V3(0.4, dd, dd), cf * CF(0, 0, -z) * ANG(0, rad(90), 0), col, mat, Enum.PartType.Cylinder)
+    x.CastShadow = false; if tr then x.Transparency = tr end; return x
+  end
+  disc("Glow", d * 1.35, 0, C(255, 140, 30), M.Neon, 0.6)
+  disc("Rim", d * 1.06, 0.2, C(150, 66, 8), M.Neon)
+  disc("Iris", d, 0.4, C(255, 170, 30), M.Neon)
+  disc("IrisMid", d * 0.68, 0.6, C(255, 214, 90), M.Neon)
+  disc("IrisCore", d * 0.34, 0.8, C(255, 246, 200), M.Neon)
+  for k = 0, 17 do
+    local a = rad(k * 20)
+    local s = K.part(f, "Fleck", V3(d * 0.025, d * 0.3, 0.3), cf * CF(math.cos(a) * d * 0.33, math.sin(a) * d * 0.33, -0.9) * ANG(0, 0, a + rad(90)), (k % 2 == 0) and C(255, 240, 190) or C(190, 100, 20), M.Neon); s.CastShadow = false
+  end
+  local pu = K.part(f, "Pupil", V3(d * 0.13, d * 0.74 * (open or 0.85), 0.5), cf * CF(0, 0, -1.1), C(4, 4, 8), M.SmoothPlastic); pu.CastShadow = false
+  local pc = K.part(f, "PupilEndA", V3(0.5, d * 0.13, d * 0.13), cf * CF(0, d * 0.37 * (open or 0.85), -1.1) * ANG(0, rad(90), 0), C(4, 4, 8), M.SmoothPlastic, Enum.PartType.Cylinder)
+  local pd = K.part(f, "PupilEndB", V3(0.5, d * 0.13, d * 0.13), cf * CF(0, -d * 0.37 * (open or 0.85), -1.1) * ANG(0, rad(90), 0), C(4, 4, 8), M.SmoothPlastic, Enum.PartType.Cylinder)
+  local g1 = K.part(f, "Glint", V3(d * 0.08, d * 0.08, d * 0.08), cf * CF(d * 0.15, d * 0.18, -1.3), C(255, 255, 255), M.Neon, Enum.PartType.Ball); g1.CastShadow = false
+  return f
+end
+
 -- 617 (Gate 1 "eye under the raft"): above the glassy night water, the raft sits over a giant glowing eye
 ST.S.eyetop = function(A)
   local P = O.night
@@ -250,9 +274,9 @@ ST.S.eyetop = function(A)
   CA.pose(kid, CA.POSES.sitlook); CA.heroFace(kid, "shocked")
   local m = SP.place(A, "hero", V3(P.X + 20, -60, P.Z + 60), 200, 300, {sink = 0.5})
   for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.TextureID = ""; d.Color = C(12, 20, 40) end end
-  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -16 - (cf.Position.Y + sz.Y / 2), 0))
-  ST.freckles(A, m, 160, 1.8)
-  ST.eye(A, V3(P.X + 1, -9, P.Z + 2), 30, V3(P.X + 1, 100, P.Z + 2), 0.85)
+  local cf, sz = m:GetBoundingBox(); m:PivotTo(m:GetPivot() + V3(0, -14 - (cf.Position.Y + sz.Y / 2), 0))
+  ST.freckles(A, m, 200, 1.8)
+  ST.eyeNeon(A, V3(P.X + 1, -7, P.Z + 2), 30, V3(P.X + 1, 100, P.Z - 30), 0.85)
   local lk = K.part(A, "KidUnderLight", V3(1, 1, 1), CF(P.X, -1, P.Z), C(255, 255, 255), M.SmoothPlastic); lk.Transparency = 1
   local sl = Instance.new("SpotLight"); sl.Face = Enum.NormalId.Top; sl.Color = C(255, 190, 80); sl.Brightness = 5; sl.Range = 14; sl.Angle = 80; sl.Parent = lk
   local cam = CFrame.lookAt(V3(P.X + 16, 30, P.Z - 30), V3(P.X + 1, -4, P.Z + 3))
