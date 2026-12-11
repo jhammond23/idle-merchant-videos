@@ -389,7 +389,7 @@ function G.far()
   for i = 0, 8 do ball(m, "Mountain", V3(900 - i * 90, 90, 700 - i * 70), at(0, -40 + i * 62, 0), rock[i % 3 + 1], M.Slate) end
   ball(m, "Summit", V3(300, 60, 240), at(0, 480, 0), C(150, 134, 124), M.Slate)
   -- castle: keep, towers, curtain wall
-  local wall, roof = C(196, 188, 178), C(120, 70, 90)
+  local wall, roof = C(236, 214, 182), C(150, 64, 56)
   local y0 = 505
   part(m, "Keep", V3(60, 100, 50), at(0, y0 + 50, 0), wall, M.Limestone); part(m, "KeepRoof", V3(70, 28, 60), at(0, y0 + 114, 0), roof, M.Slate)
   for _, t in ipairs({{-70, -20}, {70, -20}, {-52, 30}, {52, 30}, {0, 55}}) do
@@ -397,9 +397,11 @@ function G.far()
     part(m, "TowerRoof", V3(30, 34, 30), at(t[1], y0 + 96, t[2]), roof, M.Slate, Enum.PartType.Ball)
   end
   part(m, "WallA", V3(140, 34, 6), at(0, y0 + 17, 55), wall, M.Limestone); part(m, "WallB", V3(6, 34, 100), at(-62, y0 + 17, 8), wall, M.Limestone); part(m, "WallC", V3(6, 34, 100), at(62, y0 + 17, 8), wall, M.Limestone)
+  for wi = 0, 17 do local wx = -24 + (wi % 6) * 9.6; local wy = y0 + 22 + math.floor(wi / 6) * 26; part(m, "KeepWindow", V3(4, 9, 1), at(wx, wy, -25.5), C(255, 190, 80), M.Neon) end
+  for _, tw in ipairs({{-70, -20}, {70, -20}, {-52, 30}, {52, 30}, {0, 55}}) do for wy = 20, 70, 25 do part(m, "TowerWindow", V3(3.5, 8, 3.5), at(tw[1], y0 + wy, tw[2] - 13.5), C(255, 190, 80), M.Neon) end end
   -- the faint orange glow in the ground under the castle
-  local gl = ball(m, "GroundGlow", V3(220, 30, 180), at(0, 470, 0), C(255, 120, 40), M.Neon); gl.Transparency = 0.5
-  light(gl, C(255, 130, 50), 6, 120)
+  local gl = ball(m, "GroundGlow", V3(220, 30, 180), at(0, 470, 0), C(255, 120, 40), M.Neon); gl.Transparency = 0.3
+  light(gl, C(255, 150, 70), 8, 140)
   emitter(gl, "Embers", {rate = 12, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 150, 60), s0 = 3, s1 = 0.5, a0 = 0, l0 = 4, l1 = 6, v0 = 8, v1 = 16, spread = 30, le = 1, li = 0})
   -- a river of faint orange cracks down the mountain
   for i = 1, 14 do part(m, "Crack", V3(2, 1, 40 + i * 4), at(math.sin(i) * 80, 440 - i * 24, 120 + i * 40) * ANG(0, rad(i * 21), 0), C(255, 120, 40), M.Neon).Transparency = 0.45 end
