@@ -137,7 +137,7 @@ function W.raft(par, cf, o)
   m.PrimaryPart = deck
   if o.carve ~= false then
     local cv = o.carve or {}
-    local g, t = K.label(deck, Enum.NormalId.Top, cv.text or "FISH\nFOOD", {font = cv.font or Enum.Font.PermanentMarker, col = cv.col or C(34, 18, 8), ppu = 60, li = 1, stroke = C(20, 10, 4), strokeT = 0.55})
+    local g, t = K.label(deck, Enum.NormalId.Top, cv.text or "FISH\nFOOD", {font = cv.font or Enum.Font.PermanentMarker, col = cv.col or C(34, 18, 8), ppu = 26, li = 1, stroke = C(20, 10, 4), strokeT = 0.55})
     t.Rotation = cv.rot or 0
     t.TextTransparency = cv.tt or 0
     t.LineHeight = 0.86
