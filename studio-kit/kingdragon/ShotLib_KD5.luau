@@ -223,10 +223,10 @@ mk(441, "kd_cloudsky", function(lt, dur, S)
   local mp = E.RiderMount.WorldCFrame
   if hero then hero:PivotTo(CF(mp.Position + V3(0, 0.5, 0)) * mp.Rotation); M.idle(hero, lt); K.face(hero, "shock"); K.over(hero, {lh = {1.3, 0, 0}, rh = {1.3, 0, 0}, lk = {-1.2, 0, 0}, rk = {-1.2, 0, 0}}) end
   local u = clamp(t / (dur + 1.0), 0, 1)
-  K.atm(0.09, 0.7, 1, Color3.fromRGB(255, 205, 165), Color3.fromRGB(255, 160, 90))
+  K.atm(0.2, 1.8, 1, Color3.fromRGB(255, 205, 165), Color3.fromRGB(255, 160, 90))
   if lt > dur - 0.1 then S.flashLevel = -1 else S.flashLevel = nil end
   local cp = mp.Position + V3(lerp(-2, 0, u), lerp(32, 29, u), lerp(24, 19, u))
-  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-28, -34, u), 0)), lerp(56, 46, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
+  return K.cam(cp, castle + V3(lerp(0, 2, u), lerp(-28, -34, u), 0)), lerp(48, 38, u), 0.002 + 0.02 * math.exp(-((lt - 3.0) / 0.4) ^ 2)
 end, {init = function(S)
   X.clear(); X.cloudSea(P.far, 470, 220, true)
   local E = X.reg(X.Ember.new(X.folder(), CF(P.far + V3(-150, 600, 430)))); X.h.E = E
