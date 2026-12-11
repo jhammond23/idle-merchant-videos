@@ -401,33 +401,41 @@ ST.S.erupt = function(A)
 end
 
 -- 641 the whole sea stood up: wide from the dock past the hero
+-- a rising wall of sea: stepped water blocks (a slope), foam and spray on every lip
+function ST.seaWall(A, x0, x1, z, steps)
+  local tops = {}
+  for i, s in ipairs(steps) do
+    local zz = z + (i - 1) * s[2]
+    waterBlock(CF((x0 + x1) / 2, s[1] / 2, zz), V3(x1 - x0, s[1], s[2] + 2))
+    for x = x0 + 80, x1 - 80, 150 do SP.splash(A, V3(x, s[1], zz - s[2] / 2), 55 + i * 10, {rate = 22, foamT = 1, innerT = 1}) end
+    tops[i] = {s[1], zz}
+  end
+  return tops
+end
 ST.S.seaup = function(A)
   local tip = O.pierEnd
-  local WZ = tip.Z + 430
-  local WH = 170
-  -- the wall of water across the whole horizon
-  waterBlock(CF(64000, WH / 2, WZ + 60), V3(4000, WH, 120))
-  for x = 62100, 65900, 160 do SP.splash(A, V3(x, WH, WZ), 60, {rate = 30, foamT = 1, innerT = 1}) end
+  local WZ = tip.Z + 400
+  local tops = ST.seaWall(A, 61800, 66200, WZ, {{70, 70}, {150, 70}, {230, 70}, {300, 90}})
   local rng = Random.new(21)
-  for i = 1, 70 do
-    local x = 64000 + rng:NextNumber(-900, 900)
-    serp(A, SP.ARMY[rng:NextInteger(1, #SP.ARMY)], V3(x, WH, WZ + rng:NextNumber(-10, 90)), rng:NextNumber(-40, 40), rng:NextNumber(90, 170), {splash = false, sink = 0.15})
+  for i = 1, 110 do
+    local k = rng:NextInteger(1, #tops)
+    local y, zz = tops[k][1], tops[k][2]
+    local x = 64000 + rng:NextNumber(-1000, 1000)
+    serp(A, SP.ARMY[rng:NextInteger(1, #SP.ARMY)], V3(x, y, zz + rng:NextNumber(-20, 20)), rng:NextNumber(-40, 40), rng:NextNumber(90, 190) * (0.7 + k * 0.12), {splash = (i % 3 == 0), rate = 20, sink = 0.15})
     if i % 10 == 0 then task.wait() end
   end
-  for i = 1, 26 do
-    local x = 64000 + rng:NextNumber(-600, 600)
-    serp(A, SP.ARMY[rng:NextInteger(1, #SP.ARMY)], V3(x, 0, WZ - rng:NextNumber(20, 120)), rng:NextNumber(-40, 40), rng:NextNumber(80, 130), {rate = 30, sink = 0.15})
+  for i = 1, 18 do
+    local x = 64000 + rng:NextNumber(-500, 500)
+    serp(A, SP.ARMY[rng:NextInteger(1, #SP.ARMY)], V3(x, 0, WZ - rng:NextNumber(40, 140)), rng:NextNumber(-40, 40), rng:NextNumber(70, 110), {rate = 30, sink = 0.15})
   end
-  -- the hero in front of it, facing the town
   local H = V3(64020, 0, tip.Z + 150)
   local m, hero, top = serp(A, "hero", H, -8, 110, {rider = "hero", pose = "arms", face = V3(64000, 60, tip.Z - 200), sink = 0.05, rate = 40})
   CA.heroFace(hero, "determined")
-  -- the gasping crowd on the pier in the foreground
   local spots = {}
   for i = 1, 10 do spots[#spots + 1] = {V3(64000 + ((i % 2 == 0) and -4.5 or 4.5), 5, tip.Z - 20 + i * 1.6), V3(64020, 80, tip.Z + 300)} end
   CA.crowd(A, spots, {poses = {"gasp", "point"}, face = "shock", seed = 7})
-  local cam = CFrame.lookAt(V3(64000, 24, tip.Z - 62), V3(64012, 96, WZ))
-  return {light = "ff_clear", cam = cam, V = 76}
+  local cam = CFrame.lookAt(V3(64000, 24, tip.Z - 62), V3(64012, 128, WZ))
+  return {light = "ff_clear", cam = cam, V = 78}
 end
 
 -- 643 armada aerial
