@@ -614,7 +614,7 @@ ST.S.nighttop2 = function(A)
   local tgEnd = (pts[#pts] - pts[#pts - 3]).Unit
   local hc = pts[#pts] + tgEnd * 16
   local ctrl = {}
-  for k = 1, #pts, 7 do ctrl[#ctrl + 1] = {pts[k], rs[k] * 2} end
+  for k = 1, #pts, 2 do ctrl[#ctrl + 1] = {pts[k], rs[k] * 2} end
   if (ctrl[#ctrl][1] - pts[#pts]).Magnitude > 1 then ctrl[#ctrl + 1] = {pts[#pts], rs[#rs] * 2} end
   ctrl[#ctrl + 1] = {pts[#pts] + tgEnd * 14, 50}
   ctrl[#ctrl + 1] = {pts[#pts] + tgEnd * 40, 12}
@@ -623,18 +623,19 @@ ST.S.nighttop2 = function(A)
     local a = ctrl[math.max(1, c - 1)][1]; local b = ctrl[math.min(#ctrl, c + 1)][1]
     local t = (b - a).Unit
     local at = Instance.new("Attachment"); at.Parent = hold
-    at.WorldCFrame = CFrame.fromMatrix(ctrl[c][1] + V3(0, 0.3, 0), t, Vector3.yAxis)
+    at.WorldCFrame = CFrame.fromMatrix(ctrl[c][1] + V3(0, 0.12, 0), t, Vector3.yAxis)
     att[c] = at
   end
-  local layers = {{"ShadowHalo", function(w) return w + 18 end, C(40, 170, 180), 0.8, 1, 1}, {"ShadowMid", function(w) return w end, C(3, 10, 22), 0.3, 0, 2}, {"ShadowCore", function(w) return w * 0.55 end, C(0, 2, 6), 0.15, 0, 3}}
+  local layers = {{"ShadowHalo2", function(w) return w + 26 end, C(40, 160, 175), 0.9, 1, 0}, {"ShadowHalo", function(w) return w + 12 end, C(50, 180, 190), 0.84, 1, 0.02},
+    {"ShadowMid", function(w) return w end, C(4, 14, 30), 0.45, 0, 0.04}, {"ShadowCore", function(w) return w * 0.6 end, C(1, 5, 14), 0.4, 0, 0.06}}
   for _, L in ipairs(layers) do
     for c = 1, #ctrl - 1 do
       local bm = Instance.new("Beam"); bm.Name = L[1]
       bm.Attachment0 = att[c]; bm.Attachment1 = att[c + 1]
       local d = (ctrl[c + 1][1] - ctrl[c][1]).Magnitude
-      bm.CurveSize0 = d / 3; bm.CurveSize1 = d / 3
+      bm.CurveSize0 = 0; bm.CurveSize1 = 0
       bm.Width0 = L[2](ctrl[c][2]); bm.Width1 = L[2](ctrl[c + 1][2])
-      bm.FaceCamera = true; bm.Segments = 24
+      bm.FaceCamera = true; bm.Segments = 1
       bm.Color = ColorSequence.new(L[3]); bm.Transparency = NumberSequence.new(L[4])
       bm.LightEmission = L[5]; bm.LightInfluence = 0; bm.ZOffset = L[6]
       bm.Parent = hold
