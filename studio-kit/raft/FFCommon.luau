@@ -85,7 +85,7 @@ end
 
 -- ===== lighting presets (full set; applied directly so they work in Edit and Play) =====
 K.PRE = {
-  ff_gold = {clock = 16.4, br = 3.3, ex = 0.12, amb = C(150, 128, 108), out = C(190, 160, 135), atmD = 0.14, atmC = C(255, 214, 168), atmDecay = C(235, 160, 105), haze = 0.55, glare = 0.35, off = 0.02,
+  ff_gold = {clock = 16.8, br = 3.3, ex = 0.12, amb = C(150, 128, 108), out = C(190, 160, 135), atmD = 0.14, atmC = C(255, 214, 168), atmDecay = C(235, 160, 105), haze = 0.55, glare = 0.35, off = 0.02,
     tint = C(255, 240, 222), sat = 0.34, con = 0.14, bloom = 0.45, bthr = 1.2, rays = 0.06, cloud = {0.5, 0.62, C(255, 226, 200)}, stars = 0,
     water = {C(36, 118, 128), 0.45, 0.35, 0.14, 9}, lat = 28},
   ff_f0 = {clock = 15.2, br = 3.6, ex = 0.35, amb = C(160, 150, 145), out = C(200, 190, 180), atmD = 0.12, atmC = C(220, 232, 250), atmDecay = C(170, 200, 240), haze = 0.45, glare = 0.25, off = 0.02,
@@ -129,7 +129,7 @@ function K.light(name, over)
   cl.Cover = p.cloud[1]; cl.Density = p.cloud[2]; cl.Color = p.cloud[3]; cl.Enabled = true
   local T = workspace.Terrain; local w = p.water
   T.WaterColor = w[1]; T.WaterTransparency = w[2]; T.WaterReflectance = w[3]; T.WaterWaveSize = w[4]; T.WaterWaveSpeed = w[5]
-  local dof = L:FindFirstChildOfClass("DepthOfFieldEffect"); if dof then dof.Enabled = p.dof ~= false; dof.FarIntensity = p.far or 0.12; dof.NearIntensity = 0; dof.FocusDistance = p.focus or 60; dof.InFocusRadius = p.focusR or 80 end
+  local dof = L:FindFirstChildOfClass("DepthOfFieldEffect"); if dof then dof.Enabled = p.dof ~= false; dof.FarIntensity = p.far or 0.12; dof.NearIntensity = p.near or 0; dof.FocusDistance = p.focus or 60; dof.InFocusRadius = p.focusR or 80 end
 end
 -- ShotCore compatibility (Gate 2): register names so S.light(name) does not fail; the shot libs call K.light every frame.
 function K.regLights(S)

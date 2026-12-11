@@ -392,8 +392,21 @@ function W.palace(H)
   for x = -54, 54, 6 do st("Merlon", V3(3.4, 4, 3.4), CF(base + V3(x, 60, 0))) end
   local by = 30
   st("BalconyFloor", V3(34, 2, 12), CF(base + V3(10, by - 1, 6)))
-  for x = -6, 26, 2.2 do cyl(P, "Baluster", base + V3(x, by, 11.4), base + V3(x, by + 2.5, 11.4), 0.4, C(236, 226, 206), M.Marble) end
-  st("Rail", V3(34, 0.8, 1.4), CF(base + V3(10, by + 2.8, 11.4)))
+  local marble = C(238, 230, 214)
+  for x = -6, 26, 2.0 do
+    local b0 = base + V3(x, by, 11.4)
+    part(P, "BalBase", V3(1.2, 0.35, 1.2), CF(b0 + V3(0, 0.18, 0)), marble, M.Marble)
+    part(P, "BalFoot", V3(0.5, 0.8, 0.8), CF(b0 + V3(0, 0.6, 0)) * ANG(0, 0, rad(90)), marble, M.Marble, CYLT)
+    ball(P, "BalBelly", 1.05, b0 + V3(0, 1.25, 0), marble, M.Marble)
+    part(P, "BalNeck", V3(0.9, 0.42, 0.42), CF(b0 + V3(0, 2.0, 0)) * ANG(0, 0, rad(90)), marble, M.Marble, CYLT)
+    ball(P, "BalRing", 0.62, b0 + V3(0, 2.4, 0), marble, M.Marble)
+    part(P, "BalCap", V3(1.0, 0.3, 1.0), CF(b0 + V3(0, 2.72, 0)), marble, M.Marble)
+  end
+  st("Rail", V3(34.6, 0.9, 1.6), CF(base + V3(10, by + 3.3, 11.4)))
+  part(P, "RailMould", V3(35, 0.3, 1.9), CF(base + V3(10, by + 2.85, 11.4)), marble, M.Marble)
+  for _, x in ipairs({-7.2, 27.2, 10}) do st("Newel", V3(1.8, 4.2, 1.8), CF(base + V3(x, by + 2.1, 11.4))); ball(P, "NewelBall", 1.4, base + V3(x, by + 4.9, 11.4), C(236, 196, 90), M.Metal) end
+  st("BalconyCorbel", V3(34, 2.4, 3), CF(base + V3(10, by - 2.6, 10.6)))
+  for x = -4, 24, 4 do wedge(P, "Corbel", V3(1.4, 3, 3), CF(base + V3(x, by - 4.6, 10.2)) * ANG(0, 0, 0), stone, M.Slate) end
   for _, x in ipairs({0, 20}) do
     part(P, "BalconyBanner", V3(7, 13, 0.3), CF(base + V3(x, by + 8, 0.5)), C(176, 26, 40), M.Fabric)
     part(P, "BalconyBannerTrim", V3(7.4, 0.8, 0.4), CF(base + V3(x, by + 14.4, 0.6)), C(236, 190, 70), M.Fabric)

@@ -129,6 +129,22 @@ function CA.heroFace(m, name)
   pcall(HF.set, m, name)
 end
 
+-- anchor every part (posed Edit-mode actors survive a Play session that way)
+function CA.freeze(m) for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") then d.Anchored = true end end end
+-- pale (the captain "went white")
+function CA.pale(m, x)
+  for _, d in ipairs(m:GetDescendants()) do
+    if d:IsA("BasePart") and (d.Name == "Head" or d.Name:find("Hand") or d.Name:find("Arm") and not d:GetAttribute("Costume")) then
+      local c = d.Color; if c.R > c.B * 1.1 then d.Color = c:Lerp(Color3.fromRGB(236, 232, 226), x or 0.45) end
+    end
+  end
+end
+CA.POSES.kickhard = {waist = {-0.15, 0, 0}, rh = {1.45, 0, 0}, rk = {-0.1, 0, 0}, lh = {-0.35, 0, 0}, lk = {-0.2, 0, 0}, rs = {-0.6, 0, 0.4}, ls = {0.9, 0, -0.4}, le = {0.6, 0, 0}, neck = {-0.15, 0, 0}}
+CA.POSES.carve2 = {neck = {-0.5, 0, 0}, waist = {-0.55, 0, 0}, rh = {1.25, 0, 0.12}, lh = {1.25, 0, -0.12}, rk = {-2.0, 0, 0}, lk = {-2.0, 0, 0}, rs = {0.9, 0, 0.15}, re = {0.9, 0, 0}, ls = {0.7, 0, -0.3}, le = {1.2, 0, 0}}
+CA.POSES.pointup = {neck = {0.25, 0, 0}, waist = {0.12, 0, 0}, rs = {2.5, 0, 0.1}, re = {0.1, 0, 0}, ls = {0.5, 0, -0.5}, le = {1.4, 0, 0}, lh = {0.25, 0, 0}, rh = {-0.15, 0, 0}}
+CA.POSES.tumble = {neck = {0.4, 0, 0}, waist = {0.3, 0, 0.3}, rs = {2.6, 0, 0.6}, ls = {2.2, 0, -0.9}, re = {0.5, 0, 0}, le = {0.4, 0, 0}, rh = {0.9, 0, 0.4}, lh = {-0.4, 0, -0.5}, rk = {-1.2, 0, 0}, lk = {-0.3, 0, 0}}
+CA.POSES.calm = {neck = {0.02, 0.12, 0}, rs = {0.1, 0, 0.12}, ls = {0.1, 0, -0.12}}
+
 -- ===== costumes =====
 local PATCH = {C(150, 70, 60), C(90, 120, 150), C(170, 140, 90), C(110, 130, 80), C(200, 180, 140)}
 function CA.patches(m, seed)

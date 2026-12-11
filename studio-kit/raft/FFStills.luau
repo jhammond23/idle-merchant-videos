@@ -3,9 +3,11 @@
 local RS = game:GetService("ReplicatedStorage")
 local K = require(RS:WaitForChild("FFCommon"):Clone())
 local W = require(RS:WaitForChild("FFWorld"):Clone())
-local SP = require(RS:WaitForChild("FFSerpent"):Clone())
+local SP = require(RS:WaitForChild("FFSerpent"):Clone())   -- splash/waterfall helpers (the old mesh placement is retired)
+local SV = RS:FindFirstChild("Serpents") and require(RS.Serpents:Clone()) or require(RS:WaitForChild("FFSerpentsStub"):Clone())
 local CA = require(RS:WaitForChild("FFCast"):Clone())
 local ST = {S = {}}
+ST.SV = SV
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
 local C = Color3.fromRGB
 local rad, cos, sin = math.rad, math.cos, math.sin
@@ -34,23 +36,29 @@ end
 
 -- serpent with an optional rider standing on its head top
 local RIDERS = {"TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Prince", "Princess", "Brick", "Bard", "Herald", "Bandit", "Merchant", "Farmer"}
-local function serp(A, kind, pos, yaw, h, o)
+-- serp(A, variant, waterPoint, yaw, scale, o): builds through the Serpents API (Astra's module or the stub), poses, places, splashes, adds a rider on RiderSpot
+-- o = {rise, arc, twist, headPitch, headYaw, jaw, swim, rider = true|"hero"|"kid"|castName, pose, face, splash (strength or false), paint}
+local function serp(A, kind, pos, yaw, s, o)
   o = o or {}
-  local m = SP.place(A, kind, pos, yaw, h, {sink = o.sink or 0.3})
-  if o.splash ~= false then SP.splash(A, V3(pos.X, pos.Y, pos.Z), h * 0.16, {rate = o.rate or 25}) end
+  local m = SV.build(kind, s)
+  m.Parent = A
+  m:PivotTo(CF(pos.X, pos.Y, pos.Z) * ANG(0, rad(yaw or 0), 0))
+  SV.pose(m, {rise = o.rise or 1, arc = o.arc or 0.3, twist = o.twist or 0, headPitch = o.headPitch or 0, headYaw = o.headYaw or 0, jaw = o.jaw or 0, swim = o.swim or 0, blink = 0, eyeGlow = o.eyeGlow or 0, waterY = pos.Y})
+  if o.splash ~= false then SV.splash(m, o.splash or 1) end
+  if o.paint then SV.setPaint(m, true) end
   if o.rider then
-    local top = SP.top(m, {n = o.n or 30})
-    local fwd = (CF() * ANG(0, rad(yaw), 0)).LookVector
-    local face = o.face or (top + fwd * 10)
+    local spot = m:FindFirstChild("RiderSpot", true)
+    local top = spot.WorldPosition
+    local face = o.face or (top + spot.WorldCFrame.LookVector * 10)
     local r
     if o.rider == "hero" then r = CA.heroOld(A, top, face)
     elseif o.rider == "kid" then r = CA.heroKid(A, top, face)
     else
       local ok
       ok, r = pcall(CA.cast, o.rider == true and RIDERS[(math.floor(pos.X + pos.Z) % #RIDERS) + 1] or o.rider, "Rider", top, face, A, {scale = o.rs or 1})
-      if ok and r then CA.ropeBelt(r); CA.shellNecklace(r, math.floor(pos.X)) end
+      if ok and r then CA.ropeBelt(r); CA.shellNecklace(r, math.floor(pos.X)) else r = nil end
     end
-    if r then CA.pose(r, CA.POSES[o.pose or "hero"]); m:SetAttribute("RiderTop", top) end
+    if r then CA.pose(r, CA.POSES[o.pose or "hero"]) end
     return m, r, top
   end
   return m
@@ -513,6 +521,203 @@ ST.S.carved = function(A)
   local kid = CA.heroKid(A, V3(64000, 1.6, O.pierEnd.Z + 16.5), V3(64000, 1.6, O.pierEnd.Z + 30))
   local cam = CFrame.lookAt(V3(64000, 13, O.pierEnd.Z + 12), V3(64000, 0, O.pierEnd.Z + 12), V3(0, 0, 1))
   return {light = "ff_gold", cam = cam, V = 50}
+end
+
+-- ================= GATE 1 v2 stills (12-11 evening) =================
+local function quayCrowd(A, n, poses, face, seed, x0, x1, z0, z1)
+  local rng = Random.new(seed or 1)
+  local spots = {}
+  for i = 1, n do
+    local x = rng:NextNumber(x0, x1); local z = rng:NextNumber(z0, z1)
+    if math.abs(x - 64000) > 7 or z < O.quay.Z - 2 then spots[#spots + 1] = {V3(x, 6, z), face or V3(64000, 6, -1860)} end
+  end
+  return CA.crowd(A, spots, {poses = poses, seed = seed})
+end
+local function extraBunting(A)
+  local qz = O.quay.Z
+  for x = 63700, 64300, 26 do W.bunting(A, V3(x, 24, qz - 44), V3(x + 13, 17, qz + 6), {seed = x + 11, fh = 2.4}) end
+  for z = qz + 25, O.pierEnd.Z - 20, 14 do W.bunting(A, V3(63993.8, 19, z), V3(64006.2, 19, z + 14), {seed = z + 7, sag = 2, fh = 2.2}) end
+end
+
+ST.S.harbor2 = function(A)
+  local qz = O.quay.Z
+  pierCrowd(A, 120, {"laugh", "point", "laugh2", "cheer"}, nil, 5)
+  quayCrowd(A, 170, {"laugh", "point", "laugh2", "cheer"}, nil, 15, 63760, 64240, qz - 30, qz + 11)
+  extraBunting(A)
+  local raft, kid = kidRaft(A, V3(64000, 0.4, O.pierEnd.Z + 12), 0)
+  local son = CA.captainSon(A, V3(64000, 5, O.pierEnd.Z - 4), V3(64000, 5, O.pierEnd.Z + 20)); CA.face(son, "smug")
+  local cam = CFrame.lookAt(V3(64050, 28, -1776), V3(63994, 8, -1950))
+  return {light = "ff_gold", cam = cam, V = 64}
+end
+
+ST.S.king2 = function(A)
+  local p = V3(63800, 36, -2093)
+  local king = CA.king(A, p, V3(63806, 36, -2040)); CA.pose(king, CA.POSES.kinglaugh); CA.face(king, "laugh")
+  local h = CA.cast("Herald", "Herald", p + V3(7, 0, -3), V3(63806, 36, -2040), A); CA.pose(h, CA.POSES.point); CA.face(h, "laugh")
+  local rng = Random.new(4)
+  local spots = {}
+  for i = 1, 26 do spots[#spots + 1] = {V3(63800 + rng:NextNumber(-16, 22), 6, -2078 + rng:NextNumber(0, 30)), V3(63800, 30, -2093)} end
+  CA.crowd(A, spots, {poses = {"point", "laugh", "laugh2", "cheer"}, seed = 3})
+  local camPos = V3(63812, 13, -2030)
+  local tgt = p + V3(0, 4.6, 0)
+  local cam = CFrame.lookAt(camPos, tgt)
+  return {light = "ff_gold", over = {focus = (tgt - camPos).Magnitude, focusR = 6, near = 0.75, far = 0.2}, cam = cam, V = 26}
+end
+
+ST.S.nighttop2 = function(A)
+  local P = O.night
+  local raft, kid = kidRaft(A, V3(P.X, 0.4, P.Z), 20)
+  CA.pose(kid, CA.POSES.sitlook)
+  local lan = K.part(A, "RaftLantern", V3(0.8, 1.2, 0.8), CF(P.X + 1.8, 2.2, P.Z + 1.4), C(255, 196, 100), M.Neon)
+  K.plight(lan, C(255, 180, 90), 4, 28)
+  local glow = K.part(A, "LanternPool", V3(0.2, 18, 18), CF(P.X + 1, 0.3, P.Z + 1) * ANG(0, 0, rad(90)), C(255, 170, 80), M.Neon, Enum.PartType.Cylinder)
+  glow.Transparency = 0.82; glow.CastShadow = false
+  -- moonlight glitter path: a band of tiny bright flecks running diagonally through the raft
+  local rng = Random.new(31)
+  local dir = V3(0.55, 0, -0.84).Unit; local side = V3(-dir.Z, 0, dir.X)
+  for i = 1, 900 do
+    local along = rng:NextNumber(-260, 260); local w = rng:NextNumber(-1, 1)
+    w = w * math.abs(w) * 34
+    local pos = V3(P.X, 0.3, P.Z) + dir * along + side * w
+    local s = rng:NextNumber(0.4, 2.2) * (1 - math.abs(w) / 50)
+    local f = K.part(A, "Glitter", V3(s, 0.1, s * rng:NextNumber(0.25, 0.6)), CF(pos) * ANG(0, rng:NextNumber(-0.3, 0.3), 0), C(215, 232, 255), M.Neon)
+    f.Transparency = rng:NextNumber(0.05, 0.6); f.CastShadow = false
+    if i % 150 == 0 then task.wait() end
+  end
+  -- THE SHADOW: a huge dark serpent silhouette just under the surface, an S-curve that passes right under the raft
+  local pts = {}
+  for k = 0, 60 do
+    local u = k / 60
+    local x = P.X - 230 + u * 460
+    local z = P.Z + 60 * math.sin(u * math.pi * 1.6 + 0.4) - 20
+    pts[#pts + 1] = V3(x, -9, z)
+  end
+  for k, q in ipairs(pts) do
+    local u = (k - 1) / (#pts - 1)
+    local r = 30 * (0.35 + 0.65 * math.sin(math.min(1, u * 1.4) * math.pi * 0.5)) * (1 - 0.7 * math.max(0, u - 0.6) / 0.4)
+    if k == #pts then r = 34 end
+    local b = K.part(A, "ShadowBody", V3(r * 2, 6, r * 2), CF(q) * ANG(0, 0, rad(90)), C(4, 8, 16), M.SmoothPlastic, Enum.PartType.Cylinder)
+    b.Size = V3(6, r * 2, r * 2); b.CastShadow = false
+    -- lighter-teal halo just beyond the edge + bioluminescent specks tracing the outline
+    local h = K.part(A, "ShadowHalo", V3(0.3, r * 2 + 14, r * 2 + 14), CF(q + V3(0, 6.5, 0)) * ANG(0, 0, rad(90)), C(40, 190, 200), M.Neon, Enum.PartType.Cylinder)
+    h.Transparency = 0.93; h.CastShadow = false
+    for j = 1, 3 do
+      local a = rng:NextNumber(0, math.pi * 2)
+      local sp = K.part(A, "Biolum", V3(1, 1, 1) * rng:NextNumber(0.9, 2.0), CF(q + V3(math.cos(a) * (r + rng:NextNumber(-2, 3)), 7.5, math.sin(a) * (r + rng:NextNumber(-2, 3)))), C(90, 255, 230), M.Neon, Enum.PartType.Ball)
+      sp.CastShadow = false; sp.Transparency = rng:NextNumber(0, 0.4)
+    end
+  end
+  -- the head (wider, darker) right under the raft
+  local hb = K.part(A, "ShadowHead", V3(6, 90, 60), CF(V3(P.X + 12, -9, P.Z + 6)) * ANG(0, rad(-30), rad(90)), C(3, 6, 12), M.SmoothPlastic, Enum.PartType.Cylinder)
+  hb.CastShadow = false
+  local cam = CFrame.lookAt(V3(P.X + 10, 330, P.Z + 10), V3(P.X + 10, 0, P.Z + 10), V3(0, 0, -1)) * ANG(0, 0, rad(6))
+  return {light = "ff_night", over = {ex = 1.2, amb = C(60, 80, 130), out = C(90, 120, 180), cloud = {0, 0.3, C(90, 110, 160)}, water = {C(28, 86, 128), 0.82, 0.25, 0.04, 4}, bloom = 0.9, bthr = 0.85}, cam = cam, V = 62}
+end
+
+ST.S.fence2 = function(A)
+  local L = O.lagoon
+  local rng = Random.new(13)
+  local kids = {}
+  for i = 1, 14 do
+    local aa = rad(84 + i * 1.9 + rng:NextNumber(-0.4, 0.4)); local rr = 262 + rng:NextNumber(-3, 5)
+    local x, z = L.X + cos(aa) * rr, L.Z + sin(aa) * rr
+    local face = (i % 3 == 0) and V3(L.X + cos(aa) * 300, 0, L.Z + sin(aa) * 300) or V3(L.X, 0, L.Z)
+    kids[#kids + 1] = {W.ground(x, z), face, (i % 4 == 0) and rng:NextNumber(1.1, 1.25) or rng:NextNumber(0.72, 1.0)}
+  end
+  CA.islanders(A, kids, {seed = 19, poses = {"point", "arms", "hero", "cheer", "point"}})
+  local a0, a1 = rad(80), rad(100)
+  local p = W.ground(L.X + cos(a0) * 232, L.Z + sin(a0) * 232)
+  local q = W.ground(L.X + cos(a1) * 268, L.Z + sin(a1) * 268)
+  local cam = CFrame.lookAt(p + V3(0, 9, 0), q + V3(0, 4.5, 0))
+  return {light = "ff_dawn", cam = cam, V = 58}
+end
+
+-- 608 the boot shoves the raft off the pier tip; the town laughs behind
+ST.S.kick = function(A)
+  local z1 = O.pierEnd.Z
+  local son = CA.captainSon(A, V3(64000, 5, z1 - 1.5), V3(64000, 5, z1 + 20)); CA.pose(son, CA.POSES.kickhard); CA.face(son, "smug")
+  local raft = W.raft(A, CF(V3(64001, 0.45, z1 + 5.8)) * ANG(0, rad(8), rad(-3)), {name = "HeroRaft", s = 1})
+  local kid = CA.heroKid(A, V3(64001, 1.6, z1 + 7), V3(64001, 1.6, z1 - 10)); CA.pose(kid, CA.POSES.hugup)
+  kid:PivotTo(kid:GetPivot() + V3(0, -1.5, 0))
+  SP.splash(A, V3(64001, 0, z1 + 9.5), 5, {rate = 60, foamT = 0.35, innerT = 0.2})
+  local spots = {}
+  for i = 1, 40 do spots[#spots + 1] = {V3(64000 + ((i % 2 == 0) and -4.3 or 4.3) + ((i % 4 < 2) and 0 or (i % 2 == 0 and 1.6 or -1.6)), 5, z1 - 6 - i * 1.7), V3(64000, 5, z1 + 10)} end
+  CA.crowd(A, spots, {poses = {"laugh", "point", "laugh2"}, seed = 8})
+  local cam = CFrame.lookAt(V3(64009, 1.6, z1 + 9), V3(64000, 6.2, z1 - 3))
+  return {light = "ff_gold", over = {focus = 10, focusR = 6, far = 0.35}, cam = cam, V = 62}
+end
+
+-- 606 the carving: a nail scrapes FISH F... into the raft deck, curls of wood
+ST.S.carve = function(A)
+  local z1 = O.pierEnd.Z
+  local son = CA.captainSon(A, V3(64000, 5, z1 - 6), V3(64000, 5, z1 + 10)); CA.pose(son, CA.POSES.carve2); CA.face(son, "smug")
+  son:PivotTo(son:GetPivot() + V3(0, -1.3, 0))
+  local hand = son:FindFirstChild("RightHand").Position
+  local deckY = hand.Y - 1.3
+  local raft = W.raft(A, CF(V3(hand.X - 2.6, deckY - 0.85, hand.Z + 0.4)) * ANG(0, rad(90), 0), {name = "HeroRaft", s = 1, carve = {text = "FISH F", font = Enum.Font.PermanentMarker, rot = 0}})
+  local nail = K.part(A, "BigNail", V3(0.22, 1.7, 0.22), CF(hand + V3(0, -0.5, 0)) * ANG(rad(25), 0, rad(-10)), C(130, 130, 138), M.Metal)
+  local rng = Random.new(2)
+  for i = 1, 14 do
+    local cp = hand + V3(rng:NextNumber(-1.5, 1.0), -1.2, rng:NextNumber(-0.8, 0.8))
+    local sh = K.part(A, "Shaving", V3(0.5, 0.08, 0.18), CF(cp) * ANG(rng:NextNumber(0, 6), rng:NextNumber(0, 6), rng:NextNumber(0, 6)), C(226, 196, 150), M.Wood)
+    sh.CastShadow = false
+  end
+  local cam = CFrame.lookAt(hand + V3(3.4, 1.3, -2.6), hand + V3(-1.4, -1.0, 0.2))
+  return {light = "ff_gold", over = {focus = 4.6, focusR = 2.2, far = 0.6, near = 0.3}, cam = cam, V = 50}
+end
+
+-- 638 the grown captain, pale, pointing up: "You were the weakest!"
+ST.S.captain = function(A)
+  local z1 = O.pierEnd.Z
+  local cap = CA.captain(A, V3(64000, 5, z1 - 4), V3(64020, 5, z1 + 30)); CA.pose(cap, CA.POSES.pointup); CA.face(cap, "shock"); CA.pale(cap, 0.45)
+  local head = cap:FindFirstChild("Head").Position
+  local spray = K.part(A, "Spray", V3(30, 1, 30), CF(head + V3(10, 22, 18)), C(255, 255, 255), M.SmoothPlastic); spray.Transparency = 1
+  K.emitter(spray, "Drops", {rate = 120, col = C(230, 245, 255), s0 = 0.35, s1 = 0.2, a0 = 0.1, a1 = 0.4, l0 = 2, l1 = 3, v0 = 1, v1 = 3, spread = 20, acc = V3(0, -30, 0), dir = Enum.NormalId.Bottom, shape = Enum.ParticleEmitterShape.Box, le = 0.4})
+  local f = (head - V3(64020, head.Y, z1 + 30)).Unit
+  local cam = CFrame.lookAt(head + V3(4.5, -1.6, 7.5), head + V3(0, 0.3, 0))
+  return {light = "ff_gold", over = {focus = 9, focusR = 3, far = 0.5}, cam = cam, V = 40}
+end
+
+-- 640 the grown hero, calm close-up on his serpent's head (HeroFaceKit -> captured in Play)
+ST.S.heroclose = function(A)
+  local tip = O.pierEnd
+  local m, hero, top = serp(A, "hero", V3(64030, 0, tip.Z + 40), 10, 1, {rise = 0.55, arc = 0.2, rider = "hero", pose = "calm", face = V3(64000, 40, tip.Z - 200), splash = 1})
+  hero:SetAttribute("FFFace", "winning")
+  CA.freeze(hero)
+  local hp = hero:FindFirstChild("Head").Position
+  local fwd = V3(64000, hp.Y, tip.Z - 200) - hp; fwd = fwd.Unit
+  local cam = CFrame.lookAt(hp + fwd * 6.5 + V3(1.2, -0.6, 0), hp + V3(0, 0.1, 0))
+  return {light = "ff_gold", over = {focus = 6.6, focusR = 2.5, far = 0.45}, cam = cam, V = 36, play = true}
+end
+
+-- 628 training: the kid tumbles off a (stand-in) serpent's head into the lagoon, big comic splash
+ST.S.splashfall = function(A)
+  local L = O.lagoon
+  local P = V3(L.X - 40, 0, L.Z + 20)
+  local m = serp(A, "teal", P, 30, 0.75, {rise = 0.45, arc = 0.4, splash = 1})
+  local kid = CA.heroKid(A, P + V3(-10, 9, -16), P + V3(-30, 9, -10)); CA.pose(kid, CA.POSES.tumble)
+  kid:PivotTo(kid:GetPivot() * ANG(rad(25), 0, rad(-35)))
+  -- splash crown under him
+  local c = P + V3(-11, 0, -17)
+  local rng = Random.new(6)
+  local f = Instance.new("Folder"); f.Name = "SplashCrown"; f.Parent = A
+  for i = 1, 18 do
+    local a = rad(i * 20 + rng:NextNumber(-6, 6)); local h = rng:NextNumber(3.5, 8)
+    local base = c + V3(math.cos(a) * 3.2, 0, math.sin(a) * 3.2)
+    local sp = K.part(f, "Spike", V3(0.9, h, 0.9), CFrame.lookAt(base, base + V3(math.cos(a), 0, math.sin(a))) * ANG(rad(-70), 0, 0) * CF(0, h / 2, 0), C(240, 250, 255), M.SmoothPlastic)
+    sp.Transparency = 0.15; sp.CastShadow = false
+    local tipp = (sp.CFrame * CF(0, h / 2, 0)).Position
+    K.ball(f, "Drop", rng:NextNumber(0.5, 1.1), tipp + V3(0, rng:NextNumber(0.3, 1.5), 0), C(245, 252, 255), M.SmoothPlastic).Transparency = 0.1
+  end
+  for i = 1, 40 do K.ball(f, "Drop", rng:NextNumber(0.25, 0.7), c + V3(rng:NextNumber(-7, 7), rng:NextNumber(2, 11), rng:NextNumber(-7, 7)), C(245, 252, 255), M.SmoothPlastic).Transparency = 0.15 end
+  local foam = K.part(f, "Foam", V3(0.4, 14, 14), CF(c + V3(0, 0.25, 0)) * ANG(0, 0, rad(90)), C(250, 252, 255), M.SmoothPlastic, Enum.PartType.Cylinder); foam.Transparency = 0.2
+  local foam2 = K.part(f, "Foam2", V3(0.35, 24, 24), CF(c + V3(0, 0.2, 0)) * ANG(0, 0, rad(90)), C(250, 252, 255), M.SmoothPlastic, Enum.PartType.Cylinder); foam2.Transparency = 0.6
+  -- island riders watching and laughing from the beach
+  local spots = {}
+  for i = 1, 10 do local aa = rad(70 + i * 4); spots[#spots + 1] = {W.ground(L.X + cos(aa) * 236, L.Z + sin(aa) * 236), c, 1} end
+  CA.islanders(A, spots, {seed = 7, poses = {"laugh", "cheer", "point"}, face = "laugh"})
+  local cam = CFrame.lookAt(c + V3(14, 5, -30), c + V3(-2, 5, 0))
+  return {light = "ff_dawn", cam = cam, V = 64}
 end
 
 function ST.run(name)
