@@ -557,12 +557,12 @@ ST.S.king2 = function(A)
   local h = CA.cast("Herald", "Herald", p + V3(7, 0, -3), V3(63806, 36, -2040), A); CA.pose(h, CA.POSES.point); CA.face(h, "laugh")
   local rng = Random.new(4)
   local spots = {}
-  for i = 1, 26 do spots[#spots + 1] = {V3(63800 + rng:NextNumber(-16, 22), 6, -2078 + rng:NextNumber(0, 30)), V3(63800, 30, -2093)} end
+  for i = 1, 40 do spots[#spots + 1] = {V3(63797 + rng:NextNumber(-10, 10), 6, -2046 + rng:NextNumber(-34, 26)), V3(63800, 30, -2093)} end
   CA.crowd(A, spots, {poses = {"point", "laugh", "laugh2", "cheer"}, seed = 3})
-  local camPos = V3(63812, 13, -2030)
-  local tgt = p + V3(0, 4.6, 0)
+  local camPos = V3(63797, 25, -2006)
+  local tgt = p + V3(0, 4.2, 0)
   local cam = CFrame.lookAt(camPos, tgt)
-  return {light = "ff_gold", over = {focus = (tgt - camPos).Magnitude, focusR = 6, near = 0.75, far = 0.2}, cam = cam, V = 26}
+  return {light = "ff_gold", over = {focus = (tgt - camPos).Magnitude, focusR = 7, near = 0.8, far = 0.25}, cam = cam, V = 22}
 end
 
 ST.S.nighttop2 = function(A)

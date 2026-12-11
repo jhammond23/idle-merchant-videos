@@ -404,7 +404,7 @@ function W.palace(H)
   end
   st("Rail", V3(34.6, 0.9, 1.6), CF(base + V3(10, by + 3.3, 11.4)))
   part(P, "RailMould", V3(35, 0.3, 1.9), CF(base + V3(10, by + 2.85, 11.4)), marble, M.Marble)
-  for _, x in ipairs({-7.2, 27.2, 10}) do st("Newel", V3(1.8, 4.2, 1.8), CF(base + V3(x, by + 2.1, 11.4))); ball(P, "NewelBall", 1.4, base + V3(x, by + 4.9, 11.4), C(236, 196, 90), M.Metal) end
+  for _, x in ipairs({-7.2, 27.2}) do st("Newel", V3(1.8, 4.2, 1.8), CF(base + V3(x, by + 2.1, 11.4))); ball(P, "NewelBall", 1.4, base + V3(x, by + 4.9, 11.4), C(236, 196, 90), M.Metal) end
   st("BalconyCorbel", V3(34, 2.4, 3), CF(base + V3(10, by - 2.6, 10.6)))
   for x = -4, 24, 4 do wedge(P, "Corbel", V3(1.4, 3, 3), CF(base + V3(x, by - 4.6, 10.2)) * ANG(0, 0, 0), stone, M.Slate) end
   for _, x in ipairs({0, 20}) do
