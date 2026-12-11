@@ -203,7 +203,7 @@ mk(425, LT, function(lt, dur, S)
   local cam = W(13 - 3 * u, -11, 2.4)
   local ctr = W(5.5, -6.2, 2.2)
   local look = CFrame.lookAt(ctr, cam) * ANG(0, 0, rad(105))
-  return K.cam(W(9 - 2 * u, -9, 2.0), W(1.2, -3.8, 2.4)), lerp(30, 24, u), 0.0015
+  return K.cam(W(11 - 2 * u, -10, 2.2), W(2.5, -5.2, 3.0)), lerp(42, 34, u), 0.0015
 end, {init = hbInit({soldiers = true, town = true}), far = 0.2, focus = 9, focusR = 4})
 
 -- ===== 426  It stayed for me. (the kid's face, a slow push) =====
