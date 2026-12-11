@@ -25,8 +25,8 @@ mk(439, "kd_frozen", function(lt, dur, S, t)
     local per = floor(lt / 0.8); if per >= 0 and S._br ~= per then S._br = per; S.emit("Breath", 7) end
   end
   local u = clamp(lt / dur, -0.2, 1.2)
-  local pos = O + V3(0, 7.0, -6.2 - 0.8 * u)
-  return K.cam(pos, O + V3(0, 7.15, -18.5)), 27, 0.0015
+  local pos = O + V3(0, 7.0, -4.6 - 0.7 * u)
+  return K.cam(pos, O + V3(0, 7.0, -18.5)), 29, 0.0015
 end, {far = 0.05, focus = 40, focusR = 80})
 
 return L

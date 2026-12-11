@@ -35,9 +35,9 @@ mk(401, "kd_day", function(lt, dur, S)
   if E then E:seek(1.1 + math.max(lt, 0) * 0.4) end
   if C then C:seek(1.35 + math.max(lt, 0)) end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  local pos = R(0, lerp(58, 50, u), lerp(-168, -150, u))
-  local tgt = R(0, lerp(44, 38, u), 0)
-  return K.cam(pos, tgt), lerp(62, 58, u), 0.002
+  local pos = R(0, lerp(52, 49, u), lerp(-158, -148, u))
+  local tgt = R(0, lerp(51, 48, u), 0)
+  return K.cam(pos, tgt), lerp(60, 57, u), 0.002
 end, {init = cutInit(), far = 0.05, focus = 160, focusR = 120, settle = 0.5})
 
 -- ===== 402  chained in the basement, somebody has to feed it (low, behind the claw, toward the tiny door; the kid walks in) =====
@@ -46,7 +46,7 @@ mk(402, LT, function(lt, dur, S)
   X.cues(E, {}, lt, 0.65 + math.max(lt, 0) * 0.5); X.h.castle:seek(1.35 + math.max(lt, 0))
   if h then M.walk(h, lt, 0.2, dur - 0.1, V3(O.X - 30, 0, O.Z - 44), V3(O.X + 3, 0, O.Z - 44), {y = hy(h)}); K.face(h, "deadpan") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(R(-13 + 4 * u, 1.8, -5 - 2 * u), R(3, 8.5, -47)), 62 - 6 * u, 0.002
+  return K.cam(R(-15 + 4 * u, 1.8, -4 - 2 * u), R(-1, 8.5, -46), 0), 64 - 6 * u, 0.002
 end, {init = cutInit({wall = true, door = true}), far = 0.2, focus = 30, focusR = 40})
 
 -- ===== 403  That somebody was me. (kid, deadpan, bucket; the eye opens behind him and fills the frame) =====
@@ -133,20 +133,24 @@ mk(410, LT, function(lt, dur, S)
   X.h.castle:seek(1.35 + math.max(lt, 0))
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
   local gp, gcf = E.LeftGaze.WorldPosition, E.LeftGaze.WorldCFrame
-  -- the chalk sun, reflected in the eye: a small warm disc with orange rays on the glassy surface (upper left of the pupil)
+  -- the chalk sun, reflected in the eye: a small warm disc with orange rays and a blue wave on the glassy globe (radius 2.18)
   if not X.h.refl then
     X.h.refl = {}
-    X.h.refl[1] = X.part("ReflSun", V3(0.15, 1.5, 1.5), CF(gp), Color3.fromRGB(255, 226, 90), Enum.Material.Neon, Enum.PartType.Cylinder, 0.15)
-    for i = 1, 8 do X.h.refl[#X.h.refl + 1] = X.part("ReflRay", V3(0.9, 0.18, 0.1), CF(gp), Color3.fromRGB(255, 170, 50), Enum.Material.Neon, Enum.PartType.Block, 0.15) end
-    X.h.refl[#X.h.refl + 1] = X.part("ReflWave", V3(2.4, 0.22, 0.1), CF(gp), Color3.fromRGB(90, 160, 240), Enum.Material.Neon, Enum.PartType.Block, 0.2)
+    X.h.refl[1] = X.part("ReflSun", V3(0.1, 0.9, 0.9), CF(gp), Color3.fromRGB(255, 226, 90), Enum.Material.Neon, Enum.PartType.Cylinder, 0.1)
+    for i = 1, 8 do X.h.refl[#X.h.refl + 1] = X.part("ReflRay", V3(0.5, 0.1, 0.06), CF(gp), Color3.fromRGB(255, 170, 50), Enum.Material.Neon, Enum.PartType.Block, 0.1) end
+    X.h.refl[#X.h.refl + 1] = X.part("ReflWave", V3(1.2, 0.14, 0.06), CF(gp), Color3.fromRGB(90, 160, 240), Enum.Material.Neon, Enum.PartType.Block, 0.15)
+    X.h.refl[#X.h.refl + 1] = X.part("ReflWave", V3(0.9, 0.12, 0.06), CF(gp), Color3.fromRGB(130, 190, 250), Enum.Material.Neon, Enum.PartType.Block, 0.15)
   end
   local look = gcf.LookVector; local rt, up = gcf.RightVector, gcf.UpVector
-  local base = gp + look * 0.9 + rt * -2.1 + up * 1.7
-  local fade = sm(0.9, 1.6, lt)
-  local cf0 = CFrame.fromMatrix(base, rt, up)
-  X.h.refl[1].CFrame = CFrame.lookAt(base, base + look) * ANG(0, rad(90), 0); X.h.refl[1].Transparency = 1 - 0.9 * fade
-  for i = 1, 8 do local a = (i - 1) / 8 * pi * 2; X.h.refl[i + 1].CFrame = cf0 * CF(cos(a) * 1.35, sin(a) * 1.35, 0) * ANG(0, 0, a); X.h.refl[i + 1].Transparency = 1 - 0.85 * fade end
-  X.h.refl[#X.h.refl].CFrame = cf0 * CF(0.2, -1.5, 0.02); X.h.refl[#X.h.refl].Transparency = 1 - 0.7 * fade
+  local nrm = (look * 2.0 + rt * -0.85 + up * 0.85).Unit
+  local base = gp + nrm * 2.3
+  local cf0 = CFrame.lookAt(base, base + nrm)
+  local fade = sm(0.7, 1.3, lt)
+  local nr = #X.h.refl
+  X.h.refl[1].CFrame = cf0 * ANG(0, rad(90), 0); X.h.refl[1].Transparency = 1 - 0.95 * fade
+  for i = 1, 8 do local a = (i - 1) / 8 * pi * 2; X.h.refl[i + 1].CFrame = cf0 * ANG(0, 0, a) * CF(0.72, 0, 0); X.h.refl[i + 1].Transparency = 1 - 0.9 * fade end
+  X.h.refl[nr - 1].CFrame = cf0 * CF(0.15, -0.8, 0); X.h.refl[nr - 1].Transparency = 1 - 0.85 * fade
+  X.h.refl[nr].CFrame = cf0 * CF(0.3, -1.0, 0); X.h.refl[nr].Transparency = 1 - 0.85 * fade
   return K.cam(gp + gcf.LookVector * (11 - 1.5 * u) + gcf.RightVector * 0.8 + V3(0, 0.4, 0), gp + up * (0.4 * u)), 32 - 4 * u, 0.0015
 end, {init = cutInit(), far = 0.1, focus = 7, focusR = 2.5})
 
@@ -169,6 +173,6 @@ mk(413, LT, function(lt, dur, S)
   X.cues(E, {{-0.5, function(E) E:chainsAdd(20) end}}, lt, 0.5 + math.max(lt, 0) * 0.4); X.h.castle:seek(1.35 + math.max(lt, 0))
   if h then place(h, R(-6, 0.3, -30), R(8, 0, -26), hy(h) - 1.3); M.idle(h, lt); K.sit(h, {neck = {rad(-6), 0, 0}}); K.face(h, "smile") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(R(lerp(-6, 4, u), lerp(78, 66, u), -30), R(4, 0, -20 + 4 * u)), 62, 0.002
+  return K.cam(R(lerp(-4, 4, u), lerp(46, 40, u), -76), R(4, 0, -18)), lerp(62, 56, u), 0.002
 end, {init = cutInit({wall = false}), far = 0.1, focus = 60, focusR = 60})
 return L

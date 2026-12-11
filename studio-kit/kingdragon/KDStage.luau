@@ -325,13 +325,20 @@ function G.frozen()
   for i = -1, 1 do local st = ball(king, "WrapFold", V3(0.3, us.Y * 1.5, us.Z * 2.35), ut.CFrame, C(196, 76, 92), M.Fabric); weld(king, "UpperTorso", st, CF(i * us.X * 0.42, -0.5, -0.1)) end
   for _, sgn in ipairs({-1, 1}) do local sn = ball(king, "ShoulderSnow", V3(us.X * 0.85, 0.7, us.Z * 1.6), ut.CFrame, C(246, 250, 255), M.Snow); weld(king, "UpperTorso", sn, CF(sgn * us.X * 0.6, us.Y * 0.5 + 0.05, -0.1)) end
   local hd = king:FindFirstChild("Head"); local hs = hd.Size
-  for i, off in ipairs({{-0.8, 0.1}, {-0.4, -0.5}, {0.4, -0.5}, {0.8, 0.1}, {0, 0.6}}) do
-    local ic = part(king, "CrownIcicle", V3(0.28, 1.1, 0.28), hd.CFrame, C(206, 238, 255), M.Ice, Enum.PartType.Ball); ic.Transparency = 0.12
-    weld(king, "Head", ic, CF(off[1], hs.Y * 0.5 - 0.1, off[2]))
+  -- icicles hanging DOWN from the crown rim (front arc), a blue nose, a frosty moustache edge
+  do
+    local rng3 = Random.new(4)
+    for i = 0, 10 do
+      local a2 = math.rad(-75 + i * 15); local len = rng3:NextNumber(0.5, 0.95)
+      local ic = part(king, "CrownIcicle", V3(0.16, len, 0.16), hd.CFrame, C(206, 238, 255), M.Ice, Enum.PartType.Ball); ic.Transparency = 0.1
+      weld(king, "Head", ic, CF(math.sin(a2) * hs.X * 0.52, hs.Y * 0.5 - 0.02 - len * 0.5, -math.cos(a2) * hs.Z * 0.52))
+    end
+    local nose = ball(king, "BlueNose", V3(0.34, 0.3, 0.3), hd.CFrame, C(96, 150, 232), M.SmoothPlastic); weld(king, "Head", nose, CF(0, -hs.Y * 0.04, -hs.Z * 0.5 - 0.02))
+    for _, sx in ipairs({-1, 1}) do local ch = ball(king, "BlueCheek", V3(0.45, 0.3, 0.1), hd.CFrame, C(150, 180, 240), M.SmoothPlastic); ch.Transparency = 0.35; weld(king, "Head", ch, CF(sx * hs.X * 0.27, -hs.Y * 0.06, -hs.Z * 0.5 - 0.01)) end
   end
   -- (crown snow cap removed: it read as a white blob)
   local mp = part(king, "BreathPoint", V3(0.2, 0.2, 0.2), hd.CFrame, C(255, 255, 255)); mp.Transparency = 1; weld(king, "Head", mp, CF(0, -hs.Y * 0.2, -hs.Z * 0.55))
-  emitter(mp, "Breath", {rate = 0, col = C(235, 245, 255), s0 = 0.3, s1 = 1.3, a0 = 0.62, a1 = 1.0, l0 = 0.8, l1 = 1.2, v0 = 2, v1 = 4, spread = 10, dir = Enum.NormalId.Front, acc = V3(0, 1.0, 0), li = 0.4})
+  emitter(mp, "Breath", {rate = 0, col = C(235, 245, 255), s0 = 0.5, s1 = 2.0, a0 = 0.5, a1 = 1.0, l0 = 0.9, l1 = 1.4, v0 = 2, v1 = 4, spread = 10, dir = Enum.NormalId.Front, acc = V3(0, 1.0, 0), li = 0.4})
   return k, king
 end
 
