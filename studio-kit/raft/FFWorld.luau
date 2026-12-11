@@ -397,7 +397,10 @@ function W.palace(H)
     part(P, "BalconyBannerTrim", V3(7.4, 0.8, 0.4), CF(base + V3(x, by + 14.4, 0.6)), C(236, 190, 70), M.Fabric)
     part(P, "BalconyCrest", V3(3.4, 3.4, 0.2), CF(base + V3(x, by + 9, 0.8)) * ANG(0, 0, rad(45)), C(240, 200, 80), M.Fabric)
   end
-  part(P, "BalconyDoor", V3(8, 12, 0.4), CF(base + V3(10, by + 6, 0.3)), C(70, 40, 28), M.WoodPlanks)
+  part(P, "BalconyDoor", V3(10, 14, 0.4), CF(base + V3(10, by + 7, 0.3)), C(150, 24, 36), M.Fabric)
+  part(P, "BalconyDoorCrest", V3(5, 5, 0.2), CF(base + V3(10, by + 8.5, 0.55)) * ANG(0, 0, rad(45)), C(236, 190, 70), M.Fabric)
+  part(P, "BalconyDoorCrest2", V3(3.2, 3.2, 0.2), CF(base + V3(10, by + 8.5, 0.7)) * ANG(0, 0, rad(45)), C(150, 24, 36), M.Fabric)
+  for k = 0, 4 do part(P, "BalconyDoorStripe", V3(0.4, 14, 0.2), CF(base + V3(5.6 + k * 2.2, by + 7, 0.5)), C(200, 150, 50), M.Fabric) end
   part(P, "BalconyArch", V3(10, 1.4, 0.8), CF(base + V3(10, by + 12.4, 0.5)), C(220, 200, 160), M.Marble)
   for _, x in ipairs({-6, 26}) do cyl(P, "Column", base + V3(x, by, 1.5), base + V3(x, by + 16, 1.5), 1.2, C(240, 232, 214), M.Marble) end
   part(P, "Canopy", V3(36, 1, 14), CF(base + V3(10, by + 16.5, 5)) * ANG(rad(-10), 0, 0), C(176, 30, 44), M.Fabric)

@@ -145,7 +145,6 @@ ST.S.king = function(A)
   local p = V3(63800, 36, -2093)
   local king = CA.king(A, p, V3(63990, 36, -1900))
   CA.pose(king, CA.POSES.kinglaugh); CA.face(king, "laugh")
-  local q = CA.cast("Queen", "Queen", p + V3(-6, 0, -2.5), V3(63990, 36, -1900), A); CA.pose(q, CA.POSES.laugh); CA.face(q, "laugh")
   local h = CA.cast("Herald", "Herald", p + V3(7, 0, -3), V3(63990, 36, -1900), A); CA.pose(h, CA.POSES.point); CA.face(h, "laugh")
   local cam = CFrame.lookAt(p + V3(9, 3.6, 15), p + V3(0.5, 5.4, 0))
   return {light = "ff_gold", cam = cam, V = 40}
