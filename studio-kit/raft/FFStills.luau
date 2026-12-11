@@ -136,8 +136,8 @@ ST.S.harbor = function(A)
   CA.heroFace(kid, "overlooked")
   local son = CA.captainSon(A, V3(64000, 5, O.pierEnd.Z - 4), V3(64000, 5, O.pierEnd.Z + 20))
   CA.face(son, "smug")
-  local cam = CFrame.lookAt(V3(64034, 34, -1808), V3(63992, 10, -1975))
-  return {light = "ff_gold", cam = cam, V = 70}
+  local cam = CFrame.lookAt(V3(64046, 30, -1772), V3(63994, 9, -1950))
+  return {light = "ff_gold", cam = cam, V = 66}
 end
 
 -- 610 the king laughing on his balcony
