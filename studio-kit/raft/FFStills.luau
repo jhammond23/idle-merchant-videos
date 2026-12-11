@@ -1,0 +1,347 @@
+-- ReplicatedStorage.FFStills (Claude, 12-11): Gate 1 still setups for "FISH FOOD". Each still builds its actors into workspace.FF.Act,
+-- then sets the lighting preset and the portrait camera (rolled 90 for the landscape canvas). ST.run(name) -> info string.
+local RS = game:GetService("ReplicatedStorage")
+local K = require(RS:WaitForChild("FFCommon"):Clone())
+local W = require(RS:WaitForChild("FFWorld"):Clone())
+local SP = require(RS:WaitForChild("FFSerpent"):Clone())
+local CA = require(RS:WaitForChild("FFCast"):Clone())
+local ST = {S = {}}
+local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
+local C = Color3.fromRGB
+local rad, cos, sin = math.rad, math.cos, math.sin
+local M = Enum.Material
+local T = workspace.Terrain
+local O = K.O
+
+function ST.act()
+  local root = K.root()
+  local a = root:FindFirstChild("Act"); if a then a:Destroy() end
+  a = Instance.new("Folder"); a.Name = "Act"; a.Parent = root
+  return a
+end
+-- terrain extras that a still adds (the wall of water, the bulge); removed by ST.clearExtras()
+ST.extras = {}
+function ST.clearExtras()
+  for _, e in ipairs(ST.extras) do T:FillBlock(e[1], e[2], M.Air) end
+  ST.extras = {}
+end
+local function waterBlock(cf, size) T:FillBlock(cf, size, M.Water); ST.extras[#ST.extras + 1] = {cf, size} end
+local function waterBall(c, r)
+  T:FillBall(c, r, M.Water)
+  local top = c.Y + r
+  if top > 0 then ST.extras[#ST.extras + 1] = {CF(c.X, top / 2 + 0.01, c.Z), V3(r * 2 + 8, top + 0.02, r * 2 + 8)} end
+end
+
+-- serpent with an optional rider standing on its head top
+local RIDERS = {"TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Prince", "Princess", "Brick", "Bard", "Herald", "Bandit", "Merchant", "Farmer"}
+local function serp(A, kind, pos, yaw, h, o)
+  o = o or {}
+  local m = SP.place(A, kind, pos, yaw, h, {sink = o.sink})
+  if o.splash ~= false then SP.splash(A, V3(pos.X, 0, pos.Z), h * 0.22, {rate = o.rate or 25}) end
+  if o.rider then
+    local top = SP.top(m, {n = o.n or 30})
+    local fwd = (CF() * ANG(0, rad(yaw), 0)).LookVector
+    local face = o.face or (top + fwd * 10)
+    local r
+    if o.rider == "hero" then r = CA.heroOld(A, top, face)
+    elseif o.rider == "kid" then r = CA.heroKid(A, top, face)
+    else
+      local ok
+      ok, r = pcall(CA.cast, o.rider == true and RIDERS[(math.floor(pos.X + pos.Z) % #RIDERS) + 1] or o.rider, "Rider", top, face, A, {scale = o.rs or 1})
+      if ok and r then CA.ropeBelt(r); CA.shellNecklace(r, math.floor(pos.X)) end
+    end
+    if r then CA.pose(r, CA.POSES[o.pose or "hero"]); m:SetAttribute("RiderTop", top) end
+    return m, r, top
+  end
+  return m
+end
+ST.serp = serp
+
+-- ===== the armada (used by f0, sea standing up, aerial, paint) =====
+function ST.armada(A, o)
+  o = o or {}
+  local rng = Random.new(o.seed or 77)
+  local n = o.n or 140
+  local made = 0
+  local x0, x1, z0, z1 = o.x0 or 63350, o.x1 or 64650, o.z0 or -1700, o.z1 or -500
+  for i = 1, n do
+    local x, z = rng:NextNumber(x0, x1), rng:NextNumber(z0, z1)
+    local skip = o.clear and (V3(x, 0, z) - o.clear).Magnitude < (o.clearR or 120)
+    if not skip then
+      local kind = SP.ARMY[rng:NextInteger(1, #SP.ARMY)]
+      local h = rng:NextNumber(o.h0 or 55, o.h1 or 95)
+      local yaw = (o.yaw or 0) + rng:NextNumber(-35, 35)
+      local near = o.riderNear and (V3(x, 0, z) - o.riderNear).Magnitude < (o.riderR or 260)
+      serp(A, kind, V3(x, 0, z), yaw, h, {rider = near and true or nil, splash = true, rate = 12, pose = (i % 3 == 0) and "cheer" or "hero"})
+      made = made + 1
+    end
+    if i % 8 == 0 then task.wait() end
+  end
+  return made
+end
+
+-- ===== STILLS =====
+-- 601 frame 0: the grown hero on his serpent's head, the whole sea of serpents rising behind
+ST.S.f0 = function(A)
+  local H = V3(64000, 0, -1250)
+  local m, hero, top = serp(A, "hero", H, 180, 150, {rider = "hero", pose = "hero", face = V3(64000, 120, -1500), sink = 0.08})
+  ST.armada(A, {n = 120, z0 = -1150, z1 = -350, x0 = 63500, x1 = 64500, yaw = 180, h0 = 60, h1 = 130, riderNear = V3(64000, 0, -1050), riderR = 160, seed = 3})
+  waterBlock(CF(64000, 30, -420), V3(2400, 60, 80))
+  for x = 62900, 65100, 220 do SP.splash(A, V3(x, 60, -420), 60, {rate = 30, foamT = 1, innerT = 1}) end
+  CA.heroFace(hero, "determined")
+  local cam = CFrame.lookAt(top + V3(10, -6, -58), top + V3(0, 6, 40))
+  return {light = "ff_f0", cam = cam, V = 74, info = "top " .. tostring(top)}
+end
+
+-- 602 festival harbor wide: the crowd on the pier and quay, the tiny raft at the pier tip
+local function pierCrowd(A, n, poses, face, seed)
+  local spots = {}
+  local rng = Random.new(seed or 5)
+  local z0, z1 = O.quay.Z + 20, O.pierEnd.Z - 16
+  for i = 1, n do
+    local side = (i % 2 == 0) and -1 or 1
+    local z = z0 + (z1 - z0) * rng:NextNumber()
+    local x = 64000 + side * rng:NextNumber(1.5, 4.8)
+    spots[#spots + 1] = {V3(x, 5, z), face or V3(64000 + side * -30, 5, z + 30)}
+  end
+  for i = 1, math.floor(n * 0.8) do
+    local x = 63700 + 600 * rng:NextNumber()
+    if math.abs(x - 64000) > 10 then spots[#spots + 1] = {V3(x, 6, O.quay.Z + rng:NextNumber(4, 12)), face or V3(64000, 6, -1860)} end
+  end
+  return CA.crowd(A, spots, {poses = poses, seed = seed})
+end
+ST.pierCrowd = pierCrowd
+local function kidRaft(A, pos, yaw)
+  local r = W.raft(A, CF(pos) * ANG(0, rad(yaw or 0), 0), {name = "HeroRaft", s = 1})
+  local kid = CA.heroKid(A, pos + V3(0, 1.2, 0), pos + V3(0, 1.2, -10))
+  CA.pose(kid, CA.POSES.hug)
+  kid:PivotTo(kid:GetPivot() + V3(0, -1.6, 0))
+  return r, kid
+end
+ST.kidRaft = kidRaft
+ST.S.harbor = function(A)
+  pierCrowd(A, 50, {"laugh", "point", "laugh2", "cheer"}, nil, 5)
+  local raft, kid = kidRaft(A, V3(64000, 0.4, O.pierEnd.Z + 12), 0)
+  CA.heroFace(kid, "overlooked")
+  local son = CA.captainSon(A, V3(64000, 5, O.pierEnd.Z - 4), V3(64000, 5, O.pierEnd.Z + 20))
+  CA.face(son, "smug")
+  local cam = CFrame.lookAt(V3(64070, 62, -1760), V3(63995, 6, -1960))
+  return {light = "ff_gold", cam = cam, V = 72}
+end
+
+-- 610 the king laughing on his balcony
+ST.S.king = function(A)
+  local p = V3(63800, 36, -2093)
+  local king = CA.king(A, p, V3(63990, 36, -1900))
+  CA.pose(king, CA.POSES.laugh2); CA.face(king, "laugh")
+  local q = CA.cast("Queen", "Queen", p + V3(-7, 0, -1), V3(63990, 36, -1900), A); CA.pose(q, CA.POSES.laugh); CA.face(q, "laugh")
+  local h = CA.cast("Herald", "Herald", p + V3(8, 0, -2), V3(63990, 36, -1900), A); CA.pose(h, CA.POSES.point); CA.face(h, "laugh")
+  local cam = CFrame.lookAt(p + V3(20, -10, 34), p + V3(-1, 4.5, 0))
+  return {light = "ff_gold", cam = cam, V = 46}
+end
+
+-- 613 night top-down: the speck raft, the shadow bigger than the harbor slides under it
+ST.S.nighttop = function(A)
+  local P = O.night
+  local raft, kid = kidRaft(A, V3(P.X, 0.4, P.Z), 20)
+  CA.pose(kid, CA.POSES.sitlook)
+  local m = SP.place(A, "hero", V3(P.X - 40, -26, P.Z + 30), 60, 420, {sink = 0.92})
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.Color = C(10, 14, 26) end end
+  local cam = CFrame.lookAt(V3(P.X, 260, P.Z), V3(P.X, 0, P.Z), V3(0, 0, -1)) * ANG(0, 0, rad(8))
+  return {light = "ff_night", cam = cam, V = 60}
+end
+
+-- 615 underwater: the raft's silhouette above, a golden eye the size of a house opens below
+function ST.eye(A, pos, d, look, open)
+  local f = Instance.new("Model"); f.Name = "GiantEye"; f.Parent = A
+  local cf = CFrame.lookAt(pos, look)
+  local function p(n, size, off, col, mat, shape) local x = K.part(f, n, size, cf * off, col, mat, shape); x.CastShadow = false; return x end
+  p("Sclera", V3(d, d, d), CF(), C(40, 30, 10), M.SmoothPlastic, Enum.PartType.Ball)
+  local iris = p("Iris", V3(0.4, d * 0.82, d * 0.82), CF(0, 0, -d * 0.36) * ANG(0, rad(90), 0), C(255, 186, 40), M.Neon, Enum.PartType.Cylinder)
+  p("IrisRing", V3(0.3, d * 0.9, d * 0.9), CF(0, 0, -d * 0.34) * ANG(0, rad(90), 0), C(140, 70, 10), M.Neon, Enum.PartType.Cylinder)
+  p("IrisInner", V3(0.45, d * 0.5, d * 0.5), CF(0, 0, -d * 0.37) * ANG(0, rad(90), 0), C(255, 236, 140), M.Neon, Enum.PartType.Cylinder)
+  p("Pupil", V3(d * 0.16, d * 0.62, 0.5), CF(0, 0, -d * 0.385), C(5, 5, 8), M.SmoothPlastic)
+  p("Glint", V3(d * 0.09, d * 0.09, d * 0.09), CF(d * 0.15, d * 0.18, -d * 0.4), C(255, 255, 255), M.Neon, Enum.PartType.Ball)
+  local o = open or 0.7
+  p("LidU", V3(d * 1.25, d * 1.25, d * 1.25), CF(0, d * (0.2 + 0.52 * o), d * 0.05), C(14, 22, 44), M.SmoothPlastic, Enum.PartType.Ball)
+  p("LidL", V3(d * 1.22, d * 1.22, d * 1.22), CF(0, -d * (0.25 + 0.5 * o), d * 0.06), C(14, 22, 44), M.SmoothPlastic, Enum.PartType.Ball)
+  local l = K.plight(iris, C(255, 190, 80), 8, d * 7)
+  local g = Instance.new("SurfaceLight"); g.Face = Enum.NormalId.Right; g.Color = C(255, 190, 80); g.Brightness = 6; g.Range = d * 6; g.Angle = 80; g.Parent = iris
+  K.emitter(p("BubbleEmit", V3(d, 1, d), CF(0, d * 0.6, -d * 0.2), C(255, 255, 255), M.SmoothPlastic), "Bubbles", {rate = 20, col = C(200, 230, 255), s0 = 0.4, s1 = 0.8, a0 = 0.3, a1 = 0.6, l0 = 3, l1 = 6, v0 = 3, v1 = 6, spread = 25, le = 0.5, tex = "rbxasset://textures/particles/sparkles_main.dds"})
+  f:FindFirstChild("BubbleEmit").Transparency = 1
+  return f
+end
+ST.S.eye = function(A)
+  local P = O.night
+  local raft, kid = kidRaft(A, V3(P.X, 0.4, P.Z), 20)
+  CA.pose(kid, CA.POSES.sitlook)
+  -- the dark head mass around the eye (the hero serpent, huge, deep)
+  local m = SP.place(A, "hero", V3(P.X + 10, -40, P.Z + 120), 200, 360, {sink = 0.85})
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("MeshPart") then d.Color = C(20, 30, 60) end end
+  local camPos = V3(P.X + 26, -34, P.Z - 46)
+  ST.eye(A, V3(P.X - 2, -52, P.Z + 12), 22, camPos, 0.75)
+  -- shafts of moonlight from the surface
+  for i = 1, 5 do
+    local b = K.part(A, "MoonShaft", V3(3 + i, 120, 0.2), CF(P.X - 30 + i * 13, -40, P.Z + 20 - i * 6) * ANG(rad(12), rad(30), rad(-10 + i * 3)), C(160, 200, 255), M.Neon)
+    b.Transparency = 0.93; b.CastShadow = false
+  end
+  local cam = CFrame.lookAt(camPos, V3(P.X - 1, -22, P.Z + 6))
+  return {light = "ff_under", cam = cam, V = 78}
+end
+
+-- 621 island dawn reveal
+ST.S.island = function(A)
+  local L = O.lagoon
+  local spots = {}
+  local rng = Random.new(8)
+  for i = 1, 70 do
+    local a = rad(rng:NextNumber(40, 140)); local rr = rng:NextNumber(232, 270)
+    local x, z = L.X + cos(a) * rr, L.Z + sin(a) * rr
+    local g = W.ground(x, z)
+    spots[#spots + 1] = {g, V3(L.X, g.Y, L.Z - 300), rng:NextNumber(0.75, 1.2)}
+  end
+  CA.islanders(A, spots, {seed = 4})
+  for i = 1, 16 do
+    local a = rng:NextNumber(0, math.pi * 2); local rr = rng:NextNumber(40, 190)
+    serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(L.X + cos(a) * rr, 0, L.Z + sin(a) * rr), rng:NextNumber(0, 360), rng:NextNumber(45, 75), {rider = (i % 2 == 0) and true or nil, rate = 10, pose = "cheer"})
+  end
+  local cam = CFrame.lookAt(V3(L.X + 40, 230, L.Z - 520), V3(L.X, 30, L.Z + 160))
+  return {light = "ff_dawn", cam = cam, V = 70}
+end
+
+-- 623 the lagoon: dozens of serpents surface at once, riders standing on their heads
+ST.S.lagoon = function(A)
+  local L = O.lagoon
+  local rng = Random.new(12)
+  local cam0 = V3(L.X + 30, 7, L.Z - 245)
+  local n = 0
+  for i = 1, 42 do
+    local x, z = L.X + rng:NextNumber(-230, 230), L.Z + rng:NextNumber(-150, 220)
+    local d = (V3(x, 0, z) - cam0).Magnitude
+    if d > 55 then
+      local yaw = math.deg(math.atan2(-(cam0.X - x), -(cam0.Z - z))) + rng:NextNumber(-30, 30)
+      serp(A, SP.ARMY[(i % #SP.ARMY) + 1], V3(x, 0, z), yaw, rng:NextNumber(48, 80), {rider = true, rate = 30, pose = (i % 3 == 0) and "cheer" or "hero"})
+      n = n + 1
+    end
+  end
+  local cam = CFrame.lookAt(cam0, V3(L.X, 34, L.Z + 60))
+  return {light = "ff_dawn", cam = cam, V = 72, info = "serpents " .. n}
+end
+
+-- 624 the raft fence
+ST.S.fence = function(A)
+  local L = O.lagoon
+  local a = rad(70)
+  local p = V3(L.X + cos(a) * 300, 0, L.Z + sin(a) * 300)
+  local g = W.ground(p.X, p.Z)
+  local b = rad(100)
+  local q = V3(L.X + cos(b) * 318, 0, L.Z + sin(b) * 318)
+  local kids = {}
+  local rng = Random.new(3)
+  for i = 1, 6 do local aa = rad(75 + i * 4); local x, z = L.X + cos(aa) * 300, L.Z + sin(aa) * 300; kids[#kids + 1] = {W.ground(x, z), V3(L.X, 0, L.Z), rng:NextNumber(0.8, 1.1)} end
+  CA.islanders(A, kids, {seed = 9, poses = {"point", "arms", "hero"}})
+  local cam = CFrame.lookAt(g + V3(0, 7, 0), W.ground(q.X, q.Z) + V3(0, 5, 0))
+  return {light = "ff_dawn", cam = cam, V = 52}
+end
+
+-- 631 fog return: rear rider shot, the harbor appears
+ST.S.fog = function(A)
+  local H = V3(64010, 0, -1500)
+  local m, hero, top = serp(A, "hero", H, 0, 150, {rider = "hero", pose = "hero", face = V3(64000, 120, -2100), sink = 0.08, rate = 30})
+  local cam = CFrame.lookAt(top + V3(9, 7, 22), top + V3(-4, -20, -200))
+  return {light = "ff_fog", cam = cam, V = 66}
+end
+
+-- 635 the eruption: extreme low angle from the dock boards
+ST.S.erupt = function(A)
+  local tip = O.pierEnd
+  local H = V3(64022, 0, tip.Z + 26)
+  local m, hero, top = serp(A, "hero", H, 160, 150, {rider = "hero", pose = "arms", face = V3(64000, 120, tip.Z - 100), sink = 0.04, rate = 80})
+  SP.waterfall(A, top + V3(0, -10, 0), 14, 120, {rate = 260})
+  local r = W.raft(A, CF(top + V3(-3, 2.2, -10)) * ANG(rad(-8), rad(20), rad(6)), {name = "LittleRaft", s = 0.85, carve = {font = Enum.Font.IndieFlower}})
+  local lk = CA.cast("TownKidBea", "LittleKid", top + V3(-3, 3, -10), top + V3(-3, 3, -30), A, {scale = 0.85}); CA.pose(lk, CA.POSES.hug); CA.face(lk, "shock")
+  local spots = {}
+  for i = 1, 10 do spots[#spots + 1] = {V3(64000 + ((i % 2 == 0) and -4 or 4), 5, tip.Z - 6 - i * 5), V3(64020, 40, tip.Z + 20)} end
+  CA.crowd(A, spots, {poses = {"gasp"}, face = "shock", seed = 2})
+  local cam = CFrame.lookAt(V3(63997, 5.9, tip.Z - 8), top + V3(0, -30, 0))
+  return {light = "ff_gold", cam = cam, V = 82}
+end
+
+-- 641 the whole sea stood up: wide from the dock past the hero
+ST.S.seaup = function(A)
+  local tip = O.pierEnd
+  local H = V3(64030, 0, tip.Z + 40)
+  local m, hero, top = serp(A, "hero", H, 0, 150, {rider = "hero", pose = "arms", face = V3(64000, 100, tip.Z - 60), sink = 0.08})
+  waterBlock(CF(64000, 70, -1150), V3(3600, 140, 140))
+  for x = 62300, 65700, 200 do SP.splash(A, V3(x, 140, -1150), 70, {rate = 40, foamT = 1, innerT = 1}) end
+  local rng = Random.new(21)
+  for i = 1, 90 do
+    local x = rng:NextNumber(62500, 65500); local z = -1150 + rng:NextNumber(-60, 250)
+    serp(A, SP.ARMY[rng:NextInteger(1, #SP.ARMY)], V3(x, (z < -1090) and 140 or 0, z), 180 + rng:NextNumber(-30, 30), rng:NextNumber(90, 170), {splash = false})
+    if i % 10 == 0 then task.wait() end
+  end
+  local cam = CFrame.lookAt(V3(63996, 11, tip.Z - 30), V3(64020, 95, -1400))
+  return {light = "ff_clear", cam = cam, V = 80}
+end
+
+-- 643 armada aerial
+ST.S.aerial = function(A)
+  ST.armada(A, {n = 200, z0 = -1820, z1 = -500, x0 = 63300, x1 = 64700, yaw = 0, riderNear = V3(64100, 0, -1400), riderR = 230, seed = 9})
+  local cam = CFrame.lookAt(V3(64340, 300, -1150), V3(64010, 0, -1820))
+  return {light = "ff_clear", cam = cam, V = 66}
+end
+
+-- 650 FISH FOOD huge on the hero's serpent
+ST.S.paint = function(A)
+  local H = V3(64000, 0, -1300)
+  local m = SP.place(A, "hero", H, 0, 150, {sink = 0.08})
+  SP.splash(A, V3(H.X, 0, H.Z), 30, {rate = 30})
+  local camPos = V3(63960, 70, -1380)
+  SP.paint(A, m, camPos, {frac = 0.48, w = 46, h = 14, ppu = 12, col = C(255, 220, 40), col2 = C(240, 70, 60), rot = 0})
+  local c2 = SP.place(A, "coral", V3(64070, 0, -1230), -30, 95, {sink = 0.08})
+  SP.paint(A, c2, camPos, {frac = 0.5, w = 26, h = 8, ppu = 14, col = C(255, 255, 255), col2 = C(40, 160, 220)})
+  local cf, sz = m:GetBoundingBox()
+  local cam = CFrame.lookAt(camPos, V3(H.X, sz.Y * 0.45, H.Z))
+  return {light = "ff_clear", cam = cam, V = 62}
+end
+
+-- 655 the colossal: bigger than the island, a tiny old rider on top
+ST.S.colossal = function(A)
+  local Cpos = O.colossal
+  local m = SP.place(A, "colossal", V3(Cpos.X, 0, Cpos.Z), 95, 1500, {sink = 0.18})
+  waterBall(V3(Cpos.X, -520, Cpos.Z), 640)
+  for i = 1, 10 do local a = rad(i * 36); SP.splash(A, V3(Cpos.X + cos(a) * 380, 60, Cpos.Z + sin(a) * 300), 120, {rate = 25, foamT = 1, innerT = 1}) end
+  local top = SP.top(m, {n = 40})
+  local old = CA.oldRider(A, top, top + V3(0, 0, -100))
+  old:ScaleTo(old:GetScale() * 4); CA.place(old, top, top + V3(0, 0, -100))
+  local staff = K.part(A, "Lantern", V3(6, 6, 6), CF(top + V3(8, 30, 0)), C(255, 230, 150), M.Neon, Enum.PartType.Ball)
+  K.plight(staff, C(255, 220, 140), 6, 120)
+  local cam = CFrame.lookAt(V3(64000, 150, -1500), V3(64120, 420, 2200))
+  return {light = "ff_storm", over = {atmD = 0.16, haze = 1.4}, cam = cam, V = 58, info = "top " .. tostring(top)}
+end
+
+-- extras: the kid on the raft at the pier tip (604) and the carved words (607)
+ST.S.kid = function(A)
+  pierCrowd(A, 30, {"laugh", "point", "laugh2"}, nil, 6)
+  local raft, kid = kidRaft(A, V3(64000, 0.4, O.pierEnd.Z + 12), 0)
+  CA.heroFace(kid, "overlooked")
+  local cam = CFrame.lookAt(V3(64004, 7.5, O.pierEnd.Z + 22), kid:GetPivot().Position + V3(0, 0.6, 0))
+  return {light = "ff_gold", cam = cam, V = 50}
+end
+ST.S.carved = function(A)
+  local r = W.raft(A, CF(V3(64000, 0.4, O.pierEnd.Z + 12)), {name = "HeroRaft", s = 1})
+  local kid = CA.heroKid(A, V3(64000, 1.6, O.pierEnd.Z + 16.5), V3(64000, 1.6, O.pierEnd.Z + 30))
+  local cam = CFrame.lookAt(V3(64000, 13, O.pierEnd.Z + 12), V3(64000, 0, O.pierEnd.Z + 12), V3(0, 0, 1))
+  return {light = "ff_gold", cam = cam, V = 50}
+end
+
+function ST.run(name)
+  ST.clearExtras()
+  local A = ST.act()
+  local r = ST.S[name](A)
+  K.light(r.light, r.over)
+  K.setCam(r.cam, r.V)
+  return name .. " ok " .. (r.info or "")
+end
+function ST.cam(name, cam, V, light, over) K.light(light, over); K.setCam(cam, V) end
+return ST

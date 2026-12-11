@@ -80,21 +80,22 @@ end
 -- the island: crescent beach around a lagoon that opens north, a green peak behind, sea stacks
 function W.island()
   local L = K.O.lagoon
-  T:FillBlock(CF(L.X, -20, L.Z), V3(560, 8, 560), M.Sand)
-  for a = 30, 330, 10 do
-    local ang = rad(a + 90)
-    local px, pz = L.X + cos(ang) * 290, L.Z + sin(ang) * 290
-    T:FillBall(V3(px, -150, pz), 158, M.Sand)
-    if a % 20 == 0 then task.wait() end
+  T:FillBlock(CF(L.X, -20, L.Z), V3(600, 8, 600), M.Sand)
+  for t = 0, 359, 9 do
+    if math.abs(t - 270) > 32 then
+      local ang = rad(t)
+      T:FillBall(V3(L.X + cos(ang) * 290, -150, L.Z + sin(ang) * 290), 158, M.Sand)
+    end
+    if t % 45 == 0 then task.wait() end
   end
-  T:FillBall(V3(L.X, -200, L.Z + 470), 330, M.Grass)
-  T:FillBall(V3(L.X + 150, -160, L.Z + 430), 260, M.Grass)
-  T:FillBall(V3(L.X - 170, -170, L.Z + 420), 250, M.Grass)
-  T:FillBall(V3(L.X + 40, -120, L.Z + 560), 230, M.Rock)
-  T:FillBall(V3(L.X + 210, -150, L.Z + 520), 200, M.Rock)
-  T:FillBall(V3(L.X - 230, -150, L.Z + 500), 190, M.Rock)
-  T:FillBall(V3(L.X, -220, L.Z + 300), 232, M.Sand)
-  local st = {{L.X - 520, L.Z - 300, 40, 70}, {L.X - 600, L.Z - 120, 30, 90}, {L.X + 520, L.Z - 260, 36, 60}, {L.X + 640, L.Z + 80, 44, 110}, {L.X - 700, L.Z + 200, 50, 80}}
+  T:FillBall(V3(L.X, -200, L.Z + 580), 330, M.Grass)
+  T:FillBall(V3(L.X + 170, -170, L.Z + 540), 260, M.Grass)
+  T:FillBall(V3(L.X - 180, -175, L.Z + 530), 250, M.Grass)
+  T:FillBall(V3(L.X + 40, -120, L.Z + 680), 230, M.Rock)
+  T:FillBall(V3(L.X + 230, -150, L.Z + 640), 200, M.Rock)
+  T:FillBall(V3(L.X - 250, -150, L.Z + 620), 190, M.Rock)
+  T:FillBall(V3(L.X + 60, 40, L.Z + 640), 70, M.Rock)
+  local st = {{L.X - 520, L.Z - 360, 40, 70}, {L.X - 640, L.Z - 160, 30, 90}, {L.X + 540, L.Z - 300, 36, 60}, {L.X + 660, L.Z + 60, 44, 110}, {L.X - 720, L.Z + 200, 50, 80}}
   for _, s in ipairs(st) do
     T:FillCylinder(CF(s[1], s[4] / 2 - 20, s[2]), s[4] + 40, s[3], M.Rock)
     T:FillBall(V3(s[1], s[4] - 20, s[2]), s[3] * 0.9, M.Rock)
@@ -439,6 +440,133 @@ function W.boats(H)
     W.placeOn(s, V3(64200, 0, -2002), 90, 5)
   end
   return P
+end
+
+-- ===== island set: palms, driftwood huts, the raft fence, canoes, nets =====
+local FONTS = {Enum.Font.PermanentMarker, Enum.Font.IndieFlower, Enum.Font.Kalam, Enum.Font.PatrickHand, Enum.Font.AmaticSC, Enum.Font.SpecialElite, Enum.Font.Fondamento, Enum.Font.Bangers, Enum.Font.LuckiestGuy, Enum.Font.Cartoon, Enum.Font.Antique, Enum.Font.GrenzeGotisch, Enum.Font.Garamond, Enum.Font.Creepster}
+W.FONTS = FONTS
+local function ground(x, z)
+  local params = RaycastParams.new(); params.FilterType = Enum.RaycastFilterType.Include; params.FilterDescendantsInstances = {T}
+  local res = workspace:Raycast(V3(x, 400, z), V3(0, -600, 0), params)
+  if res then return res.Position, res.Material end
+  return V3(x, 0, z), M.Air
+end
+W.ground = ground
+function W.hut(par, pos, yaw, s, seed)
+  s = s or 1
+  local m = K.model("Hut", par)
+  local cf = CF(pos) * ANG(0, rad(yaw), 0)
+  local rng = Random.new(seed or 1)
+  for _, p in ipairs({{-5, -4}, {5, -4}, {-5, 4}, {5, 4}}) do
+    local post = part(m, "Stilt", V3(0.9, 6, 0.9) * s, cf * CF(p[1] * s, 1.5 * s, p[2] * s), C(150, 120, 90), M.Wood)
+    tex(post, "drift", 2 * s, C(210, 190, 160))
+  end
+  local floor = part(m, "Floor", V3(12, 0.6, 10) * s, cf * CF(0, 4.6 * s, 0), C(180, 150, 110), M.WoodPlanks)
+  tex(floor, "drift", 3 * s, C(230, 210, 180))
+  for _, sx in ipairs({-1, 1}) do
+    local w = part(m, "Wall", V3(0.5, 5.5, 10) * s, cf * CF(sx * 5.75 * s, 7.6 * s, 0), C(170, 140, 104), M.WoodPlanks)
+    tex(w, "drift", 2.6 * s, C(220, 200, 170))
+  end
+  local back = part(m, "Back", V3(12, 5.5, 0.5) * s, cf * CF(0, 7.6 * s, 4.75 * s), C(170, 140, 104), M.WoodPlanks)
+  tex(back, "drift", 2.6 * s, C(220, 200, 170))
+  for _, sx in ipairs({-1, 1}) do
+    local f = part(m, "FrontPanel", V3(3.6, 5.5, 0.5) * s, cf * CF(sx * 4.2 * s, 7.6 * s, -4.75 * s), C(170, 140, 104), M.WoodPlanks)
+    tex(f, "drift", 2.6 * s, C(220, 200, 170))
+  end
+  local pitch = rad(36)
+  for _, sx in ipairs({-1, 1}) do
+    local r = part(m, "Thatch", V3(7.8, 0.9, 13.4) * s, cf * CF(sx * 3.2 * s, 12.6 * s, 0) * ANG(0, 0, -sx * pitch), C(214, 180, 110), M.Fabric)
+    tex(r, "thatch", 4 * s, C(255, 236, 190))
+  end
+  for _, sz in ipairs({-1, 1}) do
+    local g = wedge(m, "Gable", V3(0.4, 4.4, 6) * s, cf * CF(0, 12.5 * s, sz * 4.9 * s) * ANG(0, rad(90), 0), C(170, 140, 104), M.WoodPlanks)
+    local g2 = wedge(m, "Gable", V3(0.4, 4.4, 6) * s, cf * CF(0, 12.5 * s, sz * 4.9 * s) * ANG(0, rad(-90), 0), C(170, 140, 104), M.WoodPlanks)
+  end
+  -- ladder, hanging net and shells
+  for i = 0, 4 do part(m, "Rung", V3(3, 0.3, 0.3) * s, cf * CF(0, (0.6 + i * 0.9) * s, -6.2 * s), C(140, 110, 80), M.Wood) end
+  for _, sx in ipairs({-1, 1}) do part(m, "LadderRail", V3(0.3, 5, 0.3) * s, cf * CF(sx * 1.5 * s, 2.5 * s, -6.2 * s), C(140, 110, 80), M.Wood) end
+  local net = part(m, "Net", V3(4, 3.4, 0.1) * s, cf * CF(4.2 * s, 8 * s, -5.1 * s), C(200, 190, 160), M.Fabric)
+  net.Transparency = 0.35
+  for i = 1, 4 do ball(m, "Shell", 0.5 * s, (cf * CF((-4 + i * 1.6) * s, 10.2 * s, -5.2 * s)).Position, ({C(250, 220, 210), C(240, 160, 150), C(120, 200, 210), C(250, 240, 220)})[i], M.SmoothPlastic) end
+  -- a flag of a kid's raft colours on top
+  W.flagPole(m, (cf * CF(0, 14.5 * s, 0)).Position, 5 * s, BUNT[rng:NextInteger(1, #BUNT)])
+  return m
+end
+-- the raft fence: old rafts stood upright side by side along the top of the beach, FISH FOOD carved on each in a different hand
+function W.raftFence(par, pts, o)
+  o = o or {}
+  local f = K.folder("RaftFence", par)
+  local rng = Random.new(o.seed or 9)
+  local idx = 0
+  for i = 1, #pts - 1 do
+    local a, b = pts[i], pts[i + 1]
+    local d = b - a
+    local n = math.floor(d.Magnitude / 8.6)
+    for k = 0, n - 1 do
+      idx = idx + 1
+      local u = (k + 0.5) / n
+      local p = a:Lerp(b, u)
+      local g = ground(p.X, p.Z)
+      local yaw = math.atan2(d.X, d.Z)
+      local face = CFrame.lookAt(V3(), V3(-d.Z, 0, d.X)).LookVector
+      local age = rng:NextNumber()
+      local tint = C(255, 255, 255):Lerp(C(150, 150, 150), age * 0.6)
+      local cf = CF(g + V3(0, 4.2, 0)) * CFrame.fromMatrix(V3(), d.Unit, V3(0, 1, 0)) * ANG(rad(90 + rng:NextNumber(-6, 6)), 0, rad(rng:NextNumber(-3, 3)))
+      local font = FONTS[(idx % #FONTS) + 1]
+      local r = W.raft(f, cf, {name = "OldRaft", s = rng:NextNumber(0.92, 1.12), logs = rng:NextInteger(5, 7), tint = tint, carve = {font = font, rot = rng:NextNumber(-8, 8), col = C(48, 30, 18):Lerp(C(90, 70, 50), age), tt = age * 0.25}})
+      if idx % 6 == 0 then task.wait() end
+    end
+  end
+  -- posts and a rope rail
+  return f
+end
+function W.canoe(par, cf, col)
+  local m = K.model("Canoe", par)
+  local hull = part(m, "Hull", V3(3, 1.6, 14), cf, col or C(150, 100, 60), M.Wood)
+  tex(hull, "drift", 3, C(230, 200, 170))
+  for _, sz in ipairs({-1, 1}) do wedge(m, "Bow", V3(3, 1.6, 3), cf * CF(0, 0, sz * 8.5) * ANG(0, sz > 0 and 0 or math.pi, 0), col or C(150, 100, 60), M.Wood) end
+  part(m, "Paddle", V3(0.3, 0.2, 7), cf * CF(1, 1, 0) * ANG(0, rad(10), 0), C(180, 150, 110), M.Wood)
+  return m
+end
+function W.islandSet()
+  local root = K.root()
+  local old = root:FindFirstChild("Island"); if old then old:Destroy() end
+  local I = K.folder("Island", root)
+  local L = K.O.lagoon
+  local rng = Random.new(31)
+  -- palms on the beach ring and the slopes
+  local np = 0
+  for i = 1, 260 do
+    local a = rng:NextNumber(0, math.pi * 2)
+    local rr = rng:NextNumber(300, 520)
+    local x, z = L.X + math.cos(a) * rr, L.Z + math.sin(a) * rr
+    if z > L.Z - 120 then
+      local g, mat = ground(x, z)
+      if g.Y > 3 and mat ~= M.Water and g.Y < 140 then W.palm(I, g, rng:NextNumber(1.3, 2.2), rng:NextNumber(0.1, 0.45), rng:NextNumber(0, 360)); np = np + 1 end
+    end
+    if i % 20 == 0 then task.wait() end
+  end
+  -- the village: huts on stilts around the south beach, facing the lagoon
+  local V = K.folder("Village", I)
+  for i = 0, 13 do
+    local a = rad(52 + i * 5.8 + rng:NextNumber(-1, 1))
+    local rr = 282 + rng:NextNumber(-8, 8)
+    local x, z = L.X + math.cos(a) * rr, L.Z + math.sin(a) * rr
+    local g = ground(x, z)
+    if g.Y > 1 then W.hut(V, g, math.deg(math.atan2(L.X - x, L.Z - z)) + 180, rng:NextNumber(1.1, 1.4), i) end
+  end
+  -- the raft fence along the top of the south beach (an arc)
+  local pts = {}
+  for a = 36, 144, 6 do local ang = rad(a); pts[#pts + 1] = V3(L.X + math.cos(ang) * 318, 0, L.Z + math.sin(ang) * 318) end
+  W.raftFence(I, pts)
+  -- canoes, campfire, drying nets on the sand
+  for i = 1, 8 do
+    local a = rad(40 + i * 13)
+    local x, z = L.X + math.cos(a) * 252, L.Z + math.sin(a) * 252
+    local g = ground(x, z)
+    W.canoe(I, CF(g + V3(0, 0.8, 0)) * ANG(0, a, 0), ({C(150, 100, 60), C(60, 120, 150), C(170, 70, 50)})[(i % 3) + 1])
+  end
+  return "island set palms " .. np
 end
 
 return W
