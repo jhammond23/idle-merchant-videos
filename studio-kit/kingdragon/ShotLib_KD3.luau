@@ -142,7 +142,7 @@ mk(411, LT, function(lt, dur, S)
     K.over(h, {rs = {rad(150 + 20 * a), 0, rad(-10)}, ls = {rad(150 - 20 * a), 0, rad(10)}, neck = {rad(-6 * a), 0, 0}}); K.face(h, "open")
   end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(R(-4 + 3 * u, 2.4, -76 + 4 * u), R(4, 11, -36)), 58, 0.002
+  return K.cam(R(-3 + 2 * u, 3.0, -64 + 3 * u), R(4, 7.5, -38)), 44, 0.002
 end, {init = cutInit(), far = 0.1, focus = 40, focusR = 40})
 
 -- ===== 413  Every year, the dragon let him. (dozens of chains, calm, chin down next to the kid; top-down crane up) =====
@@ -151,6 +151,6 @@ mk(413, LT, function(lt, dur, S)
   X.cues(E, {{-0.5, function(E) E:chainsAdd(20) end}}, lt, 0.5 + math.max(lt, 0) * 0.4); X.h.castle:seek(1.35 + math.max(lt, 0))
   if h then place(h, R(-3, 0.3, -42), R(8, 0, -30), hy(h)); M.idle(h, lt); K.face(h, "smile") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(R(9 + 4 * u, lerp(46, 82, u), -20), R(5, 3, -30)), 52, 0.002
+  return K.cam(R(9 + 3 * u, lerp(22, 34, u), -47), R(5, 2, -26)), 56, 0.002
 end, {init = cutInit({wall = false}), far = 0.1, focus = 60, focusR = 60})
 return L
