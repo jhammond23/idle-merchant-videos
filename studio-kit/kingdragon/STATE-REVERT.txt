@@ -20,3 +20,4 @@ CHANGES:
 
 11. Round-2 (12-11): KDInstall.Source MAP edited (Edit mode) to add KDMasonry and KDFortress; new ModuleScripts KDMasonry, KDFortress in ReplicatedStorage (copies of Astra's living-castle Masonry/Fortress, read only from the 3d-models folder). Far-castle set rebuilt in code (workspace.Stage only, cleared by KDStage.clear()). Final code sha 3cfe059cc879c423cdcb98ce52efa7f3f78c0083. workspace attrs KDCAM/K424/K432 cleared. Studio left in Edit mode, nothing saved or published.
 12. Round-2b (12-11 06:xx): only module updates (ShotLib_KD4/KD5), final sha 102b27393229a937c3e7ec6e5f0bd2c3fab9536d. Studio left in Edit mode; attrs KDCAM/K424/K432/K432M/K440 cleared.
+13. Round-3 (12-11): module updates only (EmberDragon.lowerHead optional amount arg; ShotLib_KD4 lowTarget for 431/432/433, 432 fixed profile camera, 433 wide side camera). Final sha a9e57cacde3d20ce834a1e562e9ef40d0415bf4a. Studio in Edit mode; debug attrs cleared.
