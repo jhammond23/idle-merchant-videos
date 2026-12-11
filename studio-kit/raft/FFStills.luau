@@ -623,7 +623,7 @@ ST.S.nighttop2 = function(A)
     local a = ctrl[math.max(1, c - 1)][1]; local b = ctrl[math.min(#ctrl, c + 1)][1]
     local t = (b - a).Unit
     local at = Instance.new("Attachment"); at.Parent = hold
-    at.WorldCFrame = CFrame.fromMatrix(ctrl[c][1] + V3(0, 0.5, 0), t, Vector3.yAxis)
+    at.WorldCFrame = CFrame.fromMatrix(ctrl[c][1] + V3(0, 0.5, 0), t, V3(-t.Z, 0, t.X).Unit) -- beam width runs along the attachment's Y: keep it flat on the water
     att[c] = at
   end
   local layers = {{"ShadowHalo2", function(w) return w + 26 end, C(30, 110, 130), 0.86, 0, 0}, {"ShadowHalo", function(w) return w + 12 end, C(40, 150, 165), 0.8, 0, 0.02},
@@ -635,7 +635,7 @@ ST.S.nighttop2 = function(A)
       local d = (ctrl[c + 1][1] - ctrl[c][1]).Magnitude
       bm.CurveSize0 = 0; bm.CurveSize1 = 0
       bm.Width0 = L[2](ctrl[c][2]); bm.Width1 = L[2](ctrl[c + 1][2])
-      bm.FaceCamera = true; bm.Segments = 1
+      bm.FaceCamera = false; bm.Segments = 1
       bm.Color = ColorSequence.new(L[3]); bm.Transparency = NumberSequence.new(L[4])
       bm.LightEmission = L[5]; bm.LightInfluence = 0; bm.ZOffset = L[6]
       bm.Parent = hold
