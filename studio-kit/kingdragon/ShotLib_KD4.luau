@@ -295,8 +295,8 @@ mk(438, LT, function(lt, dur, S)
   if boat then if not X.h.ign then X.h.ign = true; boat:ignite() end; boat:seek(lt + 0.55) end
   townDo(lt, function(m, i, t) M.gesture(m, t, "cheer", 0.1 * (i % 4), {loop = true, seed = i}); K.face(m, "laugh") end)
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
-  return K.cam(OH + V3(-18 + 6 * u, 2.5, -96 + 6 * u), OH + V3(40, 13 + 5 * u, -74)), 58, 0.002
+  return K.cam(OH + V3(-18 + 6 * u, 8.2, -116), OH + V3(34, 16 + 6 * u, -74)), 62, 0.002
 end, {init = hbInit({noEmber = true, noShip = false, hero = false, town = true, init = function(S, dur, H)
-  townDo(0, function(m, i) local a = 3 + (i % 3) * 3; place(m, V3(OH.X - 4 + (i * 3.1) % 14 - 7, 6, OH.Z - 88 + (i % 4) * 2.2), OH + V3(40, 6, -74)) end)
+  townDo(0, function(m, i) local a = 3 + (i % 3) * 3; place(m, V3(OH.X - 28 + (i * 5.3) % 32, 6, OH.Z - 104 + (i % 3) * 3.2), OH + V3(40, 6, -74)) end)
 end}), far = 0.1, focus = 60, focusR = 60})
 return L
