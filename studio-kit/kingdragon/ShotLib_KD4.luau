@@ -173,10 +173,11 @@ mk(424, LT, function(lt, dur, S)
     -- last cut: from the kid's side, straight at the eye so the kid shows in the reflection
     local gp1 = E.LeftGaze.WorldPosition
     local dk = (hh.Position - gp1).Unit
-    local d2, s2 = 10, 1.2
+    local d2, s2 = 10, 3
     if ov then local t = string.split(ov, ","); d2, s2 = tonumber(t[1]) or d2, tonumber(t[2]) or s2 end
-    local rr = dk:Cross(V3(0, 1, 0)).Unit
-    return K.cam(gp1 + dk * d2 + rr * s2, gp1 + dk * 1.5), 26 - 4 * math.clamp((lt - 1.9) / 1.2, 0, 1), 0.002
+    local gr = E.RightGaze.WorldPosition
+    local out = V3(gp1.X - gr.X, 0, gp1.Z - gr.Z).Unit
+    return K.cam(gp1 + out * d2 + V3(0, -s2, 0), gp1 + V3(0, -0.8, 0)), 26 - 4 * math.clamp((lt - 1.9) / 1.2, 0, 1), 0.002
   end
   return K.cam(cpos, p), ({38, 34, 24})[seg + 1], 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 20, focusR = 20})
@@ -319,7 +320,7 @@ mk(432, LT, function(lt, dur, S)
   local mid = p:Lerp(mz, 0.45)
   -- face to face: in front of the lowered head along its gaze, just behind the kid, who is small in the foreground
   local fd = (mz - p); fd = fd.Magnitude > 0.1 and fd.Unit or cf.LookVector
-  local ov = workspace:GetAttribute("K432"); local bk, sd, uu = 6.5, 3.2, 0.4
+  local ov = workspace:GetAttribute("K432"); local bk, sd, uu = 12, 4.5, 1.0
   if ov then local t = string.split(ov, ","); bk, sd, uu = tonumber(t[1]), tonumber(t[2]), tonumber(t[3]) end
   local gz = E.LeftGaze.WorldPosition
   if hh then
