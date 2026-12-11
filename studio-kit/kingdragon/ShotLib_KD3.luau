@@ -17,7 +17,12 @@ local function hy(h) return 0.3 + (h:GetAttribute("Hip") or 3) end
 local function hero(S) return X.act(S, "Hero") end
 local function place(m, pos, face, y) if m then m:PivotTo(CF(pos.X, y or pos.Y, pos.Z) * ANG(0, M.yawOf(V3(face.X - pos.X, 0, face.Z - pos.Z)), 0)) end end
 local function show(m, names, on) for _, n in ipairs(names) do for _, d in ipairs(m:GetDescendants()) do if d.Name == n and d:IsA("BasePart") then d.Transparency = on and 0 or 1 end end end end
-local function soot(m, on) local h = m and m:FindFirstChild("Head"); if h then h.Color = on and Color3.fromRGB(58, 48, 44) or Color3.fromRGB(240, 200, 160) end end
+local function soot(m, on)
+  local h = m and m:FindFirstChild("Head"); if not h then return end
+  local o = X.h.sootPart
+  if on and not o then o = X.part("Soot", h.Size * 1.1, h.CFrame, Color3.fromRGB(30, 26, 24), Enum.Material.SmoothPlastic, Enum.PartType.Ball, 0.3); X.h.sootPart = o end
+  if o then o.Transparency = on and 0.3 or 1; if on then o.CFrame = h.CFrame end end
+end
 local function cutInit(o) return function(S, dur)
   X.clear(); X.cutaway(); if o and o.wall then X.frontWall(o.door) end
   local h = hero(S); if h then X.h.hero = h; h:SetAttribute("SkinC", h:FindFirstChild("Head") and h.Head.Color) end
@@ -61,7 +66,7 @@ end, {init = cutInit(), far = 0.5, focus = 9, focusR = 3})
 mk(405, LT, function(lt, dur, S)
   local E, h = X.h.ember, X.h.hero
   X.cues(E, {{0.9, function(E) E:sniff() end}}, lt, 0.65 + math.max(lt, 0) * 0.5); X.h.castle:seek(1.35 + math.max(lt, 0))
-  if h then place(h, R(-6, 0.3, -42), R(6, 0, -34), hy(h)); M.idle(h, lt); K.face(h, "deadpan"); K.over(h, {ls = {rad(160), 0, rad(8)}, le = {rad(-10), 0, 0}}) end
+  if h then place(h, R(0.5, 0.3, -47), R(6, 0, -34), hy(h)); M.idle(h, lt); K.face(h, "deadpan"); K.over(h, {ls = {rad(160), 0, rad(8)}, le = {rad(-10), 0, 0}}) end
   local z = sm(1.95, 2.2, lt)
   local pos = R(4, 0.8, -60 + 8 * sm(0, 3.4, lt))
   return K.cam(pos, R(6.5, 5.2, -38.3)), lerp(58, 26, z), 0.002 + 0.01 * math.exp(-((lt - 2.2) / 0.1) ^ 2)
@@ -77,6 +82,7 @@ mk(406, LT, function(lt, dur, S)
   local fl = math.exp(-((lt - 1.95) / 0.22) ^ 2)
   if not X.h.fb then X.h.fb = X.part("FireBall", V3(7, 7, 7), CF(pos), Color3.fromRGB(255, 140, 30), Enum.Material.Neon, Enum.PartType.Ball, 1) end
   X.h.fb.CFrame = CF(pos + V3(0, 0, 3)); X.h.fb.Transparency = 1 - clamp(fl * 1.2, 0, 1) * 0.92
+  if X.h.sooted then soot(h, true) end
   if lt >= 2.15 and not X.h.sooted then X.h.sooted = true; soot(h, true); X.puff(KID + V3(0, 5.5, -1), Color3.fromRGB(60, 56, 54), 26, 2.2, 1.6) end
   return K.cam(pos, R(3.4, 5.4, -44)), 40, 0.002 + 0.03 * math.exp(-((lt - 1.95) / 0.3) ^ 2)
 end, {init = cutInit(), far = 0.2, focus = 10, focusR = 12})
