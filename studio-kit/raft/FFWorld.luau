@@ -375,8 +375,9 @@ function W.palace(H)
   local P = K.folder("Palace", H)
   local base = V3(63790, 6, -2100)
   local stone = C(214, 200, 176)
-  local function st(name, size, cf) local p = part(P, name, size, cf, stone, M.Slate); tex(p, "quay", 8, C(255, 246, 230)); return p end
-  st("Keep", V3(110, 58, 60), CF(base + V3(0, 29, -30)))
+  local function st(name, size, cf) local p = part(P, name, size, cf, stone, M.Slate); tex(p, "quay", 5, C(255, 246, 230)); return p end
+  local function pl(name, size, cf) local p = part(P, name, size, cf, C(246, 232, 206), M.Plaster); tex(p, "plaster", 12, C(252, 240, 216)); return p end
+  pl("Keep", V3(110, 58, 60), CF(base + V3(0, 29, -30)))
   st("TowerW", V3(22, 78, 22), CF(base + V3(-58, 39, -12)))
   st("TowerE", V3(22, 78, 22), CF(base + V3(58, 39, -12)))
   for _, sx in ipairs({-1, 1}) do
@@ -389,8 +390,15 @@ function W.palace(H)
   for x = -54, 54, 6 do st("Merlon", V3(3.4, 4, 3.4), CF(base + V3(x, 60, 0))) end
   local by = 30
   st("BalconyFloor", V3(34, 2, 12), CF(base + V3(10, by - 1, 6)))
-  for x = -6, 26, 2.6 do cyl(P, "Baluster", base + V3(x, by, 11.4), base + V3(x, by + 3.4, 11.4), 0.45, C(236, 226, 206), M.Marble) end
-  st("Rail", V3(34, 1, 1.6), CF(base + V3(10, by + 3.8, 11.4)))
+  for x = -6, 26, 2.2 do cyl(P, "Baluster", base + V3(x, by, 11.4), base + V3(x, by + 2.5, 11.4), 0.4, C(236, 226, 206), M.Marble) end
+  st("Rail", V3(34, 0.8, 1.4), CF(base + V3(10, by + 2.8, 11.4)))
+  for _, x in ipairs({0, 20}) do
+    part(P, "BalconyBanner", V3(7, 13, 0.3), CF(base + V3(x, by + 8, 0.5)), C(176, 26, 40), M.Fabric)
+    part(P, "BalconyBannerTrim", V3(7.4, 0.8, 0.4), CF(base + V3(x, by + 14.4, 0.6)), C(236, 190, 70), M.Fabric)
+    part(P, "BalconyCrest", V3(3.4, 3.4, 0.2), CF(base + V3(x, by + 9, 0.8)) * ANG(0, 0, rad(45)), C(240, 200, 80), M.Fabric)
+  end
+  part(P, "BalconyDoor", V3(8, 12, 0.4), CF(base + V3(10, by + 6, 0.3)), C(70, 40, 28), M.WoodPlanks)
+  part(P, "BalconyArch", V3(10, 1.4, 0.8), CF(base + V3(10, by + 12.4, 0.5)), C(220, 200, 160), M.Marble)
   for _, x in ipairs({-6, 26}) do cyl(P, "Column", base + V3(x, by, 1.5), base + V3(x, by + 16, 1.5), 1.2, C(240, 232, 214), M.Marble) end
   part(P, "Canopy", V3(36, 1, 14), CF(base + V3(10, by + 16.5, 5)) * ANG(rad(-10), 0, 0), C(176, 30, 44), M.Fabric)
   for x = -8, 28, 3 do wedge(P, "Valance", V3(0.1, 1.6, 3), CF(base + V3(x, by + 15.2, 12.2)) * ANG(0, rad(90), rad(180)), (x % 6 == 0) and C(230, 180, 60) or C(176, 30, 44), M.Fabric) end

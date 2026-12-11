@@ -136,8 +136,8 @@ ST.S.king = function(A)
   CA.pose(king, CA.POSES.laugh2); CA.face(king, "laugh")
   local q = CA.cast("Queen", "Queen", p + V3(-7, 0, -1), V3(63990, 36, -1900), A); CA.pose(q, CA.POSES.laugh); CA.face(q, "laugh")
   local h = CA.cast("Herald", "Herald", p + V3(8, 0, -2), V3(63990, 36, -1900), A); CA.pose(h, CA.POSES.point); CA.face(h, "laugh")
-  local cam = CFrame.lookAt(p + V3(9, 1.8, 21), p + V3(0, 5.4, 0))
-  return {light = "ff_gold", cam = cam, V = 44}
+  local cam = CFrame.lookAt(p + V3(7, 4.6, 17), p + V3(0, 5.8, 0))
+  return {light = "ff_gold", cam = cam, V = 40}
 end
 
 -- 613 night top-down: the speck raft, the shadow bigger than the harbor slides under it
