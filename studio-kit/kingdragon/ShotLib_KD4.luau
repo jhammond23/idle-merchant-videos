@@ -183,16 +183,16 @@ local function linkSet(cf, t)
     if c >= 0 then x = a + b * c; y = b * sn else x = -a + b * c; y = b * sn end
     -- a bend: the whole link folds around its middle
     local z = bend * (math.abs(x) / (a + b)) ^ 2 * 3
-    pts[i + 1] = cf:PointToWorldSpace(V3(x, y, z))
+    pts[i + 1] = cf:PointToWorldSpace(V3(x, y, z) * 0.6)
   end
   for i = 1, N do
     local p0, p1 = pts[i], pts[i % N + 1]
     local m = (p0 + p1) / 2; local len = (p1 - p0).Magnitude
-    local pt = LINK.parts[i]; pt.Size = V3(0.7 - 0.2 * st, 0.7 - 0.2 * st, len + 0.15); pt.CFrame = CFrame.lookAt(m, p1)
+    local pt = LINK.parts[i]; pt.Size = V3(0.45 - 0.12 * st, 0.45 - 0.12 * st, len + 0.1); pt.CFrame = CFrame.lookAt(m, p1)
     local g = LINK.hot[i]
     local hotk = (i == 1 or i == 2 or i == 3 or i == 21 or i == 22 or i == 20) and 1 or 0
     g.Transparency = 1 - hotk * clamp(st * 1.4, 0, 1) * 0.95
-    g.Size = V3(0.35, 0.35, len * 0.9); g.CFrame = CFrame.lookAt(m, p1)
+    g.Size = V3(0.22, 0.22, len * 0.9); g.CFrame = CFrame.lookAt(m, p1)
   end
 end
 mk(425, LT, function(lt, dur, S)
@@ -203,7 +203,7 @@ mk(425, LT, function(lt, dur, S)
   local cam = W(13 - 3 * u, -11, 2.4)
   local ctr = W(5.5, -6.2, 2.2)
   if not LINK.parts or not LINK.parts[1] or not LINK.parts[1].Parent then linkBuild() end
-  local look = CFrame.lookAt(ctr, cam) * ANG(0, 0, rad(18))
+  local look = CFrame.lookAt(ctr, cam) * ANG(0, 0, rad(105))
   linkSet(look, lt + 0.5)
   return K.cam(cam, W(5.5, -6.0, 2.2)), lerp(38, 32, u), 0.0015
 end, {init = hbInit({soldiers = true, town = true}), far = 0.2, focus = 9, focusR = 4})
