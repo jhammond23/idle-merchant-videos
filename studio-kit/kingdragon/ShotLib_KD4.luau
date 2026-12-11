@@ -300,11 +300,19 @@ mk(430, LT, function(lt, dur, S)
   return K.cam(W(10 - 8 * u, -70 + 14 * u, 78), W(50, 6, 4)), 64, 0.002
 end, {init = hbInit({soldiers = true, town = true}), far = 0.05, focus = 100, focusR = 150, settle = 1.0})
 
+
+local function lowTarget(E, hh)
+  if not hh then return hh end
+  local d = hh.Position - E.RiderMount.WorldPosition
+  d = V3(d.X, 0, d.Z); d = d.Magnitude > 0.1 and d.Unit or V3(0, 0, 1)
+  local far = tonumber(workspace:GetAttribute("KFAR")) or 12
+  return hh.Position + d * far + V3(0, -1, 0)
+end
 -- ===== 431  Then, for the first time ever, it spoke. (it lowers its head to the kid, breathing embers; a profile two-shot) =====
 mk(431, LT, function(lt, dur, S)
   local E = X.h.E
   local hh = heroHead()
-  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.2, function(E) E:lowerHead(hh, 0.5) end}}, lt, 1.0)
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {0.2, function(E) E:lowerHead(lowTarget(E, hh)) end}}, lt, 1.0)
   townDo(lt, function(m, i, t) M.idle(m, t, i); K.face(m, "shock") end)
   if X.h.hero then M.idle(X.h.hero, lt); K.face(X.h.hero, "determined") end
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
@@ -315,7 +323,7 @@ end, {init = hbInit({town = true}), far = 0.1, focus = 22, focusR = 20})
 mk(432, LT, function(lt, dur, S)
   local E = X.h.E
   local hh = heroHead()
-  X.cues(E, {{-3.0, function(E) E:wingsOpen() end}, {-2.8, function(E) E:lowerHead(hh) end}, {0.05, function(E) E:speak(0.75) end}}, lt, 2.0)
+  X.cues(E, {{-3.0, function(E) E:wingsOpen() end}, {-2.8, function(E) E:lowerHead(lowTarget(E, hh)) end}, {0.05, function(E) E:speak(0.75) end}}, lt, 2.0)
   if X.h.hero then M.idle(X.h.hero, lt) end
   local p, cf = eyePos(E)
   local u = clamp((lt + 0.5) / (dur + 1.0), 0, 1)
@@ -347,7 +355,7 @@ end, {init = hbInit({town = true}), far = 0.1, focus = 25, focusR = 12})
 mk(433, LT, function(lt, dur, S)
   local E = X.h.E
   local hh = heroHead()
-  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {-0.4, function(E) E:lowerHead(hh) end}}, lt, 2.2)
+  X.cues(E, {{-0.5, function(E) E:wingsOpen() end}, {-0.4, function(E) E:lowerHead(lowTarget(E, hh)) end}}, lt, 2.2)
   local h = X.h.hero
   if h then
     local mount = E.RiderMount.WorldCFrame
