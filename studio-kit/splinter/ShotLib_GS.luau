@@ -903,7 +903,8 @@ mk(741, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = lerp(0, -30, u), headYaw = lerp(0, -40, u), gazeY = -10, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
   crowd(t, "lookup")
   local hp = headPos(g)
-  return look(O + V3(-6, 3.5, 30), hp + V3(0, -20, 0)), 66, 0.002
+  -- from the west side of the square (clear of the raised arm), past townsfolk up at the lowering face
+  return look((O + V3(-44, 3.2, -26)):Lerp(O + V3(-46, 3.4, -30), u), hp + V3(0, -16, 0)), 64, 0.002
 end, {settle = 3})
 
 -- 742 "Who charged a coin": the giant close, slow jaw (lip sync)
@@ -911,9 +912,10 @@ mk(742, "gs_noon", function(lt, dur, S, t)
   local j = lipAt("Giant", t)
   local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, brow = 0.2, jaw = clamp(j * 1.1, 0, 1), headPitch = -30, headYaw = -40, gazeY = -12, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
   local hp = headPos(g)
-  local f = (O + V3(0, 0, 10) - hp); f = V3(f.X, 0, f.Z).Unit
+  local el, er = gpart(g, "EyeL"), gpart(g, "EyeR")
+  local f = el and (el.WorldCFrame.LookVector + er.WorldCFrame.LookVector) or V3(-1, 0, 0); f = V3(f.X, 0, f.Z).Unit
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(hp + f * lerp(80, 66, u) + V3(0, -14, 0), hp + V3(0, -10, 0)), 40, 0.001
+  return look(hp + f * lerp(95, 80, u) + V3(0, -22, 0), hp + V3(0, -12, 0)), 44, 0.001
 end, {settle = 3})
 
 -- 743 "to pull my splinter?": the splinter held up between two fingers over the crowd
@@ -922,7 +924,7 @@ mk(743, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, jaw = clamp(j * 1.1, 0, 1), headPitch = -30, headYaw = -40, gazeY = -12, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
   crowd(t, "lookup")
   local pp = gpart(g, "PinchPoint"); local p = pp and pp.WorldPosition or O + V3(0, 150, 60)
-  return look(O + V3(-12, 4, 34), p), 58, 0.002
+  return look(O + V3(-44, 3.2, -26), p), 60, 0.002
 end, {settle = 3})
 
 -- 744 the whole town pointed at the king: reverse from behind the king, every finger on him
