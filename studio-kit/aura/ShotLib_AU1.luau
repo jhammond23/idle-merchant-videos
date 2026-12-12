@@ -56,9 +56,9 @@ mk(901, "au_f0", function(lt, dur, S, t)
     H.heroAura(S, h, ts, {storyT = ts, trailLen = 2.8, drift = V3(0, 0.3, -0.6)})
   end
   local z = sm(0, 0.3, lt)
-  local V = lerp(H.knob(7, 80), H.knob(8, 72), z) - 1.5 * sm(0.3, dur, lt)
-  local cam = F0 + V3(H.knob(1, 5.6), H.knob(2, 2.0), H.knob(3, 8.0)) + V3(0, 0, lt * 0.9)
-  return look(cam, F0 + V3(H.knob(4, -0.8), H.knob(5, 5.4), H.knob(6, -4)) + V3(0, 0, lt * 0.9)), V, 0.0015
+  local V = lerp(H.knob(7, 84), H.knob(8, 76), z) - 1.5 * sm(0.3, dur, lt)
+  local cam = F0 + V3(H.knob(1, 3.6), H.knob(2, 1.1), H.knob(3, 6.7)) + V3(0, 0, lt * 0.9)
+  return look(cam, F0 + V3(H.knob(4, -0.6), H.knob(5, 5.6), H.knob(6, -3)) + V3(0, 0, lt * 0.9)), V, 0.0015
 end, {far = 0.12, focus = 11, focusR = 60, pad = 0, init = function(S) end})
 
 -- ===================== 902 shows every kid's aura: the small girl, rose light up the vein, a bloom of petals =====================

@@ -433,19 +433,19 @@ function X.skyDome(par)
   end
   return {F = F, rings = rings, stars = stars}
 end
-X.PALESKY = C(214, 218, 228)
+X.PALESKY = C(132, 136, 150)
 X.BLACKSKY = C(5, 5, 16)
 -- show: 0..1 (the pale neutral sky fades in with the drain); cover: 0..1 (the black pours from the zenith down to 'edge' degrees)
 function X.skySet(h, cover, edge, show)
   edge = edge or 42
   show = show or 1
-  local soft = 12
+  local soft = 20
   local front = 90 - (90 - edge) * clamp(cover, 0, 1)
   for _, rg in ipairs(h.rings) do
     local a = (cover > 0) and clamp((rg.e - (front - soft)) / soft, 0, 1) or 0
     a = a * a * (3 - 2 * a)
     -- below the band the sky is a pale bright grey; a little warmer white right at the horizon
-    local pale = X.PALESKY:Lerp(C(238, 238, 242), clamp((20 - rg.e) / 20, 0, 1))
+    local pale = X.PALESKY:Lerp(C(150, 150, 156), clamp((20 - rg.e) / 20, 0, 1))
     local col = pale:Lerp(X.BLACKSKY, a)
     local tr = 1 - show
     for _, p in ipairs(rg.parts) do p.Color = col; p.Transparency = tr end
