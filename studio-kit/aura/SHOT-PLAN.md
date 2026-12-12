@@ -256,3 +256,28 @@ Nothing in the beats, words, cut times or the checklist changed. These are build
 - **s955:** head-on from 15 studs, slightly high (the eyes sit high on this rig's head; the black rings low on the snout are its nostrils).
 - **s957:** camera STOP + (0, 0.9, 12.5) looking up to (0, 15, −14), V 86→90, pull back to 12.5.
 - **Uploads:** none. `upload_image` of five sprite PNGs was refused by the tool ("Image Url is not trusted"); all particles use built-in textures.
+
+## Builder changes at Gate 2 (12-12, AU builder)
+Beats, words and cut times unchanged. Fixes A-F from the Gate 1 review, then the Gate 2 shots. All in the kit (`studio-kit/aura/`, last commit 6d6862a0).
+- **A Stars:** the starfall is now scripted 4-point glints drawn at runtime (EditableImage on BillboardGuis: bright core, soft halo, four tapered rays, a faint diagonal cross), silver to pale-blue/indigo tints, slow fall with drift and a slow twinkle, 16 big stars with a cross-flare; the dust layer is indigo and about a third as dense. The sky is a smooth dome mesh (per-vertex colour): deep indigo zenith (10, 10, 40) to (30, 30, 90) at the edge, a milky band (70, 72, 140) with 150 band stars. Particle emitters and beams cannot show runtime images, so every soft sprite is a billboard.
+- **B Eyes:** the silver face set keeps a dark pupil: a dark limbal ring, a silver-to-pale-blue iris, two catchlights. A billboard halo, a small core and a thin glint sit just in front of each eye (pulled toward the camera in code; never with StudsOffset, which hides billboards under the rolled portrait camera). The trails are chains of soft glow puffs (an indigo haze, a silver sheath, a thin bright line) that taper and fade to nothing and follow the eye's last 1.5 s of motion; `flow` lets a shot send them sideways or up when the face looks at the lens.
+- **C The pool:** a disc of night on the cobbles (indigo, lighter in the middle, a milky band, 70 twinkling star glints inside it, a feathered rim, a soft reflection blob of him toward the camera). s935 now cranes from ground level to a high three-quarter (about 40 degrees down) and never goes top-down. The hero's rim Highlight is off whenever the pool is out (it drew his boots' outline inside the pool).
+- **D The dragon's silver eyes:** the iris is matte pale blue (no chrome) with the same halo, core, glint and short trail as his, placed in front of the eye globe.
+- **E Frame 0 (s901):** story moment 64.8; the hero walks away from the split stone toward the lens, body half-turned, face in three-quarter looking back, hands in pockets, hay; camera F0 + (1.6, 1.5, 7.6) aimed at F0 + (-1.6, 6.8, -9), V 80 to 72; night only above 51 degrees. Brightness: mean 102.0, black 33.6 % (PASS). Also fixed: the sky dome floated about 107 studs up, so the real blue sky showed as strips above the roofs.
+- **F The last frame (s957):** low angle, the hero big on the left; the dragon's head lowered beside him at his height (head at STOP + (4, 3.4, -9.5), turned 46 degrees to face the lens), both silver-eyed faces in frame, the wings open behind, a heavy star rain, the gold collar lying crest-up in front. Camera STOP + (2.6, 1.75, 5.4) pulling back 1.4 studs, V 70 to 76. The head starts beside him (where s956 leaves it) and settles in the first 1.3 s.
+- **s923:** close two-shot instead of the extreme wide profile: the hero strolls past in the foreground, the frozen prince and his pillar behind him. Every extreme-wide profile we tried was blocked by the crowd standing between 18 and 39 studs from the stone.
+- **s924:** a medium close-up from the front, the split stone over his shoulder, with focus sliding to the stone.
+- **s926:** ground-level camera behind him, outside the dais (the dais is 15 studs across), moving out with the ring. The ring is a bright soft rim on the cobbles.
+- **s928:** the grade follows the wave (hush daylight to the drained preset); the camera travels from a high wide shot down to the prince's grey sleeves.
+- **s931/s932:** a true profile, with the trails streaming back past his ear; s932 is from low behind him, the ribbons running toward the lens.
+- **s937:** the camera is 10.5 to 12 studs from the prince, outside the pillar's glow, with the pillar at 45 % for this shot (from inside the glow the frame went white).
+- **s946:** close three-quarter, slightly low, locked; lip sync from `AU_LipSync` (Hero 80.99-83.75; King and Reader lines also generated).
+- **s947:** a close-up on the prince's face from just above his eyes. A pebble no longer blocks it.
+- **s949:** worm's-eye beside him, looking up past his head to the neck and wings (see weak spots).
+- **s950:** high over the king's hands on the rail, looking down on the ring of townsfolk backing away.
+- **s951:** frontal medium, locked; the lowered snout right behind his shoulder.
+- **s952:** a steady tilt from the chest and the gold collar up to the proud head, no whip pan. The king's wave is not in frame (see weak spots).
+- **s953:** beside the golden eye, coming down with the head.
+- **s954:** three-quarter from behind the head: the closing golden eye on the left, the boy standing in the pool beyond.
+- **s956:** the head comes down beside him (STOP + (6.5, 3.4, -2.5)) so his profile and the dragon's silver eye line up for the long-lens two-shot (from his left, V 30).
+- **Checklist line changed:** "straight down on the pool (end of s935)" now reads "high three-quarter on the pool (end of s935)".
