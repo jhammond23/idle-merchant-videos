@@ -220,8 +220,8 @@ mk(605, "ff_gold", function(lt, dur, S, t)
   tick(S, S._cr, t)
   local H = mark(S, "sonHead")
   local u = sm(-0.4, dur + 0.4, lt)
-  local pos = H + V3(2.6, -3.2, 4.4):Lerp(V3(2.2, -3.0, 3.8), u)
-  return look(pos, H + V3(0, -0.4, 0)), 46, 0.0015
+  local pos = H + V3(1.4, -4.0, 8.0):Lerp(V3(1.1, -3.9, 7.0), u)
+  return look(pos, H + V3(0, -0.3, 0)), 44, 0.0015
 end, {need = {"CaptainSon"}, focus = 5.5, focusR = 2.5, far = 0.45,
   init = function(S) openingInit(S, {{"laugh", 3}, {"cheer", 1}, {"idle", 1}}, V3(64000, 5, -1900), 120, 0, "overlooked") end})
 
