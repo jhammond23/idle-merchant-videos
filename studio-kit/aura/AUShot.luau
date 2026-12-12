@@ -389,6 +389,44 @@ function H.dragonEyes()
   if not (a and b) then return nil end
   return (a + b) / 2, a, b
 end
+-- the dragon's silver eyes: a silver Neon shell over each eye globe (under the lids), a glow and silver smoke ribbons (3x the hero's)
+function H.dragonSilver(on, o)
+  o = o or {}
+  local E = WS.E; if not E then return end
+  WS.dSil = WS.dSil or {}
+  for k, side in ipairs({1, -1}) do
+    local g = E.Model:FindFirstChild("Eye globe " .. side)
+    local gp = g and g:FindFirstChildWhichIsA("BasePart")
+    local h = WS.dSil[k]
+    if not (h and h.p and h.p.Parent) then
+      local f = X.sub("DragonSilver")
+      local p = K.part(f, "SilverEye" .. k, V3(1, 1, 1), CF(0, -500, 0), C(226, 234, 255), Enum.Material.Neon, Enum.PartType.Ball); p.CastShadow = false
+      local pl = K.plight(p, C(200, 216, 255), 0, 9, false)
+      local a0 = Instance.new("Attachment"); a0.Parent = p
+      local tail = X.invis(f, "SilverTail" .. k, CF(0, -500, 0)); local a1 = Instance.new("Attachment"); a1.Parent = tail
+      local beams = {}
+      for j, spec in ipairs({{0.3, 0.05, 0.35, ""}, {0.8, 2.6, 0.55, K.SPR.smoke}}) do
+        local b = Instance.new("Beam"); b.Attachment0 = a0; b.Attachment1 = a1; b.Width0 = spec[1]; b.Width1 = spec[2]; b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0; b.Segments = 24
+        b.Texture = spec[4]; b.TextureMode = Enum.TextureMode.Wrap; b.TextureLength = 4; b.TextureSpeed = 0.3
+        b.Color = ColorSequence.new(X.SILVER, X.PALEBLUE); b.Transparency = NumberSequence.new(1); b.Parent = p
+        beams[j] = {b = b, t = spec[3]}
+      end
+      h = {p = p, pl = pl, tail = tail, beams = beams}; WS.dSil[k] = h
+    end
+    if gp and on > 0 then
+      local cf, sz = gp.CFrame, gp.Size
+      h.p.Size = sz * 1.015; h.p.CFrame = cf
+      h.p.Transparency = 1 - 0.95 * on
+      h.pl.Brightness = 3 * on
+      local back = -(E.Model:GetPivot().LookVector)
+      h.tail.CFrame = CF(cf.Position + back * (o.len or 14) + V3(side * 4, 5, 0))
+      for _, bb in ipairs(h.beams) do bb.b.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1 - (1 - bb.t) * on), NumberSequenceKeypoint.new(1, 1)}); bb.b.CurveSize0 = 3 * side; bb.b.CurveSize1 = -2 * side end
+    else
+      h.p.CFrame = CF(0, -500, 0); h.pl.Brightness = 0
+      for _, bb in ipairs(h.beams) do bb.b.Transparency = NumberSequence.new(1) end
+    end
+  end
+end
 -- the furnace seams of Astra's rig become the gold belly plates (grey after the drain, until the colour wave reaches them)
 function H.dragonSeams()
   local E = WS.E; if not E then return end
