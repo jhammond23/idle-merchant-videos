@@ -161,9 +161,17 @@ mk(843, "ct_freeze", function(lt, dur, S, t)
   end
   local kp = kingHead(kg)
   local u = sm(-0.15, dur + 0.15, lt)
-  -- from his front-right, past the bowl: his empty open hand big in the foreground, his face and crown above it, tilted
-  return look(kp + V3(H.knob(1, -4.0), H.knob(2, 0.3), lerp(H.knob(3, 5.0), H.knob(4, 4.6), u)), kp + V3(0, H.knob(5, -0.6), -0.4)) * ANG(0, 0, rad(-11)), H.knob(6, 50), 0.0008
-end, {far = 0.3, focus = 6, focusR = 3})
+  -- medium, dutch tilt, from his front-left: his face (blank, then the slow sly smile) high in frame,
+  -- the empty spot on the cloth where the gold bag sat low in frame (its pressed ring and two dropped coins)
+  return look(kp + V3(lerp(H.knob(1, -8.6), H.knob(2, -8.0), u), H.knob(3, 0.3), H.knob(4, 4.2)), kp + V3(H.knob(5, -0.7), H.knob(6, -1.5), H.knob(7, 0.9))) * ANG(0, 0, rad(-11)), H.knob(8, 46), 0.0008
+end, {init = function(S)
+  -- the empty spot: a faint pressed ring in the cloth and two coins the bag left behind
+  local f = H.props()
+  local ring = K.disc(f, "BagMark", SOUP + V3(2.0, 3.93, 2.05), 1.5, 0.02, C(214, 202, 178), Enum.Material.Fabric)
+  for i, q in ipairs({V3(1.55, 3.955, 1.55), V3(2.35, 3.955, 2.6)}) do
+    local c = K.disc(f, "Coin", SOUP + q, 0.34, 0.06, C(236, 186, 70), Enum.Material.Metal); c.CFrame = c.CFrame * ANG(rad(i * 7), 0, 0)
+  end
+end, far = 0.3, focus = 9.5, focusR = 3})
 
 -- ===================== 844 The king said, (low angle: he stands up, the only other thing moving in the town) =====================
 mk(844, "ct_freeze", function(lt, dur, S, t)
