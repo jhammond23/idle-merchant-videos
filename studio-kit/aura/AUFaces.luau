@@ -4,7 +4,8 @@
 -- talk0/talk1/talk2/talkO (quiet lip-sync shapes with the same half-lidded eyes). Image left = his right side (the hay corner).
 local F = {}
 local AS = game:GetService("AssetService")
-local NAMES = {unbothered = true, smirk = true, blink = true, down = true, talk0 = true, talk1 = true, talk2 = true, talkO = true, smirkTalk = true}
+local NAMES = {unbothered = true, smirk = true, blink = true, down = true, talk0 = true, talk1 = true, talk2 = true, talkO = true, smirkTalk = true,
+  silver = true, silverSmirk = true, silverTalk0 = true, silverTalk1 = true, silverTalk2 = true, silverTalkO = true, silverBlink = true}
 function F.has(name) return NAMES[name] == true end
 local N = 512
 local function blend(b, x, y, c, a)
@@ -79,7 +80,12 @@ local function eyes(b, lid, look, o)
     local rx, ry = 30, 44
     local top = cy - ry + lid * 2 * ry           -- the lid line height at the centre
     local function lidY(x) local u = (x - cx) / rx; return top + 6 * u * u * (1 - lid) + (k == 1 and -1 or 1) * u * 2 end
-    if lid < 0.97 then
+    if lid < 0.97 and o.silver then
+      local clip = function(x, y) return math.clamp(y - lidY(x), 0, 1) end
+      ellipse(b, cx, cy, rx, ry, {150, 166, 220}, clip)
+      ellipse(b, cx, cy + 6, rx * 0.8, ry * 0.8, {214, 224, 255}, clip)
+      ellipse(b, cx, cy + 8, rx * 0.5, ry * 0.5, {250, 252, 255}, clip)
+    elseif lid < 0.97 then
       local clip = function(x, y) return math.clamp(y - lidY(x), 0, 1) end
       ellipse(b, cx, cy, rx, ry, EYE, clip)
       -- a warm brown iris ring low in the eye, and the two highlights
@@ -119,7 +125,13 @@ local function mouth(b, kind)
 end
 local function draw(name)
   local b = buffer.create(N * N * 4)
-  if name == "blink" then
+  local sil = name:sub(1, 6) == "silver"
+  if sil then
+    local rest = name:sub(7)
+    local m = ({[""] = "flat", Smirk = "smirk", Talk0 = "talk0", Talk1 = "talk1", Talk2 = "talk2", TalkO = "talkO"})[rest] or "flat"
+    eyes(b, rest == "Blink" and 1.0 or 0.42, 2, {silver = true}); brows(b, rest == "Smirk" and {lift = 2, cock = 6} or nil)
+    mouth(b, m)
+  elseif name == "blink" then
     eyes(b, 1.0, 0); brows(b)
     mouth(b, "flat")
   elseif name == "down" then

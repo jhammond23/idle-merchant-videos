@@ -95,9 +95,13 @@ end
 local HEROFACE = setmetatable({}, {__mode = "k"})
 -- prewarm the hero's face images (EditableImages) before anything else uses the budget
 do local okF, AF = pcall(function() return require(RS:WaitForChild("AUFaces")) end)
-  if okF and AF and not RunS:IsServer() or (okF and AF and not RunS:IsRunning()) then for _, n in ipairs({"unbothered", "down", "blink", "smirk", "smirkTalk", "talk0", "talk1", "talk2", "talkO"}) do pcall(AF.image, n) end end end
+  if okF and AF and not RunS:IsServer() or (okF and AF and not RunS:IsRunning()) then for _, n in ipairs({"unbothered", "down", "blink", "smirk", "smirkTalk", "talk0", "talk1", "talk2", "talkO", "silver", "silverSmirk", "silverBlink", "silverTalk0", "silverTalk1", "silverTalk2", "silverTalkO"}) do pcall(AF.image, n) end end end
 function H.face(m, name)
   if not m then return end
+  if m:GetAttribute("IsHero") and m:GetAttribute("Silver") then
+    local map = {unbothered = "silver", smirk = "silverSmirk", blink = "silverBlink", down = "silver", talk0 = "silverTalk0", talk1 = "silverTalk1", talk2 = "silverTalk2", talkO = "silverTalkO", smirkTalk = "silverSmirk"}
+    name = map[name] or name
+  end
   if m:GetAttribute("IsHero") then
     if HEROFACE[m] ~= name then HEROFACE[m] = name; pcall(CA.heroFace, m, name) end
   elseif m:GetAttribute("Fc") ~= name then m:SetAttribute("Fc", name); if SC then pcall(SC.face, m, name) end end
@@ -237,6 +241,8 @@ function H.heroAura(S, m, t, o)
   -- eyes
   if m then
     local eh = S._eyes; if not (eh and eh.F and eh.F.Parent) then eh = X.eyes(m); S._eyes = eh end
+    local eon = o.eyes or a.eyes
+    if (eon > 0.5) ~= (m:GetAttribute("Silver") == true) then m:SetAttribute("Silver", eon > 0.5 or nil); HEROFACE[m] = nil end
     X.eyesSet(eh, o.eyes or a.eyes, {len = o.trailLen or (a.slow and 3.6 or 2.4), drift = o.drift, curl = o.curl, wisp = 1, ts = a.slow and 0.4 or 1, wscale = o.wscale})
     X.rim(m, o.rim or a.rim)
     X.backLight(X.sub("Lights"), m, (o.rim or a.rim))

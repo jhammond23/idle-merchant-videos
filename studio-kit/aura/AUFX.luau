@@ -217,7 +217,7 @@ end
 
 -- ===================== the hero's aura: STARFALL =====================
 -- eyes: two Neon spheres + PointLights on his FaceHead; smoke ribbons (Beams to trailing attachments); wisps
-X.EYE = {x = 0.168, y = 0.1, z = 0.385, d = 0.16}    -- FaceHead-local fractions of its size (tuned on camera)
+X.EYE = {x = 0.15, y = 0.1, z = 0.4, d = 0.16}    -- FaceHead-local fractions of its size (tuned on camera)
 function X.eyes(m)
   local fh = m:FindFirstChild("FaceHead"); if not fh then return nil end
   local old = m:FindFirstChild("AuraEyes"); if old then old:Destroy() end
@@ -255,7 +255,7 @@ end
 function X.eyesSet(h, on, o)
   if not h then return end
   o = o or {}
-  local over = ((on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16) * 0.78
+  local over = ((on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16) * 0.45
   local fh = h.fh
   for k, e in ipairs(h.eyes) do
     e.p.CFrame = fh.CFrame * e.off
