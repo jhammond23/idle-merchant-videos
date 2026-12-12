@@ -415,14 +415,14 @@ mk(711, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 0, sigh = 0.5 + 0.5 * sin(lt * 3), blink = 1, rightArm = "buried"})
   if S._birds then birdsUpdate(S._birds, lt, 0.2) end
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(O + V3(-66, 28.5, 64):Lerp(O + V3(-62, 29.5, 64), u), O + V3(-30, 70, 260)), 62, 0.003 + 0.004 * sm(0.1, 0.4, lt) * (1 - sm(0.9, 1.4, lt))
+  return look((O + V3(-66, 28.5, 64)):Lerp(O + V3(-62, 29.5, 64), u), O + V3(-30, 70, 260)), 62, 0.003 + 0.004 * sm(0.1, 0.4, lt) * (1 - sm(0.9, 1.4, lt))
 end, {init = function(S) S._birds = birds(S, O + V3(-30, 150, 220), 46, 7) end})
 
 -- 712 everybody calls it thunder: townsfolk look up at a cloudless sky, puzzled
 mk(712, "gs_noon", function(lt, dur, S, t)
   crowd(t, "puzzle")
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(O + V3(-24, 2.0, 34):Lerp(O + V3(-22, 2.2, 31), u), O + V3(-14, 30, 4)), 58, 0.002
+  return look((O + V3(-24, 2.0, 34)):Lerp(O + V3(-22, 2.2, 31), u), O + V3(-14, 30, 4)), 58, 0.002
 end)
 
 -- 713 I haul rocks at the quarry: low tracking beside the kid carrying a rock bigger than his torso, dusty sunbeams
@@ -471,7 +471,7 @@ mk(716, "gs_noon", function(lt, dur, S, t)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.laugh, P.laugh2, sin(t * 8) * 0.5 + 0.5, t, 1)); face(kg, "laugh") end
   crowd(t, "laugh")
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(O + V3(11, 1.4, 17):Lerp(O + V3(10, 1.6, 15), u), O + V3(0, 4.5, 2)), 54, 0.002
+  return look((O + V3(11, 1.4, 17)):Lerp(O + V3(10, 1.6, 15), u), O + V3(0, 4.5, 2)), 54, 0.002
 end)
 
 -- 717 the stone was warm: macro on the rope-wrapped hands, a heat shimmer and thin steam
@@ -480,7 +480,7 @@ mk(717, "gs_noon", function(lt, dur, S, t)
   local h = kd and kd:FindFirstChild("RightHand")
   local hp = h and h.Position or O + V3(1, 4, 5)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(hp + V3(2.6, 0.9, 2.4):Lerp(hp + V3(2.0, 0.7, 1.8), u), hp + V3(-0.6, 0.1, -0.6)), 36, 0.001
+  return look((hp + V3(2.6, 0.9, 2.4)):Lerp(hp + V3(2.0, 0.7, 1.8), u), hp + V3(-0.6, 0.1, -0.6)), 36, 0.001
 end, {init = function(S)
   emitterAt(S, "Steam", O + V3(0, 5.5, 4.2), {box = V3(6, 2, 2), rate = 26, col = C(255, 255, 255), s0 = 0.5, s1 = 1.8, a0 = 0.75, a1 = 0.9, l0 = 1.2, l1 = 2.2, v0 = 0.6, v1 = 1.4, acc = V3(0, 1.4, 0), shape = Enum.ParticleEmitterShape.Box, li = 0.5})
   emitterAt(S, "Shimmer", O + V3(0, 6, 3.5), {box = V3(5, 1, 1), rate = 40, col = C(255, 230, 200), s0 = 0.08, s1 = 0.05, a0 = 0.4, a1 = 0.7, l0 = 0.6, l1 = 1.0, v0 = 1.5, v1 = 2.5, acc = V3(0, 2, 0), shape = Enum.ParticleEmitterShape.Box, le = 0.8})
@@ -492,7 +492,7 @@ mk(718, "gs_noon", function(lt, dur, S, t)
   crowd(t, "laugh")
   local hd = kd and kd:FindFirstChild("Head"); local hp = hd and hd.Position or O + V3(0, 5, 5.6)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(hp + V3(3.6, 0.3, 2.8):Lerp(hp + V3(2.7, 0.25, 2.1), u), hp + V3(0, 0.05, 0)), 36, 0.001
+  return look((hp + V3(3.6, 0.3, 2.8)):Lerp(hp + V3(2.7, 0.25, 2.1), u), hp + V3(0, 0.05, 0)), 36, 0.001
 end, {focus = 3.5})
 
 -- 719 the hill groaned again: long lens from the square past the stone to the hill; a tree on it sways
@@ -509,7 +509,7 @@ mk(720, "gs_noon", function(lt, dur, S, t)
   if kd then pose(kd, mix(P.hugstone, {neck = {0.25, 2.4 * 0.5, 0}, waist = {-0.2, 0.5, 0}, rs = {1.3, 0, -0.4}, ls = {1.3, 0, 0.4}, re = {1.0, 0, 0}, le = {1.0, 0, 0}}, sm(0, 0.5, lt), t, 3)); face(kd, "shocked") end
   local hd = kd and kd:FindFirstChild("Head"); local hp = hd and hd.Position or O + V3(0, 5, 5.6)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(hp + V3(-2.6, 0.5, -3.2):Lerp(hp + V3(-1.6, 0.4, -2.0), u), hp + V3(0, 0, 0)), 44, 0.001
+  return look((hp + V3(-2.6, 0.5, -3.2)):Lerp(hp + V3(-1.6, 0.4, -2.0), u), hp + V3(0, 0, 0)), 44, 0.001
 end, {focus = 3})
 
 -- 721 it was the stone saying "ouch": the stone flinches; dust jumps from the cracks; the sword quivers
@@ -528,7 +528,7 @@ mk(722, "gs_noon", function(lt, dur, S, t)
   local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.hugstone, P.hugstone, 0, t, 3)); face(kd, "determined") end
   crowd(t, "gasp")
   local u = sm(-0.4, dur + 0.3, lt)
-  return look(O + V3(4.2, 12.5, 5.2):Lerp(O + V3(4.6, 6.5, 9.2), u), (O + V3(0, 12, 0)):Lerp(O + V3(0, 4, 5), u)), 42, 0.001
+  return look((O + V3(4.2, 12.5, 5.2)):Lerp(O + V3(4.6, 6.5, 9.2), u), (O + V3(0, 12, 0)):Lerp(O + V3(0, 4, 5), u)), 42, 0.001
 end)
 
 -- 723 I pulled out the whole stone: low; the stone lifts out of the cobbles; cracks run; setts pop
@@ -703,7 +703,7 @@ mk(737, "gs_noon", function(lt, dur, S, t)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.shout, P.shout, 0, t, 1)); face(kg, "angry") end
   crowd(t, "lookup")
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(O + V3(14, 2.4, -36):Lerp(O + V3(12, 2.6, -40), u), BAL + V3(0, 2, 0)), 54, 0.002
+  return look((O + V3(14, 2.4, -36)):Lerp(O + V3(12, 2.6, -40), u), BAL + V3(0, 2, 0)), 54, 0.002
 end, {settle = 3})
 
 -- 738 "Everything under my town is mine!": low medium under the balcony rail, lip sync
@@ -711,7 +711,7 @@ mk(738, "gs_noon", function(lt, dur, S, t)
   wind(0.1, 0, t * 3)
   local kg = act(S, "King"); if kg then local j = talk(kg, t, "King"); pose(kg, mix(P.shout, {rs = {2.7, 0, 0.25}, re = {0.3, 0, 0}, waist = {-0.3, 0, 0}, neck = {0.5 + j * 0.15, 0, 0}, ls = {0.55, 0, -0.35}, le = {1.4, 0, 0}}, sin(t * 6) * 0.5 + 0.5, t, 1)) end
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(BAL + V3(5.5, -6.5, 15):Lerp(BAL + V3(4.5, -6, 12.5), u), BAL + V3(0, 3.2, 1.5)), 40, 0.002
+  return look((BAL + V3(5.5, -6.5, 15)):Lerp(BAL + V3(4.5, -6, 12.5), u), BAL + V3(0, 3.2, 1.5)), 40, 0.002
 end, {settle = 3})
 
 -- 739 "Kneel, giant!": over the king's shoulder up at the giant's calm face far above
@@ -729,7 +729,7 @@ mk(740, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, slide = 1, blink = 0.12 + 0.6 * sm(0.6, 0.8, lt) * (1 - sm(0.8, 1.0, lt)), headPitch = 2, headYaw = 12, gazeX = 8, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
   local hp = headPos(g)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(O + V3(170, 40, -170):Lerp(O + V3(160, 46, -160), u), hp:Lerp(O + V3(0, 40, -40), 0.45)), 58, 0.002
+  return look((O + V3(170, 40, -170)):Lerp(O + V3(160, 46, -160), u), hp:Lerp(O + V3(0, 40, -40), 0.45)), 58, 0.002
 end, {settle = 3})
 
 -- 741 the giant asked: from the crowd looking up as the head lowers over the rooftops
@@ -765,7 +765,7 @@ mk(744, "gs_noon", function(lt, dur, S, t)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.gasp, P.gulp, sm(0.6, 1.4, lt), t, 1)); face(kg, "shock") end
   crowd(t, "point", {at = BAL + V3(0, 4, 0), t0 = -0.1})
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(BAL + V3(3.5, 6.5, -5.5):Lerp(BAL + V3(3.0, 7.5, -6.5), u), O + V3(-2, 0, 12)), 56, 0.002
+  return look((BAL + V3(3.5, 6.5, -5.5)):Lerp(BAL + V3(3.0, 7.5, -6.5), u), O + V3(-2, 0, 12)), 56, 0.002
 end, {settle = 3})
 
 -- 745 the giant held out his palm to the king: side wide, the open palm arrives before the balcony
@@ -792,7 +792,7 @@ mk(746, "gs_noon", function(lt, dur, S, t)
   local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.cool, P.cool, 0, t, 3)); face(kd, "determined") end
   local kg = act(S, "King"); if kg then pose(kg, mix(P.gulp, P.gulp, 0, t, 1)); face(kg, "shock") end
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(O + V3(3.5, 9.4, -63):Lerp(O + V3(3, 9.2, -65.5), u), BAL + V3(0, 2, 0)), 52, 0.002
+  return look((O + V3(3.5, 9.4, -63)):Lerp(O + V3(3, 9.2, -65.5), u), BAL + V3(0, 2, 0)), 52, 0.002
 end, {settle = 3})
 -- 747 "You charged for every pull,": low angle on the kid, cool (lip sync)
 mk(747, "gs_noon", function(lt, dur, S, t)
@@ -807,7 +807,7 @@ mk(748, "gs_noon", function(lt, dur, S, t)
   local kd = act(S, "QuarryKid"); if kd then talk(kd, t, "Hero", "grin1"); pose(kd, mix(P.cool, P.cool, 0, t, 3)) end
   local hd = kd and kd:FindFirstChild("Head"); local hp = hd and hd.Position or O + V3(0, 13, -72)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(hp + V3(-1.2, -0.6, -3.4):Lerp(hp + V3(-0.9, -0.5, -2.6), u), hp + V3(0, 0.1, 0)), 40, 0.001
+  return look((hp + V3(-1.2, -0.6, -3.4)):Lerp(hp + V3(-0.9, -0.5, -2.6), u), hp + V3(0, 0.1, 0)), 40, 0.001
 end, {settle = 3, focus = 3})
 -- 749 the king gulped: tight
 mk(749, "gs_noon", function(lt, dur, S, t)
@@ -847,7 +847,7 @@ mk(752, "gs_gold", function(lt, dur, S, t)
   riverUpdate(S._coins, lt + 3.2, front); riverBodyUpdate(S._body, front - 8, 0.6)
   crowd(t, "cheer")
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(O + V3(48, 96, 58):Lerp(O + V3(40, 102, 50), u), O + V3(0, 0, -30)), 56, 0.001
+  return look((O + V3(48, 96, 58)):Lerp(O + V3(40, 102, 50), u), O + V3(0, 0, -30)), 56, 0.001
 end, {settle = 3, init = function(S) riverInit(S, 1400) end})
 -- 753 they filled the giant's palm: low across the palm heaping with coins
 mk(753, "gs_gold", function(lt, dur, S, t)
@@ -867,7 +867,7 @@ end})
 -- 754 the square: the square knee-deep in gold, people wading and laughing
 mk(754, "gs_gold", function(lt, dur, S, t)
   crowd(t, "wade")
-  return look(O + V3(26, 5, 34):Lerp(O + V3(23, 5.5, 30), sm(-0.5, dur + 0.5, lt)), O + V3(0, 3, 0)), 60, 0.002
+  return look((O + V3(26, 5, 34)):Lerp(O + V3(23, 5.5, 30), sm(-0.5, dur + 0.5, lt)), O + V3(0, 3, 0)), 60, 0.002
 end, {settle = 3, init = function(S)
   local sea = K.part(fx(S), "GoldSea", V3(150, 2.4, 128), CF(O + V3(0, 1.0, 0)), C(232, 180, 56), Enum.Material.Metal); sea.Reflectance = 0.25
   local tx = Instance.new("Texture"); tx.Texture = "rbxasset://textures/particles/sparkles_main.dds"; tx.StudsPerTileU = 3; tx.StudsPerTileV = 3; tx.Face = Enum.NormalId.Top; tx.Color3 = C(255, 240, 170); tx.Transparency = 0.2; tx.Parent = sea
