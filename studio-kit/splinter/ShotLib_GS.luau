@@ -195,7 +195,7 @@ local function dangleKid(S, g, t, faceDir, kick)
   local gp = gripCF(g).Position
   local w = sin(t * 8.5) * (kick or 1)
   local spec = {}; for j, v in pairs(DANGLE) do spec[j] = v end
-  spec.rs = {knob(13, 3.0), 0, knob(14, 0.12)}; spec.ls = {knob(13, 3.0), 0, -knob(14, 0.12)}
+  spec.rs = {knob(13, 3.0), 0, knob(14, -0.35)}; spec.ls = {knob(13, 3.0), 0, -knob(14, -0.35)}
   face(k, "shocked")
   spec.rh = {0.35 + 0.4 * w, 0, 0.12}; spec.lh = {-0.1 - 0.4 * w, 0, -0.12}
   spec.rk = {-0.35 - 0.45 * math.max(0, w), 0, 0}; spec.lk = {-0.35 - 0.45 * math.max(0, -w), 0, 0}
@@ -369,26 +369,23 @@ local function holdWrist(g, rise)
 end
 L.holdWrist = holdWrist
 mk(701, "gs_f0", function(lt, dur, S, t)
+  -- the thumb leans 75 deg west so the half-pulled sword sticks out sideways and the kid dangles from its grip in open air;
+  -- camera north of the kid, low, looking up past him at the half-risen face (title band = clear sky)
   local g = giant(S)
   local key = table.concat({knob(1, 0), knob(2, 50), knob(3, -6), knob(11, 75)}, ",")
   if g and S._f0key ~= key then
     S._f0key = key; S._wr = nil; HG.wrists[g] = nil
     S._wr = {R = tiltWrist(g, holdWrist(g, 0.5), knob(1, 0), O + V3(6, knob(2, 50), knob(3, -6)), knob(11, 75))}
   end
-  g = gpose(S, {sit = knob(4, 0.4) + 0.03 * sm(0, 1.4, lt), slide = knob(5, 0.8) + 0.08 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.5, blink = 0.1, headPitch = knob(7, -14), headYaw = knob(6, -55), brow = 0.35})
+  g = gpose(S, {sit = knob(4, 0.6) + 0.035 * sm(0, 1.4, lt), slide = knob(5, 0.65) + 0.06 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.5, blink = 0.1, headPitch = knob(7, -25), headYaw = knob(6, -70), brow = 0.35})
   pullSword(g, knob(12, 2.5))
+  -- Oak3 would sit right over his eye from this angle
+  for _, n in ipairs({"Oak3", "Turf3"}) do local tr = g and g:FindFirstChild(n, true); if tr then for _, d in ipairs(tr:GetDescendants()) do if d:IsA("BasePart") then d.LocalTransparencyModifier = 1 end end; if tr:IsA("BasePart") then tr.LocalTransparencyModifier = 1 end end end
   local fy = rad(knob(8, 180))
   dangleKid(S, g, t, V3(math.sin(fy), 0, math.cos(fy)), 1)
-  local kg = act(S, "King")
-  if kg then
-    local kp = O + V3(knob(9, -14), 0, knob(10, -30))
-    local ky = kg:GetAttribute("BaseY") or kg:GetPivot().Y; kg:SetAttribute("BaseY", ky)
-    kg:PivotTo(CFrame.lookAt(V3(kp.X, ky, kp.Z), V3(O.X + 6, ky, O.Z - 6)))
-    pose(kg, mix(P.gasp, P.lookup, 0.5, t, 1)); face(kg, "shock")
-  end
   crowd(t, "gasp")
-  local cam = O + V3(13, 49, -35) + V3(-0.5, -1.2, 1.5) * sm(-0.3, 1.2, lt)
-  return look(cam, O + V3(16, 138, 68)), 74, 0.002
+  local cam = O + V3(-8, 46, -40) + V3(0.4, -0.6, 1.2) * sm(-0.3, 1.3, lt)
+  return look(cam, O + V3(-1, 92, 48)), 76, 0.002
 end, {settle = 3})
 
 -- 702 the king charges one coin: low push-in past the bucket rim at the booth, the queue behind
