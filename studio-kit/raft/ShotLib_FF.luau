@@ -919,10 +919,10 @@ local function colTick(S, t)
   local eye = (t < 84.95) and -340 or lerp(-340, 70, eout((t - 84.95) / 1.1))
   local lift = eye - (eF - D0)
   if t >= 86.55 then lift = lerp(lift, D0, 1 - (1 - clamp((t - 86.55) / 1.9, 0, 1)) ^ 2.4) end
-  S._c0 = S._c0 or col:GetPivot()
-  col:PivotTo(S._c0 + V3(0, lift, 0))
+  if not col:GetAttribute("C0Pivot") then col:SetAttribute("C0Pivot", col:GetPivot()) end   -- the sunk pivot (survives quick re-runs)
+  col:PivotTo(col:GetAttribute("C0Pivot") + V3(0, lift, 0))
   local b = 1 - eout((t - 85.35) / 0.5)
-  spose(S, col, {blink = b, eyeGlow = 0.1 + 0.9 * sm(85.35, 86.4, t), headPitch = lerp(6, -12, sm(86.5, 88.4, t)), swim = 0.2 + 0.06 * sin(t * 0.7), waterY = 0})
+  spose(S, col, {blink = b, eyeGlow = 0.1 + 0.9 * sm(85.35, 86.4, t), headPitch = lerp(-6, -16, sm(86.5, 88.4, t)), swim = 0.2 + 0.06 * sin(t * 0.7), waterY = 0})
   if t > 86.55 and not S._cs then S._cs = true; svSplash(S, col, 2) end
   splashAt(S, "ColSplash", t, 86.55, 70)
   local parts = {col.Head}; for i = 38, 20, -2 do parts[#parts + 1] = col.Body:FindFirstChild(string.format("Link%02d", i)) end
@@ -937,7 +937,7 @@ local function colInit(S)
   riderInit(S)
   S._fg = serpents(S, "Army")
 end
-local COLOVER = {rays = 0.14, atmD = 0.17, haze = 0.9}
+local COLOVER = {rays = 0.16, atmD = 0.11, haze = 0.7, cloud = {0.7, 0.72, Color3.fromRGB(86, 124, 104)}}
 mk(653, "ff_storm", function(lt, dur, S, t)
   colTick(S, t)
   local u = sm(-0.5, dur + 0.5, lt)
@@ -949,7 +949,7 @@ mk(654, "ff_storm", function(lt, dur, S, t)
   local col = colTick(S, t)
   local e = col.Head.Eye.WorldPosition
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(V3(63905, 26, 340), e + V3(0, 10 * u, 0)), lerp(9, 7.5, u), 0.0008
+  return look(V3(63860, 45, 300), e + V3(0, 10 * u, 0)), lerp(20, 16, u), 0.0008
 end, {need = {"Colossal"}, focus = 1500, focusR = 700, far = 0, over = COLOVER, init = colInit})
 mk(655, "ff_storm", function(lt, dur, S, t)
   local col = colTick(S, t)
@@ -957,7 +957,8 @@ mk(655, "ff_storm", function(lt, dur, S, t)
   local H = mark(S, "head")
   local k = sm(86.6, 88.4, t)
   local pos = V3(63890, 5, 330) + V3(0, 0, 10 * u)
-  local tgt = (H + V3(-120, 160, -30)):Lerp(H + V3(-190, 980, -50), k)
+  local hF = mark(S, "headFullY")
+  local tgt = (H + V3(-160, 140, -60)):Lerp(V3(H.X - 260, hF * 0.46, H.Z - 120), k)
   return look(pos, tgt), lerp(70, 84, k), 0.0012 + 0.006 * sm(86.5, 87.2, t) * (1 - sm(87.6, 88.4, t))
 end, {need = {"Colossal", "HeroSerp"}, focus = 1500, focusR = 2000, far = 0, over = COLOVER, init = colInit})
 

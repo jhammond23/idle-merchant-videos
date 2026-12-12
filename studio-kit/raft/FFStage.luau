@@ -624,10 +624,10 @@ end
 -- ---------- 653-655: the first exile's colossal rises beside the island ----------
 -- The colossal holds one tall pose (rise .86); the client lifts the whole creature out of the deep (root Y), so the head comes up inside the
 -- water mountain first, then the neck pours up out of the sea. Head xz sits east of the island so both read from our side.
-local COLS = 1.6
-local CHEAD = V3(64750, 0, 1500)
+local COLS = 2.0
+local CHEAD = V3(64650, 0, 1380)
 local function colossalSet()
-  local col = G.serpent({name = "Colossal", variant = "colossal", scale = COLS, at = V3(65400, 0, 2700), yaw = 36, pose = {rise = 0.86, arc = 0.06, headPitch = 6, swim = 0.2, blink = 1, eyeGlow = 0.1}, rider = "old"})
+  local col = G.serpent({name = "Colossal", variant = "colossal", scale = COLS, at = V3(65400, 0, 2700), yaw = 36, pose = {rise = 0.72, arc = 0.5, twist = 0.25, headPitch = -16, swim = 0.2, blink = 1, eyeGlow = 0.1}, rider = "old"})
   local hp = col.Head.Position
   G.put(col, "RiderSpot", col.Head.RiderSpot.WorldPosition + V3(CHEAD.X - hp.X, 0, CHEAD.Z - hp.Z))
   SV.pose(col, {})
