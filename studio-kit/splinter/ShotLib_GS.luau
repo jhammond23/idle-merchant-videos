@@ -1126,20 +1126,21 @@ mk(758, "gs_gold", function(lt, dur, S, t)
   local u = sm(-0.2, dur + 0.3, lt)
   local g = gpose(S, {sit = 1, blink = 0.1, leftHand = "openReveal", spread = u, headPitch = -21, headYaw = 15, gazeY = -7, rightArm = "rise", rise = 0.92})
   local rv = gpart(g, "Reveal"); local rp = rv and rv.WorldPosition or O + V3(0, 100, 100)
-  return look(rp + V3(-40, 30, -60), rp), 52, 0.002
+  local cu = sm(-0.5, dur + 0.5, lt)
+  return look((O + V3(-80, 250, 215)):Lerp(O + V3(-88, 242, 218), cu), O + V3(-212, 104, 240)), 62, 0.002
 end, {settle = 3})
 -- 759 six more swords: a slow push across the fingertips
 mk(759, "gs_gold", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, blink = 0.1, leftHand = "openReveal", spread = 1, headPitch = -21, headYaw = 15, gazeY = -7, rightArm = "rise", rise = 0.92})
   local rv = gpart(g, "Reveal"); local rp = rv and rv.WorldPosition or O + V3(0, 100, 100)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((rp + V3(-34, 26, -44)):Lerp(rp + V3(-26, 20, -36), u), rp + V3(0, 6, 0)), 46, 0.001
+  return look((O + V3(-102, 216, 223)):Lerp(O + V3(-116, 202, 226), u), O + V3(-219, 104, 242)), 58, 0.001
 end, {settle = 3})
 -- 760 each with a different king's flag: hold, slight push; cut to black on "flag."
 mk(760, "gs_gold", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, blink = 0.1, leftHand = "openReveal", spread = 1, headPitch = -21, headYaw = 15, gazeY = -7, rightArm = "rise", rise = 0.92})
   local rv = gpart(g, "Reveal"); local rp = rv and rv.WorldPosition or O + V3(0, 100, 100)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((rp + V3(-16, 34, -30)):Lerp(rp + V3(-12, 30, -25), u), rp + V3(0, 10, 0)), 50, 0.001
+  return look((O + V3(-140, 180, 230)):Lerp(O + V3(-148, 172, 232), u), O + V3(-225, 106, 238)), 54, 0.001
 end, {settle = 3})
 return L
