@@ -162,15 +162,17 @@ mk(842, "ct_freeze", function(lt, dur, S, t)
   H.frozenSquare(t)
   local kg = act(S, "King")
   if kg then
-    H.kingFrozen(S, kg, {bag = false, face = true})
+    H.kingFrozen(S, kg, {bag = false, face = true, drops = false})
+    -- the giant bowl sits to his right for the close-ups (its rim would hide his face)
+    local bw = act(S, "TableBowl"); if bw then bw:PivotTo(CF(SOUP + V3(0.4, 4.95, -2.4))) end
     local b = 1 - math.abs(clamp((t - BLINK) / 0.09, -1, 1))
     H.fc(kg, {Funneler = 0.9, JawDrop = 0.15, LeftEyeClosed = 0.8 * (1 - sm(BLINK + 0.1, BLINK + 0.3, t)) + b, RightEyeClosed = 0.8 * (1 - sm(BLINK + 0.1, BLINK + 0.3, t)) + b, LeftCheekRaiser = 0.5, RightCheekRaiser = 0.5})
   end
   local kp = kingHead(kg)
   local z = sm(-0.1, 0.12, lt)
   -- crash-in from his front-right, above the rim of the bowl (no long lens)
-  local cam = kp + V3(H.knob(1, -3.0), H.knob(2, 0.9), H.knob(3, 2.2))
-  return look(kp + (cam - kp) * lerp(1.6, 1.0, z), kp + V3(0, 0.1, 0)), lerp(36, 28, z), 0.0008 + 0.008 * (z - sm(0.12, 0.4, lt))
+  local cam = kp + V3(H.knob(1, -4.2), H.knob(2, 0.6), H.knob(3, 2.4))
+  return look(kp + (cam - kp) * lerp(1.7, 1.0, z), kp + V3(0, 0.1, 0)), lerp(38, 30, z), 0.0008 + 0.008 * (z - sm(0.12, 0.4, lt))
 end, {far = 0.4, focus = 3.4, focusR = 1.5})
 
 -- ===================== 843 He looked at his empty hand and smiled (medium, dutch: something is wrong; hold the smile) =====================
