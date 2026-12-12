@@ -233,6 +233,264 @@ mk(918, "au_noon", function(lt, dur, S, t)
   return roll(look(cam, H.PRINCE + V3(0, H.knob(5, 4.0), 0) + toH * 0.4), H.knob(8, 12)), H.knob(7, 64), 0.002
 end, {far = 0.25, focus = 5, focusR = 6})
 
+-- ===================== Gate 3: the rest of the ladder (903 905 906 908 911 912) =====================
+local GK = {"Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"}
+local function kp(more) local o = {}; for _, v in ipairs(GK) do o[#o + 1] = v end; for _, v in ipairs(more or {}) do o[#o + 1] = v end; return o end
+-- 903 Mine broke it: INSIDE the split stone, looking out through the glowing gap at him walking away (a flash-forward, like frame 0)
+mk(903, "au_f0", function(lt, dur, S, t)
+  local ts = 63.6 + lt
+  H.park(S, kp({"Hero"}))
+  H.world(S, ts, {pillar = {bright = 0}, skyEdge = 48})
+  H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
+  H.crowd(ts, "gasp"); H.guards(S, ts, {dropped = true})
+  local h, p, d = heroWalk(S, ts)
+  local cam = O + V3(H.knob(1, 0.05), H.knob(2, 12.6), lerp(H.knob(3, -2.2), -1.0, sm(0, dur, lt)))
+  if h then H.heroAura(S, h, ts, {storyT = ts, cam = cam, gs = 1.6, gop = 1.6, topa = 1.4, rim = 0}) end
+  return look(cam, p + V3(0, H.knob(5, 2.5), 0)), H.knob(7, 62), 0.0008
+end, {far = 0.1, focus = 30, focusR = 30})
+
+-- 905 the baker's son glowed green, like a pea (medium low frontal push; snap zoom OUT on "like" 7.273)
+mk(905, "au_noon", function(lt, dur, S, t)
+  H.park(S, {"BakerSon"})
+  H.world(S, t)
+  H.crowd(t, t > T.green + 0.2 and "cheer" or "idle")
+  local bk = act(S, "BakerSon")
+  local p = O + V3(-0.9, 2.7, 3.15)
+  local press = sm(0.05, 0.35, lt)
+  local lit = sm(T.green - 0.25, T.green + 0.15, t)
+  if bk then
+    H.place(bk, p, O + V3(-0.9, 0, 0))
+    pose(bk, add(mix(P.stand, P.touch, press, lt, 1), {neck = {0, rad(28) * lit, 0}}))
+    H.fc(bk, {LeftEyeClosed = 1 - lit, RightEyeClosed = lit > 0.5 and 0 or 1, LeftLipCornerPuller = lit, RightLipCornerPuller = lit, LeftCheekRaiser = lit, RightCheekRaiser = lit, JawDrop = 0.25 * lit})
+  end
+  X.vein(C(150, 230, 90), sm(T.green - 0.45, T.green, t), 1)
+  local gb = S._green
+  if gb then gb.CFrame = CF(p + V3(0, 2.4, 0.2)); local s0 = 4.2 * sm(T.green, T.green + 0.25, t); gb.Size = V3(s0, s0, s0); gb.Transparency = (s0 > 0.1) and 0.72 or 1 end
+  local z = sm(7.273 - K.LS[5], 7.273 - K.LS[5] + 0.2, lt)
+  local push = sm(0, 1.4, lt)
+  local cam0 = p + V3(-2.4 + 0.5 * push, 3.1, 5.6 - 1.2 * push)
+  local cam1 = O + V3(-11, 5, 24)
+  local aim0 = p + V3(0, 3.6, 0); local aim1 = O + V3(-1, 8, 0)
+  return look(cam0:Lerp(cam1, z), aim0:Lerp(aim1, z)), lerp(48, 70, z), 0.0015
+end, {far = 0.2, focus = function(lt) return lt < 1.45 and 5.5 or 24 end, focusR = 8, init = function(S)
+  local g = X.glowBall(X.sub("Props"), "Green", C(150, 230, 90), 0.1); g.Transparency = 1; S._green = g
+end})
+
+-- 906 the blacksmith's daughter slaps the handprint (low beside the stone, Dutch 8, quick push); the sparks start
+mk(906, "au_noon", function(lt, dur, S, t)
+  H.park(S, {"SmithDaughter"})
+  H.world(S, t)
+  H.crowd(t, "idle")
+  local sd = act(S, "SmithDaughter")
+  local p = O + V3(0.2, 2.7, 3.1)
+  local slap = sm(0.2, 0.4, lt)
+  if sd then H.place(sd, p, O + V3(0.2, 0, 0)); pose(sd, mix(P.stand, P.slapHand, slap, lt, 1)); face(sd, "smile") end
+  X.vein(C(255, 140, 40), sm(0.35, 0.8, lt), 1)
+  local sp = S._sp; if sp then sp.p.CFrame = CFrame.lookAt(O + V3(0, 16.0, 0.4), O + V3(-1.2, 22, -8)); sp.e.Rate = (t > T.sparks - 0.25) and 120 or 0 end
+  local push = sm(0.1, 0.8, lt)
+  local cam = p + V3(H.knob(1, 3.0) - 0.8 * push, H.knob(2, 1.3), H.knob(3, 3.6) - 1.0 * push)
+  return roll(look(cam, p + V3(-0.3, 4.4, 0)), 8), H.knob(7, 62), 0.002
+end, {far = 0.25, focus = 4, focusR = 6, init = function(S)
+  local p1, e1 = X.sparks(X.sub("Props"), "Arc"); e1.Speed = NumberRange.new(16, 22); e1.SpreadAngle = Vector2.new(6, 6); e1.Acceleration = V3(0, -24, 0); e1.Lifetime = NumberRange.new(1.0, 1.3)
+  S._sp = {p = p1, e = e1}
+end})
+
+-- 908 the prince's gold aura blazed up (low, tracking back in front of his strut; on "blazed" drop to his feet and tilt up the pillar)
+mk(908, "au_noon", function(lt, dur, S, t)
+  H.park(S, {"Prince"})
+  local pr = act(S, "Prince")
+  local w = sm(0, 1.05, lt)
+  local pp = (O + V3(2.6, 0, 11.5)):Lerp(O + V3(1.4, 2.7, 3.7), w)
+  if pr then
+    H.place(pr, pp, O + V3(1.4, 0, 0))
+    local fing = sm(1.05, 1.35, lt)
+    pose(pr, mix(add(P.strut, H.stroll(lt * 1.4, 0.8)), P.oneFinger, fing, lt, 2)); face(pr, "smile")
+  end
+  H.world(S, t, {pillarMul = 0.8})
+  H.crowd(t, t > T.blazed and "cheer" or "idle")
+  local up = sm(T.blazed - 0.05, T.blazed + 0.6, t)
+  local back = (O + V3(1.4, 0, 3.7) - pp); back = V3(back.X, 0, back.Z); back = back.Magnitude > 0.1 and -back.Unit or V3(0, 0, 1)
+  local cam0 = pp + V3(0, 0, 1) * lerp(5.5, 9, w) + V3(1.2, 2.6, 0)
+  local cam1 = O + V3(H.knob(1, 6), H.knob(2, 1.6), H.knob(3, 17))
+  local aim0 = pp + V3(0, 3.4, 0)
+  local aim1 = O + V3(1.4, H.knob(5, 26), 3.7)
+  return look(cam0:Lerp(cam1, up), aim0:Lerp(aim1, up)), lerp(56, H.knob(7, 86), up), 0.002 + 0.004 * up * (1 - up)
+end, {far = 0.15, focus = 8, focusR = 20, over = {bloom = 0.25}})
+
+-- 911 hundred years! (high crane sweeping over the cheering crowd toward the pillar)
+mk(911, "au_noon", function(lt, dur, S, t)
+  H.park(S, {"Prince", "King"})
+  local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(1.4, 2.7, 3.7), O + V3(1.4, 0, 20)); pose(pr, P.armsWide); face(pr, "laugh") end
+  local kg = act(S, "King"); if kg then H.place(kg, K.O.balcony + V3(0, -1.0, 0.6), K.O.balcony + V3(0, -1, 20)); pose(kg, P.armsWide); face(kg, "laugh") end
+  H.world(S, t, {pillarMul = 0.85})
+  H.crowd(t, "cheer", {at = O + V3(1.4, 0, 3.7)})
+  local u = sm(0, dur, lt)
+  local cam = (O + V3(H.knob(1, -26), H.knob(2, 18), H.knob(3, 44))):Lerp(O + V3(-14, 13, 30), u)
+  return look(cam, O + V3(1.4, lerp(10, 16, u), 3.7)), H.knob(7, 76), 0.0012
+end, {far = 0.05, focus = 30, focusR = 60, over = {bloom = 0.25}})
+
+-- 912 the prince bowed to the crowd, twice (side-on wide, locked; on "twice" a snap zoom in to his peeking face)
+mk(912, "au_noon", function(lt, dur, S, t)
+  H.park(S, {"Prince"})
+  local pr = act(S, "Prince")
+  local twice = T.twice - K.LS[12]
+  local b1 = sm(0.2, 0.55, lt) * (1 - sm(0.95, 1.3, lt))
+  local b2 = sm(twice - 0.1, twice + 0.25, lt)
+  if pr then
+    H.place(pr, H.PRINCE, H.PRINCE + V3(-1, 0, 6))
+    pose(pr, mix(mix(P.stand, P.bow, b1, lt, 2), P.bowPeek, b2, lt, 2)); face(pr, b2 > 0.5 and "smile" or "laugh")
+  end
+  H.world(S, t, {pillarMul = 0.85})
+  H.crowd(t, "cheer", {at = H.PRINCE})
+  local f = V3(-1, 0, 6).Unit; local side = V3(f.Z, 0, -f.X)
+  local snap = sm(twice, twice + 0.18, lt)
+  local head = H.PRINCE + V3(0, 3.0, 0) + f * 0.9
+  local cam = H.PRINCE + side * H.knob(1, 14) + V3(0, H.knob(2, 3.2), 0)
+  local aim = (H.PRINCE + V3(0, 3.8, 0)):Lerp(head, snap)
+  return look(cam, aim), lerp(H.knob(7, 56), 16, snap), 0.001
+end, {far = 0.2, focus = 14, focusR = 6, over = {bloom = 0.25}})
+
+-- ===================== 914-922: the walk up, nothing, the laugh, the shrug, the hush =====================
+-- 914 I walked up slowly, chewing a piece of straw (profile track at knee height through the crowd)
+mk(914, "au_noon", function(lt, dur, S, t)
+  H.park(S, {"Hero", "Prince"})
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, H.heroAt(t)); pose(pr, P.strut); face(pr, "smile") end
+  H.world(S, t, {pillarMul = 0.8})
+  H.crowd(t, "idle", {at = H.heroAt(t)})
+  local h, p, d = heroWalk(S, t, {walk = true})
+  local side = V3(-d.Z, 0, d.X)
+  local cam = p + side * H.knob(1, -6.5) + d * H.knob(3, 1.0) + V3(0, H.knob(2, 1.5), 0)
+  return look(cam, p + V3(0, H.knob(5, 2.8), 0) + d * 0.6), H.knob(7, 58), 0.0015
+end, {far = 0.3, focus = 6.5, focusR = 6, camClear = 7})
+
+-- 915 I put one hand on the Aura Stone (over his shoulder from behind, tilting up the towering stone)
+mk(915, "au_noon", function(lt, dur, S, t)
+  H.park(S, {"Hero", "Prince"})
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, O + V3(-0.2, 0, 3.4)); pose(pr, P.arms); face(pr, "smile") end
+  H.world(S, t, {pillarMul = 0.7})
+  H.crowd(t, "idle", {at = O + V3(0, 0, 3)})
+  local h, p, d = heroWalk(S, t)
+  local hand = sm(T.touch - 0.3, T.touch, t)
+  if h then pose(h, mix(add(P.pockets, (t < 27.4) and H.stroll(t * 0.72, 0.9) or {}), P.touch, hand, t, 0)); CA.handsIn(h, hand < 0.5) end
+  local u = sm(0.2, dur, lt)
+  local hp = H.heroAt(t)
+  local cam = hp + V3(H.knob(1, 1.4), H.knob(2, 5.0), H.knob(3, 4.4) - 0.8 * u)
+  local aim = (O + V3(-0.2, 6.3, 1.8)):Lerp(O + V3(0, 14, 0.5), u)
+  return look(cam, aim), lerp(64, H.knob(7, 78), u), 0.001
+end, {far = 0.15, focus = 5, focusR = 12})
+
+-- 916 and nothing happened (dead side-on, medium wide, locked; a dove lands on top of the stone)
+mk(916, "au_noon", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "idle", {at = O + V3(0, 0, 3)})
+  local h, p, d = heroWalk(S, t)
+  if h then pose(h, P.touch); CA.handsIn(h, false); face(h, "unbothered") end
+  local q = S._dove
+  if q then
+    local land = sm(0.15, 0.75, lt)
+    local top = O + V3(0.1, 17.3, 0.6)
+    X.birdPose(q, CFrame.lookAt(top + V3(-4, 3, 2) * (1 - land), top + V3(-4, 3, 2) * (1 - land) + V3(1, -0.3 * (1 - land), 0)), land < 0.95 and (0.7 * sin(lt * 26)) or 0, land > 0.95 and 1 or 0)
+  end
+  local cam = O + V3(H.knob(1, 17), H.knob(2, 8.6), H.knob(3, 2.8))
+  return look(cam, O + V3(0, H.knob(5, 9.2), 2.2)), H.knob(7, 64), 0.0002
+end, {far = 0.05, focus = 17, focusR = 20, init = function(S) S._dove = X.bird(X.sub("Props"), 0.9) end})
+
+-- 917 the whole square laughed (a fast 180-degree pan along the ring of faces from where he stands, at his eye height)
+mk(917, "au_noon", function(lt, dur, S, t)
+  H.park(S, kp({"Prince", "BakerSon", "SmithDaughter"}))
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, O + V3(-0.2, 0, 3.4)); pose(pr, add(P.laughBend, {waist = {-0.3 + 0.06 * sin(lt * 14), 0, 0}})); face(pr, "laugh") end
+  local bk = act(S, "BakerSon"); if bk then H.place(bk, O + V3(-9, 0, 15), O + V3(-0.2, 0, 3.4)); pose(bk, P.laugh); face(bk, "laugh") end
+  local sd = act(S, "SmithDaughter"); if sd then H.place(sd, O + V3(9.5, 0, 15.5), O + V3(-0.2, 0, 3.4)); pose(sd, P.point); face(sd, "laugh") end
+  H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.6})
+  H.crowd(t, "laugh", {at = O + V3(-0.2, 0, 3.4)})
+  H.guards(S, t, {face = "laugh"})
+  local eye = O + V3(-0.2, 7.0, 3.45)
+  local a = rad(lerp(-75, 75, sm(0, dur, lt)))
+  local dir = V3(math.sin(a), -0.18, math.cos(a))
+  return look(eye + V3(0, 0, 0.6), eye + dir * 10), H.knob(7, 58), 0.002
+end, {far = 0.2, focus = 14, focusR = 10, camClear = 2})
+
+-- 919 I shrugged, put my hands in my pockets (close-up, eye level, slow push; half a second of being overlooked)
+mk(919, "au_noon", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t, {pillarMul = 0.6})
+  H.crowd(t, "laugh", {at = O + V3(-0.2, 0, 3.4)})
+  local h = act(S, "Hero")
+  local p = O + V3(-0.2, 2.7, 3.45)
+  if h then
+    H.place(h, p, p + V3(0, 0, 1))
+    local sh = sm(0.1, 0.45, lt) * (1 - sm(0.6, 0.95, lt))
+    local pk = sm(0.8, 1.3, lt)
+    pose(h, add(mix(P.stand, P.pockets, pk, lt, 0), add({neck = {-0.06, 0, 0}}, sh > 0 and {rs = {0, 0, -0.35 * sh}, ls = {0, 0, 0.35 * sh}, waist = {0, 0, 0}} or {})))
+    CA.handsIn(h, pk > 0.5)
+    face(h, (lt > 0.75 and lt < 1.3) and "down" or "unbothered")
+  end
+  local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.4, 0))
+  local push = sm(0, dur, lt)
+  local cam = head + V3(H.knob(1, 0.8), H.knob(2, 0.05), lerp(H.knob(3, 4.4), 3.6, push))
+  return look(cam, head + V3(0, H.knob(5, -0.55), 0)), H.knob(7, 50), 0.0008
+end, {far = 0.5, focus = 4, focusR = 1.5})
+
+-- 920 and walked away (high from the top of the stone, past the dove, locked)
+mk(920, "au_noon", function(lt, dur, S, t)
+  H.park(S, {"Hero", "Prince"})
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, H.heroAt(t)); pose(pr, P.laughBend); face(pr, "laugh") end
+  H.world(S, t, {pillarMul = 0.5})
+  H.crowd(t, "laugh", {at = H.heroAt(t)})
+  local h, p, d = heroWalk(S, t)
+  local q = S._dove; if q then X.birdPose(q, CFrame.lookAt(O + V3(0.35, 17.3, 1.4), O + V3(0.35, 17.3, 3.4)), 0, 1) end
+  local cam = O + V3(H.knob(1, -0.6), H.knob(2, 18.6), H.knob(3, -0.6))
+  return look(cam, O + V3(H.knob(4, 1.6), 0, H.knob(6, 17))), H.knob(7, 68), 0.0002
+end, {far = 0.05, focus = 18, focusR = 20, init = function(S) S._dove = X.bird(X.sub("Props"), 0.9) end})
+
+-- 921 then every sound in the square (the prince mid-laugh, no sound; he touches his throat; medium slow push)
+mk(921, "au_hush", function(lt, dur, S, t)
+  H.park(S, {"Prince"})
+  local pr = act(S, "Prince")
+  local f = V3(-1, 0, 6).Unit
+  local th = sm(0.6, 1.0, lt)
+  if pr then
+    H.place(pr, H.PRINCE, H.PRINCE + f * 6)
+    pose(pr, mix(add(P.laughBend, {waist = {-0.2 * (1 - th) + 0.05 * sin(lt * 12) * (1 - th), 0, 0}}), P.touchThroat, th, lt, 2))
+    H.fc(pr, {JawDrop = 0.6, LeftLipCornerPuller = 0.8 * (1 - th), RightLipCornerPuller = 0.8 * (1 - th), LeftInnerBrowRaiser = th, RightInnerBrowRaiser = th, LeftBrowLowerer = 0.4 * th, LeftEyeClosed = 0.6 * (1 - th), RightEyeClosed = 0.6 * (1 - th)})
+  end
+  H.world(S, t, {pillarMul = 0.55})
+  H.crowd(t, "hush", {at = H.PRINCE})
+  local head = H.PRINCE + V3(0, 3.2, 0)
+  local side = V3(f.Z, 0, -f.X)
+  local push = sm(0, dur, lt)
+  local cam = head + f * lerp(H.knob(1, 9.5), 7.5, push) + side * H.knob(2, 1.4) + V3(0, H.knob(3, 0.6), 0)
+  return look(cam, head + V3(0, H.knob(5, 0.2), 0)), H.knob(7, 30), 0.0006
+end, {far = 0.4, focus = 8.5, focusR = 2.5})
+
+-- 922 stopped, even the birds (twelve doves on the rope, still, all facing him; one feather falls; low, Dutch 10, slow push)
+mk(922, "au_hush", function(lt, dur, S, t)
+  H.park(S, {})
+  H.world(S, t)
+  H.crowd(t, "hush")
+  local rope = workspace.AU:FindFirstChild("DoveRope", true)
+  local A_ = rope and rope:GetAttribute("A") or (O + V3(-11, 37.6, -81.6)); local B_ = rope and rope:GetAttribute("B") or (O + V3(11, 37.6, -81.6))
+  local sag = rope and rope:GetAttribute("Sag") or 1.2
+  local toward = H.heroAt(t)
+  for i, q in ipairs(S._doves or {}) do
+    local u = (i - 0.5) / 12
+    local p = A_:Lerp(B_, u) - V3(0, sag * 4 * u * (1 - u), 0) + V3(0, 0.55, 0)
+    X.birdPose(q, CFrame.lookAt(p, V3(toward.X, p.Y, toward.Z)), 0, 1)
+  end
+  local fe = S._feather
+  if fe then local fu = sm(0.2, dur, lt); local p0 = A_:Lerp(B_, 0.58) + V3(0, 0.2, 0); fe.CFrame = CF(p0 + V3(0.6 * sin(lt * 3), -7 * fu, 0.4 * cos(lt * 2.4))) * ANG(0, lt * 2, 0.6 * sin(lt * 3.2)) end
+  local push = sm(0, dur, lt)
+  local mid = A_:Lerp(B_, 0.5)
+  local cam = mid + V3(H.knob(1, 3), H.knob(2, -13), lerp(H.knob(3, 21), 18, push))
+  return roll(look(cam, mid + V3(0, H.knob(5, -0.5), 0)), 10), H.knob(7, 60), 0.0004
+end, {far = 0.0, focus = 20, focusR = 30, over = {dof = false}, init = function(S)
+  local f = X.sub("Props")
+  S._doves = {}; for i = 1, 12 do S._doves[i] = X.bird(f, 0.95) end
+  local fe = Instance.new("Part"); fe.Name = "Feather"; fe.Anchored = true; fe.CanCollide = false; fe.CastShadow = false; fe.Size = V3(0.08, 0.02, 0.5); fe.Color = C(250, 250, 252); fe.Material = Enum.Material.SmoothPlastic; fe.Parent = f
+  S._feather = fe
+end})
+
 -- ===================== 923 STILLNESS (no words): locked; he strolls past in the foreground, the frozen prince and pillar behind (as filmed at Gate 2) =====================
 local GUARDKIT = {"Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"}
 local function keep(list, more) local o = {}; for _, v in ipairs(list) do o[#o + 1] = v end; for _, v in ipairs(more or {}) do o[#o + 1] = v end; return o end
@@ -273,13 +531,14 @@ mk(926, "au_hush", function(lt, dur, S, t)
   local tb = t - T.boom
   local r = (tb > 0) and (7.5 + tb * 26) or 0
   local bm = H.boom(); X.boomSet(bm, O, r, (tb > 0) and (1 - sm(1.3, 1.8, tb)) or 0)
-  local recoil = clamp((r - 30) / 12, 0, 1)
-  H.crowd(t, (recoil > 0) and "back" or "hush", {u = recoil, from = O, back = 1.2 * recoil})
+  local recoil = clamp((r - 22) / 12, 0, 1)
+  H.crowd(t, (recoil > 0) and "back" or "hush", {u = recoil, from = O, back = 1.6 * recoil})
+  H.hats(O, r, 9)
   local h, p, d = heroWalk(S, t)
   local hd = H.heroAt(t)
   local dir = V3(hd.X - O.X, 0, hd.Z - O.Z).Unit
   local side = V3(-dir.Z, 0, dir.X)
-  local rc = clamp(math.max(r, 8) - H.knob(1, 5), 16.5, 40)   -- never inside the dais (outer step radius 15)
+  local rc = clamp(math.max(r, 8) - H.knob(1, 7), 16.5, 40)   -- never inside the dais (outer step radius 15); the ring runs ahead into frame
   local cam = O + dir * rc + side * H.knob(2, 1.6) + V3(0, H.knob(3, 1.5), 0)
   local aim = O + dir * (rc + 10) + side * 0.4 + V3(0, H.knob(5, 0.9), 0)
   return look(cam, aim), H.knob(7, 74), 0.004 * (1 - sm(0, 0.6, tb))
@@ -291,10 +550,11 @@ mk(928, "au_hush", function(lt, dur, S, t)
   local pr = act(S, "Prince")
   local look2 = sm(T.drain + 0.6, T.drain1 + 0.3, t)
   if pr then H.place(pr, H.PRINCE, H.PRINCE + V3(-1, 0, 6)); pose(pr, mix(P.stunned or P.stand, P.lookDown, look2, lt, 2)); H.fc(pr, {JawDrop = 0.45 * look2, LeftBrowRaiser = 0.8, RightBrowRaiser = 0.8, LeftUpperLidRaiser = 0.6, RightUpperLidRaiser = 0.6}) end
-  H.world(S, t)
-  -- the light follows the wave: hush daylight to the drained grey preset
+  H.world(S, t, {pillarMul = 0.45})
+  -- the light follows the wave: hush daylight to the drained grey preset (bloom capped: the colour bleeds out, never a white flash)
   local w = sm(T.drain, T.drain1, t)
-  S._cover = {ex = lerp(0.16, -0.12, w), br = lerp(3.5, 3.0, w), sat = lerp(0.26, -0.12, w), con = lerp(0.12, 0.2, w), envS = lerp(1, 0.15, w), rays = lerp(0.04, 0, w)}
+  S._cover = {ex = lerp(0.1, -0.16, w), br = lerp(3.3, 3.0, w), sat = lerp(0.26, -0.12, w), con = lerp(0.12, 0.2, w), envS = lerp(1, 0.15, w), rays = 0, bloom = 0.18, bthr = 2.2}
+  if pr then H.key(pr, w) end
   H.crowd(t, "gasp")
   H.guards(S, t, {face = "shock"})
   local h, p, d = heroWalk(S, t)
@@ -302,11 +562,11 @@ mk(928, "au_hush", function(lt, dur, S, t)
   local u = sm(H.knob(8, 1.0), dur - 0.05, lt)
   local ph = H.PRINCE + V3(0, 4.3, 0)
   local cam0 = O + V3(H.knob(1, 22), H.knob(2, 12), H.knob(3, 30))
-  local cam1 = ph + V3(-1.2, 0.9, 4.2)
+  local cam1 = ph + V3(-2.2, 1.4, 8.0)
   local aim0 = O + V3(0, 3.5, 0)
   local aim1 = ph + V3(0, -0.9, 0)
-  return look(cam0:Lerp(cam1, u), aim0:Lerp(aim1, u)), lerp(H.knob(7, 70), 52, u), 0.0008
-end, {far = 0.05, focus = function(lt, dur) return lerp(36, 4.5, sm(1.0, dur, lt)) end, focusR = 30})
+  return look(cam0:Lerp(cam1, u), aim0:Lerp(aim1, u)), lerp(H.knob(7, 70), 40, u), 0.0008
+end, {far = 0.05, focus = function(lt, dur) return lerp(36, 8.3, sm(1.0, dur, lt)) end, focusR = 30})
 
 -- ===================== 925 cracked in two (low, side-on; snap push on "cracked", then dead still) =====================
 mk(925, "au_hush", function(lt, dur, S, t)

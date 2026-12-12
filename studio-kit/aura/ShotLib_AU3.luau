@@ -70,31 +70,28 @@ mk(949, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
   H.world(S, t)
   H.crowd(t, "gasp", {at = LAND})
-  local h = heroStill(S, t, {neck = {0.12, 0, 0}})
-  local cam0 = STOP + V3(H.knob(1, 1.1), H.knob(2, 0.7), H.knob(3, 1.6))
-  if h then H.heroAura(S, h, t, {poolAt = STOP, starMult = 2.4, starR = 12, cam = cam0, gs = 1.4, gop = 1.8, topa = 1.4, flow = V3(0, 0.8, -0.6), light = 0.4}) end
+  local h = heroStill(S, t, {neck = {0.06, 0, 0}})
   local u = sm(0, dur, lt)
-  local E = dragonAt(S, t, {wings = lerp(0.75, 1, u), gaze = STOP + V3(0, 3, 0)})
+  local cam = STOP + V3(H.knob(1, 2.6), H.knob(2, 1.0), H.knob(3, 7.5) + 1.2 * u)
+  if h then H.heroAura(S, h, t, {poolAt = STOP, starMult = 2.4, starR = 12, cam = cam, gs = 1.3, gop = 1.6, flow = V3(0, 0.8, -0.6)}) end
+  local E = dragonAt(S, t, {wings = lerp(0.55, 1, sm(0, dur - 0.2, lt)), gaze = STOP + V3(0, 3, 0)})
   H.dragonPaint("grey")
-  local aim = STOP + V3(H.knob(4, -0.4), H.knob(5, 22), H.knob(6, -6))
-  return look(cam0, aim:Lerp(STOP + V3(0, 26, -12), u)), H.knob(7, 100), 0.0004
+  return look(cam, STOP + V3(H.knob(4, -0.6), H.knob(5, 13), H.knob(6, -14))), H.knob(7, 92), 0.0004
 end, {far = 0.0, focus = 20, focusR = 60, over = {dof = false}})
 
 -- ===================== 950 the whole town backed away (over the king's shoulder on the balcony, pulling back) =====================
 mk(950, "au_night", function(lt, dur, S, t)
-  H.park(S, {"Hero", "King"})
+  H.park(S, {"Hero"})
   H.world(S, t)
   local u = sm(0, dur, lt)
-  H.crowd(t, "back", {u = 0.4 + 0.6 * u, from = LAND, back = 3 + 9 * u})
+  H.crowd(t, "back", {u = 0.3 + 0.7 * u, from = LAND, back = 2 + 10 * u})
+  local cam = STOP + V3(H.knob(1, 9), H.knob(2, 1.6), H.knob(3, 13)) + V3(0, 0, 1.0 * u)
   local h = heroStill(S, t)
-  if h then H.heroAura(S, h, t, {poolAt = STOP}) end
-  local E = dragonAt(S, t, {wings = 0.7, gaze = STOP + V3(0, 3, 0)})
+  if h then H.heroAura(S, h, t, {poolAt = STOP, cam = cam}) end
+  local E = dragonAt(S, t, {wings = 1, gaze = STOP + V3(0, 3, 0)})
   H.dragonPaint("grey")
-  local B = K.O.balcony
-  local kg = act(S, "King"); if kg then H.place(kg, B + V3(0, -1.0, 0.6), B + V3(0, -1, 20)); pose(kg, P.gripRail); face(kg, "shock") end
-  local cam = B + V3(H.knob(1, 2.2), lerp(H.knob(2, 5.5), 6.5, u), lerp(H.knob(3, -1.2), -2.4, u))
-  return look(cam, LAND + V3(H.knob(4, 0), H.knob(5, 0), H.knob(6, 6))), lerp(H.knob(7, 54), 62, u), 0.0005
-end, {far = 0.15, focus = 3.5, focusR = 4})
+  return look(cam, STOP + V3(H.knob(4, -3), H.knob(5, 6.5), H.knob(6, -10))), H.knob(7, 84), 0.0005
+end, {far = 0.05, focus = 15, focusR = 40, camClear = 5, over = {dof = false}})
 
 -- ===================== 951 I still didn't turn around (frontal medium, eye level, locked; the snout right behind his shoulder) =====================
 mk(951, "au_night", function(lt, dur, S, t)
@@ -216,9 +213,9 @@ mk(957, "au_night", function(lt, dur, S, t)
   if h then H.heroAura(S, h, t, {poolAt = STOP, pool = H.knob(16, 3.6), starMult = H.knob(17, 6), starR = 12, cam = cam0, rim = 0, gs = 1.4, gop = 1.6, topa = 1.4,
     flow = flow, trailLen = 3.0}) end
   local headAt = STOP + V3(H.knob(1, 4.0), H.knob(2, 3.4), H.knob(3, -9.5))
-  local mv = sm(0, 1.3, lt)
-  local la = lowerFor(STOP + V3(6.5, 3.4, -2.5)):Lerp(lowerFor(headAt), mv)
-  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = lerp(0.6, 1, sm(0, 2.0, lt)), awake = 1, lower = 1, lowerAt = la, headYaw = lerp(rad(-24), rad(H.knob(13, -46)), mv), headRoll = rad(H.knob(14, 0))})
+  local mv = 1
+  local la = lowerFor(headAt)
+  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = lerp(0.6, 1, sm(0, 2.0, lt)), awake = 1, lower = 1, lowerAt = la, headYaw = rad(H.knob(13, -46)), headRoll = rad(H.knob(14, 0))})
   H.dragonPaint("silver")
   H.dragonSilver(1, {t = t, len = 2.0, gs = H.knob(18, 2.2), gop = 1.8, topa = 1.4, flow = flow, cam = cam0})
   -- the collar unclasps (103.9), slides off the lowered neck, lands in the foreground (104.31), crest up

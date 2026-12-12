@@ -231,6 +231,19 @@ function H.sky() return H.ensure("Sky", function(f) return X.skyDome(f) end) end
 function H.goldStar() local g = WS.GoldStar; if g and g.Parent then return g end; WS.GoldStar = X.goldStar(X.sub("GoldStar")); return WS.GoldStar end
 function H.pebbles() return H.ensure("Pebbles", function(f) return X.pebbles(f, O + V3(5, 0, 28), 24, 230, 4) end) end
 function H.boom() return H.ensure("Boom", function(f) return X.boom(f) end) end
+-- a soft neutral key light on a grey face (the prince after the drain): keeps him grey, makes his face read
+function H.key(m, a, col)
+  local hd = m and m:FindFirstChild("Head"); if not hd then return end
+  local at = hd:FindFirstChild("AUKey")
+  if not at then
+    at = Instance.new("Attachment"); at.Name = "AUKey"; at.Position = V3(0.6, 0.5, -2.2); at.Parent = hd
+    local l = Instance.new("PointLight"); l.Name = "Key"; l.Range = 5.5; l.Shadows = false; l.Parent = at
+    local r = Instance.new("Attachment"); r.Name = "AURim"; r.Position = V3(-1.2, 1.4, 1.6); r.Parent = hd
+    local l2 = Instance.new("PointLight"); l2.Name = "Rim"; l2.Range = 4; l2.Shadows = false; l2.Parent = r
+  end
+  local l = at:FindFirstChild("Key"); l.Brightness = 1.6 * a; l.Color = col or C(246, 246, 255); l.Enabled = a > 0.01
+  local r = hd:FindFirstChild("AURim"); local l2 = r and r:FindFirstChild("Rim"); if l2 then l2.Brightness = 1.2 * a; l2.Color = C(214, 222, 255); l2.Enabled = a > 0.01 end
+end
 function H.hideClient(name, on) local f = X.folder():FindFirstChild(name); if f then H.hide(f, on) end end
 
 -- the hero's aura applied for story time t (m = the hero model)
@@ -337,6 +350,26 @@ function H.camClear(p, r)
   end
 end
 function H.unhideAll() for _, m in ipairs(crowdList()) do if m:GetAttribute("Hidden") then m:SetAttribute("Hidden", nil); H.hide(m, false) end end end
+-- hats fly off the crowd as the boom ring passes (accessory welds offset upward and tumbled; restored when u = 0)
+function H.hats(centre, r, band)
+  for _, m in ipairs(crowdList()) do
+    local b = m:GetAttribute("Base")
+    if b then
+      local d = (V3(b.X, 0, b.Z) - V3(centre.X, 0, centre.Z)).Magnitude
+      local u = clamp((r - d) / (band or 10), 0, 1)
+      for _, acc in ipairs(m:GetChildren()) do
+        if acc:IsA("Accessory") and (acc.AccessoryType == Enum.AccessoryType.Hat or acc.Name:lower():find("hat")) then
+          local hd = acc:FindFirstChild("Handle"); local w = hd and hd:FindFirstChildWhichIsA("JointInstance")
+          if w then
+            local c0 = w:GetAttribute("C00"); if not c0 then c0 = w.C0; w:SetAttribute("C00", c0) end
+            local seed = (b.X * 7.3 + b.Z * 3.1) % 1
+            w.C0 = c0 * CF(0, 6 * u * (1 - 0.35 * u) + 1.2 * u, -2.5 * u) * ANG(rad(-220 * u), rad(90 * seed * u), rad(60 * (seed - 0.5) * u))
+          end
+        end
+      end
+    end
+  end
+end
 
 -- ===== the drain (world grey) =====
 function H.drainPrep()

@@ -179,7 +179,8 @@ function X.pillar(par)
   -- the body: three layered untextured beams, each ONE smooth Bezier from the feet to the crown (soft falloff by layering)
   h.a0 = Instance.new("Attachment"); h.a0.Name = "Base"; h.a0.Parent = anchor
   h.a1 = Instance.new("Attachment"); h.a1.Name = "Tip"; h.a1.Parent = anchor
-  for k, w in ipairs({{13, 0.8, 0.5}, {7.5, 0.6, 0.7}, {3.4, 0.25, 0.9}, {1.2, 0.05, 1}}) do
+  -- {width, transparency, LightEmission}: low emission keeps the gold saturated (additive layers + bloom went white at Gate 2)
+  for k, w in ipairs({{13, 0.86, 0.12}, {7.5, 0.7, 0.25}, {3.4, 0.35, 0.5}, {1.2, 0.12, 0.8}}) do
     local b = Instance.new("Beam"); b.Name = "Body" .. k; b.Attachment0 = h.a0; b.Attachment1 = h.a1
     b.Width0 = w[1]; b.Width1 = w[1] * 0.6; b.FaceCamera = true; b.LightEmission = w[3]; b.LightInfluence = 0; b.Segments = 48
     b.Texture = ""; b.Color = GOLDSEQ; b.Transparency = NS({NK(0, 1), NK(0.04, w[2]), NK(0.9, w[2] + (1 - w[2]) * 0.3), NK(1, 1)}); b.Parent = anchor
@@ -188,7 +189,7 @@ function X.pillar(par)
   for i = 1, NSEG do
     -- light ribbons rising up the spine and gold-leaf flecks
     local p = invis(F, "Seg" .. i, CF(0, -500, 0), V3(2.4, 3.5, 2.4))
-    local e = emitter(p, "Ribbon", {tex = spr("wisp"), rate = 35, col = CS(C(255, 176, 36), C(255, 214, 110)), le = 0.55, li = 0, size = NS({NK(0, 2.2), NK(0.4, 3.6), NK(1, 0)}),
+    local e = emitter(p, "Ribbon", {tex = spr("wisp"), rate = 35, col = CS(C(255, 176, 36), C(255, 214, 110)), le = 0.25, li = 0, size = NS({NK(0, 2.2), NK(0.4, 3.6), NK(1, 0)}),
       l0 = 0.9, l1 = 0.9, v0 = 8, v1 = 10, spread = 6, a0 = 0.35, a1 = 0.6, shape = Enum.ParticleEmitterShape.Box, rs0 = -20, rs1 = 20})
     e.Transparency = NS({NK(0, 1), NK(0.2, 0.62), NK(0.7, 0.75), NK(1, 1)}); e.Squash = NS(1.6); X.use(e, "wisp")
     local f = emitter(p, "Flecks", {tex = spr("star"), rate = 20, col = C(255, 220, 120), le = 1, li = 0, size = NS({NK(0, 0.25), NK(1, 0.05)}), l0 = 1.0, l1 = 1.6, v0 = 3, v1 = 6, spread = 40, a0 = 0.1, a1 = 0.3,
@@ -290,7 +291,7 @@ function X.pillarSet(h, base, o)
     r.b.Color = CS(gold, gold:Lerp(C(255, 240, 200), 0.5))
     r.b.Enabled = fan > 0.02
   end
-  h.lightP.CFrame = CF(p0 + V3(0, 8, 0)); h.light.Brightness = 2.5 * bright; h.light.Range = 60
+  h.lightP.CFrame = CF(p0 + V3(0, 8, 0)); h.light.Brightness = 1.1 * bright * (o.lightMul or 1); h.light.Range = 32
 end
 
 -- ===================== the hero's aura: STARFALL =====================
@@ -709,7 +710,18 @@ function X.boom(par)
   local c = X.img("ring"); if c then il.ImageContent = c end; il.Parent = g
   local dust = emitter(top, "Dust", {tex = K.SPR.smoke, rate = 0, col = CS(C(232, 232, 236), C(200, 200, 206)), le = 0.1, li = 0.6, size = NS({NK(0, 0.6), NK(1, 2.4)}),
     l0 = 0.5, l1 = 0.9, v0 = 1, v1 = 3, spread = 180, acc = V3(0, 1.5, 0), drag = 3, a0 = 0.55, a1 = 1, rs0 = -30, rs1 = 30})
-  return {F = F, top = top, il = il, dust = dust}
+  local hold = invis(F, "RingHold", CF(0, -500, 0), V3(0.2, 0.2, 0.2))
+  local puffs = {}
+  for k = 1, 24 do
+    local a = Instance.new("Attachment"); a.Name = "P" .. k; a.Parent = hold
+    local e = Instance.new("ParticleEmitter"); e.Name = "Puff"; e.Texture = K.SPR.smoke; e.Rate = 0; e.EmissionDirection = Enum.NormalId.Front
+    e.Color = CS(C(236, 232, 224), C(210, 206, 200)); e.LightEmission = 0.05; e.LightInfluence = 0.7
+    e.Size = NS({NK(0, 1.0), NK(0.5, 2.6), NK(1, 3.6)}); e.Transparency = NS({NK(0, 0.45), NK(0.6, 0.7), NK(1, 1)})
+    e.Lifetime = NumberRange.new(0.7, 1.1); e.Speed = NumberRange.new(9, 15); e.SpreadAngle = Vector2.new(25, 12); e.Drag = 3.5; e.Acceleration = V3(0, 2, 0)
+    e.Rotation = NumberRange.new(0, 360); e.RotSpeed = NumberRange.new(-40, 40); e.Parent = a
+    puffs[k] = {a = a, e = e}
+  end
+  return {F = F, top = top, il = il, dust = dust, hold = hold, puffs = puffs}
 end
 -- r = ring radius (studs), a = 0..1 strength
 function X.boomSet(h, centre, r, a)
@@ -718,6 +730,13 @@ function X.boomSet(h, centre, r, a)
   h.top.CFrame = CF(centre + V3(0, 0.12, 0))
   h.il.ImageTransparency = 1 - math.clamp(a, 0, 1) * 0.85
   h.dust.Rate = 0
+  for k, q in ipairs(h.puffs or {}) do
+    local an = (k - 0.5) / #h.puffs * 2 * math.pi
+    local dir = V3(math.cos(an), 0, math.sin(an))
+    local p = centre + dir * r + V3(0, 0.4, 0)
+    q.a.WorldCFrame = CFrame.lookAt(p, p + dir + V3(0, 0.25, 0))
+    q.e.Rate = 26 * math.clamp(a, 0, 1)
+  end
 end
 
 -- ===================== the drain: the world goes greyscale as a wave from the stone (in-engine, once) =====================

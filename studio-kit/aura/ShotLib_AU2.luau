@@ -66,13 +66,13 @@ mk(931, "au_drain", function(lt, dur, S, t)
   local ts = T.slow0 + lt * 0.6                  -- fake slow motion: his own clock runs at 0.6
   local tilt = sm(0.0, dur, lt)
   local h, p, d = heroWalk(S, ts, {neck = {-0.02, 0, -0.13 * tilt}, amp = 0.55})
-  if h then H.heroAura(S, h, t, {trailLen = H.knob(11, 4.4), drift = V3(0, 0.6, 0) - d * 0.6, curl = 1.0, wscale = 1.3, gs = 1.3, gop = 1.6, light = 0.3, topa = 1.5, flow = V3(0, 0.25, 0) - d}) end
+  if h then H.heroAura(S, h, t, {trailLen = H.knob(11, 4.4), drift = V3(0, 0.6, 0) - d * 0.6, curl = 1.0, wscale = 1.3, gs = 1.3, gop = 1.6, light = 0.3, topa = 1.5, flow = V3(0, 0.75, 0) - d * 0.7}) end
   local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.3, 0))
   local left = V3(d.Z, 0, -d.X)                  -- his left side (facing d)
-  local a = rad(H.knob(4, 6) + 20 * tilt)
+  local a = rad(H.knob(4, 52) - 14 * tilt)            -- 52 degrees off his left toward his front, arcing against the tilt
   local side = left * cos(a) + d * sin(a)
-  local cam = head + side * H.knob(1, 4.2) + V3(0, H.knob(2, -0.2), 0)
-  return look(cam, head + V3(0, H.knob(5, -0.35), 0) - d * H.knob(6, 0.35)), H.knob(7, 64), 0.001
+  local cam = head + side * H.knob(1, 3.6) + V3(0, H.knob(2, -0.85), 0)
+  return look(cam, head + V3(0, H.knob(5, 0.25), 0) - d * H.knob(6, 0.4)), H.knob(7, 62), 0.001
 end, {far = 0.5, focus = 2.6, focusR = 1.6})
 
 -- ===================== 933 the noon sky went black (worm's-eye from behind his legs, tilting up to the zenith; the dragon looks up) =====================
@@ -118,15 +118,17 @@ mk(932, "au_drain", function(lt, dur, S, t)
   H.world(S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local ts = T.slow0 + (K.LS[32] - T.slow0) * 0.6 + lt * 0.6
-  local h, p, d = heroWalk(S, ts, {amp = 0.55})
-  if h then H.heroAura(S, h, t, {trailLen = H.knob(11, 4.6), life = 0.9, drift = V3(0, 0.5, 0), curl = 1.0, wscale = 1.3, gs = 1.3, gop = 1.6, topa = 1.6, light = 0.3,
-    flow = V3(0, 0.3, 0) - d}) end
-  local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.4, 0))
+  local h, p, d = heroWalk(S, ts, {amp = 0.55, neck = {-0.02, 0, -0.13}})
   local right = V3(-d.Z, 0, d.X)
+  local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.4, 0))
   local u = sm(0, dur, lt)
-  local cam = head - d * lerp(H.knob(1, 2.4), H.knob(2, 3.8), u) + right * H.knob(3, 1.5) + V3(0, H.knob(4, -0.7), 0)
-  return look(cam, head + d * 3 + V3(0, H.knob(5, -0.2), 0) - right * 0.3), H.knob(7, 62), 0.0006
-end, {far = 0.3, focus = 3, focusR = 3})
+  local a = rad(H.knob(4, 48))
+  local side = right * cos(a) + d * sin(a)
+  local cam = head + side * lerp(H.knob(1, 3.4), H.knob(2, 5.2), u) + V3(0, H.knob(3, -0.9), 0)
+  if h then H.heroAura(S, h, t, {trailLen = H.knob(11, 4.8), life = 0.9, drift = V3(0, 0.9, 0), curl = 1.0, wscale = 1.3, gs = 1.3, gop = 1.6, topa = 1.6, light = 0.3,
+    flow = V3(0, 0.8, 0) - d * 0.6, cam = cam}) end
+  return look(cam, head + V3(0, H.knob(5, 0.45), 0) - d * 0.5), H.knob(7, 62), 0.0006
+end, {far = 0.3, focus = 3.6, focusR = 3})
 
 -- ===================== 937 the prince's gold aura flickered (frontal medium, slightly high, slow push; two dips) =====================
 mk(937, "au_night", function(lt, dur, S, t)
@@ -139,6 +141,7 @@ mk(937, "au_night", function(lt, dur, S, t)
     H.place(pr, H.PRINCE, H.PRINCE + toH * 10)
     pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {-0.15 * up, rad(-25) * up, 0}}))
     H.fc(pr, {JawDrop = 0.25, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9, LeftUpperLidRaiser = 0.6, RightUpperLidRaiser = 0.6})
+    H.key(pr, 1)
   end
   H.world(S, t, {pillarMul = H.knob(9, 0.45)})
   H.crowd(t, "gasp", {at = hp0})
@@ -164,9 +167,9 @@ mk(946, "au_night", function(lt, dur, S, t)
     CA.handsIn(h, true)
     H.talk(h, t, "Hero", "unbothered")
     local head = h:FindFirstChild("Head") and h.Head.Position or (STOP + V3(0, 4.4, 0))
-    cam = head + V3(H.knob(1, 2.3), H.knob(2, -0.5), H.knob(3, 2.5))
+    cam = head + V3(H.knob(1, 1.7), H.knob(2, -0.35), H.knob(3, 3.2))
     H.heroAura(S, h, t, {poolAt = STOP, gs = 1.3, gop = 1.5, light = 0.3, topa = 1.3, flow = V3(-0.5, 0.6, -1), trailLen = 3.0, cam = cam})
-    return look(cam, head + V3(H.knob(4, 0.1), H.knob(5, -0.85), 0)), H.knob(7, 52), 0.0003
+    return look(cam, head + V3(H.knob(4, 0.05), H.knob(5, -0.6), 0)), H.knob(7, 60), 0.0003
   end
   return look(STOP + V3(0, 4, 4), STOP + V3(0, 4, 0)), 50, 0
 end, {far = 0.45, focus = 3, focusR = 1.6})
@@ -187,6 +190,7 @@ mk(947, "au_night", function(lt, dur, S, t)
     pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {-0.2 * up, 0, 0}}))
     H.fc(pr, {JawDrop = 0.65, LeftBrowRaiser = 0.9, RightBrowRaiser = 0.9, LeftUpperLidRaiser = 0.8 + 0.2 * up, RightUpperLidRaiser = 0.8 + 0.2 * up})
     local hd = pr:FindFirstChild("Head"); if hd then head = hd.Position end
+    H.key(pr, 1 - 0.5 * sh)
   end
   local side = V3(toH.Z, 0, -toH.X)
   local cam = head + toH * H.knob(1, 3.2) + side * H.knob(2, 0.6) + V3(0, H.knob(3, 0.7), 0)
@@ -203,37 +207,38 @@ mk(938, "au_night", function(lt, dur, S, t)
   if pr then
     H.place(pr, H.PRINCE + toH * tow, H.PRINCE + toH * 10)
     pose(pr, mix(P.lookup, P.grab, sm(T.bend0, T.bend0 + 0.6, t), lt, 3)); H.fc(pr, {JawDrop = 0.55, LeftBrowRaiser = 1, RightBrowRaiser = 1, LeftUpperLidRaiser = 1, RightUpperLidRaiser = 1})
+    H.key(pr, 1)
   end
-  H.world(S, t)
+  H.world(S, t, {pillarMul = H.knob(9, 0.75)})
   H.crowd(t, "gasp", {at = hp0})
   local h, p, d = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
   local side = V3(toH.Z, 0, -toH.X)
-  local cam = H.PRINCE - toH * H.knob(1, 9) + side * H.knob(2, 7) + V3(0, H.knob(3, 15), 0)
-  return look(cam, (H.PRINCE + hp0) / 2 + V3(0, H.knob(5, 6), 0)), H.knob(7, 72), 0.001
-end, {far = 0.05, focus = 20, focusR = 60, over = {dof = false}})
-
--- ===================== 939 me, and bowed (ground level, wide lens, locked; the crown comes down TO the camera at the pool's edge) =====================
+  local mid = H.PRINCE:Lerp(hp0, H.knob(8, 0.3))
+  local u = sm(0, dur, lt)
+  local cam = mid + side * H.knob(1, 24) + toH * lerp(-2, 2, u) + V3(0, H.knob(3, 7), 0)
+  return look(cam, mid + toH * lerp(-2, 2, u) + V3(0, H.knob(5, 14), 0)), H.knob(7, 74), 0.0006
+end, {far = 0.05, focus = 24, focusR = 60, over = {dof = false, bloom = 0.25, bthr = 1.9}})
 mk(939, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero", "Prince"})
   local pr = act(S, "Prince")
+  local hp0 = H.heroAt(t)
+  local toH = (hp0 - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
   if pr then
-    local toH = (H.heroAt(t) - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
     H.place(pr, H.PRINCE + toH * 1.6, H.PRINCE + toH * 10)
     pose(pr, P.grab); H.fc(pr, {JawDrop = 0.6, LeftBrowRaiser = 1, RightBrowRaiser = 1, LeftUpperLidRaiser = 1, RightUpperLidRaiser = 1})
+    H.key(pr, 1)
   end
-  H.world(S, t)
-  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  H.world(S, t, {pillarMul = H.knob(9, 0.8)})
+  H.crowd(t, "gasp", {at = hp0})
   local h, p, d = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
-  local B = H.BOWAT or (p + V3(0, 0, -6.6))
-  local fromP = (H.PRINCE - B); fromP = V3(fromP.X, 0, fromP.Z).Unit
-  local side = V3(fromP.Z, 0, -fromP.X)
-  local cam = B + fromP * H.knob(1, 2.6) + side * H.knob(2, 1.6) + V3(0, H.knob(3, 0.8), 0)
-  return look(cam, B - fromP * 3 + V3(0, H.knob(5, 2.2), 0) - side * 0.6), H.knob(7, 92), 0.001
-end, {far = 0.1, focus = 8, focusR = 30})
+  local side = V3(toH.Z, 0, -toH.X)
+  local mid = H.PRINCE:Lerp(hp0, H.knob(8, 0.5))
+  local cam = mid + side * H.knob(1, 34) + V3(0, H.knob(3, 6), 0)
+  return look(cam, mid + V3(0, H.knob(5, 10), 0)), H.knob(7, 70), 0.0004
+end, {far = 0.0, focus = 34, focusR = 80, over = {dof = false, bloom = 0.25, bthr = 1.9}})
 
--- ===================== 943 nobody has seen this aura (low over the fallen book: the blank page inks itself with night; tilt up and rack to him) =====================
 mk(943, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero", "Reader", "BlankBook", "Quill"})
   H.world(S, t)
@@ -259,5 +264,164 @@ mk(943, "au_night", function(lt, dur, S, t)
   local aim = (bookP + V3(0.4, 1.6, -1.4)):Lerp(p + V3(0, 3, 0), u)
   return look(cam, aim), H.knob(7, 64), 0.001
 end, {far = 0.3, focus = function(lt, dur) return lerp(3.0, 30, sm(1.2, dur, lt)) end, focusR = 3, camClear = 9})
+
+local STOP0 = K.O.stop
+-- ===================== Gate 3: 934 936 940 941 942 944 945 =====================
+-- 934 stars began to fall slowly around me (crane down with the stars from roof height to the small girl; a star settles in her palm)
+mk(934, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero", "SmallGirl"})
+  H.world(S, t)
+  local gp = O + V3(H.knob(8, 3.4), 0, H.knob(9, 30.5))
+  H.hideNear(gp, 3.5)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local h, p, d = heroWalk(S, t)
+  local g = act(S, "SmallGirl")
+  local land = sm(1.25, 1.7, lt)
+  local hand = gp + V3(0, 2.5, 0)
+  if g then
+    H.place(g, gp, p)
+    pose(g, mix(P.stand, P.palmOut, sm(0.5, 1.0, lt), lt, 2)); face(g, land > 0.6 and "smile" or "open")
+    H.key(g, 0.3 + 0.9 * land, C(220, 228, 255))
+    local rh = g:FindFirstChild("RightHand"); if rh then hand = rh.Position + V3(0, 0.35, 0) end
+  end
+  local st = S._star
+  if st then local top = hand + V3(-1.6, 7, 1.2); X.bbSet(st, top:Lerp(hand, sm(0.3, 1.5, lt)), 1.1 + 0.3 * land, 0.05, lt * 20) end
+  local u = sm(0, 1.6, lt)
+  local cam0 = gp + V3(-3, 22, 7)
+  local cam1 = gp + V3(H.knob(1, -1.6), H.knob(2, 3.0), H.knob(3, 3.6))
+  local cam = cam0:Lerp(cam1, u)
+  if h then H.heroAura(S, h, t, {cam = cam}) end
+  return look(cam, (gp + V3(-1, 10, -6)):Lerp(gp + V3(0, H.knob(5, 2.8), 0), u)), lerp(70, H.knob(7, 52), u), 0.0006
+end, {far = 0.3, focus = function(lt) return lerp(20, 4.2, sm(0, 1.6, lt)) end, focusR = 4, init = function(S)
+  local f = X.sub("Props"); local hold = X.invis(f, "StarHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
+  S._star = X.bb(hold, "star4", 1.2, C(230, 236, 255), {br = 2.6, name = "PalmStar"})
+end})
+
+-- 936 the guards dropped their spears (low along the row from the cobbles, Dutch 10; one, two, three, four)
+mk(936, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"})
+  H.world(S, t)
+  H.crowd(t, "gasp")
+  local t0 = K.LS[36]
+  H.guards(S, t, {dropT = {t0 + 0.15, t0 + 0.5, t0 + 0.85, t0 + 1.2}, face = "shock"})
+  for i = 1, 4 do local g = act(S, "Guard" .. i); if g then H.key(g, 0.8) end end
+  local cam = O + V3(H.knob(1, 13), H.knob(2, 0.9), H.knob(3, -13.2))
+  return roll(look(cam, O + V3(H.knob(4, -4), H.knob(5, 2.2), H.knob(6, -17.6))), 10), H.knob(7, 60), 0.0008
+end, {far = 0.1, focus = 9, focusR = 12})
+
+-- 940 I never looked back (frontal close-up, eye level, tracking back)
+mk(940, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero", "Prince"})
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE + (H.heroAt(t) - H.PRINCE).Unit * 1.6, H.heroAt(t)); pose(pr, P.grab) end
+  H.world(S, t, {pillarMul = 0.7})
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local h, p, d = heroWalk(S, t)
+  local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.4, 0))
+  local cam = head + d * H.knob(1, 3.6) + V3(H.knob(2, 0.3), H.knob(3, -0.15), 0)
+  if h then H.heroAura(S, h, t, {cam = cam, gs = 1.3, gop = 1.6, flow = V3(0, 0.7, 0) - d * 0.8}) end
+  return look(cam, head + V3(0, H.knob(5, -0.5), 0)), H.knob(7, 50), 0.0005
+end, {far = 0.45, focus = 3.6, focusR = 2})
+
+-- 941 the town's old aura-reader dropped her book (over the book, push in to her face; tilt down with the book as it falls)
+local LECT = K.O.lectern
+local function lectCF() return CFrame.lookAt(LECT, V3(O.X, 0, O.Z + 3)) end
+local BOOKP = LECT + V3(0.6, 0.33, 3.0)
+mk(941, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Reader", "Book"})
+  H.world(S, t)
+  H.hideNear(LECT, 6)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local cf0 = lectCF()
+  local rd = act(S, "Reader")
+  local drop = sm(T.bookDrop - 0.05, T.bookDrop + 0.4, t)
+  if rd then
+    H.place(rd, (cf0 * CF(0, 0, 1.7)).Position, (cf0 * CF(0, 0, -6)).Position)
+    pose(rd, mix(P.readBook, P.handsMouth, sm(T.bookDrop - 0.2, T.bookDrop + 0.2, t), lt, 1))
+    H.fc(rd, {JawDrop = 0.35 * drop, LeftUpperLidRaiser = 0.4 + 0.6 * drop, RightUpperLidRaiser = 0.4 + 0.6 * drop, LeftBrowRaiser = 0.5 + 0.5 * drop, RightBrowRaiser = 0.5 + 0.5 * drop})
+    H.key(rd, 0.7, C(226, 230, 255))
+  end
+  local bk = act(S, "Book")
+  local deskCF = cf0 * CF(0, 4.62, 0.1) * ANG(rad(24), 0, 0)
+  local floorCF = CF(BOOKP) * ANG(0, rad(-12), 0) * ANG(0, 0, rad(-3))
+  if bk then
+    local slide = cf0 * CF(0, 4.3, -1.6) * ANG(rad(60), 0, 0)
+    local q = (drop < 0.35) and deskCF:Lerp(slide, drop / 0.35) or slide:Lerp(floorCF, ((drop - 0.35) / 0.65) ^ 2)
+    bk:PivotTo(q)
+  end
+  local push = sm(0, T.bookDrop - K.LS[41], lt)
+  local head = (cf0 * CF(0, 5.9, 1.7)).Position
+  local cam = (cf0 * CF(0.7, 6.0, lerp(-3.4, -2.4, push))).Position
+  local aim = head:Lerp(BOOKP + V3(0, 0.6, 0), sm(T.bookDrop + 0.05, T.bookDrop + 0.5, t))
+  return look(cam, aim), H.knob(7, 54), 0.0006
+end, {far = 0.3, focus = 2.6, focusR = 3, camClear = 6})
+
+-- 942 she whispered, "In a thousand years, (close-up, eye level, a very slow push, shallow focus; lip sync from 73.453)
+mk(942, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Reader", "Book"})
+  H.world(S, t)
+  H.hideNear(LECT, 6)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local cf0 = lectCF()
+  local rd = act(S, "Reader")
+  local hp = H.heroAt(t)
+  local rp = (cf0 * CF(0, 0, 1.7)).Position
+  local toH = V3(hp.X - rp.X, 0, hp.Z - rp.Z).Unit
+  local hands = 1 - sm(0.5, 0.8, lt)
+  if rd then
+    H.place(rd, rp, rp + toH * 10)
+    pose(rd, mix(P.stand, P.handsMouth, hands, lt, 1))
+    H.talk(rd, t, "Reader", {LeftUpperLidRaiser = 0.8, RightUpperLidRaiser = 0.8, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9})
+    H.key(rd, 0.8, C(226, 230, 255))
+  end
+  local bk = act(S, "Book"); if bk then bk:PivotTo(CF(BOOKP) * ANG(0, rad(-12), 0) * ANG(0, 0, rad(-3))) end
+  local head = rd and rd:FindFirstChild("Head") and rd.Head.Position or (rp + V3(0, 4.5, 0))
+  local side = V3(toH.Z, 0, -toH.X)
+  local push = sm(0, dur, lt)
+  local cam = head + toH * lerp(H.knob(1, 3.4), 2.9, push) + side * H.knob(2, 0.5) + V3(0, H.knob(3, 0.0), 0)
+  return look(cam, head + V3(0, H.knob(5, -0.15), 0)), H.knob(7, 46), 0.0004
+end, {far = 0.55, focus = 3.2, focusR = 1.2, camClear = 5})
+
+-- 944 I kept chewing my straw (locked tight right profile; a falling star bounces off the wheat ear)
+mk(944, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local h, p, d = heroWalk(S, t, {face = (math.floor(lt * 5) % 2 == 0) and "talk0" or "unbothered"})
+  local right = V3(-d.Z, 0, d.X)
+  local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.4, 0))
+  local cam = head + right * H.knob(1, 3.0) + d * H.knob(2, 0.5) + V3(0, H.knob(3, -0.3), 0)
+  if h then H.heroAura(S, h, t, {cam = cam, flow = V3(0, 0.5, 0) - d}) end
+  local tip = h and h:FindFirstChild("Hay") and h.Hay:FindFirstChild("Tip")
+  local st = S._star
+  if st and tip then
+    local tp = tip.Position
+    local q = sm(0.1, 0.6, lt)
+    local pos = (lt < 0.6) and (tp + V3(0, 5, 0)):Lerp(tp + V3(0, 0.15, 0), q) or (tp + V3(0, 0.15, 0) + (d * 0.8 + V3(0, 1.6, 0)) * (lt - 0.6) - V3(0, 4.9, 0) * (lt - 0.6) ^ 2)
+    X.bbSet(st, pos, 0.7, 0.05, lt * 40)
+  end
+  return look(cam, head + d * 0.35 + V3(0, H.knob(5, -0.45), 0)), H.knob(7, 44), 0.0002
+end, {far = 0.5, focus = 3, focusR = 1.5, init = function(S)
+  local f = X.sub("Props"); local hold = X.invis(f, "StarHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
+  S._star = X.bb(hold, "star4", 0.7, C(230, 236, 255), {br = 2.6, name = "BounceStar"})
+end})
+
+-- 945 I said one thing to the prince (orbit 90 degrees from behind him to his front; dead stop at 80.3; he turns his head a few degrees)
+mk(945, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero", "Prince"})
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE + (STOP0 - H.PRINCE).Unit * 1.6, STOP0); pose(pr, P.grab); H.key(pr, 0.8) end
+  H.world(S, t, {pillarMul = 0.7})
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local stopAt = 80.3 - K.LS[45]
+  local turn = sm(stopAt - 0.1, stopAt + 0.35, lt)
+  local h, p, d = heroWalk(S, t, {neck = {-0.03, rad(-14) * turn, 0}})
+  d = V3(0, 0, 1)
+  local o = sm(0, stopAt, lt)
+  local a = rad(lerp(H.knob(4, 150), H.knob(6, 45), o))
+  local right = V3(-d.Z, 0, d.X)
+  local dir = d * math.cos(a) + right * math.sin(a)
+  local cam = p + dir * H.knob(1, 8.5) + V3(0, H.knob(2, 3.4), 0)
+  if h then H.heroAura(S, h, t, {cam = cam}) end
+  return look(cam, p + V3(0, H.knob(5, 3.2), 0)), H.knob(7, 60), 0.0004
+end, {far = 0.25, focus = 8.5, focusR = 6})
 
 return L
