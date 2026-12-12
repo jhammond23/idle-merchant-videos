@@ -91,3 +91,9 @@
 
 ## Gate 1 stills (gate1/*.jpg)
 f0 (701), square (703), boots (707), horses (709), groan (711), quarry (713), hands (717), rise (726), stillness (728), situp (729), flags (736), balcony (738), pointing (744), coinriver (751), kneel (756), swords (759).
+
+
+## Filming changes (12-12)
+- s701 frame 0: no king. The kid dangles from the half-pulled grip on the tilted thumb-tip, the half-risen face above him, sky for the title.
+- Handles: 0.3 s (701-703), 0.15 s after. Slow 2.5 from 704 on.
+- The camera changes are listed in gate1/GATE-1-NOTES.md and gate2/GATE-2-NOTES.md. The coin river hides the giant client-side.
