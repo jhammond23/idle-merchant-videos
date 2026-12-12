@@ -50,7 +50,7 @@ mk(930, "au_drain", function(lt, dur, S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local lift = sm(T.eyes - 0.15, T.eyes + 0.05, t)
   local h, p, d = heroWalk(S, t, {face = (lift > 0.5) and "unbothered" or "down", neck = {-0.22 * (1 - lift), 0, 0}, amp = 0.5})
-  if h then H.heroAura(S, h, t, {trailLen = 2.6, drift = V3(0, 0.7, 0), curl = 0.5, gs = H.knob(11, 1.5), gop = H.knob(12, 2.2), light = H.knob(13, 1.2), flow = V3(0, 0.9, 0) - d * 0.4}) end
+  if h then H.heroAura(S, h, t, {trailLen = 2.6, drift = V3(0, 0.7, 0), curl = 0.5, gs = H.knob(11, 1.3), gop = H.knob(12, 1.6), light = H.knob(13, 0.4), flow = V3(0, 0.9, 0) - d * 0.4}) end
   local fh = h and h:FindFirstChild("FaceHead")
   local c = fh and fh.Position or (p + V3(0, 4.3, 0))
   local push = sm(0, dur, lt)
@@ -66,10 +66,10 @@ mk(931, "au_drain", function(lt, dur, S, t)
   local ts = T.slow0 + lt * 0.6                  -- fake slow motion: his own clock runs at 0.6
   local tilt = sm(0.0, dur, lt)
   local h, p, d = heroWalk(S, ts, {neck = {-0.02, 0, -0.13 * tilt}, amp = 0.55})
-  if h then H.heroAura(S, h, t, {trailLen = 3.8, drift = V3(0, 0.5, 0) - d * 0.6, curl = 1.0, wscale = 1.3}) end
+  if h then H.heroAura(S, h, t, {trailLen = H.knob(11, 4.4), drift = V3(0, 0.6, 0) - d * 0.6, curl = 1.0, wscale = 1.3, gs = 1.3, gop = 1.6, light = 0.3, topa = 1.5, flow = V3(0, 0.25, 0) - d}) end
   local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.3, 0))
   local left = V3(d.Z, 0, -d.X)                  -- his left side (facing d)
-  local a = rad(H.knob(4, 30) + 20 * tilt)
+  local a = rad(H.knob(4, 6) + 20 * tilt)
   local side = left * cos(a) + d * sin(a)
   local cam = head + side * H.knob(1, 4.2) + V3(0, H.knob(2, -0.2), 0)
   return look(cam, head + V3(0, -0.55, 0) - d * 0.9), H.knob(7, 56), 0.001
