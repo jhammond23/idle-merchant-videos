@@ -393,9 +393,9 @@ mk(702, "gs_noon", function(lt, dur, S, t)
   local kg = act(S, "King")
   if kg then pose(kg, mix(P.hero, {ls = {0.9 + 0.35 * sin(t * 11), 0, -0.25}, le = {1.2, 0, 0}, rs = {0.4, 0, 0.3}, neck = {0.1, 0, 0}}, 1, t, 2)); face(kg, "smug") end
   crowd(t, "idle")
-  local tgt = O + V3(13, 6.2, 2.2)
-  local cam = (O + V3(16.5, 4.0, 13.5)):Lerp(O + V3(15.2, 4.6, 9.4), sm(-0.5, dur + 0.5, lt))
-  return look(cam, tgt), 46, 0.002
+  local tgt = O + V3(13.6, 5.4, 2.2)
+  local cam = (O + V3(9.4, 4.3, 13.0)):Lerp(O + V3(10.1, 4.7, 10.2), sm(-0.5, dur + 0.5, lt))
+  return look(cam, tgt), 50, 0.002
 end)
 
 -- 703 to pull the sword from the stone: crane down from the bunting onto the hilt, crowd ringed round, castle behind
