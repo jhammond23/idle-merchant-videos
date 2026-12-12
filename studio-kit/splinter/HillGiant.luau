@@ -328,7 +328,7 @@ local function bodyPose(m,p,put,at)
         local base=shoulders[tag].Position+V(x,i==5 and 18 or 33-(x*x+z*z)*.013,z)+V(0,(1-roll)*48,0)
         local s=({1.84,1.91,1.2,1.4,1.5})[i]
         local a=clamp(p.slide*1.32-(({.17,.39,.58,.26,.74})[i]),0,1)
-        local cf=C(base+V(d*147*a,-103*a*a,-84*a))*A(.09+i*.026-.8*a,i*2.44,d*(.1-2*a))
+        local cf=C(base+V(d*(d>0 and 30 or 147)*a,-103*a*a,-84*a*(d>0 and 1.6 or 1)))*A(.09+i*.026-.8*a,i*2.44,d*(.1-2*a)) -- GS fork 12-11: right-side trees slide forward, not into the town
         fasten(m.ShoulderTrees:FindFirstChild("Oak"..i),m["Shoulder"..tag],cf,s,put,at)
         fasten(m.ShoulderTrees:FindFirstChild("Turf"..i),m["Shoulder"..tag],cf*C(0,-.98,0),s*.75,put,at)
     end

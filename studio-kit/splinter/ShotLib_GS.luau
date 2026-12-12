@@ -141,6 +141,13 @@ local function gpose(S, p)
   local g = giant(S); if not g then return nil end
   if S._wr then HG.wrists[g] = S._wr end
   HG.pose(g, p)
+  -- the shoulder trees have fallen away once slide reaches 1 (they would hang mid-air in front of him)
+  local gone = (p.slide or 0) >= 0.999
+  if S._treesGone ~= gone then
+    S._treesGone = gone
+    local f = g:FindFirstChild("ShoulderTrees", true)
+    if f then for _, d in ipairs(f:GetDescendants()) do if d:IsA("BasePart") then d.LocalTransparencyModifier = gone and 1 or 0 end end end
+  end
   return g
 end
 local function gpart(g, n) return g and g:FindFirstChild(n, true) end
@@ -316,7 +323,7 @@ local function mk(n, light, fn, o)
     focus = function(t, S) local d = o.focus; if type(d) == "function" then return d(t - t0, t1 - t0, S) end; return d or 80 end,
     init = function(S)
       pcall(function() workspace.Terrain.Decoration = false end)
-      S._wr = nil
+      S._wr = nil; S._treesGone = nil; S._f0key = nil; S._kOff = nil
       K.light(light, o.over)
       if o.init then o.init(S, t1 - t0, t0) end
     end,
