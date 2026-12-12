@@ -413,7 +413,8 @@ function X.skyDome(par)
     local step = (e > 70) and 4 or 1.25
     local e0, e1 = e, e - step
     local re = (rad(e0) + rad(e1)) / 2
-    local r = R * cos(re); local y = R * sin(re)
+    local RR = R - 4 * (e / 90)            -- upper (darker) rings sit slightly in front, so lower ring corners never peek through
+    local r = RR * cos(re); local y = RR * sin(re)
     local seg = {}
     local cnt = math.max(6, math.floor(n * cos(re) + 0.5))
     for k = 0, cnt - 1 do
