@@ -307,8 +307,8 @@ mk(812, "ct_noon", function(lt, dur, S, t)
   local u = sm(-0.15, dur + 0.15, lt)
   local cam = PRINCEAT + V3(lerp(H.knob(1, 4.6), 4.0, u), H.knob(2, 1.5), lerp(H.knob(3, 8.2), 7.6, u))
   local dP, dC = (hp + V3(0, 0.3, 0) - cam).Unit, (H.clockCentre() - cam).Unit
-  local wP = H.knob(4, 0.56)
-  return look(cam, cam + (dP * wP + dC * (1 - wP)).Unit * 10), H.knob(7, 74), 0.002
+  local wP = H.knob(4, 0.5)
+  return look(cam, cam + (dP * wP + dC * (1 - wP)).Unit * 10), H.knob(7, 78), 0.002
 end, {far = 0.05, focus = 8, focusR = 200})
 
 -- ===================== 813 the clock did not tick (high angle from the clock down on the tiny prince; a feather drifts past) =====================
