@@ -316,7 +316,7 @@ mk(702, "gs_noon", function(lt, dur, S, t)
   if kg then pose(kg, mix(P.hero, {ls = {0.9 + 0.35 * sin(t * 11), 0, -0.25}, le = {1.2, 0, 0}, rs = {0.4, 0, 0.3}, neck = {0.1, 0, 0}}, 1, t, 2)); face(kg, "smug") end
   crowd(t, "idle")
   local tgt = O + V3(13, 6.2, 2.2)
-  local cam = O + V3(16.5, 4.0, 13.5):Lerp(O + V3(15.2, 4.6, 9.4), sm(-0.5, dur + 0.5, lt))
+  local cam = (O + V3(16.5, 4.0, 13.5)):Lerp(O + V3(15.2, 4.6, 9.4), sm(-0.5, dur + 0.5, lt))
   return look(cam, tgt), 46, 0.002
 end)
 
@@ -324,14 +324,14 @@ end)
 mk(703, "gs_noon", function(lt, dur, S, t)
   crowd(t, "idle")
   local u = sm(-0.5, dur + 0.5, lt)
-  local cam = O + V3(22, 40, 34):Lerp(O + V3(10, 11, 16), u)
+  local cam = (O + V3(22, 40, 34)):Lerp(O + V3(10, 11, 16), u)
   return look(cam, O + V3(0, lerp(4, 10, u), lerp(-12, 0, u))), 52, 0.002
 end)
 
 -- 704 that stone is not a stone: macro slide over the granite, the slate nail edge and faint ridges
 mk(704, "gs_noon", function(lt, dur, S, t)
   local u = sm(-0.5, dur + 0.5, lt)
-  local cam = O + V3(7.5, 3.2, -6.5):Lerp(O + V3(8.0, 5.0, 4.5), u)
+  local cam = (O + V3(7.5, 3.2, -6.5)):Lerp(O + V3(8.0, 5.0, 4.5), u)
   return look(cam, O + V3(0, 4.2, lerp(-2, 1, u))), 34, 0.001
 end, {init = function(S) emitterAt(S, "Motes", O + V3(0, 5, 0), {box = V3(10, 6, 10), rate = 20, col = C(255, 244, 220), s0 = 0.12, s1 = 0.08, a0 = 0.2, a1 = 0.5, l0 = 3, l1 = 5, v0 = 0.1, v1 = 0.4, shape = Enum.ParticleEmitterShape.Box, le = 0.6}) end})
 
@@ -350,7 +350,7 @@ mk(706, "gs_noon", function(lt, dur, S, t)
   if s then local b = sin(t * 7) * 0.5 + 0.5; pose(s, mix(P.heave, P.tug, b * 0.6, t, 3)); face(s, "angry") end
   local kg = act(S, "King"); if kg then pose(kg, mix(P.laugh, P.laugh2, sin(t * 6) * 0.5 + 0.5, t, 1)); face(kg, "laugh") end
   crowd(t, "cheer")
-  local cam = O + V3(6.5, 1.2, 15.5):Lerp(O + V3(5.5, 1.4, 13.5), sm(-0.5, dur + 0.5, lt))
+  local cam = (O + V3(6.5, 1.2, 15.5)):Lerp(O + V3(5.5, 1.4, 13.5), sm(-0.5, dur + 0.5, lt))
   return look(cam, O + V3(0, 9.5, 4.5)), 50, 0.004
 end)
 
@@ -374,7 +374,7 @@ mk(708, "gs_noon", function(lt, dur, S, t)
   local pr = act(S, "Prince"); if pr then pose(pr, mix(P.cool, P.cool, 0, t, 4)); face(pr, "smug") end
   crowd(t, "idle")
   local u = sm(-0.5, dur + 0.5, lt)
-  local cam = O + V3(-2, 4.5, 20):Lerp(O + V3(-40, 7, 24), u)
+  local cam = (O + V3(-2, 4.5, 20)):Lerp(O + V3(-40, 7, 24), u)
   return look(cam, O + V3(lerp(-8, -48, u), 4.5, 0)), 50, 0.002
 end)
 
@@ -406,7 +406,7 @@ mk(710, "gs_noon", function(lt, dur, S, t)
   local f = act(S, "Puller"); if f then pose(f, mix(P.heave, P.tug, sin(t * 6) * 0.5 + 0.5, t, 5)); face(f, "angry") end
   crowd(t, "cheer")
   local u = sm(-0.5, dur + 0.5, lt)
-  local cam = O + V3(-2.5, 7.5, 34):Lerp(O + V3(-1.5, 8, 18), u)
+  local cam = (O + V3(-2.5, 7.5, 34)):Lerp(O + V3(-1.5, 8, 18), u)
   return look(cam, O + V3(0, 8.5, 4)), 44, 0.002
 end)
 
@@ -519,7 +519,7 @@ mk(721, "gs_noon", function(lt, dur, S, t)
   local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.hugstone, P.recoil, sm(1.05, 1.3, lt), t, 3)); face(kd, "shocked") end
   if lt > 1.0 and not S._puffed then S._puffed = true; local e = act(S, "Puff"); if e then e:Emit(60) end end
   crowd(t, lt > 1.1 and "gasp" or "idle")
-  local cam = O + V3(6.5, 1.6, 10.5):Lerp(O + V3(4.8, 2.4, 7.6), sm(1.0, 1.15, lt))
+  local cam = (O + V3(6.5, 1.6, 10.5)):Lerp(O + V3(4.8, 2.4, 7.6), sm(1.0, 1.15, lt))
   return look(cam, O + V3(0, 5, 0)), 44, 0.002 + 0.03 * fl
 end, {init = function(S) local e = emitterAt(S, "Puff", O + V3(0, 0.6, 0), {box = V3(14, 0.5, 14), rate = 0, col = C(222, 208, 186), s0 = 1, s1 = 3.5, a0 = 0.4, a1 = 0.85, l0 = 0.8, l1 = 1.6, v0 = 4, v1 = 9, spread = 40, shape = Enum.ParticleEmitterShape.Box}); S._puffed = false end})
 
