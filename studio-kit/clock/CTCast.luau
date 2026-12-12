@@ -175,10 +175,10 @@ end
 -- the sweeper's broom: ash handle, a straw head bound with twine
 function CA.broom(par, cf)
   local b = K.model("Broom", par)
-  part(b, "Handle", V3(0.3, 6.2, 0.3), cf * CF(0, 3.1, 0), C(176, 140, 96), M.Wood)
-  local head = part(b, "Straw", V3(1.6, 2.0, 0.7), cf * CF(0, -0.9, 0), C(214, 180, 104), M.Fabric)
-  for k = -3, 3 do part(b, "Bristle", V3(0.14, 1.2, 0.14), cf * CF(k * 0.24, -2.4, (k % 2) * 0.12 - 0.06) * ANG(0, 0, rad(k * 3)), C(200, 164, 90), M.Fabric) end
-  for k = 0, 1 do part(b, "Twine", V3(1.7, 0.16, 0.78), cf * CF(0, -0.2 - k * 0.5, 0), C(140, 96, 56), M.Fabric) end
+  part(b, "Handle", V3(0.26, 5.2, 0.26), cf * CF(0, 2.6, 0), C(176, 140, 96), M.Wood)
+  local head = K.ell(b, "Straw", V3(1.5, 1.5, 0.7), cf * CF(0, -0.55, 0), C(214, 180, 104), M.Fabric)
+  for k = -3, 3 do part(b, "Bristle", V3(0.14, 0.9, 0.14), cf * CF(k * 0.2, -1.4, (k % 2) * 0.12 - 0.06) * ANG(0, 0, rad(k * 4)), C(200, 164, 90), M.Fabric) end
+  for k = 0, 1 do part(b, "Twine", V3(0.9 - k * 0.2, 0.16, 0.6), cf * CF(0, 0.05 - k * 0.35, 0), C(140, 96, 56), M.Fabric) end
   b.WorldPivot = cf
   return b
 end

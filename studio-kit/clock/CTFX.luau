@@ -50,8 +50,8 @@ function X.ribbon(par, pts, o)
     local mid = (prev + p) / 2
     local d = p - prev
     -- width: narrow at the mouth, widest near the foot (a slide); a lazy twist so it reads as flame, not a pipe
-    local w = 2.4 + 5.6 * u ^ 0.8 + 0.5 * sin(u * 23)
-    local th = 1.5 + 1.3 * u ^ 0.7
+    local w = (o.w0 or 4.4) + (o.w1 or 7.4) * u ^ 0.8 + 0.6 * sin(u * 23)
+    local th = (o.t0 or 2.6) + (o.t1 or 1.8) * u ^ 0.7
     local side = d:Cross(V3(0, 1, 0)); if side.Magnitude < 1e-3 then side = V3(1, 0, 0) end; side = side.Unit
     local up = side:Cross(d).Unit
     local twist = sin(u * 5 + 0.6) * 0.12
@@ -125,7 +125,7 @@ function X.ribbonPoint(h, u) local p = h.pts; return bez(p[1], p[2], p[3], p[4],
 -- top-of-ribbon walking surface at u (position, forward direction, up)
 function X.ribbonWalk(h, u)
   local p0 = X.ribbonPoint(h, u); local p1 = X.ribbonPoint(h, u + 0.01)
-  local th = 1.4 + 1.6 * u ^ 0.6
+  local th = 2.6 + 1.8 * u ^ 0.7
   local d = (p1 - p0); if d.Magnitude < 1e-4 then d = V3(0, 0, -1) end
   return p0 + V3(0, th * 0.5 + 0.15, 0), d.Unit
 end

@@ -266,7 +266,7 @@ function H.rider(E) return E.RiderMount.WorldCFrame end
 function H.eye(E, side) local g = E.Model:FindFirstChild("Eye globe " .. (side or 1)); local p = g and g:FindFirstChildWhichIsA("BasePart"); return p and p.Position or O, p end
 
 -- ===== the frozen fire ribbon (built once from the frozen dragon's mouth) =====
-H.FOOT = V3(-24, 0, 4)
+H.FOOT = V3(-20, 0, 14)
 function H.footPos()
   local a = workspace:GetAttribute("CTFOOT")
   if a and a ~= "" then local q = {}; for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; return V3(q[1], 0, q[2]), q[3], q[4] end
@@ -281,7 +281,8 @@ function H.ribbon(state)
     local foot = O + fp
     local L = (foot - m0).Magnitude
     local hz = V3(foot.X - m0.X, 0, foot.Z - m0.Z)
-    local p1 = m0 + d0 * L * (k1 or 0.42)
+    local d0h = V3(d0.X, d0.Y * 0.25, d0.Z).Unit       -- the fire leaves the jaws almost level, then falls (a slide)
+    local p1 = m0 + d0h * L * (k1 or 0.5)
     local p2 = foot - hz.Unit * L * (k2 or 0.3) + V3(0, L * 0.05, 0)
     WS.ribbon = X.ribbon(X.sub("Ribbon"), {m0 + d0 * 0.6, p1, p2, foot}, {state = state or 1})
   end
@@ -404,13 +405,21 @@ function H.kidProps(S, kd, o)
   o = o or {}
   local br = H.act(S, "Broom")
   if br then
-    if o.broom == "left" then H.hold(kd, "LeftHand", br, CF(0, -0.15, 0) * ANG(rad(-90), 0, 0) * CF(0, -2.6, 0))
+    if o.broom == "left" then
+      -- upright at his left side, bristles on the ground, the handle through his left hand
+      local lh = kd:FindFirstChild("LeftHand")
+      local hrp = kd:FindFirstChild("HumanoidRootPart")
+      if lh and hrp then
+        local g = hrp.Position.Y - (kd:GetAttribute("Hip") or 2.9)
+        local base = V3(lh.Position.X, g + 1.85, lh.Position.Z) + hrp.CFrame.LookVector * 0.15
+        br:PivotTo(CFrame.lookAt(base, base + hrp.CFrame.LookVector) * ANG(rad(-6), 0, rad(-4)))
+      end
     elseif o.broom == "hide" then br:PivotTo(CF(0, -500, 0))
     elseif o.broomCF then br:PivotTo(o.broomCF) end
   end
   local key = H.act(S, "Key1")
   if key then
-    if o.key == "up" then H.hold(kd, "RightHand", key, CF(0, -1.5, 0) * ANG(pi, 0, 0))
+    if o.key == "up" then H.hold(kd, "RightHand", key, CF(0, -1.25, 0) * ANG(pi, 0, 0))
     elseif o.keyCF then key:PivotTo(o.keyCF)
     else key:PivotTo(CF(0, -500, 0)) end
   end
