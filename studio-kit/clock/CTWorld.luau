@@ -219,7 +219,7 @@ local ROMAN = {"XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", 
 function W.square(par)
   local S = K.model("Square", par)
   local slab = part(S, "Paving", V3(176, 1, 156), CF(O + V3(0, -0.4, 4)), C(182, 170, 152), M.Cobblestone)
-  tex(slab, "quay", 7, C(230, 218, 200), {Enum.NormalId.Top})
+  tex(slab, "quay", 13, C(222, 210, 192), {Enum.NormalId.Top})
   for _, e in ipairs({{V3(0, 0, -74), V3(176, 1.02, 3)}, {V3(0, 0, 82), V3(176, 1.02, 3)}, {V3(-88, 0, 4), V3(3, 1.02, 156)}, {V3(88, 0, 4), V3(3, 1.02, 156)}}) do
     local b = part(S, "Kerb", e[2], CF(O + e[1] + V3(0, -0.38, 0)), C(150, 140, 128), M.Slate); tex(b, "quay", 3, C(200, 190, 176), {Enum.NormalId.Top})
   end
