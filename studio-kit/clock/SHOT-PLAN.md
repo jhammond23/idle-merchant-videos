@@ -31,6 +31,14 @@
   - **s843:** from the king's front-right: his empty open hand in the foreground, his calm smile above it (dutch tilt kept).
   - **s844-s847:** when he stands he steps out to the north end of the dais, clear of the table. The second key is drawn face-on and hangs on a fine gold chain.
   - **s849:** the camera looks straight down the eye's own gaze; the kid's tiny bright reflection sits in the black pupil.
+- **Gate 2 changes (producer notes 12-12 and test filming):**
+  - **Frame 0:** its own dragon placement (close, diving at the camera from the upper left, banked so its wings frame the clock without hiding it); the thick glowing ribbon pours from the jaws diagonally past the kid. Only frame 0 uses this placement; the story shots keep the original one.
+  - **The kid's tunic and apron:** the tunic is the body itself (shirt removed, sky-blue cloth torso, round sleeves); the apron is a curved canvas shell built once in Edit (ServerStorage.CTApron, `CA.makeApron`), plain canvas with a hem (patches dropped: on camera they read as windows).
+  - **s806:** tracks alongside the queue at medium distance to the door. **s808:** medium on his happy face slurping over the bowl rim, warm grade, soft steam, two nodders behind; cream cloth with a blue runner (no blown white). **s843:** frontal medium with a dutch tilt, his face high, the empty spot (pressed ring and two coins) low; the bowl pushed aside; no hand close-up.
+  - **s822:** the crash zoom is a crash dolly up the line of sight (no long lens); the burst rings are slower so they read. **s823:** lighter frost tint inside the ground ring.
+  - **s837:** low behind him on the cobbles, looking up the whole frozen fire to the jaws. **s838:** a chase from behind and above as he climbs; the dragon's head fills the top as he reaches the saddle. **s839:** a high orbit that ends on a stop; the bag hangs at his hip, the neck spikes are hidden for the orbit.
+  - **s841:** his POV leans out over the side of the neck down to the king (no dragon head in frame). **s842:** crash-in from the front-right with the bowl moved aside. **s844:** low across the tabletop, face-on as he rises. **s845:** no long lens: over the kid's shoulder, then the camera dives the whole height down his line of sight and lands just above the king's upturned face (V 32-34). **s847:** low past the key, then up the line after the ring to the dragon. **s848/s849:** the neck spikes hidden from the saddle; the freckles are now built on the client (they showed as a magenta checker in Play).
+  - **The parasol** moved to the south-east corner of the dais so the king reads from the dragon.
 
 ## The world (all new; nothing from the Splinter or Fish Food sets)
 | Set | Look |
