@@ -1,0 +1,152 @@
+-- ReplicatedStorage.AUFaces (Claude, 12-12): the stable boy's own face set for "MY AURA BROKE THE STONE", drawn at runtime into 512x512
+-- EditableImages (nothing uploaded), in the house HeroFaceKit layout (eyes at x 192 / 366, y 192; mouth near y 365).
+-- unbothered (half-lidded, plain brown eyes, relaxed brows, flat mouth), smirk (corner-of-the-mouth smile), blink, down (eyes lowered),
+-- talk0/talk1/talk2/talkO (quiet lip-sync shapes with the same half-lidded eyes). Image left = his right side (the hay corner).
+local F = {}
+local AS = game:GetService("AssetService")
+local NAMES = {unbothered = true, smirk = true, blink = true, down = true, talk0 = true, talk1 = true, talk2 = true, talkO = true, smirkTalk = true}
+function F.has(name) return NAMES[name] == true end
+local N = 512
+local function blend(b, x, y, c, a)
+  if a <= 0.003 or x < 0 or y < 0 or x >= N or y >= N then return end
+  local i = (y * N + x) * 4
+  local da = buffer.readu8(b, i + 3) / 255
+  local oa = a + da * (1 - a)
+  local function ch(k, s) local d = buffer.readu8(b, i + k); return (s * a + d * da * (1 - a)) / oa end
+  buffer.writeu8(b, i, math.clamp(math.floor(ch(0, c[1]) + 0.5), 0, 255))
+  buffer.writeu8(b, i + 1, math.clamp(math.floor(ch(1, c[2]) + 0.5), 0, 255))
+  buffer.writeu8(b, i + 2, math.clamp(math.floor(ch(2, c[3]) + 0.5), 0, 255))
+  buffer.writeu8(b, i + 3, math.clamp(math.floor(oa * 255 + 0.5), 0, 255))
+end
+local function ellipse(b, cx, cy, rx, ry, c, clip, alpha)
+  for y = math.floor(cy - ry - 2), math.ceil(cy + ry + 2) do
+    for x = math.floor(cx - rx - 2), math.ceil(cx + rx + 2) do
+      local dx, dy = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry
+      local d = (math.sqrt(dx * dx + dy * dy) - 1) * math.min(rx, ry)
+      local a = math.clamp(0.5 - d, 0, 1) * (alpha or 1)
+      if clip then a = a * clip(x + 0.5, y + 0.5) end
+      blend(b, x, y, c, a)
+    end
+  end
+end
+local function seg(b, x1, y1, x2, y2, w, c, alpha)
+  local minx, maxx = math.min(x1, x2) - w, math.max(x1, x2) + w
+  local miny, maxy = math.min(y1, y2) - w, math.max(y1, y2) + w
+  local vx, vy = x2 - x1, y2 - y1; local L2 = vx * vx + vy * vy
+  for y = math.floor(miny), math.ceil(maxy) do
+    for x = math.floor(minx), math.ceil(maxx) do
+      local px, py = x + 0.5 - x1, y + 0.5 - y1
+      local t = L2 > 0 and math.clamp((px * vx + py * vy) / L2, 0, 1) or 0
+      local ex, ey = px - vx * t, py - vy * t
+      local d = math.sqrt(ex * ex + ey * ey) - w / 2
+      blend(b, x, y, c, math.clamp(0.5 - d, 0, 1) * (alpha or 1))
+    end
+  end
+end
+local function poly(b, pts, w, c, alpha)
+  -- a smooth stroke: segments with round joins (drawn into a coverage map so joins don't double up)
+  local cov = {}
+  local minx, maxx, miny, maxy = 1e9, -1e9, 1e9, -1e9
+  for _, p in ipairs(pts) do minx = math.min(minx, p[1]); maxx = math.max(maxx, p[1]); miny = math.min(miny, p[2]); maxy = math.max(maxy, p[2]) end
+  for y = math.floor(miny - w), math.ceil(maxy + w) do
+    for x = math.floor(minx - w), math.ceil(maxx + w) do
+      local best = 1e9
+      for k = 1, #pts - 1 do
+        local x1, y1, x2, y2 = pts[k][1], pts[k][2], pts[k + 1][1], pts[k + 1][2]
+        local ww = w * ((pts[k][3] or 1) + ((pts[k + 1][3] or 1) - (pts[k][3] or 1)) * 0.5)
+        local vx, vy = x2 - x1, y2 - y1; local L2 = vx * vx + vy * vy
+        local px, py = x + 0.5 - x1, y + 0.5 - y1
+        local t = L2 > 0 and math.clamp((px * vx + py * vy) / L2, 0, 1) or 0
+        local ex, ey = px - vx * t, py - vy * t
+        local wt = w * ((pts[k][3] or 1) * (1 - t) + (pts[k + 1][3] or 1) * t)
+        best = math.min(best, math.sqrt(ex * ex + ey * ey) - wt / 2)
+      end
+      blend(b, x, y, c, math.clamp(0.5 - best, 0, 1) * (alpha or 1))
+    end
+  end
+end
+local EYE = {40, 26, 20}          -- very dark brown (plain brown eyes)
+local IRIS = {92, 58, 34}
+local LINE = {44, 28, 22}
+local BROW = {84, 46, 26}
+local WHITE = {255, 255, 255}
+local EYES = {{192, 192}, {366, 192}}
+-- half-lidded eyes: lid = how far the lid comes down (0 = open, 1 = shut); look = vertical gaze offset
+local function eyes(b, lid, look, o)
+  o = o or {}
+  for k, e in ipairs(EYES) do
+    local cx, cy = e[1], e[2] + (o.dy or 0)
+    local rx, ry = 30, 44
+    local top = cy - ry + lid * 2 * ry           -- the lid line height at the centre
+    local function lidY(x) local u = (x - cx) / rx; return top + 6 * u * u * (1 - lid) + (k == 1 and -1 or 1) * u * 2 end
+    if lid < 0.97 then
+      local clip = function(x, y) return math.clamp(y - lidY(x), 0, 1) end
+      ellipse(b, cx, cy, rx, ry, EYE, clip)
+      -- a warm brown iris ring low in the eye, and the two highlights
+      ellipse(b, cx + 2, cy + 8 + (look or 0), 20, 26, IRIS, function(x, y) return math.clamp(y - lidY(x), 0, 1) * math.clamp(((x - cx - 2) / 20) ^ 2 + ((y - cy - 8 - (look or 0)) / 26) ^ 2 * 1.0 > 0.38 and 1 or 0, 0, 1) end, 0.55)
+      ellipse(b, cx + 9, cy + 6 + (look or 0), 7, 7, WHITE, function(x, y) return math.clamp(y - lidY(x) - 2, 0, 1) end)
+      ellipse(b, cx - 8, cy + 22 + (look or 0), 3.5, 3.5, WHITE, function(x, y) return math.clamp(y - lidY(x) - 2, 0, 1) end, 0.85)
+    end
+    -- the lid line (heavy, with a little flick at the outer corner)
+    local pts = {}
+    for i = 0, 8 do local x = cx - rx - 3 + i * (2 * rx + 6) / 8; pts[#pts + 1] = {x, lidY(x), 1} end
+    local outer = (k == 1) and {cx - rx - 10, lidY(cx - rx) - 5, 0.4} or {cx + rx + 10, lidY(cx + rx) - 5, 0.4}
+    if k == 1 then table.insert(pts, 1, outer) else pts[#pts + 1] = outer end
+    poly(b, pts, 9, LINE)
+  end
+end
+local function brows(b, o)
+  o = o or {}
+  local lift = o.lift or 0
+  poly(b, {{156, 128 - lift, 0.7}, {190, 120 - lift, 1}, {226, 122 - lift, 0.8}}, 12, BROW)
+  poly(b, {{330, 120 - lift - (o.cock or 3), 0.8}, {366, 116 - lift - (o.cock or 3), 1}, {402, 122 - lift - (o.cock or 3), 0.7}}, 12, BROW)
+end
+local function mouth(b, kind)
+  if kind == "flat" then
+    poly(b, {{232, 364, 0.6}, {268, 367, 1}, {300, 364, 0.8}, {312, 358, 0.5}}, 7, LINE)
+  elseif kind == "smirk" then
+    poly(b, {{236, 362, 0.6}, {270, 366, 1}, {302, 360, 0.9}, {322, 346, 0.6}}, 7, LINE)
+    poly(b, {{316, 352, 0.4}, {326, 344, 0.3}}, 5, LINE, 0.6)
+  else
+    local open = ({talk1 = {16, 7}, talk2 = {20, 12}, talkO = {12, 12}, smirkTalk = {15, 6}})[kind] or {0, 0}
+    if open[1] > 0 then
+      ellipse(b, 270, 367, open[1], open[2], {58, 26, 26})
+      ellipse(b, 270, 367 + open[2] * 0.45, open[1] * 0.6, open[2] * 0.35, {160, 70, 70}, nil, 0.7)
+      poly(b, {{270 - open[1] - 8, 364, 0.5}, {270 - open[1], 365, 0.8}}, 6, LINE)
+      poly(b, {{270 + open[1], 365, 0.8}, {270 + open[1] + 8, 362, 0.5}}, 6, LINE)
+    else
+      poly(b, {{238, 365, 0.6}, {270, 367, 1}, {300, 365, 0.6}}, 7, LINE)
+    end
+  end
+end
+local function draw(name)
+  local b = buffer.create(N * N * 4)
+  if name == "blink" then
+    eyes(b, 1.0, 0); brows(b)
+    mouth(b, "flat")
+  elseif name == "down" then
+    eyes(b, 0.62, 10); brows(b, {lift = -2})
+    mouth(b, "flat")
+  elseif name == "smirk" then
+    eyes(b, 0.4, 2); brows(b, {lift = 2, cock = 6})
+    mouth(b, "smirk")
+  elseif name == "smirkTalk" then
+    eyes(b, 0.45, 2); brows(b, {lift = 1, cock = 5})
+    mouth(b, "smirkTalk")
+  elseif name:sub(1, 4) == "talk" then
+    eyes(b, 0.46, 2); brows(b)
+    mouth(b, name)
+  else -- unbothered
+    eyes(b, 0.46, 2); brows(b)
+    mouth(b, "flat")
+  end
+  local img = AS:CreateEditableImage({Size = Vector2.new(N, N)})
+  img:WritePixelsBuffer(Vector2.zero, Vector2.new(N, N), b)
+  return img
+end
+local cache = {}
+function F.image(name)
+  if not cache[name] then cache[name] = draw(name) end
+  return cache[name]
+end
+return F

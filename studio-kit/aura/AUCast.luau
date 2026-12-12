@@ -315,7 +315,7 @@ function CA.hay(par, cf)
   local p = cf
   for i = 1, 3 do
     local seg = part(h, "Stalk", V3(0.055, 0.055, L / 3 + 0.02), p * CF(0, 0, -L / 6), HAY, M.SmoothPlastic, nil)
-    p = p * CF(0, 0, -L / 3) * ANG(rad(-4), rad(3), 0)
+    p = p * CF(0, 0, -L / 3) * ANG(rad(-2), rad(2), 0)
     if i == 2 then part(h, "Node", V3(0.08, 0.08, 0.06), p * CF(0, 0, 0.02), HAY2, M.SmoothPlastic) end
   end
   -- the wheat ear: two rows of plump grains and a few awns
@@ -486,14 +486,14 @@ function CA.hero(par, pos, face, o)
   end
   local u = sz(m, "UpperTorso"); local l = sz(m, "LowerTorso")
   -- rolled sleeves (round, moss green) with a darker rolled cuff above the elbow
-  for _, a in ipairs({"LeftUpperArm", "RightUpperArm"}) do local s = sz(m, a); local d = math.max(s.X, s.Z) + 0.1
-    local sl = part(m, "Sleeve", V3(s.Y * 0.7, d, d), CF(), H.moss, M.Fabric, CYLT); CA.weld(m, a, sl, CF(0, s.Y * 0.14, 0) * ANG(0, 0, rad(90)))
-    local cf2 = part(m, "Cuff", V3(0.2, d + 0.08, d + 0.08), CF(), H.moss2, M.Fabric, CYLT); CA.weld(m, a, cf2, CF(0, -s.Y * 0.2, 0) * ANG(0, 0, rad(90))) end
+  for _, a in ipairs({"LeftUpperArm", "RightUpperArm"}) do local s = sz(m, a); local d = math.min(s.X, s.Z) * 0.86 + 0.06
+    local sl = part(m, "Sleeve", V3(s.Y * 0.62, d, d), CF(), H.moss, M.Fabric, CYLT); CA.weld(m, a, sl, CF(0, s.Y * 0.18, 0) * ANG(0, 0, rad(90)))
+    local cf2 = part(m, "Cuff", V3(0.16, d + 0.07, d + 0.07), CF(), H.moss2, M.Fabric, CYLT); CA.weld(m, a, cf2, CF(0, -s.Y * 0.12, 0) * ANG(0, 0, rad(90))) end
   -- the tunic hem over the trousers, a rope belt
   if not clothFrom(m, "AUCloth_Tunic") then
     local hm = part(m, "TunicHem", V3(l.X + 0.08, l.Y * 0.8, l.Z + 0.08), CF(), H.moss, M.Fabric); CA.weld(m, "LowerTorso", hm, CF(0, l.Y * 0.1, 0))
   end
-  local belt = part(m, "Belt", V3(l.X + 0.12, 0.12, l.Z + 0.12), CF(), C(150, 120, 80), M.Fabric); CA.weld(m, "LowerTorso", belt, CF(0, l.Y * 0.45, 0))
+  local belt = part(m, "Belt", V3(0.1, l.Z * 0.98, l.X * 0.98), CF(), C(150, 120, 80), M.Fabric, CYLT); CA.weld(m, "LowerTorso", belt, CF(0, l.Y * 0.42, 0) * ANG(0, 0, rad(90)))
   -- patches on the tunic (flush, darker and lighter green, stitched)
   local p1 = part(m, "Patch", V3(0.34, 0.3, 0.02), CF(), C(120, 140, 80), M.Fabric); CA.weld(m, "UpperTorso", p1, CF(u.X * 0.22, -u.Y * 0.18, -(u.Z / 2 + 0.012)) * ANG(0, 0, rad(8)))
   local p2 = part(m, "Patch", V3(0.26, 0.24, 0.02), CF(), C(84, 104, 58), M.Fabric); CA.weld(m, "UpperTorso", p2, CF(-u.X * 0.3, u.Y * 0.12, (u.Z / 2 + 0.012)) * ANG(0, 0, rad(-6)))
@@ -502,7 +502,7 @@ function CA.hero(par, pos, face, o)
     local pk = part(m, "Pocket", V3(0.36, 0.3, 0.03), CF(), C(92, 64, 40), M.Fabric); CA.weld(m, "LowerTorso", pk, CF(sx * l.X * 0.32, -l.Y * 0.05, -(l.Z / 2 + 0.03)) * ANG(0, 0, rad(sx * 10)))
   end
   -- the rust neckerchief: a knotted band and a small triangle hanging to one side
-  local nb = part(m, "Neckerchief", V3(u.X * 0.62, 0.2, u.Z * 0.95), CF(), H.rust, M.Fabric); CA.weld(m, "UpperTorso", nb, CF(0, u.Y * 0.47, 0))
+  local nb = part(m, "Neckerchief", V3(0.18, u.Z * 0.78, u.X * 0.5), CF(), H.rust, M.Fabric, CYLT); CA.weld(m, "UpperTorso", nb, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
   local tri = K.wedge(m, "NeckTri", V3(0.04, 0.42, 0.5), CF(), H.rust, M.Fabric); CA.weld(m, "UpperTorso", tri, CF(u.X * 0.12, u.Y * 0.3, -(u.Z / 2 + 0.03)) * ANG(0, rad(90), 0) * ANG(rad(180), 0, 0))
   ball(m, "NeckKnot", 0.16, V3(), H.rust, M.Fabric); CA.weld(m, "UpperTorso", m.NeckKnot, CF(u.X * 0.2, u.Y * 0.44, -(u.Z / 2 + 0.05)))
   -- scuffed boots: a darker cuff and a pale scuff on each toe
@@ -522,7 +522,7 @@ function CA.hero(par, pos, face, o)
   local fh = m:FindFirstChild("FaceHead")
   if fh and o.hay ~= false then
     local hs = fh.Size
-    local hcf = fh.CFrame * CF(hs.X * 0.13, -hs.Y * 0.2, -hs.Z * 0.46) * ANG(rad(-12), rad(-28), 0)
+    local hcf = fh.CFrame * CF(hs.X * (CA.HAYX or 0.1), -hs.Y * (CA.HAYY or 0.21), -hs.Z * 0.47) * ANG(rad(CA.HAYP or 4), rad(CA.HAYYAW or -42), rad(CA.HAYR or 0))
     local hay = CA.hay(m, hcf)
     for _, p in ipairs(hay:GetDescendants()) do if p:IsA("BasePart") then p.Anchored = false; p.Massless = true; local w = Instance.new("WeldConstraint"); w.Part0 = fh; w.Part1 = p; w.Parent = p end end
   end
