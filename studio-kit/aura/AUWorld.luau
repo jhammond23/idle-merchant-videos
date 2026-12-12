@@ -162,25 +162,35 @@ function W.stone(par)
   -- the crown: a lopsided, rounded-off top
   cut(V3(0, 13.9, 0), V3(0.05, 1, 0)); cut(V3(-1.2, 13.2, 0), V3(-0.8, 1, 0.05)); cut(V3(1.3, 13.5, 0), V3(0.55, 1, -0.05))
   cut(V3(0, 13.0, 1.0), V3(0.1, 0.9, 1)); cut(V3(0, 13.0, -1.0), V3(-0.1, 0.8, -1)); cut(V3(-1.7, 12.6, 0.6), V3(-0.8, 0.8, 0.6)); cut(V3(1.6, 12.4, -0.6), V3(0.8, 0.9, -0.5))
-  -- chamfered, chipped vertical edges (random facets along the four long edges)
-  for k = 1, 22 do
-    local sx = (k % 2 == 0) and 1 or -1
-    local sz = (math.floor(k / 2) % 2 == 0) and 1 or -1
-    local y = rng:NextNumber(0.3, 12.5)
-    local hwid = 2.85 - 0.07 * y
-    local hdep = 1.72 - 0.035 * y
-    local p = V3(sx * hwid, y, sz * hdep) - V3(sx, 0, sz) * rng:NextNumber(0.25, 0.6)
-    local n = V3(sx * rng:NextNumber(0.6, 1.4), rng:NextNumber(-0.35, 0.35), sz * rng:NextNumber(0.6, 1.4))
-    cut(p, n)
+  -- chamfered vertical edges: long facets (nearly vertical planes) along the four edges, two per edge at different angles
+  for sx = -1, 1, 2 do for sz = -1, 1, 2 do
+    for k = 1, 2 do
+      local y = 6
+      local hwid, hdep = 2.85 - 0.07 * y, 1.72 - 0.035 * y
+      local p = V3(sx * hwid, y, sz * hdep) - V3(sx, 0, sz) * rng:NextNumber(0.3, 0.55)
+      local a = (k == 1) and rng:NextNumber(0.5, 0.9) or rng:NextNumber(1.3, 2.0)
+      cut(p, V3(sx * a, rng:NextNumber(-0.03, 0.05), sz * 1))
+    end
+  end end
+  -- chips: small tilted blocks bitten out of the edges and the crown (local, concave)
+  for k = 1, 16 do
+    local sx = (rng:NextNumber() < 0.5) and 1 or -1
+    local sz = (rng:NextNumber() < 0.5) and 1 or -1
+    local y = rng:NextNumber(0.6, 13.2)
+    local hwid, hdep = 2.85 - 0.07 * y, 1.72 - 0.035 * y
+    local c = V3(sx * hwid, y, sz * hdep * rng:NextNumber(0.2, 1.0))
+    if not (sz > 0 and math.abs(y - W.STONE.hand.Y) < 1.6 and math.abs(c.X) < 1.4) then
+      local cs = rng:NextNumber(0.7, 1.4)
+      cuts[#cuts + 1] = part(tmp, "Chip", V3(cs, cs * rng:NextNumber(0.8, 1.6), cs), base * CF(c) * ANG(rad(rng:NextNumber(0, 90)), rad(rng:NextNumber(0, 90)), rad(rng:NextNumber(0, 90))), GRAN, M.Slate)
+    end
   end
-  -- a few shallow facets on the broad faces (worn, uneven front and back)
-  for k = 1, 8 do
+  -- shallow facets on the broad faces (worn, uneven front and back)
+  for k = 1, 6 do
     local sz = (k % 2 == 0) and 1 or -1
     local y = rng:NextNumber(1, 12.5)
     local x = rng:NextNumber(-1.6, 1.6)
-    if not (sz > 0 and math.abs(y - W.STONE.hand.Y) < 1.4) then
-      local p = V3(x, y, sz * (1.72 - 0.036 * y + 0.02))
-      cut(p - V3(0, 0, sz * rng:NextNumber(0.06, 0.16)), V3(rng:NextNumber(-0.5, 0.5), rng:NextNumber(-0.4, 0.4), sz))
+    if not (sz > 0) then
+      cut(V3(x, y, sz * (1.72 - 0.036 * y - rng:NextNumber(0.04, 0.12))), V3(rng:NextNumber(-0.12, 0.12), rng:NextNumber(-0.05, 0.05), sz))
     end
   end
   local full = slab:SubtractAsync(cuts)
