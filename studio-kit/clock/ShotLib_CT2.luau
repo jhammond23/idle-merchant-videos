@@ -213,8 +213,9 @@ mk(831, "ct_freeze", function(lt, dur, S, t)
     face(kd, u >= 1 and "grin1" or "determined")
     H.kidProps(S, kd, {broom = "hide"})
   end
-  return look(PF + V3(13, 4.4, -2.5), PF + V3(1.6, 4.6, -1.0)), 48, 0.0008
-end, {far = 0.15, focus = 12, focusR = 6})
+  -- side-on from the square (south): both kids in profile, the turned bucket and its frozen sheet over the prince; the tower door behind
+  return look(PF + V3(H.knob(1, 1.8), H.knob(2, 4.0), H.knob(3, 13)), PF + V3(H.knob(4, 1.8), H.knob(5, 4.6), -1.0)), H.knob(6, 46), 0.0008
+end, {far = 0.15, focus = 13, focusR = 6})
 
 -- ===================== 832 The water stopped one inch above his hair (close-up on his smug frozen face) =====================
 mk(832, "ct_freeze", function(lt, dur, S, t)
