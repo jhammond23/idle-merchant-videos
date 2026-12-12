@@ -266,7 +266,8 @@ function CA.hammer(par, cf, s)
   s = s or 1
   local h = K.model("Hammer", par)
   part(h, "Haft", V3(0.34, 4.2, 0.34) * s, cf * CF(0, 2.1 * s, 0), C(130, 90, 56), M.Wood, CYLT and nil)
-  for k = 0, 5 do part(h, "Grip", V3(0.42, 0.16, 0.42) * s, cf * CF(0, (0.35 + k * 0.2) * s, 0) * ANG(0, rad(k * 25), rad(8)), C(84, 52, 32), M.Leather) end
+  part(h, "Grip", V3(0.42, 1.3, 0.42) * s, cf * CF(0, 0.85 * s, 0), C(84, 52, 32), M.Leather)
+  for k = 0, 2 do part(h, "GripWrap", V3(0.46, 0.08, 0.46) * s, cf * CF(0, (0.4 + k * 0.45) * s, 0), C(60, 36, 22), M.Leather) end
   part(h, "Pommel", V3(0.5, 0.22, 0.5) * s, cf * CF(0, 0.1 * s, 0), C(150, 150, 160), M.Metal)
   part(h, "HammerHead", V3(2.2, 1.0, 1.0) * s, cf * CF(0, 4.3 * s, 0), C(96, 96, 102), M.Metal)
   for _, sx in ipairs({-1, 1}) do
