@@ -330,7 +330,7 @@ function X.pool(par)
   local top = part(P, "Face", V3(14, 0.02, 14), CF(0, -500, 0), C(255, 255, 255)); top.Transparency = 1; top.CastShadow = false
   local g = Instance.new("SurfaceGui"); g.Name = "Night"; g.Face = Enum.NormalId.Top; g.LightInfluence = 0; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 24; g.Brightness = 1.0; g.Parent = top
   -- concentric discs: a deep core, lighter indigo rings, a soft silver rim, feathered by rising transparency
-  local layers = {{1.0, C(70, 74, 170), 0.6}, {0.92, C(56, 60, 150), 0.3}, {0.82, C(44, 46, 124), 0.12}, {0.66, C(36, 36, 104), 0.0}, {0.4, C(30, 30, 88), 0.0}}
+  local layers = {{1.0, C(58, 60, 132), 0.6}, {0.92, C(46, 46, 108), 0.3}, {0.82, C(38, 38, 92), 0.12}, {0.66, C(32, 32, 80), 0.0}, {0.4, C(28, 28, 70), 0.0}}
   for i, L in ipairs(layers) do
     local f = Instance.new("Frame"); f.Name = "L" .. i; f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.fromScale(0.5, 0.5); f.Size = UDim2.fromScale(L[1], L[1])
     f.BackgroundColor3 = L[2]; f.BackgroundTransparency = L[3]; f.BorderSizePixel = 0; f.Parent = g
@@ -356,7 +356,7 @@ end
 function X.poolSet(h, centre, r)
   local R = math.max(r, 0.01)
   h.top.Size = V3(2 * R, 0.02, 2 * R)
-  h.top.CFrame = CF(centre.X, (centre.Y or 0) + 0.34, centre.Z)
+  h.top.CFrame = CF(centre.X, (centre.Y or 0) + 0.62, centre.Z)
   h.g.Enabled = r > 0.05
   h.tw.Rate = 25 * clamp(r / 7, 0, 1) * (r > 0.05 and 1 or 0)
   h.wi.Rate = 20 * clamp(r / 7, 0, 1) * (r > 0.05 and 1 or 0)
