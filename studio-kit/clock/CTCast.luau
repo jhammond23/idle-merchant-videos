@@ -464,10 +464,6 @@ function CA.portraits(hall)
       local pm = K.model("Painting", f)
       local c = cv.Position                     -- canvas centre, wall face toward +Z
       local W2, H2 = cv.Size.X / 2, cv.Size.Y / 2
-      -- deepen the gilt frame into a shadow box
-      for _, e in ipairs({{V3(0, H2 + 0.55, 1.4), V3(W2 * 2 + 2, 1.1, 3.0)}, {V3(0, -H2 - 0.55, 1.4), V3(W2 * 2 + 2, 1.1, 3.0)}, {V3(-W2 - 0.55, 0, 1.4), V3(1.1, H2 * 2 + 2.2, 3.0)}, {V3(W2 + 0.55, 0, 1.4), V3(1.1, H2 * 2 + 2.2, 3.0)}}) do
-        part(pm, "GiltBox", e[2], CF(c + e[1]), C(214, 168, 60), M.Foil)
-      end
       -- the painted backdrop: red drapery, a marble column, a sky window
       local tones = {
         {drape = C(110, 84, 60), col = C(170, 150, 120), sky = C(190, 170, 136), pane = C(170, 124, 72), paneT = 0.42, mono = 1.0},
@@ -480,7 +476,7 @@ function CA.portraits(hall)
       part(pm, "PaintedColumn", V3(0.9, H2 * 2, 0.4), CF(c + V3(-W2 + 0.8, 0, 0.4)), tn.col, M.Marble)
       for k = 0, 4 do part(pm, "DrapeFold", V3(0.25, H2 * 2, 0.25), CF(c + V3(-W2 + 1.6 + k * 0.45, 0, 0.34)), tn.drape:Lerp(C(0, 0, 0), 0.18), M.Fabric) end
       -- the king's bust
-      local king = CA.king(pm, V3(c.X, 0, c.Z + 1.1), V3(c.X - 0.4, 0, c.Z + 20), {scale = (cv:GetAttribute("KS") or 1.9)})
+      local king = CA.king(pm, V3(c.X, 0, c.Z - 0.2), V3(c.X - 0.4, 0, c.Z + 20), {scale = (cv:GetAttribute("KS") or 1.9)})
       CA.pose(king, {neck = {0.04, -0.1, 0}, rs = {0.12, 0, 0.06}, re = {0.35, 0, 0}, ls = {0.12, 0, -0.06}, le = {0.35, 0, 0}})
       CA.face(king, "smile")
       local hd = king:FindFirstChild("Head")
@@ -490,12 +486,12 @@ function CA.portraits(hall)
       for _, d in ipairs(king:GetDescendants()) do
         if d:IsA("BasePart") then
           d.Anchored = true
-          if d.Position.Y < bottom or d.Position.X < left or d.Position.X > right or d.Name:find("Leg") or d.Name:find("Foot") then d.Transparency = 1 end
+          if d.Position.Y < bottom or d.Position.X < left or d.Position.X > right or d.Name:find("Leg") or d.Name:find("Foot") or d.Name:find("LowerArm") or d.Name:find("Hand") then d.Transparency = 1 end
           if tn.mono > 0 and d.Transparency < 1 then local cc = d.Color; local y = 0.3 * cc.R + 0.59 * cc.G + 0.11 * cc.B; d.Color = cc:Lerp(Color3.new(y, y * 0.92, y * 0.8), tn.mono) end
         end
       end
       -- the varnish pane in front (sepia / faded / bright)
-      local pane = part(pm, "Varnish", V3(W2 * 2, H2 * 2, 0.05), CF(c + V3(0, 0, 2.85)), tn.pane, M.SmoothPlastic)
+      local pane = part(pm, "Varnish", V3(W2 * 2, H2 * 2, 0.05), CF(c + V3(0, 0, 1.45)), tn.pane, M.SmoothPlastic)
       pane.Transparency = tn.paneT; pane.CastShadow = false
       n += 1
     end

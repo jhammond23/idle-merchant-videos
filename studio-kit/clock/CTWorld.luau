@@ -962,7 +962,7 @@ function W.hall(par)
     part(Hh, "WindowArch", V3(5.6, 1.2, 1), CF(p + V3(0, 8.6, 0)), GOLD, M.Metal)
   end
   local ceil = part(Hh, "Ceiling", V3(70, 1, 34), CF(H + V3(0, 34, 0)), C(120, 80, 50), M.WoodPlanks)
-  for k = -3, 3 do part(Hh, "CeilingBeam", V3(1.6, 2, 34), CF(H + V3(k * 10, 32.8, 0)), C(96, 60, 36), M.Wood) end
+  for k = -3, 2 do part(Hh, "CeilingBeam", V3(1.6, 2, 34), CF(H + V3(k * 10 + 5, 32.8, 0)), C(96, 60, 36), M.Wood) end
   -- banners either side of the portrait stack, candle sconces
   for _, x in ipairs({-12, 12}) do
     part(Hh, "Banner", V3(4, 22, 0.2), CF(H + V3(x, 20, -16.1)), C(36, 70, 150), M.Fabric)
@@ -974,16 +974,27 @@ function W.hall(par)
   local fill = part(Hh, "Fill", V3(1, 1, 1), CF(H + V3(0, 20, 4)), C(255, 255, 255)); fill.Transparency = 1; K.plight(fill, C(255, 236, 210), 1.2, 50, false)
   -- three gilt frames stacked up the wall, oldest at the top (the paintings are built by CTCast.portraits)
   local P = K.folder("Portraits", Hh)
-  for i, y in ipairs({27.6, 17.4, 7.2}) do
+  local GILT, GILT2 = C(200, 156, 70), C(150, 108, 44)
+  for i, y in ipairs({27.6, 16.8, 6.0}) do
     local f = K.model("Frame" .. i, P)
     local c = H + V3(0, y, -16.0)
-    local cv = part(f, "Canvas", V3(7.2, 8.4, 0.3), CF(c), C(40, 30, 24), M.Fabric)
-    for _, e in ipairs({{V3(0, 4.75, 0), V3(9.2, 1.1, 0.8)}, {V3(0, -4.75, 0), V3(9.2, 1.1, 0.8)}, {V3(-4.15, 0, 0), V3(1.1, 10.6, 0.8)}, {V3(4.15, 0, 0), V3(1.1, 10.6, 0.8)}}) do
-      part(f, "Gilt", e[2], CF(c + e[1] + V3(0, 0, 0.25)), C(214, 168, 60), M.Foil)
+    local cv = part(f, "Canvas", V3(7.0, 8.0, 0.3), CF(c), C(40, 30, 24), M.Fabric)
+    cv:SetAttribute("KS", 2.0); cv:SetAttribute("KY", 1.35)
+    -- antique gilt: an outer moulding, a dark inner lip, corner rosettes
+    local W2, H2 = 3.5, 4.0
+    for _, e in ipairs({{V3(0, H2 + 0.4, 0.8), V3(W2 * 2 + 1.6, 0.8, 1.6)}, {V3(0, -H2 - 0.4, 0.8), V3(W2 * 2 + 1.6, 0.8, 1.6)}, {V3(-W2 - 0.4, 0, 0.8), V3(0.8, H2 * 2, 1.6)}, {V3(W2 + 0.4, 0, 0.8), V3(0.8, H2 * 2, 1.6)}}) do
+      part(f, "Gilt", e[2], CF(c + e[1]), GILT, M.Metal)
     end
-    for _, cr in ipairs({V3(-4.15, 4.75, 0.5), V3(4.15, 4.75, 0.5), V3(-4.15, -4.75, 0.5), V3(4.15, -4.75, 0.5)}) do ball(f, "GiltKnot", 1.4, c + cr, C(226, 180, 70), M.Foil) end
-    part(f, "Plaque", V3(4.2, 0.9, 0.3), CF(c + V3(5.9, -3.6, 0.2)), C(200, 160, 70), M.Metal)
-    W.label(f, "PlaqueText", CF(c + V3(5.9, -3.6, 0.38)), 4.0, 0.75, ({"100 YEARS AGO", "50 YEARS AGO", "LAST YEAR"})[i], C(60, 40, 20), nil, Enum.NormalId.Back)
+    for _, e in ipairs({{V3(0, H2 + 0.05, 1.0), V3(W2 * 2 + 0.1, 0.12, 1.3)}, {V3(0, -H2 - 0.05, 1.0), V3(W2 * 2 + 0.1, 0.12, 1.3)}, {V3(-W2 - 0.05, 0, 1.0), V3(0.12, H2 * 2, 1.3)}, {V3(W2 + 0.05, 0, 1.0), V3(0.12, H2 * 2, 1.3)}}) do
+      part(f, "GiltLip", e[2], CF(c + e[1]), GILT2, M.Metal)
+    end
+    for _, e in ipairs({{V3(0, H2 + 0.4, 1.62), V3(W2 * 2 + 1.0, 0.22, 0.1)}, {V3(0, -H2 - 0.4, 1.62), V3(W2 * 2 + 1.0, 0.22, 0.1)}, {V3(-W2 - 0.4, 0, 1.62), V3(0.22, H2 * 2 + 0.6, 0.1)}, {V3(W2 + 0.4, 0, 1.62), V3(0.22, H2 * 2 + 0.6, 0.1)}}) do
+      part(f, "GiltBead", e[2], CF(c + e[1]), C(236, 196, 104), M.Foil)
+    end
+    for _, cr in ipairs({V3(-W2 - 0.4, H2 + 0.4, 1.5), V3(W2 + 0.4, H2 + 0.4, 1.5), V3(-W2 - 0.4, -H2 - 0.4, 1.5), V3(W2 + 0.4, -H2 - 0.4, 1.5)}) do ball(f, "GiltKnot", 1.15, c + cr, C(226, 180, 80), M.Metal) end
+    ball(f, "GiltCrest", 1.0, c + V3(0, H2 + 0.75, 1.5), C(226, 180, 80), M.Metal)
+    part(f, "Plaque", V3(3.4, 0.56, 0.1), CF(c + V3(0, -H2 - 0.4, 1.66)), C(64, 44, 26), M.Wood)
+    W.label(f, "PlaqueText", CF(c + V3(0, -H2 - 0.4, 1.72)), 3.2, 0.5, ({"100 YEARS AGO", "50 YEARS AGO", "LAST YEAR"})[i], C(236, 200, 110), nil, Enum.NormalId.Back)
     f:SetAttribute("Canvas", c + V3(0, 0, 0.16))
   end
   return Hh
