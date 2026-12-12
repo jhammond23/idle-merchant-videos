@@ -742,7 +742,7 @@ mk(728, "gs_noon", function(lt, dur, S, t)
   hangKid(S, g, t, 0.15)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.frozen, {ls = {0.6 + 0.25 * sm(0, dur, lt), 0, -0.3}, le = {1.2, 0, 0}, neck = {0.45, 0, 0}}, 0.6, nil)); face(kg, "shock") end
   crowd(t, "frozen")
-  return look(O + V3(4.5, 5.4, 13.5), O + V3(12.6, 6.3, 2.6)), 44, 0
+  return look(O + V3(9, 3.9, 13), O + V3(13.4, 6.4, 2.4)), 44, 0
 end)
 
 -- 729 THEN THE GREEN HILL SAT UP: extreme low angle from the square, wide; grass and trees sliding; long shadow
