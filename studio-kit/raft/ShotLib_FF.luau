@@ -693,4 +693,260 @@ mk(640, "ff_gold", function(lt, dur, S, t)
   return look(pos, H + V3(0, -0.9, 0)), 40, 0.001
 end, {need = {"HeroOld"}, focus = function(lt, dur) return lerp(9.7, 7.7, sm(-0.4, dur - 0.6, lt)) end, focusR = 2.5, far = 0.35, init = heroInit})
 
+-- =====================================================================================
+-- GATE 2: the serpents (Astra's module). The server builds them; here every frame poses them, re-seats the riders, and fires the spray on cue.
+-- =====================================================================================
+local SV = RS:FindFirstChild("Serpents") and require(RS.Serpents:Clone()) or nil
+local function yawFrame(spot)
+  local w = spot.WorldCFrame; local l = V3(w.LookVector.X, 0, w.LookVector.Z)
+  if l.Magnitude < 0.05 then l = V3(0, 0, -1) end
+  return CFrame.lookAt(w.Position, w.Position + l.Unit)
+end
+-- cache each rider's offset from its serpent's RiderSpot (as the server placed it), re-apply after every pose
+local function riderInit(S)
+  S._roff = {}; S._riders = {}
+  for _, m in ipairs(S.stage:GetChildren()) do
+    local rn = m:IsA("Model") and m:GetAttribute("Rider")
+    if rn and m:FindFirstChild("Head") then
+      local r = S.stage:FindFirstChild(rn)
+      if r then S._roff[m] = {r, yawFrame(m.Head.RiderSpot):ToObjectSpace(r:GetPivot())}; S._riders[#S._riders + 1] = r end
+    end
+  end
+  prep(S._riders)
+  for _, r in ipairs(S._riders) do
+    if r.Name:find("HeroSerp") then pcall(HF.prepareHead, r); pcall(HF.set, r, "determined") else pcall(S.face, r, "smile") end
+  end
+end
+local function spose(S, m, p)
+  if not m then return end
+  SV.pose(m, p)
+  local e = S._roff and S._roff[m]
+  if e then e[1]:PivotTo(yawFrame(m.Head.RiderSpot) * e[2]) end
+end
+local STANCE = {rs = {0.15, 0, 0.32}, ls = {0.15, 0, -0.32}, re = {0.25, 0, 0}, le = {0.25, 0, 0}, rh = {0.08, 0, 0.12}, lh = {0.08, 0, -0.12}}
+local function riderTick(S, t, look)
+  for i, r in ipairs(S._riders or {}) do
+    M.idle(r, t, (r:GetAttribute("Seed") or i) * 0.7)
+    M.over(r, STANCE)
+    if look then M.lookAt(r, look, 0.5) end
+  end
+end
+-- Astra's splash(), with its particles slowed to the filming speed (its own tweens still run in real time)
+local function svSplash(S, m, k)
+  local ok, ring = pcall(SV.splash, m, k)
+  local ts = 1 / (S.SLOW or 3)
+  if ok and ring then for _, d in ipairs(ring:GetDescendants()) do if d:IsA("ParticleEmitter") then d.TimeScale = ts end end end
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("ParticleEmitter") then d.TimeScale = ts end end
+end
+-- story-timed spray: emit once at t0, the foam ring spreads and fades over 1.8 s
+local function splashAt(S, name, t, t0, n)
+  if t >= t0 and not S["_sp" .. name] then S["_sp" .. name] = true; S.emit(name, n) end
+  local ring = S.stage:FindFirstChild(name .. "Foam")
+  if ring then
+    local d = ring:GetAttribute("D0"); if not d then d = ring.Size.X; ring:SetAttribute("D0", d) end
+    local x = (t - t0) / 1.8
+    local fd = ring:FindFirstChild("Foam")
+    if x > 0 and x < 1 then local q = d * (1 + 1.8 * eout(x)); ring.Size = V3(q, 0.06, q); if fd then fd.Transparency = lerp(0.05, 1, x ^ 1.3) end
+    elseif fd then fd.Transparency = 1 end
+  end
+end
+-- water pouring off the body: cascade rig i sits on parts[i]
+local function cascades(S, prefix, parts, rate, water)
+  for i, l in ipairs(parts) do
+    local p = S.stage:FindFirstChild(prefix .. i)
+    if p and l then
+      local above = l.Position.Y > (water or 0) + 2
+      p.CFrame = CF(l.Position)
+      for _, e in ipairs(p:GetChildren()) do if e:IsA("ParticleEmitter") then e.Rate = above and (rate * ((e.Name == "Sheet") and 0.35 or 1)) or 0 end end
+    end
+  end
+end
+local function serpents(S, prefix) local l = {}; for _, m in ipairs(S.stage:GetChildren()) do if m:IsA("Model") and m.Name:sub(1, #prefix) == prefix and m:FindFirstChild("Head") then l[#l + 1] = m end end; return l end
+local function yawTo(m, target)   -- headYaw (deg) that turns a serpent's head toward a world point, limited
+  local f = m:GetPivot().LookVector; local d = target - m:GetPivot().Position
+  local a = math.deg(math.atan2(f.X * d.Z - f.Z * d.X, f.X * d.X + f.Z * d.Z))
+  return clamp(-a, -45, 45)
+end
+
+-- ================= 601  In this town,  (FRAME 0: low past the snout up at the hero; the army rises from a wall of sea) =================
+mk(601, "ff_f0", function(lt, dur, S, t)
+  local hero = act(S, "HeroSerp")
+  spose(S, hero, {swim = 0.4 + t * 0.8, headPitch = -6 + 2 * sin(t * 1.3)})
+  for _, a in ipairs(S._army) do spose(S, a[1], {swim = a[2] + t * 1.1, rise = a[3] + 0.03 * sin(t * 2 + a[2])}) end
+  riderTick(S, t)
+  local H = mark(S, "heroHead")
+  local u = sm(-0.5, dur + 0.5, lt)
+  local pos = H + V3(6.5, -12 + 1.5 * u, -27 + 2 * u)
+  return look(pos, H + V3(0, 9, 18)), 72, 0.0015
+end, {need = {"HeroSerp"}, focus = 40, focusR = 400, far = 0.04, probe = 8,
+  init = function(S)
+    riderInit(S)
+    S._army = {}
+    for _, m in ipairs(serpents(S, "Army")) do S._army[#S._army + 1] = {m, m:GetAttribute("swim") or 0, m:GetAttribute("rise") or 0.8} end
+    for _, d in ipairs(S.stage:GetChildren()) do if d.Name:sub(1, 9) == "WallSpray" then for _, e in ipairs(d:GetChildren()) do if e:IsA("ParticleEmitter") then e.Rate = (e.Name == "Mist") and 6 or 30 end end end end
+  end})
+
+-- ================= 615  Then an eye opened under the water.  (underwater, looking up: the raft a silhouette in the moon; the eye opens on "opened") =================
+local function nightTick(S, t, kidPose)
+  local raft, kid = act(S, "HeroRaft"), act(S, "HeroKid")
+  if raft then
+    S._r0 = S._r0 or raft:GetPivot()
+    if kid and not S._kOff then S._kOff = S._r0:ToObjectSpace(kid:GetPivot()) end
+    local cf = S._r0 * CF(0, sin(t * 1.5) * 0.08, 0) * ANG(sin(t * 1.2) * 0.02, 0, cos(t * 1.0) * 0.02)
+    raft:PivotTo(cf); if kid then kid:PivotTo(cf * S._kOff) end
+  end
+  idle(kid, t, 1.3, kidPose)
+end
+mk(615, "ff_under", function(lt, dur, S, t)
+  local m = act(S, "NightSerp")
+  local b = 1 - eout((t - 19.42) / 0.42)
+  spose(S, m, {blink = b, swim = 0.3 + t * 0.2, headYaw = 2 * sin(t * 0.9), jaw = 0.05})
+  local g = act(S, "EyeGlowL"); local l = g and g:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 3.2 * (1 - b) end
+  nightTick(S, t, P.sitLook)
+  if (math.floor(t * 4) % 3 == 0) and not S["_b" .. math.floor(t * 4)] then S["_b" .. math.floor(t * 4)] = true; S.emit("Bubbles" .. (math.floor(t * 4) % 3 + 1), 2) end
+  local C0, E, R = mark(S, "cam"), mark(S, "eye"), mark(S, "raft")
+  local u = sm(-0.5, dur + 0.5, lt)
+  local pos = C0:Lerp(E, 0.12 * u)
+  return look(pos, E:Lerp(R, 0.42)), 72, 0.0012
+end, {need = {"NightSerp", "HeroRaft"}, focus = 40, focusR = 60, far = 0,
+  over = {water = {C(26, 70, 120), 0.9, 0.1, 0.05, 4}, bloom = 0.45, bthr = 1.2, ex = 1.1},
+  init = function(S) S._r0 = nil; S._kOff = nil; local kid = act(S, "HeroKid"); prep({kid}); kidFace(S, kid, "overlooked") end})
+
+-- ================= 617  than my raft.  (straight down: the tiny raft sits on the glowing pupil, the iris spreads far beyond it) =================
+mk(617, "ff_night", function(lt, dur, S, t)
+  local m = act(S, "NightSerp")
+  spose(S, m, {swim = 0.3 + t * 0.15, blink = 0})
+  local g = act(S, "EyeGlowL"); local l = g and g:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 3.4 + 0.3 * sin(t * 3) end
+  nightTick(S, t, {neck = {-0.7, 0, 0}, waist = {-0.35, 0, 0}, rs = {1.2, 0, 0.3}, re = {0.4, 0, 0}, ls = {1.2, 0, -0.3}, le = {0.4, 0, 0}, rh = {1.4, 0, 0.12}, lh = {1.4, 0, -0.12}, rk = {-2.2, 0, 0}, lk = {-2.2, 0, 0}})
+  local R = mark(S, "raft")
+  local u = sm(-0.5, dur + 0.5, lt)
+  local ang = rad(8 + 10 * u)
+  return look(R + V3(0, 46 + 10 * u, 0.01), R, V3(sin(ang), 0, -cos(ang))), 56, 0.001
+end, {need = {"NightSerp", "HeroRaft"}, focus = 50, focusR = 60, far = 0,
+  over = {ex = 0.9, water = {C(20, 60, 96), 0.88, 0.18, 0.04, 4}, cloud = {0.1, 0.3, C(80, 100, 150)}},
+  init = function(S) S._r0 = nil; S._kOff = nil; local kid = act(S, "HeroKid"); prep({kid}); kidFace(S, kid, "shocked") end})
+
+-- ================= 635  My serpent rose out of the harbor, right under it.  (extreme low from the dock boards: the eruption, the raft lifted on the snout) =================
+mk(635, "ff_gold", function(lt, dur, S, t)
+  local m = act(S, "HeroSerp")
+  local rS = mark(S, "rS")
+  local tS = 54.25   -- the snout breaks the surface on "rose"
+  local x = (t - 53.85) / 2.6
+  local rise = clamp((x <= 0) and 0 or (0.9 * (1 - (1 - x) ^ 3.2)), 0, 0.9)
+  if x >= 1 then rise = 0.9 end
+  spose(S, m, {rise = rise, swim = 0.2 + t * 0.35, headPitch = lerp(26, -6, sm(54.2, 55.9, t)), arc = 0.1 + 0.15 * sm(55, 56.2, t), headYaw = -6})
+  -- the raft rides the snout once it is up
+  local raft, kid = act(S, "KidRaft"), act(S, "LittleKid")
+  local h = m.Head
+  local sn = (h.CFrame * CF(0, h.Size.Y * 0.28, -h.Size.Z * 0.32)).Position
+  if raft then
+    S._r0 = S._r0 or raft:GetPivot()
+    if kid and not S._kOff then S._kOff = S._r0:ToObjectSpace(kid:GetPivot()) end
+    local cf
+    if sn.Y > S._r0.Position.Y then
+      local f = V3(h.CFrame.LookVector.X, 0, h.CFrame.LookVector.Z).Unit
+      cf = CF(sn + V3(0, 0.5, 0)) * (S._r0 - S._r0.Position) * ANG(rad(6) * sin(t * 3), 0, rad(4) * cos(t * 2.4))
+    else
+      cf = S._r0 * CF(0, sin(t * 2.2) * 0.1, 0)
+    end
+    raft:PivotTo(cf); if kid then kid:PivotTo(cf * S._kOff) end
+  end
+  if kid then M.idle(kid, t, 1.3); M.over(kid, {neck = {0.5, 0.2, 0}, waist = {0.2, 0, 0}, rs = {2.3, 0, 0.6}, re = {0.3, 0, 0}, ls = {2.1, 0, -0.6}, le = {0.3, 0, 0}, rh = {1.5, 0, 0.1}, lh = {1.5, 0, -0.1}, rk = {-2.0, 0, 0}, lk = {-1.8, 0, 0}}) end
+  if t > tS and not S._spl then S._spl = true; svSplash(S, m, 2) end
+  splashAt(S, "Erupt", t, tS, 70)
+  local parts = {h}; for i = 38, 24, -2 do parts[#parts + 1] = m.Body:FindFirstChild(string.format("Link%02d", i)) end
+  cascades(S, "Fall", parts, (t > tS) and lerp(70, 25, sm(55, 56.4, t)) or 0, 0)
+  riderTick(S, t)
+  tick(S, S._cr, t, {look = h.Position})
+  -- camera: low on the dock boards, tilting up with the head
+  local u = sm(-0.5, dur + 0.5, lt)
+  local pos = V3(63995.2, 5.7, -1850.6) + V3(0, 0.3 * u, -0.6 * u)
+  local tgt = V3(63991, 3, -1832):Lerp(h.Position + V3(0, -6, 0), sm(54.0, 55.0, t))
+  return look(pos, tgt), 80, 0.002 + 0.02 * math.exp(-((t - tS - 0.1) / 0.18) ^ 2)
+end, {need = {"HeroSerp", "KidRaft", "LittleKid", "Erupt"}, focus = 30, focusR = 80, far = 0.08,
+  init = function(S)
+    S._r0 = nil; S._kOff = nil; S._spl = nil
+    riderInit(S)
+    S._cr = crowd(S, town(V3(64000, 5, -1880), 70), {{"gasp", 5}, {"idle", 1}}, 54.3, 0.5, "shock")
+    local l = {act(S, "LittleKid")}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
+    pcall(S.face, act(S, "LittleKid"), "shock")
+  end})
+
+-- ================= 641  Behind me, the whole sea stood up.  (from the dock past the hero: the army surges up out of the sea) =================
+mk(641, "ff_clear", function(lt, dur, S, t)
+  local hero = act(S, "HeroSerp")
+  spose(S, hero, {swim = 0.3 + t * 0.4, headPitch = -14 + 2 * sin(t)})
+  for _, a in ipairs(S._army) do
+    local m, q = a[1], a[2]
+    local u = eout((t - q.t0) / q.d)
+    if t > q.t0 and not q.sp then q.sp = true; svSplash(S, m, q.lod and 0.8 or 1.4) end
+    spose(S, m, {rise = q.r * u, arc = q.a * u, twist = q.tw * u, swim = q.sw + t * 1.4, headPitch = lerp(35, q.hp, u), headYaw = q.hy})
+  end
+  for _, sp in ipairs(S._walls) do splashAt(S, sp[1], t, sp[2], sp[3]) end
+  riderTick(S, t)
+  local u = sm(-0.5, dur + 0.5, lt)
+  local pos = V3(64003, 6.4, -1852.5) + V3(0, 1.2 * u, 0.8 * u)
+  return look(pos, V3(64012, 34 + 10 * sm(64.4, 65.8, t), -1640)), 74, 0.0015 + 0.004 * sm(64.6, 65.2, t)
+end, {need = {"HeroSerp"}, focus = 60, focusR = 500, far = 0.04,
+  init = function(S)
+    riderInit(S)
+    local camP = V3(64003, 6, -1852)
+    local rng = Random.new(77)
+    S._army = {}
+    for _, m in ipairs(serpents(S, "Army")) do
+      local row = m:GetAttribute("Row") or 0
+      local lod = m.Name and m:GetAttribute("Variant"):find("_lod") ~= nil
+      S._army[#S._army + 1] = {m, {t0 = 64.45 + row * 0.07 + rng:NextNumber(0, 0.55), d = rng:NextNumber(0.8, 1.2), r = rng:NextNumber(0.5, 1), a = rng:NextNumber(-0.2, 0.65), tw = rng:NextNumber(-0.8, 0.8),
+        sw = rng:NextNumber(0, 6), hp = rng:NextNumber(-14, 6), hy = yawTo(m, camP) * rng:NextNumber(0.5, 1), lod = lod}}
+    end
+    S._walls = {}
+    for _, d in ipairs(S.stage:GetChildren()) do
+      if d.Name:sub(1, 9) == "WallSpray" then S._walls[#S._walls + 1] = {d.Name, 64.5 + rng:NextNumber(0, 0.5), 40}
+      elseif d.Name:sub(1, 9) == "BackSpray" then S._walls[#S._walls + 1] = {d.Name, 64.8 + rng:NextNumber(0, 0.6), 40} end
+    end
+  end})
+
+-- ================= 653-655  the first exile's colossal, behind the island =================
+local function colTick(S, t)
+  local col = act(S, "Colossal")
+  local rE = mark(S, "rE")
+  local rise
+  if t < 85.15 then rise = rE - 0.1
+  elseif t < 86.5 then rise = rE - 0.1 + 0.1 * eout((t - 85.15) / 1.1)
+  else rise = rE + (0.88 - rE) * (1 - (1 - clamp((t - 86.5) / 2.0, 0, 1)) ^ 2.6) end
+  local b = 1 - eout((t - 85.3) / 0.55)
+  spose(S, col, {rise = rise, blink = b, eyeGlow = 0.15 + 0.85 * sm(85.3, 86.7, t), headPitch = lerp(4, -12, sm(86.5, 88.4, t)), swim = 0.1 + t * 0.1})
+  if t > 86.55 and not S._cs then S._cs = true; svSplash(S, col, 2) end
+  splashAt(S, "ColSplash", t, 86.55, 70)
+  local parts = {col.Head}; for i = 38, 20, -2 do parts[#parts + 1] = col.Body:FindFirstChild(string.format("Link%02d", i)) end
+  cascades(S, "Fall", parts, (t > 86.5) and lerp(90, 40, sm(87.6, 88.6, t)) or 0, 0)
+  for _, m in ipairs(S._fg) do spose(S, m, {swim = (m:GetAttribute("swim") or 0) + t * 0.6, headYaw = yawTo(m, col.Head.Position) * 0.6, headPitch = 8 * sm(86.5, 88.2, t)}) end
+  spose(S, act(S, "HeroSerp"), {swim = 0.3 + t * 0.5, headYaw = 0, headPitch = 6 * sm(86.5, 88.2, t)})
+  riderTick(S, t, col.Head.Position)
+  return col
+end
+local function colInit(S)
+  riderInit(S)
+  S._fg = serpents(S, "Army")
+end
+mk(653, "ff_storm", function(lt, dur, S, t)
+  colTick(S, t)
+  local u = sm(-0.5, dur + 0.5, lt)
+  local pos = V3(64000, 12, 230):Lerp(V3(64004, 10, 330), u)
+  return look(pos, V3(64060, 140, 1800)), 64, 0.0012
+end, {need = {"Colossal", "HeroSerp"}, focus = 1200, focusR = 2000, far = 0, over = {rays = 0.12}, init = colInit})
+mk(654, "ff_storm", function(lt, dur, S, t)
+  local col = colTick(S, t)
+  local e = col.Head.Eye.WorldPosition
+  local u = sm(-0.5, dur + 0.5, lt)
+  return look(V3(64006, 26, 340), e + V3(0, 8 * u, 0)), lerp(11, 9, u), 0.0008
+end, {need = {"Colossal"}, focus = 1400, focusR = 600, far = 0, over = {rays = 0.12}, init = colInit})
+mk(655, "ff_storm", function(lt, dur, S, t)
+  local col = colTick(S, t)
+  local u = sm(-0.5, dur + 0.5, lt)
+  local pos = V3(64002, 5, 370) + V3(0, 0, 10 * u)
+  local tgt = mark(S, "headE"):Lerp(col.Head.Position, 0.85) + V3(0, -420, 0)
+  return look(pos, tgt), 84, 0.0012 + 0.006 * sm(86.5, 87.2, t) * (1 - sm(87.6, 88.4, t))
+end, {need = {"Colossal", "HeroSerp"}, focus = 1500, focusR = 2000, far = 0, over = {rays = 0.15}, init = colInit})
+
 return L

@@ -397,4 +397,249 @@ end
 G.SHOTS[639] = heroHigh
 G.SHOTS[640] = heroHigh
 
+
+-- =====================================================================================
+-- GATE 2: the serpents (Astra's ReplicatedStorage.Serpents). Built here on the server; the client shot lib poses them every frame.
+-- =====================================================================================
+local SV = RS:FindFirstChild("Serpents") and require(RS.Serpents:Clone()) or nil
+G.SV = SV
+local T = workspace.Terrain
+local TEX = "rbxasset://fishfoodserpents/"
+local RIDERS = {"TownKidFinn", "TownKidNell", "TownKidBea", "Mira", "Bard", "Farmer", "Merchant", "Grandma", "CaptainMax"}
+G.RIDERS = RIDERS
+-- o = {name, variant, scale, at, yaw, roll, pose, paint, rider = "hero" | "old" | castName, rs}
+function G.serpent(o)
+  local m = SV.build(o.variant, o.scale or 1)
+  m.Name = o.name
+  m:PivotTo(CF(o.at) * ANG(0, rad(o.yaw or 0), 0) * ANG(0, 0, rad(o.roll or 0)))
+  m.Parent = stage()
+  local p = {waterY = 0}; for k, v in pairs(o.pose or {}) do p[k] = v end
+  SV.pose(m, p)
+  if o.paint then SV.setPaint(m, true) end
+  if o.rider then G.rider(m, o.rider, o.rs, o.seed) end
+  return m
+end
+local function yawFrame(spot)
+  local w = spot.WorldCFrame; local l = V3(w.LookVector.X, 0, w.LookVector.Z)
+  if l.Magnitude < 0.05 then l = V3(0, 0, -1) end
+  return CFrame.lookAt(w.Position, w.Position + l.Unit)
+end
+G.yawFrame = yawFrame
+function G.rider(m, who, rs, seed)
+  local old = m:GetAttribute("Rider"); if old then local r0 = stage():FindFirstChild(old); if r0 then r0:Destroy() end end
+  local F = yawFrame(m.Head.RiderSpot)
+  local top, face = F.Position, F.Position + F.LookVector * 10
+  local r
+  if who == "hero" then r = CA.heroOld(stage(), top, face)
+  elseif who == "old" then
+    r = CA.oldRider(stage(), top, face)
+    -- a white pennant on a tall staff so the tiny rider reads in the wides
+    local pole = K.part(r, "BannerPole", V3(0.35, 26, 0.35), CF(top + V3(1.6, 13, 0)), C(120, 90, 60), M.Wood)
+    local flag = K.part(r, "Banner", V3(0.1, 4.5, 8), CF(top + V3(1.6, 23.5, 4)), C(250, 250, 245), M.Fabric)
+    local lan = K.part(r, "BannerLamp", V3(1, 1, 1), CF(top + V3(1.6, 26.4, 0)), C(255, 210, 120), M.Neon)
+    K.plight(lan, C(255, 200, 120), 3, 30)
+  else
+    r = CA.cast(who, "Rider", top, face, stage(), {scale = rs or 1})
+    CA.ropeBelt(r); CA.shellNecklace(r, seed or 1)
+  end
+  r.Name = m.Name .. "_Rider"
+  r:SetAttribute("Seed", (seed or 1) * 0.37)
+  m:SetAttribute("Rider", r.Name)
+  return r
+end
+-- rotate a whole serpent about one of its head attachments so that attachment's look vector points along dir
+function G.aim(m, attName, dir)
+  local a = m.Head:FindFirstChild(attName); if not a then return end
+  local n = a.WorldCFrame.LookVector; local d = dir.Unit
+  local ax = n:Cross(d)
+  if ax.Magnitude < 1e-4 then return end
+  local ang = math.acos(math.clamp(n:Dot(d), -1, 1))
+  local E = a.WorldPosition
+  local R = CF(E) * CFrame.fromAxisAngle(ax.Unit, ang) * CF(-E)
+  m:PivotTo(R * m:GetPivot())
+  local r = m:GetAttribute("Rider") and stage():FindFirstChild(m:GetAttribute("Rider"))
+  if r then r:PivotTo(R * r:GetPivot()) end
+end
+-- move a serpent so one head attachment lands on a world point
+function G.put(m, attName, target)
+  local a = m.Head:FindFirstChild(attName); local d = target - a.WorldPosition
+  m:PivotTo(m:GetPivot() + d)
+  local r = m:GetAttribute("Rider") and stage():FindFirstChild(m:GetAttribute("Rider"))
+  if r then r:PivotTo(r:GetPivot() + d) end
+end
+-- story-timed spray (emitters at Rate 0, slowed by the director with the rest of the stage; the client Emits on cue)
+function G.spray(name, pos, s, o)
+  o = o or {}
+  local p = K.part(stage(), name, V3(s * 6, 1, s * 6), CF(pos), C(255, 255, 255), M.SmoothPlastic); p.Transparency = 1
+  K.emitter(p, "Drops", {tex = TEX .. "spray-bead.png", rate = 0, col = C(240, 252, 255), s0 = 0.5 * s, s1 = 0.12 * s, a0 = 0, a1 = 0.35, l0 = 0.8, l1 = 1.6, v0 = 9 * s, v1 = 22 * s, spread = o.spread or 30, acc = V3(0, -26 * s, 0), dir = Enum.NormalId.Top, le = 0.25, shape = Enum.ParticleEmitterShape.Box})
+  K.emitter(p, "Mist", {rate = 0, col = C(236, 246, 250), s0 = 3 * s, s1 = 9 * s, a0 = 0.25, a1 = 0.8, l0 = 1.2, l1 = 2.4, v0 = 3 * s, v1 = 8 * s, spread = 50, acc = V3(0, -2 * s, 0), dir = Enum.NormalId.Top, shape = Enum.ParticleEmitterShape.Box})
+  local ring = K.part(stage(), name .. "Foam", V3(s * 14, 0.06, s * 14), CF(pos.X, (o.waterY or 0) + 0.15, pos.Z), C(255, 255, 255), M.SmoothPlastic); ring.Transparency = 1; ring.CastShadow = false
+  local fd = Instance.new("Decal"); fd.Name = "Foam"; fd.Face = Enum.NormalId.Top; fd.Texture = TEX .. "foam.png"; fd.Transparency = 1; fd.Parent = ring
+  return p
+end
+-- a cascade emitter (water pouring off the body); the client moves it onto a link and drives its Rate
+function G.cascade(name, s)
+  local p = K.part(stage(), name, V3(s * 8, s * 2, s * 8), CF(0, -500, 0), C(255, 255, 255), M.SmoothPlastic); p.Transparency = 1
+  K.emitter(p, "Fall", {tex = TEX .. "spray-bead.png", rate = 0, col = C(235, 250, 255), s0 = 0.55 * s, s1 = 0.2 * s, a0 = 0.05, a1 = 0.4, l0 = 1.2, l1 = 2.2, v0 = 1 * s, v1 = 4 * s, spread = 60, acc = V3(0, -30 * s, 0), dir = Enum.NormalId.Bottom, le = 0.2, shape = Enum.ParticleEmitterShape.Box})
+  K.emitter(p, "Sheet", {rate = 0, col = C(230, 244, 250), s0 = 2 * s, s1 = 5 * s, a0 = 0.35, a1 = 0.85, l0 = 1, l1 = 1.8, v0 = 1 * s, v1 = 3 * s, spread = 30, acc = V3(0, -22 * s, 0), dir = Enum.NormalId.Bottom, shape = Enum.ParticleEmitterShape.Box})
+  return p
+end
+local function extraWater(cf, size)
+  T:FillBlock(cf, size, M.Water)
+  table.insert(_G.FFEXTRAS, {cf, size})
+end
+local function extraBall(c, r)
+  T:FillBall(c, r, M.Water)
+  local top = c.Y + r
+  if top > 0 then table.insert(_G.FFEXTRAS, {CF(c.X, top / 2 + 0.01, c.Z), V3(r * 2 + 8, top + 0.02, r * 2 + 8)}) end
+end
+G.extraWater, G.extraBall = extraWater, extraBall
+local ARMY = {"emerald", "teal", "coral", "gold", "pearl", "royal"}
+
+-- ---------- 601: FRAME 0. The grown hero on his sapphire serpent; behind him the army rises out of a wall of sea ----------
+G.SHOTS[601] = function()
+  local H0 = V3(64000, 0, -1250)
+  local hero = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.3, at = H0, yaw = 0, pose = {rise = 0.82, arc = 0.12, headPitch = -6}, paint = true, rider = "hero"})
+  local rng = Random.new(3)
+  local n, nf = 0, 0
+  for row = 0, 7 do
+    local z = -1170 + row * 95
+    local cnt = 6 + row * 2
+    for k = 1, cnt do
+      local x = 64000 + (k - (cnt + 1) / 2) * ((700 + row * 90) / cnt) + rng:NextNumber(-18, 18)
+      if not (row <= 1 and math.abs(x - 64000) < 70) then
+        local lod = row >= 2
+        n = n + 1
+        local ride = (not lod) and rng:NextNumber() < 0.7
+        G.serpent({name = "Army" .. n, variant = ARMY[rng:NextInteger(1, #ARMY)] .. (lod and "_lod" or ""), scale = rng:NextNumber(1.1, 1.5), at = V3(x, 0, z + rng:NextNumber(-25, 25)),
+          yaw = rng:NextNumber(-20, 20), pose = {rise = rng:NextNumber(0.62, 1), arc = rng:NextNumber(-0.25, 0.55), twist = rng:NextNumber(-0.6, 0.6), swim = rng:NextNumber(0, 6)}, paint = true,
+          rider = ride and RIDERS[rng:NextInteger(1, #RIDERS)] or nil, seed = n})
+        if not lod then nf = nf + 1 end
+      end
+      if n % 10 == 0 then task.wait() end
+    end
+  end
+  -- the wall of sea along the horizon, with a spray line on top
+  extraWater(CF(64000, 26, -330), V3(2600, 52, 90))
+  for x = 62900, 65100, 200 do G.spray("WallSpray" .. x, V3(x, 52, -330), 6) end
+  marks({heroHead = hero.Head.Position, army = n, full = nf})
+end
+
+-- ---------- 615 / 617: the eye under the raft (the night serpent is the hero's, shown huge: its eye is bigger than the raft) ----------
+local NIGHT_S = 6
+local function nightEye(kind)
+  local P = O.night
+  nightLightServer()
+  local raft, kid = nightRaft({face = V3(P.X + 10, 1.6, P.Z + 10)})
+  local m = G.serpent({name = "NightSerp", variant = "hero", scale = NIGHT_S, at = V3(P.X, -70, P.Z + 60), yaw = 200, pose = {rise = 0, arc = 0.1, blink = (kind == 615) and 1 or 0, waterY = (kind == 615) and -900 or 0}})
+  local E, camPos
+  if kind == 615 then
+    E = V3(P.X + 5, -30, P.Z + 9)
+    camPos = V3(P.X + 26, -50, P.Z - 30)
+    G.aim(m, "EyeR", camPos - E)
+  else
+    E = V3(P.X + 0.5, -9, P.Z + 0.8)
+    G.aim(m, "EyeR", V3(0.05, 1, 0.08))
+  end
+  G.put(m, "EyeR", E)
+  SV.pose(m, {})
+  -- the eye's own golden glow (driven by the client as the lid opens)
+  local gl = K.part(stage(), "EyeGlowL", V3(1, 1, 1), CF(m.Head.EyeR.WorldPosition + m.Head.EyeR.WorldCFrame.LookVector * 4), C(0, 0, 0), M.SmoothPlastic); gl.Transparency = 1
+  local pl = K.plight(gl, C(255, 196, 70), 0, 46)
+  if kind == 615 then
+    -- the moon seen through the surface, straight behind the raft from the camera: the raft is a silhouette in it
+    local rp = V3(P.X, 0, P.Z); local dir = (rp - camPos).Unit
+    local moon = K.part(stage(), "FakeMoon", V3(300, 300, 300), CF(rp + dir * 2400), C(220, 236, 255), M.Neon, Enum.PartType.Ball); moon.CastShadow = false
+    local halo = K.part(stage(), "MoonHalo", V3(640, 640, 640), CF(rp + dir * 2500), C(110, 150, 220), M.Neon, Enum.PartType.Ball); halo.Transparency = 0.8; halo.CastShadow = false
+    -- moon rays: slanted beams falling from the surface through the water
+    local rig = K.part(stage(), "RayRig", V3(1, 1, 1), CF(rp), C(0, 0, 0), M.SmoothPlastic); rig.Transparency = 1
+    local rng = Random.new(9)
+    for i = 1, 9 do
+      local top = rp + V3(rng:NextNumber(-30, 30), -0.5, rng:NextNumber(-30, 30))
+      local a0 = Instance.new("Attachment"); a0.WorldPosition = top; a0.Parent = rig
+      local a1 = Instance.new("Attachment"); a1.WorldPosition = top + V3(-dir.X * 30, -110, -dir.Z * 30); a1.Parent = rig
+      local b = Instance.new("Beam"); b.Attachment0 = a0; b.Attachment1 = a1; b.FaceCamera = true; b.Segments = 1
+      b.Width0 = rng:NextNumber(2, 6); b.Width1 = rng:NextNumber(8, 16); b.LightEmission = 1; b.LightInfluence = 0
+      b.Color = ColorSequence.new(C(170, 205, 255)); b.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1)})
+      b.Parent = rig
+    end
+    for i = 1, 3 do local sp = G.spray("Bubbles" .. i, E + V3(rng:NextNumber(-8, 8), 4, rng:NextNumber(-8, 8)), 0.5) end
+  end
+  marks({eye = m.Head.EyeR.WorldPosition, eyeN = m.Head.EyeR.WorldCFrame.LookVector, cam = camPos or V3(), raft = V3(P.X, 0.4, P.Z), kidHead = kid.Head.Position})
+end
+G.SHOTS[615] = function() nightEye(615) end
+G.SHOTS[617] = function() nightEye(617) end
+
+-- ---------- 635: the eruption under the new kid's raft ----------
+local ERP = V3(63991, 0.4, -1832)
+G.SHOTS[635] = function()
+  local raft, kid = newKidRaft(ERP)
+  local m = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.5, at = V3(ERP.X, 0, ERP.Z + 40), yaw = 15, pose = {rise = 0, arc = 0.1, headPitch = 18}, rider = "hero"})
+  -- the rise at which the snout breaks the surface; shift so the snout comes up right under the raft
+  local h = m.Head
+  local function snout() return (h.CFrame * CF(0, h.Size.Y * 0.28, -h.Size.Z * 0.32)).Position end
+  local rS = 0.3
+  for r = 0, 1, 0.02 do SV.pose(m, {rise = r}); if snout().Y > 0.3 then rS = r; break end end
+  local sp = snout()
+  G.put(m, "RiderSpot", m.Head.RiderSpot.WorldPosition + V3(ERP.X - sp.X, 0, ERP.Z - sp.Z))
+  SV.pose(m, {rise = 0})
+  G.spray("Erupt", V3(ERP.X, 0.2, ERP.Z), 2.2, {spread = 25})
+  for i = 1, 8 do G.cascade("Fall" .. i, 1.2) end
+  marks({rS = rS, raft = ERP})
+end
+
+-- ---------- 641: the whole sea stands up behind the hero ----------
+G.SHOTS[641] = function()
+  local hero = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.3, at = V3(64018, 0, -1770), yaw = -8, pose = {rise = 0.5, arc = 0.45, headPitch = -14, headYaw = 8}, paint = true, rider = "hero"})
+  local rng = Random.new(41)
+  local n = 0
+  for row = 0, 9 do
+    local z = -1640 + row * 80 + rng:NextNumber(-10, 10)
+    local cnt = 7 + row * 2
+    for k = 1, cnt do
+      local x = 64000 + (k - (cnt + 1) / 2) * ((760 + row * 120) / cnt) + rng:NextNumber(-20, 20)
+      local lod = row >= 2
+      n = n + 1
+      local ride = (not lod) and rng:NextNumber() < 0.6
+      local m = G.serpent({name = "Army" .. n, variant = ARMY[rng:NextInteger(1, #ARMY)] .. (lod and "_lod" or ""), scale = rng:NextNumber(1.2, 1.7), at = V3(x, 0, z),
+        yaw = rng:NextNumber(-25, 25), pose = {rise = 0, arc = 0, twist = 0}, paint = true, rider = ride and RIDERS[rng:NextInteger(1, #RIDERS)] or nil, seed = n})
+      m:SetAttribute("Row", row)
+      if n % 10 == 0 then task.wait() end
+    end
+  end
+  for x = 63300, 64700, 100 do G.spray("WallSpray" .. x, V3(x, 0.2, -1660 + rng:NextNumber(-20, 20)), 4) end
+  for x = 63100, 64900, 180 do G.spray("BackSpray" .. x, V3(x, 0.2, -900 + rng:NextNumber(-30, 30)), 6) end
+  marks({heroHead = hero.Head.Position, army = n})
+end
+
+-- ---------- 653-655: the first exile's colossal rises behind the island ----------
+local COLS = 1.6
+local function colossalSet()
+  local col = G.serpent({name = "Colossal", variant = "colossal", scale = COLS, at = V3(64150, 0, 3000), yaw = 0, pose = {rise = 0.88, arc = 0.06, headPitch = -10, blink = 1, eyeGlow = 0.2}, rider = "old"})
+  -- the head ends just south of the island at full rise
+  local hp = col.Head.Position
+  G.put(col, "RiderSpot", col.Head.RiderSpot.WorldPosition + V3(64060 - hp.X, 0, 1760 - hp.Z))
+  -- the rise at which the eye sits at the waterline (the 'eye opens in the water mountain' moment)
+  local rE = 0.2
+  for r = 0, 0.6, 0.01 do SV.pose(col, {rise = r, headPitch = 4}); if col.Head.Eye.WorldPosition.Y > 6 then rE = r; break end end
+  local hE = col.Head.Position
+  local eyeE = col.Head.Eye.WorldPosition
+  SV.pose(col, {rise = rE - 0.1})
+  -- the water mountain over the rising head
+  extraBall(V3(hE.X, -230, hE.Z), 380)
+  for i = 1, 10 do G.cascade("Fall" .. i, 12) end
+  G.spray("ColSplash", V3(hE.X, 0, hE.Z), 26, {spread = 40})
+  -- our side: the hero and the army in the foreground, at sea north of the island, looking south at it
+  local hero = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.3, at = V3(64010, 0, 470), yaw = 180, pose = {rise = 0.72, arc = 0.15, headYaw = 0, headPitch = 4}, paint = true, rider = "hero"})
+  local rng = Random.new(55)
+  local spots = {{63930, 430, 1.2}, {64090, 440, 1.25}, {63870, 520, 1.1}, {64150, 520, 1.15}, {63990, 560, 1.0}, {64060, 600, 1.05}}
+  for i, q in ipairs(spots) do
+    G.serpent({name = "Army" .. i, variant = ARMY[(i % #ARMY) + 1], scale = q[3], at = V3(q[1], 0, q[2]), yaw = 180 + rng:NextNumber(-12, 12), pose = {rise = rng:NextNumber(0.6, 0.9), arc = rng:NextNumber(0, 0.4), twist = rng:NextNumber(-0.4, 0.4)}, paint = true, rider = RIDERS[rng:NextInteger(1, #RIDERS)], seed = i})
+  end
+  marks({rE = rE, headE = hE, eyeE = eyeE, colRoot = col:GetPivot().Position})
+end
+G.SHOTS[653] = colossalSet
+G.SHOTS[654] = colossalSet
+G.SHOTS[655] = colossalSet
+
 return G
