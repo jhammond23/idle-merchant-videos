@@ -876,10 +876,10 @@ end, {need = {"HeroSerp", "KidRaft", "LittleKid", "Erupt"}, focus = 30, focusR =
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._spl = nil
     hideNear("Town", {V3(63996.5, 0, -1853.6)}, 7)
-    -- the pier-tip lamps stand in the eyeline: out for this shot (restored at the next shot)
+    -- the pier-tip lamps and the near rail stand in the eyeline: out for this shot (restored at the next shot)
     local pier = workspace.FF:FindFirstChild("Pier", true)
     if pier then for _, p in ipairs(pier:GetChildren()) do
-      if p:IsA("BasePart") and (p.Name == "LampPost" or p.Name == "LampArm" or p.Name == "Lamp") and p.Position.Z < -1840 then _G.FF_HID[p] = p.CFrame; p:SetAttribute("OrigSize", p.Size); p.CFrame = p.CFrame + V3(0, -400, 0) end
+      if p:IsA("BasePart") and (((p.Name == "LampPost" or p.Name == "LampArm" or p.Name == "Lamp") and p.Position.Z < -1840) or (p.Name == "Rail" and p.Position.X < 64000)) then _G.FF_HID[p] = p.CFrame; p:SetAttribute("OrigSize", p.Size); p.CFrame = p.CFrame + V3(0, -400, 0) end
     end end
     riderInit(S)
     S._cr = crowd(S, town(V3(64000, 5, -1880), 70), {{"gasp", 5}, {"idle", 1}}, 54.3, 0.5, "shock")
@@ -911,7 +911,7 @@ end, {need = {"HeroSerp"}, focus = 60, focusR = 500, far = 0.04,
     for _, m in ipairs(serpents(S, "Army")) do
       local row = m:GetAttribute("Row") or 0
       local lod = m.Name and m:GetAttribute("Variant"):find("_lod") ~= nil
-      S._army[#S._army + 1] = {m, {t0 = 64.45 + row * 0.07 + rng:NextNumber(0, 0.55), d = rng:NextNumber(0.8, 1.2), r = rng:NextNumber(0.5, 1), a = rng:NextNumber(-0.2, 0.65), tw = rng:NextNumber(-0.8, 0.8),
+      S._army[#S._army + 1] = {m, {t0 = 64.45 + row * 0.07 + rng:NextNumber(0, 0.55), d = rng:NextNumber(0.8, 1.2), r = rng:NextNumber(0.62, 1), a = rng:NextNumber(0, 0.55), tw = rng:NextNumber(-0.45, 0.45),
         sw = rng:NextNumber(0, 6), hp = rng:NextNumber(-14, 6), hy = yawTo(m, camP) * rng:NextNumber(0.5, 1), lod = lod}}
     end
     S._walls = {}
@@ -951,8 +951,8 @@ mk(653, "ff_storm", function(lt, dur, S, t)
   colTick(S, t)
   local u = sm(-0.5, dur + 0.5, lt)
   local H = mark(S, "head")
-  local pos = V3(63800, 14, 330):Lerp(V3(63815, 12, 420), u)
-  return look(pos, H:Lerp(V3(64350, 0, 1250), 0.2) + V3(0, 80, 0)), lerp(40, 34, u), 0.0012
+  local pos = V3(63815, 12, 422)   -- locked off: the foreground necks hold their places, nothing sweeps the lens
+  return look(pos, H:Lerp(V3(64350, 0, 1250), 0.2) + V3(0, 80, 0)), lerp(37, 33, u), 0.0012
 end, {need = {"Colossal", "HeroSerp"}, focus = 1200, focusR = 2000, far = 0, over = COLOVER, init = colInit})
 mk(654, "ff_storm", function(lt, dur, S, t)
   local col = colTick(S, t)
@@ -1015,6 +1015,7 @@ end, {need = {"Colossal", "HeroSerp"}, focus = 1500, focusR = 2000, far = 0, ove
     colInit(S)
     -- the water mountain has done its work: clear the dome above the swell (client-local; the server rebuilds it for 653/654)
     local H = mark(S, "head")
+    task.wait(2.5)   -- let the server's terrain (the dome it just built) finish replicating, then clear it locally
     if H then workspace.Terrain:FillBlock(CF(H.X, 86, H.Z), V3(780, 148, 780), Enum.Material.Air) end
   end})
 

@@ -1,7 +1,7 @@
 # FISH FOOD (The Raft): SHOT PLAN (builder, 12-11)
 
 - **Voice:** `v1/pkg/ff/ff-voice-final.mp3`, 88.46 s (last word ends 88.52). Every cut sits on a word start from `ff-word-timings.json`.
-- **55 shots, s601-s655, average 1.61 s.** `times.txt` = `n t0 t1` with 0.5 s head and tail (s601 starts at 0).
+- **56 shots, s601-s656 (s656 plays before s655), average 1.58 s.** `times.txt` = `n t0 t1` with 0.5 s head and tail (s601 starts at 0).
 - **Peaks:** frame 0 (s601), the eye (s615-617, 18.6-23.0 s), the eruption (s635, 53.6 s), the sea standing up (s641, 63.7 s, share moment), the colossal (s652-655).
 - **Beat of stillness:** s640 holds on the grown hero's face for the 0.8 s pause after "others." Then s641 hits.
 - **Lip sync (lipgen):** the captain "You were the weakest!" (59.13-60.19), the hero "I was," (60.42-61.12) and "You should meet the others." (61.78-62.84).
@@ -85,7 +85,8 @@
 | 652 | 81.26-83.37 | Then the sea behind us rose again. | Every serpent turns its head to the horizon; far out, the ocean bulges into a mountain of water under a storm-green sky. | Over the hero's shoulder toward the horizon. | ff_storm | rumble |
 | 653 | 83.37-84.92 | The first kid they ever pushed out | Slow push toward the bulge; the island tiny in front of it. | Slow push: dread turned to awe. | ff_storm | |
 | 654 | 84.92-86.55 | was still coming. | The water mountain splits: ONE huge glowing eye opens inside it. | Long lens on the eye. | ff_storm | eye swell |
-| 655 | 86.55-88.52 | His serpent was bigger than the island. | The colossal head rises, bigger than the island, a tiny old rider with a white beard on top. Cut to black on "island." | Extreme wide, hold on the scale. | ff_storm | held low note, cut |
+| 656 | 86.55-87.18 | His serpent... | Medium on the colossal's brow: the first exile, a tiny white-bearded old man with a staff and a banner, standing tall on the skull, storm sky. | Medium, slow push, banner flutters. | ff_storm | held low note |
+| 655 | 87.18-88.52 | ...was bigger than the island. | The colossal head rises from the deep and bows toward camera; the head fills the upper third and blocks the sky, the island small below. Cut to black on "island." | Extreme wide, low, hold on the scale. | ff_storm | held low note, cut |
 
 ## Gate 1 stills (gate1/*.jpg)
 f0 (601), harbor wide (602), balcony king (610), night top-down shadow (613), eye under the raft (615), island dawn reveal (621), lagoon serpents (623), raft fence (624), fog return (631), eruption (635), sea standing up (641), armada aerial (643), FISH FOOD on a serpent (650), colossal (655). Extras where useful: kid on the raft (604), FISH FOOD carved (607), captain (632).

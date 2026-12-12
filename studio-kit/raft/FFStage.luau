@@ -619,7 +619,7 @@ G.SHOTS[641] = function()
   local rng = Random.new(41)
   local n = 0
   for row = 0, 9 do
-    local z = -1700 + row * 75 + rng:NextNumber(-10, 10)
+    local z = -1480 + row * 75 + rng:NextNumber(-10, 10)
     local cnt = 7 + row * 2
     for k = 1, cnt do
       local x = 64000 + (k - (cnt + 1) / 2) * ((760 + row * 120) / cnt) + rng:NextNumber(-20, 20)
@@ -632,7 +632,7 @@ G.SHOTS[641] = function()
       if n % 10 == 0 then task.wait() end
     end
   end
-  for x = 63300, 64700, 100 do G.spray("WallSpray" .. x, V3(x, 0.2, -1660 + rng:NextNumber(-20, 20)), 4) end
+  for x = 63300, 64700, 100 do G.spray("WallSpray" .. x, V3(x, 0.2, -1490 + rng:NextNumber(-20, 20)), 5) end
   for x = 63100, 64900, 180 do G.spray("BackSpray" .. x, V3(x, 0.2, -900 + rng:NextNumber(-30, 30)), 6) end
   marks({heroHead = hero.Head.Position, army = n})
 end
