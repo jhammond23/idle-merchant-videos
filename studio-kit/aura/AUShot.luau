@@ -401,7 +401,7 @@ function H.dragonSilver(on, o)
     if not (h and h.p and h.p.Parent) then
       local f = X.sub("DragonSilver")
       local p = K.part(f, "SilverEye" .. k, V3(1, 1, 1), CF(0, -500, 0), C(226, 234, 255), Enum.Material.Neon, Enum.PartType.Ball); p.CastShadow = false
-      local pl = K.plight(p, C(200, 216, 255), 0, 9, false)
+      local pl = K.plight(p, C(200, 216, 255), 0, 6, false)
       local a0 = Instance.new("Attachment"); a0.Parent = p
       local tail = X.invis(f, "SilverTail" .. k, CF(0, -500, 0)); local a1 = Instance.new("Attachment"); a1.Parent = tail
       local beams = {}
@@ -417,7 +417,7 @@ function H.dragonSilver(on, o)
       local cf, sz = gp.CFrame, gp.Size
       h.p.Size = sz * 1.015; h.p.CFrame = cf
       h.p.Transparency = 1 - 0.95 * on
-      h.pl.Brightness = 3 * on
+      h.pl.Brightness = 1.0 * on
       local back = -(E.Model:GetPivot().LookVector)
       h.tail.CFrame = CF(cf.Position + back * (o.len or 14) + V3(side * 4, 5, 0))
       for _, bb in ipairs(h.beams) do bb.b.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1 - (1 - bb.t) * on), NumberSequenceKeypoint.new(1, 1)}); bb.b.CurveSize0 = 3 * side; bb.b.CurveSize1 = -2 * side end
