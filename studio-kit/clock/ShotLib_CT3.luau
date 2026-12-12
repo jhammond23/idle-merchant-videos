@@ -234,13 +234,13 @@ local function kingKey(S, kg, draw, turn)
   local keyCF = collar:Lerp(inHand, draw)
   local key = kc:FindFirstChild("Key2"); if key then key:PivotTo(keyCF * CF(0, -0.9, 0)) end
   -- the chain hangs from his neck to the key's bow
-  local a, b = collar.Position + V3(0, 0.5, 0), (keyCF * CF(0, 0.9, 0)).Position
+  local a, b = collar.Position + V3(0, -0.3, 0), (keyCF * CF(0, 0.9, 0)).Position   -- from under the collar, hanging low below his chin
   local i = 0
   for _, c in ipairs(kc:GetChildren()) do
     if c.Name == "Chain" then
       i += 1
       local u0 = (i - 1) / 10; local u1 = i / 10
-      local p0 = a:Lerp(b, u0) - V3(0, 0.6 * sin(pi * u0), 0); local p1 = a:Lerp(b, u1) - V3(0, 0.6 * sin(pi * u1), 0)
+      local p0 = a:Lerp(b, u0) - V3(0, 1.1 * sin(pi * u0), 0); local p1 = a:Lerp(b, u1) - V3(0, 1.1 * sin(pi * u1), 0)
       c.Size = V3(0.12, 0.12, (p1 - p0).Magnitude + 0.05); c.CFrame = CFrame.lookAt((p0 + p1) / 2, p1 + V3(0, 0, 1e-4))
     end
   end
