@@ -155,9 +155,9 @@ function X.pillar(par)
   -- the body: three layered untextured beams, each ONE smooth Bezier from the feet to the crown (soft falloff by layering)
   h.a0 = Instance.new("Attachment"); h.a0.Name = "Base"; h.a0.Parent = anchor
   h.a1 = Instance.new("Attachment"); h.a1.Name = "Tip"; h.a1.Parent = anchor
-  for k, w in ipairs({{11, 0.9, 0.55}, {6, 0.78, 0.7}, {2.6, 0.35, 1}}) do
+  for k, w in ipairs({{13, 0.8, 0.5}, {7.5, 0.6, 0.7}, {3.4, 0.25, 0.9}, {1.2, 0.05, 1}}) do
     local b = Instance.new("Beam"); b.Name = "Body" .. k; b.Attachment0 = h.a0; b.Attachment1 = h.a1
-    b.Width0 = w[1]; b.Width1 = w[1] * 0.45; b.FaceCamera = true; b.LightEmission = w[3]; b.LightInfluence = 0; b.Segments = 48
+    b.Width0 = w[1]; b.Width1 = w[1] * 0.6; b.FaceCamera = true; b.LightEmission = w[3]; b.LightInfluence = 0; b.Segments = 48
     b.Texture = ""; b.Color = GOLDSEQ; b.Transparency = NS({NK(0, 1), NK(0.04, w[2]), NK(0.9, w[2] + (1 - w[2]) * 0.3), NK(1, 1)}); b.Parent = anchor
     h.beams[#h.beams + 1] = {b = b, t = w[2], k = k}
   end
