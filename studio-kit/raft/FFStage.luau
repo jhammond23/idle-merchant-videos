@@ -643,7 +643,8 @@ end
 -- water mountain first, then the neck pours up out of the sea. Head xz sits east of the island so both read from our side.
 local COLS = 2.0
 local CHEAD = V3(64650, 0, 1380)
-local function colossalSet()
+local function colossalSet(o)
+  o = o or {}
   local col = G.serpent({name = "Colossal", variant = "colossal", scale = COLS, at = V3(65400, 0, 2700), yaw = 36, pose = {rise = 0.72, arc = 0.5, twist = 0.25, headPitch = -16, swim = 0.2, blink = 1, eyeGlow = 0.1}, rider = "old"})
   local hp = col.Head.Position
   G.put(col, "RiderSpot", col.Head.RiderSpot.WorldPosition + V3(CHEAD.X - hp.X, 0, CHEAD.Z - hp.Z))
@@ -653,7 +654,11 @@ local function colossalSet()
   G.put(col, "RiderSpot", col.Head.RiderSpot.WorldPosition + V3(0, -D0, 0))
   SV.pose(col, {})
   -- the water mountain over the head
-  extraBall(V3(CHEAD.X, -230, CHEAD.Z), 380)
+  if not o.grow then extraBall(V3(CHEAD.X, -230, CHEAD.Z), 380)
+  else
+    -- 652/653: the client grows the dome itself; spray rigs ride its base
+    for i = 1, 14 do G.spray("DomeSpray" .. i, V3(CHEAD.X, 0.5, CHEAD.Z), 18, {spread = 35}) end
+  end
   for i = 1, 10 do G.cascade("Fall" .. i, 12) end
   G.spray("ColSplash", V3(CHEAD.X, 0, CHEAD.Z), 26, {spread = 40})
   -- our side: the hero and the army in the foreground, at sea north of the island, looking south-east at it
@@ -665,7 +670,7 @@ local function colossalSet()
   end
   marks({D0 = D0, eyeFullY = eyeFull.Y, head = CHEAD, headFullY = hp.Y})
 end
-G.SHOTS[653] = colossalSet
+G.SHOTS[653] = function() colossalSet({grow = true}) end
 G.SHOTS[654] = colossalSet
 G.SHOTS[655] = colossalSet
 G.SHOTS[656] = colossalSet   -- the first exile beat (plays before 655)
@@ -870,6 +875,6 @@ G.SHOTS[651] = function()
   end
   marks({entry = V3(63984, 0, -1847)})
 end
-G.SHOTS[652] = colossalSet
+G.SHOTS[652] = function() colossalSet({grow = true}) end
 
 return G

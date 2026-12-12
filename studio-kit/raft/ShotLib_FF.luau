@@ -95,6 +95,7 @@ local function mk(n, light, fn, o)
       pcall(function() workspace.Terrain.Decoration = false end)
       S._ffLt = nil; S._ffOver = nil
       restoreHidden()
+      if _G.FF_DOMECLR and (n < 654 or n > 656) then pcall(_G.FF_DOMECLR) end
       K.light(light, o.over)
       if _G.FF_LASTLIGHT ~= light then _G.FF_LASTLIGHT = light; task.wait(o.probe or 7) end
       if o.init then o.init(S, t1 - t0, t0) end
@@ -847,11 +848,21 @@ mk(635, "ff_gold", function(lt, dur, S, t)
   local tS = 54.25   -- the snout breaks the surface on "rose"
   local x = clamp((t - 53.85) / 2.6, 0, 1)
   local rise = (t <= 53.85) and 0 or 0.62 * (1 - (1 - x) ^ 3.2)
-  spose(S, m, {rise = rise, swim = 0.2 + t * 0.35, headPitch = lerp(26, -6, sm(54.2, 55.9, t)), arc = 0.1 + 0.65 * sm(54.5, 56.0, t), headYaw = -6, twist = 0.15 * sm(54.5, 56, t)})
+  if not m:GetAttribute("C0Pivot") then m:SetAttribute("C0Pivot", m:GetPivot()) end
+  local P0 = m:GetAttribute("C0Pivot")
+  m:PivotTo(P0)
+  spose(S, m, {rise = rise, swim = 0.2 + t * 0.35, headPitch = lerp(34, -6, sm(54.9, 56.0, t)), arc = 0.1 + 0.65 * sm(54.9, 56.0, t), headYaw = -6, twist = 0.15 * sm(54.9, 56, t)})
   -- the raft rides the snout once it is up
   local raft, kid = act(S, "KidRaft"), act(S, "LittleKid")
   local h = m.Head
   local sn = (h.CFrame * CF(0, h.Size.Y * 0.28, -h.Size.Z * 0.32)).Position
+  -- straight up: hold the snout under the raft while it rises, then let it ease over to its bow above the dock
+  local R0 = mark(S, "raft")
+  local w = 1 - sm(54.95, 56.05, t)
+  local dl = V3(R0.X - sn.X, 0, R0.Z - sn.Z) * w
+  m:PivotTo(P0 + dl)
+  local e = S._roff and S._roff[m]; if e then e[1]:PivotTo(e[1]:GetPivot() + dl) end
+  sn = sn + dl
   if raft then
     S._r0 = S._r0 or raft:GetPivot()
     if kid and not S._kOff then S._kOff = S._r0:ToObjectSpace(kid:GetPivot()) end
@@ -868,7 +879,7 @@ mk(635, "ff_gold", function(lt, dur, S, t)
   if t > tS and not S._spl then S._spl = true; svSplash(S, m, 2) end
   splashAt(S, "Erupt", t, tS, 70)
   local parts = {h}; for i = 38, 24, -2 do parts[#parts + 1] = m.Body:FindFirstChild(string.format("Link%02d", i)) end
-  cascades(S, "Fall", parts, (t > tS) and lerp(70, 25, sm(55, 56.4, t)) or 0, 0)
+  cascades(S, "Fall", parts, (t > tS) and lerp(95, 40, sm(55.2, 56.4, t)) or 0, 0)
   riderTick(S, t)
   tick(S, S._cr, t, {look = h.Position})
   -- camera: low on the dock boards, tilting up with the head
@@ -877,7 +888,7 @@ mk(635, "ff_gold", function(lt, dur, S, t)
   local R0 = mark(S, "raft")
   local tgt = (R0 + V3(0, 6, 0)):Lerp(h.Position + V3(0, -14, 0), sm(54.0, 55.4, t))
   return look(pos, tgt), 84, 0.002 + 0.02 * math.exp(-((t - tS - 0.1) / 0.18) ^ 2)
-end, {need = {"HeroSerp", "KidRaft", "LittleKid", "Erupt"}, focus = 30, focusR = 80, far = 0.08,
+end, {need = {"HeroSerp", "KidRaft", "LittleKid", "Erupt"}, focus = 30, focusR = 80, far = 0.08, over = {clock = 15.8, lat = -30},   -- the sun behind the lens
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._spl = nil
     hideNear("Town", {V3(63996.5, 0, -1853.6)}, 7)
@@ -952,13 +963,53 @@ local function colInit(S)
   S._fg = serpents(S, "Army")
 end
 local COLOVER = {rays = 0.16, atmD = 0.11, haze = 0.7, cloud = {0.7, 0.72, Color3.fromRGB(86, 124, 104)}}
+-- the water mountain swelling on the horizon (652-653): a cosine hump of terrain water, written on this client as it grows.
+-- 654 cuts to the server's own dome (same place, about the same size).
+local DOME = {rb = 330, hmax = 165, n = 14}
+local function attrN(name) local a = workspace:GetAttribute(name); if not a or a == "" then return nil end; local q = {}; for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; return q end
+local function domeClear()
+  local d = _G.FF_DOME; if not d then return end
+  workspace.Terrain:FillCylinder(CF(d.x, (d.h + 12) / 2, d.z), d.h + 12, d.rb + 12, Enum.Material.Air)
+  _G.FF_DOME = nil
+end
+_G.FF_DOMECLR = domeClear
+local function domeWrite(S, h)
+  local H = mark(S, "head"); if not H then return end
+  local d = _G.FF_DOME
+  if d and h < d.h - 0.5 then domeClear(); d = nil end
+  if d and h - d.h < 2.5 then return end
+  local T = workspace.Terrain
+  for y = 2, h - 1, 4 do
+    local r = DOME.rb / pi * math.acos(clamp(2 * y / h - 1, -1, 1))
+    if r > 3 then T:FillCylinder(CF(H.X, y, H.Z), 4, r, Enum.Material.Water) end
+  end
+  _G.FF_DOME = {x = H.X, z = H.Z, rb = DOME.rb + 4, h = h}
+end
+local function domeH(t) return DOME.hmax * sm(80.9, 84.9, t) end
+local function domeTick(S, t)
+  local h = domeH(t)
+  domeWrite(S, h)
+  local H = mark(S, "head")
+  local grow = (domeH(t + 0.05) - h) / 0.05
+  for i = 1, DOME.n do
+    local p = S.stage:FindFirstChild("DomeSpray" .. i)
+    if p then
+      local a = i * pi * 2 / DOME.n
+      p.CFrame = CF(H.X + cos(a) * DOME.rb * 0.72, 0.19 * h + 1, H.Z + sin(a) * DOME.rb * 0.72)
+      for _, em in ipairs(p:GetChildren()) do if em:IsA("ParticleEmitter") then em.Rate = (h > 6) and clamp(grow * 0.5, 3, 30) * ((em.Name == "Mist") and 0.5 or 1) or 0 end end
+    end
+  end
+  return h
+end
+local STORMC = {}; for k, v in pairs(K.PRE.ff_storm) do STORMC[k] = v end; for k, v in pairs(COLOVER) do STORMC[k] = v end
 mk(653, "ff_storm", function(lt, dur, S, t)
   colTick(S, t)
+  domeTick(S, t)
   local u = sm(-0.5, dur + 0.5, lt)
-  local H = mark(S, "head")
-  local pos = V3(63815, 12, 422)   -- locked off: the foreground necks hold their places, nothing sweeps the lens
-  return look(pos, H:Lerp(V3(64350, 0, 1250), 0.2) + V3(0, 80, 0)), lerp(37, 33, u), 0.0012
-end, {need = {"Colossal", "HeroSerp"}, focus = 1200, focusR = 2000, far = 0, over = COLOVER, init = colInit})
+  local q = attrN("FF653") or {63815, 20, 422, 64420, 95, 1290, 52}
+  local pos = V3(q[1], q[2], q[3])   -- locked off: the foreground necks hold their places, nothing sweeps the lens
+  return look(pos, V3(q[4], q[5], q[6])), q[7] - 4 * u, 0.0012
+end, {need = {"Colossal", "HeroSerp", "DomeSpray1"}, focus = 1200, focusR = 2000, far = 0, over = COLOVER, init = colInit})
 mk(654, "ff_storm", function(lt, dur, S, t)
   local col = colTick(S, t)
   local e = col.Head.Eye.WorldPosition
@@ -1500,13 +1551,14 @@ local function paintInit(S)
   local h = act(S, "HeroSerp_Rider"); if h then pcall(HF.prepareHead, h); pcall(HF.set, h, "grin0") end
   local l = {}; for _, r in ipairs(S._riders) do l[#l + 1] = r end; prep(l)
 end
+local PRISE = {CoralP = 0.72, GoldP = 0.7, GreenP = 0.66, HeroSerp = 0.7}
 local function paintTick(S, t)
   for i, n in ipairs({"CoralP", "GoldP", "GreenP", "HeroSerp"}) do
     local m = act(S, n)
     if m then
       -- the coral swims in open water (its painted side faced the coast rocks)
       if n == "CoralP" then m:PivotTo((c0(m) + V3(300, 0, 200)) * CF(0, 0, -5 * (t - 73))) else glide(m, CF(0, 0, -5 * (t - 73))) end
-      spose(S, m, {swim = (n == "HeroSerp") and (4 + 0.25 * sin(t * 0.6)) or (i + t * 0.8), rise = (m:GetAttribute("rise") or 0.7) + 0.015 * sin(t * 1.5 + i)})
+      spose(S, m, {swim = (n == "HeroSerp") and (4 + 0.25 * sin(t * 0.6)) or (i + t * 0.8), rise = (PRISE[n] or 0.7) + 0.015 * sin(t * 1.5 + i)})
     end
   end
   riderMix(S, t)
@@ -1621,19 +1673,24 @@ end, {need = {"NudgeSerp", "Captain", "Seaweed"}, focus = 34, focusR = 20, far =
 
 -- ================= 652  Then the sea behind us rose again.  (over the hero's shoulder: every head turns to the horizon; the ocean bulges) =================
 mk(652, "ff_storm", function(lt, dur, S, t)
+  S._ffOver = lerpPre(K.PRE.ff_clear, STORMC, sm(81.3, 82.9, t))   -- the light goes storm-green
   local col = colTick(S, t)
+  domeTick(S, t)
   local turn = sm(81.5, 82.7, t)
   for i, m in ipairs(S._fg) do spose(S, m, {headYaw = lerp(m:GetAttribute("yaw0") or 0, yawTo(m, mark(S, "head")), turn), headPitch = 8 * turn}) end
   local hero = act(S, "HeroSerp")
   spose(S, hero, {headYaw = lerp(-30, yawTo(hero, mark(S, "head")), turn)})
   local rd = S.stage:FindFirstChild(hero:GetAttribute("Rider") or "")
   if rd then M.lookAt(rd, mark(S, "head") + V3(0, 150, 0), 0.6 * turn) end
-  local F = rd and rd:GetPivot() or hero.Head.CFrame
+  -- over his shoulder toward the dome, framed in world space so he is in frame from the first frame
   local u = sm(-0.4, dur + 0.4, lt)
   local H = mark(S, "head")
-  local cam = (F * CF(4.2, 4.6, 12 - 1.5 * u)).Position
-  return look(cam, V3(H.X, 90, H.Z)), 46, 0.0012
-end, {need = {"Colossal", "HeroSerp"}, focus = 14, focusR = 8, far = 0.12, over = COLOVER,
+  local P = rd and rd:GetPivot().Position or hero.Head.Position
+  local d = flat(H - P); local sd = V3(-d.Z, 0, d.X)
+  local q = attrNums("FF652") or {11, 3.5, 4, 80, 12, 48}
+  local cam = P - d * (q[1] - 1.5 * u) + sd * q[2] + V3(0, q[3], 0)
+  return look(cam, P + d * q[4] + V3(0, q[5], 0)), q[6], 0.0012
+end, {need = {"Colossal", "HeroSerp", "DomeSpray1"}, focus = 12, focusR = 8, far = 0.12, over = COLOVER,
   init = function(S)
     colInit(S)
     local rng = Random.new(652)
