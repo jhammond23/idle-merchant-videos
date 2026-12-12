@@ -93,6 +93,9 @@ function H.stroll(ph, amp)
     waist = {0.02, 0.06 * w * amp, 0}, neck = {-0.1, -0.04 * w * amp, -0.04}}
 end
 local HEROFACE = setmetatable({}, {__mode = "k"})
+-- prewarm the hero's face images (EditableImages) before anything else uses the budget
+do local okF, AF = pcall(function() return require(RS:WaitForChild("AUFaces")) end)
+  if okF and AF and not RunS:IsServer() or (okF and AF and not RunS:IsRunning()) then for _, n in ipairs({"unbothered", "down", "blink", "smirk", "smirkTalk", "talk0", "talk1", "talk2", "talkO"}) do pcall(AF.image, n) end end end
 function H.face(m, name)
   if not m then return end
   if m:GetAttribute("IsHero") then
