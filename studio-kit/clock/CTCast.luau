@@ -385,12 +385,15 @@ function CA.kid(par, pos, face, o)
   -- the sky-blue tunic is the body itself (no boxes): the shirt comes off, the torso and upper arms are dyed sky-blue cloth,
   -- forearms bare (sleeves rolled), so the tunic follows the rounded body mesh
   local sh = m:FindFirstChildOfClass("Shirt"); if sh then sh:Destroy() end
-  local bc = m:FindFirstChildOfClass("BodyColors"); if bc then bc:Destroy() end
-  for _, n in ipairs({"UpperTorso", "LeftUpperArm", "RightUpperArm"}) do local p = m:FindFirstChild(n); if p then p.Color = SKY; p.Material = M.Fabric end end
   local skin = (m:FindFirstChild("Head") and m.Head.Color) or C(236, 186, 148)
-  for _, n in ipairs({"LeftLowerArm", "RightLowerArm", "LeftHand", "RightHand"}) do local p = m:FindFirstChild(n); if p then p.Color = skin end end
-  for _, a in ipairs({"LeftUpperArm", "RightUpperArm"}) do local s = sz(m, a)
-    local cuff = part(m, "Cuff", V3(s.X + 0.1, 0.16, s.Z + 0.1), CF(), SKY2, M.Fabric); weld(m, a, cuff, CF(0, -s.Y * 0.42, 0)) end
+  local bc = m:FindFirstChildOfClass("BodyColors")
+  if bc then bc.TorsoColor3 = SKY; bc.LeftArmColor3 = skin; bc.RightArmColor3 = skin end
+  local ut = m:FindFirstChild("UpperTorso"); if ut then ut.Color = SKY; ut.Material = M.Fabric end
+  for _, n in ipairs({"LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm", "LeftHand", "RightHand"}) do local p = m:FindFirstChild(n); if p then p.Color = skin end end
+  -- round sleeves (cylinders along the upper arm) with a darker rolled cuff
+  for _, a in ipairs({"LeftUpperArm", "RightUpperArm"}) do local s = sz(m, a); local d = math.max(s.X, s.Z) + 0.12
+    local sl = part(m, "Sleeve", V3(s.Y * 0.82, d, d), CF(), SKY, M.Fabric, Enum.PartType.Cylinder); weld(m, a, sl, CF(0, s.Y * 0.08, 0) * ANG(0, 0, rad(90)))
+    local cf2 = part(m, "Cuff", V3(0.16, d + 0.06, d + 0.06), CF(), SKY2, M.Fabric, Enum.PartType.Cylinder); weld(m, a, cf2, CF(0, -s.Y * 0.33, 0) * ANG(0, 0, rad(90))) end
   -- the patched canvas apron: curved cloth shells (CA.makeApron) with thin straps; old flat panels only as a fallback
   if not clothApron(m) then
     local ap = part(m, "Apron", V3(u.X * 0.74, u.Y * 0.62, 0.04), CF(), APR_CANVAS, M.Fabric); weld(m, "UpperTorso", ap, CF(0, -u.Y * 0.18, -((u.Z + 0.16) / 2 + 0.03)))
@@ -398,7 +401,7 @@ function CA.kid(par, pos, face, o)
   end
   local tie = part(m, "ApronTie", V3(l.X + 0.06, 0.12, l.Z + 0.08), CF(), APR_HEM, M.Fabric); weld(m, "LowerTorso", tie, CF(0, l.Y * 0.3, 0))
   for _, sx in ipairs({-1, 1}) do local st = part(m, "ApronStrap", V3(0.12, 0.08, u.Z * 0.9), CF(), APR_HEM, M.Fabric); weld(m, "UpperTorso", st, CF(sx * u.X * 0.22, u.Y * 0.47, 0)) end
-  local rag = part(m, "Rag", V3(0.3, 0.42, 0.05), CF(), C(176, 84, 64), M.Fabric); weld(m, "LowerTorso", rag, CF(l.X * 0.4, -l.Y * 0.2, -(l.Z / 2 + 0.12)) * ANG(0, 0, rad(-8)))
+
   -- stitch marks round two patches
   m:SetAttribute("IsKid", true)
   CA.heroFace(m, o.face or "overlooked")
