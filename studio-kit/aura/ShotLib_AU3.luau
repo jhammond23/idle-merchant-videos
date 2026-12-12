@@ -105,7 +105,7 @@ mk(957, "au_night", function(lt, dur, S, t)
   local headAt = STOP + V3(H.knob(1, 4.0), H.knob(2, 3.4), H.knob(3, -9.5))
   local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 1, awake = 1, lower = 1, lowerAt = lowerFor(headAt), headYaw = rad(H.knob(13, -46)), headRoll = rad(H.knob(14, 0))})
   H.dragonPaint("silver")
-  H.dragonSilver(1, {t = t, len = 2.0, gs = H.knob(18, 1.5), gop = 1.8, topa = 1.4, flow = flow, cam = cam0})
+  H.dragonSilver(1, {t = t, len = 2.0, gs = H.knob(18, 2.2), gop = 1.8, topa = 1.4, flow = flow, cam = cam0})
   -- the collar unclasps (103.9), slides off the lowered neck, lands in the foreground (104.31), crest up
   local col = E and E.Model:FindFirstChild("Riveted furnace collar")
   local cp = collarProp(S)
@@ -116,7 +116,7 @@ mk(957, "au_night", function(lt, dur, S, t)
     local land = STOP + V3(H.knob(11, 3.4), 0.4, H.knob(12, -1.6))
     local p = top:Lerp(land, u * u)
     local tilt = ANG(rad(70) * (1 - u), rad(20) * (1 - u), 0)
-    cp:PivotTo(CF(p) * ANG(0, rad(H.knob(19, 172)), 0) * tilt * ANG(rad(-6), 0, rad(4)))
+    cp:PivotTo(CF(p) * ANG(0, rad(H.knob(19, 148)), 0) * tilt * ANG(rad(-6), 0, rad(4)))
   else
     if col then H.hide(col, false) end
     cp:PivotTo(CF(0, -500, 0))
@@ -124,7 +124,7 @@ mk(957, "au_night", function(lt, dur, S, t)
   -- a slow pull back and down, stopping at 105.25 (lt 2.36), then the hold
   local u = sm(0, 2.36, lt)
   local cam = cam0 + V3(0, -0.15 * u, 1.4 * u)
-  return look(cam, STOP + V3(H.knob(7, 1.8), H.knob(8, 3.8), H.knob(9, -5))), lerp(H.knob(10, 68), H.knob(10, 68) + 6, u), 0.001
+  return look(cam, STOP + V3(H.knob(7, 1.5), H.knob(8, 3.8), H.knob(9, -5))), lerp(H.knob(10, 70), H.knob(10, 70) + 6, u), 0.001
 end, {far = 0.0, focus = 8, focusR = 40, over = {dof = false}})
 
 return L
