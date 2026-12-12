@@ -137,7 +137,7 @@ mk(937, "au_night", function(lt, dur, S, t)
   local up = sm(0.15, 0.7, lt)
   if pr then
     H.place(pr, H.PRINCE, H.PRINCE + toH * 10)
-    pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {0.25 * up, rad(-25) * up, 0}}))
+    pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {-0.15 * up, rad(-25) * up, 0}}))
     H.fc(pr, {JawDrop = 0.25, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9, LeftUpperLidRaiser = 0.6, RightUpperLidRaiser = 0.6})
   end
   H.world(S, t, {pillarMul = H.knob(9, 0.45)})
@@ -184,7 +184,7 @@ mk(947, "au_night", function(lt, dur, S, t)
   local head = H.PRINCE + V3(0, 4.1, 0)
   if pr then
     H.place(pr, H.PRINCE + toH * 1.6, H.PRINCE + toH * 10)
-    pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {0.35 * up, 0, 0}}))
+    pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {-0.2 * up, 0, 0}}))
     H.fc(pr, {JawDrop = 0.65, LeftBrowRaiser = 0.9, RightBrowRaiser = 0.9, LeftUpperLidRaiser = 0.8 + 0.2 * up, RightUpperLidRaiser = 0.8 + 0.2 * up})
     local hd = pr:FindFirstChild("Head"); if hd then head = hd.Position end
   end
