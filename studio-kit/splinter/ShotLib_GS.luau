@@ -670,8 +670,8 @@ mk(721, "gs_noon", function(lt, dur, S, t)
   local kd = hugKid(S); if kd then pose(kd, mix(P.hugstone, P.recoil, sm(1.05, 1.3, lt), t, 3)); face(kd, "shocked") end
   if lt > 1.0 and not S._puffed then S._puffed = true; local e = act(S, "Puff"); e = e and (e:IsA("ParticleEmitter") and e or e:FindFirstChildOfClass("ParticleEmitter")); if e then e:Emit(60) end end
   crowd(t, lt > 1.1 and "gasp" or "idle")
-  local cam = (O + V3(8, 1.8, 15)):Lerp(O + V3(6.2, 2.4, 12), sm(1.0, 1.15, lt))
-  return look(cam, O + V3(0, 5, 0)), 44, 0.002 + 0.03 * fl
+  local cam = (O + V3(10, 3, 21)):Lerp(O + V3(8, 3.6, 16.5), sm(1.0, 1.15, lt))
+  return look(cam, O + V3(0, 6.5, 4)), 50, 0.002 + 0.03 * fl
 end, {init = function(S) local e = emitterAt(S, "Puff", O + V3(0, 0.6, 0), {box = V3(14, 0.5, 14), rate = 0, col = C(222, 208, 186), s0 = 1, s1 = 3.5, a0 = 0.4, a1 = 0.85, l0 = 0.8, l1 = 1.6, v0 = 4, v1 = 9, spread = 40, shape = Enum.ParticleEmitterShape.Box}); S._puffed = false end})
 
 -- 722 I didn't pull out the sword: tilt down from the untouched hilt to his hands on the stone
@@ -689,7 +689,7 @@ mk(723, "gs_noon", function(lt, dur, S, t)
   local kd = hugKid(S); if kd then pose(kd, mix(P.heave, P.hugstone, 0.4, t, 3)); face(kd, "determined") end
   if S._setts then for i, q in ipairs(S._setts) do local u = clamp(lt - q.d, 0, 1.2); q.p.CFrame = CF(q.o + q.v * u + V3(0, -6 * u * u, 0)) * ANG(u * q.r.X, u * q.r.Y, 0); q.p.Transparency = (lt < q.d) and 1 or 0 end end
   crowd(t, "gasp")
-  return look(O + V3(10, 1.2, 15), O + V3(0, 6, 3)), 52, 0.006
+  return look(O + V3(11, 1.6, 21), O + V3(0, 6.5, 4)), 54, 0.006
 end, {init = function(S)
   local rng = Random.new(5); S._setts = {}
   for i = 1, 26 do
