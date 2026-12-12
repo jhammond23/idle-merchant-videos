@@ -581,7 +581,7 @@ end, {focus = 9})
 
 -- 715 I paid the king: macro on the bucket rim, the coin drops in, the king's grin behind
 mk(715, "gs_noon", function(lt, dur, S, t)
-  local kg = act(S, "King"); if kg then pose(kg, mix(P.hero, {ls = {1.25, 0, -0.1}, le = {0.6, 0, 0}, neck = {-0.2, 0, 0}}, 1, t, 2)); face(kg, "smug") end
+  local kg = act(S, "King"); if kg then pose(kg, mix(P.hero, {ls = {0.7, 0, -0.15}, le = {1.0, 0, 0}, neck = {0.15, 0, 0}}, 1, t, 2)); face(kg, "smug") end
   local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.point, {rs = {1.4, 0, 0.1}, re = {0.2, 0, 0}}, 1, t, 3)); face(kd, "determined") end
   local b = act(S, "CoinBucket")
   local bp = b and b:FindFirstChild("Bucket") and b.Bucket.Position or O + V3(12, 4.5, 3)
@@ -589,7 +589,7 @@ mk(715, "gs_noon", function(lt, dur, S, t)
   if coin then local u = sm(0.0, 0.5, lt); coin.CFrame = CF((bp + V3(0, 3.4, 0.4)):Lerp(bp + V3(0, 0.9, 0), u)) * ANG(lt * 9, 0, rad(90)); coin.Transparency = (lt > 0.62) and 1 or 0 end
   crowd(t, "idle")
   local kp = kg and kg:FindFirstChild("Head") and kg.Head.Position or bp + V3(-1.5, 1.5, -1.5)
-  return look(bp + V3(knob(9, 1.2), knob(10, 2.0), knob(11, 3.2)), (bp + V3(0, 0.8, 0)):Lerp(kp, 0.45)), 44, 0.001
+  return look(bp + V3(knob(9, 1.0), knob(10, 1.4), knob(11, 3.6)), (bp + V3(0, 0.6, 0)):Lerp(kp, 0.55)), 44, 0.001
 end, {init = function(S) local c = K.part(fx(S), "PaidCoin", V3(0.14, 0.9, 0.9), CF(), C(240, 196, 64), Enum.Material.Metal, Enum.PartType.Cylinder); c.Reflectance = 0.3 end, focus = 4})
 
 -- the kid stands on the lower tread, chest against the stone's south face (the visible dome is wider than the old mark)
@@ -645,7 +645,7 @@ end, {init = function(S) S._birds = birds(S, O + V3(-30, 150, 220), 30, 11) end}
 
 -- 720 that groan was never thunder: over his shoulder toward the hill, eyes wide
 mk(720, "gs_noon", function(lt, dur, S, t)
-  local kd = act(S, "QuarryKid")
+  local kd = hugKid(S)
   if kd then pose(kd, mix(P.hugstone, {neck = {0.25, 2.4 * 0.5, 0}, waist = {-0.2, 0.5, 0}, rs = {1.3, 0, -0.4}, ls = {1.3, 0, 0.4}, re = {1.0, 0, 0}, le = {1.0, 0, 0}}, sm(0, 0.5, lt), t, 3)); face(kd, "shocked") end
   local hd = kd and kd:FindFirstChild("Head"); local hp = hd and hd.Position or O + V3(0, 5, 5.6)
   local u = sm(-0.5, dur + 0.5, lt)
@@ -656,29 +656,29 @@ end, {focus = 3})
 mk(721, "gs_noon", function(lt, dur, S, t)
   local fl = sm(1.0, 1.12, lt) * (1 - sm(1.12, 1.5, lt))
   local g = gpose(S, {sit = 0, blink = 1, rightArm = "rise", rise = 0.012 * fl})
-  local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.hugstone, P.recoil, sm(1.05, 1.3, lt), t, 3)); face(kd, "shocked") end
+  local kd = hugKid(S); if kd then pose(kd, mix(P.hugstone, P.recoil, sm(1.05, 1.3, lt), t, 3)); face(kd, "shocked") end
   if lt > 1.0 and not S._puffed then S._puffed = true; local e = act(S, "Puff"); if e then e:Emit(60) end end
   crowd(t, lt > 1.1 and "gasp" or "idle")
-  local cam = (O + V3(6.5, 1.6, 10.5)):Lerp(O + V3(4.8, 2.4, 7.6), sm(1.0, 1.15, lt))
+  local cam = (O + V3(8, 1.8, 15)):Lerp(O + V3(6.2, 2.4, 12), sm(1.0, 1.15, lt))
   return look(cam, O + V3(0, 5, 0)), 44, 0.002 + 0.03 * fl
 end, {init = function(S) local e = emitterAt(S, "Puff", O + V3(0, 0.6, 0), {box = V3(14, 0.5, 14), rate = 0, col = C(222, 208, 186), s0 = 1, s1 = 3.5, a0 = 0.4, a1 = 0.85, l0 = 0.8, l1 = 1.6, v0 = 4, v1 = 9, spread = 40, shape = Enum.ParticleEmitterShape.Box}); S._puffed = false end})
 
 -- 722 I didn't pull out the sword: tilt down from the untouched hilt to his hands on the stone
 mk(722, "gs_noon", function(lt, dur, S, t)
-  local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.hugstone, P.hugstone, 0, t, 3)); face(kd, "determined") end
+  local kd = hugKid(S); if kd then pose(kd, mix(P.hugstone, P.hugstone, 0, t, 3)); face(kd, "determined") end
   crowd(t, "gasp")
   local u = sm(-0.4, dur + 0.3, lt)
-  return look((O + V3(4.2, 12.5, 5.2)):Lerp(O + V3(4.6, 6.5, 9.2), u), (O + V3(0, 12, 0)):Lerp(O + V3(0, 4, 5), u)), 42, 0.001
+  return look((O + V3(4.2, 12.5, 5.2)):Lerp(O + V3(4.8, 6.8, 12), u), (O + V3(0, 12, 0)):Lerp(O + V3(0, 5.2, 7.6), u)), 42, 0.001
 end)
 
 -- 723 I pulled out the whole stone: low; the stone lifts out of the cobbles; cracks run; setts pop
 mk(723, "gs_noon", function(lt, dur, S, t)
   local r = 0.05 * sm(0.2, dur + 0.5, lt)
   local g = gpose(S, {sit = 0, blink = 1, rightArm = "rise", rise = r})
-  local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.heave, P.hugstone, 0.4, t, 3)); face(kd, "determined") end
+  local kd = hugKid(S); if kd then pose(kd, mix(P.heave, P.hugstone, 0.4, t, 3)); face(kd, "determined") end
   if S._setts then for i, q in ipairs(S._setts) do local u = clamp(lt - q.d, 0, 1.2); q.p.CFrame = CF(q.o + q.v * u + V3(0, -6 * u * u, 0)) * ANG(u * q.r.X, u * q.r.Y, 0); q.p.Transparency = (lt < q.d) and 1 or 0 end end
   crowd(t, "gasp")
-  return look(O + V3(9, 1.0, 12), O + V3(0, 6, 0)), 52, 0.006
+  return look(O + V3(10, 1.2, 15), O + V3(0, 6, 3)), 52, 0.006
 end, {init = function(S)
   local rng = Random.new(5); S._setts = {}
   for i = 1, 26 do
