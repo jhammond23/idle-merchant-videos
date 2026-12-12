@@ -43,7 +43,7 @@ local MOT = setmetatable({}, {__mode = "k"})
 local function motors(m)
   local t = MOT[m]; if t then return t end
   t = {}
-  for _, d in ipairs(m:GetDescendants()) do if d:IsA("Motor6D") then t[d.Name] = d end end
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("Motor6D") or d:IsA("AnimationConstraint") then t[d.Name] = d end end
   MOT[m] = t; return t
 end
 local function pose(m, spec)
