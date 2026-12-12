@@ -107,9 +107,10 @@ mk(839, "ct_freeze", function(lt, dur, S, t)
   fwd = V3(fwd.X, 0, fwd.Z).Unit
   local base = math.atan2(fwd.Z, fwd.X)
   local u = 1 - (1 - sm(-0.15, dur + 0.15, lt)) ^ 2.2
-  local a = base + rad(lerp(-70, 10, u))
-  local cam = hp + V3(cos(a) * 9, lerp(-1.6, -2.4, u), sin(a) * 9)
-  return look(cam, hp + V3(0, -0.6, 0)), 52, 0.0008
+  local a = base + rad(lerp(H.knob(5, -70), H.knob(6, 10), u))
+  -- low and wider: the kid tall on the dragon's back against the sky, the spined back and both wings framing him
+  local cam = hp + V3(cos(a) * H.knob(1, 17), lerp(H.knob(2, -3.0), H.knob(3, -3.6), u), sin(a) * H.knob(1, 17))
+  return look(cam, hp + V3(0, -1.5, 0)), H.knob(4, 62), 0.0008
 end, {far = 0.02, focus = 9, focusR = 4})
 
 -- ===================== 840 Nothing moved (the whole frozen town from high above; extreme wide, locked, held) =====================
