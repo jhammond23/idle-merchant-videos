@@ -228,7 +228,7 @@ mk(845, "ct_freeze", function(lt, dur, S, t)
   local side = dir:Cross(V3(0, 1, 0)).Unit
   -- over the kid's shoulder, then the camera dives the whole height down the line of his look, through the cold air,
   -- and lands a few studs above the king, who is looking straight up at us, calm and amused (no long lens: V 30+)
-  local cam0 = hp - dir * 2.6 + side * 1.2 + V3(0, 0.6, 0)
+  local cam0 = hp - dir * H.knob(9, 2.6) + side * H.knob(7, 1.2) + V3(0, H.knob(8, 0.6), 0)
   local cam1 = kp - dir * H.knob(1, 11) + side * H.knob(2, 1.5)
   local w = sm(H.knob(3, 0.1), H.knob(4, 0.95), lt)
   local cam = cam0:Lerp(cam1, w)
