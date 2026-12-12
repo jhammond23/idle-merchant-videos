@@ -721,7 +721,14 @@ local function spose(S, m, p)
   if not m then return end
   SV.pose(m, p)
   local e = S._roff and S._roff[m]
-  if e then e[1]:PivotTo(yawFrame(m.Head.RiderSpot) * e[2]) end
+  if e and m.Name == "Colossal" then
+    -- the colossal's RiderSpot sits ~1.15 skull units inside its rock-crested skull (measured with a precise-collision probe): stand him on the surface
+    local spot = m.Head.RiderSpot
+    local F = yawFrame(spot)
+    local s = m:GetAttribute("StudScale") or 42.8
+    local feet = (spot.WorldCFrame * CF(0, 1.15 * s, 0)).Position
+    e[1]:PivotTo((F - F.Position) + feet + V3(0, e[1]:GetAttribute("Hip") or 2.9, 0))
+  elseif e then e[1]:PivotTo(yawFrame(m.Head.RiderSpot) * e[2]) end
 end
 local STANCE = {rs = {0.15, 0, 0.32}, ls = {0.15, 0, -0.32}, re = {0.25, 0, 0}, le = {0.25, 0, 0}, rh = {0.08, 0, 0.12}, lh = {0.08, 0, -0.12}}
 -- the first exile: standing tall, right hand on his staff, chin up
@@ -924,7 +931,7 @@ local function colTick(S, t)
   if not col:GetAttribute("C0Pivot") then col:SetAttribute("C0Pivot", col:GetPivot()) end   -- the sunk pivot (survives quick re-runs)
   col:PivotTo(col:GetAttribute("C0Pivot") + V3(0, lift, 0))
   local b = 1 - eout((t - 85.35) / 0.5)
-  spose(S, col, {blink = b, eyeGlow = 0.1 + 0.9 * sm(85.35, 86.4, t), headPitch = lerp(-6, -16, sm(86.5, 88.4, t)), swim = 0.2 + 0.06 * sin(t * 0.7), waterY = 0})
+  spose(S, col, {blink = b, eyeGlow = 0.1 + 0.9 * sm(85.35, 86.4, t), headPitch = lerp(-6, -16, sm(86.5, 88.4, t)), arc = lerp(0.5, 0.88, sm(87.45, 88.6, t)), swim = 0.2 + 0.06 * sin(t * 0.7), waterY = 0})
   if t > 86.55 and not S._cs then S._cs = true; svSplash(S, col, 2) end
   splashAt(S, "ColSplash", t, 86.55, 70)
   local parts = {col.Head}; for i = 38, 20, -2 do parts[#parts + 1] = col.Body:FindFirstChild(string.format("Link%02d", i)) end
@@ -979,28 +986,36 @@ local function flutter(S, t)
   if not (pole and flag) then return end
   local col = act(S, "Colossal"); local F = yawFrame(col.Head.RiderSpot)
   local base = (F - F.Position) + pole.Position + V3(0, pole.Size.Y / 2 - 1.6, 0)
-  local cf = base * ANG(0, 0.22 * sin(t * 7.3) + 0.08 * sin(t * 13.1), 0) * CF(0, 0, flag.Size.Z / 2)
-  flag.CFrame = cf; if st then st.CFrame = cf * CF(0.01, 0.4, 0) end
+  local cf = base * ANG(0, 0.22 * sin(t * 7.3) + 0.08 * sin(t * 13.1), 0) * CF(-flag.Size.X / 2, 0, 0)
+  flag.CFrame = cf; if st then st.CFrame = cf * CF(0, 0.4, 0.01) end
 end
 -- 656: a medium on the colossal's brow as it rises out of the water mountain: the tiny old man with the white beard, staff and banner
 mkAt(656, 86.55, 87.18, "ff_storm", function(lt, dur, S, t)
   local col = colTick(S, t)
   flutter(S, t)
-  local F = yawFrame(col.Head.RiderSpot)
-  local q = attrNums("FF656") or {-7.5, 1.6, -11.5, 0, 3.4, 0, 36}
+  local rd = S.stage:FindFirstChild("Colossal_Rider")
+  local F = rd and rd:GetPivot() or yawFrame(col.Head.RiderSpot)
+  local q = attrNums("FF656") or {-11, -7, -16, 0, 2.6, 0, 32}
   local u = sm(-0.4, dur + 0.4, lt)
   local pos = (F * CF(q[1], q[2], q[3] + 1.5 * u)).Position
   local tgt = (F * CF(q[4], q[5], q[6])).Position
+  S._fd = (pos - F.Position).Magnitude
   return look(pos, tgt), q[7], 0.0015
-end, {need = {"Colossal", "Colossal_Rider"}, focus = function() return 14 end, focusR = 6, far = 0.35, over = COLOVER, init = colInit})
+end, {need = {"Colossal", "Colossal_Rider"}, focus = function(lt, dur, S) return S._fd or 20 end, focusR = 6, far = 0.3, over = COLOVER, init = colInit})
 -- 655 (re-timed to start on "was"): the wide, the head filling the upper third and blocking the sky
 mkAt(655, 87.18, 88.52, "ff_storm", function(lt, dur, S, t)
   local col = colTick(S, t)
   flutter(S, t)
-  local q = attrNums("FF655") or {63890, 5, 330, 64390, 760, 1330, 84}
+  local q = attrNums("FF655") or {64120, 6, 470, 64420, 470, 1150, 78}
   local u = sm(-0.4, dur + 0.4, lt)
   local pos = V3(q[1], q[2], q[3]) + V3(0, 0, 8 * u)
   return look(pos, V3(q[4], q[5], q[6])), q[7], 0.0012 + 0.005 * (1 - sm(87.3, 88.2, t))
-end, {need = {"Colossal", "HeroSerp"}, focus = 1500, focusR = 2000, far = 0, over = COLOVER, init = colInit})
+end, {need = {"Colossal", "HeroSerp"}, focus = 1500, focusR = 2000, far = 0, over = COLOVER,
+  init = function(S)
+    colInit(S)
+    -- the water mountain has done its work: clear the dome above the swell (client-local; the server rebuilds it for 653/654)
+    local H = mark(S, "head")
+    if H then workspace.Terrain:FillBlock(CF(H.X, 86, H.Z), V3(780, 148, 780), Enum.Material.Air) end
+  end})
 
 return L

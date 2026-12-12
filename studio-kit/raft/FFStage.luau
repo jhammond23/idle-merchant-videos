@@ -441,8 +441,19 @@ function G.rider(m, who, rs, seed)
     local bp = top - R * 1.9 + Fw * 0.2
     K.part(r, "BannerPole", V3(0.28, 12, 0.28), CF(bp + V3(0, 6, 0)), C(120, 90, 60), M.Wood)
     K.part(r, "BannerTop", V3(0.5, 0.5, 0.5), CF(bp + V3(0, 12.1, 0)), C(236, 190, 70), M.Metal, Enum.PartType.Ball)
-    local flag = K.part(r, "Banner", V3(0.08, 2.8, 4.6), (F - F.Position) + bp + V3(0, 10.4, 0) - Fw * 2.3, C(250, 250, 244), M.Fabric)
-    local st = K.part(r, "BannerStripe", V3(0.09, 0.5, 4.6), (F - F.Position) + bp + V3(0, 10.4, 0) - Fw * 2.3, C(228, 96, 74), M.Fabric)
+    local flag = K.part(r, "Banner", V3(4.6, 2.8, 0.08), (F - F.Position) + bp + V3(0, 10.4, 0) - R * 2.3, C(250, 250, 244), M.Fabric)
+    local st = K.part(r, "BannerStripe", V3(4.6, 0.5, 0.09), (F - F.Position) + bp + V3(0, 10.8, 0) - R * 2.3, C(228, 96, 74), M.Fabric)
+    -- a long white beard that reads from a distance, and a warm key light that travels with him
+    local hd = r:FindFirstChild("Head")
+    if hd then
+      local hs = hd.Size
+      local bd = CA.ell(r, "LongBeard", V3(hs.X * 0.78, hs.Y * 1.15, hs.Z * 0.5), C(250, 250, 246), M.SmoothPlastic)
+      CA.weld(r, "Head", bd, CF(0, -hs.Y * 0.62, -hs.Z * 0.36))
+      local mo = CA.ell(r, "Moustache", V3(hs.X * 0.62, hs.Y * 0.16, hs.Z * 0.22), C(250, 250, 246), M.SmoothPlastic)
+      CA.weld(r, "Head", mo, CF(0, -hs.Y * 0.16, -hs.Z * 0.5))
+    end
+    local kl = K.part(r, "KeyLight", V3(0.2, 0.2, 0.2), CF(top + Fw * 5 + R * -2 + V3(0, 6.5, 0)), C(0, 0, 0), M.SmoothPlastic); kl.Transparency = 1
+    K.plight(kl, C(255, 226, 180), 1.5, 16)
   else
     r = CA.cast(who, "Rider", top, face, stage(), {scale = rs or 1})
     CA.ropeBelt(r); CA.shellNecklace(r, seed or 1)
