@@ -256,8 +256,8 @@ mk(927, "au_hush", function(lt, dur, S, t)
   X.pebblesSet(pb, clamp((t - 45.3) / 1.2, 0, 1), t)
   local u = sm(0.35, dur, lt)
   local gp = O + V3(H.GX[1], 0, H.GZ)
-  local cam = (gp + V3(0.4, 5.9, 2.6)):Lerp(O + V3(H.knob(1, -12), H.knob(2, 8.5), H.knob(3, -22)), u)
-  local aim = (gp + V3(0, 5.6, 0)):Lerp(O + V3(H.knob(4, 8), H.knob(5, 4.5), H.knob(6, 20)), u)
+  local cam = (gp + V3(0.4, 5.9, 2.6)):Lerp(O + V3(H.knob(1, -9), H.knob(2, 12), H.knob(3, -33)), u)
+  local aim = (gp + V3(0, 5.6, 0)):Lerp(O + V3(H.knob(4, 5), H.knob(5, 2), H.knob(6, 24)), u)
   return look(cam, aim), lerp(54, H.knob(7, 74), u), 0.001
 end, {far = 0.06, focus = 30, focusR = 80, camClear = 9})
 
