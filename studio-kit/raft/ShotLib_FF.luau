@@ -927,8 +927,8 @@ local function colTick(S, t)
   splashAt(S, "ColSplash", t, 86.55, 70)
   local parts = {col.Head}; for i = 38, 20, -2 do parts[#parts + 1] = col.Body:FindFirstChild(string.format("Link%02d", i)) end
   cascades(S, "Fall", parts, (t > 86.5) and lerp(90, 40, sm(87.6, 88.6, t)) or 0, 0)
-  for _, m in ipairs(S._fg) do spose(S, m, {swim = (m:GetAttribute("swim") or 0) + t * 0.6, headYaw = yawTo(m, col.Head.Position) * 0.6, headPitch = 8 * sm(86.5, 88.2, t)}) end
-  spose(S, act(S, "HeroSerp"), {swim = 0.3 + t * 0.5, headYaw = yawTo(act(S, "HeroSerp"), col.Head.Position) * 0.5, headPitch = 6 * sm(86.5, 88.2, t)})
+  for i, m in ipairs(S._fg) do spose(S, m, {swim = (m:GetAttribute("swim") or 0) + 0.15 * sin(t * 0.6 + i), headYaw = yawTo(m, col.Head.Position) * 0.6, headPitch = 8 * sm(86.5, 88.2, t)}) end
+  spose(S, act(S, "HeroSerp"), {swim = 0.3 + 0.15 * sin(t * 0.5), headYaw = yawTo(act(S, "HeroSerp"), col.Head.Position) * 0.5, headPitch = 6 * sm(86.5, 88.2, t)})
   riderTick(S, t, col.Head.Position)
   return col
 end
@@ -942,14 +942,14 @@ mk(653, "ff_storm", function(lt, dur, S, t)
   colTick(S, t)
   local u = sm(-0.5, dur + 0.5, lt)
   local H = mark(S, "head")
-  local pos = V3(63880, 13, 300):Lerp(V3(63900, 11, 430), u)
-  return look(pos, H:Lerp(V3(64350, 0, 1250), 0.35) + V3(0, 90, 0)), lerp(46, 40, u), 0.0012
+  local pos = V3(63800, 14, 330):Lerp(V3(63815, 12, 420), u)
+  return look(pos, H:Lerp(V3(64350, 0, 1250), 0.2) + V3(0, 80, 0)), lerp(40, 34, u), 0.0012
 end, {need = {"Colossal", "HeroSerp"}, focus = 1200, focusR = 2000, far = 0, over = COLOVER, init = colInit})
 mk(654, "ff_storm", function(lt, dur, S, t)
   local col = colTick(S, t)
   local e = col.Head.Eye.WorldPosition
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(V3(63860, 45, 300), e + V3(0, 10 * u, 0)), lerp(20, 16, u), 0.0008
+  return look(V3(63860, 45, 300), V3(e.X, math.max(e.Y, 40), e.Z) + V3(0, 10 * u, 0)), lerp(20, 16, u), 0.0008
 end, {need = {"Colossal"}, focus = 1500, focusR = 700, far = 0, over = COLOVER, init = colInit})
 mk(655, "ff_storm", function(lt, dur, S, t)
   local col = colTick(S, t)
