@@ -813,8 +813,8 @@ mk(733, "gs_noon", function(lt, dur, S, t)
   crowd(t, "gasp")
   local palm = g and gpart(g, "Palm"); local pp = palm and palm.WorldPosition or O + V3(0, 20, 14)
   -- side-on and a little above the landing spot, tracking the open palm down with the kid riding in it
-  local cam = (O + V3(30, 30, 44)):Lerp(O + V3(22, 12, 34), u)
-  return look(cam, pp + V3(0, 3, 0)), 58, 0.002
+  local cam = V3(O.X + 24, math.max(pp.Y + 9, 7), O.Z + 44) + V3(0, 0, -6 * u)
+  return look(cam, pp + V3(0, 3, 0)), 56, 0.002
 end, {settle = 3})
 
 -- 734 and plucked the sword out: close on the two-fingertip pinch pulling the sword free
