@@ -50,19 +50,18 @@ end, {far = 0.0, focus = 30, focusR = 80, over = {dof = false}})
 
 -- ===================== 955 its eyes opened, silver (head-on, symmetrical; the colour floods back from the eyes) =====================
 mk(955, "au_night", function(lt, dur, S, t)
-  H.park(S, {"Hero"})
+  H.park(S, {})
   H.world(S, t)
   H.crowd(t, "back", {u = 1, from = LAND, back = 9})
-  local h = heroStill(S, t)
-  if h then H.heroAura(S, h, t, {poolAt = STOP}) end
+  local sf = H.starfall(); X.starfallSet(sf, STOP, 1, {})
   local open = sm(T.opened - 0.1, T.opened + 0.35, t)
   local E = dragonAt(S, t, {wings = 0.6, lower = 1, awake = open})
   local wave = sm(T.opened, T.opened + 1.2, t)
-  local head = E and E.Model:FindFirstChild("Ember's face")
-  local hp = head and head:GetBoundingBox().Position or (STOP + V3(0, 2, -6))
-  if open > 0.3 then H.dragonPaint("wave", wave, hp) else H.dragonPaint("grey") end
-  local cam = hp + V3(H.knob(1, 0), H.knob(2, 0.9), H.knob(3, 7.5))
-  return look(cam, hp + V3(0, H.knob(5, 0.6), 0)), H.knob(7, 62), 0.001
+  local em = H.dragonEyes() or (STOP + V3(0, 2.7, -9))
+  if open > 0.3 then H.dragonPaint("wave", wave, em) else H.dragonPaint("grey") end
+  local push = sm(0, dur, lt) + 0.02 * sm(T.opened - 0.05, T.opened + 0.1, t)
+  local cam = em + V3(H.knob(1, 0), H.knob(2, 0.7), lerp(H.knob(3, 8.0), 6.8, push))
+  return look(cam, em + V3(0, H.knob(5, 0.1), 0)), H.knob(7, 56), 0.001
 end, {far = 0.25, focus = 7, focusR = 5})
 
 -- ===================== 957 the king's dragon was not the king's anymore (low, dead centre, symmetrical; wings open; silver rain; the collar falls) =====================

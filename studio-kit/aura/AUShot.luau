@@ -378,6 +378,17 @@ function H.dragonPose(o)
   end
   return E
 end
+-- the dragon's two eye globes (world centres) and their midpoint
+function H.dragonEyes()
+  local E = WS.E; if not E then return nil end
+  local function c(n) local g = E.Model:FindFirstChild(n); if not g then return nil end
+    local mn, mx = V3(1e9, 1e9, 1e9), V3(-1e9, -1e9, -1e9)
+    for _, p in ipairs(g:GetDescendants()) do if p:IsA("BasePart") then mn = mn:Min(p.Position); mx = mx:Max(p.Position) end end
+    return (mn + mx) / 2 end
+  local a, b = c("Eye globe 1"), c("Eye globe -1")
+  if not (a and b) then return nil end
+  return (a + b) / 2, a, b
+end
 -- the furnace seams of Astra's rig become the gold belly plates (grey after the drain, until the colour wave reaches them)
 function H.dragonSeams()
   local E = WS.E; if not E then return end
