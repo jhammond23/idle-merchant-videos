@@ -184,7 +184,7 @@ function H.aura(t)
   local s = {}
   s.eyes = clamp((t - T.eyes) / 0.12, 0, 1)
   s.rim = sm(T.drain, T.drain1, t)
-  s.drainR = (t < T.drain) and 0 or ((t >= T.drain1) and 400 or (t - T.drain) / (T.drain1 - T.drain) * 140)
+  s.drainR = (t < T.drain) and 0 or ((t >= T.drain1) and 3000 or (t - T.drain) / (T.drain1 - T.drain) * 140)
   s.sky = sm(T.sky, T.sky + 1.0, t)
   s.stars = (t >= T.stars) and 1 or 0
   s.pool = 7 * sm(T.pool0, T.pool1, t)
@@ -244,7 +244,7 @@ function H.heroAura(S, m, t, o)
     local eh = S._eyes; if not (eh and eh.F and eh.F.Parent) then eh = X.eyes(m); S._eyes = eh end
     local eon = o.eyes or a.eyes
     if (eon > 0.5) ~= (m:GetAttribute("Silver") == true) then m:SetAttribute("Silver", eon > 0.5 or nil); HEROFACE[m] = nil end
-    X.eyesSet(eh, eon, {t = st, len = o.trailLen or (a.slow and 3.4 or 2.4), life = a.slow and 0.9 or 0.5, drift = o.drift, curl = o.curl, wisp = 1, ts = a.slow and 0.4 or 1, wscale = o.wscale, glint = o.glint})
+    X.eyesSet(eh, eon, {t = st, len = o.trailLen or (a.slow and 3.4 or 2.4), life = a.slow and 0.9 or 0.5, drift = o.drift, curl = o.curl, wisp = 1, ts = a.slow and 0.4 or 1, wscale = o.wscale, glint = o.glint, gs = o.gs, gop = o.gop, topa = o.topa})
     X.rim(m, o.rim or a.rim)
     X.backLight(X.sub("Lights"), m, (o.rim or a.rim))
   end
@@ -267,7 +267,7 @@ function H.heroAura(S, m, t, o)
     gs.Transparency = 0
   else gs.CFrame = CF(0, -500, 0) end
   local pb = H.pebbles()
-  X.pebblesSet(pb, o.pebbles or a.pebbles, st, feet)
+  X.pebblesSet(pb, o.pebbles or a.pebbles, st, feet, o.cam or workspace.CurrentCamera.CFrame.Position)
   return a
 end
 

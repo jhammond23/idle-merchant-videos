@@ -340,9 +340,10 @@ function X.glowEyeSet(h, pos, fr, on, o)
   end
   h.hold.CFrame = CF(pos); h.lp.CFrame = CF(pos + fr.LookVector * 0.3 * s)
   local tw = 0.5 + 0.5 * math.sin((t or 0) * 3.1 + s)
-  X.bbSet(h.halo, pos, 0.36 * s * (0.94 + 0.08 * tw) * (on > 0 and on < 1 and (1.5 - 0.5 * on) or 1), 1 - 0.4 * on)
-  X.bbSet(h.core, pos, 0.13 * s, 1 - 0.8 * on)
-  X.bbSet(h.glint, pos, 0.55 * s * (0.85 + 0.3 * tw), 1 - 0.45 * on * (o.glint or 1), 20 + 10 * tw)
+  local gs = o.gs or 1
+  X.bbSet(h.halo, pos, 0.36 * s * gs * (0.94 + 0.08 * tw) * (on > 0 and on < 1 and (1.5 - 0.5 * on) or 1), 1 - math.min(0.9, 0.4 * on * (o.gop or 1)))
+  X.bbSet(h.core, pos, 0.13 * s * math.sqrt(gs), 1 - 0.8 * on)
+  X.bbSet(h.glint, pos, 0.55 * s * gs * (0.85 + 0.3 * tw), 1 - math.min(0.95, 0.45 * on * (o.glint or 1) * (o.gop or 1)), 20 + 10 * tw)
   h.light.Brightness = (o.light or 0) * on; h.light.Range = 2.6 * s
   h.wisp.Rate = 10 * on * (o.wisp or 1); h.wisp.TimeScale = o.ts or 1
   local len = (o.len or 2.6) * s
@@ -357,13 +358,13 @@ function X.glowEyeSet(h, pos, fr, on, o)
     -- the sheath widens a little then tapers to nothing; the line tapers from the eye
     local w = (0.1 + 0.55 * math.sin(math.min(1, u * 1.25) * math.pi * 0.9)) * s * (o.wscale or 1)
     local fin = math.min(1, u / 0.18)
-    local trS = 1 - on * (0.68 * fin * (1 - u) ^ 0.7)
+    local trS = 1 - math.min(0.92, on * (0.68 * (o.topa or 1)) * fin * (1 - u) ^ 0.7)
     local trL = 1 - on * (0.5 * math.min(1, u / 0.1) * (1 - u) ^ 1.5)
     -- pale silver-blue near the eye, deepening to blue-indigo at the tail (so it reads against the pale grey world)
     local col = C(206, 218, 255):Lerp(C(142, 160, 255), math.min(1, u * 1.6)):Lerp(C(96, 104, 214), math.max(0, u - 0.5) * 2)
     X.bbSet(h.sheath[k], p, w, (len > 0.05) and trS or 1, nil, col)
     -- a soft blue-indigo haze around the ribbon: the contrast that makes the silver read against a pale grey world
-    X.bbSet(h.haze[k], p, w * 1.7, (len > 0.05) and (1 - on * 0.42 * fin * (1 - u) ^ 0.6) or 1)
+    X.bbSet(h.haze[k], p, w * 1.7, (len > 0.05) and (1 - math.min(0.8, on * 0.42 * (o.topa or 1) * fin * (1 - u) ^ 0.6)) or 1)
     X.bbSet(h.line[k], p, 0.08 * s * (1 - 0.7 * u), (len > 0.05) and trL or 1)
   end
 end
@@ -581,8 +582,9 @@ function X.pebbles(par, centre, nNear, nFar, seed)
   end
   return {F = F, list = list}
 end
-function X.pebblesSet(h, u, tm, avoid)
+function X.pebblesSet(h, u, tm, avoid, cam)
   for _, q in ipairs(h.list) do
+    if cam then q.p.LocalTransparencyModifier = ((q.p.Position - cam).Magnitude < 6) and 1 or 0 end
     local k = clamp((u * 1.8 - q.st) / 1, 0, 1); k = k * k * (3 - 2 * k)
     local y = q.h * k + 0.2 * sin(tm * 1.3 + q.ph) * k
     local p = q.p0 + V3(0, y, 0)
