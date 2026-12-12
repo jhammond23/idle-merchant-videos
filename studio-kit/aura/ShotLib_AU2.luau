@@ -154,12 +154,14 @@ mk(943, "au_night", function(lt, dur, S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local h, p, d = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
+  local L = K.O.lectern
   local rd = act(S, "Reader")
-  local bookP = K.O.lectern + V3(-2.4, 0.33, 1.2)
-  if rd then H.place(rd, K.O.lectern + V3(1.4, 0, 0.6), bookP); pose(rd, P.handsMouth); H.fc(rd, {JawDrop = 0.3, LeftUpperLidRaiser = 1, RightUpperLidRaiser = 1, LeftBrowRaiser = 1, RightBrowRaiser = 1}) end
+  local bookP = L + V3(0.6, 0.33, 3.0)                    -- it slid off the lectern's front onto the cobbles
+  if rd then H.place(rd, L + V3(1.7, 0, 0.9), bookP + V3(0, 0, 2)); pose(rd, P.handsMouth); H.fc(rd, {JawDrop = 0.3, LeftUpperLidRaiser = 1, RightUpperLidRaiser = 1, LeftBrowRaiser = 1, RightBrowRaiser = 1}) end
+  H.hideNear(L, 8)
   local bk = act(S, "BlankBook")
   if bk then
-    bk:PivotTo(CF(bookP) * ANG(0, rad(18), 0) * ANG(0, 0, rad(-4)))
+    bk:PivotTo(CF(bookP) * ANG(0, rad(-12), 0) * ANG(0, 0, rad(-3)))
     local ink = sm(0.0, dur * 0.75, lt)
     for _, pg in ipairs(bk:GetDescendants()) do
       if pg:IsA("Frame") and pg.Name == "Ink" then pg.Size = UDim2.fromScale(0.95 * ink, 0.95 * ink) end
@@ -167,9 +169,9 @@ mk(943, "au_night", function(lt, dur, S, t)
     end
   end
   local u = sm(0.45, dur, lt)
-  local cam = (bookP + V3(H.knob(1, -2.6), H.knob(2, 2.4), H.knob(3, 2.2))):Lerp(bookP + V3(-3, 1.6, 3.0), u)
-  local aim = (bookP + V3(0.6, -0.2, -0.4)):Lerp(p + V3(0, 3, 0), u)
-  return look(cam, aim), H.knob(7, 60), 0.001
+  local cam = (bookP + V3(H.knob(1, -0.6), H.knob(2, 2.2), H.knob(3, 3.2))):Lerp(bookP + V3(-1.5, 1.8, 3.6), u)
+  local aim = (bookP + V3(0.4, 1.6, -1.4)):Lerp(p + V3(0, 3, 0), u)
+  return look(cam, aim), H.knob(7, 64), 0.001
 end, {far = 0.3, focus = function(lt, dur) return lerp(3.0, 30, sm(0.45, dur, lt)) end, focusR = 3})
 
 return L
