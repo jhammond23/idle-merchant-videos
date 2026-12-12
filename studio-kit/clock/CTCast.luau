@@ -466,7 +466,7 @@ function CA.portraits(hall)
       local W2, H2 = cv.Size.X / 2, cv.Size.Y / 2
       -- the painted backdrop: red drapery, a marble column, a sky window
       local tones = {
-        {drape = C(110, 84, 60), col = C(170, 150, 120), sky = C(190, 170, 136), pane = C(170, 124, 72), paneT = 0.42, mono = 1.0},
+        {drape = C(110, 84, 60), col = C(170, 150, 120), sky = C(190, 170, 136), pane = C(150, 122, 86), paneT = 0.55, mono = 1.0},
         {drape = C(150, 90, 86), col = C(214, 206, 190), sky = C(186, 206, 220), pane = C(238, 228, 206), paneT = 0.62, mono = 0.5},
         {drape = C(150, 28, 40), col = C(230, 222, 206), sky = C(130, 186, 240), pane = C(255, 250, 240), paneT = 0.88, mono = 0},
       }
@@ -486,7 +486,7 @@ function CA.portraits(hall)
       for _, d in ipairs(king:GetDescendants()) do
         if d:IsA("BasePart") then
           d.Anchored = true
-          if d.Position.Y < bottom or d.Position.X < left or d.Position.X > right or d.Name:find("Leg") or d.Name:find("Foot") or d.Name:find("LowerArm") or d.Name:find("Hand") then d.Transparency = 1 end
+          if d.Position.Y < bottom or d.Position.X < left or d.Position.X > right or d.Name:find("Leg") or d.Name:find("Foot") or d.Name:find("LowerArm") or d.Name:match("Hand$") then d.Transparency = 1 end
           if tn.mono > 0 and d.Transparency < 1 then local cc = d.Color; local y = 0.3 * cc.R + 0.59 * cc.G + 0.11 * cc.B; d.Color = cc:Lerp(Color3.new(y, y * 0.92, y * 0.8), tn.mono) end
         end
       end
