@@ -149,6 +149,12 @@ mk(841, "ct_freeze", function(lt, dur, S, t)
   local kp = kingHead(kg)
   local eye = E and (H.rider(E).Position + V3(0, 4.7, 0)) or O + V3(0, 60, -30)
   H.keels(true)
+  -- his look leans out over the side of the neck (clear of the dragon's head) toward the king far below
+  if E then
+    local fw = H.rider(E).LookVector; local rt = V3(-fw.Z, 0, fw.X).Unit
+    local toK = V3(kp.X - eye.X, 0, kp.Z - eye.Z)
+    eye = eye + rt * (toK:Dot(rt) >= 0 and 1 or -1) * H.knob(3, 7) + V3(0, H.knob(4, 1), 0)
+  end
   -- his POV: a slow push down the line of his look toward the tiny king at his soup table
   local u = sm(-0.15, dur + 0.15, lt)
   local d = (kp - eye).Unit
