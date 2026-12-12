@@ -179,7 +179,7 @@ mk(842, "ct_freeze", function(lt, dur, S, t)
     local shut = sm(BLINK - 0.08, BLINK, t) * (1 - sm(BLINK + 0.22, BLINK + 0.32, t))
     local wide = sm(BLINK + 0.22, BLINK + 0.36, t)
     H.fc(kg, {Funneler = 0.9 * (1 - 0.6 * wide), JawDrop = 0.15, LeftEyeClosed = 0.12 + 0.88 * shut - 0.12 * wide, RightEyeClosed = 0.12 + 0.88 * shut - 0.12 * wide,
-      LeftEyeUpperLidRaiser = wide, RightEyeUpperLidRaiser = wide, LeftCheekRaiser = 0.35 * (1 - wide), RightCheekRaiser = 0.35 * (1 - wide)})
+      LeftCheekRaiser = 0.35 * (1 - wide), RightCheekRaiser = 0.35 * (1 - wide)})
     -- the open: his eyes come ALIVE (big glossy eyes with a glint pop on over the frozen dashes)
     local pop = sm(BLINK + 0.24, BLINK + 0.34, t)
     H.kingEyes(S, kg, pop * (1 + 0.15 * (1 - sm(BLINK + 0.34, BLINK + 0.5, t))))
