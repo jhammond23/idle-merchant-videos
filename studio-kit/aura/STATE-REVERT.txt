@@ -1,0 +1,5 @@
+Studio 01d42de0 (AU-Bank.rbxl window: a copy of the clock video's CT-Bank) -- changes by the AU ("My Aura Broke the Stone") builder, 12-12.
+NOTHING PUBLISHED. save_place writes back to C:\Users\jake2\Downloads\roblox\story-videos\aura\AU-Bank.rbxl only.
+CHANGES:
+ 1. workspace.CT (the clock world) DELETED in AU-Bank (CT-Bank.rbxl keeps it). Kept and moved into workspace.AU: OuterTown (the clock town's houses beyond r 125), Outside (trees), Castle (hill keep).
+ 2. ADDED: workspace.AU (the Aura Square), RS modules AU*, ShotLib_AU*, AU_LipSync, AUFaces; SS AUStage, AUInstall. Terrain: cobblestone fill to y 0 inside the town.
