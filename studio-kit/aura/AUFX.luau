@@ -228,23 +228,24 @@ function X.eyes(m)
     local e = part(F, "Eye" .. k, V3(X.EYE.d, X.EYE.d, X.EYE.d), fh.CFrame, X.SILVER, M.Neon, Enum.PartType.Ball); e.CastShadow = false; e.Transparency = 1
     local off = CF(sx * s.X * X.EYE.x, s.Y * X.EYE.y, -s.Z * X.EYE.z)
     e.CFrame = fh.CFrame * off
-    local w = Instance.new("WeldConstraint"); w.Part0 = fh; w.Part1 = e; w.Parent = e; e.Anchored = false; e.Massless = true
+    e.Anchored = true
     local pl = K.plight(e, C(200, 220, 255), 0, 5, false)
     local a0 = Instance.new("Attachment"); a0.Name = "A0"; a0.Parent = e
     local tail = invis(F, "Tail" .. k, e.CFrame); tail.Anchored = true
     local a1 = Instance.new("Attachment"); a1.Name = "A1"; a1.Parent = tail
     local beams = {}
-    for j, spec in ipairs({{0.13, 0.05, 0.45}, {0.34, 0.55, 0.8}}) do
+    -- the smoke ribbon: a bright solid core, a soft smoky sheath, and a wide faint veil (three beams on the same two attachments)
+    for j, spec in ipairs({{0.11, 0.0, 0.35, ""}, {0.34, 0.35, 0.75, K.SPR.smoke}, {0.7, 0.7, 0.9, K.SPR.smoke}}) do
       local b = Instance.new("Beam"); b.Name = "Smoke" .. j; b.Attachment0 = a0; b.Attachment1 = a1
-      b.Width0 = spec[1]; b.Width1 = spec[1] * 0.25; b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0; b.Segments = 20
-      b.Texture = spr("wisp"); b.TextureMode = Enum.TextureMode.Stretch; b.TextureSpeed = 0.4
-      b.Color = CS({CK(0, X.SILVER), CK(0.6, C(200, 212, 255)), CK(1, X.PALEBLUE)})
+      b.Width0 = spec[1]; b.Width1 = spec[1] * 0.25; b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0; b.Segments = 24
+      b.Texture = spec[4]; b.TextureMode = Enum.TextureMode.Stretch; b.TextureSpeed = 0.3; b.TextureLength = 1
+      b.Color = CS({CK(0, X.SILVER), CK(0.6, C(206, 216, 255)), CK(1, X.PALEBLUE)})
       b.Transparency = NS({NK(0, 1), NK(1, 1)}); b.Parent = e
       beams[j] = {b = b, w = spec[1], t0 = spec[2], t1 = spec[3]}
     end
-    local wisp = emitter(e, "Wisp", {tex = spr("wisp"), rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 0.7, li = 0, size = NS({NK(0, 0.1), NK(0.4, 0.32), NK(1, 0)}), l0 = 0.8, l1 = 1.2, v0 = 0.4, v1 = 0.4,
-      spread = 50, acc = V3(0, 0.6, 0), drag = 2, a0 = 0.6, a1 = 0.85, rs0 = -40, rs1 = 40})
-    h.eyes[k] = {p = e, light = pl, tail = tail, beams = beams, wisp = wisp, sx = sx}
+    local wisp = emitter(e, "Wisp", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.12), NK(0.4, 0.45), NK(1, 0)}), l0 = 0.8, l1 = 1.2, v0 = 0.4, v1 = 0.4,
+      spread = 50, acc = V3(0, 0.6, 0), drag = 2, a0 = 0.45, a1 = 0.8, rs0 = -40, rs1 = 40})
+    h.eyes[k] = {p = e, light = pl, tail = tail, beams = beams, wisp = wisp, sx = sx, off = off}
   end
   return h
 end
@@ -252,9 +253,10 @@ end
 function X.eyesSet(h, on, o)
   if not h then return end
   o = o or {}
-  local over = ((on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16) * 0.62
+  local over = ((on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16) * 0.8
   local fh = h.fh
   for k, e in ipairs(h.eyes) do
+    e.p.CFrame = fh.CFrame * e.off
     e.p.Transparency = 1 - on
     e.p.Size = V3(over, over, over) * (o.scale or 1)
     e.light.Brightness = 0.9 * on; e.light.Range = 4
