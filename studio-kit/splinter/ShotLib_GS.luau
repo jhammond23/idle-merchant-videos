@@ -732,9 +732,9 @@ mk(727, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 0, blink = 1, rightArm = "rise", rise = 0.9})
   hangKid(S, g, t, 0.3)
   crowd(t, "frozen")
-  local ap = act(S, "Apple"); if ap then ap.CFrame = CF(O + V3(18 - lt * 3.5, 0.45, 20 + lt * 1.2)) * ANG(0, 0, lt * 7) end
-  return look(O + V3(52, 64, 70), O + V3(0, 16, 0)), 54, 0.001
-end, {init = function(S) K.ball(fx(S), "Apple", 0.9, O + V3(18, 0.45, 20), C(200, 30, 36), Enum.Material.SmoothPlastic) end})
+  local ap = act(S, "Apple"); if ap then ap.CFrame = CF(O + V3(16 - lt * 3.5, 0.45, -14 + lt * 1.2)) * ANG(0, 0, lt * 7) end
+  return look(O + V3(65, 62, -55), O + V3(0, 8, 2)), 56, 0.001
+end, {init = function(S) K.ball(fx(S), "Apple", 0.9, O + V3(16, 0.45, -14), C(200, 30, 36), Enum.Material.SmoothPlastic) end})
 
 -- 728 silent: static row of frozen faces and the king, bucket tilting; total silence (no camera move)
 mk(728, "gs_noon", function(lt, dur, S, t)
@@ -742,7 +742,7 @@ mk(728, "gs_noon", function(lt, dur, S, t)
   hangKid(S, g, t, 0.15)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.frozen, {ls = {0.6 + 0.25 * sm(0, dur, lt), 0, -0.3}, le = {1.2, 0, 0}, neck = {0.45, 0, 0}}, 0.6, nil)); face(kg, "shock") end
   crowd(t, "frozen")
-  return look(O + V3(23, 5.6, -10), O + V3(10, 6.2, 2)), 46, 0
+  return look(O + V3(4.5, 5.4, 13.5), O + V3(12.6, 6.3, 2.6)), 44, 0
 end)
 
 -- 729 THEN THE GREEN HILL SAT UP: extreme low angle from the square, wide; grass and trees sliding; long shadow
