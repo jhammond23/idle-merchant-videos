@@ -448,17 +448,19 @@ function X.starfallSet(h, centreAt, tau, o)
   local nSmall = math.floor(SMALL * math.clamp((o.mult or 1) / 2.4, 0, 1))
   local function one(st, i, isBig)
     local P = Hh / st.v + 0.8
-    local born = tau - st.ph * P
-    if tau <= 0 or born < 0 or (not isBig and i > nSmall) then X.bbSet(st.b, V3(0, -500, 0), nil, 1); if st.f then X.bbSet(st.f, V3(0, -500, 0), nil, 1) end; return end
+    local born = tau + 100 - st.ph * P
+    if tau <= 0 or (not isBig and i > nSmall) then X.bbSet(st.b, V3(0, -500, 0), nil, 1); if st.f then X.bbSet(st.f, V3(0, -500, 0), nil, 1) end; return end
     local age = born % P
-    local birth = tau - age
+    local birth = math.max(0, tau - age)
     local c = centreAt(birth)
     local y = Hh - st.v * age
+    -- they begin to fall: the first stars come down out of the black as a front (about 9 studs/s), so the first ones land by ~3 s
+    if y < Hh - 9 * tau then X.bbSet(st.b, V3(0, -500, 0), nil, 1); if st.f then X.bbSet(st.f, V3(0, -500, 0), nil, 1) end; return end
     local land = math.clamp((0.75 - y) / 0.6, 0, 1)
     y = math.max(y, 0.75)
     local drift = V3(st.dx, 0, st.dz) * 0.22 * age + V3(math.sin(age * 0.7 + st.tp) * 0.35, 0, math.cos(age * 0.6 + st.tp) * 0.35)
     local p = V3(c.X, 0, c.Z) + V3(math.cos(st.a) * st.r * R, y, math.sin(st.a) * st.r * R) + drift
-    local fadeIn = math.clamp(age / 0.5, 0, 1)
+    local fadeIn = math.clamp(math.min(age, tau) / 0.5, 0, 1)
     local tw = 0.5 + 0.5 * math.sin(tt * st.tw + st.tp)
     local tr = 1 - fadeIn * (1 - land) * (0.55 + 0.45 * tw)
     X.bbSet(st.b, p, st.sz * (0.85 + 0.3 * tw), tr, st.rot + st.rs * tt)
@@ -594,38 +596,45 @@ end
 
 -- ===================== the black noon sky: a dome of rings, black at the top, clear by the band above the roofs =====================
 -- cover: 0..1 (how far the black has poured down from the zenith); edge: elevation (degrees) where the black ends when fully poured
+-- one smooth dome mesh (EditableMesh, runtime, nothing uploaded) with a colour per vertex: deep indigo night, darkest at the zenith,
+-- a faint milky band, pouring down from the zenith to 'edge' degrees, a soft gradient into a pale grey band above the roofs.
 function X.skyDome(par)
   local F = K.model("SkyDome", par)
-  local R = 300
-  local rings = {}
-  local n = 72
+  local AS = game:GetService("AssetService")
+  local R = 290
+  local em = AS:CreateEditableMesh()
+  local NA = 120
+  local rows = {}
   local e = 90
-  while e > -4 do
-    local step = (e > 84) and 6 or ((e > 60) and 2 or 1.25)
-    local e0, e1 = e, e - step
-    local re = (rad(e0) + rad(e1)) / 2
-    local RR = R - 4 * (e / 90)            -- upper rings sit slightly in front, so lower ring corners never peek through
-    local r = RR * cos(re); local y = RR * sin(re)
-    local seg, dirs = {}, {}
-    local cnt = math.max(16, math.floor(n * cos(re) + 0.5))
-    for k = 0, cnt - 1 do
-      local a = (k + 0.5) / cnt * 2 * pi
-      local w = 2 * pi * RR * cos(rad(e1)) / cnt + 2.5
-      local hgt = R * rad(step) + 2.0
-      local pp = O + V3(cos(a) * r, y, sin(a) * r)
-      local pc = part(F, "Sky", V3(w, hgt, 1), CFrame.lookAt(pp, O), C(10, 10, 36), M.Neon)
-      pc.CastShadow = false; pc.Transparency = 1
-      seg[#seg + 1] = pc; dirs[#dirs + 1] = (pp - O).Unit
+  local list = {}
+  while e >= -6 do rows[#rows + 1] = e; e = e - ((e > 80) and 2.5 or 1.25) end
+  local vid, cid, dir = {}, {}, {}
+  for i, el in ipairs(rows) do
+    local er = rad(el)
+    for j = 0, NA - 1 do
+      local a = j / NA * 2 * pi
+      local dv = V3(cos(a) * cos(er), math.sin(er), sin(a) * cos(er))
+      local k = (i - 1) * NA + j
+      vid[k] = em:AddVertex(dv * R); cid[k] = em:AddColor(C(10, 10, 36), 1); dir[k] = {dv, el}
     end
-    rings[#rings + 1] = {e = (e0 + e1) / 2, parts = seg, dirs = dirs}
-    e = e1
-    if #rings % 8 == 0 then task.wait() end
   end
-  local cap = part(F, "Sky", V3(1, 2 * R * cos(rad(82)) + 6, 2 * R * cos(rad(82)) + 6), CF(O + V3(0, (R - 4) * sin(rad(86)), 0)) * ANG(0, 0, rad(90)), C(10, 10, 36), M.Neon, CYLT)
-  cap.CastShadow = false; cap.Transparency = 1
-  table.insert(rings, 1, {e = 89, parts = {cap}, dirs = {V3(0, 1, 0)}})
-  -- the milky band: a great circle tilted across the sky; stars cluster along it
+  for i = 1, #rows - 1 do
+    for j = 0, NA - 1 do
+      local j2 = (j + 1) % NA
+      local a, b, c, d = (i - 1) * NA + j, (i - 1) * NA + j2, i * NA + j, i * NA + j2
+      local f1 = em:AddTriangle(vid[a], vid[c], vid[b]); em:SetFaceColors(f1, {cid[a], cid[c], cid[b]})
+      local f2 = em:AddTriangle(vid[b], vid[c], vid[d]); em:SetFaceColors(f2, {cid[b], cid[c], cid[d]})
+    end
+    if i % 12 == 0 then task.wait() end
+  end
+  local mp = AS:CreateMeshPartAsync(Content.fromObject(em), {CollisionFidelity = Enum.CollisionFidelity.Box})
+  mp.Name = "SkyMesh"; mp.Anchored = true; mp.CanCollide = false; mp.CanQuery = false; mp.CanTouch = false; mp.CastShadow = false
+  mp.Material = M.Neon; mp.Color = C(255, 255, 255); mp.Transparency = 1
+  -- the mesh is built centred on its bounding box: put the dome's centre on the square
+  local cy = (R + R * math.sin(rad(rows[#rows]))) / 2
+  mp.CFrame = CF(O + V3(0, cy, 0)); mp.Parent = F
   local bandN = V3(0.62, 0.35, -0.7).Unit
+  -- sky stars (4-point glints, denser along the band)
   local hold = invis(F, "StarHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   local rng = Random.new(90)
   local stars = {}
@@ -633,8 +642,8 @@ function X.skyDome(par)
   while #stars < 150 and tries < 3000 do
     tries += 1
     local dv = V3(rng:NextNumber(-1, 1), rng:NextNumber(0.25, 1), rng:NextNumber(-1, 1)).Unit
-    local d = math.abs(dv:Dot(bandN))
-    if rng:NextNumber() < (0.25 + 0.75 * math.exp(-(d / 0.16) ^ 2)) then
+    local dd = math.abs(dv:Dot(bandN))
+    if rng:NextNumber() < (0.25 + 0.75 * math.exp(-(dd / 0.16) ^ 2)) then
       local el = math.deg(math.asin(dv.Y))
       local big = rng:NextNumber() < 0.08
       local sz = big and rng:NextNumber(5, 7.5) or rng:NextNumber(1.8, 3.6)
@@ -643,39 +652,34 @@ function X.skyDome(par)
       stars[#stars + 1] = {b = b, el = el, sz = sz, tw = rng:NextNumber(0.8, 2.6), ph = rng:NextNumber(0, 6.28)}
     end
   end
-  return {F = F, rings = rings, stars = stars, bandN = bandN}
+  return {F = F, mp = mp, em = em, cid = cid, dir = dir, n = #rows * NA, stars = stars, bandN = bandN}
 end
-X.PALESKY = C(132, 136, 150)
-X.ZENITH = C(8, 8, 30)
-X.LOWNIGHT = C(30, 30, 86)
-X.BAND = C(66, 66, 132)
--- show: 0..1 (the pale neutral sky fades in with the drain); cover: 0..1 (the night pours from the zenith down to 'edge' degrees)
+X.PALESKY = C(112, 114, 126)
+X.ZENITH = C(6, 6, 24)
+X.LOWNIGHT = C(26, 26, 76)
+X.BAND = C(52, 52, 112)
+-- show: 0..1 (the pale neutral sky appears with the drain); cover: 0..1 (the night pours from the zenith down to 'edge' degrees)
 function X.skySet(h, cover, edge, show, t)
   edge = edge or 42
   show = show or 1
-  local key = string.format("%.3f|%.1f|%.3f", cover, edge, show)
-  if h.key ~= key then
+  h.mp.Transparency = 1 - show
+  local key = string.format("%.3f|%.1f", cover, edge)
+  local front = 90 - (90 - edge) * clamp(cover, 0, 1)
+  if h.key ~= key and show > 0 then
     h.key = key
-    local soft = 20
-    local front = 90 - (90 - edge) * clamp(cover, 0, 1)
-    for _, rg in ipairs(h.rings) do
-      local a = (cover > 0) and clamp((rg.e - (front - soft)) / soft, 0, 1) or 0
+    local soft = 16
+    for k = 0, h.n - 1 do
+      local d = h.dir[k]; local dv, el = d[1], d[2]
+      local a = (cover > 0) and clamp((el - (front - soft)) / soft, 0, 1) or 0
       a = a * a * (3 - 2 * a)
-      local pale = X.PALESKY:Lerp(C(150, 150, 156), clamp((20 - rg.e) / 20, 0, 1))
-      -- deep indigo, darkest at the zenith, lighter toward the band's lower edge
-      local night = X.ZENITH:Lerp(X.LOWNIGHT, clamp((90 - rg.e) / (90 - edge + 6), 0, 1) ^ 1.4)
-      local tr = 1 - show
-      for k, p in ipairs(rg.parts) do
-        local dv = rg.dirs[k] or V3(0, 1, 0)
-        local band = math.exp(-(math.abs(dv:Dot(h.bandN)) / 0.12) ^ 2) * 0.55
-        p.Color = pale:Lerp(night:Lerp(X.BAND, band), a); p.Transparency = tr
-      end
+      local pale = X.PALESKY:Lerp(C(128, 128, 134), clamp((15 - el) / 15, 0, 1))
+      local night = X.ZENITH:Lerp(X.LOWNIGHT, clamp((90 - el) / (90 - edge + 4), 0, 1) ^ 1.5)
+      local band = math.exp(-(math.abs(dv:Dot(h.bandN)) / 0.13) ^ 2) * 0.6
+      h.em:SetColor(h.cid[k], pale:Lerp(night:Lerp(X.BAND, band), a))
     end
-    h.front = front
   end
-  local front = h.front or 90
   for _, st in ipairs(h.stars) do
-    local vis = (cover > 0) and clamp((st.el - (front - 6)) / 10, 0, 1) or 0
+    local vis = (cover > 0) and clamp((st.el - (front - 4)) / 10, 0, 1) or 0
     local tw = 0.5 + 0.5 * math.sin((t or 0) * st.tw + st.ph)
     st.b.i.ImageTransparency = 1 - vis * show * (0.45 + 0.5 * tw)
     st.b.g.Enabled = vis * show > 0.01
