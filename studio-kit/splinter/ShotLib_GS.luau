@@ -1098,7 +1098,9 @@ mk(756, "gs_gold", function(lt, dur, S, t)
   local g = gpose(S, {kneel = lerp(0.75, 1, u), lower = 0.3})
   local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.gasp, P.lookup, 0.6, t, 3)); face(kd, "shocked") end
   local ks = mark(S, "kneel") or O + V3(0, 0, 92)
-  return look(ks + V3(-90, 18, -46), ks + V3(10, 60, 120)), 62, 0.002
+  -- low behind the kid's shoulder: the giant's great face bowed right down to him at the gate
+  local cu = sm(-0.5, dur + 0.5, lt)
+  return look((O + V3(5, 3.2, 82)):Lerp(O + V3(4.2, 3.4, 84), cu), O + V3(-7, 45, 135)), 70, 0.002
 end, {settle = 3})
 -- 757 he laid the sword in my hands: close, warm
 mk(757, "gs_gold", function(lt, dur, S, t)
