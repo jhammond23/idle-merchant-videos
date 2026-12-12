@@ -140,8 +140,8 @@ mk(807, "ct_hall", function(lt, dur, S, t)
   H.freezeAll(false)
   local u = sm(-0.15, dur + 0.15, lt)
   local x = lerp(-21, 20, u)
-  return look(HALL + V3(x, 17.2, -2.6), HALL + V3(x + 1.5, 17.6, -16)), 44, 0.0015
-end, {far = 0.1, focus = 14, focusR = 10})
+  return look(HALL + V3(x, 17.6, H.knob(1, 7)), HALL + V3(x + 1.2, 18.3, -16)), H.knob(2, 46), 0.0015
+end, {far = 0.1, focus = 23, focusR = 10})
 
 -- ===================== 808 the royal soup: the king's happy slurp, then a quick tilt to two townsfolk nodding =====================
 local seat = H.seat
