@@ -290,14 +290,14 @@ function X.eyes(m)
     local beams = {}
     -- the smoke ribbon: a thin bright line and a widening smoky sheath (tiled smoke, drifting), plus a particle stream of silver smoke
     -- (1) a thin bright core, (2) an additive silver smoke sheath, (3) a non-additive pale blue-indigo veil so the ribbon still reads against the pale sky band
-    for j, spec in ipairs({{0.06, 0.02, 0.3, "", Enum.TextureMode.Stretch, 1}, {0.16, 0.95, 0.5, K.SPR.smoke, Enum.TextureMode.Wrap, 1}, {0.22, 1.2, 0.55, K.SPR.smoke, Enum.TextureMode.Wrap, 0}}) do
+    for j, spec in ipairs({{0.06, 0.02, 0.3, "", Enum.TextureMode.Stretch, 1}, {0.16, 0.95, 0.5, K.SPR.smoke, Enum.TextureMode.Wrap, 1}, {0.2, 0.9, 0.45, "", Enum.TextureMode.Stretch, 0.25}}) do
       local b = Instance.new("Beam"); b.Name = "Smoke" .. j; b.Attachment0 = a0; b.Attachment1 = a1
       b.Width0 = spec[1]; b.Width1 = spec[2]; b.FaceCamera = true; b.LightEmission = spec[6]; b.LightInfluence = 0; b.Segments = 24
       b.Texture = spec[4]; b.TextureMode = spec[5]; b.TextureSpeed = 0.35; b.TextureLength = 1.4
-      b.Color = (spec[6] == 0) and CS({CK(0, C(176, 190, 255)), CK(1, C(110, 120, 220))}) or CS({CK(0, X.SILVER), CK(0.6, C(206, 216, 255)), CK(1, X.PALEBLUE)})
+      b.Color = (spec[6] < 1) and CS({CK(0, C(196, 208, 255)), CK(0.5, C(150, 166, 250)), CK(1, C(104, 112, 214))}) or CS({CK(0, X.SILVER), CK(0.6, C(206, 216, 255)), CK(1, X.PALEBLUE)})
       b.Transparency = NS({NK(0, 1), NK(1, 1)}); b.Parent = e
       X.use(b, j == 1 and "col" or "wisp")
-      beams[j] = {b = b, w = spec[1], w1 = spec[2], t0 = spec[3], t1 = (j == 1) and 0.7 or 0.85}
+      beams[j] = {b = b, w = spec[1], w1 = spec[2], t0 = spec[3], t1 = (j == 1) and 0.7 or ((j == 3) and 0.9 or 0.85)}
     end
     local stream = emitter(e, "Stream", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.1), NK(0.5, 0.42), NK(1, 0.7)}), l0 = 0.9, l1 = 1.3, v0 = 1.2, v1 = 1.8,
       dir = Enum.NormalId.Back, spread = 30, acc = V3(0, 1.4, 0), drag = 1.2, a0 = 0.35, a1 = 0.75, rs0 = -30, rs1 = 30})
