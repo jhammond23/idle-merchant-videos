@@ -163,8 +163,8 @@ mk(808, "ct_noon", function(lt, dur, S, t)
     if bw then bw:PivotTo(CF(hp + V3(H.knob(5, -2.5), H.knob(6, -0.55), 0)) * ANG(0, 0, -rad(H.knob(7, 20) + 4 * sl)) * ANG(0, rad(90), 0)) end
     local fx = bw and bw:FindFirstChild("SteamFX", true)
     if fx and not fx:GetAttribute("Big") then
-      fx:SetAttribute("Big", true); fx.Rate = 9; fx.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.25, 0.72), NumberSequenceKeypoint.new(1, 1)})
-      fx.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(1, 2.0)}); fx:Emit(4)
+      fx:SetAttribute("Big", true); fx.Rate = 12; fx.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.25, 0.58), NumberSequenceKeypoint.new(1, 1)})
+      fx.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(1, 2.4)}); fx:Emit(6)
     end
     local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(-1.2, 4.0, 2.2)) * ANG(0, rad(70), rad(90))) end
   end
