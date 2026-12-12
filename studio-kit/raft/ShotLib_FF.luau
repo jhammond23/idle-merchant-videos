@@ -724,10 +724,12 @@ local function spose(S, m, p)
   if e then e[1]:PivotTo(yawFrame(m.Head.RiderSpot) * e[2]) end
 end
 local STANCE = {rs = {0.15, 0, 0.32}, ls = {0.15, 0, -0.32}, re = {0.25, 0, 0}, le = {0.25, 0, 0}, rh = {0.08, 0, 0.12}, lh = {0.08, 0, -0.12}}
+-- the first exile: standing tall, right hand on his staff, chin up
+local OLDSTANCE = {rs = {0.42, 0, 0.32}, re = {0.55, 0, 0}, ls = {0.08, 0, -0.1}, le = {0.15, 0, 0}, neck = {0.16, 0, 0}, waist = {0.04, 0, 0}}
 local function riderTick(S, t, look)
   for i, r in ipairs(S._riders or {}) do
     M.idle(r, t, (r:GetAttribute("Seed") or i) * 0.7)
-    M.over(r, STANCE)
+    M.over(r, r.Name:find("Colossal") and OLDSTANCE or STANCE)
     if look then M.lookAt(r, look, 0.5) end
   end
 end
@@ -960,6 +962,45 @@ mk(655, "ff_storm", function(lt, dur, S, t)
   local hF = mark(S, "headFullY")
   local tgt = (H + V3(-160, 140, -60)):Lerp(V3(H.X - 260, hF * 0.46, H.Z - 120), k)
   return look(pos, tgt), lerp(70, 84, k), 0.0012 + 0.006 * sm(86.5, 87.2, t) * (1 - sm(87.6, 88.4, t))
+end, {need = {"Colossal", "HeroSerp"}, focus = 1500, focusR = 2000, far = 0, over = COLOVER, init = colInit})
+
+-- shots on their own windows (656: the first exile beat on "His serpent", then 655 the wide on "was bigger than the island.")
+local function mkAt(n, ta, tb, light, fn, o)
+  local LS0 = K.LS
+  local c = table.clone(LS0); c[n - 600] = ta; c[n - 599] = tb; K.LS = c
+  local r = mk(n, light, fn, o)
+  K.LS = LS0
+  return r
+end
+local function attrNums(name) local a = workspace:GetAttribute(name); if not a or a == "" then return nil end; local q = {}; for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; return q end
+local function flutter(S, t)
+  local r = S.stage:FindFirstChild("Colossal_Rider"); if not r then return end
+  local pole, flag, st = r:FindFirstChild("BannerPole"), r:FindFirstChild("Banner"), r:FindFirstChild("BannerStripe")
+  if not (pole and flag) then return end
+  local col = act(S, "Colossal"); local F = yawFrame(col.Head.RiderSpot)
+  local base = (F - F.Position) + pole.Position + V3(0, pole.Size.Y / 2 - 1.6, 0)
+  local cf = base * ANG(0, 0.22 * sin(t * 7.3) + 0.08 * sin(t * 13.1), 0) * CF(0, 0, flag.Size.Z / 2)
+  flag.CFrame = cf; if st then st.CFrame = cf * CF(0.01, 0.4, 0) end
+end
+-- 656: a medium on the colossal's brow as it rises out of the water mountain: the tiny old man with the white beard, staff and banner
+mkAt(656, 86.55, 87.18, "ff_storm", function(lt, dur, S, t)
+  local col = colTick(S, t)
+  flutter(S, t)
+  local F = yawFrame(col.Head.RiderSpot)
+  local q = attrNums("FF656") or {-7.5, 1.6, -11.5, 0, 3.4, 0, 36}
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = (F * CF(q[1], q[2], q[3] + 1.5 * u)).Position
+  local tgt = (F * CF(q[4], q[5], q[6])).Position
+  return look(pos, tgt), q[7], 0.0015
+end, {need = {"Colossal", "Colossal_Rider"}, focus = function() return 14 end, focusR = 6, far = 0.35, over = COLOVER, init = colInit})
+-- 655 (re-timed to start on "was"): the wide, the head filling the upper third and blocking the sky
+mkAt(655, 87.18, 88.52, "ff_storm", function(lt, dur, S, t)
+  local col = colTick(S, t)
+  flutter(S, t)
+  local q = attrNums("FF655") or {63890, 5, 330, 64390, 760, 1330, 84}
+  local u = sm(-0.4, dur + 0.4, lt)
+  local pos = V3(q[1], q[2], q[3]) + V3(0, 0, 8 * u)
+  return look(pos, V3(q[4], q[5], q[6])), q[7], 0.0012 + 0.005 * (1 - sm(87.3, 88.2, t))
 end, {need = {"Colossal", "HeroSerp"}, focus = 1500, focusR = 2000, far = 0, over = COLOVER, init = colInit})
 
 return L

@@ -433,11 +433,16 @@ function G.rider(m, who, rs, seed)
   if who == "hero" then r = CA.heroOld(stage(), top, face)
   elseif who == "old" then
     r = CA.oldRider(stage(), top, face)
-    -- a white pennant on a tall staff so the tiny rider reads in the wides
-    local pole = K.part(r, "BannerPole", V3(0.35, 26, 0.35), CF(top + V3(1.6, 13, 0)), C(120, 90, 60), M.Wood)
-    local flag = K.part(r, "Banner", V3(0.1, 4.5, 8), CF(top + V3(1.6, 23.5, 4)), C(250, 250, 245), M.Fabric)
-    local lan = K.part(r, "BannerLamp", V3(1, 1, 1), CF(top + V3(1.6, 26.4, 0)), C(255, 210, 120), M.Neon)
-    K.plight(lan, C(255, 200, 120), 3, 30)
+    -- the first exile: a gnarled staff planted at his right hand, his banner planted at his left (both move with him)
+    local R, Fw = F.RightVector, F.LookVector
+    local sp = top + R * 1.25 + Fw * 0.9
+    K.part(r, "Staff", V3(0.32, 6.6, 0.32), CF(sp + V3(0, 3.3, 0)), C(104, 76, 50), M.Wood)
+    K.part(r, "StaffKnot", V3(0.6, 0.6, 0.6), CF(sp + V3(0, 6.6, 0)), C(92, 66, 44), M.Wood, Enum.PartType.Ball)
+    local bp = top - R * 1.9 + Fw * 0.2
+    K.part(r, "BannerPole", V3(0.28, 12, 0.28), CF(bp + V3(0, 6, 0)), C(120, 90, 60), M.Wood)
+    K.part(r, "BannerTop", V3(0.5, 0.5, 0.5), CF(bp + V3(0, 12.1, 0)), C(236, 190, 70), M.Metal, Enum.PartType.Ball)
+    local flag = K.part(r, "Banner", V3(0.08, 2.8, 4.6), (F - F.Position) + bp + V3(0, 10.4, 0) - Fw * 2.3, C(250, 250, 244), M.Fabric)
+    local st = K.part(r, "BannerStripe", V3(0.09, 0.5, 4.6), (F - F.Position) + bp + V3(0, 10.4, 0) - Fw * 2.3, C(228, 96, 74), M.Fabric)
   else
     r = CA.cast(who, "Rider", top, face, stage(), {scale = rs or 1})
     CA.ropeBelt(r); CA.shellNecklace(r, seed or 1)
@@ -651,5 +656,6 @@ end
 G.SHOTS[653] = colossalSet
 G.SHOTS[654] = colossalSet
 G.SHOTS[655] = colossalSet
+G.SHOTS[656] = colossalSet   -- the first exile beat (plays before 655)
 
 return G
