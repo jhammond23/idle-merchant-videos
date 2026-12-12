@@ -873,7 +873,14 @@ function X.greyNow(root, keep)
       for _, f in ipairs(it.d:GetDescendants()) do if f:IsA("Frame") and not f:GetAttribute("KeepColour") and not (f.Name == "Ink" or f:IsDescendantOf(it.d:FindFirstChild("Ink", true) or f)) then f.BackgroundColor3 = K.grey(f.BackgroundColor3, 0.2) end end
     else
       local d = it.d
-      if it.k == "part" then d.Color = it.cg; if it.tex and it.tex ~= "" then d.TextureID = "" end
+      if it.k == "part" then
+        d.Color = it.cg
+        if d.Name == "Head" and it.tex and it.tex ~= "" then
+          -- keep the face texture (its eyes and mouth) and grey it with a translucent grey fill (a Highlight): the face still reads
+          local hl = d:FindFirstChild("AUGreyFace") or Instance.new("Highlight")
+          hl.Name = "AUGreyFace"; hl.Adornee = d; hl.FillColor = Color3.fromRGB(128, 128, 134); hl.FillTransparency = 0.42; hl.OutlineTransparency = 1
+          hl.DepthMode = Enum.HighlightDepthMode.Occluded; hl.Parent = d
+        elseif it.tex and it.tex ~= "" then d.TextureID = "" end
       elseif it.k == "tex" then d.Color3 = dgrey(it.c0, 0.8)
       elseif it.k == "sa" then
         if d.Parent and d.Parent.Name == "Head" then local sk = SKIN_HEAD; local y = lum(sk); local t = Color3.new(y / sk.R, y / sk.G, y / sk.B); local mx = math.max(t.R, t.G, t.B) / 0.72; d.Color = Color3.new(t.R / mx, t.G / mx, t.B / mx)
