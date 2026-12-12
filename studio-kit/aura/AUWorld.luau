@@ -697,7 +697,7 @@ function W.stable(par)
     part(S, "Straw", V3(1.6, 0.08, 0.12), q * ANG(0, rad(k * 41), 0), C(226, 196, 110), M.Fabric)
   end
   S:SetAttribute("Door", (cf0 * CF(0, 0, 0.8)).Position)
-  S:SetAttribute("Facing", dir(th))
+  S:SetAttribute("Facing", -dir(th))
   return S
 end
 
