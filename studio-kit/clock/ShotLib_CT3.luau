@@ -86,8 +86,9 @@ mk(838, "ct_freeze", function(lt, dur, S, t)
   local kd = act(S, "Kid")
   if not (rb and E) then return look(O + V3(0, 30, 40), O + V3(0, 40, -30)), 60 end
   local u = sm(-0.15, dur - 0.6, lt)
-  local ru = lerp(0.5, 0.06, u)
+  local ru = lerp(H.knob(9, 0.34), 0.06, u)
   local p, d = X.ribbonWalk(rb, ru)
+  p = p + V3(0, math.abs(d.Y) * H.knob(8, 3.2), 0)          -- where the ice is steep, stand on its top, not in it
   local hop = sm(dur - 0.75, dur - 0.2, lt)
   local m = H.rider(E).Position + V3(0, 0.25, 0)
   local pp = p:Lerp(m, hop) + V3(0, 1.4 * sin(pi * hop), 0)
@@ -153,7 +154,7 @@ mk(841, "ct_freeze", function(lt, dur, S, t)
   if E then
     local fw = H.rider(E).LookVector; local rt = V3(-fw.Z, 0, fw.X).Unit
     local toK = V3(kp.X - eye.X, 0, kp.Z - eye.Z)
-    eye = eye + rt * (toK:Dot(rt) >= 0 and 1 or -1) * H.knob(3, 7) + V3(0, H.knob(4, 1), 0)
+    eye = eye + rt * (toK:Dot(rt) >= 0 and 1 or -1) * H.knob(3, 11) + V3(0, H.knob(4, 1), 0)
   end
   -- his POV: a slow push down the line of his look toward the tiny king at his soup table
   local u = sm(-0.15, dur + 0.15, lt)
