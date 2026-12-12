@@ -531,27 +531,28 @@ local function nightEye(kind)
   local P = O.night
   nightLightServer()
   local raft, kid = nightRaft({face = V3(P.X + 10, 1.6, P.Z + 10)})
-  local m = G.serpent({name = "NightSerp", variant = "hero", scale = NIGHT_S, at = V3(P.X, -70, P.Z + 60), yaw = 200, pose = {rise = 0, arc = 0.1, blink = (kind == 615) and 1 or 0, waterY = (kind == 615) and -900 or 0}})
-  local E, camPos
-  if kind == 615 then
-    E = V3(P.X + 5, -30, P.Z + 9)
-    camPos = V3(P.X + 26, -50, P.Z - 30)
-    G.aim(m, "EyeR", camPos - E)
-  else
-    E = V3(P.X + 0.5, -9, P.Z + 0.8)
-    G.aim(m, "EyeR", V3(0.05, 1, 0.08))
-  end
+  -- the root stays level (the body is ~1,200 studs long: tilting it would lift the tail out of the sea); roll about the long axis turns the eye up for the top-down
+  local m = G.serpent({name = "NightSerp", variant = "hero", scale = NIGHT_S, at = V3(P.X, -60, P.Z + 60), yaw = (kind == 615) and 150 or 200, roll = (kind == 617) and 80 or 0,
+    pose = {rise = 0, arc = 0.1, swim = 0.6, blink = (kind == 615) and 1 or 0, waterY = (kind == 615) and -900 or 0}})
+  local E = (kind == 615) and V3(P.X + 4, -24, P.Z + 6) or V3(P.X + 0.5, -8.5, P.Z + 0.8)
   G.put(m, "EyeR", E)
+  local n = m.Head.EyeR.WorldCFrame.LookVector
+  if kind == 617 then
+    local ang = math.deg(math.acos(math.clamp(n:Dot(V3(0, 1, 0)), -1, 1)))
+    if ang > 3 and ang < 35 then G.aim(m, "EyeR", V3(0, 1, 0)); G.put(m, "EyeR", E) end
+  end
   SV.pose(m, {})
-  -- the eye's own golden glow (driven by the client as the lid opens)
-  local gl = K.part(stage(), "EyeGlowL", V3(1, 1, 1), CF(m.Head.EyeR.WorldPosition + m.Head.EyeR.WorldCFrame.LookVector * 4), C(0, 0, 0), M.SmoothPlastic); gl.Transparency = 1
-  local pl = K.plight(gl, C(255, 196, 70), 0, 46)
+  n = m.Head.EyeR.WorldCFrame.LookVector
+  local camPos = E + V3(n.X, 0, n.Z).Unit * 34 + V3(0, -14, 0)
+  -- the eye's own golden glow (driven by the client as the lid opens) and a cool moon key from above
+  local gl = K.part(stage(), "EyeGlowL", V3(1, 1, 1), CF(E + n * 5), C(0, 0, 0), M.SmoothPlastic); gl.Transparency = 1
+  K.plight(gl, C(255, 196, 70), 0, 34)
+  local key = K.part(stage(), "MoonKey", V3(1, 1, 1), CF(m.Head.Position + V3(0, 40, 0)), C(0, 0, 0), M.SmoothPlastic); key.Transparency = 1
+  local sl = Instance.new("SpotLight"); sl.Face = Enum.NormalId.Bottom; sl.Angle = 80; sl.Range = 110; sl.Brightness = (kind == 615) and 2.2 or 0.6; sl.Color = C(150, 190, 255); sl.Shadows = false; sl.Parent = key
   if kind == 615 then
-    -- the moon seen through the surface, straight behind the raft from the camera: the raft is a silhouette in it
     local rp = V3(P.X, 0, P.Z); local dir = (rp - camPos).Unit
     local moon = K.part(stage(), "FakeMoon", V3(300, 300, 300), CF(rp + dir * 2400), C(220, 236, 255), M.Neon, Enum.PartType.Ball); moon.CastShadow = false
     local halo = K.part(stage(), "MoonHalo", V3(640, 640, 640), CF(rp + dir * 2500), C(110, 150, 220), M.Neon, Enum.PartType.Ball); halo.Transparency = 0.8; halo.CastShadow = false
-    -- moon rays: slanted beams falling from the surface through the water
     local rig = K.part(stage(), "RayRig", V3(1, 1, 1), CF(rp), C(0, 0, 0), M.SmoothPlastic); rig.Transparency = 1
     local rng = Random.new(9)
     for i = 1, 9 do
@@ -563,9 +564,9 @@ local function nightEye(kind)
       b.Color = ColorSequence.new(C(170, 205, 255)); b.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1)})
       b.Parent = rig
     end
-    for i = 1, 3 do local sp = G.spray("Bubbles" .. i, E + V3(rng:NextNumber(-8, 8), 4, rng:NextNumber(-8, 8)), 0.5) end
+    for i = 1, 3 do G.spray("Bubbles" .. i, E + V3(rng:NextNumber(-8, 8), 4, rng:NextNumber(-8, 8)), 0.5) end
   end
-  marks({eye = m.Head.EyeR.WorldPosition, eyeN = m.Head.EyeR.WorldCFrame.LookVector, cam = camPos or V3(), raft = V3(P.X, 0.4, P.Z), kidHead = kid.Head.Position})
+  marks({eye = E, eyeN = n, cam = camPos, raft = V3(P.X, 0.4, P.Z), kidHead = kid.Head.Position})
 end
 G.SHOTS[615] = function() nightEye(615) end
 G.SHOTS[617] = function() nightEye(617) end
@@ -598,17 +599,18 @@ end
 -- ---------- 641: the whole sea stands up behind the hero ----------
 G.SHOTS[641] = function()
   local hero = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.3, at = V3(64018, 0, -1770), yaw = -8, pose = {rise = 0.5, arc = 0.45, headPitch = -14, headYaw = 8}, paint = true, rider = "hero"})
+  G.put(hero, "RiderSpot", V3(63983, 31, -1806))
   local rng = Random.new(41)
   local n = 0
   for row = 0, 9 do
-    local z = -1640 + row * 80 + rng:NextNumber(-10, 10)
+    local z = -1700 + row * 75 + rng:NextNumber(-10, 10)
     local cnt = 7 + row * 2
     for k = 1, cnt do
       local x = 64000 + (k - (cnt + 1) / 2) * ((760 + row * 120) / cnt) + rng:NextNumber(-20, 20)
       local lod = row >= 2
       n = n + 1
       local ride = (not lod) and rng:NextNumber() < 0.6
-      local m = G.serpent({name = "Army" .. n, variant = ARMY[rng:NextInteger(1, #ARMY)] .. (lod and "_lod" or ""), scale = rng:NextNumber(1.2, 1.7), at = V3(x, 0, z),
+      local m = G.serpent({name = "Army" .. n, variant = ARMY[rng:NextInteger(1, #ARMY)] .. (lod and "_lod" or ""), scale = rng:NextNumber(2.3, 2.9) + row * 0.22, at = V3(x, 0, z),
         yaw = rng:NextNumber(-25, 25), pose = {rise = 0, arc = 0, twist = 0}, paint = true, rider = ride and RIDERS[rng:NextInteger(1, #RIDERS)] or nil, seed = n})
       m:SetAttribute("Row", row)
       if n % 10 == 0 then task.wait() end

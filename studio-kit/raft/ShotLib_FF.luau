@@ -761,7 +761,7 @@ local function cascades(S, prefix, parts, rate, water)
     end
   end
 end
-local function serpents(S, prefix) local l = {}; for _, m in ipairs(S.stage:GetChildren()) do if m:IsA("Model") and m.Name:sub(1, #prefix) == prefix and m:FindFirstChild("Head") then l[#l + 1] = m end end; return l end
+local function serpents(S, prefix) local l = {}; for _, m in ipairs(S.stage:GetChildren()) do if m:IsA("Model") and m.Name:sub(1, #prefix) == prefix and m:FindFirstChild("Body") and m:FindFirstChild("Head") then l[#l + 1] = m end end; return l end
 local function yawTo(m, target)   -- headYaw (deg) that turns a serpent's head toward a world point, limited
   local f = m:GetPivot().LookVector; local d = target - m:GetPivot().Position
   local a = math.deg(math.atan2(f.X * d.Z - f.Z * d.X, f.X * d.X + f.Z * d.Z))
@@ -800,14 +800,14 @@ end
 mk(615, "ff_under", function(lt, dur, S, t)
   local m = act(S, "NightSerp")
   local b = 1 - eout((t - 19.42) / 0.42)
-  spose(S, m, {blink = b, swim = 0.3 + t * 0.2, headYaw = 2 * sin(t * 0.9), jaw = 0.05})
+  spose(S, m, {blink = b, swim = 0.6 + 0.04 * sin(t * 0.8), headYaw = 1.5 * sin(t * 0.9), jaw = 0.05})
   local g = act(S, "EyeGlowL"); local l = g and g:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 3.2 * (1 - b) end
   nightTick(S, t, P.sitLook)
   if (math.floor(t * 4) % 3 == 0) and not S["_b" .. math.floor(t * 4)] then S["_b" .. math.floor(t * 4)] = true; S.emit("Bubbles" .. (math.floor(t * 4) % 3 + 1), 2) end
   local C0, E, R = mark(S, "cam"), mark(S, "eye"), mark(S, "raft")
   local u = sm(-0.5, dur + 0.5, lt)
   local pos = C0:Lerp(E, 0.12 * u)
-  return look(pos, E:Lerp(R, 0.42)), 72, 0.0012
+  return look(pos, E:Lerp(R, 0.5)), 74, 0.0012
 end, {need = {"NightSerp", "HeroRaft"}, focus = 40, focusR = 60, far = 0,
   over = {water = {C(26, 70, 120), 0.9, 0.1, 0.05, 4}, bloom = 0.45, bthr = 1.2, ex = 1.1},
   init = function(S) S._r0 = nil; S._kOff = nil; local kid = act(S, "HeroKid"); prep({kid}); kidFace(S, kid, "overlooked") end})
@@ -815,7 +815,7 @@ end, {need = {"NightSerp", "HeroRaft"}, focus = 40, focusR = 60, far = 0,
 -- ================= 617  than my raft.  (straight down: the tiny raft sits on the glowing pupil, the iris spreads far beyond it) =================
 mk(617, "ff_night", function(lt, dur, S, t)
   local m = act(S, "NightSerp")
-  spose(S, m, {swim = 0.3 + t * 0.15, blink = 0})
+  spose(S, m, {swim = 0.6 + 0.03 * sin(t * 0.7), blink = 0})
   local g = act(S, "EyeGlowL"); local l = g and g:FindFirstChildOfClass("PointLight"); if l then l.Brightness = 3.4 + 0.3 * sin(t * 3) end
   nightTick(S, t, {neck = {-0.7, 0, 0}, waist = {-0.35, 0, 0}, rs = {1.2, 0, 0.3}, re = {0.4, 0, 0}, ls = {1.2, 0, -0.3}, le = {0.4, 0, 0}, rh = {1.4, 0, 0.12}, lh = {1.4, 0, -0.12}, rk = {-2.2, 0, 0}, lk = {-2.2, 0, 0}})
   local R = mark(S, "raft")
@@ -886,8 +886,8 @@ mk(641, "ff_clear", function(lt, dur, S, t)
   for _, sp in ipairs(S._walls) do splashAt(S, sp[1], t, sp[2], sp[3]) end
   riderTick(S, t)
   local u = sm(-0.5, dur + 0.5, lt)
-  local pos = V3(64003, 6.4, -1852.5) + V3(0, 1.2 * u, 0.8 * u)
-  return look(pos, V3(64012, 34 + 10 * sm(64.4, 65.8, t), -1640)), 74, 0.0015 + 0.004 * sm(64.6, 65.2, t)
+  local pos = V3(64004, 6.2, -1852.5) + V3(0, 1.0 * u, 0.8 * u)
+  return look(pos, V3(63997, 46 + 16 * sm(64.4, 65.8, t), -1640)), 78, 0.0015 + 0.004 * sm(64.6, 65.2, t)
 end, {need = {"HeroSerp"}, focus = 60, focusR = 500, far = 0.04,
   init = function(S)
     riderInit(S)
