@@ -349,8 +349,8 @@ mk(941, "au_night", function(lt, dur, S, t)
     bk:PivotTo(q)
   end
   local push = sm(0, T.bookDrop - K.LS[41], lt)
-  local head = (cf0 * CF(0, 5.9, 1.7)).Position
-  local cam = (cf0 * CF(0.7, 6.0, lerp(-3.4, -2.4, push))).Position
+  local head = rd and rd:FindFirstChild("Head") and rd.Head.Position or (cf0 * CF(0, 4.4, 1.7)).Position
+  local cam = (cf0 * CF(0.7, 0, lerp(-3.4, -2.4, push))).Position + V3(0, head.Y + 0.6 - LECT.Y, 0)
   local aim = head:Lerp(BOOKP + V3(0, 0.6, 0), sm(T.bookDrop + 0.05, T.bookDrop + 0.5, t))
   return look(cam, aim), H.knob(7, 54), 0.0006
 end, {far = 0.3, focus = 2.6, focusR = 3, camClear = 6})
@@ -399,7 +399,7 @@ mk(944, "au_night", function(lt, dur, S, t)
     local pos = (lt < 0.6) and (tp + V3(0, 5, 0)):Lerp(tp + V3(0, 0.15, 0), q) or (tp + V3(0, 0.15, 0) + (d * 0.8 + V3(0, 1.6, 0)) * (lt - 0.6) - V3(0, 4.9, 0) * (lt - 0.6) ^ 2)
     X.bbSet(st, pos, 0.7, 0.05, lt * 40)
   end
-  return look(cam, head + d * 0.35 + V3(0, H.knob(5, -0.45), 0)), H.knob(7, 44), 0.0002
+  return look(cam, head + d * 0.15 + V3(0, H.knob(5, -0.45), 0)), H.knob(7, 44), 0.0002
 end, {far = 0.5, focus = 3, focusR = 1.5, init = function(S)
   local f = X.sub("Props"); local hold = X.invis(f, "StarHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   S._star = X.bb(hold, "star4", 0.7, C(230, 236, 255), {br = 2.6, name = "BounceStar"})
