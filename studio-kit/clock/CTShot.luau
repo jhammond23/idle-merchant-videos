@@ -561,6 +561,7 @@ function H.mk(L, n, light, fn, o)
       WS.dOverride = o.dragon; WS.footOverride = o.foot     -- per-shot dragon placement (frame 0 only); nil = the story placement
       local dm = WS.E and WS.E.Model; local osd = dm and dm:FindFirstChild("Neck keels", true); if osd then osd.LocalTransparencyModifier = 0; osd.CastShadow = true end
       H.birdClear(nil)
+      local st_ = workspace.CT:FindFirstChild("SoupTable"); if st_ then H.hide(st_:FindFirstChild("HighChair"), false) end
       for k in pairs(S) do if type(k) == "string" and k:sub(1, 2) == "_c" then S[k] = nil end end
       K.light(light, o.over)
       if o.init then o.init(S, t1 - t0, t0) end

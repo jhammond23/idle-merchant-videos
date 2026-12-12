@@ -330,7 +330,10 @@ mk(847, "ct_freeze", function(lt, dur, S, t)
   local p2 = kpos:Lerp(eye, u2 ^ 1.25)
   if t > TURN + 0.3 then X.ringSet(r2, CFrame.lookAt(p2, p2 + dir) * ANG(rad(90), 0, 0), lerp(0.6, 2.6, u2), 0.7 - 0.3 * u2, 0.16) end
   -- the camera sits low past the key, then tilts up the line after the ring
-  local cam = kpos - dir * H.knob(1, 3.0) + V3(0, H.knob(2, -1.0), 0) + dir:Cross(V3(0, 1, 0)).Unit * H.knob(3, 4.0)
+  -- low behind his right shoulder (the high chair is out of the way for this one shot), past the key, toward the dragon
+  local dh = V3(dir.X, 0, dir.Z).Unit
+  local cam = V3(kpos.X, 0, kpos.Z) - dh * H.knob(1, 6.5) + dh:Cross(V3(0, 1, 0)) * H.knob(3, 1.6) + V3(0, H.knob(2, 1.6), 0)
+  H.hide(workspace.CT.SoupTable:FindFirstChild("HighChair"), true)
   H.hideNear(cam, 9); H.birdClear(cam, 8)
   -- start on his sly face and the key in his fingers, then tilt up the line after the ring to the dragon's head
   local kh = kingHead(kg)
