@@ -99,12 +99,13 @@ mk(957, "au_night", function(lt, dur, S, t)
   H.crowd(t, "back", {u = 1, from = LAND, back = 12})
   local h = heroStill(S, t, {face = "smirk", neck = {-0.06, rad(-8), 0.04}})
   local cam0 = STOP + V3(H.knob(4, -1.2), H.knob(5, 1.1), H.knob(6, 7.2))
-  if h then H.heroAura(S, h, t, {poolAt = STOP, starMult = 2.4, starR = 12, cam = cam0, rim = 0, gs = 1.3, gop = 1.4, topa = 1.3,
-    flow = V3(-0.5, 0.6, -0.6), trailLen = 2.6}) end
+  local flow = V3(H.knob(15, 0.35), 0.8, -0.5)
+  if h then H.heroAura(S, h, t, {poolAt = STOP, pool = H.knob(16, 3.6), starMult = H.knob(17, 3), starR = 12, cam = cam0, rim = 0, gs = 1.4, gop = 1.6, topa = 1.4,
+    flow = flow, trailLen = 3.0}) end
   local headAt = STOP + V3(H.knob(1, 3.6), H.knob(2, 3.4), H.knob(3, -1.2))
   local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 1, awake = 1, lower = 1, lowerAt = lowerFor(headAt), headYaw = rad(H.knob(13, -40)), headRoll = rad(H.knob(14, 0))})
   H.dragonPaint("silver")
-  H.dragonSilver(1, {t = t, len = 2.4})
+  H.dragonSilver(1, {t = t, len = 2.0, gs = H.knob(18, 1.5), gop = 1.8, topa = 1.4, flow = flow, cam = cam0})
   -- the collar unclasps (103.9), slides off the lowered neck, lands in the foreground (104.31), crest up
   local col = E and E.Model:FindFirstChild("Riveted furnace collar")
   local cp = collarProp(S)
