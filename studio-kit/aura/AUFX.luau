@@ -375,7 +375,7 @@ function X.pebbles(par, centre, nNear, nFar, seed)
   end
   for i = 1, nNear do
     local a = rng:NextNumber(0, 2 * pi); local r = rng:NextNumber(2, 14)
-    add(centre + V3(cos(a) * r, 0.5, sin(a) * r), rng:NextNumber(0.3, 0.8))
+    add(centre + V3(cos(a) * r, 0.5, sin(a) * r), rng:NextNumber(0.22, 0.5))
   end
   for i = 1, nFar do
     local a = rng:NextNumber(0, 2 * pi); local r = rng:NextNumber(10, K.R - 3)
@@ -400,7 +400,7 @@ end
 -- cover: 0..1 (how far the black has poured down from the zenith); edge: elevation (degrees) where the black ends when fully poured
 function X.skyDome(par)
   local F = K.model("SkyDome", par)
-  local R = 420
+  local R = 300
   local rings = {}
   local n = 64
   for i = 0, 26 do
@@ -414,7 +414,7 @@ function X.skyDome(par)
       local w = 2 * pi * r / cnt + 1.5
       local hgt = R * rad(2.4) + 1.5
       local p = O + V3(cos(a) * r, y, sin(a) * r)
-      local pc = part(F, "Sky", V3(w, hgt, 1), CFrame.lookAt(p, O + V3(0, 0, 0)), C(6, 6, 18), M.SmoothPlastic)
+      local pc = part(F, "Sky", V3(w, hgt, 1), CFrame.lookAt(p, O + V3(0, 0, 0)), C(4, 4, 12), M.Neon)
       pc.CastShadow = false; pc.Transparency = 1
       seg[#seg + 1] = pc
     end
@@ -466,7 +466,7 @@ function X.drainPrep(roots, keep)
           if d:IsA("BasePart") then
             local c0 = d:GetAttribute("AUC0") or d.Color
             local t0 = d:GetAttribute("AUT0") or (d:IsA("MeshPart") and d.TextureID or nil)
-            DR.items[#DR.items + 1] = {d = d, k = "part", c0 = c0, cg = K.grey(c0, 0.32), r = dist, tex = t0}
+            DR.items[#DR.items + 1] = {d = d, k = "part", c0 = c0, cg = K.grey(c0, 0.16), r = dist, tex = t0}
           elseif d:IsA("Texture") or d:IsA("Decal") then
             DR.items[#DR.items + 1] = {d = d, k = "tex", c0 = d:GetAttribute("AUC0") or d.Color3, r = dist}
           elseif d:IsA("SurfaceAppearance") then
@@ -547,7 +547,7 @@ function X.greyNow(root, keep)
   DR.items = {}
   for _, d in ipairs(root:GetDescendants()) do
     if not (keep and keep(d)) and not d:GetAttribute("KeepColour") then
-      if d:IsA("BasePart") then table.insert(DR.items, {d = d, k = "part", c0 = d.Color, cg = K.grey(d.Color, 0.32), r = 0, tex = d:IsA("MeshPart") and d.TextureID or nil})
+      if d:IsA("BasePart") then table.insert(DR.items, {d = d, k = "part", c0 = d.Color, cg = K.grey(d.Color, 0.16), r = 0, tex = d:IsA("MeshPart") and d.TextureID or nil})
       elseif d:IsA("Texture") or d:IsA("Decal") then table.insert(DR.items, {d = d, k = "tex", c0 = d.Color3, r = 0})
       elseif d:IsA("SurfaceAppearance") then table.insert(DR.items, {d = d, k = "sa", c0 = d.Color, r = 0})
       elseif d:IsA("Shirt") or d:IsA("Pants") then table.insert(DR.items, {d = d, k = "cloth", c0 = d.Color3, r = 0, tmpl = d:IsA("Shirt") and d.ShirtTemplate or d.PantsTemplate})

@@ -42,7 +42,8 @@ local F0 = O + V3(3.0, 0, 27.0)
 mk(901, "au_f0", function(lt, dur, S, t)
   local ts = F0T + lt
   H.park(S, {"Hero", "Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"})
-  H.world(S, ts, {pillar = {bright = 0}})
+  H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 50)})
+  H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
   H.crowd(ts, "gasp")
   H.hideNear(F0, 7)
   H.guards(S, ts, {dropped = true})
@@ -56,8 +57,8 @@ mk(901, "au_f0", function(lt, dur, S, t)
   end
   local z = sm(0, 0.3, lt)
   local V = lerp(H.knob(7, 80), H.knob(8, 72), z) - 1.5 * sm(0.3, dur, lt)
-  local cam = F0 + V3(H.knob(1, 6.3), H.knob(2, 1.2), H.knob(3, 9.0)) + V3(0, 0, lt * 0.9)
-  return look(cam, F0 + V3(H.knob(4, -1.2), H.knob(5, 6.4), H.knob(6, -5)) + V3(0, 0, lt * 0.9)), V, 0.0015
+  local cam = F0 + V3(H.knob(1, 5.6), H.knob(2, 2.0), H.knob(3, 8.0)) + V3(0, 0, lt * 0.9)
+  return look(cam, F0 + V3(H.knob(4, -0.8), H.knob(5, 5.4), H.knob(6, -4)) + V3(0, 0, lt * 0.9)), V, 0.0015
 end, {far = 0.12, focus = 11, focusR = 60, pad = 0, init = function(S) end})
 
 -- ===================== 902 shows every kid's aura: the small girl, rose light up the vein, a bloom of petals =====================
