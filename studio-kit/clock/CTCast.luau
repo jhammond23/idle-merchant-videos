@@ -471,7 +471,7 @@ function CA.portraits(hall)
       -- the painted backdrop: red drapery, a marble column, a sky window
       local tones = {
         {drape = C(110, 84, 60), col = C(170, 150, 120), sky = C(190, 170, 136), pane = C(170, 124, 72), paneT = 0.42, mono = 1.0},
-        {drape = C(150, 90, 86), col = C(214, 206, 190), sky = C(186, 206, 220), pane = C(238, 228, 206), paneT = 0.5, mono = 0.5},
+        {drape = C(150, 90, 86), col = C(214, 206, 190), sky = C(186, 206, 220), pane = C(238, 228, 206), paneT = 0.62, mono = 0.5},
         {drape = C(150, 28, 40), col = C(230, 222, 206), sky = C(130, 186, 240), pane = C(255, 250, 240), paneT = 0.88, mono = 0},
       }
       local tn = tones[i]
@@ -481,7 +481,7 @@ function CA.portraits(hall)
       for k = 0, 4 do part(pm, "DrapeFold", V3(0.3, H2 * 2, 0.25), CF(c + V3(-2.6 + k * 0.55, 0, 0.34)), tn.drape:Lerp(C(0, 0, 0), 0.18), M.Fabric) end
       -- the king's bust
       local king = CA.king(pm, V3(c.X, 0, c.Z + 1.25), V3(c.X - 0.4, 0, c.Z + 20), {scale = 2.3})
-      CA.pose(king, {neck = {0.02, -0.12, 0}, rs = {0.35, 0, 0.35}, re = {1.5, 0, 0}, ls = {0.25, 0, -0.2}, le = {0.9, 0, 0}})
+      CA.pose(king, {neck = {0.04, -0.1, 0}, rs = {0.12, 0, 0.06}, re = {0.35, 0, 0}, ls = {0.12, 0, -0.06}, le = {0.35, 0, 0}})
       CA.face(king, "smile")
       local hd = king:FindFirstChild("Head")
       local dy = (c.Y + 2.4) - hd.Position.Y

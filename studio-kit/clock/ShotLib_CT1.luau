@@ -139,9 +139,10 @@ local HALL = K.O.hall
 mk(807, "ct_hall", function(lt, dur, S, t)
   H.freezeAll(false)
   local u = sm(-0.15, dur + 0.15, lt)
-  local x = lerp(-21, 20, u)
-  return look(HALL + V3(x, 17.6, H.knob(1, 7)), HALL + V3(x + 1.2, 18.3, -16)), H.knob(2, 46), 0.0015
-end, {far = 0.1, focus = 23, focusR = 10})
+  -- an oblique slide along the wall: the 100-year portrait big in front, the 50 and the 1 receding, the same face in all three
+  local cam = HALL + V3(lerp(H.knob(1, -31), H.knob(2, -25), u), 17.8, H.knob(3, -6.5))
+  return look(cam, HALL + V3(lerp(-8, 2, u), 18.2, -16)), H.knob(4, 52), 0.0015
+end, {far = 0.25, focus = 16, focusR = 18})
 
 -- ===================== 808 the royal soup: the king's happy slurp, then a quick tilt to two townsfolk nodding =====================
 local seat = H.seat
