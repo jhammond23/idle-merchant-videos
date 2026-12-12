@@ -915,7 +915,7 @@ mk(742, "gs_noon", function(lt, dur, S, t)
   local el, er = gpart(g, "EyeL"), gpart(g, "EyeR")
   local f = el and (el.WorldCFrame.LookVector + er.WorldCFrame.LookVector) or V3(-1, 0, 0); f = V3(f.X, 0, f.Z).Unit
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(hp + f * lerp(95, 80, u) + V3(0, -22, 0), hp + V3(0, -12, 0)), 44, 0.001
+  return look(hp + f * lerp(150, 132, u) + V3(0, -40, 0), hp + V3(0, -24, 0)), 44, 0.001
 end, {settle = 3})
 
 -- 743 "to pull my splinter?": the splinter held up between two fingers over the crowd
