@@ -234,18 +234,20 @@ function X.eyes(m)
     local tail = invis(F, "Tail" .. k, e.CFrame); tail.Anchored = true
     local a1 = Instance.new("Attachment"); a1.Name = "A1"; a1.Parent = tail
     local beams = {}
-    -- the smoke ribbon: a bright solid core, a soft smoky sheath, and a wide faint veil (three beams on the same two attachments)
-    for j, spec in ipairs({{0.11, 0.0, 0.35, ""}, {0.34, 0.35, 0.75, K.SPR.smoke}, {0.7, 0.7, 0.9, K.SPR.smoke}}) do
+    -- the smoke ribbon: a thin bright line and a widening smoky sheath (tiled smoke, drifting), plus a particle stream of silver smoke
+    for j, spec in ipairs({{0.06, 0.02, 0.3, "", Enum.TextureMode.Stretch}, {0.16, 0.95, 0.5, K.SPR.smoke, Enum.TextureMode.Wrap}}) do
       local b = Instance.new("Beam"); b.Name = "Smoke" .. j; b.Attachment0 = a0; b.Attachment1 = a1
-      b.Width0 = spec[1]; b.Width1 = spec[1] * 0.25; b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0; b.Segments = 24
-      b.Texture = spec[4]; b.TextureMode = Enum.TextureMode.Stretch; b.TextureSpeed = 0.3; b.TextureLength = 1
+      b.Width0 = spec[1]; b.Width1 = spec[2]; b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0; b.Segments = 24
+      b.Texture = spec[4]; b.TextureMode = spec[5]; b.TextureSpeed = 0.35; b.TextureLength = 1.4
       b.Color = CS({CK(0, X.SILVER), CK(0.6, C(206, 216, 255)), CK(1, X.PALEBLUE)})
       b.Transparency = NS({NK(0, 1), NK(1, 1)}); b.Parent = e
-      beams[j] = {b = b, w = spec[1], t0 = spec[2], t1 = spec[3]}
+      beams[j] = {b = b, w = spec[1], w1 = spec[2], t0 = spec[3], t1 = (j == 1) and 0.7 or 0.85}
     end
+    local stream = emitter(e, "Stream", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.12), NK(0.5, 0.5), NK(1, 0.8)}), l0 = 0.9, l1 = 1.3, v0 = 2.0, v1 = 2.6,
+      dir = Enum.NormalId.Back, spread = 8, acc = V3(0, 0.5, 0), drag = 1.2, a0 = 0.35, a1 = 0.75, rs0 = -30, rs1 = 30})
     local wisp = emitter(e, "Wisp", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.12), NK(0.4, 0.45), NK(1, 0)}), l0 = 0.8, l1 = 1.2, v0 = 0.4, v1 = 0.4,
       spread = 50, acc = V3(0, 0.6, 0), drag = 2, a0 = 0.45, a1 = 0.8, rs0 = -40, rs1 = 40})
-    h.eyes[k] = {p = e, light = pl, tail = tail, beams = beams, wisp = wisp, sx = sx, off = off}
+    h.eyes[k] = {p = e, light = pl, tail = tail, beams = beams, wisp = wisp, stream = stream, sx = sx, off = off}
   end
   return h
 end
@@ -269,11 +271,12 @@ function X.eyesSet(h, on, o)
     local tailP = e.p.Position + back * len * 0.75 + side * len * 0.42 + up * len * 0.22 + (o.drift or V3())
     e.tail.CFrame = CF(tailP)
     for _, bb in ipairs(e.beams) do
-      bb.b.Width0 = bb.w * (o.wscale or 1); bb.b.Width1 = bb.w * 0.15 * (o.wscale or 1)
-      bb.b.CurveSize0 = (o.curl or 0.6) * len * 0.35 * (k == 1 and 1 or -1); bb.b.CurveSize1 = -(o.curl or 0.6) * len * 0.3 * (k == 1 and 1 or -1)
-      bb.b.Transparency = NS({NK(0, 1 - (1 - bb.t0) * on), NK(0.4, 1 - (1 - (bb.t0 + bb.t1) / 2) * on * 0.9), NK(1, 1)})
+      bb.b.Width0 = bb.w * (o.wscale or 1); bb.b.Width1 = (bb.w1 or bb.w * 0.2) * (o.wscale or 1)
+      bb.b.CurveSize0 = (o.curl or 0.6) * len * 0.12 * (k == 1 and 1 or -1); bb.b.CurveSize1 = -(o.curl or 0.6) * len * 0.1 * (k == 1 and 1 or -1)
+      bb.b.Transparency = NS({NK(0, 1 - (1 - bb.t0) * on), NK(0.5, 1 - (1 - (bb.t0 + bb.t1) / 2) * on), NK(1, 1)})
       bb.b.Enabled = on > 0.01 and len > 0.05
     end
+    e.stream.Rate = 40 * on * (o.stream or 1); e.stream.TimeScale = o.ts or 1
   end
 end
 -- the rim Highlight on the hero (tweened, never added mid-shot)

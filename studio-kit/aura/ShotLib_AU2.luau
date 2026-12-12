@@ -50,14 +50,14 @@ mk(931, "au_drain", function(lt, dur, S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local ts = T.slow0 + lt * 0.6                  -- fake slow motion: his own clock runs at 0.6
   local tilt = sm(0.0, dur, lt)
-  local h, p, d = heroWalk(S, ts, {neck = {-0.04, 0, -0.22 * tilt}, amp = 0.55})
+  local h, p, d = heroWalk(S, ts, {neck = {-0.02, 0, -0.13 * tilt}, amp = 0.55})
   if h then H.heroAura(S, h, t, {trailLen = 3.8, drift = V3(0, 0.5, 0) - d * 0.6, curl = 1.0, wscale = 1.3}) end
   local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.3, 0))
   local left = V3(d.Z, 0, -d.X)                  -- his left side (facing d)
-  local a = rad(H.knob(4, 32) + 20 * tilt)
+  local a = rad(H.knob(4, 22) + 20 * tilt)
   local side = left * cos(a) + d * sin(a)
-  local cam = head + side * H.knob(1, 3.0) + V3(0, H.knob(2, 0.1), 0)
-  return look(cam, head + V3(0, -0.1, 0) - d * 0.9), H.knob(7, 52), 0.001
+  local cam = head + side * H.knob(1, 3.6) + V3(0, H.knob(2, -0.1), 0)
+  return look(cam, head + V3(0, -0.15, 0) - d * 1.2), H.knob(7, 54), 0.001
 end, {far = 0.5, focus = 2.6, focusR = 1.6})
 
 -- ===================== 933 the noon sky went black (worm's-eye from behind his legs, tilting up to the zenith; the dragon looks up) =====================
