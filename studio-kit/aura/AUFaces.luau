@@ -81,10 +81,16 @@ local function eyes(b, lid, look, o)
     local top = cy - ry + lid * 2 * ry           -- the lid line height at the centre
     local function lidY(x) local u = (x - cx) / rx; return top + 6 * u * u * (1 - lid) + (k == 1 and -1 or 1) * u * 2 end
     if lid < 0.97 and o.silver then
+      -- a silver iris (a darker blue-silver limbal ring, bright silver inside), a dark pupil, two catchlights
       local clip = function(x, y) return math.clamp(y - lidY(x), 0, 1) end
-      ellipse(b, cx, cy, rx, ry, {150, 166, 220}, clip)
-      ellipse(b, cx, cy + 6, rx * 0.8, ry * 0.8, {214, 224, 255}, clip)
-      ellipse(b, cx, cy + 8, rx * 0.5, ry * 0.5, {250, 252, 255}, clip)
+      local ly = (look or 0)
+      ellipse(b, cx, cy, rx, ry, {70, 80, 140}, clip)
+      ellipse(b, cx + 1, cy + 4 + ly, rx * 0.86, ry * 0.84, {150, 170, 236}, clip)
+      ellipse(b, cx + 1, cy + 6 + ly, rx * 0.66, ry * 0.64, {214, 226, 255}, clip)
+      ellipse(b, cx + 1, cy + 7 + ly, rx * 0.4, ry * 0.4, {246, 250, 255}, clip)
+      ellipse(b, cx + 1, cy + 8 + ly, 8, 11, {34, 36, 72}, clip)
+      ellipse(b, cx + 9, cy + 1 + ly, 6, 6, WHITE, function(x, y) return math.clamp(y - lidY(x) - 2, 0, 1) end)
+      ellipse(b, cx - 7, cy + 18 + ly, 3, 3, WHITE, function(x, y) return math.clamp(y - lidY(x) - 2, 0, 1) end, 0.85)
     elseif lid < 0.97 then
       local clip = function(x, y) return math.clamp(y - lidY(x), 0, 1) end
       ellipse(b, cx, cy, rx, ry, EYE, clip)

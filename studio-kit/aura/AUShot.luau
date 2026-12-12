@@ -235,36 +235,39 @@ function H.hideClient(name, on) local f = X.folder():FindFirstChild(name); if f 
 -- the hero's aura applied for story time t (m = the hero model)
 function H.heroAura(S, m, t, o)
   o = o or {}
-  local a = H.aura(o.storyT or t)
+  local st = o.storyT or t
+  local a = H.aura(st)
   local hrp = m and m:FindFirstChild("HumanoidRootPart")
   local feet = hrp and V3(hrp.Position.X, 0, hrp.Position.Z) or O
-  -- eyes
+  -- eyes (silver irises drawn on the face + billboard glow, core, glint and soft smoke ribbons)
   if m then
     local eh = S._eyes; if not (eh and eh.F and eh.F.Parent) then eh = X.eyes(m); S._eyes = eh end
     local eon = o.eyes or a.eyes
     if (eon > 0.5) ~= (m:GetAttribute("Silver") == true) then m:SetAttribute("Silver", eon > 0.5 or nil); HEROFACE[m] = nil end
-    X.eyesSet(eh, o.eyes or a.eyes, {len = o.trailLen or (a.slow and 3.6 or 2.4), drift = o.drift, curl = o.curl, wisp = 1, ts = a.slow and 0.4 or 1, wscale = o.wscale})
+    X.eyesSet(eh, eon, {t = st, len = o.trailLen or (a.slow and 3.4 or 2.4), life = a.slow and 0.9 or 0.5, drift = o.drift, curl = o.curl, wisp = 1, ts = a.slow and 0.4 or 1, wscale = o.wscale, glint = o.glint})
     X.rim(m, o.rim or a.rim)
     X.backLight(X.sub("Lights"), m, (o.rim or a.rim))
   end
-  -- starfall + gold star + pool
+  -- the starfall (deterministic), the gold star, the pool
   local sf = H.starfall()
-  X.starfallSet(sf, feet, o.stars or a.stars, {mult = o.starMult or 1, ts = a.slow and 0.4 or 1, radius = o.starR or 9})
+  local centreAt = o.centreAt or function(tb) return H.heroAt(T.stars + tb) end
+  local tau = (o.stars == 0) and 0 or (o.starTau or (st - T.stars))
+  if (o.stars or a.stars) <= 0 then tau = 0 end
+  X.starfallSet(sf, centreAt, tau, {mult = o.starMult or 1, radius = o.starR or 9, t = st, bigOn = 1})
   local pool = H.pool()
   local pr = o.pool or a.pool
   local lag = o.poolAt or feet
-  X.poolSet(pool, lag, pr)
+  X.poolSet(pool, lag, pr, {t = st, cam = o.cam or workspace.CurrentCamera.CFrame.Position, eyes = (o.eyes or a.eyes)})
   local gs = H.goldStar()
-  if (o.gold ~= false) and (o.storyT or t) >= T.stars then
-    local u = sm(T.stars + 0.8, T.pool0, o.storyT or t)
+  if (o.gold ~= false) and st >= T.stars then
+    local u = sm(T.stars + 0.8, T.pool0, st)
     local hrp2 = m and m:FindFirstChild("HumanoidRootPart")
-    local land = feet + V3(0, 0.75, 0) + (hrp2 and (-hrp2.CFrame.RightVector * 1.5 + hrp2.CFrame.LookVector * 0.4) or V3(-1.4, 0, 0))
-    gs.CFrame = CF((feet + V3(-6, 16, -3)):Lerp(land, u) + V3(0, 0.15 * sin((o.storyT or t) * 2), 0))
+    local land = feet + V3(0, 0.78, 0) + (hrp2 and (-hrp2.CFrame.RightVector * 1.5 + hrp2.CFrame.LookVector * 0.4) or V3(-1.4, 0, 0))
+    gs.CFrame = CF((feet + V3(-6, 16, -3)):Lerp(land, u) + V3(0, 0.12 * sin(st * 2), 0))
     gs.Transparency = 0
   else gs.CFrame = CF(0, -500, 0) end
-  -- pebbles
   local pb = H.pebbles()
-  X.pebblesSet(pb, o.pebbles or a.pebbles, o.storyT or t, feet)
+  X.pebblesSet(pb, o.pebbles or a.pebbles, st, feet)
   return a
 end
 
@@ -389,41 +392,23 @@ function H.dragonEyes()
   if not (a and b) then return nil end
   return (a + b) / 2, a, b
 end
--- the dragon's silver eyes: a silver Neon shell over each eye globe (under the lids), a glow and silver smoke ribbons (3x the hero's)
+-- the dragon's eyes glow like his: a billboard halo, a hot core, a glint and short smoke ribbons over each (now silver) iris.
+-- on 0..1; o = {t, len, gold (true = warm gold glow, before 99.45)}
 function H.dragonSilver(on, o)
   o = o or {}
   local E = WS.E; if not E then return end
-  WS.dSil = WS.dSil or {}
-  for k, side in ipairs({1, -1}) do
-    local g = E.Model:FindFirstChild("Eye globe " .. side)
-    local gp = g and g:FindFirstChildWhichIsA("BasePart")
-    local h = WS.dSil[k]
-    if not (h and h.p and h.p.Parent) then
-      local f = X.sub("DragonSilver")
-      local p = K.part(f, "SilverEye" .. k, V3(1, 1, 1), CF(0, -500, 0), C(226, 234, 255), Enum.Material.Neon, Enum.PartType.Ball); p.CastShadow = false
-      local pl = K.plight(p, C(200, 216, 255), 0, 6, false)
-      local a0 = Instance.new("Attachment"); a0.Parent = p
-      local tail = X.invis(f, "SilverTail" .. k, CF(0, -500, 0)); local a1 = Instance.new("Attachment"); a1.Parent = tail
-      local beams = {}
-      for j, spec in ipairs({{0.3, 0.05, 0.35, ""}, {0.8, 2.6, 0.55, K.SPR.smoke}}) do
-        local b = Instance.new("Beam"); b.Attachment0 = a0; b.Attachment1 = a1; b.Width0 = spec[1]; b.Width1 = spec[2]; b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0; b.Segments = 24
-        b.Texture = spec[4]; b.TextureMode = Enum.TextureMode.Wrap; b.TextureLength = 4; b.TextureSpeed = 0.3
-        b.Color = ColorSequence.new(X.SILVER, X.PALEBLUE); b.Transparency = NumberSequence.new(1); b.Parent = p
-        beams[j] = {b = b, t = spec[3]}
-      end
-      h = {p = p, pl = pl, tail = tail, beams = beams}; WS.dSil[k] = h
-    end
-    if gp and on > 0 then
-      local cf, sz = gp.CFrame, gp.Size
-      h.p.Size = sz * 1.015; h.p.CFrame = cf
-      h.p.Transparency = 1 - 0.95 * on
-      h.pl.Brightness = 1.0 * on
-      local back = -(E.Model:GetPivot().LookVector)
-      h.tail.CFrame = CF(cf.Position + back * (o.len or 14) + V3(side * 4, 5, 0))
-      for _, bb in ipairs(h.beams) do bb.b.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1 - (1 - bb.t) * on), NumberSequenceKeypoint.new(1, 1)}); bb.b.CurveSize0 = 3 * side; bb.b.CurveSize1 = -2 * side end
+  WS.dEyes = WS.dEyes or {}
+  local mid, a, b = H.dragonEyes()
+  local fwd = E.Model:GetPivot().LookVector
+  for k, pos in ipairs({a, b}) do
+    local h = WS.dEyes[k]
+    if not (h and h.F and h.F.Parent) then h = X.glowEye(X.sub("DragonEyes"), "DEye" .. k, 2.4); WS.dEyes[k] = h end
+    if pos and on > 0 then
+      local fr = CFrame.lookAt(pos, pos + fwd)
+      local side = ((pos - mid):Dot(fr.RightVector) > 0) and 1 or -1
+      X.glowEyeSet(h, pos + fwd * 0.35, fr, on, {t = o.t, len = o.len or 3.2, life = 0.5, side = side, drift = V3(0, 1.2, 0), curl = 0.5, glint = 1})
     else
-      h.p.CFrame = CF(0, -500, 0); h.pl.Brightness = 0
-      for _, bb in ipairs(h.beams) do bb.b.Transparency = NumberSequence.new(1) end
+      X.glowEyeSet(h, V3(0, -500, 0), CF(), 0, {})
     end
   end
 end
@@ -504,7 +489,7 @@ function H.world(S, t, o)
   H.drain(o.drainR or a.drainR)
   -- the black sky
   local sk = H.sky()
-  X.skySet(sk, o.sky or a.sky, o.skyEdge or 40, o.skyShow or sm(T.drain, T.drain1 + 0.4, t))
+  X.skySet(sk, o.sky or a.sky, o.skyEdge or 40, o.skyShow or sm(T.drain, T.drain1 + 0.4, t), t)
   -- the prince's pillar (he stands at H.PRINCE unless the shot moves him)
   local pl = H.pillar()
   local pr = S and H.act(S, "Prince")
@@ -518,10 +503,10 @@ function H.world(S, t, o)
   if po.bright <= 0.001 then H.hideClient("Pillar", true) else H.hideClient("Pillar", false) end
   -- the aura pieces are off before their moments (frame 0 is a flash-forward that sets its own story time)
   if (o.auraT or t) < T.stars then
-    local sf = WS.Starfall; if sf and sf.p and sf.p.Parent then X.starfallSet(sf, O, 0); for _, e in ipairs({sf.s1, sf.s2, sf.s3}) do e:Clear() end end
+    local sf = WS.Starfall; if sf and sf.F and sf.F.Parent then X.starfallSet(sf, function() return O end, 0); sf.dust:Clear() end
     local gs = WS.GoldStar; if gs and gs.Parent then gs.CFrame = CF(0, -500, 0) end
   end
-  if (o.auraT or t) < T.pool0 then local pl2 = WS.Pool; if pl2 and pl2.P and pl2.P.Parent then X.poolSet(pl2, O, 0) end end
+  if (o.auraT or t) < T.pool0 then local pl2 = WS.Pool; if pl2 and pl2.P and pl2.P.Parent then X.poolSet(pl2, O, 0, {}) end end
   -- pebbles (also used by frame 0)
   if a.pebbles <= 0 and not o.pebbles then H.hideClient("Pebbles", true) else H.hideClient("Pebbles", false) end
   -- after the drain the staged principals are grey too (all but the hero; the book's night ink keeps its colour)

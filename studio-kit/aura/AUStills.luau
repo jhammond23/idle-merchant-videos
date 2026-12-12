@@ -29,6 +29,9 @@ function ST.run(n, k, o)
   for i = 1, 3 do cf, V = shot.update(t, k or 0.5, S) end
   if o.cf then cf = o.cf end; if o.V then V = o.V end
   K.setCam(cf, V)
+  -- one more update with the camera in place (view-dependent pieces: the pool's reflection, billboards), then re-aim
+  local cf2, V2 = shot.update(t, k or 0.5, S); if not o.cf then cf, V = cf2, V2 end
+  K.setCam(cf, V)
   local L = game:GetService("Lighting")
   local dof = L:FindFirstChildOfClass("DepthOfFieldEffect")
   if dof then dof.Enabled = true; dof.FocusDistance = shot.focus and shot.focus(t, S) or 14; dof.InFocusRadius = shot.focusR or 10; dof.FarIntensity = shot.far or 0.35; dof.NearIntensity = 0.2 end

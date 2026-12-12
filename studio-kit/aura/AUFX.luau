@@ -22,49 +22,67 @@ local function spr(k)
   return K.SPR[k] or K.SPR.star
 end
 X.spr = spr
--- ===== procedural sprites: EditableImages drawn at runtime (nothing uploaded). Assigned via TextureContent =====
-_G.AUSPR = _G.AUSPR or {}
-local function noise2(x, y) return math.noise(x, y, 0.37) end
-local SPRITE = {
-  -- beams map the texture's U along their length and V across their width: the falloff is across V
-  col = {32, 128, function(u, v) local d = math.abs(v - 0.5) * 2; return math.clamp(1 - d, 0, 1) ^ 1.8 end},
-  dot = {64, 64, function(u, v) local d = math.sqrt((u - 0.5) ^ 2 + (v - 0.5) ^ 2) * 2; return math.clamp(1 - d, 0, 1) ^ 2 end},
-  star = {128, 128, function(u, v)
-    local x, y = (u - 0.5) * 2, (v - 0.5) * 2; local r = math.sqrt(x * x + y * y)
-    local core = math.clamp(1 - r / 0.16, 0, 1) ^ 1.5
-    local halo = math.clamp(1 - r, 0, 1) ^ 3 * 0.45
-    local rayX = math.clamp(1 - math.abs(y) / 0.045, 0, 1) * math.clamp(1 - math.abs(x), 0, 1) ^ 1.6
-    local rayY = math.clamp(1 - math.abs(x) / 0.045, 0, 1) * math.clamp(1 - math.abs(y), 0, 1) ^ 1.6
-    return math.clamp(core + halo + rayX + rayY, 0, 1) end},
-  wisp = {128, 128, function(u, v)
-    local x, y = (u - 0.5) * 2, (v - 0.5) * 2; local r = math.sqrt(x * x + y * y)
-    local n = 0.5 + 0.35 * noise2(u * 4, v * 4) + 0.2 * noise2(u * 9 + 3, v * 9 + 1)
-    return math.clamp((1 - r) ^ 1.6 * n * 1.4, 0, 1) end},
-  ring = {128, 128, function(u, v)
-    local r = math.sqrt((u - 0.5) ^ 2 + (v - 0.5) ^ 2) * 2
-    return math.clamp(1 - math.abs(r - 0.85) / 0.12, 0, 1) ^ 1.5 end},
+-- ===== runtime images (EditableImages, nothing uploaded). They render on BillboardGui / SurfaceGui ImageLabels
+-- (NOT on ParticleEmitters or Beams, tested 12-12), so every soft sprite of the aura is a billboard. Cached per client in _G.AUIMG.
+_G.AUIMG = _G.AUIMG or {}
+local IMG = {
+  -- a 4-point glint: a bright core, a soft halo, four tapered rays and a faint diagonal cross
+  star4 = {128, function(u, v)
+    local x, y = u * 2 - 1, v * 2 - 1; local r = math.sqrt(x * x + y * y)
+    local core = math.clamp(1 - r / 0.1, 0, 1) ^ 1.1
+    local halo = math.clamp(1 - r / 0.5, 0, 1) ^ 2.4 * 0.5
+    local rx = math.clamp(1 - math.abs(y) / (0.045 * (1 - math.abs(x)) + 0.004), 0, 1) * math.clamp(1 - math.abs(x), 0, 1) ^ 1.4
+    local ry = math.clamp(1 - math.abs(x) / (0.045 * (1 - math.abs(y)) + 0.004), 0, 1) * math.clamp(1 - math.abs(y), 0, 1) ^ 1.4
+    local du, dv = (x + y) * 0.7071, (x - y) * 0.7071
+    local d1 = math.clamp(1 - math.abs(dv) / 0.02, 0, 1) * math.clamp(1 - math.abs(du) / 0.45, 0, 1) ^ 2 * 0.35
+    local d2 = math.clamp(1 - math.abs(du) / 0.02, 0, 1) * math.clamp(1 - math.abs(dv) / 0.45, 0, 1) ^ 2 * 0.35
+    return math.clamp(core + halo + rx + ry + d1 + d2, 0, 1) end},
+  -- a long thin cross-flare (big stars)
+  flare = {128, function(u, v)
+    local x, y = u * 2 - 1, v * 2 - 1
+    local rx = math.clamp(1 - math.abs(y) / 0.02, 0, 1) * math.clamp(1 - math.abs(x), 0, 1) ^ 2.2
+    local ry = math.clamp(1 - math.abs(x) / 0.02, 0, 1) * math.clamp(1 - math.abs(y), 0, 1) ^ 2.2
+    return math.clamp(rx + ry, 0, 1) end},
+  -- a soft round glow (eye halos, ribbon puffs, pool light)
+  glow = {64, function(u, v) local r = math.sqrt((u * 2 - 1) ^ 2 + (v * 2 - 1) ^ 2); return math.clamp(1 - r, 0, 1) ^ 2.2 end},
+  -- a tighter glow with a hot centre (eye cores)
+  core = {64, function(u, v) local r = math.sqrt((u * 2 - 1) ^ 2 + (v * 2 - 1) ^ 2); return math.clamp(math.clamp(1 - r / 0.35, 0, 1) ^ 1.3 + math.clamp(1 - r, 0, 1) ^ 3 * 0.5, 0, 1) end},
 }
-function X.sprite(kind)
-  local c = _G.AUSPR[kind]; if c then return c end
-  local spec = SPRITE[kind]; if not spec then return nil end
-  local Wd, Ht, fn = spec[1], spec[2], spec[3]
-  local ok, img = pcall(function() return game:GetService("AssetService"):CreateEditableImage({Size = Vector2.new(Wd, Ht)}) end)
+function X.img(kind)
+  local c = _G.AUIMG[kind]; if c then return c end
+  local spec = IMG[kind]; if not spec then return nil end
+  local N, fn = spec[1], spec[2]
+  local ok, img = pcall(function() return game:GetService("AssetService"):CreateEditableImage({Size = Vector2.new(N, N)}) end)
   if not ok or not img then return nil end
-  local b = buffer.create(Wd * Ht * 4)
-  for y = 0, Ht - 1 do for x = 0, Wd - 1 do
-    local a = fn((x + 0.5) / Wd, (y + 0.5) / Ht)
-    local i = (y * Wd + x) * 4
+  local b = buffer.create(N * N * 4)
+  for y = 0, N - 1 do for x = 0, N - 1 do
+    local a = fn((x + 0.5) / N, (y + 0.5) / N)
+    local i = (y * N + x) * 4
     buffer.writeu8(b, i, 255); buffer.writeu8(b, i + 1, 255); buffer.writeu8(b, i + 2, 255); buffer.writeu8(b, i + 3, math.clamp(math.floor(a * 255 + 0.5), 0, 255))
   end end
-  img:WritePixelsBuffer(Vector2.zero, Vector2.new(Wd, Ht), b)
-  c = Content.fromObject(img); _G.AUSPR[kind] = c
+  img:WritePixelsBuffer(Vector2.zero, Vector2.new(N, N), b)
+  c = Content.fromObject(img); _G.AUIMG[kind] = c
   return c
 end
--- put a procedural sprite on an emitter / beam / trail (falls back to the built-in texture if EditableImages are unavailable)
-function X.use(inst, kind)
-  return inst          -- kept for later: EditableImage sprites render as untextured bands on Beams, so the built-in textures are used
+-- a billboard sprite on an attachment: returns {a = attachment, g = gui, i = imagelabel}
+function X.bb(parentPart, kind, size, col, o)
+  o = o or {}
+  local a = Instance.new("Attachment"); a.Name = o.name or "BB"; a.Parent = parentPart
+  local g = Instance.new("BillboardGui"); g.Size = UDim2.fromScale(size, size); g.LightInfluence = 0; g.Brightness = o.br or 2; g.AlwaysOnTop = false
+  g.MaxDistance = o.maxd or 2000; g.StudsOffset = o.off or V3(); g.ResetOnSpawn = false; g.Adornee = a; g.Parent = a
+  local il = Instance.new("ImageLabel"); il.Size = UDim2.fromScale(1, 1); il.BackgroundTransparency = 1; il.ImageColor3 = col or C(255, 255, 255)
+  local c = X.img(kind); if c then il.ImageContent = c end
+  il.ImageTransparency = o.tr or 0; il.Parent = g
+  return {a = a, g = g, i = il}
 end
--- aura palette
+function X.bbSet(h, pos, size, tr, rot, col)
+  h.a.WorldPosition = pos
+  if size then h.g.Size = UDim2.fromScale(size, size) end
+  if tr then h.i.ImageTransparency = tr; h.g.Enabled = tr < 0.995 end
+  if rot then h.i.Rotation = rot end
+  if col then h.i.ImageColor3 = col end
+end
+function X.use(inst, kind) return inst end
 X.SILVER, X.PALEBLUE, X.INDIGO, X.INDIGO2, X.GOLD = C(235, 240, 255), C(150, 170, 255), C(20, 18, 60), C(8, 8, 28), C(255, 200, 110)
 X.PGOLD = C(255, 205, 70)
 
@@ -271,70 +289,100 @@ end
 
 -- ===================== the hero's aura: STARFALL =====================
 -- eyes: two Neon spheres + PointLights on his FaceHead; smoke ribbons (Beams to trailing attachments); wisps
-X.EYE = {x = 0.152, y = 0.082, z = 0.445, d = 0.16}    -- FaceHead-local fractions of its size (tuned on camera)
+X.EYE = {x = 0.152, y = 0.082, z = 0.445}    -- FaceHead-local fractions of its size (the drawn eyes on the face decal)
+-- ===== a glowing eye: a soft halo and a hot core (billboards, pulled 0.25 studs toward the camera so the head never clips them),
+-- a soft light, and a smoke ribbon = two chains of soft billboard puffs (a wide tapered sheath + a thin bright line) that follow
+-- the eye's recent path (history) and drift back and up; with no history (Edit stills) they lie along a curve behind the head.
+local NR = 22
+function X.glowEye(par, name, scale)
+  scale = scale or 1
+  local F = Instance.new("Model"); F.Name = name; F.Parent = par
+  local hold = invis(F, "Hold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
+  local lp = invis(F, "Light", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
+  local h = {F = F, s = scale, hold = hold, lp = lp, hist = {}}
+  h.light = K.plight(lp, C(200, 218, 255), 0, 4 * scale, false)
+  h.halo = X.bb(hold, "glow", 0.95 * scale, C(176, 198, 255), {br = 2.2, off = V3(0, 0, 0.25 * scale), name = "Halo"})
+  h.core = X.bb(hold, "core", 0.34 * scale, C(238, 244, 255), {br = 4, off = V3(0, 0, 0.3 * scale), name = "Core"})
+  h.glint = X.bb(hold, "star4", 0.9 * scale, C(226, 236, 255), {br = 3, off = V3(0, 0, 0.32 * scale), name = "Glint"})
+  h.sheath, h.line = {}, {}
+  for k = 1, NR do
+    h.sheath[k] = X.bb(hold, "glow", 0.4 * scale, X.SILVER, {br = 1.8, name = "Sheath"})
+    h.line[k] = X.bb(hold, "core", 0.12 * scale, X.SILVER, {br = 3, name = "Line"})
+  end
+  h.wisp = emitter(lp, "Wisp", {tex = K.SPR.smoke, rate = 0, col = CS(C(214, 224, 255), C(150, 166, 250)), le = 0.8, li = 0, size = NS({NK(0, 0.1 * scale), NK(0.4, 0.4 * scale), NK(1, 0)}),
+    l0 = 0.8, l1 = 1.2, v0 = 0.3 * scale, v1 = 0.5 * scale, spread = 60, acc = V3(0, 0.6 * scale, 0), drag = 2, a0 = 0.55, a1 = 0.85, rs0 = -40, rs1 = 40})
+  return h
+end
+local function histAt(h, t)
+  local H = h.hist; local n = #H
+  if n == 0 then return nil end
+  if t >= H[n][1] then return H[n][2] end
+  for k = n - 1, 1, -1 do
+    if H[k][1] <= t then local a, b = H[k], H[k + 1]; local u = (t - a[1]) / math.max(1e-4, b[1] - a[1]); return a[2]:Lerp(b[2], u) end
+  end
+  return nil
+end
+-- pos = eye position, fr = a CFrame whose LookVector is where the face looks (ribbon flows back from it), side = +1 / -1 (outer side)
+-- o = {t (story time), len (studs), life (s), drift (Vector3 per life), curl, glint (0..1), slow}
+function X.glowEyeSet(h, pos, fr, on, o)
+  o = o or {}
+  local s = h.s
+  local t = o.t
+  -- history (Play): eye positions over the last 1.5 s of story time
+  if t then
+    local H = h.hist
+    if #H > 0 and t < H[#H][1] - 0.05 then table.clear(H) end
+    if #H == 0 or t > H[#H][1] + 1e-3 then H[#H + 1] = {t, pos} end
+    while #H > 2 and H[1][1] < t - 1.5 do table.remove(H, 1) end
+  end
+  h.hold.CFrame = CF(pos); h.lp.CFrame = CF(pos + fr.LookVector * 0.3 * s)
+  local tw = 0.5 + 0.5 * math.sin((t or 0) * 3.1 + s)
+  X.bbSet(h.halo, pos, 0.95 * s * (0.94 + 0.08 * tw) * (on > 0 and on < 1 and (1.3 - 0.3 * on) or 1), 1 - 0.62 * on)
+  X.bbSet(h.core, pos, 0.34 * s, 1 - 0.95 * on)
+  X.bbSet(h.glint, pos, 0.9 * s * (0.85 + 0.3 * tw), 1 - 0.55 * on * (o.glint or 1), 20 + 10 * tw)
+  h.light.Brightness = 0.9 * on
+  h.wisp.Rate = 10 * on * (o.wisp or 1); h.wisp.TimeScale = o.ts or 1
+  local len = (o.len or 2.6) * s
+  local life = o.life or 0.5
+  local back = -fr.LookVector; local up = fr.UpVector; local side = fr.RightVector * (o.side or 1)
+  local drift = o.drift or V3()
+  for k = 1, NR do
+    local u = (k - 0.5) / NR
+    local base = (t and histAt(h, t - u * life)) or pos
+    local curl = (o.curl or 0.6) * math.sin(u * 3.4 + (t or 0) * 1.7 + s) * 0.12 * len
+    local p = base + back * len * u * 0.85 + side * len * (0.12 * u + 0.22 * u * u) + up * len * (0.08 * u + 0.25 * u * u) + side * curl + drift * u * u
+    -- the sheath widens a little then tapers to nothing; the line tapers from the eye
+    local w = (0.34 + 0.5 * math.sin(math.min(1, u * 1.25) * math.pi * 0.9)) * s * (o.wscale or 1)
+    local trS = 1 - on * (0.62 * (1 - u) ^ 0.8)
+    local trL = 1 - on * (0.85 * (1 - u) ^ 1.6)
+    local col = X.SILVER:Lerp(C(160, 178, 255), math.min(1, u * 1.3)):Lerp(C(110, 120, 220), math.max(0, u - 0.6) * 2)
+    X.bbSet(h.sheath[k], p, w, (len > 0.05) and trS or 1, nil, col)
+    X.bbSet(h.line[k], p, 0.13 * s * (1 - 0.8 * u), (len > 0.05) and trL or 1)
+  end
+end
+-- the hero's two eyes (handles kept in S._eyes); faceHead-local placement from X.EYE
 function X.eyes(m)
   local fh = m:FindFirstChild("FaceHead"); if not fh then return nil end
   local old = m:FindFirstChild("AuraEyes"); if old then old:Destroy() end
   local F = Instance.new("Folder"); F.Name = "AuraEyes"; F.Parent = m
-  local h = {F = F, eyes = {}, fh = fh, on = 0}
-  local s = fh.Size
+  local h = {F = F, fh = fh, eyes = {}}
+  local sz = fh.Size
   for k, sx in ipairs({1, -1}) do
-    local e = part(F, "Eye" .. k, V3(X.EYE.d, X.EYE.d, X.EYE.d), fh.CFrame, X.SILVER, M.Neon, Enum.PartType.Ball); e.CastShadow = false; e.Transparency = 1
-    local off = CF(sx * s.X * X.EYE.x, s.Y * X.EYE.y, -s.Z * X.EYE.z)
-    e.CFrame = fh.CFrame * off
-    e.Anchored = true
-    local pl = K.plight(e, C(200, 220, 255), 0, 5, false)
-    local a0 = Instance.new("Attachment"); a0.Name = "A0"; a0.Parent = e
-    local tail = invis(F, "Tail" .. k, e.CFrame); tail.Anchored = true
-    local a1 = Instance.new("Attachment"); a1.Name = "A1"; a1.Parent = tail
-    local beams = {}
-    -- the smoke ribbon: a thin bright line and a widening smoky sheath (tiled smoke, drifting), plus a particle stream of silver smoke
-    -- (1) a thin bright core, (2) an additive silver smoke sheath, (3) a non-additive pale blue-indigo veil so the ribbon still reads against the pale sky band
-    for j, spec in ipairs({{0.09, 0.03, 0.1, "", Enum.TextureMode.Stretch, 1}, {0.16, 0.95, 0.5, K.SPR.smoke, Enum.TextureMode.Wrap, 1}, {0.3, 1.3, 0.25, "", Enum.TextureMode.Stretch, 0.5}}) do
-      local b = Instance.new("Beam"); b.Name = "Smoke" .. j; b.Attachment0 = a0; b.Attachment1 = a1
-      b.Width0 = spec[1]; b.Width1 = spec[2]; b.FaceCamera = true; b.LightEmission = spec[6]; b.LightInfluence = 0; b.Segments = 24
-      b.Texture = spec[4]; b.TextureMode = spec[5]; b.TextureSpeed = 0.35; b.TextureLength = 1.4
-      b.Color = (spec[6] < 1) and CS({CK(0, C(196, 208, 255)), CK(0.5, C(150, 166, 250)), CK(1, C(104, 112, 214))}) or CS({CK(0, X.SILVER), CK(0.6, C(206, 216, 255)), CK(1, X.PALEBLUE)})
-      b.Transparency = NS({NK(0, 1), NK(1, 1)}); b.Parent = e
-      X.use(b, j == 1 and "col" or "wisp")
-      beams[j] = {b = b, w = spec[1], w1 = spec[2], t0 = spec[3], t1 = (j == 1) and 0.7 or ((j == 3) and 0.9 or 0.85)}
-    end
-    local stream = emitter(e, "Stream", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.1), NK(0.5, 0.42), NK(1, 0.7)}), l0 = 0.9, l1 = 1.3, v0 = 1.2, v1 = 1.8,
-      dir = Enum.NormalId.Back, spread = 30, acc = V3(0, 1.4, 0), drag = 1.2, a0 = 0.35, a1 = 0.75, rs0 = -30, rs1 = 30})
-    X.use(stream, "wisp")
-    local wisp = emitter(e, "Wisp", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.12), NK(0.4, 0.45), NK(1, 0)}), l0 = 0.8, l1 = 1.2, v0 = 0.4, v1 = 0.4,
-      spread = 50, acc = V3(0, 0.6, 0), drag = 2, a0 = 0.45, a1 = 0.8, rs0 = -40, rs1 = 40})
-    X.use(wisp, "wisp")
-    h.eyes[k] = {p = e, light = pl, tail = tail, beams = beams, wisp = wisp, stream = stream, sx = sx, off = off}
+    local e = X.glowEye(F, "Eye" .. k, 1)
+    e.off = CF(sx * sz.X * X.EYE.x, sz.Y * X.EYE.y, -sz.Z * X.EYE.z); e.sx = sx
+    h.eyes[k] = e
   end
   return h
 end
--- on: 0..1 (with the size overshoot as it switches on); trail = {len, drift (Vector3 world), curl, life}; speed: emitter time scale
+-- on: 0..1; o = {t, len, life, drift, curl, wisp, ts, wscale}
 function X.eyesSet(h, on, o)
   if not h then return end
   o = o or {}
-  local over = ((on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16) * 0.45
   local fh = h.fh
   for k, e in ipairs(h.eyes) do
-    e.p.CFrame = fh.CFrame * e.off
-    e.p.Transparency = 1 - on
-    e.p.Size = V3(over, over, over) * (o.scale or 1)
-    e.light.Brightness = 0.9 * on; e.light.Range = 4
-    e.wisp.Rate = 12 * on * (o.wisp or 1); e.wisp.TimeScale = o.ts or 1
-    -- the smoke ribbon: from the eye, back past his ear, curling (o.len studs long), drifting with o.drift
-    local len = (o.len or 2.6) * on
-    local back = -fh.CFrame.LookVector
-    local up = fh.CFrame.UpVector
-    local side = fh.CFrame.RightVector * e.sx
-    local tailP = e.p.Position + back * len * 0.75 + side * len * 0.42 + up * len * 0.22 + (o.drift or V3())
-    e.tail.CFrame = CF(tailP)
-    for _, bb in ipairs(e.beams) do
-      bb.b.Width0 = bb.w * (o.wscale or 1); bb.b.Width1 = (bb.w1 or bb.w * 0.2) * (o.wscale or 1)
-      bb.b.CurveSize0 = (o.curl or 0.6) * len * 0.12 * (k == 1 and 1 or -1); bb.b.CurveSize1 = -(o.curl or 0.6) * len * 0.1 * (k == 1 and 1 or -1)
-      bb.b.Transparency = NS({NK(0, 1 - (1 - bb.t0) * on), NK(0.5, 1 - (1 - (bb.t0 + bb.t1) / 2) * on), NK(1, 1)})
-      bb.b.Enabled = on > 0.01 and len > 0.05
-    end
-    e.stream.Rate = 40 * on * (o.stream or 1); e.stream.TimeScale = o.ts or 1
+    local pos = (fh.CFrame * e.off).Position
+    local q = {}; for a, b in pairs(o) do q[a] = b end; q.side = e.sx
+    X.glowEyeSet(e, pos, fh.CFrame, on, q)
   end
 end
 -- the rim Highlight on the hero (tweened, never added mid-shot)
@@ -353,88 +401,158 @@ function X.backLight(par, m, a)
   l.Brightness = 2.2 * a
 end
 
--- the starfall: an anchored plate 28 studs above him (follows his X/Z), emitting down; S1 small stars, S2 star dust, S3 big slow stars
+-- ===== the starfall: scripted 4-point glints (billboards), deterministic on story time so stills and takes match.
+-- Each star falls from 28 studs above the spot where he was when it was born, slowly (3-5 studs/s), drifting and turning, twinkling,
+-- silver to pale blue; a few big ones carry a long cross-flare. A thin indigo star-dust emitter (2/3 less than before) goes with them.
+local SMALL, BIG = 230, 16
 function X.starfall(par)
-  local p = invis(par, "StarPlate", CF(0, -500, 0), V3(1, 1, 1))
-  local h = {p = p}
-  local down = Enum.NormalId.Bottom
-  h.s1 = emitter(p, "S1", {tex = spr("star"), rate = 0, col = CS(X.SILVER, C(225, 232, 255)), le = 1, li = 0, size = NS({NK(0, 0.35), NK(0.5, 0.45), NK(1, 0.25)}), l0 = 5, l1 = 7, v0 = 4, v1 = 6, dir = down, spread = 4,
-    shape = Enum.ParticleEmitterShape.Disc, style = Enum.ParticleEmitterShapeStyle.Volume, rs0 = -40, rs1 = 40})
-  h.s1.Transparency = NS({NK(0, 1), NK(0.06, 0.05), NK(0.3, 0.3), NK(0.45, 0.0), NK(0.7, 0.35), NK(0.85, 0.05), NK(1, 1)})
-  h.s1.Brightness = 4
-  h.s2 = emitter(p, "S2", {tex = spr("dot"), rate = 0, col = C(170, 186, 255), le = 0.8, li = 0, size = NS({NK(0, 0.1), NK(1, 0.08)}), l0 = 6, l1 = 6, v0 = 3, v1 = 3, dir = down, spread = 6,
-    shape = Enum.ParticleEmitterShape.Disc, a0 = 0.3, a1 = 0.4})
-  h.s3 = emitter(p, "S3", {tex = spr("star"), rate = 0, col = CS(C(240, 244, 255), C(200, 214, 255)), le = 1, li = 0, size = NS({NK(0, 1.0), NK(0.5, 1.3), NK(1, 0.9)}), l0 = 7, l1 = 7, v0 = 3.5, v1 = 3.5, dir = down, spread = 3,
-    shape = Enum.ParticleEmitterShape.Disc, a0 = 0.05, a1 = 0.2, rs0 = -15, rs1 = 15})
-  h.s3.Squash = NS(0.6); h.s3.Brightness = 3
-  X.use(h.s1, "star"); X.use(h.s2, "dot"); X.use(h.s3, "star")
-  for _, e in ipairs({h.s1, h.s2, h.s3}) do e.LightInfluence = 0 end
+  local F = Instance.new("Model"); F.Name = "Starfall"; F.Parent = par
+  local hold = invis(F, "Hold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
+  local rng = Random.new(58)
+  local h = {F = F, hold = hold, small = {}, big = {}}
+  for i = 1, SMALL do
+    local st = {a = rng:NextNumber(0, 2 * pi), r = math.sqrt(rng:NextNumber()) , ph = rng:NextNumber(), v = rng:NextNumber(3.6, 5.2), sz = rng:NextNumber(0.42, 0.78),
+      tw = rng:NextNumber(2.2, 5.0), tp = rng:NextNumber(0, 6.28), rot = rng:NextNumber(-30, 30), rs = rng:NextNumber(-25, 25), dx = rng:NextNumber(-1, 1), dz = rng:NextNumber(-1, 1),
+      col = X.SILVER:Lerp(C(150, 172, 255), rng:NextNumber(0.1, 0.7))}
+    st.b = X.bb(hold, "star4", st.sz, st.col, {br = 2.6, tr = 1})
+    h.small[i] = st
+  end
+  for i = 1, BIG do
+    local st = {a = rng:NextNumber(0, 2 * pi), r = math.sqrt(rng:NextNumber()), ph = rng:NextNumber(), v = rng:NextNumber(2.8, 3.4), sz = rng:NextNumber(1.3, 1.9),
+      tw = rng:NextNumber(1.2, 2.2), tp = rng:NextNumber(0, 6.28), rot = rng:NextNumber(-10, 10), rs = rng:NextNumber(-8, 8), dx = rng:NextNumber(-1, 1), dz = rng:NextNumber(-1, 1),
+      col = X.SILVER:Lerp(C(176, 192, 255), rng:NextNumber(0, 0.4))}
+    st.b = X.bb(hold, "star4", st.sz, st.col, {br = 3.2, tr = 1})
+    st.f = X.bb(hold, "flare", st.sz * 3.2, C(210, 222, 255), {br = 2.5, tr = 1})
+    h.big[i] = st
+  end
+  -- the star dust: a thin indigo glimmer (emitter, built-in texture)
+  local plate = invis(F, "DustPlate", CF(0, -500, 0), V3(18, 1, 18))
+  h.dust = emitter(plate, "Dust", {tex = K.SPR.glow, rate = 0, col = C(120, 128, 236), le = 0.6, li = 0, size = NS({NK(0, 0.14), NK(1, 0.1)}), l0 = 6, l1 = 6, v0 = 3, v1 = 3,
+    dir = Enum.NormalId.Bottom, spread = 6, shape = Enum.ParticleEmitterShape.Disc, a0 = 0.35, a1 = 0.5})
+  h.plate = plate
   return h
 end
-function X.starfallSet(h, centre, a, o)
+-- centreAt(time) -> Vector3 (where he was); tau = seconds since the starfall began (story time, already slowed if slow-mo);
+-- o = {mult (1..2.4: how many small stars), radius, height, bigOn, t (story time for twinkles)}
+function X.starfallSet(h, centreAt, tau, o)
   o = o or {}
-  h.p.CFrame = CF(centre + V3(0, o.height or 28, 0))
-  h.p.Size = V3(1, 1, 1) * 2 * (o.radius or 9)
-  h.s1.Rate = 45 * a * (o.mult or 1); h.s2.Rate = 90 * a; h.s3.Rate = 3 * a * (o.mult or 1)
-  for _, e in ipairs({h.s1, h.s2, h.s3}) do e.TimeScale = o.ts or 1 end
+  local R = o.radius or 9; local Hh = o.height or 28
+  local tt = o.t or tau
+  local nSmall = math.floor(SMALL * math.clamp((o.mult or 1) / 2.4, 0, 1))
+  local function one(st, i, isBig)
+    local P = Hh / st.v + 0.8
+    local born = tau - st.ph * P
+    if tau <= 0 or born < 0 or (not isBig and i > nSmall) then X.bbSet(st.b, V3(0, -500, 0), nil, 1); if st.f then X.bbSet(st.f, V3(0, -500, 0), nil, 1) end; return end
+    local age = born % P
+    local birth = tau - age
+    local c = centreAt(birth)
+    local y = Hh - st.v * age
+    local land = math.clamp((0.75 - y) / 0.6, 0, 1)
+    y = math.max(y, 0.75)
+    local drift = V3(st.dx, 0, st.dz) * 0.22 * age + V3(math.sin(age * 0.7 + st.tp) * 0.35, 0, math.cos(age * 0.6 + st.tp) * 0.35)
+    local p = V3(c.X, 0, c.Z) + V3(math.cos(st.a) * st.r * R, y, math.sin(st.a) * st.r * R) + drift
+    local fadeIn = math.clamp(age / 0.5, 0, 1)
+    local tw = 0.5 + 0.5 * math.sin(tt * st.tw + st.tp)
+    local tr = 1 - fadeIn * (1 - land) * (0.55 + 0.45 * tw)
+    X.bbSet(st.b, p, st.sz * (0.85 + 0.3 * tw), tr, st.rot + st.rs * tt)
+    if st.f then X.bbSet(st.f, p, st.sz * 3.2 * (0.8 + 0.4 * tw), 1 - (1 - tr) * 0.7 * (o.bigOn or 1), 45 + st.rot * 0.3 + 6 * math.sin(tt * 0.5 + st.tp)) end
+  end
+  for i, st in ipairs(h.small) do one(st, i, false) end
+  for i, st in ipairs(h.big) do one(st, i, true) end
+  local c = centreAt(tau)
+  h.plate.CFrame = CF(V3(c.X, Hh, c.Z)); h.plate.Size = V3(2 * R, 1, 2 * R)
+  h.dust.Rate = (tau > 0) and 30 * math.min(1.6, o.mult or 1) or 0
+  h.dust.TimeScale = o.ts or 1
 end
--- the one gold star (a scripted part): a warm Neon sphere with a star glint and a warm light
+-- the one gold star (a scripted part): a small warm core, a gold 4-point glint and a warm glow (billboards), a warm light
 function X.goldStar(par)
-  local g = part(par, "GoldStar", V3(0.42, 0.42, 0.42), CF(0, -500, 0), X.GOLD, M.Neon, Enum.PartType.Ball); g.CastShadow = false
+  local g = part(par, "GoldStar", V3(0.3, 0.3, 0.3), CF(0, -500, 0), X.GOLD, M.Neon, Enum.PartType.Ball); g.CastShadow = false
   K.plight(g, C(255, 200, 110), 1.4, 6, false)
-  local e = emitter(g, "Glint", {tex = spr("star"), rate = 6, col = C(255, 196, 100), le = 1, li = 0, size = NS({NK(0, 1.3), NK(0.5, 1.6), NK(1, 1.2)}), l0 = 0.6, l1 = 0.6, v0 = 0, v1 = 0, a0 = 0.15, a1 = 0.3, rs0 = -10, rs1 = 10})
-  e.LockedToPart = true; X.use(e, "star")
+  X.bb(g, "glow", 1.4, C(255, 196, 96), {br = 2, tr = 0.4, name = "GoldGlow"})
+  X.bb(g, "star4", 1.5, C(255, 214, 130), {br = 3, tr = 0.05, name = "GoldGlint", off = V3(0, 0, 0.1)})
   return g
 end
-
--- the patch of night: a flat disc of deep indigo (feathered edge, twinkles, edge wisps) under him
+-- the patch of night: a round piece of starry night sky lying on the cobbles. Lit from within (a brighter indigo centre, a soft light),
+-- a faint milky band, stars twinkling INSIDE it (4-point glints in the surface + a few glinting just above it), feathered edges, and a
+-- soft colour smear of him toward the camera (his reflection). Never a dark hole: no rim, no dark centre.
 function X.pool(par)
   local P = K.model("NightPool", par)
-  local d = part(P, "Disc", V3(0.04, 14, 14), CF(0, -500, 0), C(16, 14, 48), M.SmoothPlastic, CYLT); d.CastShadow = false; d.Transparency = 1
   local top = part(P, "Face", V3(14, 0.02, 14), CF(0, -500, 0), C(255, 255, 255)); top.Transparency = 1; top.CastShadow = false
-  local g = Instance.new("SurfaceGui"); g.Name = "Night"; g.Face = Enum.NormalId.Top; g.LightInfluence = 0; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 24; g.Brightness = 1.0; g.Parent = top
-  -- concentric discs: a deep core, lighter indigo rings, a soft silver rim, feathered by rising transparency
-  -- a smooth radial gradient: many thin concentric discs, the outer ones lighter and more transparent (a feathered edge)
-  local layers = {}
-  for i = 0, 13 do
-    local u = i / 13                                     -- 0 = the rim, 1 = the centre
-    local sz = 1.0 - 0.92 * u
-    local col = C(66, 70, 150):Lerp(C(14, 14, 44), math.clamp(u * 1.4, 0, 1))
-    local tr = (i == 0) and 0.72 or ((i == 1) and 0.55 or ((i == 2) and 0.35 or 0))
-    layers[#layers + 1] = {sz, col, tr}
+  local g = Instance.new("SurfaceGui"); g.Name = "Night"; g.Face = Enum.NormalId.Top; g.LightInfluence = 0; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 36; g.Brightness = 1.15; g.Parent = top
+  local root = Instance.new("Frame"); root.Size = UDim2.fromScale(1, 1); root.BackgroundTransparency = 1; root.Parent = g
+  local glowImg = X.img("glow"); local starImg = X.img("star4")
+  -- the body: concentric discs, lit from within (lighter indigo in the middle), the outer ones fading out (a feathered edge)
+  for i = 0, 15 do
+    local u = i / 15                                   -- 0 = the rim, 1 = the centre
+    local sz = 1.0 - 0.9 * u
+    local col = C(22, 22, 74):Lerp(C(58, 60, 150), u ^ 1.3)
+    local tr = (u < 0.28) and (0.92 - u * 3.0) or 0.06
+    local f = Instance.new("Frame"); f.Name = "L" .. i; f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.fromScale(0.5, 0.5); f.Size = UDim2.fromScale(sz, sz)
+    f.BackgroundColor3 = col; f.BackgroundTransparency = math.clamp(tr, 0.06, 0.95); f.BorderSizePixel = 0; f.Parent = root
+    local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0.5, 0); c.Parent = f
   end
-  for i, L in ipairs(layers) do
-    local f = Instance.new("Frame"); f.Name = "L" .. i; f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.fromScale(0.5, 0.5); f.Size = UDim2.fromScale(L[1], L[1])
-    f.BackgroundColor3 = L[2]; f.BackgroundTransparency = L[3]; f.BorderSizePixel = 0; f.Parent = g
-    local u = Instance.new("UICorner"); u.CornerRadius = UDim.new(0.5, 0); u.Parent = f
+  -- the inner light and the milky band
+  local function blob(name, x, y, w, hgt, rot, col, tr, img)
+    local il = Instance.new("ImageLabel"); il.Name = name; il.AnchorPoint = Vector2.new(0.5, 0.5); il.Position = UDim2.fromScale(x, y); il.Size = UDim2.fromScale(w, hgt)
+    il.Rotation = rot or 0; il.BackgroundTransparency = 1; il.ImageColor3 = col; il.ImageTransparency = tr; if img then il.ImageContent = img end; il.ZIndex = 2; il.Parent = root
+    return il
   end
-  local rim = Instance.new("Frame"); rim.Name = "Rim"; rim.AnchorPoint = Vector2.new(0.5, 0.5); rim.Position = UDim2.fromScale(0.5, 0.5); rim.Size = UDim2.fromScale(0.97, 0.97); rim.BackgroundTransparency = 1; rim.Parent = g
-  local rc = Instance.new("UICorner"); rc.CornerRadius = UDim.new(0.5, 0); rc.Parent = rim
-  local st = Instance.new("UIStroke"); st.Color = C(190, 206, 255); st.Thickness = 3; st.Transparency = 0.45; st.Parent = rim
-  -- a few faint painted stars, small (the twinkle particles carry the sparkle)
+  blob("InnerLight", 0.5, 0.5, 0.75, 0.75, 0, C(120, 130, 240), 0.55, glowImg)
+  blob("Milky", 0.5, 0.5, 0.95, 0.22, 32, C(170, 176, 250), 0.6, glowImg)
+  blob("Milky2", 0.46, 0.53, 0.6, 0.1, 32, C(220, 224, 255), 0.65, glowImg)
+  -- stars inside: many small glints, a few bigger ones, denser along the milky band
   local rng = Random.new(11)
-  for k = 1, 22 do
-    local a = rng:NextNumber(0, 2 * pi); local r = math.sqrt(rng:NextNumber()) * 0.38
-    local st = Instance.new("Frame"); st.Name = "Pt"; st.AnchorPoint = Vector2.new(0.5, 0.5); st.Position = UDim2.fromScale(0.5 + cos(a) * r, 0.5 + sin(a) * r)
-    local z = rng:NextNumber(0.003, 0.006); st.Size = UDim2.fromScale(z, z); st.Rotation = 45; st.BackgroundColor3 = C(200, 210, 255); st.BackgroundTransparency = rng:NextNumber(0.3, 0.6); st.BorderSizePixel = 0; st.Parent = g
+  local stars = {}
+  for k = 1, 70 do
+    local x, y
+    if k <= 30 then local u2 = rng:NextNumber(-0.42, 0.42); local v2 = rng:NextNumber(-0.06, 0.06); local a = math.rad(32); x = 0.5 + u2 * math.cos(a) - v2 * math.sin(a); y = 0.5 + u2 * math.sin(a) + v2 * math.cos(a)
+    else local a = rng:NextNumber(0, 2 * pi); local r = math.sqrt(rng:NextNumber()) * 0.4; x = 0.5 + math.cos(a) * r; y = 0.5 + math.sin(a) * r end
+    local z = (k % 11 == 0) and rng:NextNumber(0.07, 0.1) or rng:NextNumber(0.022, 0.045)
+    local il = blob("Star", x, y, z, z, rng:NextNumber(0, 40), X.SILVER:Lerp(C(160, 180, 255), rng:NextNumber()), 0.1, starImg)
+    il.ZIndex = 3
+    stars[k] = {i = il, tw = rng:NextNumber(1.5, 4.5), ph = rng:NextNumber(0, 6.28)}
   end
-  -- twinkles and edge wisps
-  local tw = emitter(top, "Twinkle", {tex = spr("star"), rate = 25, col = X.SILVER, le = 1, li = 0, size = NS({NK(0, 0), NK(0.5, 0.3), NK(1, 0)}), l0 = 0.6, l1 = 1.2, v0 = 0, v1 = 0,
+  -- his reflection: a soft moss-green body and a chestnut head smear (placed toward the camera each frame)
+  local reflB = blob("ReflBody", 0.5, 0.5, 0.1, 0.26, 0, C(90, 140, 80), 0.55, glowImg); reflB.ZIndex = 2
+  local reflH = blob("ReflHead", 0.5, 0.5, 0.08, 0.08, 0, C(170, 120, 90), 0.55, glowImg); reflH.ZIndex = 2
+  local reflE = blob("ReflEyes", 0.5, 0.5, 0.06, 0.06, 0, C(220, 230, 255), 0.4, glowImg); reflE.ZIndex = 2
+  local light = K.plight(top, C(150, 160, 255), 0, 9, false)
+  -- a few glints just above the surface
+  local hold = invis(P, "GlintHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
+  local glints = {}
+  for k = 1, 10 do glints[k] = {b = X.bb(hold, "star4", 0.5, X.SILVER, {br = 3, tr = 1}), a = rng:NextNumber(0, 2 * pi), r = math.sqrt(rng:NextNumber()) * 0.85, tw = rng:NextNumber(1.2, 3), ph = rng:NextNumber(0, 6.28)} end
+  local tw = emitter(top, "Twinkle", {tex = spr("star"), rate = 0, col = C(206, 216, 255), le = 1, li = 0, size = NS({NK(0, 0), NK(0.5, 0.28), NK(1, 0)}), l0 = 0.6, l1 = 1.2, v0 = 0, v1 = 0,
     shape = Enum.ParticleEmitterShape.Box, a0 = 0, a1 = 0.1, lock = true})
-  X.use(tw, "star")
-  local wi = emitter(top, "EdgeWisp", {tex = spr("wisp"), rate = 20, col = CS(C(40, 40, 120), C(90, 100, 200)), le = 0.6, li = 0, size = NS({NK(0, 0.6), NK(1, 1.6)}), l0 = 1.2, l1 = 1.8, v0 = 0.3, v1 = 0.6,
-    shape = Enum.ParticleEmitterShape.Cylinder, style = Enum.ParticleEmitterShapeStyle.Surface, a0 = 0.6, a1 = 0.8, acc = V3(0, 0.25, 0)})
-  return {P = P, d = d, top = top, g = g, tw = tw, wi = wi}
+  return {P = P, top = top, g = g, stars = stars, reflB = reflB, reflH = reflH, reflE = reflE, light = light, glints = glints, tw = tw}
 end
-function X.poolSet(h, centre, r)
+-- o = {t, cam (camera position, for the reflection), refl (0..1)}
+function X.poolSet(h, centre, r, o)
+  o = o or {}
   local R = math.max(r, 0.01)
   h.top.Size = V3(2 * R, 0.02, 2 * R)
   h.top.CFrame = CF(centre.X, (centre.Y or 0) + 0.62, centre.Z)
   h.g.Enabled = r > 0.05
-  h.tw.Rate = 25 * clamp(r / 7, 0, 1) * (r > 0.05 and 1 or 0)
-  h.wi.Rate = 20 * clamp(r / 7, 0, 1) * (r > 0.05 and 1 or 0)
+  local t = o.t or 0
+  for _, st in ipairs(h.stars) do st.i.ImageTransparency = 0.05 + 0.6 * (0.5 + 0.5 * math.sin(t * st.tw + st.ph)) ^ 2 end
+  h.light.Brightness = 0.9 * math.clamp(r / 7, 0, 1); h.light.Range = 4 + r
+  -- reflection toward the camera (surface-gui space: x along the part's X, y along its Z)
+  local on = (o.refl or 1) * math.clamp(r / 4, 0, 1)
+  if o.cam then
+    local d = V3(o.cam.X - centre.X, 0, o.cam.Z - centre.Z); if d.Magnitude < 0.01 then d = V3(0, 0, 1) end; d = d.Unit
+    local s0 = 2.2 / (2 * R)   -- studs to gui fraction
+    h.reflB.Position = UDim2.fromScale(0.5 + d.X * s0 * 1.4, 0.5 + d.Z * s0 * 1.4); h.reflB.Rotation = math.deg(math.atan2(d.X, -d.Z))
+    h.reflB.Size = UDim2.fromScale(s0 * 1.0, s0 * 2.6)
+    h.reflH.Position = UDim2.fromScale(0.5 + d.X * s0 * 3.0, 0.5 + d.Z * s0 * 3.0); h.reflH.Size = UDim2.fromScale(s0 * 0.8, s0 * 0.8)
+    h.reflE.Position = h.reflH.Position; h.reflE.Size = UDim2.fromScale(s0 * 0.45, s0 * 0.45)
+  end
+  h.reflB.ImageTransparency = 1 - 0.42 * on; h.reflH.ImageTransparency = 1 - 0.42 * on; h.reflE.ImageTransparency = 1 - 0.55 * on * (o.eyes or 1)
+  for _, gl in ipairs(h.glints) do
+    local p = V3(centre.X, 0.85, centre.Z) + V3(math.cos(gl.a), 0, math.sin(gl.a)) * gl.r * R
+    local tw = 0.5 + 0.5 * math.sin(t * gl.tw + gl.ph)
+    X.bbSet(gl.b, p, 0.45 + 0.3 * tw, (r > 0.5) and (1 - 0.8 * tw ^ 3) or 1, gl.ph * 30)
+  end
+  h.tw.Rate = 12 * math.clamp(r / 7, 0, 1) * (r > 0.05 and 1 or 0)
 end
-
 -- floating pebbles: n near (within 14 studs) + far across the square; lift u (0..1) with stagger; tm = time for the slow spin/bob
 local PCOL = {C(150, 140, 128), C(168, 156, 140), C(128, 120, 112), C(176, 166, 150), C(110, 104, 100)}
 function X.pebbles(par, centre, nNear, nFar, seed)
@@ -481,54 +599,83 @@ function X.skyDome(par)
     local step = (e > 84) and 6 or ((e > 60) and 2 or 1.25)
     local e0, e1 = e, e - step
     local re = (rad(e0) + rad(e1)) / 2
-    local RR = R - 4 * (e / 90)            -- upper (darker) rings sit slightly in front, so lower ring corners never peek through
+    local RR = R - 4 * (e / 90)            -- upper rings sit slightly in front, so lower ring corners never peek through
     local r = RR * cos(re); local y = RR * sin(re)
-    local seg = {}
+    local seg, dirs = {}, {}
     local cnt = math.max(16, math.floor(n * cos(re) + 0.5))
     for k = 0, cnt - 1 do
       local a = (k + 0.5) / cnt * 2 * pi
-      local w = 2 * pi * RR * cos(rad(e1)) / cnt + 2.5     -- as wide as the ring's lower (wider) edge, plus overlap
+      local w = 2 * pi * RR * cos(rad(e1)) / cnt + 2.5
       local hgt = R * rad(step) + 2.0
-      local p = O + V3(cos(a) * r, y, sin(a) * r)
-      local pc = part(F, "Sky", V3(w, hgt, 1), CFrame.lookAt(p, O), C(4, 4, 12), M.Neon)
+      local pp = O + V3(cos(a) * r, y, sin(a) * r)
+      local pc = part(F, "Sky", V3(w, hgt, 1), CFrame.lookAt(pp, O), C(10, 10, 36), M.Neon)
       pc.CastShadow = false; pc.Transparency = 1
-      seg[#seg + 1] = pc
+      seg[#seg + 1] = pc; dirs[#dirs + 1] = (pp - O).Unit
     end
-    rings[#rings + 1] = {e = (e0 + e1) / 2, parts = seg}
+    rings[#rings + 1] = {e = (e0 + e1) / 2, parts = seg, dirs = dirs}
     e = e1
     if #rings % 8 == 0 then task.wait() end
   end
-  -- a solid cap over the zenith
-  local cap = part(F, "Sky", V3(1, 2 * R * cos(rad(82)) + 6, 2 * R * cos(rad(82)) + 6), CF(O + V3(0, (R - 4) * sin(rad(86)), 0)) * ANG(0, 0, rad(90)), C(4, 4, 12), M.Neon, CYLT)
+  local cap = part(F, "Sky", V3(1, 2 * R * cos(rad(82)) + 6, 2 * R * cos(rad(82)) + 6), CF(O + V3(0, (R - 4) * sin(rad(86)), 0)) * ANG(0, 0, rad(90)), C(10, 10, 36), M.Neon, CYLT)
   cap.CastShadow = false; cap.Transparency = 1
-  table.insert(rings, 1, {e = 89, parts = {cap}})
+  table.insert(rings, 1, {e = 89, parts = {cap}, dirs = {V3(0, 1, 0)}})
+  -- the milky band: a great circle tilted across the sky; stars cluster along it
+  local bandN = V3(0.62, 0.35, -0.7).Unit
+  local hold = invis(F, "StarHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
+  local rng = Random.new(90)
   local stars = {}
-  for k, sp in ipairs({{40, 70}, {160, 58}, {280, 64}}) do
-    local a, el = rad(sp[1]), rad(sp[2])
-    local p = O + V3(cos(a) * cos(el), sin(el), sin(a) * cos(el)) * (R - 5)
-    local st = part(F, "FixedStar", V3(1.6, 1.6, 1.6), CF(p), C(235, 240, 255), M.Neon, Enum.PartType.Ball); st.Transparency = 1; st.CastShadow = false
-    stars[k] = st
+  local tries = 0
+  while #stars < 150 and tries < 3000 do
+    tries += 1
+    local dv = V3(rng:NextNumber(-1, 1), rng:NextNumber(0.25, 1), rng:NextNumber(-1, 1)).Unit
+    local d = math.abs(dv:Dot(bandN))
+    if rng:NextNumber() < (0.25 + 0.75 * math.exp(-(d / 0.16) ^ 2)) then
+      local el = math.deg(math.asin(dv.Y))
+      local big = rng:NextNumber() < 0.08
+      local sz = big and rng:NextNumber(5, 7.5) or rng:NextNumber(1.8, 3.6)
+      local b = X.bb(hold, "star4", sz, X.SILVER:Lerp(C(170, 186, 255), rng:NextNumber()), {br = 2.4, tr = 1, maxd = 5000})
+      b.a.WorldPosition = O + dv * (R - 12)
+      stars[#stars + 1] = {b = b, el = el, sz = sz, tw = rng:NextNumber(0.8, 2.6), ph = rng:NextNumber(0, 6.28)}
+    end
   end
-  return {F = F, rings = rings, stars = stars}
+  return {F = F, rings = rings, stars = stars, bandN = bandN}
 end
 X.PALESKY = C(132, 136, 150)
-X.BLACKSKY = C(9, 10, 30)
--- show: 0..1 (the pale neutral sky fades in with the drain); cover: 0..1 (the black pours from the zenith down to 'edge' degrees)
-function X.skySet(h, cover, edge, show)
+X.ZENITH = C(8, 8, 30)
+X.LOWNIGHT = C(30, 30, 86)
+X.BAND = C(66, 66, 132)
+-- show: 0..1 (the pale neutral sky fades in with the drain); cover: 0..1 (the night pours from the zenith down to 'edge' degrees)
+function X.skySet(h, cover, edge, show, t)
   edge = edge or 42
   show = show or 1
-  local soft = 20
-  local front = 90 - (90 - edge) * clamp(cover, 0, 1)
-  for _, rg in ipairs(h.rings) do
-    local a = (cover > 0) and clamp((rg.e - (front - soft)) / soft, 0, 1) or 0
-    a = a * a * (3 - 2 * a)
-    -- below the band the sky is a pale bright grey; a little warmer white right at the horizon
-    local pale = X.PALESKY:Lerp(C(150, 150, 156), clamp((20 - rg.e) / 20, 0, 1))
-    local col = pale:Lerp(X.BLACKSKY, a)
-    local tr = 1 - show
-    for _, p in ipairs(rg.parts) do p.Color = col; p.Transparency = tr end
+  local key = string.format("%.3f|%.1f|%.3f", cover, edge, show)
+  if h.key ~= key then
+    h.key = key
+    local soft = 20
+    local front = 90 - (90 - edge) * clamp(cover, 0, 1)
+    for _, rg in ipairs(h.rings) do
+      local a = (cover > 0) and clamp((rg.e - (front - soft)) / soft, 0, 1) or 0
+      a = a * a * (3 - 2 * a)
+      local pale = X.PALESKY:Lerp(C(150, 150, 156), clamp((20 - rg.e) / 20, 0, 1))
+      -- deep indigo, darkest at the zenith, lighter toward the band's lower edge
+      local night = X.ZENITH:Lerp(X.LOWNIGHT, clamp((90 - rg.e) / (90 - edge + 6), 0, 1) ^ 1.4)
+      local tr = 1 - show
+      for k, p in ipairs(rg.parts) do
+        local dv = rg.dirs[k] or V3(0, 1, 0)
+        local band = math.exp(-(math.abs(dv:Dot(h.bandN)) / 0.12) ^ 2) * 0.55
+        p.Color = pale:Lerp(night:Lerp(X.BAND, band), a); p.Transparency = tr
+      end
+    end
+    h.front = front
   end
-  for _, st in ipairs(h.stars) do st.Transparency = 1 - 0.8 * clamp((cover - 0.6) / 0.4, 0, 1) * show end
+  local front = h.front or 90
+  for _, st in ipairs(h.stars) do
+    local vis = (cover > 0) and clamp((st.el - (front - 6)) / 10, 0, 1) or 0
+    local tw = 0.5 + 0.5 * math.sin((t or 0) * st.tw + st.ph)
+    st.b.i.ImageTransparency = 1 - vis * show * (0.45 + 0.5 * tw)
+    st.b.g.Enabled = vis * show > 0.01
+    st.b.g.Size = UDim2.fromScale(st.sz * (0.85 + 0.3 * tw), st.sz * (0.85 + 0.3 * tw))
+  end
 end
 
 -- ===================== the drain: the world goes greyscale as a wave from the stone (in-engine, once) =====================
