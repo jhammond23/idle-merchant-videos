@@ -250,7 +250,9 @@ mk(943, "au_night", function(lt, dur, S, t)
   local rd = act(S, "Reader")
   local bookP = L + V3(0.6, 0.33, 3.0)                    -- it slid off the lectern's front onto the cobbles
   -- (the reader is not in this shot: the page and the boy)
-  H.hideNear(L, 8)
+  -- nobody stands between the page and the boy: clear the crowd around the line from the book to him
+  local bp0 = L + V3(0.6, 0.33, 3.0)
+  H.hideNear(bp0:Lerp(p, 0.45), (bp0 - p).Magnitude * 0.45 + 4)
   local bk = act(S, "BlankBook")
   if bk then
     bk:PivotTo(CF(bookP) * ANG(0, rad(-12), 0) * ANG(0, 0, rad(-3)))
