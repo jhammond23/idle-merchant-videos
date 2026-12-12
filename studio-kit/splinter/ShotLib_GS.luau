@@ -357,7 +357,7 @@ local function clearCam(S, cf, r, V)
     local h = m:FindFirstChild("Head") or m.PrimaryPart
     if h and not _G.GS_BOX[m] then
       local d = h.Position - cp; local dist = d.Magnitude
-      local near = dist < 5.5 or (dist < r and d:Dot(lv) > cosA * dist)
+      local near = dist < math.min(5.5, r) or (dist < r and d:Dot(lv) > cosA * dist)
       if near ~= (_G.GS_HID[m] or false) then
         _G.GS_HID[m] = near
         for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") or d:IsA("Decal") then d.LocalTransparencyModifier = near and 1 or 0 end end
