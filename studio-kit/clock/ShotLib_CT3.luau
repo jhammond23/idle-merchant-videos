@@ -241,7 +241,7 @@ local function kingKey(S, kg, draw, turn)
       i += 1
       local u0 = (i - 1) / 10; local u1 = i / 10
       local p0 = a:Lerp(b, u0) - V3(0, 1.1 * sin(pi * u0), 0); local p1 = a:Lerp(b, u1) - V3(0, 1.1 * sin(pi * u1), 0)
-      c.Size = V3(0.12, 0.12, (p1 - p0).Magnitude + 0.05); c.CFrame = CFrame.lookAt((p0 + p1) / 2, p1 + V3(0, 0, 1e-4))
+      c.Size = V3(0.07, 0.07, (p1 - p0).Magnitude + 0.03); c.CFrame = CFrame.lookAt((p0 + p1) / 2, p1 + V3(0, 0, 1e-4)); c.Color = C(222, 168, 52)
     end
   end
   return keyCF
@@ -264,8 +264,8 @@ mk(846, "ct_freeze", function(lt, dur, S, t)
   local u = sm(-0.15, dur + 0.15, lt)
   -- medium from his front-right, slightly low: his calm smile and the golden key rising from his collar into his hand, glinting
   local kk = (S._k2 and draw > 0.05) and S._k2.Position or kp + V3(0, -1.4, 0)
-  local aim = kp:Lerp(kk, H.knob(7, 0.45))
-  return look(kp + V3(lerp(H.knob(1, -9.5), H.knob(2, -8.5), u), H.knob(3, -0.2), H.knob(4, -3.8)), aim + V3(0, H.knob(5, -0.2), 0)), H.knob(6, 52), 0.0008
+  local aim = kp:Lerp(kk, H.knob(7, 0.5))
+  return look(kp + V3(lerp(H.knob(1, -9.5), H.knob(2, -8.5), u), H.knob(3, -0.6), H.knob(4, 3.0)), aim + V3(0, H.knob(5, -0.3), 0)), H.knob(6, 56), 0.0008
 end, {init = function(S)
   local f = H.props()
   local g = K.part(f, "GlintAt", V3(0.3, 0.3, 0.3), CF(0, -500, 0), C(255, 255, 255)); g.Transparency = 1
