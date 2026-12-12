@@ -244,8 +244,9 @@ function X.bird(par, s)
   local tail = part(b, "Tail", V3(0.7, 0.08, 0.8) * s, CF(), GREY2, M.SmoothPlastic)
   local parts = {Body = body, Breast = breast, Neck = neck, Head = head, Beak = beak, Tail = tail}
   for _, sd in ipairs({"L", "R"}) do
-    parts["Wing" .. sd] = K.ell(b, "Wing" .. sd, V3(1.25, 0.12, 0.9) * s, CF(), GREY, M.SmoothPlastic)
-    parts["Tip" .. sd] = K.ell(b, "Tip" .. sd, V3(1.1, 0.1, 0.6) * s, CF(), C(58, 60, 72), M.SmoothPlastic)
+    parts["Wing" .. sd] = K.ell(b, "Wing" .. sd, V3(1.3, 0.1, 0.72) * s, CF(), GREY, M.SmoothPlastic)
+    parts["Bar" .. sd] = part(b, "Bar" .. sd, V3(0.9, 0.11, 0.08) * s, CF(), C(64, 66, 78), M.SmoothPlastic)
+    parts["Tip" .. sd] = K.ell(b, "Tip" .. sd, V3(1.5, 0.08, 0.4) * s, CF(), C(58, 60, 72), M.SmoothPlastic)
   end
   for _, p in pairs(parts) do p.CastShadow = true end
   return {m = b, p = parts, s = s}
@@ -265,11 +266,14 @@ function X.birdPose(q, cf, flap, fold)
     local sh = cf * CF(sd * 0.35 * s, 0.25 * s, -0.1 * s)
     if fold > 0.5 then
       p["Wing" .. n].CFrame = cf * CF(sd * 0.45 * s, 0.12 * s, 0.25 * s) * ANG(0, sd * rad(-80), 0) * ANG(0, 0, sd * rad(70))
+      p["Bar" .. n].CFrame = cf * CF(sd * 0.47 * s, 0.1 * s, 0.3 * s) * ANG(0, sd * rad(-80), 0) * ANG(0, 0, sd * rad(70))
       p["Tip" .. n].CFrame = cf * CF(sd * 0.42 * s, 0.05 * s, 0.85 * s) * ANG(0, sd * rad(-85), 0) * ANG(0, 0, sd * rad(70))
     else
       local w1 = sh * ANG(0, 0, sd * flap) * CF(sd * 0.6 * s, 0, 0)
       p["Wing" .. n].CFrame = w1
-      p["Tip" .. n].CFrame = w1 * CF(sd * 0.6 * s, 0, 0) * ANG(0, 0, sd * flap * 0.5) * CF(sd * 0.45 * s, 0, 0.1 * s)
+      p["Bar" .. n].CFrame = w1 * CF(sd * 0.05 * s, 0.01 * s, 0.12 * s)
+      -- primaries: long, narrow, swept back
+      p["Tip" .. n].CFrame = w1 * CF(sd * 0.6 * s, 0, 0) * ANG(0, 0, sd * flap * 0.5) * ANG(0, sd * rad(-18), 0) * CF(sd * 0.62 * s, 0, 0.18 * s)
     end
   end
 end
