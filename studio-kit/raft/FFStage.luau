@@ -431,6 +431,7 @@ function G.rider(m, who, rs, seed)
   local top, face = F.Position, F.Position + F.LookVector * 10
   local r
   if who == "hero" then r = CA.heroOld(stage(), top, face)
+  elseif who == "kid" then r = CA.heroKid(stage(), top, face)
   elseif who == "old" then
     r = CA.oldRider(stage(), top, face)
     -- the first exile: a gnarled staff planted at his right hand, his banner planted at his left (both move with him)
@@ -668,5 +669,200 @@ G.SHOTS[653] = colossalSet
 G.SHOTS[654] = colossalSet
 G.SHOTS[655] = colossalSet
 G.SHOTS[656] = colossalSet   -- the first exile beat (plays before 655)
+
+-- =====================================================================================
+-- GATE 3 (12-11): the remaining serpent shots. Shots that share a set share one stage, so a take can film them back to back (runq).
+-- =====================================================================================
+local function snoutOf(m) local h = m.Head; return (h.CFrame * CF(0, h.Size.Y * 0.28, -h.Size.Z * 0.32)).Position end
+G.snoutOf = snoutOf
+local function moon(sz)
+  local mo = K.part(stage(), "BigMoon", V3(sz, sz, sz), CF(0, -3000, 0), C(228, 238, 255), M.Neon, Enum.PartType.Ball); mo.CastShadow = false
+  local ha = K.part(stage(), "BigMoonHalo", V3(sz * 2.1, sz * 2.1, sz * 2.1), CF(0, -3000, 0), C(110, 150, 220), M.Neon, Enum.PartType.Ball); ha.Transparency = 0.84; ha.CastShadow = false
+end
+local function stack(name, base, w, h, rng)
+  local f = K.model(name, stage())
+  local y = base.Y - 6; local k = 0
+  while y < base.Y + h do
+    k = k + 1
+    local ww = w * (1 - 0.45 * (y - base.Y) / h) * rng:NextNumber(0.85, 1.1)
+    local hh = rng:NextNumber(10, 18)
+    local p = K.part(f, "Rock" .. k, V3(ww, hh, ww * rng:NextNumber(0.8, 1.1)), CF(base.X + rng:NextNumber(-2, 2), y + hh / 2, base.Z + rng:NextNumber(-2, 2)) * ANG(rng:NextNumber(-0.08, 0.08), rng:NextNumber(0, 6.28), rng:NextNumber(-0.08, 0.08)), C(58, 60, 66), M.Slate)
+    y = y + hh * 0.8
+  end
+  return f
+end
+
+-- ---------- 614 / 618 / 619 / 620: the night rise. The hero's serpent comes up under the raft and lifts it high; then it carries him off at dawn ----------
+local NR_S = 2.6
+function G.nrPose(t, rb)
+  local r = (t < 23.2) and rb * math.clamp((t - 22.55) / 0.65, 0, 1) or (rb + (0.8 - rb) * sm(23.2, 26.6, t))
+  return {rise = r, arc = 0.12 + 0.3 * sm(23.2, 26.2, t), twist = 0.18 * sm(23.6, 26.4, t), headPitch = lerp(12, -6, sm(22.9, 24.4, t)), headYaw = 0, swim = 0.3 + t * 0.22, blink = 0, waterY = 0}
+end
+local function nightRise()
+  local P = O.night
+  nightLightServer()
+  local raft, kid = nightRaft({yaw = 20, face = V3(P.X + 14, 1.6, P.Z - 6)})
+  local m = G.serpent({name = "HeroSerp", variant = "hero", scale = NR_S, at = V3(P.X - 20, 0, P.Z + 150), yaw = 8, pose = G.nrPose(23.2, 0.2)})
+  -- the rise value at which the snout reaches the surface
+  local rb = 0.2
+  for r = 0.02, 0.9, 0.01 do SV.pose(m, {rise = r}); if snoutOf(m).Y > 0.5 then rb = r; break end end
+  SV.pose(m, G.nrPose(23.2, rb))
+  local sn = snoutOf(m)
+  G.put(m, "RiderSpot", m.Head.RiderSpot.WorldPosition + V3(P.X - sn.X, 0, P.Z - sn.Z))
+  m:SetAttribute("C0Pivot", m:GetPivot())
+  SV.pose(m, G.nrPose(22.0, rb))
+  moon(420)
+  G.spray("Break", V3(P.X, 0.2, P.Z), 1.6, {spread = 28})
+  for i = 1, 4 do G.spray("Ridge" .. i, V3(P.X, 0.2, P.Z), 1.0, {spread = 20}) end
+  for i = 1, 8 do G.cascade("Fall" .. i, 0.9) end
+  for i = 1, 2 do G.spray("Wake" .. i, V3(P.X, 0.2, P.Z), 1.1, {spread = 35}) end
+  -- 620: sea stacks along the dawn run toward the island
+  local Q0 = V3(61600, 0, 500); local d = (V3(O.island.X, 0, O.island.Z) - Q0).Unit; local sd = V3(-d.Z, 0, d.X)
+  local rng = Random.new(620)
+  for i = 1, 9 do
+    local side = (i % 2 == 0) and 1 or -1
+    stack("Stack" .. i, Q0 + d * (60 + i * 55) + sd * side * rng:NextNumber(42, 80), rng:NextNumber(14, 24), rng:NextNumber(28, 62), rng)
+  end
+  marks({raft = V3(P.X, 0.4, P.Z), rb = rb, q0 = Q0, qd = d})
+end
+G.SHOTS[614] = nightRise; G.SHOTS[618] = nightRise; G.SHOTS[619] = nightRise; G.SHOTS[620] = nightRise
+
+-- ---------- 623 / 626-629: the lagoon. Dozens surface in a wave toward camera; the training pair works in front ----------
+local function lagoonSet()
+  local L = O.lagoon
+  local rng = Random.new(12)
+  local cam0 = V3(L.X + 20, 30, L.Z - 290)
+  local n = 0
+  for row = 0, 5 do
+    local z = L.Z - 160 + row * 62
+    local cnt = 4 + row
+    for k = 1, cnt do
+      local x = L.X + (k - (cnt + 1) / 2) * ((300 + row * 30) / cnt) + rng:NextNumber(-14, 14)
+      local zz = z + rng:NextNumber(-14, 14)
+      local yaw = math.deg(math.atan2(-(cam0.X - x), -(cam0.Z - zz))) + rng:NextNumber(-30, 30)
+      local lod = row >= 3
+      n = n + 1
+      local m = G.serpent({name = "Lag" .. n, variant = ARMY[rng:NextInteger(1, #ARMY)] .. (lod and "_lod" or ""), scale = rng:NextNumber(1.0, 1.3) + row * 0.05, at = V3(x, 0, zz), yaw = yaw,
+        pose = {rise = 0, arc = 0, twist = 0}, rider = (row <= 3) and RIDERS[rng:NextInteger(1, #RIDERS)] or nil, rs = rng:NextNumber(0.8, 1.15), seed = n})
+      m:SetAttribute("Row", row)
+      if n % 8 == 0 then task.wait() end
+    end
+  end
+  -- the training pair, north of the crowd of serpents (facing west, side by side)
+  local kidS = G.serpent({name = "KidSerp", variant = "hero", scale = 1.0, at = V3(L.X - 10, 0, L.Z - 238), yaw = 90, pose = {rise = 0.42, arc = 0.2, headPitch = -4}, rider = "kid"})
+  local teach = G.serpent({name = "TeachSerp", variant = "teal", scale = 1.3, at = V3(L.X - 8, 0, L.Z - 216), yaw = 90, pose = {rise = 0.5, arc = 0.2, headPitch = -4}, rider = "Mira", rs = 1.05, seed = 3})
+  G.put(teach, "RiderSpot", V3(kidS.Head.RiderSpot.WorldPosition.X - 3, teach.Head.RiderSpot.WorldPosition.Y, kidS.Head.RiderSpot.WorldPosition.Z + 16))
+  for _, m in ipairs({kidS, teach}) do m:SetAttribute("C0Pivot", m:GetPivot()) end
+  local kh = kidS.Head.RiderSpot.WorldPosition
+  G.spray("KidSplash", V3(kh.X - 1, 0.2, kh.Z - 6), 1.2, {spread = 24})
+  for i = 1, 3 do G.spray("PairSpray" .. i, V3(kh.X, 0.2, kh.Z), 0.8) end
+  marks({kidTop = kh, cam0 = cam0, n = n})
+end
+for _, k in ipairs({623, 626, 627, 628, 629}) do G.SHOTS[k] = lagoonSet end
+
+-- ---------- 630 / 631: home through the fog ----------
+local function fogSet()
+  local hero = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.3, at = V3(64030, 0, -1540), yaw = 2, pose = {rise = 0.6, arc = 0.32, headPitch = -6}, paint = true, rider = "hero"})
+  hero:SetAttribute("C0Pivot", hero:GetPivot())
+  for i = 1, 2 do G.spray("Wake" .. i, V3(64030, 0.2, -1560), 0.9, {spread = 35}) end
+  local fb = K.part(stage(), "FogBank", V3(260, 30, 260), CF(64030, 18, -1640), C(255, 255, 255), M.SmoothPlastic); fb.Transparency = 1
+  K.emitter(fb, "Wisp", {rate = 0, col = C(226, 232, 240), s0 = 26, s1 = 48, a0 = 0.86, a1 = 1, l0 = 7, l1 = 11, v0 = 1, v1 = 3, spread = 180, acc = V3(0, 0, 0), dir = Enum.NormalId.Top, shape = Enum.ParticleEmitterShape.Box})
+  marks({h0 = hero:GetPivot().Position})
+end
+G.SHOTS[630] = fogSet; G.SHOTS[631] = fogSet
+
+-- ---------- 636 / 637: the head lowers to the pier tip; the kid steps off; the captain backs away ----------
+function G.dockPose(t)
+  local a = sm(56.2, 57.6, t); local b = sm(57.9, 58.9, t)
+  return {rise = lerp(0.6, 0.47, a) + 0.05 * b, arc = lerp(0.75, 0.9, a) + 0.1 * b, twist = 0.15, headPitch = lerp(-6, 16, a) + 10 * b, headYaw = -6 + 4 * b, swim = 0.2 + t * 0.2, blink = 0, waterY = 0}
+end
+local function dockSet()
+  local m = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.8, at = V3(64000, 0, -1700), yaw = 8, pose = G.dockPose(57.7), rider = "hero"})
+  local sn = snoutOf(m)
+  G.put(m, "RiderSpot", m.Head.RiderSpot.WorldPosition + (V3(63998, 8.0, -1843.5) - sn))
+  m:SetAttribute("C0Pivot", m:GetPivot())
+  SV.pose(m, G.dockPose(56.2))
+  local raft, kid = newKidRaft(V3(63998, 9, -1838))
+  local cap = CA.captain(stage(), V3(64002.5, 5, -1857.5), V3(63999, 5, -1840))
+  CA.pale(cap, 0.45)
+  for i = 1, 4 do G.cascade("Fall" .. i, 1.0) end
+  marks({deck = V3(63998, DECKTOP, -1851), capP = V3(64002.5, 5, -1857.5)})
+end
+G.SHOTS[636] = dockSet; G.SHOTS[637] = dockSet
+
+-- ---------- 643-646: the armada sweeps into the harbor ----------
+local function armadaSet()
+  local rng = Random.new(64)
+  local n = 0
+  local hero = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.4, at = V3(64010, 0, -1585), yaw = 0, pose = {rise = 0.72, arc = 0.3, headPitch = -6}, paint = true, rider = "hero"})
+  for row = 0, 7 do
+    local z = -1545 + row * 85
+    local cnt = 9 + row
+    for k = 1, cnt do
+      local x = 64000 + (k - (cnt + 1) / 2) * ((840 + row * 70) / cnt) + rng:NextNumber(-25, 25)
+      if not (row == 0 and math.abs(x - 64010) < 45) then
+        local lod = row >= 3
+        n = n + 1
+        local m = G.serpent({name = "Army" .. n, variant = ARMY[rng:NextInteger(1, #ARMY)] .. (lod and "_lod" or ""), scale = rng:NextNumber(1.05, 1.5) + row * 0.06, at = V3(x, 0, z + rng:NextNumber(-22, 22)),
+          yaw = rng:NextNumber(-14, 14), pose = {rise = rng:NextNumber(0.5, 0.9), arc = rng:NextNumber(-0.2, 0.5), twist = rng:NextNumber(-0.55, 0.55), swim = rng:NextNumber(0, 6), headPitch = rng:NextNumber(-10, 8)},
+          paint = true, rider = (not lod) and RIDERS[rng:NextInteger(1, #RIDERS)] or nil, rs = rng:NextNumber(0.8, 1.15), seed = n})
+        m:SetAttribute("Row", row)
+        if n % 8 == 0 then task.wait() end
+      end
+    end
+  end
+  -- three tall ones already in the harbor mouth, towering over the pier
+  local tw = {{63930, -1745, 2.3, 12}, {64085, -1715, 2.5, -10}, {64005, -1690, 2.7, 3}}
+  for i, q in ipairs(tw) do
+    n = n + 1
+    local m = G.serpent({name = "Tower" .. i, variant = ARMY[(i % #ARMY) + 1], scale = q[3], at = V3(q[1], 0, q[2]), yaw = q[4], pose = {rise = 0.95, arc = 0.25, twist = (i - 2) * 0.35, headPitch = 10}, paint = true, rider = RIDERS[i + 2], rs = 1.1, seed = 90 + i})
+    m:SetAttribute("Row", -1)
+  end
+  for _, m in ipairs(stage():GetChildren()) do if m:IsA("Model") and m:FindFirstChild("Body") then m:SetAttribute("C0Pivot", m:GetPivot()) end end
+  marks({n = n})
+end
+for _, k in ipairs({643, 644, 645, 646}) do G.SHOTS[k] = armadaSet end
+
+-- ---------- 647-650: the war paint (and the old raft lashed to the hero's neck) ----------
+local function paintSet()
+  local function painted(name, v, sc, at, yaw, pose)
+    local m = G.serpent({name = name, variant = v, scale = sc, at = at, yaw = yaw, pose = pose})
+    m:SetAttribute("UsePaintDecal", true); SV.setPaint(m, true)
+    m:SetAttribute("C0Pivot", m:GetPivot())
+    return m
+  end
+  painted("CoralP", "coral", 1.6, V3(63700, 0, -1300), 20, {rise = 0.72, arc = 0.3, twist = 0.2, headPitch = -4})
+  painted("GoldP", "gold", 1.5, V3(63860, 0, -1240), -15, {rise = 0.7, arc = 0.35, twist = -0.3, headPitch = -6})
+  painted("GreenP", "emerald", 1.5, V3(63935, 0, -1225), 10, {rise = 0.66, arc = 0.25, twist = 0.35, headPitch = -2})
+  local hero = painted("HeroSerp", "hero", 1.4, V3(64150, 0, -1290), -10, {rise = 0.7, arc = 0.3, twist = 0.15, headPitch = -6})
+  G.rider(hero, "hero")
+  -- the old raft, worn smooth, lashed to the neck like a shield (the client keeps it on its link)
+  local raft = W.raft(stage(), CF(64150, -200, -1290), {name = "ShieldRaft", s = 1.15, carve = {rot = 0}, tint = C(214, 200, 176)})
+  for i = 1, 3 do
+    local rope = K.part(stage(), "Lash" .. i, V3(0.35, 0.35, 9), CF(64150, -200, -1290), C(150, 120, 80), M.Fabric)
+  end
+  marks({})
+end
+for _, k in ipairs({647, 648, 649, 650}) do G.SHOTS[k] = paintSet end
+
+-- ---------- 651: a serpent nudges the captain off the dock ----------
+G.SHOTS[651] = function()
+  local cap = CA.captain(stage(), V3(63991.5, 5, -1856), V3(63980, 5, -1856))
+  local m = G.serpent({name = "NudgeSerp", variant = "coral", scale = 1.5, at = V3(63930, 0, -1800), yaw = 70, pose = {rise = 0.45, arc = 0.55, headPitch = 18, twist = 0.1}, paint = true, rider = "TownKidBea", rs = 0.85, seed = 4})
+  local sn = snoutOf(m)
+  G.put(m, "RiderSpot", m.Head.RiderSpot.WorldPosition + (V3(63989.5, 7.2, -1856) - sn))
+  m:SetAttribute("C0Pivot", m:GetPivot())
+  local m2 = G.serpent({name = "GrinSerp", variant = "gold", scale = 1.4, at = V3(63905, 0, -1890), yaw = 80, pose = {rise = 0.62, arc = 0.35, twist = -0.3, headPitch = -2}, paint = true, rider = "TownKidFinn", rs = 0.85, seed = 5})
+  local m3 = G.serpent({name = "GrinSerp2", variant = "pearl", scale = 1.4, at = V3(63930, 0, -1760), yaw = 40, pose = {rise = 0.66, arc = 0.25, twist = 0.35, headPitch = -2}, paint = true, rider = "Mira", rs = 1, seed = 6})
+  G.spray("CapSplash", V3(63984, 0.2, -1856), 1.3, {spread = 22})
+  -- seaweed for his head when he pops up
+  local sw = K.model("Seaweed", stage())
+  local rng = Random.new(51)
+  for i = 1, 7 do
+    local p = K.part(sw, "Weed" .. i, V3(0.25, rng:NextNumber(1.4, 2.6), 0.08), CF(0, -300, 0), C(48 + rng:NextInteger(0, 30), 110 + rng:NextInteger(0, 40), 50), M.SmoothPlastic)
+  end
+  marks({entry = V3(63984, 0, -1856)})
+end
+G.SHOTS[652] = colossalSet
 
 return G
