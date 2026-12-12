@@ -995,7 +995,7 @@ mkAt(656, 86.55, 87.18, "ff_storm", function(lt, dur, S, t)
   flutter(S, t)
   local rd = S.stage:FindFirstChild("Colossal_Rider")
   local F = rd and rd:GetPivot() or yawFrame(col.Head.RiderSpot)
-  local q = attrNums("FF656") or {-11, -7, -16, 0, 2.6, 0, 32}
+  local q = attrNums("FF656") or {-11, -4.5, -15, 0, 2.6, 0, 32}
   local u = sm(-0.4, dur + 0.4, lt)
   local pos = (F * CF(q[1], q[2], q[3] + 1.5 * u)).Position
   local tgt = (F * CF(q[4], q[5], q[6])).Position
