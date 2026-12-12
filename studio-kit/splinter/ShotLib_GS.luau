@@ -381,6 +381,10 @@ local function mk(n, light, fn, o)
       unhideAll()
       do local g0 = S.stage and S.stage:FindFirstChild("HillGiant"); if g0 then HG.wrists[g0] = nil end end
       if o.box then hideBox(o.box[1], o.box[2], o.box[3], o.box[4]) end
+      if o.hideGiant then
+        local g0 = S.stage and S.stage:FindFirstChild("HillGiant")
+        if g0 then for _, d in ipairs(g0:GetDescendants()) do if d:IsA("BasePart") then d.LocalTransparencyModifier = 1; _G.GS_BOX[d] = true end end end
+      end
       S._wr = nil; S._treesGone = nil; S._f0key = nil; S._kOff = nil
       K.light(light, o.over)
       if o.init then o.init(S, t1 - t0, t0) end
@@ -1018,8 +1022,8 @@ mk(751, "gs_gold", function(lt, dur, S, t)
   riverUpdate(S._coins, lt + 0.6, front); riverBodyUpdate(S._body, front - 8, 0.4 * sm(0, dur, lt))
   local kg = act(S, "King"); if kg then pose(kg, mix(P.gasp, P.gasp, 0, t, 1)); face(kg, "shock") end
   crowd(t, "gasp")
-  return look(O + V3(9, 1.6, -34), O + V3(0, 9, -88)), 58, 0.004
-end, {settle = 3, init = function(S) riverInit(S, 1400) end})
+  return look((O + V3(-9, 2.2, -28)):Lerp(O + V3(-8, 2.0, -31), sm(-0.5, dur + 0.5, lt)), O + V3(2, 10, -90)), 58, 0.004
+end, {settle = 3, hideGiant = true, init = function(S) riverInit(S, 1400) end})
 -- 752 like a river: high crane, the golden river snakes across the square
 mk(752, "gs_gold", function(lt, dur, S, t)
   local g = giant(S); if g then S._wr = {R = palmWrist(g, CF(O + V3(26, 6, -40)) * ANG(0, rad(150), 0))}; gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = -24, headYaw = -46, rightArm = "palmOut", reach = 1}) end
@@ -1048,7 +1052,7 @@ end})
 mk(754, "gs_gold", function(lt, dur, S, t)
   crowd(t, "wade")
   return look((O + V3(26, 5, 34)):Lerp(O + V3(23, 5.5, 30), sm(-0.5, dur + 0.5, lt)), O + V3(0, 3, 0)), 60, 0.002
-end, {settle = 3, init = function(S)
+end, {settle = 3, hideGiant = true, init = function(S)
   local sea = K.part(fx(S), "GoldSea", V3(150, 2.4, 128), CF(O + V3(0, 1.0, 0)), C(232, 180, 56), Enum.Material.Metal); sea.Reflectance = 0.25
   local tx = Instance.new("Texture"); tx.Texture = "rbxasset://textures/particles/sparkles_main.dds"; tx.StudsPerTileU = 3; tx.StudsPerTileV = 3; tx.Face = Enum.NormalId.Top; tx.Color3 = C(255, 240, 170); tx.Transparency = 0.2; tx.Parent = sea
   local rng = Random.new(8)
