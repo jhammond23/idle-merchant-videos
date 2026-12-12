@@ -323,6 +323,56 @@ function CA.hairFrom(m, donor, pat)
 end
 local PATCH = {C(150, 70, 60), C(90, 120, 150), C(170, 140, 90), C(110, 130, 80), C(200, 180, 140), C(180, 110, 70)}
 
+-- ===== the kid's cloth apron: curved canvas shells (CSG, built once in Edit into ServerStorage.CTApron) =====
+-- each piece is a slice of a vertical cylinder shell (radius R) so it curves round the body; offsets are stored torso-local.
+local APR_CANVAS, APR_HEM = C(222, 206, 170), C(150, 124, 90)
+function CA.makeApron(u, l)
+  local SSv = game:GetService("ServerStorage")
+  local old = SSv:FindFirstChild("CTApron"); if old then old:Destroy() end
+  local F = Instance.new("Folder"); F.Name = "CTApron"
+  local base = CF(0, 600, 0)
+  local function shell(name, limb, frontZ, w, h, yc, R, t, col, mat)
+    -- frontZ: torso-local z of the apex (outer surface, negative = in front); yc: torso-local y of the piece centre
+    local zc = frontZ + R
+    local o = K.part(workspace, "o", V3(h, 2 * R, 2 * R), base * CF(0, yc, zc) * ANG(0, 0, rad(90)), col, mat, Enum.PartType.Cylinder)
+    local i = K.part(workspace, "i", V3(h + 1, 2 * (R - t), 2 * (R - t)), base * CF(0, yc, zc) * ANG(0, 0, rad(90)), col, mat, Enum.PartType.Cylinder)
+    local bx = K.part(workspace, "b", V3(w, h, 0.6), base * CF(0, yc, frontZ + 0.3 - 0.02), col, mat)
+    local ok, sh = pcall(function() return o:SubtractAsync({i}) end)
+    local res
+    if ok and sh then sh.Parent = workspace; local ok2, r2 = pcall(function() return sh:IntersectAsync({bx}) end); if ok2 then res = r2 end; sh:Destroy() end
+    o:Destroy(); i:Destroy(); bx:Destroy()
+    if not res then return nil end
+    res.Name = name; res.UsePartColor = true; res.Color = col; res.Material = mat; res.Anchored = true; res.CanCollide = false; res.CanQuery = false; res.CanTouch = false; res.CastShadow = true
+    res:SetAttribute("Limb", limb); res:SetAttribute("Off", base:ToObjectSpace(res.CFrame))
+    res.Parent = F
+    return res
+  end
+  local fu = -((u.Z + 0.16) / 2 + 0.07)        -- just proud of the tunic front
+  local fl = -((l.Z + 0.24) / 2 + 0.07)
+  local R = 2.4
+  shell("ApronBib", "UpperTorso", fu, u.X * 0.74, u.Y * 0.66, -u.Y * 0.16, R, 0.05, APR_CANVAS, M.Fabric)
+  shell("ApronBibHem", "UpperTorso", fu - 0.012, u.X * 0.74, 0.07, u.Y * 0.16, R, 0.05, APR_HEM, M.Fabric)
+  shell("ApronSkirt", "LowerTorso", fl, l.X * 1.0, l.Y * 2.5, -l.Y * 0.8, R, 0.05, APR_CANVAS, M.Fabric)
+  shell("ApronSkirtHem", "LowerTorso", fl - 0.012, l.X * 1.0, 0.08, -l.Y * 0.8 - l.Y * 1.25 + 0.06, R, 0.05, APR_HEM, M.Fabric)
+  -- two stitched patches near the centre line (where the curve is almost flat): a darker stitched border, the patch cloth inside
+  shell("PatchStitch", "LowerTorso", fl - 0.012, 0.5, 0.44, -l.Y * 1.05, R, 0.04, C(96, 74, 52), M.Fabric)
+  shell("Patch", "LowerTorso", fl - 0.022, 0.42, 0.36, -l.Y * 1.05, R, 0.04, C(132, 150, 168), M.Fabric)
+  shell("PatchStitch", "UpperTorso", fu - 0.012, 0.38, 0.34, -u.Y * 0.3, R, 0.04, C(96, 74, 52), M.Fabric)
+  shell("Patch", "UpperTorso", fu - 0.022, 0.31, 0.27, -u.Y * 0.3, R, 0.04, C(186, 150, 104), M.Fabric)
+  F.Parent = SSv
+  return #F:GetChildren()
+end
+-- weld the stored apron pieces onto a kid (server or Edit); returns true if the cloth apron was used
+local function clothApron(m)
+  local ok, SSv = pcall(function() return game:GetService("ServerStorage") end)
+  local F = ok and SSv and SSv:FindFirstChild("CTApron"); if not F then return false end
+  for _, pc in ipairs(F:GetChildren()) do
+    local c = pc:Clone()
+    if not weld(m, pc:GetAttribute("Limb"), c, pc:GetAttribute("Off")) then return false end
+  end
+  return true
+end
+
 -- ===== the sweeper kid: copper hair, freckles, sky-blue tunic, a patched canvas apron, broom and bucket =====
 local SKY, SKY2, CANVAS = C(120, 186, 236), C(92, 160, 218), C(232, 220, 192)
 function CA.kid(par, pos, face, o)
@@ -338,19 +388,14 @@ function CA.kid(par, pos, face, o)
   local col = part(m, "TunicCollar", V3(u.X * 0.66, 0.2, u.Z + 0.22), CF(), SKY2, M.Fabric); weld(m, "UpperTorso", col, CF(0, u.Y * 0.47, 0))
   for _, a in ipairs({"LeftUpperArm", "RightUpperArm"}) do local s = sz(m, a); local sl = part(m, "Sleeve", V3(s.X + 0.14, s.Y * 0.7, s.Z + 0.14), CF(), SKY, M.Fabric); weld(m, a, sl, CF(0, s.Y * 0.14, 0))
     local cuff = part(m, "Cuff", V3(s.X + 0.18, 0.18, s.Z + 0.18), CF(), SKY2, M.Fabric); weld(m, a, cuff, CF(0, -s.Y * 0.2, 0)) end
-  -- the patched canvas apron (front), its neck strap and waist ties, a pocket with a rag
-  local ap = part(m, "Apron", V3(u.X * 0.78, u.Y * 0.62, 0.08), CF(), CANVAS, M.Fabric); weld(m, "UpperTorso", ap, CF(0, -u.Y * 0.18, -(u.Z / 2 + 0.12)))
-  local ap2 = part(m, "ApronSkirt", V3(l.X * 0.96, l.Y * 2.4, 0.08), CF(), CANVAS, M.Fabric); weld(m, "LowerTorso", ap2, CF(0, -l.Y * 0.75, -(l.Z / 2 + 0.14)))
-  local strap = part(m, "ApronStrap", V3(u.X * 0.64, 0.14, u.Z + 0.3), CF(), C(200, 186, 156), M.Fabric); weld(m, "UpperTorso", strap, CF(0, u.Y * 0.32, 0))
-  local tie = part(m, "ApronTie", V3(l.X + 0.32, 0.18, l.Z + 0.32), CF(), C(200, 186, 156), M.Fabric); weld(m, "LowerTorso", tie, CF(0, l.Y * 0.35, 0))
-  local pk = part(m, "Pocket", V3(0.9, 0.7, 0.06), CF(), C(214, 200, 170), M.Fabric); weld(m, "LowerTorso", pk, CF(-l.X * 0.22, -l.Y * 0.5, -(l.Z / 2 + 0.2)))
-  local rag = part(m, "Rag", V3(0.5, 0.5, 0.1), CF(), C(220, 90, 70), M.Fabric); weld(m, "LowerTorso", rag, CF(-l.X * 0.28, -l.Y * 0.18, -(l.Z / 2 + 0.22)) * ANG(0, 0, rad(20)))
-  local rng = Random.new(3)
-  for i = 1, 4 do
-    local p = part(m, "Patch", V3(rng:NextNumber(0.4, 0.6), rng:NextNumber(0.35, 0.55), 0.05), CF(), PATCH[rng:NextInteger(1, #PATCH)], M.Fabric)
-    if i <= 2 then weld(m, "UpperTorso", p, CF(rng:NextNumber(-0.4, 0.4), rng:NextNumber(-0.5, -0.1), -(u.Z / 2 + 0.17)) * ANG(0, 0, rng:NextNumber(-0.4, 0.4)))
-    else weld(m, "LowerTorso", p, CF(rng:NextNumber(-0.4, 0.4), -l.Y * rng:NextNumber(0.6, 1.3), -(l.Z / 2 + 0.19)) * ANG(0, 0, rng:NextNumber(-0.4, 0.4))) end
+  -- the patched canvas apron: curved cloth shells (CA.makeApron) with thin straps; old flat panels only as a fallback
+  if not clothApron(m) then
+    local ap = part(m, "Apron", V3(u.X * 0.74, u.Y * 0.62, 0.04), CF(), APR_CANVAS, M.Fabric); weld(m, "UpperTorso", ap, CF(0, -u.Y * 0.18, -((u.Z + 0.16) / 2 + 0.03)))
+    local ap2 = part(m, "ApronSkirt", V3(l.X * 0.96, l.Y * 2.4, 0.04), CF(), APR_CANVAS, M.Fabric); weld(m, "LowerTorso", ap2, CF(0, -l.Y * 0.75, -((l.Z + 0.24) / 2 + 0.03)))
   end
+  local strap = part(m, "ApronStrap", V3(u.X * 0.6, 0.1, u.Z + 0.22), CF(), APR_HEM, M.Fabric); weld(m, "UpperTorso", strap, CF(0, u.Y * 0.36, 0))
+  local tie = part(m, "ApronTie", V3(l.X + 0.3, 0.12, l.Z + 0.3), CF(), APR_HEM, M.Fabric); weld(m, "LowerTorso", tie, CF(0, l.Y * 0.38, 0))
+  local rag = part(m, "Rag", V3(0.34, 0.46, 0.06), CF(), C(176, 84, 64), M.Fabric); weld(m, "LowerTorso", rag, CF(l.X * 0.36, l.Y * 0.05, -((l.Z + 0.24) / 2 + 0.06)) * ANG(0, 0, rad(-12)))
   -- stitch marks round two patches
   m:SetAttribute("IsKid", true)
   CA.heroFace(m, o.face or "overlooked")
