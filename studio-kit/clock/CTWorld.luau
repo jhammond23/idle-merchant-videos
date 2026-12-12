@@ -615,9 +615,10 @@ function W.castle(par)
   local keep = cg and cg.Set:FindFirstChild("Upper ward and the royal keep")
   if keep then
     local m = keep:Clone()
+    local cz = m:FindFirstChild("Stone causeway to the upper ward"); if cz then cz:Destroy() end
     for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") then d.Anchored = true end end
     local cf, sz = m:GetBoundingBox()
-    m:PivotTo(CF(O.X + 330, 96 + sz.Y / 2, O.Z - 520) * ANG(0, rad(200), 0) * cf:ToObjectSpace(m:GetPivot()))
+    m:PivotTo(CF(O.X + 330, 99 + sz.Y / 2, O.Z - 520) * ANG(0, rad(200), 0) * cf:ToObjectSpace(m:GetPivot()))
     T:FillBlock(CF(O.X + 330, 98, O.Z - 520), V3(sz.X + 30, 8, sz.Z + 30), M.LeafyGrass)
     T:FillBlock(CF(O.X + 330, 80, O.Z - 520), V3(sz.X + 70, 30, sz.Z + 70), M.Grass)
     m.Name = "Keep"; m.Parent = Cs
