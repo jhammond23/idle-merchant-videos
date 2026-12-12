@@ -831,10 +831,9 @@ mk(635, "ff_gold", function(lt, dur, S, t)
   local m = act(S, "HeroSerp")
   local rS = mark(S, "rS")
   local tS = 54.25   -- the snout breaks the surface on "rose"
-  local x = (t - 53.85) / 2.6
-  local rise = clamp((x <= 0) and 0 or (0.9 * (1 - (1 - x) ^ 3.2)), 0, 0.9)
-  if x >= 1 then rise = 0.9 end
-  spose(S, m, {rise = rise, swim = 0.2 + t * 0.35, headPitch = lerp(26, -6, sm(54.2, 55.9, t)), arc = 0.1 + 0.15 * sm(55, 56.2, t), headYaw = -6})
+  local x = clamp((t - 53.85) / 2.6, 0, 1)
+  local rise = (t <= 53.85) and 0 or 0.62 * (1 - (1 - x) ^ 3.2)
+  spose(S, m, {rise = rise, swim = 0.2 + t * 0.35, headPitch = lerp(26, -6, sm(54.2, 55.9, t)), arc = 0.1 + 0.65 * sm(54.5, 56.0, t), headYaw = -6, twist = 0.15 * sm(54.5, 56, t)})
   -- the raft rides the snout once it is up
   local raft, kid = act(S, "KidRaft"), act(S, "LittleKid")
   local h = m.Head
@@ -845,7 +844,7 @@ mk(635, "ff_gold", function(lt, dur, S, t)
     local cf
     if sn.Y > S._r0.Position.Y then
       local f = V3(h.CFrame.LookVector.X, 0, h.CFrame.LookVector.Z).Unit
-      cf = CF(sn + V3(0, 0.5, 0)) * (S._r0 - S._r0.Position) * ANG(rad(6) * sin(t * 3), 0, rad(4) * cos(t * 2.4))
+      cf = ((h.CFrame - h.CFrame.Position) + sn) * CF(0, 0.55, 0) * ANG(0, rad(90), 0) * ANG(rad(3) * sin(t * 3), 0, rad(3) * cos(t * 2.4))
     else
       cf = S._r0 * CF(0, sin(t * 2.2) * 0.1, 0)
     end
@@ -860,12 +859,14 @@ mk(635, "ff_gold", function(lt, dur, S, t)
   tick(S, S._cr, t, {look = h.Position})
   -- camera: low on the dock boards, tilting up with the head
   local u = sm(-0.5, dur + 0.5, lt)
-  local pos = V3(63995.2, 5.7, -1850.6) + V3(0, 0.3 * u, -0.6 * u)
-  local tgt = V3(63991, 3, -1832):Lerp(h.Position + V3(0, -6, 0), sm(54.0, 55.0, t))
-  return look(pos, tgt), 80, 0.002 + 0.02 * math.exp(-((t - tS - 0.1) / 0.18) ^ 2)
+  local pos = V3(63996.5, 5.8, -1853.6) + V3(0, 0.2 * u, 0.6 * u)
+  local R0 = mark(S, "raft")
+  local tgt = (R0 + V3(0, 6, 0)):Lerp(h.Position + V3(0, -14, 0), sm(54.0, 55.4, t))
+  return look(pos, tgt), 84, 0.002 + 0.02 * math.exp(-((t - tS - 0.1) / 0.18) ^ 2)
 end, {need = {"HeroSerp", "KidRaft", "LittleKid", "Erupt"}, focus = 30, focusR = 80, far = 0.08,
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._spl = nil
+    hideNear("Town", {V3(63996.5, 0, -1853.6)}, 7)
     riderInit(S)
     S._cr = crowd(S, town(V3(64000, 5, -1880), 70), {{"gasp", 5}, {"idle", 1}}, 54.3, 0.5, "shock")
     local l = {act(S, "LittleKid")}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)

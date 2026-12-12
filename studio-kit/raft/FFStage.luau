@@ -570,22 +570,29 @@ end
 G.SHOTS[615] = function() nightEye(615) end
 G.SHOTS[617] = function() nightEye(617) end
 
--- ---------- 635: the eruption under the new kid's raft ----------
-local ERP = V3(63991, 0.4, -1832)
+-- ---------- 635: the eruption. It bows over the dock at the end; the raft sits where its snout breaks the surface ----------
+local function lerp(a, b, x) return a + (b - a) * x end
+local function sm(a, b, t) local x = math.clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x) end
+function G.eruptPose(t)
+  local x = math.clamp((t - 53.85) / 2.6, 0, 1)
+  local rise = (t <= 53.85) and 0 or 0.62 * (1 - (1 - x) ^ 3.2)
+  return {rise = rise, swim = 0.2 + t * 0.35, headPitch = lerp(26, -6, sm(54.2, 55.9, t)), arc = 0.1 + 0.65 * sm(54.5, 56.0, t), headYaw = -6, twist = 0.15 * sm(54.5, 56, t)}
+end
 G.SHOTS[635] = function()
-  local raft, kid = newKidRaft(ERP)
-  local m = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.5, at = V3(ERP.X, 0, ERP.Z + 40), yaw = 15, pose = {rise = 0, arc = 0.1, headPitch = 18}, rider = "hero"})
-  -- the rise at which the snout breaks the surface; shift so the snout comes up right under the raft
+  local m = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.8, at = V3(64000, 0, -1700), yaw = 8, pose = G.eruptPose(56.4), rider = "hero"})
   local h = m.Head
   local function snout() return (h.CFrame * CF(0, h.Size.Y * 0.28, -h.Size.Z * 0.32)).Position end
-  local rS = 0.3
-  for r = 0, 1, 0.02 do SV.pose(m, {rise = r}); if snout().Y > 0.3 then rS = r; break end end
+  -- the head ends bowing over the water just off the pier tip
   local sp = snout()
-  G.put(m, "RiderSpot", m.Head.RiderSpot.WorldPosition + V3(ERP.X - sp.X, 0, ERP.Z - sp.Z))
-  SV.pose(m, {rise = 0})
-  G.spray("Erupt", V3(ERP.X, 0.2, ERP.Z), 2.2, {spread = 25})
+  G.put(m, "RiderSpot", m.Head.RiderSpot.WorldPosition + V3(63999 - sp.X, 0, -1824 - sp.Z))
+  -- where the snout first breaks the surface: the kid's raft waits there
+  local at = V3(63991, 0.4, -1832)
+  for t = 53.85, 56.2, 0.02 do SV.pose(m, G.eruptPose(t)); local q = snout(); if q.Y > 0.3 then at = V3(q.X, 0.4, q.Z); break end end
+  local raft, kid = newKidRaft(at)
+  SV.pose(m, G.eruptPose(53.0))
+  G.spray("Erupt", V3(at.X, 0.2, at.Z), 2.2, {spread = 25})
   for i = 1, 8 do G.cascade("Fall" .. i, 1.2) end
-  marks({rS = rS, raft = ERP})
+  marks({raft = at})
 end
 
 -- ---------- 641: the whole sea stands up behind the hero ----------
