@@ -303,9 +303,9 @@ function X.glowEye(par, name, scale)
   local lp = invis(F, "Light", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   local h = {F = F, s = scale, hold = hold, lp = lp, hist = {}}
   h.light = K.plight(lp, C(200, 218, 255), 0, 4 * scale, false)
-  h.halo = X.bb(hold, "glow", 0.5 * scale, C(170, 194, 255), {br = 1.4, off = V3(0, 0, 0.12 * scale), name = "Halo"})
-  h.core = X.bb(hold, "core", 0.13 * scale, C(238, 244, 255), {br = 2.5, off = V3(0, 0, 0.14 * scale), name = "Core"})
-  h.glint = X.bb(hold, "star4", 0.55 * scale, C(226, 236, 255), {br = 2, off = V3(0, 0, 0.15 * scale), name = "Glint"})
+  h.halo = X.bb(hold, "glow", 0.5 * scale, C(170, 194, 255), {br = 1.4, off = V3(0, 0, 0.3 * scale), name = "Halo"})
+  h.core = X.bb(hold, "core", 0.13 * scale, C(238, 244, 255), {br = 2.5, off = V3(0, 0, 0.32 * scale), name = "Core"})
+  h.glint = X.bb(hold, "star4", 0.55 * scale, C(226, 236, 255), {br = 2, off = V3(0, 0, 0.34 * scale), name = "Glint"})
   h.sheath, h.line, h.haze = {}, {}, {}
   for k = 1, NR do
     h.haze[k] = X.bb(hold, "glow", 0.6 * scale, C(80, 92, 196), {br = 1, name = "Haze"})
