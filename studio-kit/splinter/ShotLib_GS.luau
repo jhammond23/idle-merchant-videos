@@ -837,7 +837,8 @@ mk(734, "gs_noon", function(lt, dur, S, t)
     local hold = gpart(g, "PinchPoint"); S._sw.CFrame = hold.WorldCFrame * S._off
   end
   local tt = gpart(g, "ThumbTip"); local tp = tt and tt.WorldPosition or O + V3(0, 130, 100)
-  return look(tp + V3(34, 10, -26), tp + V3(0, 6, 0)), 44, 0.002
+  local cu = sm(-0.5, dur + 0.5, lt)
+  return look(tp + V3(70, 25, -60):Lerp(V3(60, 22, -52), cu), tp + V3(0, 10, 0)), 50, 0.002
 end, {settle = 3})
 
 -- 735 his sigh blew: the face, eyes closing, a great sigh
