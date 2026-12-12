@@ -290,7 +290,7 @@ function X.eyes(m)
     local beams = {}
     -- the smoke ribbon: a thin bright line and a widening smoky sheath (tiled smoke, drifting), plus a particle stream of silver smoke
     -- (1) a thin bright core, (2) an additive silver smoke sheath, (3) a non-additive pale blue-indigo veil so the ribbon still reads against the pale sky band
-    for j, spec in ipairs({{0.06, 0.02, 0.3, "", Enum.TextureMode.Stretch, 1}, {0.16, 0.95, 0.5, K.SPR.smoke, Enum.TextureMode.Wrap, 1}, {0.2, 0.9, 0.45, "", Enum.TextureMode.Stretch, 0.25}}) do
+    for j, spec in ipairs({{0.09, 0.03, 0.1, "", Enum.TextureMode.Stretch, 1}, {0.16, 0.95, 0.5, K.SPR.smoke, Enum.TextureMode.Wrap, 1}, {0.3, 1.3, 0.25, "", Enum.TextureMode.Stretch, 0.5}}) do
       local b = Instance.new("Beam"); b.Name = "Smoke" .. j; b.Attachment0 = a0; b.Attachment1 = a1
       b.Width0 = spec[1]; b.Width1 = spec[2]; b.FaceCamera = true; b.LightEmission = spec[6]; b.LightInfluence = 0; b.Segments = 24
       b.Texture = spec[4]; b.TextureMode = spec[5]; b.TextureSpeed = 0.35; b.TextureLength = 1.4
