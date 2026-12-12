@@ -346,6 +346,9 @@ local function mk(n, light, fn, o)
     update = function(t, k, S)
       K.light(light, S._over or o.over)
       local a, b, c = fn(t - t0, t1 - t0, S, t)
+      for _, m in ipairs(S.stage:GetChildren()) do
+        if m:GetAttribute("IsKid") and KIDFACE[m] == nil then kidFace(m, m:GetAttribute("HeroFace") or "overlooked") end
+      end
       local ca = workspace:GetAttribute("GSCAM")
       if ca and ca ~= "" then local q = {}; for w in ca:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; return look(V3(q[1], q[2], q[3]), V3(q[4], q[5], q[6])), q[7] or 60, 0.001 end
       return a, b, c
