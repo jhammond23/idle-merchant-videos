@@ -540,7 +540,8 @@ mk(711, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 0, sigh = 0.5 + 0.5 * sin(lt * 3), blink = 1, rightArm = "buried"})
   if S._birds then birdsUpdate(S._birds, lt, 0.2) end
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((O + V3(-66, 28.5, 64)):Lerp(O + V3(-62, 29.5, 64), u), O + V3(-30, 70, 260)), 62, 0.003 + 0.004 * sm(0.1, 0.4, lt) * (1 - sm(0.9, 1.4, lt))
+  -- from high beyond the castle: towers and roofs below, the whole green hill beyond the wall, the bird cloud bursting off it
+  return look((O + V3(-60, 150, -300)):Lerp(O + V3(-56, 148, -292), u), O + V3(-15, 95, 180)), 50, 0.003 + 0.004 * sm(0.1, 0.4, lt) * (1 - sm(0.9, 1.4, lt))
 end, {init = function(S) S._birds = birds(S, O + V3(-30, 150, 220), 46, 7) end})
 
 -- 712 everybody calls it thunder: townsfolk look up at a cloudless sky, puzzled
@@ -548,7 +549,7 @@ mk(712, "gs_noon", function(lt, dur, S, t)
   crowd(t, "puzzle")
   local u = sm(-0.5, dur + 0.5, lt)
   return look((O + V3(-24, 2.0, 34)):Lerp(O + V3(-22, 2.2, 31), u), O + V3(-14, 30, 4)), 58, 0.002
-end)
+end, {clear = 0.01})
 
 -- 713 I haul rocks at the quarry: low tracking beside the kid carrying a rock bigger than his torso, dusty sunbeams
 mk(713, "gs_quarry", function(lt, dur, S, t)
