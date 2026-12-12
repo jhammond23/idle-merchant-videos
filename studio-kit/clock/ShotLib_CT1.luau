@@ -154,13 +154,13 @@ mk(808, "ct_noon", function(lt, dur, S, t)
   if kg then
     -- both hands lift the giant silver bowl to his lips; it tips toward him a little more on each gulp
     local sl = 0.5 + 0.5 * sin(lt * 5)
-    seat(kg, {neck = {-0.22 - 0.08 * sl, 0, 0}, waist = {-0.1, 0, 0}, rs = {H.knob(8, 1.1), 0, H.knob(9, 0.5)}, re = {H.knob(10, 1.2), 0, 0}, ls = {H.knob(8, 1.1), 0, -H.knob(9, 0.5)}, le = {H.knob(10, 1.2), 0, 0}}, lt, 1)
+    seat(kg, {neck = {-0.22 - 0.08 * sl, 0, 0}, waist = {-0.1, 0, 0}, rs = {H.knob(8, 1.5), 0, H.knob(9, 0.3)}, re = {H.knob(10, 0.4), 0, 0}, ls = {H.knob(8, 1.5), 0, -H.knob(9, 0.3)}, le = {H.knob(10, 0.4), 0, 0}}, lt, 1)
     H.fc(kg, {Funneler = 0.9, JawDrop = 0.15, LeftEyeClosed = 0.85, RightEyeClosed = 0.85, LeftCheekRaiser = 0.6, RightCheekRaiser = 0.6, BrowLowerer = 0})
     local hd = kg:FindFirstChild("Head")
     if hd then hp = hd.Position; hcf = hd.CFrame end
     local bw = act(S, "TableBowl")
     -- the king faces -X: the bowl stands in front of his mouth, tipped toward him (its near rim at his lips)
-    if bw then bw:PivotTo(CF(hp + V3(H.knob(5, -2.63), H.knob(6, -0.44), 0)) * ANG(0, 0, -rad(H.knob(7, 22) + 4 * sl))) end
+    if bw then bw:PivotTo(CF(hp + V3(H.knob(5, -2.5), H.knob(6, -0.55), 0)) * ANG(0, 0, -rad(H.knob(7, 20) + 4 * sl)) * ANG(0, rad(90), 0)) end
     local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(-0.6, 4.52, 1.4)) * ANG(0, rad(20), rad(90))) end
   end
   -- two townsfolk by the table nod knowingly (the two watchers nearest the table's south end)
@@ -172,10 +172,10 @@ mk(808, "ct_noon", function(lt, dur, S, t)
   end
   -- a 3/4 medium close-up from his right: eyes shut in bliss over the rim, steam curling; then a quick tilt to the nodders
   local pan = sm(1.55, 1.95, lt)
-  local cam = hp + V3(H.knob(1, -4.6), H.knob(2, 2.0), H.knob(3, 7.6))
+  local cam = hp + V3(H.knob(1, -6.2), H.knob(2, 3.2), H.knob(3, 3.2))
   local nodAt = SOUP + V3(-8, 5, 9)
-  local aim = (hp + V3(-1.3, -0.4, 0)):Lerp(nodAt, pan)
-  return look(cam + V3(0, 0.3 * pan, 0), aim), lerp(H.knob(4, 44), 48, pan), 0.0015 + 0.012 * (sm(1.55, 1.7, lt) - sm(1.7, 1.95, lt))
+  local aim = (hp + V3(-1.6, -0.5, 0.3)):Lerp(nodAt, pan)
+  return look(cam + V3(0, 0.3 * pan, 0), aim), lerp(H.knob(4, 40), 48, pan), 0.0015 + 0.012 * (sm(1.55, 1.7, lt) - sm(1.7, 1.95, lt))
 end, {far = 0.3, focus = 6, focusR = 5})
 
 -- ===================== 809 the blacksmith hit the clock so hard (low angle from the cobbles; sparks) =====================
