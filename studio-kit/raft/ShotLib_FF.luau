@@ -851,13 +851,13 @@ mk(635, "ff_gold", function(lt, dur, S, t)
   if not m:GetAttribute("C0Pivot") then m:SetAttribute("C0Pivot", m:GetPivot()) end
   local P0 = m:GetAttribute("C0Pivot")
   m:PivotTo(P0)
-  spose(S, m, {rise = rise, swim = 0.2 + t * 0.35, headPitch = lerp(34, -6, sm(54.9, 56.0, t)), arc = 0.1 + 0.65 * sm(54.9, 56.0, t), headYaw = -6, twist = 0.15 * sm(54.9, 56, t)})
+  spose(S, m, {rise = rise, swim = 0.2 + t * 0.35, headPitch = lerp(-2, -6, sm(54.9, 56.0, t)), arc = 0.1 + 0.65 * sm(54.9, 56.0, t), headYaw = -6, twist = 0.15 * sm(54.9, 56, t)})
   -- the raft rides the snout once it is up
   local raft, kid = act(S, "KidRaft"), act(S, "LittleKid")
   local h = m.Head
   local sn = (h.CFrame * CF(0, h.Size.Y * 0.28, -h.Size.Z * 0.32)).Position
   -- straight up: hold the snout under the raft while it rises, then let it ease over to its bow above the dock
-  local R0 = mark(S, "raft")
+  local R0 = S._R635 or mark(S, "raft")
   local w = 1 - sm(54.95, 56.05, t)
   local dl = V3(R0.X - sn.X, 0, R0.Z - sn.Z) * w
   m:PivotTo(P0 + dl)
@@ -869,7 +869,7 @@ mk(635, "ff_gold", function(lt, dur, S, t)
     local cf
     if sn.Y > S._r0.Position.Y then
       local f = V3(h.CFrame.LookVector.X, 0, h.CFrame.LookVector.Z).Unit
-      cf = ((h.CFrame - h.CFrame.Position) + sn) * CF(0, 0.55, 0) * ANG(0, rad(90), 0) * ANG(rad(3) * sin(t * 3), 0, rad(3) * cos(t * 2.4))
+      cf = CFrame.lookAt(sn, sn + f) * CF(0, 0.55, 0) * ANG(rad(-22) * w, 0, 0) * ANG(0, rad(90), 0) * ANG(rad(3) * sin(t * 3), 0, rad(3) * cos(t * 2.4))   -- tipped toward the lens while it is lifted, so the kid on it reads
     else
       cf = S._r0 * CF(0, sin(t * 2.2) * 0.1, 0)
     end
@@ -885,13 +885,30 @@ mk(635, "ff_gold", function(lt, dur, S, t)
   -- camera: low on the dock boards, tilting up with the head
   local u = sm(-0.5, dur + 0.5, lt)
   local pos = V3(63996.5, 5.8, -1853.6) + V3(0, 0.2 * u, 0.6 * u)
-  local R0 = mark(S, "raft")
-  local tgt = (R0 + V3(0, 6, 0)):Lerp(h.Position + V3(0, -14, 0), sm(54.0, 55.4, t))
+  local R0 = S._R635 or mark(S, "raft")
+  local rp = raft and raft:GetPivot().Position or h.Position
+  local tgt = (R0 + V3(0, 6, 0)):Lerp(rp + V3(0, -12, 0), sm(54.0, 54.9, t))   -- the tilt keeps the little raft in frame as it is lifted
   return look(pos, tgt), 84, 0.002 + 0.02 * math.exp(-((t - tS - 0.1) / 0.18) ^ 2)
 end, {need = {"HeroSerp", "KidRaft", "LittleKid", "Erupt"}, focus = 30, focusR = 80, far = 0.08, over = {clock = 15.8, lat = -30},   -- the sun behind the lens
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._spl = nil
     hideNear("Town", {V3(63996.5, 0, -1853.6)}, 7)
+    -- the raft waits just off the pier tip, in front of the lens: the snout comes straight up under it, close to camera
+    local Rn = V3(63997, 0.4, -1800)
+    S._R635 = Rn
+    do
+      local raft, kid = act(S, "KidRaft"), act(S, "LittleKid")
+      local R0m = mark(S, "raft")
+      if raft and R0m and not raft:GetAttribute("Moved635") then
+        local dv = V3(Rn.X - R0m.X, 0, Rn.Z - R0m.Z)
+        raft:PivotTo(raft:GetPivot() + dv); raft:SetAttribute("Moved635", true)
+        if kid then kid:PivotTo(kid:GetPivot() + dv) end
+        for _, nm in ipairs({"Erupt", "EruptFoam"}) do local p = S.stage:FindFirstChild(nm); if p then p.CFrame = p.CFrame + dv end end
+      end
+      -- the server seated the hero at the final (56.4) pose, then sank the serpent: put it back in that pose so his offset caches right
+      local hs = act(S, "HeroSerp")
+      if hs then SV.pose(hs, {rise = 0.62, swim = 0.2 + 56.4 * 0.35, headPitch = -6, arc = 0.75, headYaw = -6, twist = 0.15}) end
+    end
     -- the pier-tip lamps and the near rail stand in the eyeline: out for this shot (restored at the next shot)
     local pier = workspace.FF:FindFirstChild("Pier", true)
     if pier then for _, p in ipairs(pier:GetChildren()) do
@@ -965,7 +982,7 @@ end
 local COLOVER = {rays = 0.16, atmD = 0.11, haze = 0.7, cloud = {0.7, 0.72, Color3.fromRGB(86, 124, 104)}}
 -- the water mountain swelling on the horizon (652-653): a cosine hump of terrain water, written on this client as it grows.
 -- 654 cuts to the server's own dome (same place, about the same size).
-local DOME = {rb = 330, hmax = 165, n = 14}
+local DOME = {x = 64700, z = 1500, rb = 320, hmax = 165, n = 14}   -- just beside the colossal's head mark, clear of the island (nearest land 343)
 local function attrN(name) local a = workspace:GetAttribute(name); if not a or a == "" then return nil end; local q = {}; for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; return q end
 local function domeClear()
   local d = _G.FF_DOME; if not d then return end
@@ -974,7 +991,7 @@ local function domeClear()
 end
 _G.FF_DOMECLR = domeClear
 local function domeWrite(S, h)
-  local H = mark(S, "head"); if not H then return end
+  local H = V3(DOME.x, 0, DOME.z)
   local d = _G.FF_DOME
   if d and h < d.h - 0.5 then domeClear(); d = nil end
   if d and h - d.h < 2.5 then return end
@@ -989,21 +1006,27 @@ local function domeH(t) return DOME.hmax * sm(80.9, 84.9, t) end
 local function domeTick(S, t)
   local h = domeH(t)
   domeWrite(S, h)
-  local H = mark(S, "head")
+  local H = V3(DOME.x, 0, DOME.z)
   local grow = (domeH(t + 0.05) - h) / 0.05
   for i = 1, DOME.n do
     local p = S.stage:FindFirstChild("DomeSpray" .. i)
     if p then
       local a = i * pi * 2 / DOME.n
       p.CFrame = CF(H.X + cos(a) * DOME.rb * 0.72, 0.19 * h + 1, H.Z + sin(a) * DOME.rb * 0.72)
-      for _, em in ipairs(p:GetChildren()) do if em:IsA("ParticleEmitter") then em.Rate = (h > 6) and clamp(grow * 0.5, 3, 30) * ((em.Name == "Mist") and 0.5 or 1) or 0 end end
+      for _, em in ipairs(p:GetChildren()) do if em:IsA("ParticleEmitter") then em.Rate = (h > 6) and clamp(grow * 0.5, 3, 30) * ((em.Name == "Mist") and 0.1 or 1) or 0 end end
     end
   end
   return h
 end
 local STORMC = {}; for k, v in pairs(K.PRE.ff_storm) do STORMC[k] = v end; for k, v in pairs(COLOVER) do STORMC[k] = v end
+-- 652/653: the colossal's arching back would break the surface behind the island before the reveal: keep all of it deep until 654
+local function sinkCol(S, col)
+  local dv = V3(0, -3000, 0)
+  col:PivotTo(col:GetPivot() + dv)
+  local e = S._roff and S._roff[col]; if e then e[1]:PivotTo(e[1]:GetPivot() + dv) end
+end
 mk(653, "ff_storm", function(lt, dur, S, t)
-  colTick(S, t)
+  sinkCol(S, colTick(S, t))
   domeTick(S, t)
   local u = sm(-0.5, dur + 0.5, lt)
   local q = attrN("FF653") or {63815, 20, 422, 64420, 95, 1290, 52}
@@ -1475,19 +1498,26 @@ mk(637, "ff_gold", function(lt, dur, S, t)
   local P0 = mark(S, "capP")
   local x = eout((t - 57.95) / 0.7)
   if cap then
-    S._cap0 = S._cap0 or cap:GetPivot()
+    S._cap0 = S._cap0 or (cap:GetPivot() + V3(-1.2, 0, 7.5))   -- a step nearer the head, so he and its looming jaw share the frame
     cap:PivotTo(S._cap0 + V3(0.4 * x, 0, -3.6 * x))
     M.idle(cap, t, 0.2); M.over(cap, {waist = {0.3 * x, 0, 0}, neck = {0.35, 0, 0}, rs = {1.4 + 0.3 * sin(t * 7), 0, 0.5}, re = {1.2, 0, 0}, ls = {1.2, 0, -0.5}, le = {1.4, 0, 0}, rh = {-0.35 * x, 0, 0}, rk = {-0.5 * x, 0, 0}})
     M.lookAt(cap, m.Head.Position, 0.8)
+    -- dynamic head: a gasp (jaw dropped, lips rounded, brows and lids up), trembling
+    local fc = cap.Head:FindFirstChildOfClass("FaceControls")
+    if fc then
+      local j = 0.62 + 0.08 * sin(t * 17)
+      for k, v in pairs({JawDrop = j, Funneler = 0.35, LeftUpperLipRaiser = 0.35, RightUpperLipRaiser = 0.35, LeftLowerLipDepressor = 0.5, RightLowerLipDepressor = 0.5, LipsTogether = 0,
+        LeftEyeUpperLidRaiser = 0.9, RightEyeUpperLidRaiser = 0.9, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9, LeftOuterBrowRaiser = 0.8, RightOuterBrowRaiser = 0.8}) do pcall(function() fc[k] = v end) end
+    end
   end
   tick(S, S._cr, t, {look = m.Head.Position})
-  local rd = S.stage:FindFirstChild(m:GetAttribute("Rider") or "")
-  local F = rd and rd:GetPivot() or m.Head.CFrame
+  -- a long-lens medium on him from just behind the serpent's head: its jaw looms at the frame edge, the gasping town behind him
   local ch = cap and cap.Head.Position or P0
   local u = sm(-0.4, dur + 0.4, lt)
-  local cam = (F * CF(3.6, 3.4, 4.6 - 0.6 * u)).Position
+  local cam = V3(64008, 6.5, -1826 - 1.2 * u)
   S._fd637 = (cam - ch).Magnitude
-  return look(cam, ch + V3(0, -0.6, 0)), 46, 0.0012
+  local q = attrNums("FF637") or {-2.6, -0.6, 4, 40}
+  return look(cam, ch + V3(q[1], q[2], q[3])), q[4], 0.0012
 end, {need = {"HeroSerp", "Captain"}, focus = function(lt, dur, S) return S._fd637 or 16 end, focusR = 8, far = 0.25, init = function(S) dockInit(S); S._cap0 = nil end})
 
 -- ================= 643-646  the armada sweeps into the harbor =================
@@ -1675,6 +1705,7 @@ end, {need = {"NudgeSerp", "Captain", "Seaweed"}, focus = 34, focusR = 20, far =
 mk(652, "ff_storm", function(lt, dur, S, t)
   S._ffOver = lerpPre(K.PRE.ff_clear, STORMC, sm(81.3, 82.9, t))   -- the light goes storm-green
   local col = colTick(S, t)
+  sinkCol(S, col)
   domeTick(S, t)
   local turn = sm(81.5, 82.7, t)
   for i, m in ipairs(S._fg) do spose(S, m, {headYaw = lerp(m:GetAttribute("yaw0") or 0, yawTo(m, mark(S, "head")), turn), headPitch = 8 * turn}) end
@@ -1687,7 +1718,7 @@ mk(652, "ff_storm", function(lt, dur, S, t)
   local H = mark(S, "head")
   local P = rd and rd:GetPivot().Position or hero.Head.Position
   local d = flat(H - P); local sd = V3(-d.Z, 0, d.X)
-  local q = attrNums("FF652") or {11, 3.5, 4, 80, 12, 48}
+  local q = attrNums("FF652") or {17, 2.5, 4.5, 80, 16, 50}
   local cam = P - d * (q[1] - 1.5 * u) + sd * q[2] + V3(0, q[3], 0)
   return look(cam, P + d * q[4] + V3(0, q[5], 0)), q[6], 0.0012
 end, {need = {"Colossal", "HeroSerp", "DomeSpray1"}, focus = 12, focusR = 8, far = 0.12, over = COLOVER,
@@ -1695,6 +1726,13 @@ end, {need = {"Colossal", "HeroSerp", "DomeSpray1"}, focus = 12, focusR = 8, far
     colInit(S)
     local rng = Random.new(652)
     for _, m in ipairs(S._fg) do m:SetAttribute("yaw0", rng:NextNumber(-40, 40)) end
+    -- two of the army in front of him, in frame, so their heads are seen turning to the dome
+    local hero = act(S, "HeroSerp"); local H = mark(S, "head")
+    local P = hero.Head.Position; local d = flat(H - P); local sd = V3(-d.Z, 0, d.X)
+    for name, off in pairs({Army5 = {70, -16}, Army6 = {112, 22}}) do
+      local m = act(S, name)
+      if m then local hp = m.Head.Position; local tg = P + d * off[1] + sd * off[2]; m:PivotTo(m:GetPivot() + V3(tg.X - hp.X, 0, tg.Z - hp.Z)); spose(S, m, {}) end
+    end
     local h = act(S, "HeroSerp_Rider"); if h then pcall(HF.prepareHead, h); pcall(HF.set, h, "determined") end
   end})
 
