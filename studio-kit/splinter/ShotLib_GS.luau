@@ -775,7 +775,9 @@ mk(731, "gs_noon", function(lt, dur, S, t)
   hangKid(S, g, t, 0.5)
   if S._birds then birdsUpdate(S._birds, lt, -0.2) end
   local sh = gpart(g, "ShoulderR"); local sp = sh and sh.Position or O + V3(0, 160, 120)
-  return look(O + V3(130, 3, 150), sp + V3(0, 10, 0)), 64, 0.003
+  -- low on the meadow west of the wall, past his great stone toes: trees tumbling off the shoulder toward us, the face above
+  local u = sm(-0.5, dur + 0.5, lt)
+  return look((O + V3(-300, 6, 60)):Lerp(O + V3(-292, 7, 64), u), O + V3(-15, 135, 110)), 62, 0.003
 end, {settle = 3, init = function(S) S._birds = birds(S, O + V3(20, 170, 150), 24, 13) end})
 
 -- 732 the sword was a splinter in his thumb: over the amber eye to the thumb, the kid hanging on the hilt
