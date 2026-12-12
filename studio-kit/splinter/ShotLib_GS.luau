@@ -1119,7 +1119,7 @@ mk(757, "gs_gold", function(lt, dur, S, t)
   end
   local hd = kd and kd:FindFirstChild("Head"); local hp = hd and hd.Position or O + V3(0, 5, 92)
   local cu = sm(-0.5, dur + 0.5, lt)
-  return look((hp + V3(5.2, 0.6, 3.6)):Lerp(hp + V3(4.4, 0.4, 3.0), cu), hp:Lerp(hands, 0.45)), 46, 0.001
+  return look((hp + V3(8, 1.6, 7)):Lerp(hp + V3(6.8, 1.3, 6), cu), hp:Lerp(hands, 0.5) + V3(0, -0.3, -0.5)), 50, 0.001
 end, {settle = 3, focus = 6})
 -- 758 then the giant opened his other hand: medium on the hand turning open
 mk(758, "gs_gold", function(lt, dur, S, t)
