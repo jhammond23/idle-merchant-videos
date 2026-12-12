@@ -16,6 +16,21 @@
 - **s845 is split in two:** s845 (91.253-92.868, "It was never the soup.") is the over-the-shoulder shot from the dragon's back down to the king on a long lens, so his face and lips read from 75 studs. s852 (92.868-94.319, "It was the key.") is closer on the king, calm and amused, looking up in daylight.
 - **Keys and times:** s801-s849 keep their numbers; the split-off shots are 851 and 852 (see `times.txt` when filming).
 - **Sun:** `GeographicLatitude` 48 at noon puts the sun in the south, so the clock face on the south face of the tower is sunlit.
+- **Gate 1 staging changes (camera reasons):**
+  - **Frame 0 (s801):** camera far back and low at the south of the square; the dragon high in the north-west diving south-east so it never covers the clock; the kid big in front with the key up. The title is added in the edit.
+  - **s802:** the "snap zoom" is a fast dolly push at V 46, not a telephoto zoom. Narrow lenses (V < 25) smear distant geometry in this engine; the same rule applies to s845 (fixed at filming: closer camera, V 25 or more, instead of a long lens from 75 studs).
+  - **s807:** the three portraits hang **stacked on one wall** (oldest at the top) on a blue velvet hanging, and the camera **cranes down** past all three: 100 years ago (sepia), 50 (faded), last year (bright), the same young face in each. They are 3D painted shadow boxes (ViewportFrames don't render in captures).
+  - **s808:** the king lifts the giant bowl two-handed and slurps over the rim, eyes shut in bliss, steam rising; then the quick tilt to the nodders. His chair seat is raised so he sits at table height.
+  - **s810:** a **chase camera flies beside the spinning hammer** (whoosh trail) high over the square, then whips down to a wide on the forge as it lands on the anvil.
+  - **s812:** worm's-eye from in front of the prince: his shouting face and pointing arm low in frame, the giant clock high above.
+  - **s818:** over the kid's right shoulder; the key lies flat in the mesh between the great wheel and the pinion, crowned bow toward him. The pendulum hangs **stuck mid-swing** (24 degrees) in all gear-room shots until the key is pulled.
+  - **s823:** thicker freeze ring with a faint frost tint on the cobbles inside it.
+  - **s827:** side-on from above the west roofs so the whole S-curve of the ribbon reads from jaws to cobbles; the kid stands in the open by the frozen fountain looking up.
+  - **s831:** one still tableau from the tower-door side, so both faces read: the prince's smug frozen smile under the turned bucket, the kid's grin.
+  - **s839:** a wider, lower orbit (17 studs) so the dragon's back and both wings frame the kid against the sky.
+  - **s843:** from the king's front-right: his empty open hand in the foreground, his calm smile above it (dutch tilt kept).
+  - **s844-s847:** when he stands he steps out to the north end of the dais, clear of the table. The second key is drawn face-on and hangs on a fine gold chain.
+  - **s849:** the camera looks straight down the eye's own gaze; the kid's tiny bright reflection sits in the black pupil.
 
 ## The world (all new; nothing from the Splinter or Fish Food sets)
 | Set | Look |
@@ -23,8 +38,8 @@
 | The square: cobbles, a round stone fountain in the middle (three tiers), market stalls, bunting, a pigeon flock, the blacksmith's open forge on one side, the king's outdoor soup table (white cloth, giant silver soup bowl, a fat gold bag on the table) | `ct_noon` |
 | The clock tower: the tallest thing in town, stone, a huge clock face (gold numerals on blue) with both hands stuck at 12, a bird's nest in the hands, a wide oak door at the base where the townsfolk queue | `ct_noon` |
 | Inside the tower: a spiral staircase seen from the top (a perfect spiral pattern), then the gear room: wheels bigger than the kid, rusty brown teeth, a pendulum, one shiny golden key with a little crown on its bow jammed in the biggest wheel | `ct_tower` |
-| The castle hall: three old portraits of the king in a row, painted 100, 50 and 1 year ago (sepia, faded colour, bright colour), the king identical and young in all three | `ct_noon` (window light) |
-| The sky: the king's red dragon (CreatureLib dragon, red and gold), flying over the rooftops on a loop before the freeze | |
+| The castle hall: three old portraits of the king stacked on one wall (oldest at the top), painted 100, 50 and 1 year ago (sepia, faded colour, bright colour), the king identical and young in all three | `ct_noon` (window light) |
+| The sky: the king's red dragon (Ember, red-orange and gold, see Builder changes), flying over the rooftops on a loop before the freeze | |
 
 ## Cast
 - **The kid (hero):** house Hero, a patched apron over a sky-blue tunic, a broom, a wooden mop bucket. Faces: `overlooked`, `shocked`, `determined`, `grin`, and `winning` at s839.
@@ -50,10 +65,10 @@
 | 804 | 5.14-6.64 | whole town stopped. | The busy square from above; everything snaps still mid-motion (a juggler's balls, a falling apple, a running dog). | Bird's-eye, whip pan in: pattern and scale. | ct_freeze | sound cuts out for 0.3 s |
 | 805 | 6.64-8.20 | The king pays a bag of gold | The king at his soup table in the square, holding up a fat gold bag, grinning. | Low angle past the bag: greed and power. | ct_noon | coins jingle |
 | 806 | 8.20-9.73 | to whoever starts the clock. | A long queue of townsfolk at the tower door. | Tracking down the queue to the door. | ct_noon | crowd murmur |
-| 807 | 9.73-12.39 | The king hasn't aged a day in all that time. | The castle hall: three portraits of the king, 100, 50 and 1 year old paintings, the same young face in each. | Slow slide along the three portraits: the plant, seen. | ct_noon | a curious pluck |
+| 807 | 9.73-12.39 | The king hasn't aged a day in all that time. | The castle hall: three portraits of the king, 100, 50 and 1 year old paintings, the same young face in each. | Slow crane down the three stacked portraits: the plant, seen. | ct_noon | a curious pluck |
 | 808 | 12.39-15.06 | Everybody says his secret is the royal soup. | The king slurping from a giant silver bowl, steam rising; two townsfolk nod knowingly. | Close-up on the king's happy slurp, then a quick tilt to the nodding townsfolk. | ct_noon | a long slurp |
 | 809 | 15.06-16.62 | The blacksmith hit the clock so hard, | The blacksmith swings his hammer into the tower's iron gear door; sparks. | Low angle from the cobbles: the strongest man in town. | ct_noon | comedic; huge clang |
-| 810 | 16.62-18.63 | his hammer bounced back to his | The hammer flies backwards across the whole square and lands on the anvil in his forge (lands about 18.42). | Whip pan following the hammer, ending wide on the forge. | ct_noon | whoosh, clang |
+| 810 | 16.62-18.63 | his hammer bounced back to his | The hammer flies backwards across the whole square and lands on the anvil in his forge (lands about 18.42). | Chase camera flying beside the hammer, whipping down to a wide on the forge. | ct_noon | whoosh, clang |
 | 851 | 18.63-19.32 | forge. | (split from s810) The blacksmith's face drops: jaw open, empty hands. | Close-up, a fast comic reaction. | ct_noon | |
 | 811 | 19.32-20.70 | The young prince shouted, | The prince (kid-sized, gold tabard) stomps in front of the tower. | Dutch tilt, low: the bully's first look. | ct_noon | |
 | 812 | 20.70-23.20 | "Clock, I order you to tick!" | The prince points up and shouts at the clock. Lip sync. | Worm's-eye past the prince up to the giant clock face: tiny boss, giant clock. | ct_noon | prince voice |
@@ -71,7 +86,7 @@
 | 824 | 47.60-49.05 | Birds hung in the air. | The pigeon flock frozen mid-wingbeat. | The camera glides through the flock (only the camera moves). | ct_freeze | |
 | 825 | 49.05-51.07 | The fountain froze like glass. | The fountain's arcs of water frozen solid and glassy, drops hanging. | Orbit around the fountain that ends on a stop. | ct_freeze | a glassy ring |
 | 826 | 51.07-53.34 | The king's dragon stopped in the sky. | From the dragon's eye, pull out to the whole red dragon frozen mid-flight over the roofs, wings wide. | Pull-back reveal, low angle: size. | ct_freeze | low brass |
-| 827 | 53.34-56.63 | The dragon's fire hung over the square like an orange ribbon. | SHARE MOMENT: the fire ribbon curving from the dragon's mouth down to the square; the kid tiny below, looking up. | Extreme wide, slow crane up. | ct_freeze | epic peak |
+| 827 | 53.34-56.63 | The dragon's fire hung over the square like an orange ribbon. | SHARE MOMENT: the fire ribbon curving from the dragon's mouth down to the square; the kid tiny below, looking up. | Extreme wide, side-on from above the west roofs, slow crane up. | ct_freeze | epic peak |
 | 828 | 56.63-58.69 | I was the only one who could move. | The kid walks through the frozen crowd: people mid-laugh, a hanging apple he steps around. | Tracking beside him at kid height. | ct_freeze | playful returns |
 | 829 | 58.69-60.62 | The prince was frozen by the door, | The prince frozen mid-throw at the tower door. | Orbit around the frozen prince, ending on a stop. | ct_freeze | |
 | 830 | 60.62-62.35 | with my bucket raised high. | The bucket over the prince's head, water leaving it in a frozen sheet; his smug frozen face in frame. | Low angle up at the bucket and face. | ct_freeze | |
