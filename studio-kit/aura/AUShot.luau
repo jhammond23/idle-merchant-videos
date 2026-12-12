@@ -241,8 +241,8 @@ function H.key(m, a, col)
     local r = Instance.new("Attachment"); r.Name = "AURim"; r.Position = V3(-1.2, 1.4, 1.6); r.Parent = hd
     local l2 = Instance.new("PointLight"); l2.Name = "Rim"; l2.Range = 4; l2.Shadows = false; l2.Parent = r
   end
-  local l = at:FindFirstChild("Key"); l.Brightness = 1.6 * a; l.Color = col or C(246, 246, 255); l.Enabled = a > 0.01
-  local r = hd:FindFirstChild("AURim"); local l2 = r and r:FindFirstChild("Rim"); if l2 then l2.Brightness = 1.2 * a; l2.Color = C(214, 222, 255); l2.Enabled = a > 0.01 end
+  local l = at:FindFirstChild("Key"); l.Brightness = 0.6 * a; l.Color = col or C(246, 246, 255); l.Enabled = a > 0.01
+  local r = hd:FindFirstChild("AURim"); local l2 = r and r:FindFirstChild("Rim"); if l2 then l2.Brightness = 0.7 * a; l2.Color = C(214, 222, 255); l2.Enabled = a > 0.01 end
 end
 function H.hideClient(name, on) local f = X.folder():FindFirstChild(name); if f then H.hide(f, on) end end
 

@@ -143,7 +143,8 @@ mk(937, "au_night", function(lt, dur, S, t)
     H.fc(pr, {JawDrop = 0.25, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9, LeftUpperLidRaiser = 0.6, RightUpperLidRaiser = 0.6})
     H.key(pr, 1)
   end
-  H.world(S, t, {pillarMul = H.knob(9, 0.45)})
+  H.world(S, t, {pillarMul = H.knob(9, 0.25)})
+  S._cover = {ex = -0.25, bloom = 0.25, bthr = 2.0}
   H.crowd(t, "gasp", {at = hp0})
   local h = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
@@ -187,15 +188,15 @@ mk(947, "au_night", function(lt, dur, S, t)
   local head = H.PRINCE + V3(0, 4.1, 0)
   if pr then
     H.place(pr, H.PRINCE + toH * 1.6, H.PRINCE + toH * 10)
-    pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {-0.2 * up, 0, 0}}))
+    pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {-0.25 * up, 0, 0}}))
     H.fc(pr, {JawDrop = 0.65, LeftBrowRaiser = 0.9, RightBrowRaiser = 0.9, LeftUpperLidRaiser = 0.8 + 0.2 * up, RightUpperLidRaiser = 0.8 + 0.2 * up})
     local hd = pr:FindFirstChild("Head"); if hd then head = hd.Position end
     H.key(pr, 1 - 0.5 * sh)
   end
   local side = V3(toH.Z, 0, -toH.X)
-  local cam = head + toH * H.knob(1, 3.2) + side * H.knob(2, 0.6) + V3(0, H.knob(3, 0.7), 0)
+  local cam = head + toH * H.knob(1, 3.0) + side * H.knob(2, 0.6) + V3(0, H.knob(3, -0.35), 0)
   X.pebblesSet(H.pebbles(), 1, t, STOP, cam)
-  return look(cam, head + V3(0, H.knob(5, 0.1), 0)), H.knob(7, 50), 0.0006 + 0.004 * sm(T.shadow, T.shadow + 0.2, t) * (1 - sm(T.shadow + 0.3, T.shadow + 0.7, t))
+  return look(cam, head + V3(0, H.knob(5, 0.25), 0)), H.knob(7, 50), 0.0006 + 0.004 * sm(T.shadow, T.shadow + 0.2, t) * (1 - sm(T.shadow + 0.3, T.shadow + 0.7, t))
 end, {far = 0.4, focus = 2.8, focusR = 2})
 
 mk(938, "au_night", function(lt, dur, S, t)
@@ -350,10 +351,10 @@ mk(941, "au_night", function(lt, dur, S, t)
   end
   local push = sm(0, T.bookDrop - K.LS[41], lt)
   local head = rd and rd:FindFirstChild("Head") and rd.Head.Position or (cf0 * CF(0, 4.4, 1.7)).Position
-  local cam = (cf0 * CF(0.7, 0, lerp(-3.4, -2.4, push))).Position + V3(0, head.Y + 0.6 - LECT.Y, 0)
+  local cam = (cf0 * CF(0.9, 0, lerp(-6.2, -5.0, push))).Position + V3(0, head.Y + 1.5 - LECT.Y, 0)
   local aim = head:Lerp(BOOKP + V3(0, 0.6, 0), sm(T.bookDrop + 0.05, T.bookDrop + 0.5, t))
-  return look(cam, aim), H.knob(7, 54), 0.0006
-end, {far = 0.3, focus = 2.6, focusR = 3, camClear = 6})
+  return look(cam, aim), H.knob(7, 50), 0.0006
+end, {far = 0.3, focus = 5.5, focusR = 3, camClear = 6})
 
 -- 942 she whispered, "In a thousand years, (close-up, eye level, a very slow push, shallow focus; lip sync from 73.453)
 mk(942, "au_night", function(lt, dur, S, t)

@@ -854,12 +854,14 @@ function X.drainTerrain(w)
 end
 
 -- one-way grey for a subtree (the staged principals after the drain); keep(d) -> true leaves d in colour
+-- the staged principals go a DARKER grey than the world (no lift, x0.74): pale faces and clothes read as grey, not as white blobs
+local function dgrey(c, f) local g = K.grey(c, 0); f = f or 0.74; return Color3.new(g.R * f, g.G * f, g.B * f) end
 function X.greyNow(root, keep)
   local saved = DR.items; local savedP = DR.prepped; local savedS = DR.state
   DR.items = {}
   for _, d in ipairs(root:GetDescendants()) do
     if not (keep and keep(d)) and not d:GetAttribute("KeepColour") then
-      if d:IsA("BasePart") then table.insert(DR.items, {d = d, k = "part", c0 = d.Color, cg = K.grey(d.Color, 0.16), r = 0, tex = d:IsA("MeshPart") and d.TextureID or nil})
+      if d:IsA("BasePart") then table.insert(DR.items, {d = d, k = "part", c0 = d.Color, cg = dgrey(d.Color), r = 0, tex = d:IsA("MeshPart") and d.TextureID or nil})
       elseif d:IsA("Texture") or d:IsA("Decal") then table.insert(DR.items, {d = d, k = "tex", c0 = d.Color3, r = 0})
       elseif d:IsA("SurfaceAppearance") then table.insert(DR.items, {d = d, k = "sa", c0 = d.Color, r = 0})
       elseif d:IsA("Shirt") or d:IsA("Pants") then table.insert(DR.items, {d = d, k = "cloth", c0 = d.Color3, r = 0, tmpl = d:IsA("Shirt") and d.ShirtTemplate or d.PantsTemplate})
@@ -872,9 +874,9 @@ function X.greyNow(root, keep)
     else
       local d = it.d
       if it.k == "part" then d.Color = it.cg; if it.tex and it.tex ~= "" then d.TextureID = "" end
-      elseif it.k == "tex" then d.Color3 = K.grey(it.c0, 0.25)
+      elseif it.k == "tex" then d.Color3 = dgrey(it.c0, 0.8)
       elseif it.k == "sa" then
-        if d.Parent and d.Parent.Name == "Head" then local sk = SKIN_HEAD; local y = lum(sk); local t = Color3.new(y / sk.R, y / sk.G, y / sk.B); local mx = math.max(t.R, t.G, t.B); d.Color = Color3.new(t.R / mx, t.G / mx, t.B / mx)
+        if d.Parent and d.Parent.Name == "Head" then local sk = SKIN_HEAD; local y = lum(sk); local t = Color3.new(y / sk.R, y / sk.G, y / sk.B); local mx = math.max(t.R, t.G, t.B) / 0.72; d.Color = Color3.new(t.R / mx, t.G / mx, t.B / mx)
         else d:Destroy() end
       elseif it.k == "cloth" then if d:IsA("Shirt") then d.ShirtTemplate = "" else d.PantsTemplate = "" end end
     end
