@@ -763,7 +763,8 @@ mk(730, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = lerp(0.62, 0.86, u), slide = lerp(0.72, 0.85, u), blink = lerp(0.7, 0.05, sm(0.2, 1.0, lt)), brow = 0.3, headYaw = -20 * u, rightArm = "rise", rise = lerp(0.9, 0.93, u)})
   hangKid(S, g, t, 0.5)
   local hp = headPos(g)
-  return look(O + V3(70, 34, 66), hp + V3(0, -6, 0)), 46, 0.002
+  -- out in front of him (west), a little below the eyes: the face rising into frame, eyes opening
+  return look((O + V3(-176, 176, 134)):Lerp(O + V3(-164, 179, 138), u), hp + V3(0, -10, 0)), 54, 0.002
 end, {settle = 3})
 
 -- 731 trees slid off his shoulders like crumbs: low on the meadow looking up the shoulder
