@@ -335,7 +335,8 @@ local PAD = 0.3
 local function mk(n, light, fn, o)
   o = o or {}
   local t0, t1 = K.LS[n - 700], K.LS[n - 699]
-  L[n] = {t0 = t0 - PAD, t1 = t1 + PAD, light = light, settle = o.settle or 2, need = o.need, quick = o.quick, far = o.far or 0.2, focusR = o.focusR or 60,
+  local PD = (n <= 703) and PAD or 0.15
+  L[n] = {t0 = t0 - PD, t1 = t1 + PD, light = light, settle = o.settle or 2, need = o.need, quick = o.quick, far = o.far or 0.2, focusR = o.focusR or 60,
     focus = function(t, S) local d = o.focus; if type(d) == "function" then return d(t - t0, t1 - t0, S) end; return d or 80 end,
     init = function(S)
       pcall(function() workspace.Terrain.Decoration = false end)
