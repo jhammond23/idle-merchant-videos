@@ -344,8 +344,8 @@ mk(912, "au_noon", function(lt, dur, S, t)
   H.crowd(t, "cheer", {at = H.PRINCE})
   local f = V3(-1, 0, 6).Unit; local side = V3(f.Z, 0, -f.X)
   local snap = sm(twice, twice + 0.18, lt)
-  local head = H.PRINCE + V3(0, 3.0, 0) + f * 0.9
-  local cam = H.PRINCE + side * H.knob(1, 14) + V3(0, H.knob(2, 3.2), 0)
+  local head = (pr and pr:FindFirstChild("Head") and pr.Head.Position) or (H.PRINCE + V3(0, 3.0, 0) + f * 0.9)
+  local cam = H.PRINCE + side * H.knob(1, -11) + V3(0, H.knob(2, 2.4), 0)
   local aim = (H.PRINCE + V3(0, 3.8, 0)):Lerp(head, snap)
   return look(cam, aim), lerp(H.knob(7, 56), 16, snap), 0.001
 end, {far = 0.2, focus = 14, focusR = 6, over = {bloom = 0.25}})
@@ -354,7 +354,7 @@ end, {far = 0.2, focus = 14, focusR = 6, over = {bloom = 0.25}})
 -- 914 I walked up slowly, chewing a piece of straw (profile track at knee height through the crowd)
 mk(914, "au_noon", function(lt, dur, S, t)
   H.park(S, {"Hero", "Prince"})
-  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, H.heroAt(t)); pose(pr, P.strut); face(pr, "smile") end
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, (H.heroAt(t))); pose(pr, P.strut); face(pr, "smile") end
   H.world(S, t, {pillarMul = 0.8})
   H.crowd(t, "idle", {at = H.heroAt(t)})
   local h, p, d = heroWalk(S, t, {walk = true})
@@ -435,7 +435,7 @@ end, {far = 0.5, focus = 4, focusR = 1.5})
 -- 920 and walked away (high from the top of the stone, past the dove, locked)
 mk(920, "au_noon", function(lt, dur, S, t)
   H.park(S, {"Hero", "Prince"})
-  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, H.heroAt(t)); pose(pr, P.laughBend); face(pr, "laugh") end
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, (H.heroAt(t))); pose(pr, P.laughBend); face(pr, "laugh") end
   H.world(S, t, {pillarMul = 0.5})
   H.crowd(t, "laugh", {at = H.heroAt(t)})
   local h, p, d = heroWalk(S, t)

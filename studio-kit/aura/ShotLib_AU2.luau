@@ -312,7 +312,7 @@ end, {far = 0.1, focus = 9, focusR = 12})
 -- 940 I never looked back (frontal close-up, eye level, tracking back)
 mk(940, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero", "Prince"})
-  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE + (H.heroAt(t) - H.PRINCE).Unit * 1.6, H.heroAt(t)); pose(pr, P.grab) end
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE + (H.heroAt(t) - H.PRINCE).Unit * 1.6, (H.heroAt(t))); pose(pr, P.grab) end
   H.world(S, t, {pillarMul = 0.7})
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local h, p, d = heroWalk(S, t)
