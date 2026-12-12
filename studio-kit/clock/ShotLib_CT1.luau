@@ -142,7 +142,7 @@ mk(807, "ct_hall", function(lt, dur, S, t)
   -- a slow crane down the stacked portraits: 100 years ago at the top, 50, then last year: the same young face in all three
   local e = u * u * (3 - 2 * u)
   local y = lerp(H.knob(1, 27.4), H.knob(2, 17.0), e)
-  return look(HALL + V3(lerp(1.6, 0.8, e), y, lerp(H.knob(3, 2), H.knob(5, 14), e)), HALL + V3(0.2, y - 0.3, -16)), H.knob(4, 56), 0.0015
+  return look(HALL + V3(lerp(1.6, 0.8, e), y, lerp(H.knob(3, 2), H.knob(5, 16.5), e)), HALL + V3(0.2, y - 0.3, -16)), H.knob(4, 56), 0.0015
 end, {far = 0.15, focus = 26, focusR = 16})
 
 -- ===================== 808 the royal soup: the king's happy slurp, then a quick tilt to two townsfolk nodding =====================
