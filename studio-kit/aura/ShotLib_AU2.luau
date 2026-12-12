@@ -39,8 +39,8 @@ mk(929, "au_drain", function(lt, dur, S, t)
   local h, p, d = heroWalk(S, t, {face = "down", neck = {-0.3, 0, 0}})
   if h then H.heroAura(S, h, t) end
   local u = sm(-0.15, dur, lt)
-  local cam = p + V3(H.knob(1, -9), lerp(H.knob(2, 34), 24, u), H.knob(3, -13))
-  return look(cam, p + V3(0, 1, 0)), lerp(H.knob(7, 66), 60, u), 0.001
+  local cam = p + V3(H.knob(1, -6), lerp(H.knob(2, 19), 14, u), H.knob(3, -9))
+  return look(cam, p + V3(0, 1.5, 2)), lerp(H.knob(7, 60), 54, u), 0.001
 end, {far = 0.05, focus = 30, focusR = 60})
 
 -- ===================== 931 I tilted my head (SLOW MOTION; tight left profile, the camera arcs 20 degrees against the tilt) =====================

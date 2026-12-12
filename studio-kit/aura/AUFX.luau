@@ -284,10 +284,10 @@ end
 -- the silver back light (a spot behind and above him)
 function X.backLight(par, m, a)
   local p = par:FindFirstChild("BackLight") or invis(par, "BackLight", CF(0, -500, 0))
-  local l = p:FindFirstChildOfClass("SpotLight") or K.slight(p, C(210, 222, 255), 0, 18, Enum.NormalId.Front, 70, false)
+  local l = p:FindFirstChildOfClass("SpotLight") or K.slight(p, C(210, 222, 255), 0, 12, Enum.NormalId.Front, 40, false)
   local hrp = m and m:FindFirstChild("HumanoidRootPart")
-  if hrp then p.CFrame = CFrame.lookAt(hrp.Position - hrp.CFrame.LookVector * 5 + V3(0, 5, 0), hrp.Position + V3(0, 1.5, 0)) end
-  l.Brightness = 6 * a
+  if hrp then p.CFrame = CFrame.lookAt(hrp.Position - hrp.CFrame.LookVector * 4 + V3(0, 4.5, 0), hrp.Position + V3(0, 2.4, 0)) end
+  l.Brightness = 2.2 * a
 end
 
 -- the starfall: an anchored plate 28 studs above him (follows his X/Z), emitting down; S1 small stars, S2 star dust, S3 big slow stars
@@ -475,7 +475,7 @@ function X.drainPrep(roots, keep)
           if d:IsA("BasePart") then
             local c0 = d:GetAttribute("AUC0") or d.Color
             local t0 = d:GetAttribute("AUT0") or (d:IsA("MeshPart") and d.TextureID or nil)
-            DR.items[#DR.items + 1] = {d = d, k = "part", c0 = c0, cg = K.grey(c0, 0.16), r = dist, tex = t0}
+            DR.items[#DR.items + 1] = {d = d, k = "part", c0 = c0, cg = K.grey(c0, 0.04), r = dist, tex = t0}
           elseif d:IsA("Texture") or d:IsA("Decal") then
             DR.items[#DR.items + 1] = {d = d, k = "tex", c0 = d:GetAttribute("AUC0") or d.Color3, r = dist}
           elseif d:IsA("SurfaceAppearance") then
