@@ -175,14 +175,17 @@ mk(842, "ct_freeze", function(lt, dur, S, t)
     H.kingFrozen(S, kg, {bag = false, face = true, drops = false})
     -- the giant bowl sits to his right for the close-ups (its rim would hide his face)
     local bw = act(S, "TableBowl"); if bw then bw:PivotTo(CF(SOUP + V3(0.4, 4.95, -2.4))) end
-    local b = 1 - math.abs(clamp((t - BLINK) / 0.09, -1, 1))
-    H.fc(kg, {Funneler = 0.9, JawDrop = 0.15, LeftEyeClosed = 0.8 * (1 - sm(BLINK + 0.1, BLINK + 0.3, t)) + b, RightEyeClosed = 0.8 * (1 - sm(BLINK + 0.1, BLINK + 0.3, t)) + b, LeftCheekRaiser = 0.5, RightCheekRaiser = 0.5})
+    -- the blink: open (frozen) -> CLOSE (0.08 s) -> HOLD shut (0.22 s) -> OPEN wide (0.1 s), then his eyes stay alive
+    local shut = sm(BLINK - 0.08, BLINK, t) * (1 - sm(BLINK + 0.22, BLINK + 0.32, t))
+    local wide = sm(BLINK + 0.22, BLINK + 0.36, t)
+    H.fc(kg, {Funneler = 0.9 * (1 - 0.6 * wide), JawDrop = 0.15, LeftEyeClosed = 0.12 + 0.88 * shut - 0.12 * wide, RightEyeClosed = 0.12 + 0.88 * shut - 0.12 * wide,
+      LeftUpperLidRaiser = 0.5 * wide, RightUpperLidRaiser = 0.5 * wide, LeftCheekRaiser = 0.35 * (1 - wide), RightCheekRaiser = 0.35 * (1 - wide)})
   end
   local kp = kingHead(kg)
   local z = sm(-0.1, 0.12, lt)
-  -- crash-in from his front-right, above the rim of the bowl (no long lens)
-  local cam = kp + V3(H.knob(1, -4.2), H.knob(2, 0.6), H.knob(3, 2.4))
-  return look(kp + (cam - kp) * lerp(1.7, 1.0, z), kp + V3(0, 0.1, 0)), lerp(38, 30, z), 0.0008 + 0.008 * (z - sm(0.12, 0.4, lt))
+  -- crash-in to a big close-up of his eyes from the front (crown out of the top of frame)
+  local cam = kp + V3(H.knob(1, -3.4), H.knob(2, 0.1), H.knob(3, 0.9))
+  return look(kp + (cam - kp) * lerp(1.8, 1.0, z), kp + V3(0, H.knob(4, 0.12), 0)), lerp(H.knob(5, 34), H.knob(6, 24), z), 0.0008 + 0.008 * (z - sm(0.12, 0.4, lt))
 end, {far = 0.4, focus = 3.4, focusR = 1.5})
 
 -- ===================== 843 He looked at his empty hand and smiled (medium, dutch: something is wrong; hold the smile) =====================

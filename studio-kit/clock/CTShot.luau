@@ -528,7 +528,8 @@ end
 function H.kingFrozen(S, kg, o)
   o = o or {}
   H.seat(kg, o.spec or P.slurp, nil, 1)
-  if not o.face then H.fc(kg, {Funneler = 0.9, JawDrop = 0.15, LeftEyeClosed = 0.8, RightEyeClosed = 0.8, LeftCheekRaiser = 0.5, RightCheekRaiser = 0.5}) end
+  -- frozen mid-slurp with his eyes OPEN (so the blink at s842 reads as the first thing that moves)
+  if not o.face then H.fc(kg, {Funneler = 0.9, JawDrop = 0.15, LeftEyeClosed = 0.12, RightEyeClosed = 0.12, LeftCheekRaiser = 0.35, RightCheekRaiser = 0.35}) end
   local sp = act(S, "Spoon"); if sp then H.hold(kg, "RightHand", sp, CF(0, -0.4, -0.2) * ANG(rad(-70), 0, 0)) end
   local bag = act(S, "TableBag")
   local lh = kg:FindFirstChild("LeftHand")
