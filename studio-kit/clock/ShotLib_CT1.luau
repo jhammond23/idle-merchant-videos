@@ -480,7 +480,7 @@ mk(818, "ct_tower", function(lt, dur, S, t)
   -- over his right shoulder: the back of his copper hair big on one side, the glinting key sharp in the wheel's teeth
   local dir = ((KEYSPOT - hp) * V3(1, 0, 1)).Unit
   local right = dir:Cross(V3(0, 1, 0))
-  local cam = hp - dir * lerp(H.knob(1, 4.2), H.knob(2, 3.4), u) + right * H.knob(3, 1.3) + V3(0, H.knob(4, 0.55), 0)
+  local cam = hp - dir * lerp(H.knob(1, 5.0), H.knob(2, 4.2), u) + right * H.knob(3, 2.0) + V3(0, H.knob(4, 0.9), 0)
   return look(cam, KEYSPOT - MESHDIR * 1.6 + V3(0, 0.3, -1.4)), lerp(H.knob(5, 54), H.knob(6, 46), u), 0.0012
 end, {init = function(S)
   local f = H.props()
