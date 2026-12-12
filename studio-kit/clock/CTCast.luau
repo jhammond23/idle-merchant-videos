@@ -406,7 +406,7 @@ function CA.kid(par, pos, face, o)
     local ap2 = part(m, "ApronSkirt", V3(l.X * 0.96, l.Y * 2.4, 0.04), CF(), APR_CANVAS, M.Fabric); weld(m, "LowerTorso", ap2, CF(0, -l.Y * 0.75, -((l.Z + 0.24) / 2 + 0.03)))
   end
   local tie = part(m, "ApronTie", V3(l.X * 0.9, 0.08, l.Z + 0.02), CF(), APR_HEM, M.Fabric); weld(m, "LowerTorso", tie, CF(0, l.Y * 0.3, 0))
-  for _, sx in ipairs({-1, 1}) do local st = part(m, "ApronStrap", V3(0.12, 0.08, u.Z * 0.9), CF(), APR_HEM, M.Fabric); weld(m, "UpperTorso", st, CF(sx * u.X * 0.22, u.Y * 0.47, 0)) end
+  local st = part(m, "ApronStrap", V3(u.X * 0.5, 0.06, 0.06), CF(), APR_HEM, M.Fabric); weld(m, "UpperTorso", st, CF(0, u.Y * 0.2, -(u.Z / 2 + 0.03)))
 
   -- stitch marks round two patches
   m:SetAttribute("IsKid", true)
