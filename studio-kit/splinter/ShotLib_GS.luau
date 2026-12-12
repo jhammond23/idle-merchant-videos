@@ -972,7 +972,7 @@ mk(746, "gs_noon", function(lt, dur, S, t)
   local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.cool, P.cool, 0, t, 3)); face(kd, "determined") end
   local kg = kingFront(S); if kg then pose(kg, mix(P.gulp, P.gulp, 0, t, 1)); face(kg, "shock") end
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((O + V3(3.2, 15, -62)):Lerp(O + V3(2.8, 14.6, -64.5), u), BAL + V3(0, 1, 2)), 50, 0.002
+  return look((O + V3(3.5, 13.2, -61)):Lerp(O + V3(3.1, 13, -63), u), O + V3(0, 34, -98)), 60, 0.002
 end, {settle = 3})
 -- 747 "You charged for every pull,": low angle on the kid, cool (lip sync)
 mk(747, "gs_noon", function(lt, dur, S, t)
