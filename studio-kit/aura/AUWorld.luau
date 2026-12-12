@@ -20,7 +20,7 @@ local function dir(th) return V3(sin(th), 0, -cos(th)) end        -- bearing (0 
 W.dir = dir
 
 -- palette
-local PALE, PALE2, PALED = C(232, 224, 206), C(220, 210, 190), C(196, 186, 166)      -- the dais limestone
+local PALE, PALE2, PALED = C(228, 216, 192), C(214, 200, 174), C(194, 180, 156)      -- the dais limestone
 local GRAN, GRAN2 = C(86, 84, 92), C(70, 68, 76)                                      -- the stone
 local WALL, WALL2 = C(206, 192, 168), C(186, 172, 150)                                -- castle masonry
 local TIMBER = C(70, 46, 32)
@@ -108,6 +108,19 @@ function W.dais(par)
     end
     task.wait()
   end
+  -- flagstone joints on each tread
+  for i, rr in ipairs({15, 12, 9}) do
+    local y = i * 0.9 + 0.005
+    local r0 = (i < 3) and ({12, 9})[i] or 0.6
+    local n = (i < 3) and 16 or 10
+    for k = 0, n - 1 do
+      local a = k / n * 2 * pi + i * 0.3
+      local r1 = rr - 1.2
+      local mid = (r0 + r1) / 2
+      local p = O + V3(sin(a) * mid, y, -cos(a) * mid)
+      local j = part(D, "Joint", V3(0.12, 0.03, r1 - r0), CFrame.lookAt(p, p + V3(sin(a), 0, -cos(a))), C(150, 138, 118), M.Concrete); j.CastShadow = false
+    end
+  end
   -- a carved inlay ring on the top
   K.ring(D, "Inlay", CF(O + V3(0, 2.72, 0)), 7.2, 0.25, C(196, 170, 120), M.Marble, 48)
   return D
@@ -133,40 +146,55 @@ function W.stone(par)
   local S = K.model("AuraStone", par)
   local base = CF(K.O.stone)
   local tmp = Instance.new("Folder"); tmp.Name = "_tmp"; tmp.Parent = workspace
-  local rng = Random.new(9)
+  local rng = Random.new(W.STONESEED or 17)
   local blocks = {}
-  -- stacked weathered blocks, tapering (width 5.6 -> 3.6, depth 3.44 -> 2.44)
-  local N = 8
-  for i = 0, N - 1 do
-    local u0, u1 = i / N, (i + 1) / N
-    local y = (u0 + u1) / 2 * 14
-    local w = 5.6 - 2.0 * (y / 14) + rng:NextNumber(-0.15, 0.15)
-    local d = 2 * W.frontZ(y)
-    local b = part(tmp, "B", V3(w, 14 / N + 0.5, d), base * CF(rng:NextNumber(-0.08, 0.08), y, 0) * ANG(0, rad(rng:NextNumber(-1.5, 1.5)), rad(rng:NextNumber(-1.2, 1.2))), GRAN, M.Granite)
-    blocks[#blocks + 1] = b
-    -- rounded side edges
-    for _, sx in ipairs({-1, 1}) do
-      local c = part(tmp, "E", V3(14 / N + 0.5, d * 0.92, d * 0.92), base * CF(sx * (w / 2 - d * 0.3), y, 0) * ANG(0, 0, rad(90)), GRAN, M.Granite, CYLT)
-      blocks[#blocks + 1] = c
-    end
+  -- a faceted, weathered monolith: overlapping boxes at small random angles inside a tapering envelope
+  local function hw(y) return 2.85 - 1.05 * math.clamp(y / 14, 0, 1) end
+  for i = 1, 30 do
+    local y = (i <= 4) and (i - 0.5) * 0.8 or rng:NextNumber(0.6, 12.6)
+    local a, b = hw(y), W.frontZ(y)
+    local h = rng:NextNumber(2.4, 4.2)
+    local sz = V3(2 * a * rng:NextNumber(0.82, 0.97), h, 2 * b * rng:NextNumber(0.86, 0.97))
+    local cf = base * CF(rng:NextNumber(-0.12, 0.12), y, rng:NextNumber(-0.06, 0.06)) * ANG(rad(rng:NextNumber(-5, 5)), rad(rng:NextNumber(-9, 9)), rad(rng:NextNumber(-6, 6)))
+    blocks[#blocks + 1] = part(tmp, "B", sz, cf, GRAN, M.Granite)
   end
-  -- the rounded, slightly lopsided top
-  local top = part(tmp, "Top", V3(3.9, 2.4, 2.5), base * CF(0.2, 13.6, 0) * ANG(0, 0, rad(-6)), GRAN, M.Granite, Enum.PartType.Ball)
-  blocks[#blocks + 1] = top
+  -- chamfered vertical edges (boxes turned 45 degrees)
+  for i = 1, 10 do
+    local y = rng:NextNumber(0.8, 12)
+    local a, b = hw(y), W.frontZ(y)
+    local d = math.min(a, b) * 1.7
+    blocks[#blocks + 1] = part(tmp, "E", V3(d, rng:NextNumber(2.5, 4), d), base * CF((i % 2 == 0 and 1 or -1) * (a - d * 0.42), y, 0) * ANG(rad(rng:NextNumber(-4, 4)), rad(45 + rng:NextNumber(-8, 8)), rad(rng:NextNumber(-5, 5))), GRAN, M.Granite)
+  end
+  -- the lopsided, faceted crown
+  for i = 1, 4 do
+    blocks[#blocks + 1] = part(tmp, "Top", V3(3.4 - i * 0.45, 1.4, 2.4 - i * 0.25), base * CF(0.15 * i, 13.0 + i * 0.42, 0) * ANG(rad(rng:NextNumber(-8, 8)), rad(rng:NextNumber(-15, 15)), rad(-7 + rng:NextNumber(-6, 6))), GRAN, M.Granite)
+  end
   local full = blocks[1]:UnionAsync({table.unpack(blocks, 2)})
   full.Parent = tmp
   for _, b in ipairs(blocks) do b:Destroy() end
-  -- the worn handprint hollow (palm + four fingers + thumb), pressed 0.2 into the front
-  local hp = W.STONE.hand
-  local hz = W.frontZ(hp.Y)
-  local cut = {}
-  local palm = part(tmp, "H", V3(0.95, 1.0, 0.5), base * CF(hp.X, hp.Y - 0.15, hz), GRAN, M.Granite); cut[#cut + 1] = palm
-  for k, f in ipairs({{-0.36, 0.62, 0.62}, {-0.12, 0.72, 0.72}, {0.12, 0.7, 0.7}, {0.35, 0.58, 0.55}}) do
-    cut[#cut + 1] = part(tmp, "F", V3(0.2, f[3], 0.5), base * CF(hp.X + f[1], hp.Y + 0.35 + f[2] / 2, hz) * ANG(0, 0, rad(-f[1] * 14)), GRAN, M.Granite)
+  -- find the front surface along the seam (raycast) so the hand and the vein sit on the rock
+  full.CanQuery = true
+  local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = {full}
+  local function surf(x, y)
+    local o = base * V3(x, y, 6)
+    local r = workspace:Raycast(o, base:VectorToWorldSpace(V3(0, 0, -12)), rp)
+    if r then return base:PointToObjectSpace(r.Position).Z, base:VectorToObjectSpace(r.Normal) end
+    return W.frontZ(y), V3(0, 0, 1)
   end
-  cut[#cut + 1] = part(tmp, "T", V3(0.22, 0.6, 0.5), base * CF(hp.X - 0.62, hp.Y - 0.12, hz) * ANG(0, 0, rad(52)), GRAN, M.Granite)
+  W.surf = surf
+  -- the worn handprint hollow (round palm, four fingers, thumb), pressed 0.22 into the front
+  local hp = W.STONE.hand
+  local hz = surf(hp.X, hp.Y)
+  local cut = {}
+  cut[#cut + 1] = part(tmp, "H", V3(1.05, 1.05, 0.44), base * CF(hp.X, hp.Y - 0.12, hz), GRAN, M.Granite, CYLT); cut[#cut].CFrame = base * CF(hp.X, hp.Y - 0.12, hz) * ANG(0, rad(90), 0)
+  for _, f in ipairs({{-0.36, 0.55}, {-0.12, 0.66}, {0.12, 0.64}, {0.35, 0.5}}) do
+    local fcf = base * CF(hp.X + f[1], hp.Y + 0.3 + f[2] / 2, hz) * ANG(0, 0, rad(-f[1] * 14))
+    cut[#cut + 1] = part(tmp, "F", V3(0.21, f[2], 0.44), fcf, GRAN, M.Granite)
+    cut[#cut + 1] = part(tmp, "Ft", V3(0.21, 0.21, 0.21), fcf * CF(0, f[2] / 2, 0), GRAN, M.Granite, Enum.PartType.Ball)
+  end
+  cut[#cut + 1] = part(tmp, "T", V3(0.22, 0.58, 0.44), base * CF(hp.X - 0.6, hp.Y - 0.05, hz) * ANG(0, 0, rad(52)), GRAN, M.Granite)
   local ok, holed = pcall(function() return full:SubtractAsync(cut) end)
-  if ok and holed then holed.Parent = tmp; full:Destroy(); full = holed end
+  if ok and holed then holed.Parent = tmp; full:Destroy(); full = holed; full.CanQuery = true; rp.FilterDescendantsInstances = {full} end
   -- the left cutter: rotated boxes whose right faces follow the seam
   local cl = {}
   for i = 1, #SEAM - 1 do
@@ -174,12 +202,17 @@ function W.stone(par)
     local pa, pb = V3(a[1], a[2], 0), V3(b[1], b[2], 0)
     local mid = (pa + pb) / 2; local d = pb - pa
     local ang = math.atan2(d.X, d.Y)
-    local len = d.Magnitude + 0.35
-    -- box 12 wide, its right face through the segment
     local cf = base * CF(mid) * ANG(0, 0, -ang) * CF(-6, 0, 0)
-    cl[#cl + 1] = part(tmp, "C", V3(12, len, 8), cf, GRAN, M.Granite)
+    cl[#cl + 1] = part(tmp, "C", V3(12, d.Magnitude + 0.35, 8), cf, GRAN, M.Granite)
   end
   local cutL = cl[1]:UnionAsync({table.unpack(cl, 2)}); cutL.Parent = tmp
+  -- vein and seam placement on the intact surface (before the split)
+  local VEIN = {}
+  for y = -0.2, 14.0, 0.3 do
+    local x0, x1 = W.seamX(y), W.seamX(y + 0.3)
+    local z0 = surf(x0, y); local z1, nrm = surf(x1, y + 0.3)
+    VEIN[#VEIN + 1] = {V3(x0, y, z0), V3(x1, y + 0.3, z1), nrm, y}
+  end
   local left = full:IntersectAsync({cutL})
   local right = full:SubtractAsync({cutL})
   for _, h in ipairs({{left, "HalfL"}, {right, "HalfR"}}) do
@@ -188,49 +221,47 @@ function W.stone(par)
     u.Parent = S
   end
   tmp:Destroy()
-  -- the crystal vein (milky glass) and the hidden silver seam, from the handprint to the top; and down to the foot (seam only)
+  -- the crystal vein (milky quartz with small facets) from the handprint to the top; the hidden silver seam from the foot to the top
   local V = K.model("Vein", S)
   local SM = K.model("Seam", S)
-  local idx = 0
-  for y = -0.2, 14.0, 0.32 do
-    local x0, x1 = W.seamX(y), W.seamX(y + 0.32)
-    local z = W.frontZ(y + 0.16) + 0.03
-    local pa, pb = V3(x0, y, z), V3(x1, y + 0.32, z)
+  for i, v in ipairs(VEIN) do
+    local pa, pb, nrm, y = v[1], v[2], v[3], v[4]
     local mid = (pa + pb) / 2
-    local cf = base * CFrame.lookAt(mid, mid + (pb - pa), V3(0, 0, 1))
-    idx += 1
-    if y >= W.STONE.hand.Y + 0.45 then
-      -- two half-width strips (one rides on each half when the stone splits)
-      local w = 0.34 + 0.12 * sin(y * 2.3)
+    local up = (nrm.Magnitude > 0.1) and nrm.Unit or V3(0, 0, 1)
+    local cf = base * CFrame.lookAt(mid + up * 0.02, mid + up * 0.02 + (pb - pa), up)
+    if y >= W.STONE.hand.Y + 0.5 then
+      local w = 0.26 + 0.1 * sin(y * 2.3) + 0.05 * sin(y * 7.1)
       for _, sd in ipairs({-1, 1}) do
-        local v = part(V, sd < 0 and "VeinL" or "VeinR", V3(w / 2 + 0.01, 0.12, (pb - pa).Magnitude + 0.06), cf * CF(sd * w / 4, 0, 0), C(226, 228, 238), M.Glass)
-        v.Transparency = 0.12; v.Reflectance = 0.05; v.CastShadow = false; v:SetAttribute("Y", y); v:SetAttribute("I", idx)
+        local vv = part(V, sd < 0 and "VeinL" or "VeinR", V3(w / 2 + 0.01, 0.1, (pb - pa).Magnitude + 0.05), cf * CF(sd * w / 4, 0, 0), C(232, 234, 244), M.Glass)
+        vv.Transparency = 0.18; vv.Reflectance = 0.08; vv.CastShadow = false; vv:SetAttribute("Y", y); vv:SetAttribute("I", i)
+      end
+      if i % 3 == 0 then
+        local sd = (i % 2 == 0) and -1 or 1
+        local q = part(V, sd < 0 and "VeinL" or "VeinR", V3(0.14, 0.14, 0.26), cf * CF(sd * w * 0.45, 0.04, 0) * ANG(rad(30), rad(45), rad(20)), C(240, 242, 250), M.Glass)
+        q.Transparency = 0.1; q.Reflectance = 0.2; q.CastShadow = false; q:SetAttribute("Y", y); q:SetAttribute("I", i)
       end
     end
-    -- the seam: a thin silver neon line on the front, invisible until the hairline / crack
-    local s = part(SM, "SeamLine", V3(0.09, 0.14, (pb - pa).Magnitude + 0.04), cf * CF(0, 0.02, 0), C(236, 242, 255), M.Neon)
-    s.Transparency = 1; s.CastShadow = false; s:SetAttribute("Y", y)
+    local sl = part(SM, "SeamLine", V3(0.08, 0.12, (pb - pa).Magnitude + 0.04), cf * CF(0, 0.05, 0), C(236, 242, 255), M.Neon)
+    sl.Transparency = 1; sl.CastShadow = false; sl:SetAttribute("Y", y)
   end
-  -- glowing inner faces (seen when the halves lean apart): neon sheets just inside each half along the seam
+  -- glowing inner faces (seen when the halves lean apart)
   for _, side in ipairs({-1, 1}) do
     local G = K.model(side < 0 and "InnerL" or "InnerR", S)
     for y = -0.4, 14.4, 0.8 do
       local x0, x1 = W.seamX(y), W.seamX(y + 0.8)
-      local d = 2 * W.frontZ(y + 0.4) - 0.25
-      local pa, pb = V3(x0 + side * 0.04, y, 0), V3(x1 + side * 0.04, y + 0.8, 0)
+      local d = 2 * W.frontZ(y + 0.4) - 0.4
+      local pa, pb = V3(x0 - side * 0.06, y, 0), V3(x1 - side * 0.06, y + 0.8, 0)
       local mid = (pa + pb) / 2
       local cf = base * CFrame.lookAt(mid, mid + (pb - pa), V3(0, 0, 1))
       local g = part(G, "Glow", V3(0.05, d, (pb - pa).Magnitude + 0.05), cf, C(214, 224, 255), M.Neon)
       g.Transparency = 1; g.CastShadow = false
     end
   end
-  -- light sources: one climbing along the vein (kid colours), one in the crack (silver)
   local vl = part(S, "VeinLight", V3(0.2, 0.2, 0.2), base * CF(W.seamX(4), 4, W.frontZ(4) + 0.6), C(255, 255, 255)); vl.Transparency = 1
   K.plight(vl, C(255, 255, 255), 0, 10, false)
   local cl2 = part(S, "CrackLight", V3(0.2, 0.2, 0.2), base * CF(0, 6, 2.6), C(255, 255, 255)); cl2.Transparency = 1
   K.plight(cl2, C(220, 230, 255), 0, 16, false)
-  -- the polished palm inlay (worn smooth by a thousand hands)
-  local pi_ = part(S, "PalmWorn", V3(0.86, 0.9, 0.05), base * CF(hp.X, hp.Y - 0.15, W.frontZ(hp.Y) - 0.17), C(58, 56, 62), M.Slate); pi_.CastShadow = false
+  local pw = part(S, "PalmWorn", V3(0.05, 0.95, 0.95), base * CF(hp.X, hp.Y - 0.12, hz - 0.2) * ANG(0, rad(90), 0), C(64, 62, 70), M.Slate, CYLT); pw.CastShadow = false
   S:SetAttribute("Built", true)
   return S
 end
