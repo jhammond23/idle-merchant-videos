@@ -640,7 +640,8 @@ mk(719, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 0.02 * (0.5 + 0.5 * sin(lt * 5)), sigh = 0.6 + 0.4 * sin(lt * 4), blink = 1, rightArm = "buried"})
   if S._birds then birdsUpdate(S._birds, lt, 0.3) end
   crowd(t, "gasp")
-  return look(O + V3(16, 4.5, -64), O + V3(-6, 60, 220)), 30, 0.003
+  -- from north of the stone: the sword-stone in the foreground, the hill beyond the roofs (the link)
+  return look((O + V3(-12, 8.5, -24)):Lerp(O + V3(-11.5, 8.6, -22.5), sm(-0.5, dur + 0.5, lt)), O + V3(-4, 40, 200)), 44, 0.003
 end, {init = function(S) S._birds = birds(S, O + V3(-30, 150, 220), 30, 11) end})
 
 -- 720 that groan was never thunder: over his shoulder toward the hill, eyes wide
@@ -649,7 +650,7 @@ mk(720, "gs_noon", function(lt, dur, S, t)
   if kd then pose(kd, mix(P.hugstone, {neck = {0.25, 2.4 * 0.5, 0}, waist = {-0.2, 0.5, 0}, rs = {1.3, 0, -0.4}, ls = {1.3, 0, 0.4}, re = {1.0, 0, 0}, le = {1.0, 0, 0}}, sm(0, 0.5, lt), t, 3)); face(kd, "shocked") end
   local hd = kd and kd:FindFirstChild("Head"); local hp = hd and hd.Position or O + V3(0, 5, 5.6)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((hp + V3(-2.6, 0.5, -3.2)):Lerp(hp + V3(-1.6, 0.4, -2.0), u), hp + V3(0, 0, 0)), 44, 0.001
+  return look((hp + V3(-2.2, 1.5, -3.2)):Lerp(hp + V3(-1.5, 1.0, -2.3), u), hp + V3(0, -0.1, 0)), 44, 0.001
 end, {focus = 3})
 
 -- 721 it was the stone saying "ouch": the stone flinches; dust jumps from the cracks; the sword quivers
