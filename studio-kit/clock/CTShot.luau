@@ -273,7 +273,8 @@ function H.footPos()
   return H.FOOT
 end
 function H.ribbon(state)
-  local E = H.dragonFrozen(0); if not E then return nil end
+  -- keep the dragon as frozenSquare left it (awake or not); freeze it only if nothing has yet
+  local E = (WS.dKey and H.dragon()) or H.dragonFrozen(0); if not E then return nil end
   if not (WS.ribbon and WS.ribbon.model and WS.ribbon.model.Parent) then
     X.clear("Ribbon")
     local m0, d0 = H.mouth(E)
