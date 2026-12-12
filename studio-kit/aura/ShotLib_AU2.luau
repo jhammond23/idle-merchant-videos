@@ -336,13 +336,14 @@ mk(941, "au_night", function(lt, dur, S, t)
   local rd = act(S, "Reader")
   local drop = sm(T.bookDrop - 0.05, T.bookDrop + 0.4, t)
   if rd then
-    H.place(rd, (cf0 * CF(0, 0, 1.7)).Position, (cf0 * CF(0, 0, -6)).Position)
+    H.place(rd, (cf0 * CF(0, 0, 2.3)).Position, (cf0 * CF(0, 0, -6)).Position)
     pose(rd, mix(add(P.stand, {neck = {-0.12, 0, 0}, rs = {0.9, 0, 0.1}, re = {0.6, 0, 0}}), P.handsMouth, sm(T.bookDrop - 0.2, T.bookDrop + 0.2, t), lt, 1))
     H.fc(rd, {JawDrop = 0.35 * drop, LeftUpperLidRaiser = 0.4 + 0.6 * drop, RightUpperLidRaiser = 0.4 + 0.6 * drop, LeftBrowRaiser = 0.5 + 0.5 * drop, RightBrowRaiser = 0.5 + 0.5 * drop})
     H.key(rd, 0.7, C(226, 230, 255))
   end
   local bk = act(S, "Book")
-  local deskCF = cf0 * CF(0, 4.62, 0.1) * ANG(rad(24), 0, 0)
+  if bk and not bk:GetAttribute("Small") then bk:ScaleTo(bk:GetScale() * 0.5); bk:SetAttribute("Small", true) end
+  local deskCF = cf0 * CF(0, 4.5, -0.3) * ANG(rad(24), 0, 0)
   local floorCF = CF(BOOKP) * ANG(0, rad(-12), 0) * ANG(0, 0, rad(-3))
   if bk then
     local slide = cf0 * CF(0, 4.3, -1.6) * ANG(rad(60), 0, 0)
@@ -351,8 +352,8 @@ mk(941, "au_night", function(lt, dur, S, t)
   end
   local push = sm(0, T.bookDrop - K.LS[41], lt)
   local head = rd and rd:FindFirstChild("Head") and rd.Head.Position or (cf0 * CF(0, 4.4, 1.7)).Position
-  local rp0 = (cf0 * CF(0, 0, 1.7)).Position
-  local cam = V3(rp0.X, head.Y, rp0.Z) + V3(H.knob(1, -2.6), H.knob(2, -1.2), lerp(H.knob(3, 2.6), 2.2, push))
+  local rp0 = (cf0 * CF(0, 0, 2.3)).Position
+  local cam = V3(rp0.X, head.Y, rp0.Z) + V3(H.knob(1, -1.4), H.knob(2, 0.4), lerp(H.knob(3, 3.6), 3.0, push))
   local aim = head:Lerp(BOOKP + V3(0, 0.6, 0), sm(T.bookDrop + 0.05, T.bookDrop + 0.5, t))
   return look(cam, aim), H.knob(7, 50), 0.0006
 end, {far = 0.3, focus = 5.5, focusR = 3, camClear = 6})
@@ -366,7 +367,7 @@ mk(942, "au_night", function(lt, dur, S, t)
   local cf0 = lectCF()
   local rd = act(S, "Reader")
   local hp = H.heroAt(t)
-  local rp = (cf0 * CF(0, 0, 1.7)).Position
+  local rp = (cf0 * CF(0, 0, 2.3)).Position
   local toH = V3(hp.X - rp.X, 0, hp.Z - rp.Z).Unit
   local hands = 1 - sm(0.5, 0.8, lt)
   if rd then
@@ -375,7 +376,7 @@ mk(942, "au_night", function(lt, dur, S, t)
     H.talk(rd, t, "Reader", {LeftUpperLidRaiser = 0.8, RightUpperLidRaiser = 0.8, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9})
     H.key(rd, 0.8, C(226, 230, 255))
   end
-  local bk = act(S, "Book"); if bk then bk:PivotTo(CF(BOOKP) * ANG(0, rad(-12), 0) * ANG(0, 0, rad(-3))) end
+  local bk = act(S, "Book"); if bk then if not bk:GetAttribute("Small") then bk:ScaleTo(bk:GetScale() * 0.5); bk:SetAttribute("Small", true) end; bk:PivotTo(CF(BOOKP) * ANG(0, rad(-12), 0) * ANG(0, 0, rad(-3))) end
   local head = rd and rd:FindFirstChild("Head") and rd.Head.Position or (rp + V3(0, 4.5, 0))
   local side = V3(toH.Z, 0, -toH.X)
   local push = sm(0, dur, lt)
