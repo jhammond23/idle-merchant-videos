@@ -1051,7 +1051,7 @@ end})
 -- 754 the square: the square knee-deep in gold, people wading and laughing
 mk(754, "gs_gold", function(lt, dur, S, t)
   crowd(t, "wade")
-  return look((O + V3(26, 5, 34)):Lerp(O + V3(23, 5.5, 30), sm(-0.5, dur + 0.5, lt)), O + V3(0, 3, 0)), 60, 0.002
+  return look((O + V3(30, 13, 40)):Lerp(O + V3(27, 13.5, 36), sm(-0.5, dur + 0.5, lt)), O + V3(0, 2, -2)), 62, 0.002
 end, {settle = 3, hideGiant = true, init = function(S)
   local sea = K.part(fx(S), "GoldSea", V3(150, 2.4, 128), CF(O + V3(0, 1.0, 0)), C(232, 180, 56), Enum.Material.Metal); sea.Reflectance = 0.25
   local tx = Instance.new("Texture"); tx.Texture = "rbxasset://textures/particles/sparkles_main.dds"; tx.StudsPerTileU = 3; tx.StudsPerTileV = 3; tx.Face = Enum.NormalId.Top; tx.Color3 = C(255, 240, 170); tx.Transparency = 0.2; tx.Parent = sea
