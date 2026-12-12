@@ -194,7 +194,7 @@ mk(913, "au_noon", function(lt, dur, S, t)
   local st = workspace.AU:FindFirstChild("Stable")
   local door = st and st:GetAttribute("Door") or K.O.stable
   local fdir = st and st:GetAttribute("Facing") or V3(0.79, 0, -0.62)
-  local right = fdir:Cross(V3(0, 1, 0)).Unit
+  local right = -fdir:Cross(V3(0, 1, 0)).Unit      -- the side away from the swung-open upper door leaf
   local h = act(S, "Hero")
   local hp = door + right * 3.7 + fdir * 0.55
   if h then
