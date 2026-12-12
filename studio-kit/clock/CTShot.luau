@@ -538,6 +538,7 @@ function H.mk(L, n, light, fn, o)
       pcall(function() workspace.Terrain.Decoration = false end)
       H.unhideAll()
       H.ringsOff()
+      H.hide(workspace.CT:FindFirstChild("Bunting"), false)
       X.clear("Props")
       WS.handsAt = nil; WS.dKey = nil; WS.laughAt = nil; WS.showAt = nil
       for k in pairs(S) do if type(k) == "string" and k:sub(1, 2) == "_c" then S[k] = nil end end
