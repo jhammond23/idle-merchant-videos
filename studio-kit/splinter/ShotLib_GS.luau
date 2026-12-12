@@ -948,7 +948,8 @@ mk(745, "gs_noon", function(lt, dur, S, t)
     gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = -18, headYaw = -50, rightArm = "palmOut", reach = 1, leftHand = "rest"})
   end
   local kg = act(S, "King"); if kg then pose(kg, mix(P.gulp, P.gulp, 0, t, 1)); face(kg, "shock") end
-  return look(BAL + V3(70, 4, 30), BAL + V3(0, -2, 14)), 46, 0.002
+  -- from the square's east side: the open hand, fingers flat, arrives before the castle front
+  return look(O + V3(85, 30, 30), O + V3(0, 48, -84)), 52, 0.002
 end, {settle = 3})
 
 local function palmHold(S, g)
