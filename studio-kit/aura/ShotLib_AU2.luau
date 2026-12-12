@@ -43,6 +43,21 @@ mk(929, "au_drain", function(lt, dur, S, t)
   return look(cam, p + V3(0, 1.5, 2)), lerp(H.knob(7, 60), 54, u), 0.001
 end, {far = 0.05, focus = 30, focusR = 60})
 
+-- ===================== 930 my eyes lit up silver (extreme close-up, frontal, slow push; lids low, he lifts his eyes on "lit") =====================
+mk(930, "au_drain", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local lift = sm(T.eyes - 0.15, T.eyes + 0.05, t)
+  local h, p, d = heroWalk(S, t, {face = (lift > 0.5) and "unbothered" or "down", neck = {-0.22 * (1 - lift), 0, 0}, amp = 0.5})
+  if h then H.heroAura(S, h, t, {trailLen = 2.6, drift = V3(0, 0.7, 0), curl = 0.5}) end
+  local fh = h and h:FindFirstChild("FaceHead")
+  local c = fh and fh.Position or (p + V3(0, 4.3, 0))
+  local push = sm(0, dur, lt)
+  local cam = c + d * lerp(H.knob(1, 3.2), 2.6, push) + V3(0, H.knob(2, 0.1), 0)
+  return look(cam, c + V3(0, H.knob(5, 0.25), 0)), H.knob(7, 50), 0.001
+end, {far = 0.5, focus = 3, focusR = 1.5})
+
 -- ===================== 931 I tilted my head (SLOW MOTION; tight left profile, the camera arcs 20 degrees against the tilt) =====================
 mk(931, "au_drain", function(lt, dur, S, t)
   H.park(S, {"Hero"})
