@@ -169,7 +169,6 @@ mk(844, "ct_freeze", function(lt, dur, S, t)
   local kg = act(S, "King")
   if kg then
     local up = sm(-0.1, 0.55, lt)
-    local p = H.SEAT:Lerp(KINGSTAND, up) + V3(0, 0.45 * (1 - up), 0) * 0
     local spec = mix(mix(P.sitHand, P.sitHand, 0), P.calm, up, lt, 1)
     for k, v in pairs(H.SITPOSE) do spec[k] = {v[1] * (1 - up), v[2], v[3]} end
     H.place(kg, H.SEAT:Lerp(KINGSTAND, up) + V3(0, 0, 0), SOUP + V3(-10, 0, 0))
