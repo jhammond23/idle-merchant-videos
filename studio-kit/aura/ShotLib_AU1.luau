@@ -234,11 +234,11 @@ mk(925, "au_hush", function(lt, dur, S, t)
   H.crowd(t, "hush")
   local bk = act(S, "BakerSon"); local sd = act(S, "SmithDaughter")
   local jump = sm(0.05, 0.35, lt)
-  if bk then H.place(bk, O + V3(4.4 + 0.8 * jump, 1.8, 6.0), O + V3(0, 0, 2)); pose(bk, mix(P.stand, P.gasp, jump, nil)); H.fc(bk, {JawDrop = 0.8 * jump, LeftUpperLidRaiser = jump, RightUpperLidRaiser = jump, LeftBrowRaiser = jump, RightBrowRaiser = jump}) end
-  if sd then H.place(sd, O + V3(5.6 + 0.8 * jump, 0.9, 3.0), O + V3(0, 0, 1)); pose(sd, mix(P.stand, P.handsMouth, jump, nil)); H.fc(sd, {JawDrop = 0.7 * jump, LeftUpperLidRaiser = jump, RightUpperLidRaiser = jump, LeftBrowRaiser = jump, RightBrowRaiser = jump}) end
+  if bk then H.place(bk, O + V3(-3.6 - 0.8 * jump, 2.7, 4.8 + 0.6 * jump), O + V3(0, 0, 2)); pose(bk, mix(P.stand, P.gasp, jump, nil)); H.fc(bk, {JawDrop = 0.8 * jump, LeftUpperLidRaiser = jump, RightUpperLidRaiser = jump, LeftBrowRaiser = jump, RightBrowRaiser = jump}) end
+  if sd then H.place(sd, O + V3(3.4 + 0.8 * jump, 2.7, 3.6 + 0.6 * jump), O + V3(0, 0, 1)); pose(sd, mix(P.stand, P.handsMouth, jump, nil)); H.fc(sd, {JawDrop = 0.7 * jump, LeftUpperLidRaiser = jump, RightUpperLidRaiser = jump, LeftBrowRaiser = jump, RightBrowRaiser = jump}) end
   local snap = sm(0.0, 0.18, lt)
-  local cam = (O + V3(16, 1.6, 2.2)):Lerp(O + V3(H.knob(1, 12.2), H.knob(2, 1.5), H.knob(3, 1.6)), snap)
-  return look(cam, O + V3(0, H.knob(5, 8.2), 1.0)), H.knob(7, 78), 0.002
+  local cam = (O + V3(4, 3.3, 14)):Lerp(O + V3(H.knob(1, 2.4), H.knob(2, 3.3), H.knob(3, 10.6)), snap)
+  return look(cam, O + V3(0, H.knob(5, 8.4), 0.8)), H.knob(7, 82), 0.002
 end, {far = 0.2, focus = 11, focusR = 10, init = function(S)
   local f = X.sub("Props")
   local p = X.invis(f, "Dust", CF(O + V3(0, 3.0, 0)), V3(7, 0.5, 4))
