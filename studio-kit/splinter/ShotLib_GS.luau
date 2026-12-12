@@ -730,7 +730,7 @@ mk(726, "gs_noon", function(lt, dur, S, t)
   crowd(t, "gasp")
   local u = sm(-0.5, dur + 0.5, lt)
   -- from high over the west roofs: the whole hand towering beside the church bell tower
-  return look((O + V3(-126, 46, -57)):Lerp(O + V3(-134, 50, -63), u), O + V3(20, 56, 0)), 58, 0.002
+  return look((O + V3(-126, 72, -57)):Lerp(O + V3(-134, 76, -63), u), O + V3(20, 56, 0)), 58, 0.002
 end, {settle = 3})
 
 -- 727 the whole town went (silent): high wide, the crowd frozen round the hand; an apple rolls
