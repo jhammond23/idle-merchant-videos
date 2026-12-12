@@ -217,7 +217,7 @@ end
 
 -- ===================== the hero's aura: STARFALL =====================
 -- eyes: two Neon spheres + PointLights on his FaceHead; smoke ribbons (Beams to trailing attachments); wisps
-X.EYE = {x = 0.132, y = 0.118, z = 0.47, d = 0.16}    -- FaceHead-local fractions of its size (tuned on camera)
+X.EYE = {x = 0.168, y = 0.1, z = 0.44, d = 0.16}    -- FaceHead-local fractions of its size (tuned on camera)
 function X.eyes(m)
   local fh = m:FindFirstChild("FaceHead"); if not fh then return nil end
   local old = m:FindFirstChild("AuraEyes"); if old then old:Destroy() end
@@ -243,8 +243,8 @@ function X.eyes(m)
       b.Transparency = NS({NK(0, 1), NK(1, 1)}); b.Parent = e
       beams[j] = {b = b, w = spec[1], w1 = spec[2], t0 = spec[3], t1 = (j == 1) and 0.7 or 0.85}
     end
-    local stream = emitter(e, "Stream", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.12), NK(0.5, 0.5), NK(1, 0.8)}), l0 = 0.9, l1 = 1.3, v0 = 2.0, v1 = 2.6,
-      dir = Enum.NormalId.Back, spread = 8, acc = V3(0, 0.5, 0), drag = 1.2, a0 = 0.35, a1 = 0.75, rs0 = -30, rs1 = 30})
+    local stream = emitter(e, "Stream", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.1), NK(0.5, 0.42), NK(1, 0.7)}), l0 = 0.9, l1 = 1.3, v0 = 1.2, v1 = 1.8,
+      dir = Enum.NormalId.Back, spread = 30, acc = V3(0, 1.4, 0), drag = 1.2, a0 = 0.35, a1 = 0.75, rs0 = -30, rs1 = 30})
     local wisp = emitter(e, "Wisp", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.12), NK(0.4, 0.45), NK(1, 0)}), l0 = 0.8, l1 = 1.2, v0 = 0.4, v1 = 0.4,
       spread = 50, acc = V3(0, 0.6, 0), drag = 2, a0 = 0.45, a1 = 0.8, rs0 = -40, rs1 = 40})
     h.eyes[k] = {p = e, light = pl, tail = tail, beams = beams, wisp = wisp, stream = stream, sx = sx, off = off}
@@ -255,7 +255,7 @@ end
 function X.eyesSet(h, on, o)
   if not h then return end
   o = o or {}
-  local over = ((on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16) * 0.8
+  local over = ((on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16) * 0.6
   local fh = h.fh
   for k, e in ipairs(h.eyes) do
     e.p.CFrame = fh.CFrame * e.off
