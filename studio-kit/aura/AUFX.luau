@@ -98,7 +98,7 @@ function X.stoneReset() X.split(0, 0); X.seam(0); X.vein(nil, 0) end
 
 -- ===================== the prince's gold pillar (it shows off) =====================
 -- handle h = {segs = {att...}, beams, emitters, crown, rays, light}. X.pillarSet(h, baseCF, o) every frame.
-local GOLDSEQ = CS({CK(0, C(255, 214, 90)), CK(0.5, C(255, 196, 60)), CK(1, C(255, 236, 170))})
+local GOLDSEQ = CS({CK(0, C(255, 190, 50)), CK(0.5, C(255, 170, 30)), CK(1, C(255, 214, 110))})
 function X.pillar(par)
   local F = K.model("GoldPillar", par)
   local h = {F = F, segs = {}, beams = {}, ems = {}, flecks = {}, rays = {}, crown = {}}
@@ -110,7 +110,7 @@ function X.pillar(par)
   end
   for i = 1, 8 do
     -- the soft body column (two beams: a wide faint glow and a brighter core)
-    for k, w in ipairs({{7.5, 0.72}, {3.2, 0.35}}) do
+    for k, w in ipairs({{8.5, 0.78}, {2.4, 0.18}}) do
       local b = Instance.new("Beam"); b.Name = "Col" .. i .. "_" .. k; b.Attachment0 = h.segs[i - 1]; b.Attachment1 = h.segs[i]
       b.Width0 = w[1] * (1 - (i - 1) * 0.06); b.Width1 = w[1] * (1 - i * 0.06); b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0
       b.Texture = spr("glow"); b.TextureMode = Enum.TextureMode.Stretch; b.TextureSpeed = 0.6
@@ -119,9 +119,9 @@ function X.pillar(par)
     end
     -- light ribbons rising up the spine and gold-leaf flecks
     local p = invis(F, "Seg" .. i, CF(0, -500, 0), V3(2.4, 6, 2.4))
-    local e = emitter(p, "Ribbon", {tex = spr("wisp"), rate = 35, col = CS(C(255, 205, 70), C(255, 240, 180)), le = 1, li = 0, size = NS({NK(0, 3), NK(0.4, 5), NK(1, 0)}),
+    local e = emitter(p, "Ribbon", {tex = spr("wisp"), rate = 35, col = CS(C(255, 176, 36), C(255, 214, 110)), le = 0.55, li = 0, size = NS({NK(0, 2.2), NK(0.4, 3.6), NK(1, 0)}),
       l0 = 0.9, l1 = 0.9, v0 = 8, v1 = 10, spread = 6, a0 = 0.35, a1 = 0.6, shape = Enum.ParticleEmitterShape.Box, rs0 = -20, rs1 = 20})
-    e.Transparency = NS({NK(0, 1), NK(0.2, 0.45), NK(0.7, 0.6), NK(1, 1)}); e.Squash = NS(1.2)
+    e.Transparency = NS({NK(0, 1), NK(0.2, 0.62), NK(0.7, 0.75), NK(1, 1)}); e.Squash = NS(1.6)
     local f = emitter(p, "Flecks", {tex = spr("star"), rate = 20, col = C(255, 220, 120), le = 1, li = 0, size = NS({NK(0, 0.25), NK(1, 0.05)}), l0 = 1.0, l1 = 1.6, v0 = 3, v1 = 6, spread = 40, a0 = 0.1, a1 = 0.3,
       shape = Enum.ParticleEmitterShape.Box, acc = V3(0, 2, 0), rs0 = -90, rs1 = 90})
     h.ems[#h.ems + 1] = {p = p, e = e, f = f, i = i}
@@ -136,7 +136,7 @@ function X.pillar(par)
   local fanA = Instance.new("Attachment"); fanA.Name = "FanRoot"; fanA.Parent = anchor; h.fanRoot = fanA
   for k = 1, 9 do
     local a = Instance.new("Attachment"); a.Name = "Ray" .. k; a.Parent = anchor
-    local b = Instance.new("Beam"); b.Name = "Ray" .. k; b.Attachment0 = fanA; b.Attachment1 = a; b.Width0 = 0.8; b.Width1 = 3.4; b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0
+    local b = Instance.new("Beam"); b.Name = "Ray" .. k; b.Attachment0 = fanA; b.Attachment1 = a; b.Width0 = 0.9; b.Width1 = 4.2; b.FaceCamera = true; b.LightEmission = 0.8; b.LightInfluence = 0
     b.Texture = spr("glow"); b.TextureMode = Enum.TextureMode.Stretch; b.Color = GOLDSEQ; b.Transparency = NS({NK(0, 0.15), NK(0.8, 0.35), NK(1, 1)}); b.Segments = 4; b.Parent = anchor
     h.rays[k] = {a = a, b = b}
   end
@@ -168,11 +168,11 @@ function X.pillarSet(h, base, o)
     pts[i] = p
     h.segs[i].WorldPosition = p
   end
-  local gold = C(255, 205, 70):Lerp(C(200, 180, 140), 1 - (o.sat or 1))
+  local gold = C(255, 184, 44):Lerp(C(200, 180, 140), 1 - (o.sat or 1))
   for _, bb in ipairs(h.beams) do
     local tr = 1 - (1 - bb.t) * bright
     bb.b.Transparency = NS(clamp(tr, 0, 1))
-    bb.b.Color = CS(gold, gold:Lerp(C(255, 240, 200), 0.4))
+    bb.b.Color = CS(gold, gold:Lerp(C(255, 226, 150), 0.4))
   end
   for _, em in ipairs(h.ems) do
     local a, c = pts[em.i - 1], pts[em.i]
@@ -180,7 +180,7 @@ function X.pillarSet(h, base, o)
     local mid = (a + c) / 2
     em.p.CFrame = CFrame.lookAt(mid, mid + (d.Magnitude > 0.01 and d or V3(0, 1, 0)), V3(1, 0, 0)) * ANG(rad(-90), 0, 0)
     em.e.Rate = 35 * bright * (o.rate or 1); em.f.Rate = 20 * bright * (o.rate or 1)
-    em.e.Color = CS(gold, gold:Lerp(C(255, 240, 200), 0.5))
+    em.e.Color = CS(gold, gold:Lerp(C(255, 224, 140), 0.5))
     em.e.Enabled = bright > 0.02; em.f.Enabled = bright > 0.02
   end
   -- crown at the tip (pointing along the last segment)
