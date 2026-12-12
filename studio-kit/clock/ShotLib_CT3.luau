@@ -32,9 +32,11 @@ end
 L.kidOnDragon = kidOnDragon
 
 -- ===================== 836 I told the frozen king, "Don't get up." (over the kid's shoulder to the frozen king; lip sync) =====================
-local KIDKING = SOUP + V3(2.2, 0, -3.0)
+local KIDKING = SOUP + V3(-3.4, 0, 1.2)
 mk(836, "ct_freeze", function(lt, dur, S, t)
   H.frozenSquare(t)
+  -- the bowl sits to his right; the kid leans across the table to the king's frozen face (from the front)
+  local bw = act(S, "TableBowl"); if bw then bw:PivotTo(CF(SOUP + V3(0.4, 4.95, -2.4))) end
   local kg = act(S, "King"); if kg then H.kingFrozen(S, kg, {bag = false}) end
   local kp = kingHead(kg)
   local kd = act(S, "Kid")

@@ -39,6 +39,11 @@
   - **s837:** low behind him on the cobbles, looking up the whole frozen fire to the jaws. **s838:** a chase from behind and above as he climbs; the dragon's head fills the top as he reaches the saddle. **s839:** a high orbit that ends on a stop; the bag hangs at his hip, the neck spikes are hidden for the orbit.
   - **s841:** his POV leans out over the side of the neck down to the king (no dragon head in frame). **s842:** crash-in from the front-right with the bowl moved aside. **s844:** low across the tabletop, face-on as he rises. **s845:** no long lens: over the kid's shoulder, then the camera dives the whole height down his line of sight and lands just above the king's upturned face (V 32-34). **s847:** low past the key, then up the line after the ring to the dragon. **s848/s849:** the neck spikes hidden from the saddle; the freckles are now built on the client (they showed as a magenta checker in Play).
   - **The parasol** moved to the south-east corner of the dais so the king reads from the dragon.
+- **Gate 3 changes (filming, second builder after the restart):**
+  - **s805:** the king now stands on the dais (he was placed 0.85 studs into it) and the camera sits just above the tabletop (it was under the table edge and lost him); the giant bowl is set to his left so his grin and the raised bag read.
+  - **s817:** the start camera sat inside a timber frame post; it now starts in front of his face clear of the post, cranes up over him at the hatch and only then turns to the gear train.
+  - **s833 / s834 / s836:** the giant bowl sits to his right (as in s842-s843) so his face reads. s833 is a high angle from his front-left (the parasol, moved at Gate 2, had blocked the old camera); s834 is low from his left: his frozen profile over the spoon and his hand on the bag; s836 has the kid lean across the table from the front, over his shoulder to the king's frozen face.
+  - **s809, s812, s815** refilmed full length (the earlier takes hit the 30 s capture cap).
 
 ## The world (all new; nothing from the Splinter or Fish Food sets)
 | Set | Look |

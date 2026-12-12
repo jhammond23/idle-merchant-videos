@@ -233,22 +233,27 @@ end, {far = 0.5, focus = 4.6, focusR = 2})
 -- ===================== 833 The king was frozen over his soup (high angle: he looks small now) =====================
 mk(833, "ct_freeze", function(lt, dur, S, t)
   H.frozenSquare(t)
+  -- the giant bowl sits to his right (as in the close-ups 842-843), so his face over the spoon reads
+  local bw = act(S, "TableBowl"); if bw then bw:PivotTo(CF(SOUP + V3(0.4, 4.95, -2.4))) end
   local kg = act(S, "King"); if kg then H.kingFrozen(S, kg) end
   local hp = (kg and kg:FindFirstChild("Head")) and kg.Head.Position or SOUP + V3(4.6, 6, 0)
   local u = sm(-0.15, dur + 0.15, lt)
-  return look(hp + V3(-6.4, lerp(10.5, 9.5, u), 3.2), hp + V3(-1.4, -1.2, 0)), 52, 0.0008
+  -- high angle from his front-left: he looks small now, frozen mid-slurp, the soup drops hanging
+  return look(hp + V3(-6.0, lerp(5.0, 4.4, u), 2.2), hp + V3(-1.0, -0.9, 0.3)), 44, 0.0008
 end, {init = function(S) H.motes(SOUP + V3(0, 6, 0), V3(30, 12, 30)) end, far = 0.2, focus = 12, focusR = 6})
 
 -- ===================== 834 with one hand on the bag of gold (medium, slight push: his face and the bag in one frame) =====================
 mk(834, "ct_freeze", function(lt, dur, S, t)
   H.frozenSquare(t)
+  local bw = act(S, "TableBowl"); if bw then bw:PivotTo(CF(SOUP + V3(0.4, 4.95, -2.4))) end
   local kg = act(S, "King"); if kg then H.kingFrozen(S, kg) end
   local hp = (kg and kg:FindFirstChild("Head")) and kg.Head.Position or SOUP + V3(4.6, 6, 0)
   local bag = act(S, "TableBag")
   local bp = bag and bag:GetPivot().Position or SOUP + V3(1.3, 5, -2.8)
   local mid = hp:Lerp(bp, 0.5)
   local u = sm(-0.15, dur + 0.15, lt)
-  return look(mid + V3(lerp(-7.2, -6.2, u), 0.3, lerp(-3.6, -3.0, u)), mid), 46, 0.0008
+  -- medium from his left side, low: his frozen face over the spoon and his hand on the bag of gold in one frame
+  return look(hp + V3(-2.4, -1.3, lerp(7.0, 6.3, u)), mid + V3(0, 0.4, 0)), 46, 0.0008
 end, {far = 0.2, focus = 7, focusR = 4})
 
 -- ===================== 835 I started the clock, so I took my gold (low-angle hero shot: he lifts it, weighs it, grins) =====================

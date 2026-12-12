@@ -110,17 +110,19 @@ mk(805, "ct_noon", function(lt, dur, S, t)
   liveSquare(t, {dragon = false})
   local kg = act(S, "King")
   if kg then
-    H.place(kg, SOUP + V3(3.6, 0, 0), SOUP + V3(-10, 0, 1))
+    H.place(kg, SOUP + V3(3.6, 0.85, 0), SOUP + V3(-10, 0, 1))   -- on the dais (12-12 gate 3 fix: he was sunk 0.85 into it)
     local u = sm(-0.15, 0.45, lt)
     pose(kg, mix(P.calm, P.bagUp, u, lt, 1))
     H.fc(kg, {LeftLipCornerPuller = 1, RightLipCornerPuller = 1, LeftCheekRaiser = 0.7, RightCheekRaiser = 0.7, JawDrop = 0.25 + 0.1 * sin(lt * 9), LeftBrowRaiser = 0.5, RightBrowRaiser = 0.5})
     local bag = act(S, "HeldBag"); if bag then H.hold(kg, "RightHand", bag, CF(0, -1.35, 0) * ANG(rad(sin(lt * 7) * 6), 0, 0)) end
     local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(0.4, 4.1, 2.4)) * ANG(0, 0, rad(90))) end
+    local bw = act(S, "TableBowl"); if bw then bw:PivotTo(CF(SOUP + V3(0.3, 4.95, 3.2))) end   -- the giant bowl to his left, clear of his face
   end
   local hp = kg and kg:FindFirstChild("Head") and kg.Head.Position or SOUP + V3(3.6, 6.5, 0)
   local u = sm(-0.15, dur + 0.15, lt)
-  local cam = SOUP + V3(lerp(-6.2, -5.4, u), 2.4, lerp(-3.4, -2.8, u))
-  return look(cam, hp + V3(0.4, 0.9, 0.4)), 58, 0.002
+  -- just above the tabletop (the old camera at 2.4 sat under the table edge and lost him), looking up past the bag
+  local cam = SOUP + V3(lerp(-5.4, -4.8, u), 4.5, lerp(-3.4, -2.9, u))
+  return look(cam, hp + V3(0.3, 0.5, -0.2)), 58, 0.002
 end, {far = 0.25, focus = 8, focusR = 6})
 
 -- ===================== 806 to whoever starts the clock: tracking down the long queue to the tower door =====================
@@ -446,14 +448,16 @@ mk(817, "ct_tower", function(lt, dur, S, t)
   local p = GR + V3(14, lerp(-2.4, 0, rise), -11.4)
   local hp = p + V3(0, 4.4, 0)
   if kd then
-    H.place(kd, p, GR + V3(2, 0, 0))
+    H.place(kd, p, GR + V3(2, 0, -8))
     pose(kd, mix(P.climbStep, P.lookup, sm(0.4, 1.0, lt), lt, 2)); face(kd, sm(0.6, 1.2, lt) > 0.5 and "shocked" or "overlooked")
     kidProps(S, kd, {broom = "left"})
     hp = kd:FindFirstChild("Head") and kd.Head.Position or hp
   end
   local u = sm(-0.15, dur + 0.15, lt) ^ 0.8
-  local cam = (hp + V3(-3.2, 0.6, 3.0)):Lerp(GR + V3(19, 17, -19), u)
-  local aim = hp:Lerp(GR + V3(-1, 10, 3), u)
+  -- (gate 3 fix) the start sat inside the frame post at GR+(11,_,-8) and the aim ran through it: start in front of his face, clear of
+  -- the post, crane up over him, and only then turn to the gear train
+  local cam = (hp + V3(-3.4, 0.6, 1.0)):Lerp(GR + V3(19, 17, -19), u)
+  local aim = hp:Lerp(GR + V3(-1, 10, -6), sm(0.4, 1, u))
   return look(cam, aim), lerp(44, 78, u), 0.002
 end, {far = 0.1, focus = 12, focusR = 30})
 
