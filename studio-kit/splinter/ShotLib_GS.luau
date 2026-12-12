@@ -611,23 +611,28 @@ end)
 
 -- 717 the stone was warm: macro on the rope-wrapped hands, a heat shimmer and thin steam
 mk(717, "gs_noon", function(lt, dur, S, t)
-  local kd = hugKid(S); if kd then pose(kd, mix(P.hugstone, P.hugstone, 0, t * 0.5, 3)) end
+  local kd = hugKid(S)
+  if kd then
+    kd:PivotTo(kd:GetPivot() + V3(0, 0, knob(12, 1.0)))
+    local PALMS = {waist = {-0.1, 0, 0}, neck = {-0.25, 0, 0}, rs = {knob(13, 1.45), 0, -0.2}, ls = {knob(13, 1.45), 0, 0.2}, re = {0.25, 0, 0}, le = {0.25, 0, 0}, rh = {0.1, 0, 0}, lh = {-0.1, 0, 0}}
+    pose(kd, mix(PALMS, PALMS, 0, t * 0.5, 3))
+  end
   local h = kd and kd:FindFirstChild("RightHand")
   local hp = h and h.Position or O + V3(1, 4, 5)
   local u = sm(-0.5, dur + 0.5, lt)
   return look((hp + V3(knob(3, 2.6), knob(4, 1.6), knob(5, 1.0))):Lerp(hp + V3(knob(3, 2.6) * 0.8, knob(4, 1.6) * 0.8, knob(5, 1.0) * 0.8), u), hp + V3(-0.5, -0.1, -0.3)), 36, 0.001
 end, {init = function(S)
-  emitterAt(S, "Steam", O + V3(0, 5.5, 4.2), {box = V3(6, 2, 2), rate = 26, col = C(255, 255, 255), s0 = 0.5, s1 = 1.8, a0 = 0.75, a1 = 0.9, l0 = 1.2, l1 = 2.2, v0 = 0.6, v1 = 1.4, acc = V3(0, 1.4, 0), shape = Enum.ParticleEmitterShape.Box, li = 0.5})
-  emitterAt(S, "Shimmer", O + V3(0, 6, 3.5), {box = V3(5, 1, 1), rate = 40, col = C(255, 230, 200), s0 = 0.08, s1 = 0.05, a0 = 0.4, a1 = 0.7, l0 = 0.6, l1 = 1.0, v0 = 1.5, v1 = 2.5, acc = V3(0, 2, 0), shape = Enum.ParticleEmitterShape.Box, le = 0.8})
+  emitterAt(S, "Steam", O + V3(0, 5.5, 8.2), {box = V3(6, 2, 2), rate = 26, col = C(255, 255, 255), s0 = 0.5, s1 = 1.8, a0 = 0.75, a1 = 0.9, l0 = 1.2, l1 = 2.2, v0 = 0.6, v1 = 1.4, acc = V3(0, 1.4, 0), shape = Enum.ParticleEmitterShape.Box, li = 0.5})
+  emitterAt(S, "Shimmer", O + V3(0, 6, 7.8), {box = V3(5, 1, 1), rate = 40, col = C(255, 230, 200), s0 = 0.08, s1 = 0.05, a0 = 0.4, a1 = 0.7, l0 = 0.6, l1 = 1.0, v0 = 1.5, v1 = 2.5, acc = V3(0, 2, 0), shape = Enum.ParticleEmitterShape.Box, le = 0.8})
 end, focus = 3})
 
 -- 718 rocks are never warm: the kid's face, puzzled, a slight push
 mk(718, "gs_noon", function(lt, dur, S, t)
-  local kd = hugKid(S); if kd then pose(kd, mix(P.hugstone, {neck = {0.2, knob(6, 0.6), 0}, waist = {-0.3, 0.15, 0}, rs = {1.35, 0, -0.45}, ls = {1.35, 0, 0.45}, re = {1.0, 0, 0}, le = {1.0, 0, 0}}, sm(0, 0.6, lt), t, 3)); face(kd, "overlooked") end
+  local kd = hugKid(S); if kd then pose(kd, mix(P.hugstone, {neck = {0.2, knob(6, -0.7), 0}, waist = {-0.3, 0.15, 0}, rs = {1.35, 0, -0.45}, ls = {1.35, 0, 0.45}, re = {1.0, 0, 0}, le = {1.0, 0, 0}}, sm(0, 0.6, lt), t, 3)); face(kd, "overlooked") end
   crowd(t, "laugh")
   local hd = kd and kd:FindFirstChild("Head"); local hp = hd and hd.Position or O + V3(0, 5, 5.6)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((hp + V3(knob(7, 3.6), 0.3, knob(8, -0.4))):Lerp(hp + V3(knob(7, 3.6) * 0.78, 0.25, knob(8, -0.4) * 0.78), u), hp + V3(0, 0.05, 0)), 36, 0.001
+  return look((hp + V3(knob(7, 6), 0.3, knob(8, -1.8))):Lerp(hp + V3(knob(7, 6) * 0.8, 0.25, knob(8, -1.8) * 0.8), u), hp + V3(0, 0.05, 0)), 36, 0.001
 end, {focus = 3.5})
 
 -- 719 the hill groaned again: long lens from the square past the stone to the hill; a tree on it sways
