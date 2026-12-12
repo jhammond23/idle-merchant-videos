@@ -21,7 +21,7 @@ W.dir = dir
 
 -- palette
 local PALE, PALE2, PALED = C(228, 216, 192), C(214, 200, 174), C(194, 180, 156)      -- the dais limestone
-local GRAN, GRAN2 = C(86, 84, 92), C(70, 68, 76)                                      -- the stone
+local GRAN, GRAN2 = C(84, 82, 86), C(70, 68, 76)                                      -- the stone
 local WALL, WALL2 = C(206, 192, 168), C(186, 172, 150)                                -- castle masonry
 local TIMBER = C(70, 46, 32)
 local GOLD = C(236, 188, 70)
@@ -203,17 +203,17 @@ function W.stone(par)
   local function surf(x, y)
     local o = base * V3(x, y, 6)
     local r = workspace:Raycast(o, base:VectorToWorldSpace(V3(0, 0, -12)), rp)
-    if r then return base:PointToObjectSpace(r.Position).Z, base:VectorToObjectSpace(r.Normal) end
-    return W.frontZ(y), V3(0, 0, 1)
+    if r then return base:PointToObjectSpace(r.Position).Z, base:VectorToObjectSpace(r.Normal), true end
+    return W.frontZ(y), V3(0, 0, 1), false
   end
   W.surf = surf
   -- the worn handprint hollow (round palm, four fingers, thumb), pressed 0.22 into the front
   local hp = W.STONE.hand
   local hz = surf(hp.X, hp.Y)
   local cut = {}
-  cut[#cut + 1] = part(tmp, "H", V3(1.05, 1.05, 0.44), base * CF(hp.X, hp.Y - 0.12, hz), GRAN, M.Granite, CYLT); cut[#cut].CFrame = base * CF(hp.X, hp.Y - 0.12, hz) * ANG(0, rad(90), 0)
+  cut[#cut + 1] = part(tmp, "H", V3(0.44, 1.15, 1.15), base * CF(hp.X, hp.Y - 0.1, hz) * ANG(0, rad(90), 0), GRAN, M.Granite, CYLT)
   for _, f in ipairs({{-0.36, 0.55}, {-0.12, 0.66}, {0.12, 0.64}, {0.35, 0.5}}) do
-    local fcf = base * CF(hp.X + f[1], hp.Y + 0.3 + f[2] / 2, hz) * ANG(0, 0, rad(-f[1] * 14))
+    local fcf = base * CF(hp.X + f[1], hp.Y + 0.22 + f[2] / 2, hz) * ANG(0, 0, rad(-f[1] * 14))
     cut[#cut + 1] = part(tmp, "F", V3(0.21, f[2], 0.44), fcf, GRAN, M.Granite)
     cut[#cut + 1] = part(tmp, "Ft", V3(0.21, 0.21, 0.21), fcf * CF(0, f[2] / 2, 0), GRAN, M.Granite, Enum.PartType.Ball)
   end
@@ -233,10 +233,10 @@ function W.stone(par)
   local cutL = cl[1]:UnionAsync({table.unpack(cl, 2)}); cutL.Parent = tmp
   -- vein and seam placement on the intact surface (before the split)
   local VEIN = {}
-  for y = -0.2, 14.0, 0.3 do
-    local x0, x1 = W.seamX(y), W.seamX(y + 0.3)
-    local z0 = surf(x0, y); local z1, nrm = surf(x1, y + 0.3)
-    VEIN[#VEIN + 1] = {V3(x0, y, z0), V3(x1, y + 0.3, z1), nrm, y}
+  for y = -0.2, 14.0, 0.22 do
+    local x0, x1 = W.seamX(y), W.seamX(y + 0.22)
+    local z0, _, h0 = surf(x0, y); local z1, nrm, h1 = surf(x1, y + 0.22)
+    if h0 and h1 and nrm.Z > 0.5 then VEIN[#VEIN + 1] = {V3(x0, y, z0), V3(x1, y + 0.22, z1), nrm, y} end
   end
   local left = full:IntersectAsync({cutL})
   local right = full:SubtractAsync({cutL})
@@ -255,15 +255,10 @@ function W.stone(par)
     local up = (nrm.Magnitude > 0.1) and nrm.Unit or V3(0, 0, 1)
     local cf = base * CFrame.lookAt(mid + up * 0.02, mid + up * 0.02 + (pb - pa), up)
     if y >= W.STONE.hand.Y + 0.5 then
-      local w = 0.26 + 0.1 * sin(y * 2.3) + 0.05 * sin(y * 7.1)
+      local w = 0.2 + 0.07 * sin(y * 2.3) + 0.03 * sin(y * 7.1)
       for _, sd in ipairs({-1, 1}) do
-        local vv = part(V, sd < 0 and "VeinL" or "VeinR", V3(w / 2 + 0.01, 0.1, (pb - pa).Magnitude + 0.05), cf * CF(sd * w / 4, 0, 0), C(232, 234, 244), M.Glass)
-        vv.Transparency = 0.18; vv.Reflectance = 0.08; vv.CastShadow = false; vv:SetAttribute("Y", y); vv:SetAttribute("I", i)
-      end
-      if i % 3 == 0 then
-        local sd = (i % 2 == 0) and -1 or 1
-        local q = part(V, sd < 0 and "VeinL" or "VeinR", V3(0.14, 0.14, 0.26), cf * CF(sd * w * 0.45, 0.04, 0) * ANG(rad(30), rad(45), rad(20)), C(240, 242, 250), M.Glass)
-        q.Transparency = 0.1; q.Reflectance = 0.2; q.CastShadow = false; q:SetAttribute("Y", y); q:SetAttribute("I", i)
+        local vv = part(V, sd < 0 and "VeinL" or "VeinR", V3(w / 2 + 0.01, 0.06, (pb - pa).Magnitude + 0.06), cf * CF(sd * w / 4, -0.01, 0), C(226, 230, 244), M.Glass)
+        vv.Transparency = 0.22; vv.Reflectance = 0.1; vv.CastShadow = false; vv:SetAttribute("Y", y); vv:SetAttribute("I", i)
       end
     end
     local sl = part(SM, "SeamLine", V3(0.08, 0.12, (pb - pa).Magnitude + 0.04), cf * CF(0, 0.05, 0), C(236, 242, 255), M.Neon)
@@ -286,7 +281,7 @@ function W.stone(par)
   K.plight(vl, C(255, 255, 255), 0, 10, false)
   local cl2 = part(S, "CrackLight", V3(0.2, 0.2, 0.2), base * CF(0, 6, 2.6), C(255, 255, 255)); cl2.Transparency = 1
   K.plight(cl2, C(220, 230, 255), 0, 16, false)
-  local pw = part(S, "PalmWorn", V3(0.05, 0.95, 0.95), base * CF(hp.X, hp.Y - 0.12, hz - 0.2) * ANG(0, rad(90), 0), C(64, 62, 70), M.Slate, CYLT); pw.CastShadow = false
+  local pw = part(S, "PalmWorn", V3(0.05, 1.05, 1.05), base * CF(hp.X, hp.Y - 0.1, hz - 0.2) * ANG(0, rad(90), 0), C(70, 68, 74), M.Slate, CYLT); pw.CastShadow = false
   S:SetAttribute("Built", true)
   return S
 end
