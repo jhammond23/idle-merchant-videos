@@ -463,9 +463,9 @@ function CA.portraits(hall)
       local g0 = cv:FindFirstChildOfClass("SurfaceGui"); if g0 then g0:Destroy() end
       local pm = K.model("Painting", f)
       local c = cv.Position                     -- canvas centre, wall face toward +Z
-      local W2, H2 = 4.8, 6.3
+      local W2, H2 = cv.Size.X / 2, cv.Size.Y / 2
       -- deepen the gilt frame into a shadow box
-      for _, e in ipairs({{V3(0, 6.9, 1.6), V3(11.6, 1.2, 3.4)}, {V3(0, -6.9, 1.6), V3(11.6, 1.2, 3.4)}, {V3(-5.4, 0, 1.6), V3(1.2, 15, 3.4)}, {V3(5.4, 0, 1.6), V3(1.2, 15, 3.4)}}) do
+      for _, e in ipairs({{V3(0, H2 + 0.55, 1.4), V3(W2 * 2 + 2, 1.1, 3.0)}, {V3(0, -H2 - 0.55, 1.4), V3(W2 * 2 + 2, 1.1, 3.0)}, {V3(-W2 - 0.55, 0, 1.4), V3(1.1, H2 * 2 + 2.2, 3.0)}, {V3(W2 + 0.55, 0, 1.4), V3(1.1, H2 * 2 + 2.2, 3.0)}}) do
         part(pm, "GiltBox", e[2], CF(c + e[1]), C(214, 168, 60), M.Foil)
       end
       -- the painted backdrop: red drapery, a marble column, a sky window
@@ -476,15 +476,15 @@ function CA.portraits(hall)
       }
       local tn = tones[i]
       part(pm, "Drape", V3(W2 * 2, H2 * 2, 0.2), CF(c + V3(0, 0, 0.2)), tn.drape, M.Fabric)
-      part(pm, "PaintedSky", V3(3.2, 4.4, 0.1), CF(c + V3(2.4, 2.8, 0.32)), tn.sky, M.SmoothPlastic)
-      part(pm, "PaintedColumn", V3(1.2, H2 * 2, 0.4), CF(c + V3(-3.5, 0, 0.4)), tn.col, M.Marble)
-      for k = 0, 4 do part(pm, "DrapeFold", V3(0.3, H2 * 2, 0.25), CF(c + V3(-2.6 + k * 0.55, 0, 0.34)), tn.drape:Lerp(C(0, 0, 0), 0.18), M.Fabric) end
+      part(pm, "PaintedSky", V3(2.4, 3.2, 0.1), CF(c + V3(W2 - 1.5, H2 - 2.0, 0.32)), tn.sky, M.SmoothPlastic)
+      part(pm, "PaintedColumn", V3(0.9, H2 * 2, 0.4), CF(c + V3(-W2 + 0.8, 0, 0.4)), tn.col, M.Marble)
+      for k = 0, 4 do part(pm, "DrapeFold", V3(0.25, H2 * 2, 0.25), CF(c + V3(-W2 + 1.6 + k * 0.45, 0, 0.34)), tn.drape:Lerp(C(0, 0, 0), 0.18), M.Fabric) end
       -- the king's bust
-      local king = CA.king(pm, V3(c.X, 0, c.Z + 1.25), V3(c.X - 0.4, 0, c.Z + 20), {scale = 2.3})
+      local king = CA.king(pm, V3(c.X, 0, c.Z + 1.1), V3(c.X - 0.4, 0, c.Z + 20), {scale = 1.55})
       CA.pose(king, {neck = {0.04, -0.1, 0}, rs = {0.12, 0, 0.06}, re = {0.35, 0, 0}, ls = {0.12, 0, -0.06}, le = {0.35, 0, 0}})
       CA.face(king, "smile")
       local hd = king:FindFirstChild("Head")
-      local dy = (c.Y + 2.4) - hd.Position.Y
+      local dy = (c.Y + 1.7) - hd.Position.Y
       king:PivotTo(king:GetPivot() + V3(0, dy, 0))
       local bottom, left, right = c.Y - H2 + 0.05, c.X - W2 + 0.05, c.X + W2 - 0.05
       for _, d in ipairs(king:GetDescendants()) do
@@ -495,7 +495,7 @@ function CA.portraits(hall)
         end
       end
       -- the varnish pane in front (sepia / faded / bright)
-      local pane = part(pm, "Varnish", V3(W2 * 2, H2 * 2, 0.05), CF(c + V3(0, 0, 3.15)), tn.pane, M.SmoothPlastic)
+      local pane = part(pm, "Varnish", V3(W2 * 2, H2 * 2, 0.05), CF(c + V3(0, 0, 2.85)), tn.pane, M.SmoothPlastic)
       pane.Transparency = tn.paneT; pane.CastShadow = false
       n += 1
     end
