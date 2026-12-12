@@ -464,13 +464,13 @@ end
 L.keyInGear = keyInGear
 mk(818, "ct_tower", function(lt, dur, S, t)
   H.freezeAll(false)
-  keyInGear(S, 0)
   local kd = act(S, "Kid")
   local hp = KIDGEAR + V3(0, 4.4, 0)
   if kd then
     H.place(kd, KIDGEAR, KEYSPOT)
     pose(kd, mix(P.stand, P.leanKey, sm(-0.15, 0.8, lt) * 0.6, lt, 2)); face(kd, "shocked")
     kidProps(S, kd, {broom = "hide"})
+    keyInGear(S, 0)
     hp = kd:FindFirstChild("Head") and kd.Head.Position or hp
   end
   if S._cGlint and t > 35.3 and not S._cGlinted then S._cGlinted = true; S._cGlint:Emit(16) end
@@ -478,8 +478,8 @@ mk(818, "ct_tower", function(lt, dur, S, t)
   -- over his right shoulder: the back of his copper hair big on one side, the glinting key sharp in the wheel's teeth
   local dir = ((KEYSPOT - hp) * V3(1, 0, 1)).Unit
   local right = dir:Cross(V3(0, 1, 0))
-  local cam = hp - dir * lerp(H.knob(1, 3.4), H.knob(2, 2.6), u) + right * H.knob(3, 1.3) + V3(0, H.knob(4, 0.55), 0)
-  return look(cam, KEYSPOT + V3(0, 0.2, 0)), lerp(H.knob(5, 46), H.knob(6, 40), u), 0.0012
+  local cam = hp - dir * lerp(H.knob(1, 4.2), H.knob(2, 3.4), u) + right * H.knob(3, 1.3) + V3(0, H.knob(4, 0.55), 0)
+  return look(cam, KEYSPOT + V3(0, 0.2, 0)), lerp(H.knob(5, 54), H.knob(6, 46), u), 0.0012
 end, {init = function(S)
   local f = H.props()
   local g = K.part(f, "GlintAt", V3(0.3, 0.3, 0.3), CF(KEYSPOT + V3(0, 0.3, -2.4)), C(255, 255, 255)); g.Transparency = 1
@@ -490,9 +490,9 @@ end, far = 0.3, focus = 4.5, focusR = 3})
 -- ===================== 819 was jammed in the rusty gears (extreme wide: the whole gear train held by one key; the kid small) =====================
 mk(819, "ct_tower", function(lt, dur, S, t)
   H.freezeAll(false)
-  keyInGear(S, 0)
   local kd = act(S, "Kid")
   if kd then H.place(kd, KIDGEAR, KEYSPOT); pose(kd, mix(P.lookup, P.lookup, 0, lt, 2)); face(kd, "shocked"); kidProps(S, kd, {broom = "hide"}) end
+  keyInGear(S, 0)
   local u = sm(-0.15, dur + 0.15, lt)
   return look(GR + V3(lerp(-17, -15, u), 21, -19.5), GR + V3(1, 9, 2)), 82, 0.001
 end, {far = 0.05, focus = 30, focusR = 60})
