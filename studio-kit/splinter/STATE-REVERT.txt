@@ -1,0 +1,9 @@
+Studio 872b2f34 (FF-Bank.rbxl window) -- changes by the GS (Giant's Splinter) builder, 12-11 night.
+NOTHING PUBLISHED. Saves go ONLY to C:\Users\jake2\Downloads\roblox\story-videos\splinter\GS-Bank.rbxl ("Save to File As"); FF-Bank.rbxl on disk keeps the Fish Food state.
+FISH FOOD PARKED (not deleted): workspace.FF -> ServerStorage.FF_World (Harbor 28942, Island 21450, Act 0, Town 126817, Isles 87704 descendants).
+  Restore: move ServerStorage.FF_World's children back into a workspace Folder named FF (or require(RS.GSWorld).unparkFF()).
+  FF terrain (X 57000..71000) untouched. FF modules in ReplicatedStorage/ServerStorage untouched.
+Workspace attributes at session start: StageModule=FFStage, FocusPos=(64000,10,-1900), Slow=5, Seq=1, Preroll=8.
+ADDED (revert = delete): workspace.GS (town, castle clone, church, wall, houses, quarry, crowd), terrain in X 37400..44600 / Z -2600..2600,
+  RS: GSCommon, GSWorld, GSGiant, GSCast, GSStills, ShotLib_GS, GS_LipSync; SS: GSInstall, GSStage.
+  Revert terrain: require(RS.GSWorld).purgeTerrain().

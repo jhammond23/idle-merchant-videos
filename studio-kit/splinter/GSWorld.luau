@@ -370,12 +370,13 @@ function W.castle(par)
     m:PivotTo(CF(O.X - 7025, 12 - 47, -104 + 146) * m:GetPivot())
     m.Name = "Keep"; m.Parent = Cs
   end
-  local stone, stoneT = C(176, 176, 182), C(222, 222, 228)
-  -- terrace (the keep's undercroft continues out to the stairs)
-  local ter = part(Cs, "Terrace", V3(96, 12, 30), CF(O + V3(0, 6, -91)), stone, M.Slate); tex(ter, "quay", 6, stoneT)
+  local stone, stoneT = C(168, 172, 182), C(222, 222, 228)
+  -- terrace (the keep's undercroft continues out to the stairs), same blue-grey ashlar as the keep
+  local ter = part(Cs, "Terrace", V3(96, 12, 30), CF(O + V3(0, 6, -91)), stone, M.Limestone)
   for _, sx in ipairs({-1, 1}) do
-    local wing = part(Cs, "TerraceWing", V3(22, 12, 30), CF(O + V3(sx * 59, 6, -91)), stone, M.Slate); tex(wing, "quay", 6, stoneT)
+    local wing = part(Cs, "TerraceWing", V3(22, 12, 30), CF(O + V3(sx * 59, 6, -91)), stone, M.Limestone)
   end
+  for i = 0, 5 do part(Cs, "Course", V3(140.2, 0.35, 30.2), CF(O + V3(0, 1.8 + i * 1.9, -91)), C(150, 154, 164), M.Limestone) end
   -- balustrade along the terrace edge (left and right of the stairs)
   for _, sx in ipairs({-1, 1}) do
     for i = 0, 15 do
@@ -388,13 +389,13 @@ function W.castle(par)
   for i = 0, 15 do
     local y = 12 - (i + 1) * 0.75
     local hgt = 12 - i * 0.75
-    local s = part(Cs, "Step", V3(40, hgt, 1.45), CF(O + V3(0, hgt / 2, -76.3 + i * 1.45)), C(196, 192, 186), M.Slate)
-    tex(s, "quay", 4, C(236, 232, 226), {Enum.NormalId.Top, Enum.NormalId.Back})
+    local s = part(Cs, "Step", V3(40, hgt, 1.45), CF(O + V3(0, hgt / 2, -76.3 + i * 1.45)), (i % 2 == 0) and C(206, 206, 212) or C(196, 198, 206), M.Limestone)
+    part(Cs, "Nosing", V3(40.1, 0.16, 0.3), CF(O + V3(0, hgt - 0.08, -76.3 + i * 1.45 + 0.6)), C(150, 154, 164), M.Limestone)
     if i % 8 == 0 then task.wait() end
   end
   for _, sx in ipairs({-1, 1}) do
-    local cheek = wedge(Cs, "StairCheek", V3(3, 13, 24), CF(O + V3(sx * 21.5, 6.5, -65)) * ANG(0, pi, 0), stone, M.Slate); tex(cheek, "quay", 5, stoneT)
-    local ped = part(Cs, "Pedestal", V3(4, 3, 4), CF(O + V3(sx * 21.5, 13.5, -77)), stone, M.Slate); tex(ped, "quay", 3, stoneT)
+    local cheek = wedge(Cs, "StairCheek", V3(3, 13, 24), CF(O + V3(sx * 21.5, 6.5, -65)) * ANG(0, pi, 0), stone, M.Limestone)
+    local ped = part(Cs, "Pedestal", V3(4, 3, 4), CF(O + V3(sx * 21.5, 13.5, -77)), stone, M.Limestone)
     ball(Cs, "Urn", 2.8, O + V3(sx * 21.5, 16.2, -77), C(214, 170, 70), M.Metal)
   end
   -- the vault door (replaces the keep's small oak door): tall iron-banded oak with gold studs in a carved stone arch
@@ -596,10 +597,9 @@ function W.dressing(par)
   end
   -- bunting across the square and the road
   local bb = K.folder("Bunting", par)
-  for i = 0, 5 do
-    W.bunting(bb, O + V3(-70, 22, -50 + i * 20), O + V3(70, 22, -50 + i * 20 + 6), {seed = i, sag = 4})
-  end
-  for i = 0, 5 do W.bunting(bb, O + V3(-12, 18, 62 + i * 22), O + V3(12, 18, 64 + i * 22), {seed = i + 3, sag = 1.6}) end
+  for _, z in ipairs({-34, 46}) do W.bunting(bb, O + V3(-74, 27, z), O + V3(74, 27, z + 8), {seed = z, sag = 5, fh = 2.4, gap = 3.2}) end
+  W.bunting(bb, O + V3(-74, 25, -60), O + V3(-30, 30, -66), {seed = 2, sag = 2, fh = 2.4, gap = 3.2}); W.bunting(bb, O + V3(74, 25, -60), O + V3(30, 30, -66), {seed = 5, sag = 2, fh = 2.4, gap = 3.2})
+  for i = 0, 2 do W.bunting(bb, O + V3(-12, 19, 80 + i * 40), O + V3(12, 19, 84 + i * 40), {seed = i + 3, sag = 1.6, fh = 2.2, gap = 3}) end
   -- market stalls, barrels, crates along the square edges
   local stalls = {{V3(-60, 0, -36), 90}, {V3(-60, 0, -6), 90}, {V3(-60, 0, 24), 90}, {V3(-40, 0, 54), 0}, {V3(40, 0, 54), 0}, {V3(60, 0, 30), -90}, {V3(60, 0, -34), -90}}
   for i, s in ipairs(stalls) do W.prop("MarketStall", D, O + s[1], s[2]) end
@@ -635,14 +635,14 @@ function W.booth(par)
   for _, c in ipairs({V3(-4, 0, -3), V3(4, 0, -3), V3(-4, 0, 3), V3(4, 0, 3)}) do part(B, "Post", V3(0.5, 10, 0.5), CF(p + c + V3(0, 5, 0)), gold, M.Metal) end
   for i = 0, 8 do part(B, "Canopy", V3(1, 0.3, 7.6), CF(p + V3(-4 + i, 10.2, 0)) * ANG(0, 0, 0), (i % 2 == 0) and red or C(250, 240, 220), M.Fabric) end
   for i = 0, 8 do wedge(B, "Valance", V3(0.1, 1.2, 1), CF(p + V3(-4 + i, 9.4, -3.85)) * ANG(0, rad(90), pi), (i % 2 == 0) and red or gold, M.Fabric) end
-  local tb = part(B, "Table", V3(8, 0.6, 3.2), CF(p + V3(0, 3.6, -1)), C(110, 70, 40), M.Wood); tex(tb, "drift", 3, C(170, 120, 80))
-  part(B, "Cloth", V3(8.2, 3, 0.15), CF(p + V3(0, 2.1, -2.65)), red, M.Fabric)
-  part(B, "ClothTrim", V3(8.2, 0.35, 0.2), CF(p + V3(0, 0.75, -2.67)), gold, M.Fabric)
-  local chest = W.prop("TreasureChest", B, p + V3(2.2, 3.9, -1), 180, 0.6)
-  -- the sign: a painted gold coin on a board (no words)
-  local sign = part(B, "Sign", V3(4.2, 4.2, 0.3), CF(p + V3(0, 8, -3.9)), C(240, 230, 210), M.Wood)
-  part(B, "SignCoin", V3(0.4, 3.2, 3.2), CF(p + V3(0, 8, -4.1)) * ANG(0, rad(90), 0), gold, M.Metal, CYLT)
-  part(B, "SignCoinRim", V3(0.38, 3.6, 3.6), CF(p + V3(0, 8, -4.06)) * ANG(0, rad(90), 0), C(170, 120, 40), M.Metal, CYLT)
+  local tb = part(B, "Table", V3(8, 0.6, 3.2), CF(p + V3(0, 3.6, 1)), C(110, 70, 40), M.Wood); tex(tb, "drift", 3, C(170, 120, 80))
+  part(B, "Cloth", V3(8.2, 3, 0.15), CF(p + V3(0, 2.1, 2.65)), red, M.Fabric)
+  part(B, "ClothTrim", V3(8.2, 0.35, 0.2), CF(p + V3(0, 0.75, 2.67)), gold, M.Fabric)
+  local chest = W.prop("TreasureChest", B, p + V3(2.2, 3.9, 1), 0, 0.6)
+  -- the sign: a painted gold coin on a board (no words), facing the queue (south)
+  local sign = part(B, "Sign", V3(4.2, 4.2, 0.3), CF(p + V3(0, 8, 3.9)), C(240, 230, 210), M.Wood)
+  part(B, "SignCoin", V3(0.4, 3.2, 3.2), CF(p + V3(0, 8, 4.1)) * ANG(0, rad(90), 0), gold, M.Metal, CYLT)
+  part(B, "SignCoinRim", V3(0.38, 3.6, 3.6), CF(p + V3(0, 8, 4.06)) * ANG(0, rad(90), 0), C(170, 120, 40), M.Metal, CYLT)
   -- velvet rope queue from the south toward the stone
   local Q = K.model("Queue", par)
   for i = 0, 6 do
