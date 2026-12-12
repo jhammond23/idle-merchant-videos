@@ -279,7 +279,7 @@ mk(926, "au_hush", function(lt, dur, S, t)
   local hd = H.heroAt(t)
   local dir = V3(hd.X - O.X, 0, hd.Z - O.Z).Unit
   local side = V3(-dir.Z, 0, dir.X)
-  local rc = clamp(math.max(r, 8) - H.knob(1, 5), 4, 40)
+  local rc = clamp(math.max(r, 8) - H.knob(1, 5), 10, 40)   -- never inside the dais (radius ~8)
   local cam = O + dir * rc + side * H.knob(2, 1.6) + V3(0, H.knob(3, 1.5), 0)
   local aim = O + dir * (rc + 10) + side * 0.4 + V3(0, H.knob(5, 0.9), 0)
   return look(cam, aim), H.knob(7, 74), 0.004 * (1 - sm(0, 0.6, tb))
