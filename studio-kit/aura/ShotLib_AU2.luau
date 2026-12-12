@@ -162,16 +162,16 @@ mk(943, "au_night", function(lt, dur, S, t)
   local bk = act(S, "BlankBook")
   if bk then
     bk:PivotTo(CF(bookP) * ANG(0, rad(-12), 0) * ANG(0, 0, rad(-3)))
-    local ink = sm(0.0, dur * 0.75, lt)
+    local ink = sm(0.0, 1.1, lt)
     for _, pg in ipairs(bk:GetDescendants()) do
       if pg:IsA("Frame") and pg.Name == "Ink" then pg.Size = UDim2.fromScale(0.95 * ink, 0.95 * ink) end
       if pg:IsA("Frame") and pg.Name == "Star" then pg.BackgroundTransparency = 1 - ink end
     end
   end
-  local u = sm(0.45, dur, lt)
+  local u = sm(1.2, dur, lt)
   local cam = (bookP + V3(H.knob(1, -0.6), H.knob(2, 2.2), H.knob(3, 3.2))):Lerp(bookP + V3(-1.5, 1.8, 3.6), u)
   local aim = (bookP + V3(0.4, 1.6, -1.4)):Lerp(p + V3(0, 3, 0), u)
   return look(cam, aim), H.knob(7, 64), 0.001
-end, {far = 0.3, focus = function(lt, dur) return lerp(3.0, 30, sm(0.45, dur, lt)) end, focusR = 3})
+end, {far = 0.3, focus = function(lt, dur) return lerp(3.0, 30, sm(1.2, dur, lt)) end, focusR = 3, camClear = 9})
 
 return L
