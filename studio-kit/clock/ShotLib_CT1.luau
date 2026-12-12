@@ -153,38 +153,42 @@ local seat = H.seat
 mk(808, "ct_noon", function(lt, dur, S, t)
   liveSquare(t, {dragon = false})
   local kg = act(S, "King")
-  local hp, hcf = SOUP + V3(4.6, 6, 0), CF(SOUP + V3(4.6, 6, 0)) * ANG(0, rad(90), 0)
+  local hp = SOUP + V3(4.6, 6, 0)
   if kg then
-    -- both hands lift the giant silver bowl to his lips; it tips toward him a little more on each gulp
+    -- both hands raise the giant silver bowl to his chin; he slurps off the near rim, eyes shut in bliss, face fully in view
     local sl = 0.5 + 0.5 * sin(lt * 5)
-    seat(kg, {neck = {-0.22 - 0.08 * sl, 0, 0}, waist = {-0.1, 0, 0}, rs = {H.knob(8, 1.5), 0, H.knob(9, 0.3)}, re = {H.knob(10, 0.4), 0, 0}, ls = {H.knob(8, 1.5), 0, -H.knob(9, 0.3)}, le = {H.knob(10, 0.4), 0, 0}}, lt, 1)
-    H.fc(kg, {Funneler = 0.9, JawDrop = 0.15, LeftEyeClosed = 0.85, RightEyeClosed = 0.85, LeftCheekRaiser = 0.6, RightCheekRaiser = 0.6, BrowLowerer = 0})
+    seat(kg, {neck = {-0.12 - 0.05 * sl, 0, 0}, waist = {-0.06, 0, 0}, rs = {H.knob(8, 1.05), 0, H.knob(9, 0.4)}, re = {H.knob(10, 1.0), 0, 0}, ls = {H.knob(8, 1.05), 0, -H.knob(9, 0.4)}, le = {H.knob(10, 1.0), 0, 0}}, lt, 1)
+    H.fc(kg, {Funneler = 0.7 + 0.2 * sl, LeftEyeClosed = 0.9, RightEyeClosed = 0.9, LeftCheekRaiser = 0.8, RightCheekRaiser = 0.8, LeftLipCornerPuller = 0.4, RightLipCornerPuller = 0.4, BrowLowerer = 0})
     local hd = kg:FindFirstChild("Head")
-    if hd then hp = hd.Position; hcf = hd.CFrame end
+    if hd then hp = hd.Position end
     local bw = act(S, "TableBowl")
-    -- the king faces -X: the bowl stands in front of his mouth, tipped toward him (its near rim at his lips)
-    if bw then bw:PivotTo(CF(hp + V3(H.knob(5, -2.5), H.knob(6, -0.55), 0)) * ANG(0, 0, -rad(H.knob(7, 20) + 4 * sl)) * ANG(0, rad(90), 0)) end
+    if bw then bw:PivotTo(CF(hp + V3(H.knob(5, -2.0), H.knob(6, -1.45), 0)) * ANG(0, 0, -rad(H.knob(7, 16) + 3 * sl)) * ANG(0, rad(90), 0)) end
     local fx = bw and bw:FindFirstChild("SteamFX", true)
     if fx and not fx:GetAttribute("Big") then
-      fx:SetAttribute("Big", true); fx.Rate = 12; fx.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.25, 0.58), NumberSequenceKeypoint.new(1, 1)})
+      fx:SetAttribute("Big", true); fx.Rate = 12; fx.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.25, 0.6), NumberSequenceKeypoint.new(1, 1)})
       fx.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(1, 2.4)}); fx:Emit(6)
     end
     local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(-1.2, 4.0, 2.2)) * ANG(0, rad(70), rad(90))) end
+    local bag = act(S, "TableBag"); if bag then bag:PivotTo(CF(SOUP + V3(1.0, 4.0, -3.4)) * ANG(0, rad(30), 0)) end
   end
-  -- two townsfolk by the table nod knowingly (the two watchers nearest the table's south end)
+  -- two townsfolk behind his high chair nod knowingly (the secret everyone "knows")
+  local k = 0
   for _, m in ipairs(H.crowdList()) do
-    if m:GetAttribute("Role") == "watch" and (m:GetAttribute("Idx") or 0) % 2 == 0 then
-      local nod = sin(lt * 7) * 0.25
+    if m:GetAttribute("Role") == "watch" and (m:GetAttribute("Idx") or 0) % 2 == 0 and k < 2 then
+      k += 1
+      local p = SOUP + V3(H.knob(11, 10.5), 0, (k == 1) and H.knob(12, 4.2) or H.knob(13, -2.6))
+      H.place(m, p, SOUP + V3(-6, 0, 1))
+      local nod = sin(lt * 7 + k) * 0.25
       pose(m, {neck = {0.05 + nod, 0, 0}, rs = {0.6, 0, 1.0}, re = {1.7, 0, 0}, ls = {0.6, 0, -1.0}, le = {1.7, 0, 0}}); face(m, "wise")
     end
   end
-  -- a 3/4 medium close-up from his right: eyes shut in bliss over the rim, steam curling; then a quick tilt to the nodders
-  local pan = sm(1.55, 1.95, lt)
-  local cam = hp + V3(H.knob(1, -11.2), H.knob(2, 4.4), H.knob(3, 6.8))
-  local nodAt = SOUP + V3(-8, 5, 9)
-  local aim = (hp + V3(-1.8, 0.1, 0.3)):Lerp(nodAt, pan)
-  return look(cam + V3(0, 0.3 * pan, 0), aim), lerp(H.knob(4, 50), 56, pan), 0.0015 + 0.012 * (sm(1.55, 1.7, lt) - sm(1.7, 1.95, lt))
-end, {far = 0.3, focus = 6, focusR = 5})
+  -- medium 3/4 from his front-left at eye level: the happy slurp over the rim, steam rising, the nodders soft behind him;
+  -- at the end the focus racks back to the nodders
+  local u = sm(-0.15, dur + 0.15, lt)
+  local cam = hp + V3(lerp(H.knob(1, -6.0), H.knob(2, -5.2), u), H.knob(3, 0.5), H.knob(4, 4.2))
+  return look(cam, hp + V3(-0.9, -0.75, -0.2)), H.knob(14, 46), 0.0012
+end, {far = 0.35, focus = function(lt, dur) return lerp(6.6, 13, sm(1.6, 2.1, lt)) end, focusR = 2.5,
+  over = {ex = -0.06, tint = C(255, 240, 220), sat = 0.34}})
 
 -- ===================== 809 the blacksmith hit the clock so hard (low angle from the cobbles; sparks) =====================
 local SMITHAT = O + V3(10.5, 0, -64.6)
