@@ -111,6 +111,9 @@ mk(839, "ct_freeze", function(lt, dur, S, t)
     pose(kd, mix(WIN, WIN, 0, lt, 2)); face(kd, "winning")
     H.kidProps(S, kd, {broom = "left", bag = "hip"})
   end
+  -- the dorsal spikes would stab up through the foreground of this orbit: hide them for this shot only
+  local os_ = E and E.Model:FindFirstChild("Dorsal osteoderms", true)
+  if os_ then os_.LocalTransparencyModifier = 1; S._cSpikes = os_ end
   local hp = (kd and kd:FindFirstChild("Head")) and kd.Head.Position or (E and H.rider(E).Position or O) + V3(0, 4.6, 0)
   local fwd = E and H.rider(E).LookVector or V3(1, 0, 0)
   fwd = V3(fwd.X, 0, fwd.Z).Unit
