@@ -410,17 +410,17 @@ function X.skyDome(par)
   local n = 72
   local e = 90
   while e > -4 do
-    local step = (e > 70) and 4 or 1.25
+    local step = (e > 84) and 6 or ((e > 60) and 2 or 1.25)
     local e0, e1 = e, e - step
     local re = (rad(e0) + rad(e1)) / 2
     local RR = R - 4 * (e / 90)            -- upper (darker) rings sit slightly in front, so lower ring corners never peek through
     local r = RR * cos(re); local y = RR * sin(re)
     local seg = {}
-    local cnt = math.max(6, math.floor(n * cos(re) + 0.5))
+    local cnt = math.max(16, math.floor(n * cos(re) + 0.5))
     for k = 0, cnt - 1 do
       local a = (k + 0.5) / cnt * 2 * pi
-      local w = 2 * pi * r / cnt + 0.6
-      local hgt = R * rad(step) + 0.6
+      local w = 2 * pi * RR * cos(rad(e1)) / cnt + 2.5     -- as wide as the ring's lower (wider) edge, plus overlap
+      local hgt = R * rad(step) + 2.0
       local p = O + V3(cos(a) * r, y, sin(a) * r)
       local pc = part(F, "Sky", V3(w, hgt, 1), CFrame.lookAt(p, O), C(4, 4, 12), M.Neon)
       pc.CastShadow = false; pc.Transparency = 1
@@ -430,6 +430,10 @@ function X.skyDome(par)
     e = e1
     if #rings % 8 == 0 then task.wait() end
   end
+  -- a solid cap over the zenith
+  local cap = part(F, "Sky", V3(1, 2 * R * cos(rad(82)) + 6, 2 * R * cos(rad(82)) + 6), CF(O + V3(0, (R - 4) * sin(rad(86)), 0)) * ANG(0, 0, rad(90)), C(4, 4, 12), M.Neon, CYLT)
+  cap.CastShadow = false; cap.Transparency = 1
+  table.insert(rings, 1, {e = 89, parts = {cap}})
   local stars = {}
   for k, sp in ipairs({{40, 70}, {160, 58}, {280, 64}}) do
     local a, el = rad(sp[1]), rad(sp[2])
