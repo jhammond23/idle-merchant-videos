@@ -1,10 +1,21 @@
 # I FROZE THE WHOLE TOWN: SHOT PLAN (producer, 12-12 05:15)
 
 - **Voice:** `vo/pkg/ct/ct-voice-final.mp3`, 101.46 s (last word "eyes." ends 101.53). Word times in `pkg/ct/ct-word-timings.json`; every cut below is on a word start from that file.
-- **49 shots, s801-s849, average 2.07 s.** Opening (s801-s813) averages 1.8 s. The builder may split any shot over 2.5 s into two angles; keep the cut on a word start.
+- **51 shots (s801-s849 plus the splits s851, s852), average 1.99 s.** Opening (s801-s813) averages 1.8 s. The builder may split any shot over 2.5 s into two angles; keep the cut on a word start.
 - **Peaks:** frame 0 (s801); the hammer bounce (s810); the bucket dump (s815); the key (s818-s820); STILLNESS (s821, 42.6-43.7 total silence); THE TICK (s822); the freeze ripple (s823); birds, fountain, dragon (s824-s826); THE FIRE RIBBON (s827, share moment); the bucket flip (s831-s832); "Don't get up" (s836, stick-it); the climb and the dragon's back (s837-s839); STILLNESS 2 (s840, 84.1-85.3 silence); THE BLINK (s842); the second key (s846); THE EYE OPENS (s849, cliff, hard cut to black on "eyes.").
 - **Lip sync:** the prince (20.70-23.02), the kid's "Don't get up." (75.33-76.21, narrator voice, flat and cool), the king (91.25-94.14, calm, amused).
 - **Light:** `ct_noon` bright noon, blue sky (s801-s823 exteriors, s829-s849); `ct_tower` warm dusty sunbeams inside the tower (s814, s817-s821); `ct_freeze` = `ct_noon` with a slight cool tint in the shadows, 10 % less saturation and dust motes hanging still in the air, never dark (s823-s849 and frame 0).
+
+## Builder changes (12-12, CT builder; the producer's beats, peaks and rules are unchanged)
+- **The dragon is Astra's Ember** (the furnace dragon from "The King Sold My Dragon", red-orange with gold eyes). CreatureLib in this bank has no adult red dragon, only hatchlings, PebbleDragon, Phoenix and Griffin. The kit carries a fork, `CTEmber.luau`, whose only addition is `api:freezeAt` (an instant paused pose). In flight it spans about 110 studs nose to tail with an 88-stud wingspan; the saddle on its neck is where the kid stands.
+- **Why the fire is over the square:** at noon the king's dragon puts on a fire show. It dives over the north-west of the square and breathes an arc of fire down onto the empty cobbles between the fountain and the stalls; nobody is near it. The townsfolk look up, point and cheer, so most of them freeze in those poses, and some freeze mid-laugh or mid-step. Its eyes are squeezed shut while it breathes fire, so in the freeze the eyes are closed, which sets up the s849 eye opening. s826 starts on that shut eye.
+- **The freeze ring:** at the TICK a vertical ring bursts out of the clock face (s822). A second, ground-level ring leaves the tower base at 45.62 and expands at 250 studs/s; each thing freezes the moment the ring reaches it (s823). Particles freeze with it (`TimeScale` 0), including soup steam, fountain spray, the forge smoke and dust motes.
+- **The prince** is the kid's height (scaled to match). He waits by the tower door with the kid's bucket raised for the daily dump and is frozen there; the water leaves the bucket as a glass sheet. In s831 the kid carries the bucket round, and the sheet ends 0.36 studs above his hair.
+- **s804:** the bank has no dog. The busy square instead has running kids, a juggler's four balls, an apple falling from a stall and pigeons lifting off; all of them snap still at 5.88.
+- **s810 is split in two:** s810 (16.621-18.626) is the whip pan with the hammer, which lands on the anvil just before the cut. s851 (18.626-19.317) is a 0.7 s close-up of the blacksmith's face dropping (comic beat).
+- **s845 is split in two:** s845 (91.253-92.868, "It was never the soup.") is the over-the-shoulder shot from the dragon's back down to the king on a long lens, so his face and lips read from 75 studs. s852 (92.868-94.319, "It was the key.") is closer on the king, calm and amused, looking up in daylight.
+- **Keys and times:** s801-s849 keep their numbers; the split-off shots are 851 and 852 (see `times.txt` when filming).
+- **Sun:** `GeographicLatitude` 48 at noon puts the sun in the south, so the clock face on the south face of the tower is sunlit.
 
 ## The world (all new; nothing from the Splinter or Fish Food sets)
 | Set | Look |
@@ -42,7 +53,8 @@
 | 807 | 9.73-12.39 | The king hasn't aged a day in all that time. | The castle hall: three portraits of the king, 100, 50 and 1 year old paintings, the same young face in each. | Slow slide along the three portraits: the plant, seen. | ct_noon | a curious pluck |
 | 808 | 12.39-15.06 | Everybody says his secret is the royal soup. | The king slurping from a giant silver bowl, steam rising; two townsfolk nod knowingly. | Close-up on the king's happy slurp, then a quick tilt to the nodding townsfolk. | ct_noon | a long slurp |
 | 809 | 15.06-16.62 | The blacksmith hit the clock so hard, | The blacksmith swings his hammer into the tower's iron gear door; sparks. | Low angle from the cobbles: the strongest man in town. | ct_noon | comedic; huge clang |
-| 810 | 16.62-19.32 | his hammer bounced back to his forge. | The hammer flies backwards across the whole square and lands on the anvil in his forge; his face drops. | Whip pan following the hammer, ending wide on the forge. | ct_noon | whoosh, clang |
+| 810 | 16.62-18.63 | his hammer bounced back to his | The hammer flies backwards across the whole square and lands on the anvil in his forge (lands about 18.42). | Whip pan following the hammer, ending wide on the forge. | ct_noon | whoosh, clang |
+| 851 | 18.63-19.32 | forge. | (split from s810) The blacksmith's face drops: jaw open, empty hands. | Close-up, a fast comic reaction. | ct_noon | |
 | 811 | 19.32-20.70 | The young prince shouted, | The prince (kid-sized, gold tabard) stomps in front of the tower. | Dutch tilt, low: the bully's first look. | ct_noon | |
 | 812 | 20.70-23.20 | "Clock, I order you to tick!" | The prince points up and shouts at the clock. Lip sync. | Worm's-eye past the prince up to the giant clock face: tiny boss, giant clock. | ct_noon | prince voice |
 | 813 | 23.20-24.83 | The clock did not tick. | The clock face, silent; a feather drifts past; the prince tiny below. | High angle from the clock looking down on the prince: he isn't in charge. | ct_noon | silence, then a cricket |
@@ -77,7 +89,8 @@
 | 842 | 87.04-88.17 | the king blinked. | The king's eyes blink. | Crash-in close-up on his face. | ct_freeze | a tiny blink click; ticks stop |
 | 843 | 88.17-90.36 | He looked at his empty hand and smiled. | The king looks at the empty spot where the gold bag was, then slowly smiles; hold the smile. | Medium, dutch tilt: something is wrong. | ct_freeze | tense |
 | 844 | 90.36-91.25 | The king said, | The king stands up from the table, the only other thing moving in the town. | Low angle: power flips back to him. | ct_freeze | |
-| 845 | 91.25-94.32 | "It was never the soup. It was the key." | The king looks up at the kid, calm and amused. Lip sync. | Over the kid's shoulder from the dragon's back, down to the king. | ct_freeze | king voice; music dips |
+| 845 | 91.25-92.87 | "It was never the soup. | The king looks up at the kid, calm and amused. Lip sync. | Over the kid's shoulder from the dragon's back down to the king, long lens (his face reads from 75 studs). | ct_freeze | king voice; music dips |
+| 852 | 92.87-94.32 | It was the key." | (split from s845) Closer on the king looking up, calm and amused, in daylight. Lip sync. | Medium close-up from the ground, slightly low. | ct_freeze | king voice |
 | 846 | 94.32-96.71 | He pulled a second golden key from his collar. | The king draws a golden key on a chain from under his collar; it glints. | Medium on the king, slight push. | ct_freeze | a glint chime (same as s818) |
 | 847 | 96.71-98.37 | He turned it once. | The king turns the key in the air; a thin ring of light runs from the key up into the sky toward the dragon. | Low angle past the key, following the ring up. | ct_freeze | a deep "click" |
 | 848 | 98.37-99.89 | Under my feet, the frozen | The kid's shocked face as he looks down; the dragon's scales under his shoes. | Close-up on the kid, then a fast tilt down past his feet. | ct_freeze | low rumble rises |
