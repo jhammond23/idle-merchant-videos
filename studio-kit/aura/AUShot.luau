@@ -423,7 +423,7 @@ function H.world(S, t, o)
   H.drain(o.drainR or a.drainR)
   -- the black sky
   local sk = H.sky()
-  X.skySet(sk, o.sky or a.sky, o.skyEdge or 40)
+  X.skySet(sk, o.sky or a.sky, o.skyEdge or 40, o.skyShow or sm(T.drain, T.drain1 + 0.4, t))
   -- the prince's pillar (he stands at H.PRINCE unless the shot moves him)
   local pl = H.pillar()
   local pr = S and H.act(S, "Prince")

@@ -87,8 +87,8 @@ function X.split(u, glow)
   local function move(p, rot) p.CFrame = rot * cf0(p) end
   move(S.HalfL, rotL); move(S.HalfR, rotR)
   for _, v in ipairs(S.Vein:GetChildren()) do move(v, v.Name == "VeinL" and rotL or rotR) end
-  for _, g in ipairs(S.InnerL:GetChildren()) do move(g, rotL); g.Transparency = (u > 0.02) and (1 - 0.92 * (glow or 1)) or 1 end
-  for _, g in ipairs(S.InnerR:GetChildren()) do move(g, rotR); g.Transparency = (u > 0.02) and (1 - 0.92 * (glow or 1)) or 1 end
+  for _, g in ipairs(S.InnerL:GetChildren()) do move(g, rotL); g.Transparency = (u > 0.02) and (1 - 0.6 * (glow or 1)) or 1 end
+  for _, g in ipairs(S.InnerR:GetChildren()) do move(g, rotR); g.Transparency = (u > 0.02) and (1 - 0.6 * (glow or 1)) or 1 end
   local pw = S:FindFirstChild("PalmWorn"); if pw then pw.Transparency = (u > 0.02) and 1 or 0 end
   for _, s in ipairs(S.Seam:GetChildren()) do if u > 0.05 then s.Transparency = 1 end end
   local cl = S:FindFirstChild("CrackLight"); local l = cl and cl:FindFirstChildOfClass("PointLight")
@@ -234,7 +234,7 @@ function X.eyes(m)
     local tail = invis(F, "Tail" .. k, e.CFrame); tail.Anchored = true
     local a1 = Instance.new("Attachment"); a1.Name = "A1"; a1.Parent = tail
     local beams = {}
-    for j, spec in ipairs({{0.17, 0.0, 0.5}, {0.42, 0.55, 0.8}}) do
+    for j, spec in ipairs({{0.1, 0.25, 0.6}, {0.26, 0.7, 0.88}}) do
       local b = Instance.new("Beam"); b.Name = "Smoke" .. j; b.Attachment0 = a0; b.Attachment1 = a1
       b.Width0 = spec[1]; b.Width1 = spec[1] * 0.25; b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0; b.Segments = 20
       b.Texture = spr("wisp"); b.TextureMode = Enum.TextureMode.Stretch; b.TextureSpeed = 0.4
@@ -242,8 +242,8 @@ function X.eyes(m)
       b.Transparency = NS({NK(0, 1), NK(1, 1)}); b.Parent = e
       beams[j] = {b = b, w = spec[1], t0 = spec[2], t1 = spec[3]}
     end
-    local wisp = emitter(e, "Wisp", {tex = spr("wisp"), rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.15), NK(0.4, 0.5), NK(1, 0)}), l0 = 0.8, l1 = 1.2, v0 = 0.4, v1 = 0.4,
-      spread = 50, acc = V3(0, 0.6, 0), drag = 2, a0 = 0.3, a1 = 0.7, rs0 = -40, rs1 = 40})
+    local wisp = emitter(e, "Wisp", {tex = spr("wisp"), rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 0.7, li = 0, size = NS({NK(0, 0.1), NK(0.4, 0.32), NK(1, 0)}), l0 = 0.8, l1 = 1.2, v0 = 0.4, v1 = 0.4,
+      spread = 50, acc = V3(0, 0.6, 0), drag = 2, a0 = 0.6, a1 = 0.85, rs0 = -40, rs1 = 40})
     h.eyes[k] = {p = e, light = pl, tail = tail, beams = beams, wisp = wisp, sx = sx}
   end
   return h
@@ -257,7 +257,7 @@ function X.eyesSet(h, on, o)
   for k, e in ipairs(h.eyes) do
     e.p.Transparency = 1 - on
     e.p.Size = V3(over, over, over) * (o.scale or 1)
-    e.light.Brightness = 2 * on; e.light.Range = 5
+    e.light.Brightness = 0.9 * on; e.light.Range = 4
     e.wisp.Rate = 12 * on * (o.wisp or 1); e.wisp.TimeScale = o.ts or 1
     -- the smoke ribbon: from the eye, back past his ear, curling (o.len studs long), drifting with o.drift
     local len = (o.len or 2.6) * on
@@ -402,47 +402,55 @@ function X.skyDome(par)
   local F = K.model("SkyDome", par)
   local R = 300
   local rings = {}
-  local n = 64
-  for i = 0, 26 do
-    local e0, e1 = 90 - i * 2.4, 90 - (i + 1) * 2.4    -- elevations from the zenith down to ~25 degrees
+  local n = 72
+  local e = 90
+  while e > -4 do
+    local step = (e > 70) and 4 or 1.25
+    local e0, e1 = e, e - step
     local re = (rad(e0) + rad(e1)) / 2
     local r = R * cos(re); local y = R * sin(re)
     local seg = {}
     local cnt = math.max(6, math.floor(n * cos(re) + 0.5))
     for k = 0, cnt - 1 do
       local a = (k + 0.5) / cnt * 2 * pi
-      local w = 2 * pi * r / cnt + 1.5
-      local hgt = R * rad(2.4) + 1.5
+      local w = 2 * pi * r / cnt + 0.6
+      local hgt = R * rad(step) + 0.6
       local p = O + V3(cos(a) * r, y, sin(a) * r)
-      local pc = part(F, "Sky", V3(w, hgt, 1), CFrame.lookAt(p, O + V3(0, 0, 0)), C(4, 4, 12), M.Neon)
+      local pc = part(F, "Sky", V3(w, hgt, 1), CFrame.lookAt(p, O + V3(0, y * 0.0, 0)) * ANG(re, 0, 0), C(4, 4, 12), M.Neon)
       pc.CastShadow = false; pc.Transparency = 1
       seg[#seg + 1] = pc
     end
     rings[#rings + 1] = {e = (e0 + e1) / 2, parts = seg}
-    if i % 6 == 0 then task.wait() end
+    e = e1
+    if #rings % 8 == 0 then task.wait() end
   end
-  -- three fixed faint stars
   local stars = {}
   for k, sp in ipairs({{40, 70}, {160, 58}, {280, 64}}) do
-    local a, e = rad(sp[1]), rad(sp[2])
-    local p = O + V3(cos(a) * cos(e), sin(e), sin(a) * cos(e)) * (R - 5)
-    local s = part(F, "FixedStar", V3(2.2, 2.2, 2.2), CF(p), C(235, 240, 255), M.Neon, Enum.PartType.Ball); s.Transparency = 1; s.CastShadow = false
-    stars[k] = s
+    local a, el = rad(sp[1]), rad(sp[2])
+    local p = O + V3(cos(a) * cos(el), sin(el), sin(a) * cos(el)) * (R - 5)
+    local st = part(F, "FixedStar", V3(1.6, 1.6, 1.6), CF(p), C(235, 240, 255), M.Neon, Enum.PartType.Ball); st.Transparency = 1; st.CastShadow = false
+    stars[k] = st
   end
   return {F = F, rings = rings, stars = stars}
 end
-function X.skySet(h, cover, edge)
+X.PALESKY = C(214, 218, 228)
+X.BLACKSKY = C(5, 5, 16)
+-- show: 0..1 (the pale neutral sky fades in with the drain); cover: 0..1 (the black pours from the zenith down to 'edge' degrees)
+function X.skySet(h, cover, edge, show)
   edge = edge or 42
-  local soft = 14
-  -- the black front pours from 90 down to edge as cover goes 0 -> 1
+  show = show or 1
+  local soft = 12
   local front = 90 - (90 - edge) * clamp(cover, 0, 1)
   for _, rg in ipairs(h.rings) do
-    local a = clamp((rg.e - (front - soft)) / soft, 0, 1)        -- 1 above the front, fading over 'soft' degrees below it
-    if cover <= 0 then a = 0 end
-    local tr = 1 - a
-    for _, p in ipairs(rg.parts) do p.Transparency = tr end
+    local a = (cover > 0) and clamp((rg.e - (front - soft)) / soft, 0, 1) or 0
+    a = a * a * (3 - 2 * a)
+    -- below the band the sky is a pale bright grey; a little warmer white right at the horizon
+    local pale = X.PALESKY:Lerp(C(238, 238, 242), clamp((20 - rg.e) / 20, 0, 1))
+    local col = pale:Lerp(X.BLACKSKY, a)
+    local tr = 1 - show
+    for _, p in ipairs(rg.parts) do p.Color = col; p.Transparency = tr end
   end
-  for _, s in ipairs(h.stars) do s.Transparency = 1 - 0.75 * clamp((cover - 0.6) / 0.4, 0, 1) end
+  for _, st in ipairs(h.stars) do st.Transparency = 1 - 0.8 * clamp((cover - 0.6) / 0.4, 0, 1) * show end
 end
 
 -- ===================== the drain: the world goes greyscale as a wave from the stone (in-engine, once) =====================
@@ -502,10 +510,20 @@ local function greyItem(it, w)
     local g = K.grey(it.c0, 0.25)
     d.Color3 = it.c0:Lerp(g, w); d.Transparency = (d:IsA("Texture") and w > 0) and 0.35 * w or d.Transparency
   elseif it.k == "sa" then
-    -- cancel the skin hue: tint = grey / skin per channel (normalised)
-    local sk = SKIN_HEAD; local y = lum(sk)
-    local t = Color3.new(y / sk.R, y / sk.G, y / sk.B); local mx = math.max(t.R, t.G, t.B); t = Color3.new(t.R / mx, t.G / mx, t.B / mx)
-    d.Color = it.c0:Lerp(t, w)
+    local host = it.host or d.Parent
+    if host and host:IsA("BasePart") and host.Name == "Head" then
+      -- cancel the skin hue: tint = grey / skin per channel (normalised)
+      local sk = SKIN_HEAD; local y = lum(sk)
+      local t = Color3.new(y / sk.R, y / sk.G, y / sk.B); local mx = math.max(t.R, t.G, t.B); t = Color3.new(t.R / mx, t.G / mx, t.B / mx)
+      d.Color = it.c0:Lerp(t, w)
+    elseif host then
+      it.host = host
+      local held = host:FindFirstChild("AUHeldSA")
+      if w > 0.5 then
+        if not held then held = Instance.new("Folder"); held.Name = "AUHeldSA"; held.Parent = host end
+        d.Parent = held
+      else d.Parent = host end
+    end
   elseif it.k == "cloth" then
     if d:IsA("Shirt") then d.ShirtTemplate = (w > 0.5) and "" or it.tmpl else d.PantsTemplate = (w > 0.5) and "" or it.tmpl end
   elseif it.k == "pe" then
@@ -561,7 +579,9 @@ function X.greyNow(root, keep)
       local d = it.d
       if it.k == "part" then d.Color = it.cg; if it.tex and it.tex ~= "" then d.TextureID = "" end
       elseif it.k == "tex" then d.Color3 = K.grey(it.c0, 0.25)
-      elseif it.k == "sa" then local sk = SKIN_HEAD; local y = lum(sk); local t = Color3.new(y / sk.R, y / sk.G, y / sk.B); local mx = math.max(t.R, t.G, t.B); d.Color = Color3.new(t.R / mx, t.G / mx, t.B / mx)
+      elseif it.k == "sa" then
+        if d.Parent and d.Parent.Name == "Head" then local sk = SKIN_HEAD; local y = lum(sk); local t = Color3.new(y / sk.R, y / sk.G, y / sk.B); local mx = math.max(t.R, t.G, t.B); d.Color = Color3.new(t.R / mx, t.G / mx, t.B / mx)
+        else d:Destroy() end
       elseif it.k == "cloth" then if d:IsA("Shirt") then d.ShirtTemplate = "" else d.PantsTemplate = "" end end
     end
   end
