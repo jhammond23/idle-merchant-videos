@@ -82,7 +82,7 @@ function G.kid(pos, face, o)
   if o.broom ~= false then local b = CA.broom(stage(), CF(pos or O)); b.Name = "Broom"; b:SetAttribute("Owner", "Kid") end
   if o.bucket then local b = CA.bucket(stage(), CF(pos or O), o.water); b.Name = "KidBucket" end
   if o.key then local k = CA.key(stage(), CF(pos or O), 0.82, "Key1") end
-  if o.bag then local b = CA.goldBag(stage(), CF(pos or O), 0.8); b.Name = "CarryBag" end
+  if o.bag then local b = CA.goldBag(stage(), CF(pos or O), 0.62); b.Name = "CarryBag" end
   return m
 end
 function G.prince(pos, face, o)

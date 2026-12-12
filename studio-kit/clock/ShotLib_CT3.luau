@@ -97,12 +97,12 @@ mk(838, "ct_freeze", function(lt, dur, S, t)
     local w = sin(lt * 8)
     pose(kd, mix({rh = {0.7 + 0.4 * w, 0, 0.05}, lh = {0.3 - 0.4 * w, 0, -0.05}, rk = {-0.6 - 0.3 * w, 0, 0}, lk = {-0.6 + 0.3 * w, 0, 0}, waist = {-0.2, 0, 0}, neck = {0.25, 0, 0}, ls = {0.5 * w, 0, -0.2}, rs = {-0.3, 0, 0.3}}, P.bagShoulder, hop, lt, 2))
     face(kd, hop > 0.6 and "grin1" or "determined")
-    H.kidProps(S, kd, {broom = "left", bag = "hip"})
+    H.kidProps(S, kd, {broom = "left", bag = "back"})
   end
   local side = V3(-up.Z, 0, up.X)
-  -- tracking alongside on his left, a little ahead so his determined face reads, rising with him; the town falls away below
-  local cam = pp - side * lerp(H.knob(1, 10), H.knob(2, 12), u) + up * H.knob(3, 3) + V3(0, lerp(H.knob(4, 1.0), H.knob(5, 2.5), u), 0)
-  return look(cam, pp + V3(0, H.knob(6, 1.6), 0) + up * 1.5), H.knob(7, 64), 0.0015
+  -- tracking alongside on his right, a little ahead and above so his determined face reads, rising with him; the town falls away below
+  local cam = pp - side * lerp(H.knob(1, -9), H.knob(2, -11), u) + up * H.knob(3, 3.5) + V3(0, lerp(H.knob(4, 3.5), H.knob(5, 5.5), u), 0)
+  return look(cam, pp + V3(0, H.knob(6, 1.0), 0) + up * 1.5), H.knob(7, 64), 0.0015
 end, {far = 0.1, focus = 12, focusR = 8})
 
 -- ===================== 839 For once, nobody was laughing at me (orbit round the kid on the dragon's back, against the sky; ends on a stop) =====================
