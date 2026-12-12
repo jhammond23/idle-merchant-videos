@@ -690,10 +690,10 @@ function W.soupTable(par)
   part(St, "DaisTrim", V3(16.4, 0.3, 12.4), CF(p + V3(2, 0.85, 0)), GOLD, M.Fabric)
   -- the table and its long white cloth
   local tb = part(St, "TableTop", V3(4.8, 0.4, 8), CF(p + V3(0, 3.6, 0)), C(110, 70, 40), M.Wood)
-  local cloth = part(St, "Cloth", V3(5.4, 0.12, 8.6), CF(p + V3(0, 3.86, 0)), C(250, 250, 246), M.Fabric)
-  for _, sx in ipairs({-1, 1}) do part(St, "ClothDrop", V3(0.12, 2.6, 8.6), CF(p + V3(sx * 2.7, 2.6, 0)), C(250, 250, 246), M.Fabric) end
-  for _, sz in ipairs({-1, 1}) do part(St, "ClothDrop", V3(5.4, 2.6, 0.12), CF(p + V3(0, 2.6, sz * 4.3)), C(250, 250, 246), M.Fabric) end
-  part(St, "ClothRunner", V3(1.6, 0.14, 8.7), CF(p + V3(0, 3.88, 0)), GOLD, M.Fabric)
+  local cloth = part(St, "Cloth", V3(5.4, 0.12, 8.6), CF(p + V3(0, 3.86, 0)), C(232, 222, 200), M.Fabric)
+  for _, sx in ipairs({-1, 1}) do part(St, "ClothDrop", V3(0.12, 2.6, 8.6), CF(p + V3(sx * 2.7, 2.6, 0)), C(232, 222, 200), M.Fabric) end
+  for _, sz in ipairs({-1, 1}) do part(St, "ClothDrop", V3(5.4, 2.6, 0.12), CF(p + V3(0, 2.6, sz * 4.3)), C(232, 222, 200), M.Fabric) end
+  part(St, "ClothRunner", V3(1.6, 0.14, 8.7), CF(p + V3(0, 3.88, 0)), C(40, 66, 140), M.Fabric)
   -- the high chair (the king sits on the east side, facing west toward the fountain)
   local ch = K.model("HighChair", St)
   part(ch, "Seat", V3(3.4, 0.6, 3.2), CF(p + V3(4.6, 2.9, 0)), C(176, 36, 44), M.Fabric)

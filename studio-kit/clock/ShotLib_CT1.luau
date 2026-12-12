@@ -185,8 +185,8 @@ mk(808, "ct_noon", function(lt, dur, S, t)
   -- medium 3/4 from his front-left at eye level: the happy slurp over the rim, steam rising, the nodders soft behind him;
   -- at the end the focus racks back to the nodders
   local u = sm(-0.15, dur + 0.15, lt)
-  local cam = hp + V3(lerp(H.knob(1, -9.0), H.knob(2, -8.0), u), H.knob(3, 1.0), H.knob(4, 6.4))
-  return look(cam, hp + V3(-0.9, -0.9, -0.6)), H.knob(14, 50), 0.0012
+  local cam = hp + V3(lerp(H.knob(1, -9.6), H.knob(2, -8.8), u), H.knob(3, -0.1), H.knob(4, 6.6))
+  return look(cam, hp + V3(-0.9, H.knob(16, -0.35), -0.8)), H.knob(14, 46), 0.0012
 end, {far = 0.35, focus = function(lt, dur) return lerp(10.5, 18, sm(1.6, 2.1, lt)) end, focusR = 3,
   over = {ex = -0.06, tint = C(255, 240, 220), sat = 0.34}})
 
