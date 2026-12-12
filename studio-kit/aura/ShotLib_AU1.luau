@@ -215,14 +215,16 @@ mk(918, "au_noon", function(lt, dur, S, t)
   H.park(S, {"Prince"})
   local pr = act(S, "Prince")
   if pr then
-    H.place(pr, H.PRINCE, H.PRINCE + V3(-6, 0, -4))
+    H.place(pr, H.PRINCE, O + V3(-0.2, 0, 3.4))
     pose(pr, mix(P.laughBend, P.laughBend, 0, nil)); pose(pr, add(P.laughBend, {waist = {-0.45 + 0.08 * sin(lt * 14), 0, 0}, neck = {0.5, 0, 0}, rs = {0.2, 0, 0}, re = {1.9, 0, 0}, ls = {0.9, 0, -0.2}, le = {0.2, 0, 0}}))
     H.fc(pr, {JawDrop = 0.75 + 0.15 * sin(lt * 14), LeftEyeClosed = 0.85, RightEyeClosed = 0.85, LeftLipCornerPuller = 1, RightLipCornerPuller = 1, LeftCheekRaiser = 1, RightCheekRaiser = 1})
   end
   H.world(S, t, {pillar = {jitter = lt}})
   H.crowd(t, "laugh", {at = O + V3(-0.2, 0, 3.4)})
-  local cam = H.PRINCE + V3(H.knob(1, -3.4), H.knob(2, 1.0), H.knob(3, 3.9))
-  return roll(look(cam, H.PRINCE + V3(-0.3, H.knob(5, 4.4), -0.4)), H.knob(8, 12)), H.knob(7, 62), 0.002
+  local toH = (O + V3(-0.2, 0, 3.4) - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
+  local sideV = V3(toH.Z, 0, -toH.X)
+  local cam = H.PRINCE + toH * H.knob(1, 4.2) + sideV * H.knob(2, 1.2) + V3(0, H.knob(3, 1.3), 0)
+  return roll(look(cam, H.PRINCE + V3(0, H.knob(5, 4.0), 0) + toH * 0.4), H.knob(8, 12)), H.knob(7, 64), 0.002
 end, {far = 0.25, focus = 5, focusR = 6})
 
 -- ===================== 925 cracked in two (low, side-on; snap push on "cracked", then dead still) =====================
