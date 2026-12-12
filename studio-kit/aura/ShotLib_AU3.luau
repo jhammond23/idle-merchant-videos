@@ -59,10 +59,10 @@ mk(955, "au_night", function(lt, dur, S, t)
   local wave = sm(T.opened, T.opened + 1.2, t)
   local em = H.dragonEyes() or (STOP + V3(0, 2.7, -9))
   if open > 0.3 then H.dragonPaint("wave", wave, em) else H.dragonPaint("grey") end
-  H.dragonSilver(sm(T.opened - 0.05, T.opened + 0.2, t))
+  H.dragonSilver(sm(T.opened - 0.05, T.opened + 0.2, t), {t = t, gs = H.knob(8, 2.0), gop = H.knob(9, 2.0), topa = 1.4, len = 2.6, flow = V3(0, 0.7, -1)})
   local push = sm(0, dur, lt) + 0.02 * sm(T.opened - 0.05, T.opened + 0.1, t)
-  local cam = em + V3(H.knob(1, 0), H.knob(2, 4.2), lerp(H.knob(3, 16), 14.5, push))
-  return look(cam, em + V3(0, H.knob(5, 1.2), 0)), H.knob(7, 56), 0.001
+  local cam = em + V3(H.knob(1, 0), H.knob(2, 1.4), lerp(H.knob(3, 15), 13.2, push))
+  return look(cam, em + V3(0, H.knob(5, 0.4), 0)), H.knob(7, 56), 0.001
 end, {far = 0.25, focus = 7, focusR = 5})
 
 -- ===================== 957 the king's dragon was not the king's anymore (low, dead centre, symmetrical; wings open; silver rain; the collar falls) =====================
