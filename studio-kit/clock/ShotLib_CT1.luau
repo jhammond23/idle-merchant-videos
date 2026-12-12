@@ -163,8 +163,8 @@ mk(808, "ct_noon", function(lt, dur, S, t)
     if bw then bw:PivotTo(CF(hp + V3(H.knob(5, -2.5), H.knob(6, -0.55), 0)) * ANG(0, 0, -rad(H.knob(7, 20) + 4 * sl)) * ANG(0, rad(90), 0)) end
     local fx = bw and bw:FindFirstChild("SteamFX", true)
     if fx and not fx:GetAttribute("Big") then
-      fx:SetAttribute("Big", true); fx.Rate = 18; fx.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0.45), NumberSequenceKeypoint.new(1, 1)})
-      fx.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.8), NumberSequenceKeypoint.new(1, 3.2)}); fx:Emit(14)
+      fx:SetAttribute("Big", true); fx.Rate = 9; fx.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.25, 0.72), NumberSequenceKeypoint.new(1, 1)})
+      fx.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(1, 2.0)}); fx:Emit(4)
     end
     local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(-1.2, 4.0, 2.2)) * ANG(0, rad(70), rad(90))) end
   end
@@ -177,9 +177,9 @@ mk(808, "ct_noon", function(lt, dur, S, t)
   end
   -- a 3/4 medium close-up from his right: eyes shut in bliss over the rim, steam curling; then a quick tilt to the nodders
   local pan = sm(1.55, 1.95, lt)
-  local cam = hp + V3(H.knob(1, -11.2), H.knob(2, 2.6), H.knob(3, 6.8))
+  local cam = hp + V3(H.knob(1, -11.2), H.knob(2, 4.4), H.knob(3, 6.8))
   local nodAt = SOUP + V3(-8, 5, 9)
-  local aim = (hp + V3(-1.8, 0.6, 0.3)):Lerp(nodAt, pan)
+  local aim = (hp + V3(-1.8, 0.1, 0.3)):Lerp(nodAt, pan)
   return look(cam + V3(0, 0.3 * pan, 0), aim), lerp(H.knob(4, 50), 56, pan), 0.0015 + 0.012 * (sm(1.55, 1.7, lt) - sm(1.7, 1.95, lt))
 end, {far = 0.3, focus = 6, focusR = 5})
 
