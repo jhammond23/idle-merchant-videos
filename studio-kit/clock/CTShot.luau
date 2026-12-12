@@ -320,6 +320,15 @@ function H.flock()
   return WS.flock
 end
 -- t = story time; tFreeze = when they stop (nil = never); takeoff = when they burst up
+-- hide the pigeons that would sit right in front of a lens (within r of the camera); nil cam shows them all
+function H.birdClear(cam, r)
+  if not (WS.flock and WS.flock[1]) then return end
+  for _, b in ipairs(WS.flock) do
+    local body = b.q.p.Body
+    local hide = cam and body and (body.Position - cam).Magnitude < (r or 6)
+    if b._hidden ~= hide then b._hidden = hide; for _, pt in pairs(b.q.p) do pt.LocalTransparencyModifier = hide and 1 or 0 end end
+  end
+end
 function H.flockAt(t, tFreeze, takeoff)
   local list = H.flock()
   takeoff = takeoff or H.FLOCK.takeoff
@@ -550,6 +559,7 @@ function H.mk(L, n, light, fn, o)
       WS.handsAt = nil; WS.dKey = nil; WS.laughAt = nil; WS.showAt = nil
       WS.dOverride = o.dragon; WS.footOverride = o.foot     -- per-shot dragon placement (frame 0 only); nil = the story placement
       local dm = WS.E and WS.E.Model; local osd = dm and dm:FindFirstChild("Neck keels", true); if osd then osd.LocalTransparencyModifier = 0; osd.CastShadow = true end
+      H.birdClear(nil)
       for k in pairs(S) do if type(k) == "string" and k:sub(1, 2) == "_c" then S[k] = nil end end
       K.light(light, o.over)
       if o.init then o.init(S, t1 - t0, t0) end

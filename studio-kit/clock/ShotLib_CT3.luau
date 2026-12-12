@@ -58,20 +58,25 @@ mk(837, "ct_freeze", function(lt, dur, S, t)
   local E, rb = H.frozenSquare(t)
   local kd = act(S, "Kid")
   if not rb then return look(O + V3(0, 3, 20), O + V3(0, 30, -30)), 60 end
-  local u = lerp(0.985, 0.94, sm(-0.15, dur + 0.15, lt))
+  local u = lerp(0.985, 0.93, sm(0.2, dur + 0.15, lt))
   local p, d = X.ribbonWalk(rb, u)
-  local back = -V3(d.X, 0, d.Z).Unit
+  local up = -V3(d.X, 0, d.Z).Unit                 -- up the ribbon (toward the dragon)
+  local side = V3(-up.Z, 0, up.X)
+  local foot = O + H.footPos()
   if kd then
-    local step = sm(-0.1, 0.5, lt)
-    local foot = (O + H.FOOT) + back * 3.2
-    local pp = foot:Lerp(p, step)
-    H.place(kd, pp, pp - back * 10)
-    pose(kd, mix(P.climbStep, P.climbStep, 0, lt, 2)); face(kd, "determined")
+    -- from the cobbles past the end of the ribbon he steps up onto the glassy amber and starts to climb
+    local step = sm(-0.1, 0.6, lt)
+    local pp = (foot - up * 2.4):Lerp(p, step)
+    H.place(kd, pp, pp + up * 10)
+    local w = sin(lt * 7)
+    pose(kd, mix(P.climbStep, {rh = {0.8 + 0.3 * w, 0, 0.05}, lh = {0.3 - 0.3 * w, 0, -0.05}, rk = {-0.8, 0, 0}, lk = {-0.4, 0, 0}, waist = {-0.18, 0, 0}, neck = {0.3, 0, 0}, ls = {0.4, 0, -0.2}, rs = {-0.2, 0, 0.2}}, step, lt, 2))
+    face(kd, "determined")
     H.kidProps(S, kd, {broom = "left", bag = "shoulder"})
   end
-  local foot = O + H.FOOT
-  local cam = foot + back * 9 + V3(-back.Z, 0, back.X) * 2.2 + V3(0, 0.7, 0)
-  return look(cam, X.ribbonPoint(rb, 0.35) + V3(0, 4, 0)), 70, 0.0008
+  -- low on the cobbles behind and beside him, looking up the whole length of the frozen fire to the dragon's jaws
+  local cam = foot - up * H.knob(1, 7.5) + side * H.knob(2, 4.5) + V3(0, H.knob(3, 0.8), 0)
+  H.birdClear(cam, 9)
+  return look(cam, X.ribbonPoint(rb, H.knob(4, 0.4)) + V3(0, H.knob(5, 2), 0)), H.knob(6, 66), 0.0008
 end, {init = function(S) H.motes(O + H.FOOT + V3(0, 10, 0), V3(40, 24, 40)) end, far = 0.05, focus = 10, focusR = 60})
 
 -- ===================== 838 like stairs, onto the dragon's back (tracking alongside, rising with him; the town falls away) =====================
