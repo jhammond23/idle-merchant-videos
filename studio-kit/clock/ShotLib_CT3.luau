@@ -333,17 +333,22 @@ mk(849, "ct_freeze", function(lt, dur, S, t)
   end
   -- the kid's reflection on the cornea (a tiny dark copy, standing on the dragon's back behind the camera)
   local ref = S._cRef
-  if ref then ref:PivotTo(CFrame.lookAt(eye + out * 2.3 + V3(0.15, 0.1, 0), eye + out * 10) * CF(0, 0, 0)) ; H.hide(ref, aw < 0.6) end
+  if ref then ref:PivotTo(CFrame.lookAt(eye + out * H.knob(6, 2.3) + V3(0, H.knob(7, -0.2), 0), eye + out * 10)); H.hide(ref, aw < 0.6) end
   local z = sm(OPEN, OPEN + 0.08, t)
-  local cam = eye + out * H.knob(2, 7.4) + V3(0, H.knob(3, 0), 0)
+  local cam = eye + out * H.knob(2, 9.6) + V3(0, H.knob(3, 0), 0)
   return look(cam, eye + out * 1.2), lerp(H.knob(4, 34), H.knob(4, 34) * 0.95, z), 0.0006 + 0.01 * (z - sm(OPEN + 0.08, OPEN + 0.4, t))
 end, {init = function(S)
   local f = H.props()
   local kd = S.stage:FindFirstChild("Kid")
   if kd then
-    local ok, c = pcall(function() local m = kd:Clone(); m.Parent = f; m:ScaleTo(m:GetScale() * 0.075); return m end)
+    for _, o in ipairs(f:GetChildren()) do if o.Name == "KidReflection" then o:Destroy() end end
+    local ok, c = pcall(function() local m = kd:Clone(); m.Name = "KidReflection"; m.Parent = f; m:ScaleTo(m:GetScale() * H.knob(5, 0.15)); return m end)
     if ok and c then
-      for _, d in ipairs(c:GetDescendants()) do if d:IsA("BasePart") then d.Anchored = true; d.Color = d.Color:Lerp(C(40, 24, 16), 0.55); d.Transparency = math.max(d.Transparency, 0.35); d.CastShadow = false end; if d:IsA("Decal") then d.Transparency = 0.5 end end
+      -- a bright little mirror image on the black of the pupil: the kid's own colours, washed toward the sky
+      for _, d in ipairs(c:GetDescendants()) do
+        if d:IsA("BasePart") then d.Anchored = true; d.CanQuery = false; d.Color = d.Color:Lerp(C(200, 226, 255), 0.25); if d.Transparency < 1 then d.Transparency = 0.2 end; d.CastShadow = false; d.Material = Enum.Material.SmoothPlastic end
+        if d:IsA("Decal") then d.Transparency = 0.3 end
+      end
       S._cRef = c
     end
   end
