@@ -147,31 +147,46 @@ function W.stone(par)
   local base = CF(K.O.stone)
   local tmp = Instance.new("Folder"); tmp.Name = "_tmp"; tmp.Parent = workspace
   local rng = Random.new(W.STONESEED or 17)
-  local blocks = {}
-  -- a faceted, weathered monolith: overlapping boxes at small random angles inside a tapering envelope
-  local function hw(y) return 2.85 - 1.05 * math.clamp(y / 14, 0, 1) end
-  for i = 1, 30 do
-    local y = (i <= 4) and (i - 0.5) * 0.8 or rng:NextNumber(0.6, 12.6)
-    local a, b = hw(y), W.frontZ(y)
-    local h = rng:NextNumber(2.4, 4.2)
-    local sz = V3(2 * a * rng:NextNumber(0.82, 0.97), h, 2 * b * rng:NextNumber(0.86, 0.97))
-    local cf = base * CF(rng:NextNumber(-0.12, 0.12), y, rng:NextNumber(-0.06, 0.06)) * ANG(rad(rng:NextNumber(-5, 5)), rad(rng:NextNumber(-9, 9)), rad(rng:NextNumber(-6, 6)))
-    blocks[#blocks + 1] = part(tmp, "B", sz, cf, GRAN, M.Granite)
+  -- a hewn, weathered monolith: a tall slab shaved by random planar cuts (a convex, faceted stone; no slivers)
+  local slab = part(tmp, "Slab", V3(6.2, 15.6, 3.8), base * CF(0, 7.6, 0), GRAN, M.Slate)
+  local cuts = {}
+  local function cut(p, n)
+    n = n.Unit
+    local cf = CFrame.lookAt(p, p + n) * CF(0, 0, -15)   -- a 30-stud box whose back face sits on the plane through p (normal n)
+    cuts[#cuts + 1] = part(tmp, "Cut", V3(40, 40, 30), base * cf * CF(0, 0, 0), GRAN, M.Slate)
+    cuts[#cuts].CFrame = base * CFrame.lookAt(p, p + n) * CF(0, 0, -15)
   end
-  -- chamfered vertical edges (boxes turned 45 degrees)
-  for i = 1, 10 do
-    local y = rng:NextNumber(0.8, 12)
-    local a, b = hw(y), W.frontZ(y)
-    local d = math.min(a, b) * 1.7
-    blocks[#blocks + 1] = part(tmp, "E", V3(d, rng:NextNumber(2.5, 4), d), base * CF((i % 2 == 0 and 1 or -1) * (a - d * 0.42), y, 0) * ANG(rad(rng:NextNumber(-4, 4)), rad(45 + rng:NextNumber(-8, 8)), rad(rng:NextNumber(-5, 5))), GRAN, M.Granite)
+  -- taper: the sides lean in, the back leans forward, the front leans back a little
+  cut(V3(-2.85, 0, 0), V3(-1, 0.07, 0)); cut(V3(2.85, 0, 0), V3(1, 0.075, 0))
+  cut(V3(0, 0, -1.72), V3(0, 0.035, -1)); cut(V3(0, 0, 1.72), V3(0, 0.036, 1))
+  -- the crown: a lopsided, rounded-off top
+  cut(V3(0, 13.9, 0), V3(0.05, 1, 0)); cut(V3(-1.2, 13.2, 0), V3(-0.8, 1, 0.05)); cut(V3(1.3, 13.5, 0), V3(0.55, 1, -0.05))
+  cut(V3(0, 13.0, 1.0), V3(0.1, 0.9, 1)); cut(V3(0, 13.0, -1.0), V3(-0.1, 0.8, -1)); cut(V3(-1.7, 12.6, 0.6), V3(-0.8, 0.8, 0.6)); cut(V3(1.6, 12.4, -0.6), V3(0.8, 0.9, -0.5))
+  -- chamfered, chipped vertical edges (random facets along the four long edges)
+  for k = 1, 22 do
+    local sx = (k % 2 == 0) and 1 or -1
+    local sz = (math.floor(k / 2) % 2 == 0) and 1 or -1
+    local y = rng:NextNumber(0.3, 12.5)
+    local hwid = 2.85 - 0.07 * y
+    local hdep = 1.72 - 0.035 * y
+    local p = V3(sx * hwid, y, sz * hdep) - V3(sx, 0, sz) * rng:NextNumber(0.25, 0.6)
+    local n = V3(sx * rng:NextNumber(0.6, 1.4), rng:NextNumber(-0.35, 0.35), sz * rng:NextNumber(0.6, 1.4))
+    cut(p, n)
   end
-  -- the lopsided, faceted crown
-  for i = 1, 4 do
-    blocks[#blocks + 1] = part(tmp, "Top", V3(3.4 - i * 0.45, 1.4, 2.4 - i * 0.25), base * CF(0.15 * i, 13.0 + i * 0.42, 0) * ANG(rad(rng:NextNumber(-8, 8)), rad(rng:NextNumber(-15, 15)), rad(-7 + rng:NextNumber(-6, 6))), GRAN, M.Granite)
+  -- a few shallow facets on the broad faces (worn, uneven front and back)
+  for k = 1, 8 do
+    local sz = (k % 2 == 0) and 1 or -1
+    local y = rng:NextNumber(1, 12.5)
+    local x = rng:NextNumber(-1.6, 1.6)
+    if not (sz > 0 and math.abs(y - W.STONE.hand.Y) < 1.4) then
+      local p = V3(x, y, sz * (1.72 - 0.036 * y + 0.02))
+      cut(p - V3(0, 0, sz * rng:NextNumber(0.06, 0.16)), V3(rng:NextNumber(-0.5, 0.5), rng:NextNumber(-0.4, 0.4), sz))
+    end
   end
-  local full = blocks[1]:UnionAsync({table.unpack(blocks, 2)})
+  local full = slab:SubtractAsync(cuts)
   full.Parent = tmp
-  for _, b in ipairs(blocks) do b:Destroy() end
+  slab:Destroy(); for _, c in ipairs(cuts) do c:Destroy() end
+  full.SmoothingAngle = 0
   -- find the front surface along the seam (raycast) so the hand and the vein sit on the rock
   full.CanQuery = true
   local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = {full}
@@ -216,7 +231,7 @@ function W.stone(par)
   local left = full:IntersectAsync({cutL})
   local right = full:SubtractAsync({cutL})
   for _, h in ipairs({{left, "HalfL"}, {right, "HalfR"}}) do
-    local u = h[1]; u.Name = h[2]; u.UsePartColor = true; u.Color = GRAN; u.Material = M.Granite
+    local u = h[1]; u.Name = h[2]; u.UsePartColor = true; u.Color = GRAN; u.Material = W.STONEMAT or M.Slate; u.SmoothingAngle = 0
     u.Anchored = true; u.CanCollide = false; u.CanQuery = false; u.CanTouch = false; u.CastShadow = true
     u.Parent = S
   end
