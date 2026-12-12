@@ -857,7 +857,8 @@ end, {settle = 3, init = function(S) wind(0, 0, 0) end})
 -- 737 the king shouted: wide from the square, low; the king on the balcony, fist up
 mk(737, "gs_noon", function(lt, dur, S, t)
   wind(0.2, 0, t * 3)
-  local kg = act(S, "King"); if kg then pose(kg, mix(P.shout, P.shout, 0, t, 1)); face(kg, "angry") end
+  local SH = {rs = {2.8, 0, 0.25}, re = {0.25, 0, 0}, waist = {-0.15, 0, 0}, neck = {0.35, 0, 0}, ls = {0.15, 0, -0.35}, le = {0.25, 0, 0}}
+  local kg = act(S, "King"); if kg then pose(kg, mix(SH, SH, 0, t, 1)); face(kg, "angry") end
   crowd(t, "lookup")
   local u = sm(-0.5, dur + 0.5, lt)
   return look((O + V3(13, 29, -60)):Lerp(O + V3(11, 31, -64), u), BAL + V3(0, 3.5, 1.5)), 50, 0.002
@@ -866,14 +867,16 @@ end, {settle = 3})
 -- 738 "Everything under my town is mine!": low medium under the balcony rail, lip sync
 mk(738, "gs_noon", function(lt, dur, S, t)
   wind(0.1, 0, t * 3)
-  local kg = act(S, "King"); if kg then local j = talk(kg, t, "King"); pose(kg, mix(P.shout, {rs = {2.7, 0, 0.25}, re = {0.3, 0, 0}, waist = {-0.3, 0, 0}, neck = {0.5 + j * 0.15, 0, 0}, ls = {0.55, 0, -0.35}, le = {1.4, 0, 0}}, sin(t * 6) * 0.5 + 0.5, t, 1)) end
+  local kg = act(S, "King"); if kg then local j = talk(kg, t, "King"); pose(kg, mix({rs = {2.5, 0, 0.3}, re = {0.5, 0, 0}, neck = {0.25 + j * 0.15, 0, 0}, ls = {0.15, 0, -0.35}, le = {0.25, 0, 0}}, {rs = {2.9, 0, 0.2}, re = {0.2, 0, 0}, waist = {-0.15, 0, 0}, neck = {0.35 + j * 0.15, 0, 0}, ls = {0.15, 0, -0.35}, le = {0.25, 0, 0}}, sin(t * 6) * 0.5 + 0.5, t, 1)) end
+  local kh = kg and kg:FindFirstChild("Head")
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((BAL + V3(knob(1, 6), knob(2, 0.5), knob(3, 15))):Lerp(BAL + V3(knob(1, 6) * 0.8, knob(2, 0.5) + 0.3, knob(3, 15) * 0.82), u), BAL + V3(0, knob(4, 3.6), 1.5)), knob(5, 40), 0.002
+  return look((BAL + V3(knob(1, 6), knob(2, 0.5), knob(3, 15))):Lerp(BAL + V3(knob(1, 6) * 0.8, knob(2, 0.5) + 0.3, knob(3, 15) * 0.82), u), (kh and kh.Position or BAL + V3(0, 4.6, 1.5)) + V3(0, knob(4, -0.6), 0)), knob(5, 40), 0.002
 end, {settle = 3})
 
 -- 739 "Kneel, giant!": over the king's shoulder up at the giant's calm face far above
 mk(739, "gs_noon", function(lt, dur, S, t)
-  local kg = act(S, "King"); if kg then talk(kg, t, "King"); pose(kg, mix(P.shout, P.shout, 0, t, 1)) end
+  local SH = {rs = {2.8, 0, 0.25}, re = {0.25, 0, 0}, waist = {-0.15, 0, 0}, neck = {0.35, 0, 0}, ls = {0.15, 0, -0.35}, le = {0.25, 0, 0}}
+  local kg = act(S, "King"); if kg then talk(kg, t, "King"); pose(kg, mix(SH, SH, 0, t, 1)) end
   local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = 4, headYaw = 0, rightArm = "rise", rise = 1})
   local hp = headPos(g)
   local kp = BAL + V3(0, 4, 1.5)
