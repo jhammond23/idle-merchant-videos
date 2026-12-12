@@ -27,8 +27,8 @@ K.O = {
   perch = O + V3(-19, 47, -86),             -- top of the west gate tower (the dragon's perch)
   lectern = O + V3(17, 0, 3),               -- the aura-reader's lectern (east edge of the dais)
   stable = O + V3(-47, 0, 47),              -- the stable door (south-west corner)
-  stop = O + V3(4, 0, 46),                  -- where the hero stops walking (s945): facing south, the dais behind him
-  land = O + V3(4, 0, 22),                  -- the dragon's chest at touchdown (right behind him)
+  stop = O + V3(5, 0, 48.6),                -- where the hero stops walking (s945): facing south, the dais behind him
+  land = O + V3(5, 0, 30),                  -- the dragon's chest at touchdown (right behind him)
 }
 K.FOCUS = O + V3(0, 8, 0)
 K.R = 66                                    -- the square's cobbled radius (house fronts just outside)

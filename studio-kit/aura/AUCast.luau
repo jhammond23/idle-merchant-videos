@@ -563,7 +563,10 @@ end
 -- ===== the town kids =====
 function CA.bakerSon(par, pos, face)
   local m = CA.cast("TownKidPip", "BakerSon", pos, face, par, {scale = 0.92})
+  for _, a in ipairs(m:GetChildren()) do if a:IsA("Accessory") then local ok, t = pcall(function() return a.AccessoryType end); if (ok and t == Enum.AccessoryType.Hat) or a.Name:lower():find("hat") then a:Destroy() end end end
   clothFrom(m, "AUCloth_FlourApron")
+  -- flour on his cheek and sleeve
+  local hh = m:FindFirstChild("Head"); if hh then local fl = K.ell(m, "Flour", V3(0.3, 0.2, 0.1), CF(), C(250, 250, 246), M.SmoothPlastic); fl.Transparency = 0.25; CA.weld(m, "Head", fl, CF(hh.Size.X * 0.28, -hh.Size.Y * 0.1, -hh.Size.Z * 0.48)) end
   local h = m:FindFirstChild("Head")
   if h then local s = h.Size; local cap = K.ell(m, "BakerCap", V3(s.X * 1.15, s.Y * 0.55, s.Z * 1.15), CF(), C(252, 250, 244), M.Fabric); CA.weld(m, "Head", cap, CF(0, s.Y * 0.42, 0.04)) end
   m:SetAttribute("Kid", "baker")
@@ -572,8 +575,10 @@ end
 function CA.smithDaughter(par, pos, face)
   local m = CA.cast("TownKidBea", "SmithDaughter", pos, face, par, {scale = 0.92})
   clothFrom(m, "AUCloth_LeatherApron")
-  for _, n in ipairs({"LeftHand", "RightHand"}) do local s = sz(m, n); local g = part(m, "Glove", V3(s.X + 0.12, s.Y + 0.1, s.Z + 0.12), CF(), C(120, 80, 50), M.Leather); CA.weld(m, n, g, CF(0, 0.02, 0)) end
-  for _, n in ipairs({"LeftLowerArm", "RightLowerArm"}) do local s = sz(m, n); local g = part(m, "Gauntlet", V3(s.X + 0.14, s.Y * 0.5, s.Z + 0.14), CF(), C(120, 80, 50), M.Leather); CA.weld(m, n, g, CF(0, -s.Y * 0.25, 0)) end
+  -- leather gloves (the hands themselves dyed leather) with a short cuff, a soot smudge on her cheek
+  for _, n in ipairs({"LeftHand", "RightHand"}) do local h = m:FindFirstChild(n); if h then h.Color = C(124, 84, 52); h.Material = M.Leather; if h:IsA("MeshPart") then h.TextureID = "" end end end
+  for _, n in ipairs({"LeftLowerArm", "RightLowerArm"}) do local s = sz(m, n); local d = math.min(s.X, s.Z) * 0.95 + 0.06; local g = part(m, "GloveCuff", V3(0.3, d, d), CF(), C(110, 72, 44), M.Leather, CYLT); CA.weld(m, n, g, CF(0, -s.Y * 0.36, 0) * ANG(0, 0, rad(90))) end
+  local hh = m:FindFirstChild("Head"); if hh then local so = K.ell(m, "Soot", V3(0.26, 0.16, 0.08), CF(), C(60, 56, 56), M.SmoothPlastic); so.Transparency = 0.35; CA.weld(m, "Head", so, CF(-hh.Size.X * 0.26, -hh.Size.Y * 0.12, -hh.Size.Z * 0.48)) end
   m:SetAttribute("Kid", "smith")
   return m
 end

@@ -1,0 +1,140 @@
+-- ReplicatedStorage.ShotLib_AU2 (Claude, 12-12): "MY AURA BROKE THE STONE" shots 928-947 (the drain, the eyes, the slow head tilt,
+-- the black sky, the starfall and the pool, the spears, the flicker and the bow, the aura-reader, the stick-it).
+local L = {}
+local RS = game:GetService("ReplicatedStorage")
+local H = require(RS:WaitForChild("AUShot"):Clone())
+local K, CA, X, W = H.K, H.CA, H.X, H.W
+local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
+local C = Color3.fromRGB
+local rad, sin, cos, clamp, pi, abs = math.rad, math.sin, math.cos, math.clamp, math.pi, math.abs
+local sm, lerp, look = H.sm, H.lerp, H.look
+local O = H.O
+local P = H.P
+local T = K.T
+local mk = function(n, light, fn, o) return H.mk(L, n, light, fn, o) end
+local act, pose, mix, face, add = H.act, H.pose, H.mix, H.face, H.add
+local function roll(cf, deg) return cf * ANG(0, 0, rad(deg)) end
+local function heroWalk(S, t, o)
+  o = o or {}
+  local h = act(S, "Hero"); if not h then return nil end
+  local p, v = H.heroAt(t)
+  local d = o.dir or H.heroDir(t)
+  H.place(h, p, p + d)
+  local amp = (v > 0.2 or o.walk) and (o.amp or 0.9) or 0
+  local spec = add(P.pockets, amp > 0 and H.stroll(t * 0.72, amp) or {})
+  if o.neck then spec = add(spec, {neck = o.neck}) end
+  pose(h, spec)
+  CA.handsIn(h, true)
+  face(h, o.face or "unbothered")
+  return h, p, d
+end
+
+-- ===================== 929 only I kept my colour (high wide, descending toward him; the one dot of colour) =====================
+mk(929, "au_drain", function(lt, dur, S, t)
+  H.park(S, {"Hero", "Prince", "Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  H.guards(S, t, {face = "shock"})
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, H.PRINCE + V3(-2, 0, 6)); pose(pr, P.lookDown); H.fc(pr, {JawDrop = 0.4, LeftBrowRaiser = 0.8, RightBrowRaiser = 0.8}) end
+  local h, p, d = heroWalk(S, t, {face = "down", neck = {-0.3, 0, 0}})
+  if h then H.heroAura(S, h, t) end
+  local u = sm(-0.15, dur, lt)
+  local cam = p + V3(H.knob(1, -9), lerp(H.knob(2, 34), 24, u), H.knob(3, -13))
+  return look(cam, p + V3(0, 1, 0)), lerp(H.knob(7, 66), 60, u), 0.001
+end, {far = 0.05, focus = 30, focusR = 60})
+
+-- ===================== 931 I tilted my head (SLOW MOTION; tight left profile, the camera arcs 20 degrees against the tilt) =====================
+mk(931, "au_drain", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local ts = T.slow0 + lt * 0.6                  -- fake slow motion: his own clock runs at 0.6
+  local tilt = sm(0.0, dur, lt)
+  local h, p, d = heroWalk(S, ts, {neck = {-0.04, 0, -0.22 * tilt}, amp = 0.55})
+  if h then H.heroAura(S, h, t, {trailLen = 3.6, drift = V3(0, 0.4, 0) - d * 0.8, curl = 0.9}) end
+  local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.3, 0))
+  local left = V3(d.Z, 0, -d.X)                  -- his left side (facing d)
+  local a = rad(H.knob(4, -14) + 20 * tilt)
+  local side = left * cos(a) + d * sin(a)
+  local cam = head + side * H.knob(1, 2.5) + V3(0, H.knob(2, 0.05), 0)
+  return look(cam, head + V3(0, -0.12, 0) - d * 0.35), H.knob(7, 46), 0.001
+end, {far = 0.5, focus = 2.6, focusR = 1.6})
+
+-- ===================== 933 the noon sky went black (worm's-eye from behind his legs, tilting up to the zenith; the dragon looks up) =====================
+mk(933, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local h, p, d = heroWalk(S, t)
+  if h then H.heroAura(S, h, t) end
+  H.perch(S, t, {up = sm(0.4, 1.2, lt)})
+  local back = -d
+  local cam = p + back * H.knob(1, 1.6) + V3(H.knob(2, 0.5), H.knob(3, 0.45), 0)
+  local tiltUp = sm(-0.1, dur, lt)
+  local aim = (p + back * 30 + V3(-10, 22, 0)):Lerp(cam + V3(-3, 60, -14), tiltUp)
+  aim = aim:Lerp(O + V3(-16, 60, -86), 0.5)
+  return look(cam, aim), H.knob(7, 96), 0.001
+end, {far = 0.0, focus = 60, focusR = 200, over = {dof = false}})
+
+-- ===================== 935 the stars pooled at my feet like a patch of night (ground profile -> crane up and over -> straight down) =====================
+mk(935, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local h, p, d = heroWalk(S, t)
+  if h then H.heroAura(S, h, t) end
+  local u = sm(0.1, dur - 0.1, lt)
+  local left = V3(d.Z, 0, -d.X)
+  local cam0 = p + left * 9 + V3(0, 0.6, 0)
+  local cam1 = p + V3(0.01, H.knob(2, 17), 0.02)
+  local cam = cam0:Lerp(cam1, u) + left * 6 * sin(u * pi) * 0.5 + V3(0, 6 * sin(u * pi), 0)
+  local up = (u > 0.85) and d or V3(0, 1, 0)
+  return CFrame.lookAt(cam, p + V3(0, 0.3 * (1 - u), 0), up), lerp(70, H.knob(7, 66), u), 0.001
+end, {far = 0.0, focus = 16, focusR = 40, over = {dof = false}})
+
+-- ===================== 939 me, and bowed (ground level, wide lens, locked; the crown comes down TO the camera at the pool's edge) =====================
+mk(939, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero", "Prince"})
+  local pr = act(S, "Prince")
+  if pr then
+    local toH = (H.heroAt(t) - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
+    H.place(pr, H.PRINCE + toH * 1.6, H.PRINCE + toH * 10)
+    pose(pr, P.grab); H.fc(pr, {JawDrop = 0.6, LeftBrowRaiser = 1, RightBrowRaiser = 1, LeftUpperLidRaiser = 1, RightUpperLidRaiser = 1})
+  end
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local h, p, d = heroWalk(S, t)
+  if h then H.heroAura(S, h, t) end
+  local tgt = p + V3(0, 0, -1.5)
+  local fromP = (H.PRINCE - tgt); fromP = V3(fromP.X, 0, fromP.Z).Unit
+  local side = V3(fromP.Z, 0, -fromP.X)
+  local cam = tgt - fromP * H.knob(1, 3.2) + side * H.knob(2, 1.6) + V3(0, H.knob(3, 0.7), 0)
+  return look(cam, tgt + fromP * 10 + V3(0, H.knob(5, 6.5), 0)), H.knob(7, 92), 0.001
+end, {far = 0.1, focus = 8, focusR = 30})
+
+-- ===================== 943 nobody has seen this aura (low over the fallen book: the blank page inks itself with night; tilt up and rack to him) =====================
+mk(943, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero", "Reader", "BlankBook", "Quill"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local h, p, d = heroWalk(S, t)
+  if h then H.heroAura(S, h, t) end
+  local rd = act(S, "Reader")
+  local bookP = K.O.lectern + V3(-2.4, 0.33, 1.2)
+  if rd then H.place(rd, K.O.lectern + V3(1.4, 0, 0.6), bookP); pose(rd, P.handsMouth); H.fc(rd, {JawDrop = 0.3, LeftUpperLidRaiser = 1, RightUpperLidRaiser = 1, LeftBrowRaiser = 1, RightBrowRaiser = 1}) end
+  local bk = act(S, "BlankBook")
+  if bk then
+    bk:PivotTo(CF(bookP) * ANG(0, rad(18), 0) * ANG(0, 0, rad(-4)))
+    local ink = sm(0.0, dur * 0.75, lt)
+    for _, pg in ipairs(bk:GetDescendants()) do
+      if pg:IsA("Frame") and pg.Name == "Ink" then pg.Size = UDim2.fromScale(0.95 * ink, 0.95 * ink) end
+      if pg:IsA("Frame") and pg.Name == "Star" then pg.BackgroundTransparency = 1 - ink end
+    end
+  end
+  local u = sm(0.45, dur, lt)
+  local cam = (bookP + V3(H.knob(1, -2.6), H.knob(2, 2.4), H.knob(3, 2.2))):Lerp(bookP + V3(-3, 1.6, 3.0), u)
+  local aim = (bookP + V3(0.6, -0.2, -0.4)):Lerp(p + V3(0, 3, 0), u)
+  return look(cam, aim), H.knob(7, 60), 0.001
+end, {far = 0.3, focus = function(lt, dur) return lerp(3.0, 30, sm(0.45, dur, lt)) end, focusR = 3})
+
+return L

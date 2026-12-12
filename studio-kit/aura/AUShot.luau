@@ -1,0 +1,505 @@
+-- ReplicatedStorage.AUShot (Claude, 12-12): shared shot helpers for the ShotLib_AU* parts of "MY AURA BROKE THE STONE".
+-- update(t) runs on story time; fn(lt, dur, S, t) gets LOCAL seconds. Client-side world state (the aura, the pillar, the dragon, the sky dome,
+-- pebbles, doves, sparks) lives in workspace.AUClient and _G.AUW so it survives the director re-requiring the libs. Everything works in Edit for stills.
+local H = {}
+local RS = game:GetService("ReplicatedStorage")
+local RunS = game:GetService("RunService")
+local K = require(RS:WaitForChild("AUCommon"):Clone())
+local CA = require(RS:WaitForChild("AUCast"):Clone())
+local X = require(RS:WaitForChild("AUFX"):Clone())
+local W = require(RS:WaitForChild("AUWorld"):Clone())
+local okSC, SC = pcall(require, RS:WaitForChild("ShotCore")); if okSC then K.regLights(SC) end
+H.K, H.CA, H.X, H.W, H.SC = K, CA, X, W, SC
+local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
+local C = Color3.fromRGB
+local rad, sin, cos, clamp, pi, abs = math.rad, math.sin, math.cos, math.clamp, math.pi, math.abs
+local O = K.O.sq
+H.O = O
+local T = K.T
+local function sm(a, b, t) local x = clamp((t - a) / (b - a), 0, 1); return x * x * (3 - 2 * x) end
+local function lerp(a, b, x) return a + (b - a) * x end
+local function look(a, b) return CFrame.lookAt(a, b) end
+H.sm, H.lerp, H.look = sm, lerp, look
+local function running() return RunS:IsRunning() end
+H.running = running
+_G.AUW = _G.AUW or {}
+local WS = _G.AUW
+H.WS = WS
+
+-- ===== lip sync (AU_LipSync: 100 Hz jaw/round/wide per in-scene line) =====
+local LSD
+function H.lipAt(who, t)
+  LSD = LSD or (RS:FindFirstChild("AU_LipSync") and require(RS.AU_LipSync)) or {}
+  for _, w in ipairs(LSD) do
+    if w.who == who and t >= w.t0 and t < w.t1 then
+      local x = (t - w.t0) * 100; local i = math.floor(x); local f = x - i
+      local function g(a) local v0, v1 = a[i + 1] or 0, a[i + 2] or 0; return (v0 + (v1 - v0) * f) / 99 end
+      return g(w.jaw), g(w["round"]), g(w.wide), true
+    end
+  end
+  return 0, 0, 0, false
+end
+
+-- ===== posing =====
+local JN = CA.J
+local MOT = setmetatable({}, {__mode = "k"})
+local function motors(m)
+  local t = MOT[m]; if t then return t end
+  t = {}
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("Motor6D") or d:IsA("AnimationConstraint") then t[d.Name] = d end end
+  MOT[m] = t; return t
+end
+function H.pose(m, spec)
+  if not m then return end
+  if running() then
+    local mm = motors(m)
+    local seen = {}
+    for k, v in pairs(spec) do local n = JN[k] or k; local j = mm[n]; if j then j.Transform = ANG(v[1] or 0, v[2] or 0, v[3] or 0); seen[n] = true end end
+    for n, j in pairs(mm) do if not seen[n] then j.Transform = CF() end end
+  else
+    CA.pose(m, spec)
+  end
+end
+function H.mix(a, b, x, t, seed)
+  local out = {}
+  local keys = {}
+  for k in pairs(a or {}) do keys[k] = true end; for k in pairs(b or {}) do keys[k] = true end
+  for k in pairs(keys) do
+    local va, vb = (a and a[k]) or {0, 0, 0}, (b and b[k]) or {0, 0, 0}
+    out[k] = {lerp(va[1] or 0, vb[1] or 0, x), lerp(va[2] or 0, vb[2] or 0, x), lerp(va[3] or 0, vb[3] or 0, x)}
+  end
+  if t then
+    local br = sin(t * 2.4 + (seed or 0)) * 0.03
+    out.neck = out.neck or {0, 0, 0}; out.neck = {out.neck[1] + br, out.neck[2], out.neck[3]}
+    out.waist = out.waist or {0, 0, 0}; out.waist = {out.waist[1] - br * 0.5, out.waist[2], out.waist[3]}
+  end
+  return out
+end
+local P = CA.POSES
+H.P = P
+-- add (sum) pose specs
+function H.add(a, b)
+  local out = {}
+  for k, v in pairs(a) do out[k] = {v[1] or 0, v[2] or 0, v[3] or 0} end
+  for k, v in pairs(b or {}) do local o = out[k] or {0, 0, 0}; out[k] = {o[1] + (v[1] or 0), o[2] + (v[2] or 0), o[3] + (v[3] or 0)} end
+  return out
+end
+-- a stroll cycle (hands in pockets): phase in cycles
+function H.stroll(ph, amp)
+  amp = amp or 1
+  local w = sin(ph * 2 * pi)
+  local lift = math.max(0, sin(ph * 2 * pi)) ; local lift2 = math.max(0, -sin(ph * 2 * pi))
+  return {rh = {0.42 * w * amp, 0, 0.05}, lh = {-0.42 * w * amp, 0, -0.05}, rk = {-0.12 - 0.45 * lift2 * amp, 0, 0}, lk = {-0.12 - 0.45 * lift * amp, 0, 0},
+    waist = {0.02, 0.06 * w * amp, 0}, neck = {-0.1, -0.04 * w * amp, -0.04}}
+end
+local HEROFACE = setmetatable({}, {__mode = "k"})
+function H.face(m, name)
+  if not m then return end
+  if m:GetAttribute("IsHero") then
+    if HEROFACE[m] ~= name then HEROFACE[m] = name; pcall(CA.heroFace, m, name) end
+  elseif m:GetAttribute("Fc") ~= name then m:SetAttribute("Fc", name); if SC then pcall(SC.face, m, name) end end
+end
+function H.fc(m, props)
+  local h = m and m:FindFirstChild("Head"); local fc = h and h:FindFirstChildOfClass("FaceControls"); if not fc then return end
+  m:SetAttribute("Fc", nil)
+  for _, k in ipairs({"JawDrop", "MouthStretch", "UpperLipRaiser", "LowerLipDepressor", "BrowLowerer", "LeftLipCornerPuller", "RightLipCornerPuller", "LeftCheekRaiser", "RightCheekRaiser", "LeftEyeClosed", "RightEyeClosed", "LeftBrowLowerer", "LeftUpperLidRaiser", "RightUpperLidRaiser", "LeftBrowRaiser", "RightBrowRaiser", "Funneler", "LeftInnerBrowRaiser", "RightInnerBrowRaiser"}) do
+    pcall(function() fc[k] = props[k] or 0 end)
+  end
+end
+-- talking: the hero swaps AUFaces talk shapes; house cast drive FaceControls
+function H.talk(m, t, who, base)
+  local j, r, w, on = H.lipAt(who, t)
+  if m:GetAttribute("IsHero") then
+    local name = base or "unbothered"
+    if on then if r > 0.45 and j > 0.2 then name = "talkO" elseif j > 0.42 then name = "talk2" elseif j > 0.12 then name = "talk1" else name = "talk0" end end
+    H.face(m, name)
+    return j
+  end
+  local p = {}
+  for k, v in pairs(base or {}) do p[k] = v end
+  p.JawDrop = clamp(j * 0.95, 0, 1); p.MouthStretch = clamp(w * 0.5, 0, 1); p.Funneler = clamp(r * 0.7, 0, 1); p.UpperLipRaiser = clamp(j * 0.4, 0, 1)
+  H.fc(m, p)
+  return j
+end
+function H.act(S, n) return S.stage:FindFirstChild(n) end
+function H.place(m, pos, faceTo, tilt) if m then CA.place(m, pos, faceTo, tilt) end end
+function H.hold(m, hand, prop, off)
+  if not (m and prop) then return end
+  local h = m:FindFirstChild(hand); if not h then return end
+  prop:PivotTo(h.CFrame * (off or CF()))
+end
+function H.hide(model, on)
+  if not model then return end
+  for _, d in ipairs(model:GetDescendants()) do if d:IsA("BasePart") or d:IsA("Decal") then d.LocalTransparencyModifier = on and 1 or 0 end end
+end
+function H.knob(i, d)
+  local a = workspace:GetAttribute("AUK"); if not a or a == "" then return d end
+  local q = {}; for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end
+  return q[i] or d
+end
+
+-- ===== the hero's path (story time) =====
+-- he leans at the stable door (21.7-24.4), strolls up the crowd lane (24.4-26.7), climbs to the stone (26.7-27.3), stands there to 34.7,
+-- walks off down the steps and on through the square, slowly, to his stop (79.05-80.3), facing south
+H.PATH = {
+  {21.673, V3(-43.8, 0, 43.2)}, {24.355, V3(-43.8, 0, 43.2)}, {25.4, V3(-30, 0, 33)}, {26.3, V3(-14, 0, 22)}, {26.9, V3(-3, 0, 15.5)}, {27.4, V3(-0.2, 2.7, 3.45)},
+  {34.709, V3(-0.2, 2.7, 3.45)}, {35.717, V3(0.8, 0, 15.6)}, {39.006, V3(2.4, 0, 21.5)}, {45.3, V3(5.2, 0, 26.5)}, {52.5, V3(7.6, 0, 31.0)},
+  {60.4, V3(8.6, 0, 36.2)}, {69.3, V3(7.6, 0, 41.6)}, {80.3, V3(5.0, 0, 48.6)}, {200, V3(5.0, 0, 48.6)},
+}
+function H.heroAt(t)
+  local L = H.PATH
+  for i = 1, #L - 1 do
+    local a, b = L[i], L[i + 1]
+    if t <= b[1] then
+      local u = clamp((t - a[1]) / (b[1] - a[1]), 0, 1)
+      -- Catmull-Rom through the neighbours for a smooth curve
+      local p0 = (L[i - 1] or a)[2]; local p3 = (L[i + 2] or b)[2]
+      local u2, u3 = u * u, u * u * u
+      local p = 0.5 * ((2 * a[2]) + (-p0 + b[2]) * u + (2 * p0 - 5 * a[2] + 4 * b[2] - p3) * u2 + (-p0 + 3 * a[2] - 3 * b[2] + p3) * u3)
+      return O + p, (b[2] - a[2]).Magnitude / math.max(0.01, b[1] - a[1])
+    end
+  end
+  return O + L[#L][2], 0
+end
+function H.heroDir(t)
+  local a = H.heroAt(t - 0.25); local b = H.heroAt(t + 0.25)
+  local d = V3(b.X - a.X, 0, b.Z - a.Z)
+  if d.Magnitude < 0.05 then
+    if t > 79 then return V3(0, 0, 1) end
+    if t >= 27.4 and t < 34.7 then return V3(0, 0, -1) end
+    return V3(0.6, 0, -0.8).Unit
+  end
+  return d.Unit
+end
+
+-- ===== aura state on story time =====
+function H.aura(t)
+  local s = {}
+  s.eyes = clamp((t - T.eyes) / 0.12, 0, 1)
+  s.rim = sm(T.drain, T.drain1, t)
+  s.drainR = (t < T.drain) and 0 or ((t >= T.drain1) and 400 or (t - T.drain) / (T.drain1 - T.drain) * 140)
+  s.sky = sm(T.sky, T.sky + 1.0, t)
+  s.stars = (t >= T.stars) and 1 or 0
+  s.pool = 7 * sm(T.pool0, T.pool1, t)
+  s.pebbles = clamp((t - 45.3) / 1.2, 0, 1)
+  s.seam = (t < T.hairline) and 0 or clamp((t - T.hairline) / 1.0, 0, 0.42)
+  s.split = sm(T.crack, T.crack + 0.45, t)
+  s.slow = (t >= T.slow0 and t < T.slow1)
+  return s
+end
+-- the prince's pillar on story time: returns opts for X.pillarSet
+function H.pillarAt(t, heroPos)
+  local o = {height = 60, bend = 0, fan = 0, bright = 0, sat = 1}
+  if t < T.blazed then return o end
+  o.bright = sm(T.blazed, T.blazed + 0.35, t)
+  o.fan = sm(T.blazed + 0.05, T.blazed + 0.55, t)
+  o.height = 60 * (0.35 + 0.65 * sm(T.blazed, T.blazed + 0.4, t))
+  if t >= T.drain then o.sat = lerp(1, 0.6, sm(T.drain, T.drain1, t)) end
+  -- the flicker: two eased dips to 35 %
+  for _, f in ipairs({T.flick1, T.flick2}) do local x = (t - f) / 0.27; if x > 0 and x < 1 then o.bright = o.bright * (1 - 0.65 * sin(x * pi)) end end
+  if t >= T.flick1 then o.fanBright = lerp(1, 0.55, sm(T.flick1, T.flick2 + 0.3, t)) end
+  -- the bend and bow
+  o.bend = sm(T.bend0, T.bow, t)
+  o.fan = o.fan * (1 - sm(T.bend0, T.bend0 + 1.2, t))
+  if t >= T.bow then o.bright = o.bright * lerp(1, 0.3, sm(T.bow, T.bow + 0.4, t)) end
+  o.target = heroPos
+  return o
+end
+H.PRINCE = O + V3(6.6, 0.9, 12.4)    -- where he stands from s912 on (first step, south-east), facing the square
+
+-- ===== client-side world state =====
+function H.ensure(name, build)
+  local v = WS[name]
+  if v and (v.F or v.p or v.P or v.Model or v.anchor) then
+    local inst = v.F or v.p or v.P or (v.Model) or v.anchor
+    if inst and inst.Parent then return v end
+  end
+  WS[name] = build(X.sub(name))
+  return WS[name]
+end
+function H.pillar() return H.ensure("Pillar", function(f) return X.pillar(f) end) end
+function H.starfall() return H.ensure("Starfall", function(f) return X.starfall(f) end) end
+function H.pool() return H.ensure("Pool", function(f) return X.pool(f) end) end
+function H.sky() return H.ensure("Sky", function(f) return X.skyDome(f) end) end
+function H.goldStar() local g = WS.GoldStar; if g and g.Parent then return g end; WS.GoldStar = X.goldStar(X.sub("GoldStar")); return WS.GoldStar end
+function H.pebbles() return H.ensure("Pebbles", function(f) return X.pebbles(f, O + V3(5, 0, 28), 24, 150, 4) end) end
+function H.hideClient(name, on) local f = X.folder():FindFirstChild(name); if f then H.hide(f, on) end end
+
+-- the hero's aura applied for story time t (m = the hero model)
+function H.heroAura(S, m, t, o)
+  o = o or {}
+  local a = H.aura(o.storyT or t)
+  local hrp = m and m:FindFirstChild("HumanoidRootPart")
+  local feet = hrp and V3(hrp.Position.X, 0, hrp.Position.Z) or O
+  -- eyes
+  if m then
+    local eh = S._eyes; if not (eh and eh.F and eh.F.Parent) then eh = X.eyes(m); S._eyes = eh end
+    X.eyesSet(eh, o.eyes or a.eyes, {len = o.trailLen or (a.slow and 3.6 or 2.4), drift = o.drift, curl = o.curl, wisp = 1, ts = a.slow and 0.4 or 1, wscale = o.wscale})
+    X.rim(m, o.rim or a.rim)
+    X.backLight(X.sub("Lights"), m, (o.rim or a.rim))
+  end
+  -- starfall + gold star + pool
+  local sf = H.starfall()
+  X.starfallSet(sf, feet, o.stars or a.stars, {mult = o.starMult or 1, ts = a.slow and 0.4 or 1, radius = o.starR or 9})
+  local pool = H.pool()
+  local pr = o.pool or a.pool
+  local lag = o.poolAt or feet
+  X.poolSet(pool, lag, pr)
+  local gs = H.goldStar()
+  if (o.gold ~= false) and (o.storyT or t) >= T.stars then
+    local u = sm(T.stars + 0.8, T.pool0, o.storyT or t)
+    local land = feet + V3(-1.3, 0.48, -0.4)
+    gs.CFrame = CF((feet + V3(-6, 16, -3)):Lerp(land, u) + V3(0, 0.15 * sin((o.storyT or t) * 2), 0))
+    gs.Transparency = 0
+  else gs.CFrame = CF(0, -500, 0) end
+  -- pebbles
+  local pb = H.pebbles()
+  X.pebblesSet(pb, o.pebbles or a.pebbles, o.storyT or t, feet)
+  return a
+end
+
+-- ===== the crowd (persistent world crowd in workspace.AU.Crowd) =====
+local CROWD
+local function crowdList()
+  if CROWD and #CROWD > 0 and CROWD[1].Parent then return CROWD end
+  CROWD = {}
+  local f = workspace:FindFirstChild("AU") and workspace.AU:FindFirstChild("Crowd")
+  if f then for _, m in ipairs(f:GetChildren()) do if m:IsA("Model") then CROWD[#CROWD + 1] = m end end end
+  return CROWD
+end
+H.crowdList = crowdList
+-- mode: "idle" (festive chatter), "cheer", "laugh", "hush" (frozen mid-laugh), "gasp" (hands to mouths, after the crack), "back" (backing away, u 0..1)
+local function crowdPose(m, i, t, mode, u)
+  local ph = (m:GetAttribute("Seed") or i) * 1.7
+  local b = sin(t * 9 + ph)
+  if mode == "cheer" then
+    return (i % 3 == 0) and H.mix(P.cheer, P.cheer, 0, t, ph) or ((i % 3 == 1) and {neck = {0.3, 0, 0}, rs = {2.6 + 0.25 * b, 0, 0.3}, ls = {2.6 - 0.25 * b, 0, -0.3}} or H.mix(P.clap, P.wave, 0.5 + 0.5 * b, t, ph)), "laugh"
+  elseif mode == "laugh" or mode == "hush" then
+    local tt = (mode == "hush") and (m:GetAttribute("HushT") or 36) or t
+    local bb = sin(tt * 13 + ph)
+    local spec = (i % 3 == 0) and {waist = {-0.3 + 0.08 * bb, 0, 0}, neck = {0.1, 0, 0}, rs = {0.6, 0, 0.3}, re = {1.2, 0, 0}, ls = {0.6, 0, -0.3}, le = {1.2, 0, 0}}
+      or ((i % 3 == 1) and {rs = {1.5, 0, 0.05}, re = {0.05, 0, 0}, neck = {0.3 + 0.08 * bb, 0, 0}, waist = {0.12, 0, 0}, ls = {0.35, 0, -0.5}, le = {1.4, 0, 0}}
+      or {waist = {0.1 + 0.12 * bb, 0, 0}, neck = {0.3 + 0.1 * sin(tt * 13 + ph + 1), 0, 0}, ls = {0.5, 0, -0.4}, rs = {0.5, 0, 0.4}, le = {1.5, 0, 0}, re = {1.5, 0, 0}})
+    return spec, "laugh"
+  elseif mode == "gasp" then
+    return (i % 2 == 0) and P.handsMouth or P.gasp, (i % 2 == 0) and "shock" or "open"
+  elseif mode == "back" then
+    return H.mix(P.gasp, P.backAway, u or 1, t, ph), "shock"
+  end
+  return H.mix(P.stand, (i % 3 == 0) and P.clap or ((i % 3 == 1) and P.arms or P.point), 0.5 + 0.5 * sin(t * 1.1 + ph), t, ph), (i % 2 == 0) and "smile" or "neutral"
+end
+-- face the crowd toward a point (or their own Look), pose for mode; o.back = push-back distance away from o.from
+function H.crowd(t, mode, o)
+  o = o or {}
+  for i, m in ipairs(crowdList()) do
+    if not m:GetAttribute("Hidden") then
+      local spec, fc = crowdPose(m, i, t, mode, o.u)
+      local base = m:GetAttribute("Base"); local lk = m:GetAttribute("Look")
+      local pos = base
+      if o.back and o.from then local d = V3(base.X - o.from.X, 0, base.Z - o.from.Z); if d.Magnitude > 0.1 then pos = base + d.Unit * o.back * clamp(1 - (d.Magnitude - 10) / 50, 0.3, 1) end end
+      local face = o.at or lk
+      if (pos - (m:GetAttribute("Last") or V3(1e9, 0, 0))).Magnitude > 0.01 or face ~= m:GetAttribute("LastF") then CA.place(m, pos, face); m:SetAttribute("Last", pos); m:SetAttribute("LastF", face) end
+      H.pose(m, spec)
+      H.face(m, fc)
+    end
+  end
+end
+function H.hideNear(p, r)
+  for _, m in ipairs(crowdList()) do
+    local b = m:GetAttribute("Base")
+    local on = b and (V3(b.X, 0, b.Z) - V3(p.X, 0, p.Z)).Magnitude < r
+    if on ~= (m:GetAttribute("Hidden") or false) then m:SetAttribute("Hidden", on or nil); H.hide(m, on) end
+  end
+end
+function H.unhideAll() for _, m in ipairs(crowdList()) do if m:GetAttribute("Hidden") then m:SetAttribute("Hidden", nil); H.hide(m, false) end end end
+
+-- ===== the drain (world grey) =====
+function H.drainPrep()
+  if _G.AUDrain and _G.AUDrain.prepped then return end
+  local roots = {workspace.AU}
+  local keep = {}
+  X.drainPrep(roots, keep)
+end
+function H.drain(r)
+  H.drainPrep()
+  X.drainAt(r)
+  X.drainTerrain(clamp(r / 140, 0, 1))
+end
+
+-- ===== the dragon (client-side AUEmber, re-skinned; jaw shut) =====
+H.DRAGON = {perch = O + V3(-19, 44.6, -86)}
+function H.dragon()
+  local E = WS.E
+  if E and E.Model and E.Model.Parent then return E end
+  local Ember = require(RS:WaitForChild("AUEmber"):Clone())
+  X.clear("Dragon")
+  local ok, e = pcall(Ember.new, X.sub("Dragon"), CF(O + V3(0, -300, 0)))
+  if not ok then warn("EMBER " .. tostring(e)); return nil end
+  WS.E = e; WS.Ember = Ember
+  for _, d in ipairs(e.Model:GetDescendants()) do
+    if d:IsA("BasePart") then d.CanCollide = false; d.CanQuery = false; d.CanTouch = false
+      local n = d.Name:lower()
+      if n:find("teeth") or n:find("tooth") or n:find("fang") or n:find("fireball") or n:find("ember spark") then d.Transparency = 1 end
+    end
+    if d:IsA("Beam") or d:IsA("ParticleEmitter") or d:IsA("BillboardGui") or d:IsA("Fire") or d:IsA("Smoke") then pcall(function() d.Enabled = false end) end
+  end
+  -- the gold crest collar: the riveted collar re-dressed in gold
+  local col = e.Model:FindFirstChild("Riveted furnace collar")
+  if col then for _, p in ipairs(col:GetDescendants()) do if p:IsA("BasePart") then p.Color = C(236, 186, 70):Lerp(C(255, 220, 120), (p.Name:find("ivet") and 0.5 or 0)); p.Material = Enum.Material.Foil end end end
+  for _, n in ipairs({"Iron tethers", "Painted fireball", "Impact"}) do local g = e.Model:FindFirstChild(n); if g then H.hide(g, true) end end
+  return e
+end
+-- pose: o = {root CFrame, clock, air, wings, awake, lower, gaze, coil}
+function H.dragonPose(o)
+  local E = H.dragon(); if not E then return nil end
+  local key = string.format("%s|%.2f|%.2f|%.2f|%.2f|%.2f|%s|%.2f|%s", tostring(o.root), o.clock or 1, o.awake or 1, o.wings or 0, o.air or 0, o.lower or 0, tostring(o.lowerAt), o.coil or 0, tostring(o.gaze))
+  if WS.dKey ~= key then
+    WS.dKey = key
+    E:freezeAt({root = o.root, clock = o.clock or 1, air = o.air or 0, wings = o.wings or 0, awake = o.awake or 1, squint = o.squint or 0, glow = 0, coil = o.coil or 0, lower = o.lower or 0, lowerAt = o.lowerAt, action = "idle", actionT = 0, gaze = o.gaze})
+  end
+  return E
+end
+-- paint: grey (the drain), or the colour wave from the eyes (u 0..1), silver eyes
+function H.dragonPaint(mode, u, eyePos)
+  local E = WS.E; local Ember = WS.Ember; if not (E and Ember) then return end
+  Ember.paint(E.Model, function(p, kind)
+    if kind == "iris" then return (mode == "silver" or (mode == "wave" and u > 0)) and "_s" or "" end
+    if mode == "grey" then return "_g" end
+    if mode == "wave" and eyePos then
+      local d = (p.Position - eyePos).Magnitude
+      return (d < (u * 60)) and "" or "_g"
+    end
+    if mode == "silver" then return "" end
+    return ""
+  end)
+end
+-- park every principal not named in keep (moved far below the square)
+H.ALL = {"Hero", "Prince", "King", "BakerSon", "SmithDaughter", "SmallGirl", "Guard1", "Guard2", "Guard3", "Guard4", "Reader", "Loaf", "Book", "BlankBook", "Quill",
+  "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"}
+function H.park(S, keep)
+  local k = {}; for _, n in ipairs(keep or {}) do k[n] = true end
+  for i, n in ipairs(H.ALL) do
+    if not k[n] then local m = H.act(S, n); if m then m:PivotTo(CF(O + V3(i * 6, -300, 0))) end end
+  end
+end
+-- the four guards: standing with spears (u = 0) or the spears dropped flat along the dais edge, points north (u = 1 by the end)
+function H.guards(S, t, o)
+  o = o or {}
+  for i = 1, 4 do
+    local g = H.act(S, "Guard" .. i); local sp = H.act(S, "Spear" .. i); local sh = H.act(S, "Shield" .. i)
+    if g then
+      local p = O + V3(H.GX[i], 0, H.GZ)
+      H.place(g, p, p + V3(0, 0, 10))
+      local drop = (o.dropT and t >= o.dropT[i]) and clamp((t - o.dropT[i]) / 0.45, 0, 1) or (o.dropped and 1 or 0)
+      H.pose(g, H.mix(P.spearHold, P.spearDrop, drop, t, i))
+      H.face(g, o.face or ((i == 1 and not o.dropped and not o.dropT) and "smile" or (drop > 0 and "shock" or "neutral")))
+      local rh = g:FindFirstChild("RightHand"); local lh = g:FindFirstChild("LeftHand")
+      if sp and rh then
+        local up = CF(rh.Position - V3(0, 3.6, 0) + V3(0, 0, 0.2))
+        local flat = CF(p + V3(1.3, 0.18, -2.2)) * ANG(rad(-90), 0, 0)   -- lying flat, the blade toward the gate (north)
+        local e = drop * drop
+        sp:PivotTo(up:Lerp(flat, e))
+      end
+      if sh and lh then sh:PivotTo(CFrame.lookAt(lh.Position + g.HumanoidRootPart.CFrame.LookVector * 0.5 + V3(0, 0.2, 0), lh.Position + g.HumanoidRootPart.CFrame.LookVector * 10)) end
+    end
+  end
+end
+H.GX = {-2.8, -8.0, 2.8, 8.0}
+H.GZ = -17.2
+
+-- ===== the world on story time (stone, drain, sky, pillar, pebbles) =====
+function H.lightFor(t)
+  if t < T.hush then return "au_noon" elseif t < T.drain then return "au_hush" elseif t < T.slow1 then return "au_drain" end
+  return "au_night"
+end
+function H.world(S, t, o)
+  o = o or {}
+  local a = H.aura(t)
+  -- the stone
+  X.vein(nil, 0)
+  X.split(a.split, 1)
+  if a.split <= 0 then X.seam(a.seam, 1) end
+  -- the drain
+  H.drain(o.drainR or a.drainR)
+  -- the black sky
+  local sk = H.sky()
+  X.skySet(sk, o.sky or a.sky, o.skyEdge or 40)
+  -- the prince's pillar (he stands at H.PRINCE unless the shot moves him)
+  local pl = H.pillar()
+  local pr = S and H.act(S, "Prince")
+  local hp = H.heroAt(t)
+  local po = H.pillarAt(t, hp + V3(0, 0, -1.5))
+  if o.pillar then for k2, v2 in pairs(o.pillar) do po[k2] = v2 end end
+  local base = o.pillarBase or (pr and pr:FindFirstChild("HumanoidRootPart") and CF(V3(pr.HumanoidRootPart.Position.X, pr.HumanoidRootPart.Position.Y - (pr:GetAttribute("Hip") or 2.5), pr.HumanoidRootPart.Position.Z)) * pr.HumanoidRootPart.CFrame.Rotation) or CF(H.PRINCE)
+  X.pillarSet(pl, base, po)
+  if po.bright <= 0.001 then H.hideClient("Pillar", true) else H.hideClient("Pillar", false) end
+  -- pebbles (also used by frame 0)
+  if a.pebbles <= 0 and not o.pebbles then H.hideClient("Pebbles", true) else H.hideClient("Pebbles", false) end
+  -- after the drain the staged principals are grey too (all but the hero; the book's night ink keeps its colour)
+  if S and (o.drainR or a.drainR) >= 140 and not S._greyed then
+    S._greyed = true
+    X.greyNow(S.stage, function(d) local h = S.stage:FindFirstChild("Hero"); return (h and d:IsDescendantOf(h)) end)
+  end
+  return a
+end
+
+-- ===== shot factory =====
+local PAD = 0.15
+function H.mk(L, n, light, fn, o)
+  o = o or {}
+  local t0, t1
+  if o.t0 then t0, t1 = o.t0, o.t1 else t0, t1 = K.LS[n - 900], K.LS[n - 899] end
+  local PD = o.pad or ((n == 901) and 0 or PAD)
+  L[n] = {t0 = t0 - PD, t1 = t1 + PD, light = light, settle = o.settle or 2, need = o.need, quick = o.quick, far = o.far or 0.15, focusR = o.focusR or 60,
+    focus = function(t, S) local d = o.focus; if type(d) == "function" then return d(t - t0, t1 - t0, S) end; return d or 80 end,
+    init = function(S)
+      pcall(function() workspace.Terrain.Decoration = false end)
+      H.unhideAll()
+      X.clear("Props")
+      for k in pairs(S) do if type(k) == "string" and k:sub(1, 1) == "_" then S[k] = nil end end
+      K.light(light, o.over)
+      if o.init then o.init(S, t1 - t0, t0) end
+    end,
+    update = function(t, k, S)
+      local ov = o.over
+      if S._cover then ov = {}; for k2, v2 in pairs(o.over or {}) do ov[k2] = v2 end; for k2, v2 in pairs(S._cover) do ov[k2] = v2 end end
+      K.light(light, ov)
+      local a, b, c = fn(t - t0, t1 - t0, S, t)
+      local ca = workspace:GetAttribute("AUCAM")
+      if ca and ca ~= "" then local q = {}; for w in ca:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; a, b, c = look(O + V3(q[1], q[2], q[3]), O + V3(q[4], q[5], q[6])), q[7] or 60, 0.001 end
+      return a, b, c
+    end}
+  return L[n]
+end
+-- ===== the king's dragon on the west gate tower (curled like a cat on a post); o.away 0..1 turns its head away, o.up 0..1 looks up at the sky =====
+function H.perch(S, t, o)
+  o = o or {}
+  local pp = H.DRAGON.perch
+  local toSq = V3(O.X - pp.X, 0, O.Z - pp.Z).Unit
+  local root = CFrame.lookAt(pp, pp + toSq) * ANG(0, rad(o.yaw or 0), 0)
+  local gaze = (O + V3(0, 30, 0))
+  if o.away then gaze = gaze:Lerp(pp + V3(-60, 10, -10), o.away) end
+  if o.up then gaze = gaze:Lerp(pp + V3(10, 120, 40), o.up) end
+  local E = H.dragonPose({root = root, clock = 1, coil = o.coil or 0.85, awake = 1, wings = 0, air = 0, gaze = gaze})
+  if E then H.dragonPaint((t >= T.drain + 0.6) and "grey" or "normal") end
+  return E
+end
+-- the horse looking out of the stable's half-door
+function H.horse(S, pos, fdir, lt)
+  local hm = S._horse
+  if not (hm and hm.Parent) then
+    local src = workspace:FindFirstChild("Bank") and workspace.Bank.Creatures:FindFirstChild("Warhorse")
+    if not src then return end
+    hm = src:Clone()
+    for _, d in ipairs(hm:GetDescendants()) do if d:IsA("BasePart") then d.Anchored = true; d.CanCollide = false end end
+    local cf, sz = hm:GetBoundingBox()
+    hm:ScaleTo(hm:GetScale() * (6.2 / sz.Y))
+    hm.Parent = X.sub("Props")
+    S._horse = hm
+  end
+  local cf, sz = hm:GetBoundingBox()
+  local back = pos - fdir * (sz.Z * 0.5 - 1.6) - fdir * 0.0
+  local rel = cf:ToObjectSpace(hm:GetPivot())
+  hm:PivotTo(CFrame.lookAt(V3(back.X, sz.Y / 2 + 0.05, back.Z), V3(back.X, sz.Y / 2 + 0.05, back.Z) + fdir) * ANG(0, rad(H.HORSEYAW or 0), 0) * rel)
+end
+return H
