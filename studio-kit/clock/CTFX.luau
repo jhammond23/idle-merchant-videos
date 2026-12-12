@@ -246,7 +246,7 @@ function X.bird(par, s)
   for _, sd in ipairs({"L", "R"}) do
     parts["Wing" .. sd] = K.ell(b, "Wing" .. sd, V3(1.3, 0.1, 0.72) * s, CF(), GREY, M.SmoothPlastic)
     parts["Bar" .. sd] = part(b, "Bar" .. sd, V3(0.9, 0.11, 0.08) * s, CF(), C(64, 66, 78), M.SmoothPlastic)
-    parts["Tip" .. sd] = K.ell(b, "Tip" .. sd, V3(1.5, 0.08, 0.4) * s, CF(), C(58, 60, 72), M.SmoothPlastic)
+    parts["Tip" .. sd] = K.ell(b, "Tip" .. sd, V3(1.4, 0.08, 0.5) * s, CF(), C(84, 88, 102), M.SmoothPlastic)
   end
   for _, p in pairs(parts) do p.CastShadow = true end
   return {m = b, p = parts, s = s}
@@ -273,7 +273,7 @@ function X.birdPose(q, cf, flap, fold)
       p["Wing" .. n].CFrame = w1
       p["Bar" .. n].CFrame = w1 * CF(sd * 0.05 * s, 0.01 * s, 0.12 * s)
       -- primaries: long, narrow, swept back
-      p["Tip" .. n].CFrame = w1 * CF(sd * 0.6 * s, 0, 0) * ANG(0, 0, sd * flap * 0.5) * ANG(0, sd * rad(-18), 0) * CF(sd * 0.62 * s, 0, 0.18 * s)
+      p["Tip" .. n].CFrame = w1 * CF(sd * 0.6 * s, 0, 0) * ANG(0, 0, -sd * flap * 0.25) * ANG(0, sd * rad(-14), 0) * CF(sd * 0.6 * s, 0, 0.12 * s)
     end
   end
 end
