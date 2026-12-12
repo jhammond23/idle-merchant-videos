@@ -484,11 +484,12 @@ function CA.hero(par, pos, face, o)
     if a:IsA("Accessory") and a.Name:lower():find("hair") then local hd = a:FindFirstChild("Handle"); if hd then hd.Color = H.hair; if hd:IsA("MeshPart") then hd.TextureID = "" ; hd.Material = M.SmoothPlastic end end end
   end
   local u = sz(m, "UpperTorso"); local l = sz(m, "LowerTorso")
-  -- sleeves: the upper arms are the tunic (moss green cloth), rolled to a cuff just above the elbow; bare forearms
+  -- sleeves: a fitted moss-green sleeve over the upper arm, rolled to a darker cuff above the elbow (the arm mesh itself stays skin:
+  -- this rig's arm meshes are skinned, so dyeing a part would colour the hand too)
   for _, a in ipairs({"LeftUpperArm", "RightUpperArm"}) do
-    dye(a, H.moss)
-    local s = sz(m, a); local d = math.min(s.X, s.Z) * 0.92 + 0.04
-    local cf2 = part(m, "Cuff", V3(0.2, d, d), CF(), H.moss2, M.Fabric, CYLT); CA.weld(m, a, cf2, CF(0, -s.Y * 0.36, 0) * ANG(0, 0, rad(90)))
+    local s = sz(m, a); local d = (CA.SLEEVED or 0.6)
+    local sl = part(m, "Sleeve", V3(s.Y * 0.5, d, d), CF(), H.moss, M.Fabric, CYLT); CA.weld(m, a, sl, CF(0, s.Y * 0.2, 0) * ANG(0, 0, rad(90)))
+    local cf2 = part(m, "Cuff", V3(0.16, d + 0.07, d + 0.07), CF(), H.moss2, M.Fabric, CYLT); CA.weld(m, a, cf2, CF(0, -s.Y * 0.06, 0) * ANG(0, 0, rad(90)))
   end
   -- the tunic hem over the trousers, a rope belt
   if not clothFrom(m, "AUCloth_Tunic") then
