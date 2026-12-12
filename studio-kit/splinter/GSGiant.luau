@@ -255,13 +255,15 @@ function G.build(o)
   -- shoulder trees (slide off with o.trees)
   local Tr = K.model("ShoulderTrees", m)
   local tr = o.trees or 0
-  local spots = {{-60, 176, -8}, {-30, 178, 14}, {70, 174, 6}, {40, 182, 22}, {0, 150, 40}, {-80, 120, 30}}
+  -- trees grow out of the chest / belly / shoulders along the chest normal (straight up while he lies as the hill)
+  local spots = {{-62, 168, -40}, {-24, 150, -52}, {66, 164, -42}, {30, 120, -56}, {-40, 70, -58}, {48, 40, -54}, {-8, 186, -30}}
+  local grow = tcf.Rotation * ANG(-pi / 2, 0, 0)
   for i, sp in ipairs(spots) do
     local base = tcf * CF(sp[1] * s, sp[2] * s, sp[3] * s)
-    local slide = tr * (30 + i * 8) * s
-    local tilt = ANG(rad(-tr * (40 + i * 12)), 0, rad((i % 2 == 0 and 1 or -1) * tr * 25))
-    local p = (base * CF(0, 0, -slide) + V3(0, -tr * (12 + i * 10) * s, 0)).Position
-    gtree(Tr, p, 1.4 * s / 0.9, i * 31, (tcf.Rotation * tilt))
+    local slide = tr * (20 + i * 9) * s
+    local tilt = ANG(rad(tr * (35 + i * 9)), 0, rad((i % 2 == 0 and 1 or -1) * tr * 30))
+    local p = (base * CF(0, -slide, 0)).Position + V3(0, -tr * (6 + i * 7) * s, 0)
+    gtree(Tr, p, 1.5 * s / 0.9, i * 31, grow * tilt)
   end
   -- attachments
   local function att(name, cf) local a = Instance.new("Attachment"); a.Name = name; local h = Body:FindFirstChild("Chest"); a.Parent = h; a.WorldCFrame = cf end
@@ -282,6 +284,6 @@ function G.stoneCF(rise, yaw, s)
   s = s or 0.9
   local top = 7 + (rise or 0)
   local wy = top - (30 + 26 + 3 + 6.75) * s
-  return CF(K.O.sq + V3(-7 * s, wy, -7 * s)) * ANG(0, rad(yaw or 0), 0) * ANG(rad(90), 0, 0)
+  return CF(K.O.sq) * ANG(0, rad(yaw or 0), 0) * CF(7 * s, wy, -7 * s) * ANG(rad(90), 0, 0)
 end
 return G
