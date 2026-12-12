@@ -337,7 +337,7 @@ function X.glowEyeSet(h, pos, fr, on, o)
   end
   h.hold.CFrame = CF(pos); h.lp.CFrame = CF(pos + fr.LookVector * 0.3 * s)
   local tw = 0.5 + 0.5 * math.sin((t or 0) * 3.1 + s)
-  X.bbSet(h.halo, pos, 0.5 * s * (0.94 + 0.08 * tw) * (on > 0 and on < 1 and (1.5 - 0.5 * on) or 1), 1 - 0.45 * on)
+  X.bbSet(h.halo, pos, 0.36 * s * (0.94 + 0.08 * tw) * (on > 0 and on < 1 and (1.5 - 0.5 * on) or 1), 1 - 0.4 * on)
   X.bbSet(h.core, pos, 0.13 * s, 1 - 0.8 * on)
   X.bbSet(h.glint, pos, 0.55 * s * (0.85 + 0.3 * tw), 1 - 0.45 * on * (o.glint or 1), 20 + 10 * tw)
   h.light.Brightness = 0.35 * on; h.light.Range = 2.6 * s
