@@ -98,13 +98,17 @@ mk(935, "au_night", function(lt, dur, S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local h, p, d = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
+  -- ground level in a low 3/4 (the pool fills the lower half like a lake), then a crane up and round to a high 3/4 (about 40 degrees
+  -- down) with him standing in the middle of the patch of night: never straight down (a top-down disc reads as a hole)
   local u = sm(0.1, dur - 0.1, lt)
   local left = V3(d.Z, 0, -d.X)
-  local cam0 = p + left * 9 + V3(0, 0.6, 0)
-  local cam1 = p + V3(0.01, H.knob(2, 17), 0.02)
-  local cam = cam0:Lerp(cam1, u) + left * 6 * sin(u * pi) * 0.5 + V3(0, 6 * sin(u * pi), 0)
-  local up = (u > 0.85) and d or V3(0, 1, 0)
-  return CFrame.lookAt(cam, p + V3(0, 0.3 * (1 - u), 0), up), lerp(70, H.knob(7, 66), u), 0.001
+  local a0, a1 = rad(H.knob(1, 35)), rad(H.knob(2, 70))
+  local ang = lerp(a0, a1, u)
+  local dir = (d * math.cos(ang) + left * math.sin(ang)).Unit
+  local dist = lerp(H.knob(3, 7.5), H.knob(4, 9.5), u)
+  local hgt = lerp(0.8, H.knob(5, 7.0), u)
+  local cam = p + dir * dist + V3(0, hgt, 0)
+  return look(cam, p + V3(0, lerp(2.4, 1.2, u), 0)), lerp(68, H.knob(7, 62), u), 0.001
 end, {far = 0.0, focus = 16, focusR = 40, over = {dof = false}})
 
 -- ===================== 938 then his aura leaned toward (high three-quarter from behind the prince, along the bending pillar to the hero) =====================
