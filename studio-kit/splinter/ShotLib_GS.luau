@@ -341,7 +341,7 @@ local function setHidden(m, on) for _, d in ipairs(m:GetDescendants()) do if d:I
 _G.GS_BOX = _G.GS_BOX or {}
 local function unhideAll()
   for m, v in pairs(_G.GS_HID) do if v then setHidden(m, false) end end; _G.GS_HID = {}
-  for m in pairs(_G.GS_BOX) do setHidden(m, false) end; _G.GS_BOX = {}
+  for m in pairs(_G.GS_BOX) do if m:IsA("BasePart") then m.LocalTransparencyModifier = 0 else setHidden(m, false) end end; _G.GS_BOX = {}
 end
 -- hide every townsperson inside a box (x0,z0)-(x1,z1) relative to the square (e.g. where the horse team stands)
 local function hideBox(x0, z0, x1, z1)
@@ -860,7 +860,7 @@ mk(737, "gs_noon", function(lt, dur, S, t)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.shout, P.shout, 0, t, 1)); face(kg, "angry") end
   crowd(t, "lookup")
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((O + V3(14, 2.4, -36)):Lerp(O + V3(12, 2.6, -40), u), BAL + V3(0, 2, 0)), 54, 0.002
+  return look((O + V3(13, 29, -60)):Lerp(O + V3(11, 31, -64), u), BAL + V3(0, 3.5, 1.5)), 50, 0.002
 end, {settle = 3})
 
 -- 738 "Everything under my town is mine!": low medium under the balcony rail, lip sync
@@ -868,7 +868,7 @@ mk(738, "gs_noon", function(lt, dur, S, t)
   wind(0.1, 0, t * 3)
   local kg = act(S, "King"); if kg then local j = talk(kg, t, "King"); pose(kg, mix(P.shout, {rs = {2.7, 0, 0.25}, re = {0.3, 0, 0}, waist = {-0.3, 0, 0}, neck = {0.5 + j * 0.15, 0, 0}, ls = {0.55, 0, -0.35}, le = {1.4, 0, 0}}, sin(t * 6) * 0.5 + 0.5, t, 1)) end
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((BAL + V3(5.5, -6.5, 15)):Lerp(BAL + V3(4.5, -6, 12.5), u), BAL + V3(0, 3.2, 1.5)), 40, 0.002
+  return look((BAL + V3(knob(1, 6), knob(2, 0.5), knob(3, 15))):Lerp(BAL + V3(knob(1, 6) * 0.8, knob(2, 0.5) + 0.3, knob(3, 15) * 0.82), u), BAL + V3(0, knob(4, 3.6), 1.5)), knob(5, 40), 0.002
 end, {settle = 3})
 
 -- 739 "Kneel, giant!": over the king's shoulder up at the giant's calm face far above
@@ -877,16 +877,20 @@ mk(739, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = 4, headYaw = 0, rightArm = "rise", rise = 1})
   local hp = headPos(g)
   local kp = BAL + V3(0, 4, 1.5)
-  local cam = kp + V3(-3.2, 2.2, -4.5)
-  return look(cam, hp:Lerp(kp, 0.12)), 50, 0.002
-end, {settle = 3})
+  local cam = kp + V3(knob(6, -3.5), knob(7, 2.5), knob(8, -2.8))
+  return look(cam, hp:Lerp(kp, knob(9, 0.06))), knob(10, 56), 0.002
+end, {settle = 3, init = function(S)
+  -- the balcony canopy would roof the shot: hide it for this angle only
+  local cs = K.root():FindFirstChild("Balcony", true)
+  if cs then for _, d in ipairs(cs:GetDescendants()) do if d:IsA("BasePart") and (d.Name == "Canopy" or d.Name == "CanopyTrim") then d.LocalTransparencyModifier = 1; _G.GS_BOX[d] = true end end end
+end})
 
 -- 740 the giant did not look down: wide on the giant, serene, looking at his splinter; the castle small below
 mk(740, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, slide = 1, blink = 0.12 + 0.6 * sm(0.6, 0.8, lt) * (1 - sm(0.8, 1.0, lt)), headPitch = 2, headYaw = 12, gazeX = 8, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
   local hp = headPos(g)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((O + V3(170, 40, -170)):Lerp(O + V3(160, 46, -160), u), hp:Lerp(O + V3(0, 40, -40), 0.45)), 58, 0.002
+  return look((O + V3(knob(11, -260), knob(12, 90), knob(13, -40))):Lerp(O + V3(knob(11, -260) + 10, knob(12, 90) + 5, knob(13, -40) + 8), u), hp:Lerp(O + V3(0, 40, -100), knob(14, 0.45))), knob(15, 58), 0.002
 end, {settle = 3})
 
 -- 741 the giant asked: from the crowd looking up as the head lowers over the rooftops
