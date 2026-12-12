@@ -255,14 +255,17 @@ mk(846, "ct_freeze", function(lt, dur, S, t)
     H.place(kg, KINGSTAND, SOUP + V3(-10, 0, 0.5))
     pose(kg, mix(mix(P.calm, P.keyDraw, sm(DRAW0 - 0.3, DRAW0 + 0.2, t)), P.keyTurn, draw, lt, 1))
     H.fc(kg, {LeftLipCornerPuller = 0.85, RightLipCornerPuller = 0.55, LeftCheekRaiser = 0.45, RightCheekRaiser = 0.3, LeftEyeClosed = 0.2, RightEyeClosed = 0.15, LeftBrowLowerer = 0.25})
-    kingKey(S, kg, draw, 0)
+    S._k2 = kingKey(S, kg, draw, 0)
     local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(0.4, 4.1, 2.4)) * ANG(0, 0, rad(90))) end
   end
   if S._cGlint and t > DRAW1 and not S._cGlinted then S._cGlinted = true; S._cGlint:Emit(18) end
   if S._cGlint and kg and kg:FindFirstChild("RightHand") then S._cGlint.Parent.CFrame = kg.RightHand.CFrame * CF(0, -1.4, -0.3) end
   local kp = kingHead(kg)
   local u = sm(-0.15, dur + 0.15, lt)
-  return look(kp + V3(lerp(H.knob(1, -7.4), H.knob(2, -6.2), u), H.knob(3, -1.2), H.knob(4, -2.2)), kp + V3(0, H.knob(5, -1.4), 0)), H.knob(6, 46), 0.0008
+  -- medium from his front-right, slightly low: his calm smile and the golden key rising from his collar into his hand, glinting
+  local kk = (S._k2 and draw > 0.05) and S._k2.Position or kp + V3(0, -1.4, 0)
+  local aim = kp:Lerp(kk, H.knob(7, 0.45))
+  return look(kp + V3(lerp(H.knob(1, -9.5), H.knob(2, -8.5), u), H.knob(3, -0.2), H.knob(4, 3.6)), aim + V3(0, H.knob(5, -0.2), 0)), H.knob(6, 52), 0.0008
 end, {init = function(S)
   local f = H.props()
   local g = K.part(f, "GlintAt", V3(0.3, 0.3, 0.3), CF(0, -500, 0), C(255, 255, 255)); g.Transparency = 1
