@@ -159,13 +159,13 @@ mk(946, "au_night", function(lt, dur, S, t)
   local cam
   if h then
     H.place(h, STOP, STOP + V3(0, 0, 1))
-    pose(h, add(P.pockets, {neck = {-0.05, rad(H.knob(10, 14)), 0}}))
+    pose(h, add(P.pockets, {neck = {-0.05, rad(H.knob(10, 6)), 0}}))
     CA.handsIn(h, true)
     H.talk(h, t, "Hero", "unbothered")
     local head = h:FindFirstChild("Head") and h.Head.Position or (STOP + V3(0, 4.4, 0))
-    cam = head + V3(H.knob(1, 1.5), H.knob(2, -0.45), H.knob(3, 2.7))
+    cam = head + V3(H.knob(1, 2.3), H.knob(2, -0.5), H.knob(3, 2.5))
     H.heroAura(S, h, t, {poolAt = STOP, gs = 1.3, gop = 1.5, light = 0.3, topa = 1.3, flow = V3(-0.5, 0.6, -1), trailLen = 3.0, cam = cam})
-    return look(cam, head + V3(H.knob(4, 0.1), H.knob(5, -0.75), 0)), H.knob(7, 46), 0.0003
+    return look(cam, head + V3(H.knob(4, 0.1), H.knob(5, -0.85), 0)), H.knob(7, 52), 0.0003
   end
   return look(STOP + V3(0, 4, 4), STOP + V3(0, 4, 0)), 50, 0
 end, {far = 0.45, focus = 3, focusR = 1.6})
