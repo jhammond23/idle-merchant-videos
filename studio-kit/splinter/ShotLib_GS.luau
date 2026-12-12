@@ -155,24 +155,18 @@ local function headPos(g)
   return O + V3(0, 230, 180)
 end
 local function palmWrist(g, worldPalm) return g.Root.CFrame:ToObjectSpace(worldPalm) * CF(0, -10, 20) end
--- hang the kid from the sword grip (feet dangling, a little swing)
+-- the kid clings to the outside of the thumb-tip stone (arms up round it, legs dangling down its side), on the OutDir side
+local CLING = {neck = {0.3, 0, 0}, waist = {-0.15, 0, 0}, rs = {2.5, 0, -0.55}, ls = {2.5, 0, 0.55}, re = {0.7, 0, 0}, le = {0.7, 0, 0}, rh = {0.35, 0, 0.12}, lh = {-0.15, 0, -0.12}, rk = {-0.7, 0, 0}, lk = {-0.3, 0, 0}}
 local function hangKid(S, g, t, swing)
   local k = S.stage:FindFirstChild("QuarryKid"); if not k or not g then return end
-  local gr = gripCF(g)
-  local sw = (swing or 1) * sin(t * 3.1) * 0.12
-  local off = k:GetAttribute("HandOff") or V3(0, 3.9, 0.3)
-  local base = CF(gr.Position) * ANG(sw, 0, sw * 0.5)
-  local p = (base * CF(-off)).Position
-  local faceDir = k:GetAttribute("FaceDir") or V3(1, 0, 0)
-  k:PivotTo(CFrame.lookAt(p, p + faceDir))
-  pose(k, mix(P.hang, P.hang, 0, t, 2))
-  local lh, rh = k:FindFirstChild("LeftHand"), k:FindFirstChild("RightHand")
-  if lh and rh then
-    local mid = (lh.Position + rh.Position) / 2
-    local delta = gr.Position - mid
-    if delta.Magnitude > 0.05 then k:PivotTo(k:GetPivot() + delta) end
-    k:SetAttribute("HandOff", k:GetPivot():VectorToObjectSpace((lh.Position + rh.Position) / 2 + delta - k:GetPivot().Position))
-  end
+  local st = gpart(g, "RThumbTip"); if not st then return end
+  local D = k:GetAttribute("OutDir") or V3(0, 0, -1); D = V3(D.X, 0, D.Z).Unit
+  local r = math.min(st.Size.X, st.Size.Z) * 0.42
+  local sw = (swing or 1) * sin(t * 3.1) * 0.08
+  local c = st.Position
+  local p = c + D * (r + 1.1) + V3(0, -0.8, 0)
+  k:PivotTo(CFrame.lookAt(p, p - D) * ANG(sw, 0, sw * 0.6))
+  pose(k, mix(CLING, CLING, 0, t, 2))
 end
 
 -- ===== client-local effects =====
@@ -307,14 +301,14 @@ local function holdWrist(g, rise)
 end
 L.holdWrist = holdWrist
 mk(701, "gs_f0", function(lt, dur, S, t)
-  local g = gpose(S, {sit = 0.5 + 0.03 * sm(0, 1.4, lt), slide = 0.55 + 0.08 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.62, blink = 0.2, headPitch = -6, headYaw = -45, brow = 0.3})
+  local g = gpose(S, {sit = 0.5 + 0.03 * sm(0, 1.4, lt), slide = 0.55 + 0.08 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.5, blink = 0.2, headPitch = -6, headYaw = -45, brow = 0.3})
   hangKid(S, g, t, 1.2)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.gasp, P.lookup, 0.5, t, 1)); face(kg, "shock") end
   crowd(t, "gasp")
   local gr = gripCF(g).Position
-  local cam = O + V3(16, 2.2, -62) + V3(-1, 0.4, 1.5) * sm(-0.5, 1.4, lt)
-  return look(cam, O + V3(-2, 62, 70)), 70, 0.002
-end, {settle = 3, init = function(S) local g = giant(S); if g then S._wr = {R = holdWrist(g, 0.62)} end end})
+  local cam = O + V3(14, 15.5, -86) + V3(-0.6, 0.5, 1.2) * sm(-0.5, 1.4, lt)
+  return look(cam, O + V3(-6, 112, 120)), 70, 0.002
+end, {settle = 3, init = function(S) local g = giant(S); if g then S._wr = {R = holdWrist(g, 0.5)} end end})
 
 -- 702 the king charges one coin: low push-in past the bucket rim at the booth, the queue behind
 mk(702, "gs_noon", function(lt, dur, S, t)
