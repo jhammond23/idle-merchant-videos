@@ -1,7 +1,7 @@
 -- ServerStorage.GSInstall (Claude, 12-11): installs the GS kit from claude-posting-media at a commit sha.
 local HS = game:GetService("HttpService")
 local RS, SS = game.ReplicatedStorage, game.ServerStorage
-local MAP = {GSCommon = RS, GSWorld = RS, GSGiant = RS, GSCast = RS, GSStills = RS, GSStage = SS, ShotLib_GS = RS, GS_LipSync = RS}
+local MAP = {GSCommon = RS, GSWorld = RS, GSGiant = RS, GSCast = RS, GSStills = RS, GSStage = SS, ShotLib_GS = RS, GS_LipSync = RS, HillGiant = RS}
 return function(sha, only)
   local out = {}
   for name, parent in pairs(MAP) do
