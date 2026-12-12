@@ -321,22 +321,57 @@ mk(812, "ct_noon", function(lt, dur, S, t)
   return look(cam, cam + (dP * wP + dC * (1 - wP)).Unit * 10), H.knob(7, 78), 0.002
 end, {far = 0.05, focus = 8, focusR = 200})
 
--- ===================== 813 the clock did not tick (high angle from the clock down on the tiny prince; a feather drifts past) =====================
+-- ===================== 813 the clock did not tick (Gate 3 redo: low from the square behind the prince; his raised fists big in front,
+-- the huge silent clock face filling the top half, its hands stuck; one feather drifts across the face. The clock towers over him.) =====================
 mk(813, "ct_noon", function(lt, dur, S, t)
   liveSquare(t, {dragon = false})
+  local cc = H.clockCentre()
+  local P0 = O + V3(10, 0, -19)
+  local toC = (V3(cc.X, 0, cc.Z) - V3(P0.X, 0, P0.Z)).Unit
+  local side = toC:Cross(V3(0, 1, 0))
   local pr = act(S, "Prince")
-  if pr then H.place(pr, PRINCEAT, PRINCEAT + V3(0, 0, -10)); pose(pr, mix(P.pointup, P.stand, sm(0.4, 1.2, lt), lt, 5)); H.fc(pr, {BrowLowerer = 0.6, JawDrop = 0.2}) end
-  local fe = S._cFeather
-  if fe then
-    local u = lt + 0.15
-    fe.CFrame = CF(O + V3(3.6 - u * 0.8 + sin(u * 3) * 0.5, 82.5 - u * 2.2, -66.6 + cos(u * 2.4) * 0.3)) * ANG(sin(u * 4) * 0.6, u * 1.5, 0.4)
+  local hp = P0 + V3(0, 4.4, 0)
+  if pr then
+    -- mid-shout at the clock: both fists up and shaking, head thrown back
+    H.place(pr, P0, P0 + toC * 10)
+    local sh = sin(lt * 10)
+    local spec = mix(P.throwUp, P.cheer, 0.45 + 0.35 * sh, lt, 5)
+    spec.neck = {0.6, 0, 0}; spec.waist = {0.12, 0, 0}
+    spec.le = {0.15 + 0.12 * sh, 0, 0}; spec.re = {0.15 - 0.12 * sh, 0, 0}
+    pose(pr, spec)
+    H.fc(pr, {JawDrop = 0.8 + 0.15 * sin(lt * 13), MouthStretch = 0.5, BrowLowerer = 1, UpperLipRaiser = 0.4})
+    hp = pr:FindFirstChild("Head") and pr.Head.Position or hp
   end
   local u = sm(-0.15, dur + 0.15, lt)
-  return look(O + V3(2.8, lerp(83, 82.2, u), -67.0), PRINCEAT + V3(0, 2, 0)), 40, 0.0015
+  -- low behind him, off his right shoulder; a slow creep forward under him so the clock grows over his fists
+  local cam = P0 - toC * lerp(4.8, 4.3, u) + side * 1.0 + V3(0, 0.5, 0)
+  local fists = hp + V3(0, 1.2, 0)
+  -- aim between his fists (low in frame) and the clock (high in frame), blended by direction
+  local w7 = 0.48
+  local aim = cam + ((fists - cam).Unit * (1 - w7) + (cc - cam).Unit * w7).Unit * 10
+  H.hideNear(cam, 3)
+  -- one feather drifting across the clock face (in mid-air on the line to the clock, so it reads big against the face)
+  local fe = S._cFeather
+  if fe then
+    local dC = (cc - cam).Unit
+    local sd = dC:Cross(V3(0, 1, 0)).Unit; local up = sd:Cross(dC).Unit
+    local w = lt + 0.15
+    local p = cam + dC * 16 + sd * (2.6 - w * 2.4 + sin(w * 2.6) * 0.35) + up * (0.6 - w * 0.7)
+    -- the vane faces the camera (thin axis along the view), its length across the frame, tilted and fluttering
+    fe:PivotTo(CFrame.fromMatrix(p, (-dC):Cross(sd), -dC, sd) * ANG(0, rad(28) + sin(w * 2.2) * 0.45, 0) * ANG(sin(w * 3.1) * 0.35, 0, 0))
+  end
+  return look(cam, aim), 42, 0.0015
 end, {init = function(S)
   local f = H.props()
-  S._cFeather = K.ell(f, "Feather", V3(0.18, 0.06, 1.1), CF(O + V3(3, 82, -66)), C(236, 236, 240), Enum.Material.SmoothPlastic)
-end, far = 0.05, focus = 30, focusR = 60})
+  -- a real feather: a quill and a soft two-tone vane, tip curled a little
+  local m = K.model("Feather", f)
+  K.ell(m, "Vane", V3(0.36, 0.04, 1.5), CF(0.04, 0, -0.05), C(214, 218, 228), Enum.Material.SmoothPlastic)
+  K.ell(m, "VaneTip", V3(0.3, 0.045, 0.55), CF(0.05, 0.01, -0.66) * ANG(rad(-12), 0, 0), C(96, 102, 122), Enum.Material.SmoothPlastic)
+  K.ell(m, "Quill", V3(0.06, 0.06, 1.9), CF(-0.08, 0.02, 0.1), C(250, 248, 240), Enum.Material.SmoothPlastic)
+  m.WorldPivot = CF()
+  for _, q in ipairs(m:GetChildren()) do q.CastShadow = false end
+  S._cFeather = m
+end, far = 0.05, focus = 40, focusR = 200})
 
 -- ===================== 814 I sweep the tower stairs (top-down into the spiral stairwell; dust in the sunbeams) =====================
 local IN = K.O.inside
@@ -544,14 +579,44 @@ end, {init = function(S)
   S._cPopped = false
 end, far = 0.2, focus = 6, focusR = 6})
 
--- ===================== 821 For one second, nothing made a sound (slow push-in on the great wheel; dust hangs) =====================
+-- ===================== 821 For one second, nothing made a sound (Gate 3 redo: the kid's face. He stands in the gear room holding the golden
+-- key, still and wide-eyed, looking up at the gears; warm sunbeam rim light, dust motes hanging, the great wheel soft behind him.
+-- A slow push-in from a medium shot to a close-up on his eyes.) =====================
+local KID821 = GR + V3(-2, 0, -2.6)
 mk(821, "ct_tower2", function(lt, dur, S, t)
-  H.freezeAll(t > 41.2)
+  H.freezeAll(true)
+  H.pendulum(JAM)
   local kd = act(S, "Kid")
-  if kd then H.place(kd, KIDGEAR + V3(1.2, 0, -1.6), KEYSPOT); pose(kd, mix(P.lookup, P.lookup, 0, 0, 2)); face(kd, "shocked"); kidProps(S, kd, {broom = "hide"}) end
-  local key = act(S, "Key1"); if key then key:PivotTo(CF(0, -500, 0)) end
+  local KP = GR + V3(-2, 0, -2.6)
+  local hp = KP + V3(0, 4.4, 0)
+  if kd then
+    -- facing the room, his back to the great wheel; head tipped back, looking up at the wheels over him
+    H.place(kd, KP, KP + V3(3, 0, -10))
+    pose(kd, {neck = {0.75, 0, 0}, waist = {0.06, 0, 0}, rs = {0.4, 0.45, 0}, re = {0.9, 0, 0}, ls = {0.15, 0, -0.12}, le = {0.2, 0, 0}})
+    face(kd, "shocked")
+    kidProps(S, kd, {broom = "hide"})
+    local key = act(S, "Key1"); if key then H.hold(kd, "RightHand", key, CF(0, -0.15, -0.25) * ANG(rad(-45), 0, rad(0))) end
+    hp = kd:FindFirstChild("Head") and kd.Head.Position or hp
+  end
+  -- the rim light rides just behind his head
+  if S._cRim then S._cRim.CFrame = CF(hp + V3(1.0, 1.6, 2.4)) end
   local u = sm(-0.15, dur + 0.15, lt)
-  return look(GR + V3(-2, 10.4, lerp(-21, -13.5, u)), GR + V3(-2, 10.4, 0)), lerp(60, 52, u), 0.0008
-end, {far = 0.1, focus = 15, focusR = 10})
+  local fwd = V3(0, 0, -1)
+  local cam = hp + fwd * lerp(5.0, 1.75, u) + V3(1.1 * (1 - u), lerp(-0.35, 0.25, u), 0)
+  local aim = (hp + V3(0, -1.0, 0)):Lerp(hp + V3(0, 0.3, 0), u)
+  return look(cam, aim), lerp(48, 38, u), 0.0006
+end, {init = function(S)
+  -- fine dust motes hanging in the backlit air around his head (soft specks, not sparkles), a warm rim light behind his head,
+  -- a slanting sunbeam behind him
+  local f = H.props()
+  local box = K.part(f, "MoteBox", V3(6, 3.6, 2.2), CF(KID821 + V3(0, 4.9, 1.0)), C(255, 255, 255)); box.Transparency = 1
+  local me = K.emitter(box, "Motes821", {rate = 0, tex = "rbxasset://textures/particles/smoke_main.dds", col = C(255, 226, 176), s0 = 0.035, s1 = 0.035,
+    a0 = 0.1, a1 = 0.3, l0 = 30, l1 = 40, v0 = 0, v1 = 0.05, le = 1, li = 0.1, shape = Enum.ParticleEmitterShape.Box})
+  me:Emit(140); me.TimeScale = 0      -- they hang still
+  local r = K.part(f, "RimLight", V3(0.2, 0.2, 0.2), CF(KID821 + V3(1.2, 5.8, 1.8)), C(255, 255, 255)); r.Transparency = 1
+  K.plight(r, C(255, 196, 120), 3, 4, false)
+  S._cRim = r
+  local b = K.cyl(f, "SunBeam821", GR + V3(9, 15, 1.2), GR + V3(-6, 0, -1.2), 1.3, C(255, 226, 170), Enum.Material.Neon); b.Transparency = 0.9; b.CastShadow = false
+end, far = 0.35, focus = function(lt, dur) return lerp(5.0, 1.75, sm(-0.15, dur + 0.15, lt)) end, focusR = 1.4})
 
 return L

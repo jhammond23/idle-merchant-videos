@@ -44,6 +44,7 @@
   - **s817:** the start camera sat inside a timber frame post; it now starts in front of his face clear of the post, cranes up over him at the hatch and only then turns to the gear train.
   - **s833 / s834 / s836:** the giant bowl sits to his right (as in s842-s843) so his face reads. s833 is a high angle from his front-left (the parasol, moved at Gate 2, had blocked the old camera); s834 is low from his left: his frozen profile over the spoon and his hand on the bag; s836 has the kid lean across the table from the front, over his shoulder to the king's frozen face.
   - **s809, s812, s815** refilmed full length (the earlier takes hit the 30 s capture cap).
+  - **Producer Gate 3 review (two redos):** **s813** is now a low angle from the square behind the prince (he stands out in the square, south of the tower): his raised arms big in the foreground, mid-shout, the clock face in the top half with its stuck hands; a feather (quill and two-tone vane) drifts across the face. **s821** is now the kid's face: he stands in front of the great wheel holding the golden key at his side, still and wide-eyed, head tipped back to the gears; a warm rim light behind his head, a slanting sunbeam and dust motes hanging still; a slow push-in from a medium shot to a close-up on his eyes. Silence 42.6-43.67 kept.
 
 ## The world (all new; nothing from the Splinter or Fish Food sets)
 | Set | Look |
