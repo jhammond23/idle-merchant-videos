@@ -107,6 +107,26 @@ mk(935, "au_night", function(lt, dur, S, t)
   return CFrame.lookAt(cam, p + V3(0, 0.3 * (1 - u), 0), up), lerp(70, H.knob(7, 66), u), 0.001
 end, {far = 0.0, focus = 16, focusR = 40, over = {dof = false}})
 
+-- ===================== 938 then his aura leaned toward (high three-quarter from behind the prince, along the bending pillar to the hero) =====================
+mk(938, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero", "Prince"})
+  local hp0 = H.heroAt(t)
+  local toH = (hp0 - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
+  local pr = act(S, "Prince")
+  local tow = sm(T.bend0 + 0.3, T.bow, t) * 2.0
+  if pr then
+    H.place(pr, H.PRINCE + toH * tow, H.PRINCE + toH * 10)
+    pose(pr, mix(P.lookup, P.grab, sm(T.bend0, T.bend0 + 0.6, t), lt, 3)); H.fc(pr, {JawDrop = 0.55, LeftBrowRaiser = 1, RightBrowRaiser = 1, LeftUpperLidRaiser = 1, RightUpperLidRaiser = 1})
+  end
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = hp0})
+  local h, p, d = heroWalk(S, t)
+  if h then H.heroAura(S, h, t) end
+  local side = V3(toH.Z, 0, -toH.X)
+  local cam = H.PRINCE - toH * H.knob(1, 9) + side * H.knob(2, 7) + V3(0, H.knob(3, 15), 0)
+  return look(cam, (H.PRINCE + hp0) / 2 + V3(0, H.knob(5, 6), 0)), H.knob(7, 72), 0.001
+end, {far = 0.05, focus = 20, focusR = 60, over = {dof = false}})
+
 -- ===================== 939 me, and bowed (ground level, wide lens, locked; the crown comes down TO the camera at the pool's edge) =====================
 mk(939, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero", "Prince"})
