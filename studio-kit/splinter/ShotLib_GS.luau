@@ -169,6 +169,48 @@ local function hangKid(S, g, t, swing)
   pose(k, mix(CLING, CLING, 0, t, 2))
 end
 
+-- live tuning knobs (workspace attribute GSK = "n1 n2 ..."); returns default when unset
+local function knob(i, d)
+  local a = workspace:GetAttribute("GSK"); if not a or a == "" then return d end
+  local q = {}; for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end
+  return q[i] or d
+end
+L.knob = knob
+-- the kid dangles by both hands from the sword's grip, body hanging straight down, facing faceDir, legs kicking
+local DANGLE = {neck = {-0.15, 0, 0}, waist = {0.05, 0, 0}, rs = {3.0, 0, 0.12}, ls = {3.0, 0, -0.12}, re = {0.12, 0, 0}, le = {0.12, 0, 0}}
+local function dangleKid(S, g, t, faceDir, kick)
+  local k = S.stage:FindFirstChild("QuarryKid"); if not k or not g then return end
+  local gp = gripCF(g).Position
+  local w = sin(t * 8.5) * (kick or 1)
+  local spec = {}; for j, v in pairs(DANGLE) do spec[j] = v end
+  spec.rh = {0.35 + 0.4 * w, 0, 0.12}; spec.lh = {-0.1 - 0.4 * w, 0, -0.12}
+  spec.rk = {-0.35 - 0.45 * math.max(0, w), 0, 0}; spec.lk = {-0.35 - 0.45 * math.max(0, -w), 0, 0}
+  pose(k, spec)
+  local F = V3(faceDir.X, 0, faceDir.Z).Unit
+  local sw = sin(t * 2.7) * 0.05
+  local R = CFrame.lookAt(V3(), F) * ANG(sw, 0, sw * 0.6)
+  local off = S._kOff or V3(0, 3.4, 0)
+  local piv = CF(gp - R:VectorToWorldSpace(off)) * R
+  k:PivotTo(piv)
+  local lh, rh = k:FindFirstChild("LeftHand", true), k:FindFirstChild("RightHand", true)
+  if lh and rh then
+    local o = piv:PointToObjectSpace((lh.Position + rh.Position) / 2)
+    if o.Magnitude < 8 then S._kOff = o end
+  end
+end
+L.dangleKid = dangleKid
+-- lean the held thumb toward -Z (the camera side) by tilt degrees, then slide the hand so the thumb-tip stone centre sits at target
+local function tiltWrist(g, wr, tilt, target)
+  local root = g.Root.CFrame
+  local W = root * wr
+  local W2 = CF(W.Position) * ANG(-rad(tilt), 0, 0) * (W - W.Position)
+  HG.wrists[g] = {R = root:ToObjectSpace(W2)}; HG.pose(g, {sit = 0, rightArm = "rise", rise = 0.5})
+  local st = gpart(g, "RThumbTip")
+  local W3 = W2 + (target - st.Position)
+  return root:ToObjectSpace(W3)
+end
+L.tiltWrist = tiltWrist
+
 -- ===== client-local effects =====
 local function fx(S) local f = S.stage:FindFirstChild("ClientFX"); if not f then f = Instance.new("Folder"); f.Name = "ClientFX"; f.Parent = S.stage end; return f end
 local function birds(S, origin, n, seed)
@@ -301,14 +343,26 @@ local function holdWrist(g, rise)
 end
 L.holdWrist = holdWrist
 mk(701, "gs_f0", function(lt, dur, S, t)
-  local g = gpose(S, {sit = 0.5 + 0.03 * sm(0, 1.4, lt), slide = 0.8 + 0.08 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.5, blink = 0.15, headPitch = -14, headYaw = -55, brow = 0.35})
-  hangKid(S, g, t, 1.2)
-  local kg = act(S, "King"); if kg then pose(kg, mix(P.gasp, P.lookup, 0.5, t, 1)); face(kg, "shock") end
+  local g = giant(S)
+  local key = table.concat({knob(1, 55), knob(2, 50), knob(3, -6)}, ",")
+  if g and S._f0key ~= key then
+    S._f0key = key; S._wr = nil; HG.wrists[g] = nil
+    S._wr = {R = tiltWrist(g, holdWrist(g, 0.5), knob(1, 55), O + V3(6, knob(2, 50), knob(3, -6)))}
+  end
+  g = gpose(S, {sit = knob(4, 0.4) + 0.03 * sm(0, 1.4, lt), slide = knob(5, 0.8) + 0.08 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.5, blink = 0.1, headPitch = knob(7, -14), headYaw = knob(6, -55), brow = 0.35})
+  local fy = rad(knob(8, 180))
+  dangleKid(S, g, t, V3(math.sin(fy), 0, math.cos(fy)), 1)
+  local kg = act(S, "King")
+  if kg then
+    local kp = O + V3(knob(9, -14), 0, knob(10, -30))
+    local ky = kg:GetAttribute("BaseY") or kg:GetPivot().Y; kg:SetAttribute("BaseY", ky)
+    kg:PivotTo(CFrame.lookAt(V3(kp.X, ky, kp.Z), V3(O.X + 6, ky, O.Z - 6)))
+    pose(kg, mix(P.gasp, P.lookup, 0.5, t, 1)); face(kg, "shock")
+  end
   crowd(t, "gasp")
-  local gr = gripCF(g).Position
   local cam = O + V3(13, 49, -35) + V3(-0.5, -1.2, 1.5) * sm(-0.3, 1.2, lt)
   return look(cam, O + V3(16, 138, 68)), 74, 0.002
-end, {settle = 3, init = function(S) local g = giant(S); if g then S._wr = {R = holdWrist(g, 0.5)} end end})
+end, {settle = 3})
 
 -- 702 the king charges one coin: low push-in past the bucket rim at the booth, the queue behind
 mk(702, "gs_noon", function(lt, dur, S, t)
