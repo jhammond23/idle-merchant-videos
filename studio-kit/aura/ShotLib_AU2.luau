@@ -351,7 +351,8 @@ mk(941, "au_night", function(lt, dur, S, t)
   end
   local push = sm(0, T.bookDrop - K.LS[41], lt)
   local head = rd and rd:FindFirstChild("Head") and rd.Head.Position or (cf0 * CF(0, 4.4, 1.7)).Position
-  local cam = (cf0 * CF(0.9, 0, lerp(-6.2, -5.0, push))).Position + V3(0, head.Y + 1.5 - LECT.Y, 0)
+  local rp0 = (cf0 * CF(0, 0, 1.7)).Position
+  local cam = V3(rp0.X, head.Y, rp0.Z) + V3(H.knob(1, -3.4), H.knob(2, 0.9), lerp(H.knob(3, 5.0), 4.2, push))
   local aim = head:Lerp(BOOKP + V3(0, 0.6, 0), sm(T.bookDrop + 0.05, T.bookDrop + 0.5, t))
   return look(cam, aim), H.knob(7, 50), 0.0006
 end, {far = 0.3, focus = 5.5, focusR = 3, camClear = 6})
