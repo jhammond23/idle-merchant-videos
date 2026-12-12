@@ -22,6 +22,48 @@ local function spr(k)
   return K.SPR[k] or K.SPR.star
 end
 X.spr = spr
+-- ===== procedural sprites: EditableImages drawn at runtime (nothing uploaded). Assigned via TextureContent =====
+_G.AUSPR = _G.AUSPR or {}
+local function noise2(x, y) return math.noise(x, y, 0.37) end
+local SPRITE = {
+  col = {128, 32, function(u, v) local d = math.abs(u - 0.5) * 2; return math.clamp(1 - d, 0, 1) ^ 1.8 end},
+  dot = {64, 64, function(u, v) local d = math.sqrt((u - 0.5) ^ 2 + (v - 0.5) ^ 2) * 2; return math.clamp(1 - d, 0, 1) ^ 2 end},
+  star = {128, 128, function(u, v)
+    local x, y = (u - 0.5) * 2, (v - 0.5) * 2; local r = math.sqrt(x * x + y * y)
+    local core = math.clamp(1 - r / 0.16, 0, 1) ^ 1.5
+    local halo = math.clamp(1 - r, 0, 1) ^ 3 * 0.45
+    local rayX = math.clamp(1 - math.abs(y) / 0.045, 0, 1) * math.clamp(1 - math.abs(x), 0, 1) ^ 1.6
+    local rayY = math.clamp(1 - math.abs(x) / 0.045, 0, 1) * math.clamp(1 - math.abs(y), 0, 1) ^ 1.6
+    return math.clamp(core + halo + rayX + rayY, 0, 1) end},
+  wisp = {128, 128, function(u, v)
+    local x, y = (u - 0.5) * 2, (v - 0.5) * 2; local r = math.sqrt(x * x + y * y)
+    local n = 0.5 + 0.35 * noise2(u * 4, v * 4) + 0.2 * noise2(u * 9 + 3, v * 9 + 1)
+    return math.clamp((1 - r) ^ 1.6 * n * 1.4, 0, 1) end},
+  ring = {128, 128, function(u, v)
+    local r = math.sqrt((u - 0.5) ^ 2 + (v - 0.5) ^ 2) * 2
+    return math.clamp(1 - math.abs(r - 0.85) / 0.12, 0, 1) ^ 1.5 end},
+}
+function X.sprite(kind)
+  local c = _G.AUSPR[kind]; if c then return c end
+  local spec = SPRITE[kind]; if not spec then return nil end
+  local Wd, Ht, fn = spec[1], spec[2], spec[3]
+  local ok, img = pcall(function() return game:GetService("AssetService"):CreateEditableImage({Size = Vector2.new(Wd, Ht)}) end)
+  if not ok or not img then return nil end
+  local b = buffer.create(Wd * Ht * 4)
+  for y = 0, Ht - 1 do for x = 0, Wd - 1 do
+    local a = fn((x + 0.5) / Wd, (y + 0.5) / Ht)
+    local i = (y * Wd + x) * 4
+    buffer.writeu8(b, i, 255); buffer.writeu8(b, i + 1, 255); buffer.writeu8(b, i + 2, 255); buffer.writeu8(b, i + 3, math.clamp(math.floor(a * 255 + 0.5), 0, 255))
+  end end
+  img:WritePixelsBuffer(Vector2.zero, Vector2.new(Wd, Ht), b)
+  c = Content.fromObject(img); _G.AUSPR[kind] = c
+  return c
+end
+-- put a procedural sprite on an emitter / beam / trail (falls back to the built-in texture if EditableImages are unavailable)
+function X.use(inst, kind)
+  local c = X.sprite(kind); if c then pcall(function() inst.TextureContent = c end) end
+  return inst
+end
 -- aura palette
 X.SILVER, X.PALEBLUE, X.INDIGO, X.INDIGO2, X.GOLD = C(235, 240, 255), C(150, 170, 255), C(20, 18, 60), C(8, 8, 28), C(255, 200, 110)
 X.PGOLD = C(255, 205, 70)
@@ -104,26 +146,31 @@ function X.pillar(par)
   local h = {F = F, segs = {}, beams = {}, ems = {}, flecks = {}, rays = {}, crown = {}}
   local anchor = invis(F, "Anchor", CF(0, -500, 0))
   h.anchor = anchor
-  for i = 0, 8 do
+  local NSEG = 16
+  h.n = NSEG
+  for i = 0, NSEG do
     local a = Instance.new("Attachment"); a.Name = "S" .. i; a.Parent = anchor
     h.segs[i] = a
   end
-  for i = 1, 8 do
+  for i = 1, NSEG do
     -- the soft body column (two beams: a wide faint glow and a brighter core)
-    for k, w in ipairs({{8.5, 0.78}, {2.4, 0.18}}) do
+    for k, w in ipairs({{9.0, 0.55}, {3.0, 0.1}}) do
       local b = Instance.new("Beam"); b.Name = "Col" .. i .. "_" .. k; b.Attachment0 = h.segs[i - 1]; b.Attachment1 = h.segs[i]
-      b.Width0 = w[1] * (1 - (i - 1) * 0.06); b.Width1 = w[1] * (1 - i * 0.06); b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0
+      b.Width0 = w[1] * (1 - (i - 1) / NSEG * 0.5); b.Width1 = w[1] * (1 - i / NSEG * 0.5); b.FaceCamera = true; b.LightEmission = 0.7; b.LightInfluence = 0
       b.Texture = spr("glow"); b.TextureMode = Enum.TextureMode.Stretch; b.TextureSpeed = 0.6
-      b.Color = GOLDSEQ; b.Transparency = NS(w[2]); b.Segments = 6; b.Parent = anchor
+      b.Color = GOLDSEQ; b.Transparency = NS(w[2]); b.Segments = 4; b.Parent = anchor
+      X.use(b, "col")
       h.beams[#h.beams + 1] = {b = b, t = w[2], i = i}
     end
     -- light ribbons rising up the spine and gold-leaf flecks
-    local p = invis(F, "Seg" .. i, CF(0, -500, 0), V3(2.4, 6, 2.4))
+    local p = invis(F, "Seg" .. i, CF(0, -500, 0), V3(2.4, 3.5, 2.4))
     local e = emitter(p, "Ribbon", {tex = spr("wisp"), rate = 35, col = CS(C(255, 176, 36), C(255, 214, 110)), le = 0.55, li = 0, size = NS({NK(0, 2.2), NK(0.4, 3.6), NK(1, 0)}),
       l0 = 0.9, l1 = 0.9, v0 = 8, v1 = 10, spread = 6, a0 = 0.35, a1 = 0.6, shape = Enum.ParticleEmitterShape.Box, rs0 = -20, rs1 = 20})
-    e.Transparency = NS({NK(0, 1), NK(0.2, 0.62), NK(0.7, 0.75), NK(1, 1)}); e.Squash = NS(1.6)
+    e.Transparency = NS({NK(0, 1), NK(0.2, 0.62), NK(0.7, 0.75), NK(1, 1)}); e.Squash = NS(1.6); X.use(e, "wisp")
     local f = emitter(p, "Flecks", {tex = spr("star"), rate = 20, col = C(255, 220, 120), le = 1, li = 0, size = NS({NK(0, 0.25), NK(1, 0.05)}), l0 = 1.0, l1 = 1.6, v0 = 3, v1 = 6, spread = 40, a0 = 0.1, a1 = 0.3,
       shape = Enum.ParticleEmitterShape.Box, acc = V3(0, 2, 0), rs0 = -90, rs1 = 90})
+    X.use(f, "star")
+    if i % 2 == 0 then e.Rate = 0 end
     h.ems[#h.ems + 1] = {p = p, e = e, f = f, i = i}
   end
   -- the crown of light at the tip: five small flares
@@ -138,6 +185,7 @@ function X.pillar(par)
     local a = Instance.new("Attachment"); a.Name = "Ray" .. k; a.Parent = anchor
     local b = Instance.new("Beam"); b.Name = "Ray" .. k; b.Attachment0 = fanA; b.Attachment1 = a; b.Width0 = 0.9; b.Width1 = 4.2; b.FaceCamera = true; b.LightEmission = 0.8; b.LightInfluence = 0
     b.Texture = spr("glow"); b.TextureMode = Enum.TextureMode.Stretch; b.Color = GOLDSEQ; b.Transparency = NS({NK(0, 0.15), NK(0.8, 0.35), NK(1, 1)}); b.Segments = 4; b.Parent = anchor
+    X.use(b, "col")
     h.rays[k] = {a = a, b = b}
   end
   local lp = invis(F, "GoldLight", CF(0, -500, 0)); h.light = K.plight(lp, C(255, 200, 90), 0, 60, false); h.lightP = lp
@@ -161,8 +209,9 @@ function X.pillarSet(h, base, o)
   -- the lean (o.lean adds a sideways sway without bowing)
   h.anchor.CFrame = CF(p0)
   local pts = {}
-  for i = 0, 8 do
-    local u = i / 8
+  local NS_ = h.n or 8
+  for i = 0, NS_ do
+    local u = i / NS_
     local p = bez(p0, c1, c2, c3, u)
     if o.jitter then p = p + V3(sin(o.jitter * 31 + i) * 0.25 * u, 0, cos(o.jitter * 27 + i * 2) * 0.25 * u) end
     pts[i] = p
@@ -172,19 +221,19 @@ function X.pillarSet(h, base, o)
   for _, bb in ipairs(h.beams) do
     local tr = 1 - (1 - bb.t) * bright
     bb.b.Transparency = NS(clamp(tr, 0, 1))
-    bb.b.Color = CS(gold, gold:Lerp(C(255, 226, 150), 0.4))
+    bb.b.Color = CS(gold, gold:Lerp(C(255, 214, 120), 0.3))
   end
   for _, em in ipairs(h.ems) do
     local a, c = pts[em.i - 1], pts[em.i]
     local d = (c - a)
     local mid = (a + c) / 2
     em.p.CFrame = CFrame.lookAt(mid, mid + (d.Magnitude > 0.01 and d or V3(0, 1, 0)), V3(1, 0, 0)) * ANG(rad(-90), 0, 0)
-    em.e.Rate = 35 * bright * (o.rate or 1); em.f.Rate = 20 * bright * (o.rate or 1)
+    em.e.Rate = (em.i % 2 == 0 and 0 or 35) * bright * (o.rate or 1); em.f.Rate = 10 * bright * (o.rate or 1)
     em.e.Color = CS(gold, gold:Lerp(C(255, 224, 140), 0.5))
     em.e.Enabled = bright > 0.02; em.f.Enabled = bright > 0.02
   end
   -- crown at the tip (pointing along the last segment)
-  local tip, pre = pts[8], pts[7]
+  local tip, pre = pts[NS_], pts[NS_ - 1]
   local dirT = (tip - pre).Unit
   local side = dirT:Cross(V3(0, 0, 1)); if side.Magnitude < 0.1 then side = dirT:Cross(V3(1, 0, 0)) end; side = side.Unit
   local side2 = dirT:Cross(side).Unit
@@ -241,12 +290,15 @@ function X.eyes(m)
       b.Texture = spec[4]; b.TextureMode = spec[5]; b.TextureSpeed = 0.35; b.TextureLength = 1.4
       b.Color = CS({CK(0, X.SILVER), CK(0.6, C(206, 216, 255)), CK(1, X.PALEBLUE)})
       b.Transparency = NS({NK(0, 1), NK(1, 1)}); b.Parent = e
+      X.use(b, j == 1 and "col" or "wisp")
       beams[j] = {b = b, w = spec[1], w1 = spec[2], t0 = spec[3], t1 = (j == 1) and 0.7 or 0.85}
     end
     local stream = emitter(e, "Stream", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.1), NK(0.5, 0.42), NK(1, 0.7)}), l0 = 0.9, l1 = 1.3, v0 = 1.2, v1 = 1.8,
       dir = Enum.NormalId.Back, spread = 30, acc = V3(0, 1.4, 0), drag = 1.2, a0 = 0.35, a1 = 0.75, rs0 = -30, rs1 = 30})
+    X.use(stream, "wisp")
     local wisp = emitter(e, "Wisp", {tex = K.SPR.smoke, rate = 0, col = CS(X.SILVER, X.PALEBLUE), le = 1, li = 0, size = NS({NK(0, 0.12), NK(0.4, 0.45), NK(1, 0)}), l0 = 0.8, l1 = 1.2, v0 = 0.4, v1 = 0.4,
       spread = 50, acc = V3(0, 0.6, 0), drag = 2, a0 = 0.45, a1 = 0.8, rs0 = -40, rs1 = 40})
+    X.use(wisp, "wisp")
     h.eyes[k] = {p = e, light = pl, tail = tail, beams = beams, wisp = wisp, stream = stream, sx = sx, off = off}
   end
   return h
@@ -309,6 +361,7 @@ function X.starfall(par)
   h.s3 = emitter(p, "S3", {tex = spr("star"), rate = 0, col = CS(C(240, 244, 255), C(200, 214, 255)), le = 1, li = 0, size = NS({NK(0, 1.0), NK(0.5, 1.3), NK(1, 0.9)}), l0 = 7, l1 = 7, v0 = 3.5, v1 = 3.5, dir = down, spread = 3,
     shape = Enum.ParticleEmitterShape.Disc, a0 = 0.05, a1 = 0.2, rs0 = -15, rs1 = 15})
   h.s3.Squash = NS(0.6); h.s3.Brightness = 3
+  X.use(h.s1, "star"); X.use(h.s2, "dot"); X.use(h.s3, "star")
   for _, e in ipairs({h.s1, h.s2, h.s3}) do e.LightInfluence = 0 end
   return h
 end
@@ -324,7 +377,7 @@ function X.goldStar(par)
   local g = part(par, "GoldStar", V3(0.42, 0.42, 0.42), CF(0, -500, 0), X.GOLD, M.Neon, Enum.PartType.Ball); g.CastShadow = false
   K.plight(g, C(255, 200, 110), 2.6, 7, false)
   local e = emitter(g, "Glint", {tex = spr("star"), rate = 6, col = C(255, 206, 120), le = 1, li = 0, size = NS({NK(0, 2.0), NK(0.5, 2.4), NK(1, 1.8)}), l0 = 0.6, l1 = 0.6, v0 = 0, v1 = 0, a0 = 0.05, a1 = 0.2, rs0 = -10, rs1 = 10})
-  e.LockedToPart = true
+  e.LockedToPart = true; X.use(e, "star")
   return g
 end
 
@@ -362,6 +415,7 @@ function X.pool(par)
   -- twinkles and edge wisps
   local tw = emitter(top, "Twinkle", {tex = spr("star"), rate = 25, col = X.SILVER, le = 1, li = 0, size = NS({NK(0, 0), NK(0.5, 0.3), NK(1, 0)}), l0 = 0.6, l1 = 1.2, v0 = 0, v1 = 0,
     shape = Enum.ParticleEmitterShape.Box, a0 = 0, a1 = 0.1, lock = true})
+  X.use(tw, "star")
   local wi = emitter(top, "EdgeWisp", {tex = spr("wisp"), rate = 20, col = CS(C(40, 40, 120), C(90, 100, 200)), le = 0.6, li = 0, size = NS({NK(0, 0.6), NK(1, 1.6)}), l0 = 1.2, l1 = 1.8, v0 = 0.3, v1 = 0.6,
     shape = Enum.ParticleEmitterShape.Cylinder, style = Enum.ParticleEmitterShapeStyle.Surface, a0 = 0.6, a1 = 0.8, acc = V3(0, 0.25, 0)})
   return {P = P, d = d, top = top, g = g, tw = tw, wi = wi}
