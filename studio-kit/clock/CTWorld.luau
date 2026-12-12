@@ -974,6 +974,10 @@ function W.hall(par)
   local fill = part(Hh, "Fill", V3(1, 1, 1), CF(H + V3(0, 20, 4)), C(255, 255, 255)); fill.Transparency = 1; K.plight(fill, C(255, 236, 210), 1.2, 50, false)
   -- three gilt frames stacked up the wall, oldest at the top (the paintings are built by CTCast.portraits)
   local P = K.folder("Portraits", Hh)
+  -- a deep blue velvet hanging behind the stack, gold-bordered, so the gilt and the faces pop off the stone
+  part(Hh, "Hanging", V3(15, 33, 0.2), CF(H + V3(0, 16.6, -16.2)), C(30, 40, 78), M.Fabric)
+  for _, x in ipairs({-7.6, 7.6}) do part(Hh, "HangingTrim", V3(0.4, 33, 0.25), CF(H + V3(x, 16.6, -16.15)), C(200, 156, 70), M.Fabric) end
+  for k = -7, 7 do ball(Hh, "Tassel", 0.5, H + V3(k, 0.6, -16.0), C(200, 156, 70), M.Fabric) end
   local GILT, GILT2 = C(200, 156, 70), C(150, 108, 44)
   for i, y in ipairs({27.6, 16.8, 6.0}) do
     local f = K.model("Frame" .. i, P)

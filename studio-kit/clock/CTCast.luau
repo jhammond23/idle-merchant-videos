@@ -467,8 +467,8 @@ function CA.portraits(hall)
       -- the painted backdrop: red drapery, a marble column, a sky window
       local tones = {
         {drape = C(110, 84, 60), col = C(170, 150, 120), sky = C(190, 170, 136), pane = C(150, 122, 86), paneT = 0.55, mono = 1.0},
-        {drape = C(150, 90, 86), col = C(214, 206, 190), sky = C(186, 206, 220), pane = C(238, 228, 206), paneT = 0.62, mono = 0.5},
-        {drape = C(150, 28, 40), col = C(230, 222, 206), sky = C(130, 186, 240), pane = C(255, 250, 240), paneT = 0.88, mono = 0},
+        {drape = C(92, 110, 130), col = C(214, 206, 190), sky = C(186, 206, 220), pane = C(238, 228, 206), paneT = 0.62, mono = 0.5},
+        {drape = C(34, 66, 120), col = C(230, 222, 206), sky = C(130, 186, 240), pane = C(255, 250, 240), paneT = 0.88, mono = 0},
       }
       local tn = tones[i]
       part(pm, "Drape", V3(W2 * 2, H2 * 2, 0.2), CF(c + V3(0, 0, 0.2)), tn.drape, M.Fabric)
