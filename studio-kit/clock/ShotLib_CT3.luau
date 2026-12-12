@@ -13,7 +13,7 @@ local P = H.P
 local mk = function(n, light, fn, o) return H.mk(L, n, light, fn, o) end
 local act, pose, mix, face = H.act, H.pose, H.mix, H.face
 local SOUP = K.O.soup
-local KINGSTAND = SOUP + V3(3.4, 0, 0)
+local KINGSTAND = SOUP + V3(3.2, 0.85, -4.4)       -- he stands and steps out to the north end of the table, on the dais
 
 local function kingHead(kg) return (kg and kg:FindFirstChild("Head")) and kg.Head.Position or SOUP + V3(4.6, 6, 0) end
 -- the kid on the dragon's back (feet on the saddle), facing along the neck or toward a target
@@ -262,7 +262,7 @@ mk(846, "ct_freeze", function(lt, dur, S, t)
   if S._cGlint and kg and kg:FindFirstChild("RightHand") then S._cGlint.Parent.CFrame = kg.RightHand.CFrame * CF(0, -1.4, -0.3) end
   local kp = kingHead(kg)
   local u = sm(-0.15, dur + 0.15, lt)
-  return look(kp + V3(lerp(-7.4, -6.2, u), -1.6, 1.4), kp + V3(0, -1.6, 0)), 46, 0.0008
+  return look(kp + V3(lerp(H.knob(1, -7.4), H.knob(2, -6.2), u), H.knob(3, -1.2), H.knob(4, -2.2)), kp + V3(0, H.knob(5, -1.4), 0)), H.knob(6, 46), 0.0008
 end, {init = function(S)
   local f = H.props()
   local g = K.part(f, "GlintAt", V3(0.3, 0.3, 0.3), CF(0, -500, 0), C(255, 255, 255)); g.Transparency = 1
