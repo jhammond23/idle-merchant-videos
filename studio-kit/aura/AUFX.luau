@@ -303,9 +303,10 @@ function X.glowEye(par, name, scale)
   local lp = invis(F, "Light", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   local h = {F = F, s = scale, hold = hold, lp = lp, hist = {}}
   h.light = K.plight(lp, C(200, 218, 255), 0, 4 * scale, false)
-  h.halo = X.bb(hold, "glow", 0.5 * scale, C(170, 194, 255), {br = 1.4, off = V3(0, 0, 0.3 * scale), name = "Halo"})
-  h.core = X.bb(hold, "core", 0.13 * scale, C(238, 244, 255), {br = 2.5, off = V3(0, 0, 0.32 * scale), name = "Core"})
-  h.glint = X.bb(hold, "star4", 0.55 * scale, C(226, 236, 255), {br = 2, off = V3(0, 0, 0.34 * scale), name = "Glint"})
+  -- no StudsOffset: a camera-space Z offset hides billboards under the rolled portrait camera; glowEyeSet moves them toward the camera instead
+  h.halo = X.bb(hold, "glow", 0.5 * scale, C(150, 178, 255), {br = 1.4, name = "Halo"})
+  h.core = X.bb(hold, "core", 0.13 * scale, C(238, 244, 255), {br = 2.5, name = "Core"})
+  h.glint = X.bb(hold, "star4", 0.55 * scale, C(226, 236, 255), {br = 2, name = "Glint"})
   h.sheath, h.line, h.haze = {}, {}, {}
   for k = 1, NR do
     h.haze[k] = X.bb(hold, "glow", 0.6 * scale, C(80, 92, 196), {br = 1, name = "Haze"})
@@ -313,7 +314,7 @@ function X.glowEye(par, name, scale)
     h.line[k] = X.bb(hold, "glow", 0.12 * scale, C(226, 234, 255), {br = 2.2, name = "Line"})
   end
   h.wisp = emitter(lp, "Wisp", {tex = K.SPR.smoke, rate = 0, col = CS(C(214, 224, 255), C(150, 166, 250)), le = 0.8, li = 0, size = NS({NK(0, 0.1 * scale), NK(0.4, 0.4 * scale), NK(1, 0)}),
-    l0 = 0.8, l1 = 1.2, v0 = 0.3 * scale, v1 = 0.5 * scale, spread = 60, acc = V3(0, 0.6 * scale, 0), drag = 2, a0 = 0.55, a1 = 0.85, rs0 = -40, rs1 = 40})
+    l0 = 0.8, l1 = 1.2, v0 = 0.3 * scale, v1 = 0.5 * scale, spread = 60, acc = V3(0, 0.6 * scale, 0), drag = 2, a0 = 0.72, a1 = 0.92, rs0 = -40, rs1 = 40})
   return h
 end
 local function histAt(h, t)
@@ -341,11 +342,16 @@ function X.glowEyeSet(h, pos, fr, on, o)
   h.hold.CFrame = CF(pos); h.lp.CFrame = CF(pos + fr.LookVector * 0.3 * s)
   local tw = 0.5 + 0.5 * math.sin((t or 0) * 3.1 + s)
   local gs = o.gs or 1
-  X.bbSet(h.halo, pos, 0.36 * s * gs * (0.94 + 0.08 * tw) * (on > 0 and on < 1 and (1.5 - 0.5 * on) or 1), 1 - math.min(0.9, 0.4 * on * (o.gop or 1)))
-  X.bbSet(h.core, pos, 0.13 * s * math.sqrt(gs), 1 - 0.8 * on)
-  X.bbSet(h.glint, pos, 0.55 * s * gs * (0.85 + 0.3 * tw), 1 - math.min(0.95, 0.45 * on * (o.glint or 1) * (o.gop or 1)), 20 + 10 * tw)
+  -- halo, core and glint sit a little toward the camera (so the head never clips them); the drawn silver iris and pupil show through:
+  -- a pale-blue halo, a small soft core, a thin 4-point glint
+  local camP = o.camPos or workspace.CurrentCamera.CFrame.Position
+  local toCam = (camP - pos).Magnitude > 0.01 and (camP - pos).Unit or V3()
+  local pv = pos + toCam * 0.22 * s
+  X.bbSet(h.halo, pv, 0.32 * s * gs * (0.94 + 0.08 * tw) * (on > 0 and on < 1 and (1.5 - 0.5 * on) or 1), 1 - math.min(0.9, 0.3 * on * (o.gop or 1)))
+  X.bbSet(h.core, pv + toCam * 0.01, 0.07 * s * math.sqrt(gs), 1 - 0.42 * on)
+  X.bbSet(h.glint, pv + toCam * 0.02, 0.5 * s * gs * (0.85 + 0.3 * tw), 1 - math.min(0.95, 0.4 * on * (o.glint or 1) * (o.gop or 1)), 20 + 10 * tw)
   h.light.Brightness = (o.light or 0) * on; h.light.Range = 2.6 * s
-  h.wisp.Rate = 10 * on * (o.wisp or 1); h.wisp.TimeScale = o.ts or 1
+  h.wisp.Rate = 4 * on * (o.wisp or 1); h.wisp.TimeScale = o.ts or 1
   local len = (o.len or 2.6) * s
   local life = o.life or 0.5
   -- o.flow (world vector) overrides "back from the face" (a face turned to the camera would hide its own ribbon behind the head)
