@@ -118,6 +118,7 @@ mk(907, "au_noon", function(lt, dur, S, t)
   H.world(S, t)
   H.crowd(t, "idle")
   H.guards(S, t)
+  local sh2 = act(S, "Shield2"); if sh2 then sh2:PivotTo(CF(O + V3(0, -300, 0))) end
   local g = act(S, "Guard1")
   local lift = sm(0.25, 0.6, lt)
   if g then
@@ -160,8 +161,8 @@ mk(909, "au_noon", function(lt, dur, S, t)
   H.world(S, t)
   H.crowd(t, "cheer")
   H.perch(S, t, {away = sm(0.4, 1.2, lt)})
-  local cam = O + V3(H.knob(1, 10), H.knob(2, 2.4), H.knob(3, 63))
-  return look(cam, O + V3(H.knob(4, 0), H.knob(5, 30), H.knob(6, -40))), H.knob(7, 84), 0.001
+  local cam = O + V3(H.knob(1, 17), H.knob(2, 2.6), H.knob(3, 41))
+  return look(cam, O + V3(H.knob(4, -3), H.knob(5, 30), H.knob(6, -30))), H.knob(7, 82), 0.001
 end, {far = 0.0, focus = 70, focusR = 200, over = {dof = false}})
 
 -- ===================== 910 the king shouted (crane up from under the balcony to a frontal medium close-up) =====================
