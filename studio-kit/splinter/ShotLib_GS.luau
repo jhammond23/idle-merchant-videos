@@ -955,6 +955,13 @@ end, {settle = 3})
 
 -- the open palm waits at the foot of the king's stairs (east side), where the coin river will fill it
 local PALM_WAIT = CF(O + V3(26, 6, -40)) * ANG(0, rad(150), 0)
+-- the balcony king steps up to the rail (so a low lens can see his face over it)
+local function kingFront(S)
+  local kg = act(S, "King"); if not kg then return nil end
+  local base = kg:GetAttribute("BaseCF") or kg:GetPivot(); kg:SetAttribute("BaseCF", base)
+  kg:PivotTo(base + V3(0, 0.5, 1.8))
+  return kg
+end
 local function palmHold(S, g)
   S._wr = {R = palmWrist(g, PALM_WAIT)}
   gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = -18, headYaw = -50, rightArm = "palmOut", reach = 1, leftHand = "rest"})
@@ -963,9 +970,9 @@ end
 mk(746, "gs_noon", function(lt, dur, S, t)
   local g = giant(S); if g then palmHold(S, g) end
   local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.cool, P.cool, 0, t, 3)); face(kd, "determined") end
-  local kg = act(S, "King"); if kg then pose(kg, mix(P.gulp, P.gulp, 0, t, 1)); face(kg, "shock") end
+  local kg = kingFront(S); if kg then pose(kg, mix(P.gulp, P.gulp, 0, t, 1)); face(kg, "shock") end
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((O + V3(3.5, 9.4, -63)):Lerp(O + V3(3, 9.2, -65.5), u), BAL + V3(0, 2, 0)), 52, 0.002
+  return look((O + V3(3.2, 15, -62)):Lerp(O + V3(2.8, 14.6, -64.5), u), BAL + V3(0, 1, 2)), 50, 0.002
 end, {settle = 3})
 -- 747 "You charged for every pull,": low angle on the kid, cool (lip sync)
 mk(747, "gs_noon", function(lt, dur, S, t)
@@ -985,7 +992,7 @@ end, {settle = 3, focus = 3})
 -- 749 the king gulped: tight
 mk(749, "gs_noon", function(lt, dur, S, t)
   local g = giant(S); if g then palmHold(S, g) end
-  local kg = act(S, "King"); if kg then pose(kg, mix(P.gulp, {neck = {-0.35, 0, 0}, waist = {0.15, 0, 0}, rs = {0.7, 0, 0.5}, re = {2.0, 0, 0}}, sm(0.1, 0.4, lt), t, 1)); face(kg, lt > 0.3 and "shock" or "open") end
+  local kg = kingFront(S); if kg then pose(kg, mix(P.gulp, {neck = {-0.35, 0, 0}, waist = {0.15, 0, 0}, rs = {0.7, 0, 0.5}, re = {2.0, 0, 0}}, sm(0.1, 0.4, lt), t, 1)); face(kg, lt > 0.3 and "shock" or "open") end
   local hd = kg and kg:FindFirstChild("Head"); local hp = hd and hd.Position or BAL + V3(0, 3, 1.5)
   return look(hp + V3(1.8, -0.4, 4.2), hp + V3(0, -0.4, 0)), 36, 0.001
 end, {settle = 3, focus = 4.5})
