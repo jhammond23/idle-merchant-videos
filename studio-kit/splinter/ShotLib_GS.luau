@@ -1022,7 +1022,7 @@ mk(751, "gs_gold", function(lt, dur, S, t)
   riverUpdate(S._coins, lt + 0.6, front); riverBodyUpdate(S._body, front - 8, 0.4 * sm(0, dur, lt))
   local kg = act(S, "King"); if kg then pose(kg, mix(P.gasp, P.gasp, 0, t, 1)); face(kg, "shock") end
   crowd(t, "gasp")
-  return look((O + V3(-9, 2.2, -28)):Lerp(O + V3(-8, 2.0, -31), sm(-0.5, dur + 0.5, lt)), O + V3(2, 10, -90)), 58, 0.004
+  return look((O + V3(-10, 2.6, -24)):Lerp(O + V3(-9, 2.4, -27), sm(-0.5, dur + 0.5, lt)), O + V3(2, 10, -90)), 58, 0.004
 end, {settle = 3, hideGiant = true, init = function(S) riverInit(S, 1400) end})
 -- 752 like a river: high crane, the golden river snakes across the square
 mk(752, "gs_gold", function(lt, dur, S, t)
@@ -1032,7 +1032,7 @@ mk(752, "gs_gold", function(lt, dur, S, t)
   crowd(t, "cheer")
   local u = sm(-0.5, dur + 0.5, lt)
   return look((O + V3(48, 96, 58)):Lerp(O + V3(40, 102, 50), u), O + V3(0, 0, -30)), 56, 0.001
-end, {settle = 3, init = function(S) riverInit(S, 1400) end})
+end, {settle = 3, hideGiant = true, init = function(S) riverInit(S, 1400) end})
 -- 753 they filled the giant's palm: low across the palm heaping with coins
 mk(753, "gs_gold", function(lt, dur, S, t)
   local g = giant(S); if g then S._wr = {R = palmWrist(g, CF(O + V3(26, 6, -40)) * ANG(0, rad(150), 0))}; gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = -24, headYaw = -46, rightArm = "palmOut", reach = 1}) end
