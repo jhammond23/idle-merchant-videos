@@ -28,13 +28,13 @@ mk(801, "ct_f0", function(lt, dur, S, t)
   if kd then
     H.place(kd, KF0, KF0 + V3(1.2, 0, 10))
     pose(kd, mix(P.keyUp, P.keyUp, 0, lt + 3, 2)); face(kd, "grin1")
-    kidProps(S, kd, {key = "up", broom = "left"})
+    kidProps(S, kd, {key = "up", broom = "hide"})
   end
   local pr = act(S, "Prince"); if pr then H.princeFrozen(S, pr) end
   local kg = act(S, "King"); if kg then H.kingFrozen(S, kg) end
   local z = sm(0, 0.3, lt)
   local V = lerp(H.knob(7, 82), H.knob(8, 74), z) - 1.5 * sm(0.3, dur, lt)
-  H.hideNear(KF0, 7)
+  H.hideNear(KF0, 11)
   local cam = O + V3(H.knob(1, 7.5), H.knob(2, 1.0), H.knob(3, 30))
   return look(cam, O + V3(H.knob(4, -10), H.knob(5, 46), H.knob(6, -40))), V, 0.0015
 end, {init = function(S) H.motes(O + V3(0, 14, 10), V3(70, 30, 70)) end, far = 0.12, focus = 12, focusR = 200, settle = 3})

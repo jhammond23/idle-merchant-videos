@@ -36,85 +36,141 @@ X.bez = bez
 
 -- ===== the fire ribbon =====
 -- pts = {p0 (mouth), p1, p2, p3 (foot on the cobbles)}. state: 0 = live fire, 1 = frozen (amber glass). Returns a handle.
+-- The body is one smooth procedural mesh (EditableMesh -> MeshPart, nothing uploaded): an amber glass skin with rippled frozen-flame
+-- ridges, and a glowing core inside it. Licks, a frost rim and hanging embers are small parts.
 local AMBER, AMBER2, CORE, FROST = C(255, 136, 40), C(255, 178, 76), C(255, 92, 18), C(214, 236, 255)
+local AS = game:GetService("AssetService")
+local RunS = game:GetService("RunService")
+local function scoped(mesh)
+  local content = Content.fromObject(mesh)
+  if RunS:IsRunning() then
+    local st, rep = AS:CreateDataModelContentAsync(content)
+    assert(st == Enum.CreateContentResult.Success, "ribbon mesh budget: " .. tostring(st))
+    return rep
+  end
+  return content
+end
+-- a tube along a bezier; rad(u, a) -> (w, h) half-widths; col(u, a) -> Color3. Returns a MeshPart (Anchored) or nil
+local function tube(par, name, pts, N, Mr, rad, col)
+  local P = {}
+  for i = 0, N do P[i] = bez(pts[1], pts[2], pts[3], pts[4], i / N) end
+  local lo, hi = V3(1e9, 1e9, 1e9), V3(-1e9, -1e9, -1e9)
+  for i = 0, N do lo = lo:Min(P[i]); hi = hi:Max(P[i]) end
+  local centre = (lo + hi) / 2
+  local mesh = AS:CreateEditableMesh()
+  local rings = {}
+  local colorIds = {}
+  for i = 0, N do
+    local u = i / N
+    local d = (P[math.min(N, i + 1)] - P[math.max(0, i - 1)]); if d.Magnitude < 1e-4 then d = V3(0, -1, 0) end; d = d.Unit
+    local side = d:Cross(V3(0, 1, 0)); if side.Magnitude < 1e-3 then side = V3(1, 0, 0) end; side = side.Unit
+    local up = side:Cross(d).Unit
+    local ring = {}
+    for j = 0, Mr - 1 do
+      local a = (j / Mr) * 2 * pi
+      local w, h = rad(u, a)
+      local pos = P[i] + side * cos(a) * w + up * sin(a) * h
+      local nrm = (side * cos(a) / math.max(w, 0.05) + up * sin(a) / math.max(h, 0.05)).Unit
+      local c = col(u, a)
+      local key = c:ToHex()
+      if not colorIds[key] then colorIds[key] = mesh:AddColor(c, 1) end
+      ring[j + 1] = {v = mesh:AddVertex(pos - centre), n = mesh:AddNormal(nrm), c = colorIds[key], p = pos, nv = nrm}
+    end
+    rings[i] = ring
+  end
+  local function tri(a, b, c)
+    local cross = (b.p - a.p):Cross(c.p - a.p)
+    if cross.Magnitude < 1e-6 then return end
+    if cross:Dot(a.nv + b.nv + c.nv) < 0 then b, c = c, b end
+    local f = mesh:AddTriangle(a.v, b.v, c.v)
+    mesh:SetFaceNormals(f, {a.n, b.n, c.n}); mesh:SetFaceColors(f, {a.c, b.c, c.c})
+  end
+  for i = 0, N - 1 do
+    for j = 1, Mr do
+      local j2 = j % Mr + 1
+      local a, b, c2, d = rings[i][j], rings[i][j2], rings[i + 1][j2], rings[i + 1][j]
+      tri(a, b, c2); tri(a, c2, d)
+    end
+  end
+  local ok, mp = pcall(AS.CreateMeshPartAsync, AS, scoped(mesh), {CollisionFidelity = Enum.CollisionFidelity.Box, RenderFidelity = Enum.RenderFidelity.Precise})
+  if not ok then warn("RIBBON MESH " .. tostring(mp)); return nil end
+  mp.Name = name; mp.Anchored = true; mp.CanCollide = false; mp.CanQuery = false; mp.CanTouch = false; mp.CastShadow = false
+  mp.CFrame = CF(centre); mp.Color = C(255, 255, 255); mp.Parent = par
+  return mp
+end
+X.tube = tube
 function X.ribbon(par, pts, o)
   o = o or {}
   local f = K.model("FireRibbon", par)
-  local N = o.n or 84
   local h = {model = f, segs = {}, cores = {}, licks = {}, embers = {}, frost = {}, steps = {}, pts = pts}
   local rng = Random.new(o.seed or 17)
-  local prev = bez(pts[1], pts[2], pts[3], pts[4], 0)
-  for i = 1, N do
-    local u = i / N
+  local w0, w1, t0, t1 = o.w0 or 4.4, o.w1 or 7.4, o.t0 or 2.6, o.t1 or 1.8
+  local function width(u) return (w0 + w1 * u ^ 0.8) * 0.5 end
+  local function thick(u) return (t0 + t1 * u ^ 0.7) * 0.5 end
+  h.width, h.thick = width, thick
+  -- the glass skin: frozen-flame ridges ripple along it and round it
+  local skin = tube(f, "RibbonGlass", pts, 90, 20, function(u, a)
+    local rip = 1 + 0.13 * sin(u * 46 + a * 3) + 0.07 * sin(u * 97 - a * 5)
+    local tongue = 1 + 0.18 * math.max(0, sin(a)) * math.max(0, sin(u * 31 + 1.3))
+    return width(u) * rip, thick(u) * rip * tongue
+  end, function(u, a)
+    local top = math.max(0, sin(a))
+    return C(255, 128, 34):Lerp(C(255, 196, 96), top * 0.7):Lerp(C(255, 230, 170), math.max(0, sin(u * 46 + a * 3)) * 0.25)
+  end)
+  if skin then skin.Material = M.Glass; skin.Transparency = 0.2; h.segs[#h.segs + 1] = skin end
+  local core = tube(f, "RibbonCore", pts, 60, 12, function(u, a) return width(u) * 0.42, thick(u) * 0.42 end, function(u, a) return C(255, 110, 24):Lerp(C(255, 70, 12), u) end)
+  if core then core.Material = M.Neon; core.Transparency = 0.35; h.cores[#h.cores + 1] = core end
+  for i = 1, 70 do
+    local u = i / 70
     local p = bez(pts[1], pts[2], pts[3], pts[4], u)
-    local mid = (prev + p) / 2
-    local d = p - prev
-    -- width: narrow at the mouth, widest near the foot (a slide); a lazy twist so it reads as flame, not a pipe
-    local w = (o.w0 or 4.4) + (o.w1 or 7.4) * u ^ 0.8 + 0.6 * sin(u * 23)
-    local th = (o.t0 or 2.6) + (o.t1 or 1.8) * u ^ 0.7
+    local q = bez(pts[1], pts[2], pts[3], pts[4], math.min(1, u + 0.02))
+    local d = (q - p); if d.Magnitude < 1e-4 then d = V3(0, -1, 0) end; d = d.Unit
     local side = d:Cross(V3(0, 1, 0)); if side.Magnitude < 1e-3 then side = V3(1, 0, 0) end; side = side.Unit
     local up = side:Cross(d).Unit
-    local twist = sin(u * 5 + 0.6) * 0.12
-    local cf = CFrame.lookAt(mid, mid + d, up) * ANG(0, 0, twist)
-    local L = math.max(d.Magnitude * 3.2, 1.2)
-    local s = K.ell(f, "Glass", V3(w, th, L), cf, AMBER, M.Glass)
-    s.CastShadow = false; s.Transparency = 0.3
-    h.segs[i] = s
-    local c = K.ell(f, "Core", V3(w * 0.42, th * 0.42, L * 0.95), cf * CF(0, -th * 0.04, 0), CORE, M.Neon)
-    c.CastShadow = false; c.Transparency = 0.45
-    h.cores[i] = c
-    -- frozen flame licks along both edges, swept back toward the mouth
+    local w, th = width(u), thick(u)
+    -- frozen flame licks off both edges, swept back toward the mouth
     if i % 4 == 0 then
       for _, sx in ipairs({-1, 1}) do
-        local L = rng:NextNumber(1.6, 3.4) * (0.6 + u * 0.7)
-        local lp = (cf * CF(sx * w * 0.42, th * 0.15, 0)).Position
-        local tipDir = (-d.Unit * 0.7 + side * sx * 0.6 + up * rng:NextNumber(0.2, 0.9)).Unit
-        local lk = K.ell(f, "Lick", V3(L * 0.34, L * 0.26, L), CFrame.lookAt(lp + tipDir * L * 0.4, lp + tipDir * L), AMBER2, M.Glass)
+        local L = rng:NextNumber(1.8, 3.6) * (0.6 + u * 0.6)
+        local lp = p + side * sx * w * 0.85 + up * th * 0.2
+        local tipDir = (-d * 0.7 + side * sx * 0.6 + up * rng:NextNumber(0.2, 0.9)).Unit
+        local lk = K.ell(f, "Lick", V3(L * 0.34, L * 0.24, L), CFrame.lookAt(lp + tipDir * L * 0.4, lp + tipDir * L), AMBER2, M.Glass)
         lk.Transparency = 0.25; lk.CastShadow = false
         h.licks[#h.licks + 1] = lk
       end
     end
-    -- frost rim on the top edges (cold fire)
-    if i % 3 == 1 then
+    -- the frost rim along the top edges (cold fire)
+    if i % 2 == 0 then
       for _, sx in ipairs({-1, 1}) do
-        local fr = part(f, "Frost", V3(0.25, 0.2, d.Magnitude * 3.4), cf * CF(sx * w * 0.36, th * 0.42, 0), FROST, M.Glass)
-        fr.Transparency = 0.3; fr.CastShadow = false
+        local fr = part(f, "Frost", V3(0.22, 0.16, 2.0), CFrame.lookAt(p + side * sx * w * 0.72 + up * th * 0.72, p + side * sx * w * 0.72 + up * th * 0.72 + d), FROST, M.Glass)
+        fr.Transparency = 0.35; fr.CastShadow = false
         h.frost[#h.frost + 1] = fr
       end
     end
-    -- amber "steps" on the top surface (where the kid's feet land)
-    if u > 0.08 and i % 3 == 1 then
-      local st = part(f, "Step", V3(w * 0.62, 0.22, d.Magnitude * 1.2), cf * CF(0, th * 0.47, 0), C(255, 196, 110), M.Glass)
-      st.Transparency = 0.35; st.CastShadow = false
-      h.steps[#h.steps + 1] = {p = st, u = u}
-    end
-    -- hanging embers round the ribbon
-    for k = 1, (i % 2 == 0) and 1 or 0 do
-      local ep = mid + side * rng:NextNumber(-w, w) + up * rng:NextNumber(-1, 3) + V3(0, rng:NextNumber(-1, 2), 0)
+    if u > 0.08 then h.steps[#h.steps + 1] = {u = u} end
+    if i % 3 == 0 then
+      local ep = p + side * rng:NextNumber(-w * 2, w * 2) + up * rng:NextNumber(-1, 3) + V3(0, rng:NextNumber(-1, 2), 0)
       local e = ball(f, "Ember", rng:NextNumber(0.18, 0.42), ep, C(255, 170, 70), M.Neon)
       e.CastShadow = false
       h.embers[#h.embers + 1] = {p = e, base = ep, ph = rng:NextNumber(0, 6), v = V3(rng:NextNumber(-1, 1), rng:NextNumber(0.5, 2), rng:NextNumber(-1, 1))}
     end
-    prev = p
   end
   -- splash crown where it meets the cobbles (frozen glass flames splaying out)
   local foot = pts[4]
-  for k = 0, 9 do
-    local a = rad(k * 36 + rng:NextNumber(-10, 10))
-    local L = rng:NextNumber(2.4, 4.6)
-    local dir = V3(cos(a), rng:NextNumber(0.5, 1.1), sin(a)).Unit
+  for k = 0, 11 do
+    local a = rad(k * 30 + rng:NextNumber(-10, 10))
+    local L = rng:NextNumber(2.4, 5.0)
+    local dir = V3(cos(a), rng:NextNumber(0.4, 1.0), sin(a)).Unit
     local sp = K.ell(f, "Splash", V3(L * 0.3, L * 0.22, L), CFrame.lookAt(foot + dir * L * 0.45, foot + dir * L), AMBER2, M.Glass)
     sp.Transparency = 0.22; sp.CastShadow = false
     h.licks[#h.licks + 1] = sp
   end
-  local pool = K.ell(f, "FootPool", V3(9, 1.0, 9), CF(foot + V3(0, 0.2, 0)), AMBER, M.Glass); pool.Transparency = 0.2; pool.CastShadow = false
-  h.segs[#h.segs + 1] = pool
-  -- a few warm lights along it (the glow it throws on the square)
+  local pool = K.ell(f, "FootPool", V3(11, 1.2, 11), CF(foot + V3(0, 0.25, 0)), AMBER, M.Glass); pool.Transparency = 0.2; pool.CastShadow = false
+  h.licks[#h.licks + 1] = pool
   for _, u in ipairs({0.25, 0.6, 0.95}) do
     local lp = part(f, "RibbonLight", V3(0.2, 0.2, 0.2), CF(bez(pts[1], pts[2], pts[3], pts[4], u)), C(255, 255, 255)); lp.Transparency = 1
     h.light = h.light or {}; h.light[#h.light + 1] = K.plight(lp, C(255, 160, 70), 1.4, 26, false)
   end
-  -- live-fire particles (only while state < 1)
   local fe = part(f, "FireEmitBox", V3(2, 2, 2), CF(pts[1]), C(255, 255, 255)); fe.Transparency = 1
   h.fireBox = fe
   h.fire = K.emitter(fe, "Flames", {rate = 0, tex = "rbxasset://textures/particles/fire_main.dds", col = ColorSequence.new(C(255, 220, 120), C(255, 90, 20)), le = 1, li = 0, s0 = 3, s1 = 6, a0 = 0.1, a1 = 0.5, l0 = 0.4, l1 = 0.7, v0 = 2, v1 = 5, spread = 30})
@@ -125,7 +181,7 @@ function X.ribbonPoint(h, u) local p = h.pts; return bez(p[1], p[2], p[3], p[4],
 -- top-of-ribbon walking surface at u (position, forward direction, up)
 function X.ribbonWalk(h, u)
   local p0 = X.ribbonPoint(h, u); local p1 = X.ribbonPoint(h, u + 0.01)
-  local th = 2.6 + 1.8 * u ^ 0.7
+  local th = h.thick and h.thick(u) * 2 or 3
   local d = (p1 - p0); if d.Magnitude < 1e-4 then d = V3(0, 0, -1) end
   return p0 + V3(0, th * 0.5 + 0.15, 0), d.Unit
 end
@@ -133,13 +189,12 @@ end
 function X.ribbonState(h, state, t)
   local live = 1 - state
   for i, s in ipairs(h.segs) do
-    s.Color = AMBER:Lerp(C(255, 200, 90), live * 0.5)
     s.Material = (state > 0.5) and M.Glass or M.Neon
-    s.Transparency = (state > 0.5) and 0.3 or (0.3 + 0.15 * sin(t * 30 + i))
+    s.Transparency = (state > 0.5) and 0.2 or (0.3 + 0.12 * sin(t * 30 + i))
   end
-  for i, c in ipairs(h.cores) do c.Transparency = (state > 0.5) and 0.45 or (0.1 + 0.1 * sin(t * 24 + i * 1.7)); c.Color = CORE:Lerp(C(255, 230, 140), live * 0.6) end
+  for i, c in ipairs(h.cores) do c.Transparency = (state > 0.5) and 0.35 or (0.05 + 0.08 * sin(t * 24 + i * 1.7)) end
   for _, fr in ipairs(h.frost) do fr.Transparency = (state > 0.5) and 0.3 or 1 end
-  for _, st in ipairs(h.steps) do st.p.Transparency = (state > 0.5) and 0.35 or 1 end
+
   for _, e in ipairs(h.embers) do
     if state > 0.5 then e.p.CFrame = CF(e.base) else e.p.CFrame = CF(e.base + e.v * ((t * 2 + e.ph) % 2)) end
   end
