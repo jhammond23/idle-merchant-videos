@@ -234,7 +234,7 @@ function X.eyes(m)
     local tail = invis(F, "Tail" .. k, e.CFrame); tail.Anchored = true
     local a1 = Instance.new("Attachment"); a1.Name = "A1"; a1.Parent = tail
     local beams = {}
-    for j, spec in ipairs({{0.1, 0.25, 0.6}, {0.26, 0.7, 0.88}}) do
+    for j, spec in ipairs({{0.13, 0.05, 0.45}, {0.34, 0.55, 0.8}}) do
       local b = Instance.new("Beam"); b.Name = "Smoke" .. j; b.Attachment0 = a0; b.Attachment1 = a1
       b.Width0 = spec[1]; b.Width1 = spec[1] * 0.25; b.FaceCamera = true; b.LightEmission = 1; b.LightInfluence = 0; b.Segments = 20
       b.Texture = spr("wisp"); b.TextureMode = Enum.TextureMode.Stretch; b.TextureSpeed = 0.4
@@ -252,7 +252,7 @@ end
 function X.eyesSet(h, on, o)
   if not h then return end
   o = o or {}
-  local over = ((on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16) * 0.8
+  local over = ((on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16) * 0.62
   local fh = h.fh
   for k, e in ipairs(h.eyes) do
     e.p.Transparency = 1 - on
@@ -264,7 +264,7 @@ function X.eyesSet(h, on, o)
     local back = -fh.CFrame.LookVector
     local up = fh.CFrame.UpVector
     local side = fh.CFrame.RightVector * e.sx
-    local tailP = e.p.Position + back * len * 0.8 + side * len * 0.18 + up * len * 0.12 + (o.drift or V3())
+    local tailP = e.p.Position + back * len * 0.75 + side * len * 0.42 + up * len * 0.22 + (o.drift or V3())
     e.tail.CFrame = CF(tailP)
     for _, bb in ipairs(e.beams) do
       bb.b.Width0 = bb.w * (o.wscale or 1); bb.b.Width1 = bb.w * 0.15 * (o.wscale or 1)
@@ -328,9 +328,9 @@ function X.pool(par)
   local P = K.model("NightPool", par)
   local d = part(P, "Disc", V3(0.04, 14, 14), CF(0, -500, 0), C(16, 14, 48), M.SmoothPlastic, CYLT); d.CastShadow = false; d.Transparency = 1
   local top = part(P, "Face", V3(14, 0.02, 14), CF(0, -500, 0), C(255, 255, 255)); top.Transparency = 1; top.CastShadow = false
-  local g = Instance.new("SurfaceGui"); g.Name = "Night"; g.Face = Enum.NormalId.Top; g.LightInfluence = 0; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 24; g.Brightness = 1.4; g.Parent = top
+  local g = Instance.new("SurfaceGui"); g.Name = "Night"; g.Face = Enum.NormalId.Top; g.LightInfluence = 0; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 24; g.Brightness = 1.0; g.Parent = top
   -- concentric discs: a deep core, lighter indigo rings, a soft silver rim, feathered by rising transparency
-  local layers = {{1.0, C(30, 30, 96), 0.55}, {0.92, C(24, 24, 80), 0.25}, {0.82, C(18, 18, 64), 0.1}, {0.66, C(12, 12, 46), 0.0}, {0.4, C(8, 8, 30), 0.0}}
+  local layers = {{1.0, C(70, 74, 170), 0.6}, {0.92, C(56, 60, 150), 0.3}, {0.82, C(44, 46, 124), 0.12}, {0.66, C(36, 36, 104), 0.0}, {0.4, C(30, 30, 88), 0.0}}
   for i, L in ipairs(layers) do
     local f = Instance.new("Frame"); f.Name = "L" .. i; f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.fromScale(0.5, 0.5); f.Size = UDim2.fromScale(L[1], L[1])
     f.BackgroundColor3 = L[2]; f.BackgroundTransparency = L[3]; f.BorderSizePixel = 0; f.Parent = g
@@ -339,12 +339,12 @@ function X.pool(par)
   local rim = Instance.new("Frame"); rim.Name = "Rim"; rim.AnchorPoint = Vector2.new(0.5, 0.5); rim.Position = UDim2.fromScale(0.5, 0.5); rim.Size = UDim2.fromScale(0.97, 0.97); rim.BackgroundTransparency = 1; rim.Parent = g
   local rc = Instance.new("UICorner"); rc.CornerRadius = UDim.new(0.5, 0); rc.Parent = rim
   local st = Instance.new("UIStroke"); st.Color = C(190, 206, 255); st.Thickness = 3; st.Transparency = 0.45; st.Parent = rim
-  -- painted stars in the pool (a few constellations)
+  -- a few faint painted stars, small (the twinkle particles carry the sparkle)
   local rng = Random.new(11)
-  for k = 1, 40 do
-    local a = rng:NextNumber(0, 2 * pi); local r = math.sqrt(rng:NextNumber()) * 0.42
-    local s = Instance.new("Frame"); s.Name = "Pt"; s.AnchorPoint = Vector2.new(0.5, 0.5); s.Position = UDim2.fromScale(0.5 + cos(a) * r, 0.5 + sin(a) * r)
-    local z = rng:NextNumber(0.006, 0.016); s.Size = UDim2.fromScale(z, z); s.Rotation = 45; s.BackgroundColor3 = C(220, 228, 255); s.BackgroundTransparency = rng:NextNumber(0, 0.4); s.BorderSizePixel = 0; s.Parent = g
+  for k = 1, 22 do
+    local a = rng:NextNumber(0, 2 * pi); local r = math.sqrt(rng:NextNumber()) * 0.38
+    local st = Instance.new("Frame"); st.Name = "Pt"; st.AnchorPoint = Vector2.new(0.5, 0.5); st.Position = UDim2.fromScale(0.5 + cos(a) * r, 0.5 + sin(a) * r)
+    local z = rng:NextNumber(0.003, 0.006); st.Size = UDim2.fromScale(z, z); st.Rotation = 45; st.BackgroundColor3 = C(200, 210, 255); st.BackgroundTransparency = rng:NextNumber(0.3, 0.6); st.BorderSizePixel = 0; st.Parent = g
   end
   -- twinkles and edge wisps
   local tw = emitter(top, "Twinkle", {tex = spr("star"), rate = 25, col = X.SILVER, le = 1, li = 0, size = NS({NK(0, 0), NK(0.5, 0.3), NK(1, 0)}), l0 = 0.6, l1 = 1.2, v0 = 0, v1 = 0,
@@ -434,7 +434,7 @@ function X.skyDome(par)
   return {F = F, rings = rings, stars = stars}
 end
 X.PALESKY = C(132, 136, 150)
-X.BLACKSKY = C(5, 5, 16)
+X.BLACKSKY = C(9, 10, 30)
 -- show: 0..1 (the pale neutral sky fades in with the drain); cover: 0..1 (the black pours from the zenith down to 'edge' degrees)
 function X.skySet(h, cover, edge, show)
   edge = edge or 42
