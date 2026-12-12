@@ -58,8 +58,9 @@ mk(901, "au_f0", function(lt, dur, S, t)
     local turn = rad(H.knob(12, 62))
     pose(h, add(add(P.pockets, H.stroll(0.22 + lt * 0.45, 1.0)), {neck = {-0.06, turn * 0.65, 0.08}, waist = {0, turn * 0.35, 0}}))
     CA.handsIn(h, true); face(h, "unbothered")
-    H.heroAura(S, h, ts, {storyT = ts, trailLen = 3.2, drift = V3(H.knob(13, 1.6), H.knob(14, 1.4), H.knob(15, -1.6)), curl = 0.8, wscale = 1.2,
-      centreAt = function() return F0 end, poolAt = p, cam = cam, pool = H.knob(16, 5), gs = H.knob(17, 1.9), gop = 1.5, topa = 1.4})
+    -- the ribbons stream back along his path (screen right) and up into the night, never hidden behind his head
+    H.heroAura(S, h, ts, {storyT = ts, trailLen = H.knob(18, 4.6), drift = V3(H.knob(13, 0.4), H.knob(14, 2.2), H.knob(15, -0.4)), curl = 0.8, wscale = 1.25,
+      flow = V3(-d.X, 0.45, -d.Z), centreAt = function() return F0 end, poolAt = p, cam = cam, pool = H.knob(16, 5), gs = H.knob(17, 1.15), gop = 1.2, topa = 1.7})
   end
   local z = sm(0, 0.3, lt)
   local V = lerp(H.knob(7, 80), H.knob(8, 72), z) - 1.5 * sm(0.3, dur, lt)
