@@ -325,7 +325,7 @@ local PATCH = {C(150, 70, 60), C(90, 120, 150), C(170, 140, 90), C(110, 130, 80)
 
 -- ===== the kid's cloth apron: curved canvas shells (CSG, built once in Edit into ServerStorage.CTApron) =====
 -- each piece is a slice of a vertical cylinder shell (radius R) so it curves round the body; offsets are stored torso-local.
-local APR_CANVAS, APR_HEM = C(206, 188, 150), C(140, 112, 80)
+local APR_CANVAS, APR_HEM = C(190, 168, 128), C(120, 94, 64)
 function CA.makeApron(u, l)
   local SSv = game:GetService("ServerStorage")
   local old = SSv:FindFirstChild("CTApron"); if old then old:Destroy() end
@@ -350,15 +350,15 @@ function CA.makeApron(u, l)
   local fu = -(u.Z / 2 + (CA.APRFU or 0.06))      -- just proud of the chest
   local fl = -(l.Z / 2 + (CA.APRFL or 0.1))
   local R = 2.4
-  shell("ApronBib", "UpperTorso", fu, u.X * 0.66, u.Y * 0.66, -u.Y * 0.16, R, 0.05, APR_CANVAS, M.Fabric)
-  shell("ApronBibHem", "UpperTorso", fu - 0.012, u.X * 0.66, 0.07, u.Y * 0.16, R, 0.05, APR_HEM, M.Fabric)
-  shell("ApronSkirt", "LowerTorso", fl, l.X * 1.0, l.Y * 2.5, -l.Y * 0.8, R, 0.05, APR_CANVAS, M.Fabric)
-  shell("ApronSkirtHem", "LowerTorso", fl - 0.012, l.X * 1.0, 0.08, -l.Y * 0.8 - l.Y * 1.25 + 0.06, R, 0.05, APR_HEM, M.Fabric)
+  shell("ApronBib", "UpperTorso", fu, u.X * 0.56, u.Y * 0.6, -u.Y * 0.19, R, 0.05, APR_CANVAS, M.Fabric)
+  shell("ApronBibHem", "UpperTorso", fu - 0.012, u.X * 0.56, 0.07, u.Y * 0.11, R, 0.05, APR_HEM, M.Fabric)
+  shell("ApronSkirt", "LowerTorso", fl, l.X * 0.86, l.Y * 2.1, -l.Y * 0.62, R, 0.05, APR_CANVAS, M.Fabric)
+  shell("ApronSkirtHem", "LowerTorso", fl - 0.012, l.X * 0.86, 0.08, -l.Y * 0.62 - l.Y * 1.05 + 0.06, R, 0.05, APR_HEM, M.Fabric)
   -- two stitched patches near the centre line (where the curve is almost flat): a darker stitched border, the patch cloth inside
-  shell("PatchStitch", "LowerTorso", fl - 0.012, 0.5, 0.44, -l.Y * 1.05, R, 0.04, C(96, 74, 52), M.Fabric)
-  shell("Patch", "LowerTorso", fl - 0.022, 0.42, 0.36, -l.Y * 1.05, R, 0.04, C(132, 150, 168), M.Fabric)
-  shell("PatchStitch", "UpperTorso", fu - 0.012, 0.38, 0.34, -u.Y * 0.3, R, 0.04, C(96, 74, 52), M.Fabric)
-  shell("Patch", "UpperTorso", fu - 0.022, 0.31, 0.27, -u.Y * 0.3, R, 0.04, C(186, 150, 104), M.Fabric)
+  shell("PatchStitch", "LowerTorso", fl - 0.012, 0.42, 0.38, -l.Y * 0.95, R, 0.04, C(84, 62, 44), M.Fabric)
+  shell("Patch", "LowerTorso", fl - 0.022, 0.35, 0.31, -l.Y * 0.95, R, 0.04, C(112, 130, 150), M.Fabric)
+  shell("PatchStitch", "UpperTorso", fu - 0.012, 0.32, 0.3, -u.Y * 0.32, R, 0.04, C(84, 62, 44), M.Fabric)
+  shell("Patch", "UpperTorso", fu - 0.022, 0.26, 0.24, -u.Y * 0.32, R, 0.04, C(160, 124, 84), M.Fabric)
   F.Parent = SSv
   return #F:GetChildren()
 end
