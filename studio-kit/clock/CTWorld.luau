@@ -845,13 +845,15 @@ function W.gearRoom(par)
   local P = K.model("Pendulum", G)
   local pv = I + V3(4.4, 26.6, -6.2)
   P:SetAttribute("Pivot", pv)
-  local rod = part(P, "Rod", V3(0.5, 30, 0.5), CF(pv + V3(0, -15, 0)), C(150, 120, 70), M.Metal)
-  local bob = part(P, "Bob", V3(1.2, 5.4, 5.4), CF(pv + V3(0, -30, 0)) * ANG(0, rad(90), 0), C(210, 170, 80), M.Metal, CYLT)
-  part(P, "BobRim", V3(1.4, 5.8, 5.8), CF(pv + V3(0, -30, 0)) * ANG(0, rad(90), 0), C(170, 130, 60), M.Metal, CYLT).Size = V3(0.9, 5.8, 5.8)
+  local rod = part(P, "Rod", V3(0.5, 21, 0.5), CF(pv + V3(0, -10.5, 0)), C(150, 120, 70), M.Metal)
+  local bob = part(P, "Bob", V3(1.2, 5.4, 5.4), CF(pv + V3(0, -21.5, 0)) * ANG(0, rad(90), 0), C(210, 170, 80), M.Metal, CYLT)
+  part(P, "BobRim", V3(0.9, 5.8, 5.8), CF(pv + V3(0, -21.5, 0)) * ANG(0, rad(90), 0), C(170, 130, 60), M.Metal, CYLT)
+  part(P, "BobBoss", V3(1.6, 1.4, 1.4), CF(pv + V3(0, -21.5, 0)) * ANG(0, rad(90), 0), C(240, 200, 100), M.Metal, CYLT)
   P.WorldPivot = CF(pv)
-  part(G, "FloorSlot", V3(10, 1.04, 3), CF(I + V3(4.4, -0.5, -6.2)), C(20, 14, 10), M.Wood)
-  -- the room below the slot (the pendulum swings into it)
-  part(G, "SlotWell", V3(12, 8, 5), CF(I + V3(4.4, -5, -6.2)), C(30, 22, 18), M.Wood)
+  -- the hatch the kid climbs up through (north-east), its trapdoor standing open
+  part(G, "Hatch", V3(5, 1.04, 5), CF(I + V3(14, -0.5, -12)), C(22, 16, 12), M.Wood)
+  local td = part(G, "Trapdoor", V3(5, 5, 0.4), CF(I + V3(14, 2.5, -14.7)) * ANG(rad(-8), 0, 0), C(120, 84, 52), M.WoodPlanks); tex(td, "drift", 3, C(180, 140, 100), {Enum.NormalId.Front, Enum.NormalId.Back})
+  for k = 0, 2 do part(G, "HatchRung", V3(3, 0.3, 0.3), CF(I + V3(14, -1.2 - k * 1.6, -10)), C(140, 100, 60), M.Wood) end
   -- tool shelf, oil cans, a sweep's ladder, cobwebs in the corners
   part(G, "Shelf", V3(8, 0.5, 2), CF(I + V3(-18, 8, -19)), C(110, 74, 44), M.Wood)
   for i = 0, 3 do part(G, "OilCan", V3(0.9, 1.4, 0.9), CF(I + V3(-21 + i * 1.6, 9, -19)), C(80, 90, 70), M.Metal, CYLT).CFrame = CF(I + V3(-21 + i * 1.6, 9, -19)) * ANG(0, 0, rad(90)) end

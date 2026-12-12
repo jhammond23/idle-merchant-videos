@@ -1,0 +1,342 @@
+-- ReplicatedStorage.ShotLib_CT3 (Claude, 12-12): "I FROZE THE WHOLE TOWN" shots 836-849 (+852 = s845b): "Don't get up", the climb,
+-- the dragon's back, the stillness, the blink, the king's line, the second key, and the eye opening (hard cut on "eyes.").
+local L = {}
+local RS = game:GetService("ReplicatedStorage")
+local H = require(RS:WaitForChild("CTShot"):Clone())
+local K, CA, X, W = H.K, H.CA, H.X, H.W
+local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
+local C = Color3.fromRGB
+local rad, sin, cos, clamp, pi, abs = math.rad, math.sin, math.cos, math.clamp, math.pi, math.abs
+local sm, lerp, look = H.sm, H.lerp, H.look
+local O = H.O
+local P = H.P
+local mk = function(n, light, fn, o) return H.mk(L, n, light, fn, o) end
+local act, pose, mix, face = H.act, H.pose, H.mix, H.face
+local SOUP = K.O.soup
+local KINGSTAND = SOUP + V3(3.4, 0, 0)
+
+local function kingHead(kg) return (kg and kg:FindFirstChild("Head")) and kg.Head.Position or SOUP + V3(4.6, 6, 0) end
+-- the kid on the dragon's back (feet on the saddle), facing along the neck or toward a target
+local function kidOnDragon(S, E, lt, o)
+  o = o or {}
+  local kd = act(S, "Kid"); if not (kd and E) then return kd end
+  local m = H.rider(E)
+  local p = m.Position + V3(0, 0.25, 0)
+  local f = o.faceTo or (p + m.LookVector * 10)
+  H.place(kd, p, f)
+  pose(kd, o.spec or mix(P.bagShoulder, P.bagShoulder, 0, lt, 2))
+  if o.face then face(kd, o.face) end
+  H.kidProps(S, kd, {broom = "left", bag = "shoulder"})
+  return kd
+end
+L.kidOnDragon = kidOnDragon
+
+-- ===================== 836 I told the frozen king, "Don't get up." (over the kid's shoulder to the frozen king; lip sync) =====================
+local KIDKING = SOUP + V3(2.2, 0, -3.0)
+mk(836, "ct_freeze", function(lt, dur, S, t)
+  H.frozenSquare(t)
+  local kg = act(S, "King"); if kg then H.kingFrozen(S, kg, {bag = false}) end
+  local kp = kingHead(kg)
+  local kd = act(S, "Kid")
+  local hp = KIDKING + V3(0, 4.4, 0)
+  if kd then
+    H.place(kd, KIDKING, V3(kp.X, 0, kp.Z))
+    pose(kd, mix(P.bagShoulder, P.leanIn, sm(-0.15, 0.9, lt) * 0.7, lt, 2))
+    H.talk(kd, t, "Kid", "grin0")
+    H.kidProps(S, kd, {broom = "hide", bag = "shoulder"})
+    hp = kd:FindFirstChild("Head") and kd.Head.Position or hp
+  end
+  local dir = (V3(kp.X, 0, kp.Z) - V3(hp.X, 0, hp.Z)).Unit
+  local side = dir:Cross(V3(0, 1, 0))
+  local u = sm(-0.15, dur + 0.15, lt)
+  local cam = hp - dir * lerp(2.9, 2.5, u) - side * 1.1 + V3(0, 0.35, 0)
+  return look(cam, kp + V3(0, -0.2, 0)), 44, 0.0008
+end, {far = 0.3, focus = 4.5, focusR = 3})
+
+-- ===================== 837 I climbed the cold, frozen fire (low at the base of the ribbon, looking up its length) =====================
+mk(837, "ct_freeze", function(lt, dur, S, t)
+  local E, rb = H.frozenSquare(t)
+  local kd = act(S, "Kid")
+  if not rb then return look(O + V3(0, 3, 20), O + V3(0, 30, -30)), 60 end
+  local u = lerp(0.985, 0.94, sm(-0.15, dur + 0.15, lt))
+  local p, d = X.ribbonWalk(rb, u)
+  local back = -V3(d.X, 0, d.Z).Unit
+  if kd then
+    local step = sm(-0.1, 0.5, lt)
+    local foot = (O + H.FOOT) + back * 3.2
+    local pp = foot:Lerp(p, step)
+    H.place(kd, pp, pp - back * 10)
+    pose(kd, mix(P.climbStep, P.climbStep, 0, lt, 2)); face(kd, "determined")
+    H.kidProps(S, kd, {broom = "left", bag = "shoulder"})
+  end
+  local foot = O + H.FOOT
+  local cam = foot + back * 9 + V3(-back.Z, 0, back.X) * 2.2 + V3(0, 0.7, 0)
+  return look(cam, X.ribbonPoint(rb, 0.35) + V3(0, 4, 0)), 70, 0.0008
+end, {init = function(S) H.motes(O + H.FOOT + V3(0, 10, 0), V3(40, 24, 40)) end, far = 0.05, focus = 10, focusR = 60})
+
+-- ===================== 838 like stairs, onto the dragon's back (tracking alongside, rising with him; the town falls away) =====================
+mk(838, "ct_freeze", function(lt, dur, S, t)
+  local E, rb = H.frozenSquare(t)
+  local kd = act(S, "Kid")
+  if not (rb and E) then return look(O + V3(0, 30, 40), O + V3(0, 40, -30)), 60 end
+  local u = sm(-0.15, dur - 0.6, lt)
+  local ru = lerp(0.5, 0.06, u)
+  local p, d = X.ribbonWalk(rb, ru)
+  local hop = sm(dur - 0.75, dur - 0.2, lt)
+  local m = H.rider(E).Position + V3(0, 0.25, 0)
+  local pp = p:Lerp(m, hop) + V3(0, 1.4 * sin(pi * hop), 0)
+  local up = -V3(d.X, 0, d.Z).Unit
+  if kd then
+    H.place(kd, pp, pp + (hop > 0.5 and (H.rider(E).LookVector) or up) * 10)
+    local w = sin(lt * 8)
+    pose(kd, mix({rh = {0.7 + 0.4 * w, 0, 0.05}, lh = {0.3 - 0.4 * w, 0, -0.05}, rk = {-0.6 - 0.3 * w, 0, 0}, lk = {-0.6 + 0.3 * w, 0, 0}, waist = {-0.2, 0, 0}, neck = {0.25, 0, 0}, ls = {0.5 * w, 0, -0.2}, rs = {-0.3, 0, 0.3}}, P.bagShoulder, hop, lt, 2))
+    face(kd, hop > 0.6 and "grin1" or "determined")
+    H.kidProps(S, kd, {broom = "left", bag = "shoulder"})
+  end
+  local side = V3(-up.Z, 0, up.X)
+  local cam = pp + side * lerp(11, 13, u) - up * 2 + V3(0, lerp(1.5, 3.5, u), 0)
+  return look(cam, pp + V3(0, 2.6, 0) + up * 2.2), 62, 0.0015
+end, {far = 0.1, focus = 12, focusR = 8})
+
+-- ===================== 839 For once, nobody was laughing at me (orbit round the kid on the dragon's back, against the sky; ends on a stop) =====================
+mk(839, "ct_freeze", function(lt, dur, S, t)
+  local E = H.frozenSquare(t)
+  local kd = kidOnDragon(S, E, lt, {face = "winning", spec = mix(P.bagShoulder, P.bagShoulder, 0, lt, 2)})
+  local hp = (kd and kd:FindFirstChild("Head")) and kd.Head.Position or (E and H.rider(E).Position or O) + V3(0, 4.6, 0)
+  local fwd = E and H.rider(E).LookVector or V3(1, 0, 0)
+  fwd = V3(fwd.X, 0, fwd.Z).Unit
+  local base = math.atan2(fwd.Z, fwd.X)
+  local u = 1 - (1 - sm(-0.15, dur + 0.15, lt)) ^ 2.2
+  local a = base + rad(lerp(-70, 10, u))
+  local cam = hp + V3(cos(a) * 9, lerp(-1.6, -2.4, u), sin(a) * 9)
+  return look(cam, hp + V3(0, -0.6, 0)), 52, 0.0008
+end, {far = 0.02, focus = 9, focusR = 4})
+
+-- ===================== 840 Nothing moved (the whole frozen town from high above; extreme wide, locked, held) =====================
+mk(840, "ct_freeze", function(lt, dur, S, t)
+  local E = H.frozenSquare(t)
+  kidOnDragon(S, E, lt, {face = "winning"})
+  local kg = act(S, "King"); if kg then H.kingFrozen(S, kg, {bag = false}) end
+  return look(O + V3(H.knob(1, 150), H.knob(2, 230), H.knob(3, 190)), O + V3(H.knob(4, -14), 10, H.knob(5, -26))), H.knob(6, 64), 0.0004
+end, {far = 0.02, focus = 200, focusR = 300})
+
+-- ===================== 841 Then, down in the square (the kid's view from the dragon down to the tiny king; slow push) =====================
+mk(841, "ct_freeze", function(lt, dur, S, t)
+  local E = H.frozenSquare(t)
+  kidOnDragon(S, E, lt, {face = "winning"})
+  local kg = act(S, "King"); if kg then H.kingFrozen(S, kg, {bag = false}) end
+  local kp = kingHead(kg)
+  local eye = E and (H.rider(E).Position + V3(0, 4.7, 0)) or O + V3(0, 60, -30)
+  local u = sm(-0.15, dur + 0.15, lt)
+  return look(eye + V3(0, 0, 0) + (kp - eye).Unit * 1.2, kp + V3(0, -1.5, 0)), lerp(44, 30, u), 0.0008
+end, {far = 0.05, focus = 60, focusR = 60})
+
+-- ===================== 842 the king blinked (crash-in close-up on his face) =====================
+local BLINK = 87.50
+mk(842, "ct_freeze", function(lt, dur, S, t)
+  H.frozenSquare(t)
+  local kg = act(S, "King")
+  if kg then
+    H.kingFrozen(S, kg, {bag = false, face = true})
+    local b = 1 - math.abs(clamp((t - BLINK) / 0.09, -1, 1))
+    H.fc(kg, {Funneler = 0.9, JawDrop = 0.15, LeftEyeClosed = 0.8 * (1 - sm(BLINK + 0.1, BLINK + 0.3, t)) + b, RightEyeClosed = 0.8 * (1 - sm(BLINK + 0.1, BLINK + 0.3, t)) + b, LeftCheekRaiser = 0.5, RightCheekRaiser = 0.5})
+  end
+  local kp = kingHead(kg)
+  local z = sm(-0.1, 0.12, lt)
+  return look(kp + V3(-3.4, -0.1, 0.5), kp + V3(0, 0.15, 0)), lerp(34, 19, z), 0.0008 + 0.008 * (z - sm(0.12, 0.4, lt))
+end, {far = 0.4, focus = 3.4, focusR = 1.5})
+
+-- ===================== 843 He looked at his empty hand and smiled (medium, dutch: something is wrong; hold the smile) =====================
+mk(843, "ct_freeze", function(lt, dur, S, t)
+  H.frozenSquare(t)
+  local kg = act(S, "King")
+  if kg then
+    local look1 = sm(-0.1, 0.6, lt)
+    local spec = mix(P.slurp, {neck = {-0.45, 0.2, 0}, waist = {-0.2, 0, 0}, rs = {0.9, 0, 0.1}, re = {1.2, 0, 0}, ls = {0.95, 0, -0.18}, le = {0.75, 0, 0}}, look1)
+    spec = mix(spec, {neck = {0.05, 0.1, 0}, waist = {-0.1, 0, 0}, rs = {0.6, 0, 0.1}, re = {0.9, 0, 0}, ls = {0.95, 0, -0.18}, le = {0.75, 0, 0}}, sm(0.9, 1.5, lt))
+    H.kingFrozen(S, kg, {bag = false, face = true, drops = false, spec = spec})
+    local smile = sm(0.85, 1.6, lt)
+    H.fc(kg, {LeftLipCornerPuller = 0.9 * smile, RightLipCornerPuller = 0.55 * smile, LeftCheekRaiser = 0.5 * smile, RightCheekRaiser = 0.3 * smile, LeftEyeClosed = 0.25 * smile, RightEyeClosed = 0.2 * smile, LeftBrowLowerer = 0.3 * smile})
+  end
+  local kp = kingHead(kg)
+  local u = sm(-0.15, dur + 0.15, lt)
+  return look(kp + V3(-5.6, -0.9, lerp(-2.6, -2.2, u)), kp + V3(0, -0.9, -0.4)) * ANG(0, 0, rad(-11)), 44, 0.0008
+end, {far = 0.3, focus = 6, focusR = 3})
+
+-- ===================== 844 The king said, (low angle: he stands up, the only other thing moving in the town) =====================
+mk(844, "ct_freeze", function(lt, dur, S, t)
+  H.frozenSquare(t)
+  local kg = act(S, "King")
+  if kg then
+    local up = sm(-0.1, 0.55, lt)
+    local p = H.SEAT:Lerp(KINGSTAND, up) + V3(0, 0.45 * (1 - up), 0) * 0
+    local spec = mix(mix(P.sitHand, P.sitHand, 0), P.calm, up, lt, 1)
+    for k, v in pairs(H.SITPOSE) do spec[k] = {v[1] * (1 - up), v[2], v[3]} end
+    H.place(kg, H.SEAT:Lerp(KINGSTAND, up) + V3(0, 0, 0), SOUP + V3(-10, 0, 0))
+    pose(kg, spec)
+    H.fc(kg, {LeftLipCornerPuller = 0.9, RightLipCornerPuller = 0.55, LeftCheekRaiser = 0.5, RightCheekRaiser = 0.3, LeftEyeClosed = 0.2, RightEyeClosed = 0.15})
+    local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(0.4, 4.1, 2.4)) * ANG(0, 0, rad(90))) end
+  end
+  local kp = kingHead(kg)
+  return look(SOUP + V3(-3.4, 0.7, -2.4), kp + V3(0, 0.4, 0)), 66, 0.0008
+end, {far = 0.2, focus = 6, focusR = 4})
+
+-- ===================== 845 "It was never the soup." (over the kid's shoulder from the dragon's back down to the king: long lens) =====================
+local function kingLooksUp(S, kg, t, lt)
+  local E = H.WS.E
+  local tgt = E and H.rider(E).Position or O + V3(-30, 60, -40)
+  H.place(kg, KINGSTAND, V3(tgt.X, 0, tgt.Z))
+  local hp = kingHead(kg)
+  local pitch = math.atan2(tgt.Y - hp.Y, (V3(tgt.X, 0, tgt.Z) - V3(hp.X, 0, hp.Z)).Magnitude)
+  pose(kg, mix(P.calm, {neck = {pitch * 0.55, 0, 0}, waist = {pitch * 0.15, 0, 0}, rs = {0.15, 0, 0.15}, ls = {0.15, 0, -0.15}}, 1, lt, 1))
+  H.talk(kg, t, "King", {LeftLipCornerPuller = 0.7, RightLipCornerPuller = 0.45, LeftCheekRaiser = 0.4, RightCheekRaiser = 0.25, LeftEyeClosed = 0.15, RightEyeClosed = 0.12})
+  local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(0.4, 4.1, 2.4)) * ANG(0, 0, rad(90))) end
+end
+L.kingLooksUp = kingLooksUp
+mk(845, "ct_freeze", function(lt, dur, S, t)
+  local E = H.frozenSquare(t)
+  local kg = act(S, "King")
+  if kg then kingLooksUp(S, kg, t, lt) end
+  local kp = kingHead(kg)
+  local kd = kidOnDragon(S, E, lt, {face = "shocked", faceTo = V3(kp.X, 0, kp.Z), spec = mix(P.lookDown, P.lookDown, 0, lt, 2)})
+  local hp = (kd and kd:FindFirstChild("Head")) and kd.Head.Position or O + V3(0, 60, -30)
+  local dir = (kp - hp).Unit
+  local side = dir:Cross(V3(0, 1, 0)).Unit
+  local cam = hp - dir * 2.6 + side * 1.2 + V3(0, 0.6, 0)
+  local d = (kp - cam).Magnitude
+  local V = math.deg(2 * math.atan(5.2 / d))
+  return look(cam, kp + V3(0, -0.8, 0)), V, 0.0004
+end, {t0 = K.LS[45], t1 = 92.868, far = 0.05, focus = 70, focusR = 12})
+-- 852 (s845b) "It was the key." (closer: the king looking up, calm and amused, in daylight)
+mk(852, "ct_freeze", function(lt, dur, S, t)
+  H.frozenSquare(t)
+  local kg = act(S, "King")
+  if kg then kingLooksUp(S, kg, t, lt) end
+  local kp = kingHead(kg)
+  local E = H.WS.E
+  local tgt = E and H.rider(E).Position or O + V3(-30, 60, -40)
+  local dir = (V3(tgt.X, 0, tgt.Z) - V3(kp.X, 0, kp.Z)).Unit
+  local side = dir:Cross(V3(0, 1, 0))
+  local u = sm(-0.15, dur + 0.15, lt)
+  return look(kp + dir * lerp(4.4, 3.9, u) + side * 1.4 + V3(0, 1.2, 0), kp + V3(0, 0.1, 0)), 36, 0.0006
+end, {t0 = 92.868, t1 = K.LS[46], far = 0.35, focus = 4.4, focusR = 2.5})
+
+-- ===================== 846 He pulled a second golden key from his collar (medium, slight push; it glints) =====================
+local DRAW0, DRAW1 = 94.7, 95.75
+local function kingKey(S, kg, draw, turn)
+  local kc = kg:FindFirstChild("ChainKey"); if not kc then return end
+  CA.kingKey(kg, draw > 0.02 and 1 or 0)
+  local rh = kg:FindFirstChild("RightHand"); local ut = kg:FindFirstChild("UpperTorso")
+  if not (rh and ut) then return end
+  local collar = ut.CFrame * CF(0, ut.Size.Y * 0.42, -ut.Size.Z * 0.4)
+  local inHand = rh.CFrame * CF(0, -0.7, -0.3) * ANG(pi, 0, 0) * ANG(0, (turn or 0) * pi / 2, 0)
+  local keyCF = collar:Lerp(inHand, draw)
+  local key = kc:FindFirstChild("Key2"); if key then key:PivotTo(keyCF * CF(0, -0.9, 0)) end
+  -- the chain hangs from his neck to the key's bow
+  local a, b = collar.Position + V3(0, 0.5, 0), (keyCF * CF(0, 0.9, 0)).Position
+  local i = 0
+  for _, c in ipairs(kc:GetChildren()) do
+    if c.Name == "Chain" then
+      i += 1
+      local u0 = (i - 1) / 10; local u1 = i / 10
+      local p0 = a:Lerp(b, u0) - V3(0, 0.6 * sin(pi * u0), 0); local p1 = a:Lerp(b, u1) - V3(0, 0.6 * sin(pi * u1), 0)
+      c.Size = V3(0.12, 0.12, (p1 - p0).Magnitude + 0.05); c.CFrame = CFrame.lookAt((p0 + p1) / 2, p1 + V3(0, 0, 1e-4))
+    end
+  end
+  return keyCF
+end
+L.kingKey = kingKey
+mk(846, "ct_freeze", function(lt, dur, S, t)
+  H.frozenSquare(t)
+  local kg = act(S, "King")
+  local draw = sm(DRAW0, DRAW1, t)
+  if kg then
+    H.place(kg, KINGSTAND, SOUP + V3(-10, 0, 0.5))
+    pose(kg, mix(mix(P.calm, P.keyDraw, sm(DRAW0 - 0.3, DRAW0 + 0.2, t)), P.keyTurn, draw, lt, 1))
+    H.fc(kg, {LeftLipCornerPuller = 0.85, RightLipCornerPuller = 0.55, LeftCheekRaiser = 0.45, RightCheekRaiser = 0.3, LeftEyeClosed = 0.2, RightEyeClosed = 0.15, LeftBrowLowerer = 0.25})
+    kingKey(S, kg, draw, 0)
+    local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(0.4, 4.1, 2.4)) * ANG(0, 0, rad(90))) end
+  end
+  if S._cGlint and t > DRAW1 and not S._cGlinted then S._cGlinted = true; S._cGlint:Emit(18) end
+  if S._cGlint and kg and kg:FindFirstChild("RightHand") then S._cGlint.Parent.CFrame = kg.RightHand.CFrame * CF(0, -1.4, -0.3) end
+  local kp = kingHead(kg)
+  local u = sm(-0.15, dur + 0.15, lt)
+  return look(kp + V3(lerp(-7.4, -6.2, u), -1.6, 1.4), kp + V3(0, -1.6, 0)), 46, 0.0008
+end, {init = function(S)
+  local f = H.props()
+  local g = K.part(f, "GlintAt", V3(0.3, 0.3, 0.3), CF(0, -500, 0), C(255, 255, 255)); g.Transparency = 1
+  S._cGlint = K.emitter(g, "Glint", {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 240, 180), le = 1, li = 0, s0 = 1.8, s1 = 0, a0 = 0, a1 = 0.2, l0 = 0.4, l1 = 0.6, v0 = 0, v1 = 0.5, spread = 180})
+  S._cGlinted = false
+end, far = 0.3, focus = 7, focusR = 3})
+
+-- ===================== 847 He turned it once (low angle past the key; a thin ring of light runs from the key up to the dragon) =====================
+local TURN = 97.0
+mk(847, "ct_freeze", function(lt, dur, S, t)
+  local E = H.frozenSquare(t)
+  local kg = act(S, "King")
+  local keyCF
+  if kg then
+    H.place(kg, KINGSTAND, SOUP + V3(-10, 0, 0.5))
+    pose(kg, mix(P.keyTurn, P.keyTurn, 0, lt, 1))
+    H.fc(kg, {LeftLipCornerPuller = 0.85, RightLipCornerPuller = 0.55, LeftCheekRaiser = 0.45, RightCheekRaiser = 0.3, LeftEyeClosed = 0.2, RightEyeClosed = 0.15, LeftBrowLowerer = 0.25})
+    keyCF = kingKey(S, kg, 1, sm(TURN, TURN + 0.18, t))
+  end
+  local kpos = keyCF and keyCF.Position or SOUP + V3(2, 6, 0)
+  local eye = E and H.eye(E, 1) or O + V3(0, 50, -40)
+  local r = H.ring("KeyRing")
+  local u = clamp((t - TURN - 0.12) / 0.95, 0, 1)
+  local p = kpos:Lerp(eye, u ^ 1.25)
+  local dir = (eye - kpos).Unit
+  if t > TURN + 0.12 then X.ringSet(r, CFrame.lookAt(p, p + dir) * ANG(rad(90), 0, 0), lerp(0.8, 3.4, u), 1 - 0.3 * u, 0.22) end
+  local r2 = H.ring("KeyRing2")
+  local u2 = clamp((t - TURN - 0.3) / 0.95, 0, 1)
+  local p2 = kpos:Lerp(eye, u2 ^ 1.25)
+  if t > TURN + 0.3 then X.ringSet(r2, CFrame.lookAt(p2, p2 + dir) * ANG(rad(90), 0, 0), lerp(0.6, 2.6, u2), 0.7 - 0.3 * u2, 0.16) end
+  -- the camera sits low past the key, then tilts up the line after the ring
+  local cam = kpos - dir * 3.4 + V3(0, -1.6, 0) + dir:Cross(V3(0, 1, 0)).Unit * 1.4
+  local aim = kpos:Lerp(eye, clamp(u * 1.1, 0, 0.9))
+  return look(cam, aim), lerp(50, 58, u), 0.001
+end, {far = 0.05, focus = 4, focusR = 200})
+
+-- ===================== 848 Under my feet, the frozen (the kid's shocked face as he looks down; a fast tilt down past his shoes to the scales) =====================
+mk(848, "ct_freeze", function(lt, dur, S, t)
+  local E = H.frozenSquare(t)
+  local kd = kidOnDragon(S, E, lt, {face = "shocked", spec = mix(P.lookDown, P.gasp, 0.35, lt, 2)})
+  local hp = (kd and kd:FindFirstChild("Head")) and kd.Head.Position or O + V3(0, 60, -30)
+  local fwd = E and H.rider(E).LookVector or V3(1, 0, 0)
+  fwd = V3(fwd.X, 0, fwd.Z).Unit
+  local tilt = sm(0.75, 1.05, lt)
+  local cam = hp + fwd * 3.0 + V3(0, 0.1, 0)
+  local aim = (hp + V3(0, -0.1, 0)):Lerp(hp + V3(0, -5.2, 0) + fwd * 0.6, tilt)
+  if S._cRumble then S._cRumble.Rate = 0 end
+  return look(cam, aim), lerp(42, 50, tilt), 0.001 + 0.004 * sm(0.3, dur, lt) + 0.02 * (tilt - sm(1.05, 1.4, lt))
+end, {far = 0.4, focus = 3, focusR = 2})
+
+-- ===================== 849 dragon opened its eyes (CLIFF: the huge gold eye snaps open, the kid tiny in its reflection; hard cut on "eyes.") =====================
+local OPEN = 100.42
+mk(849, "ct_freeze", function(lt, dur, S, t)
+  local aw = sm(OPEN, OPEN + 0.12, t)
+  local E = H.frozenSquare(t, {awake = aw})
+  local eye, ep = E and H.eye(E, 1) or O, nil
+  if E then eye, ep = H.eye(E, 1) end
+  local out = V3(0, 0, 1)
+  if ep and E then out = (ep.Position - H.rider(E).Position); out = V3(out.X, 0, out.Z).Unit end
+  -- the kid's reflection on the cornea (a tiny dark copy, standing on the dragon's back behind the camera)
+  local ref = S._cRef
+  if ref then ref:PivotTo(CFrame.lookAt(eye + out * 2.32 + V3(0.15, 0.25, 0), eye + out * 10) * CF(0, 0, 0)) ; H.hide(ref, aw < 0.6) end
+  local z = sm(OPEN, OPEN + 0.08, t)
+  local cam = eye + out * 6.6 + V3(0, 0.3, 0)
+  return look(cam, eye + out * 1.2), lerp(32, 30.4, z), 0.0006 + 0.01 * (z - sm(OPEN + 0.08, OPEN + 0.4, t))
+end, {init = function(S)
+  local f = H.props()
+  local kd = S.stage:FindFirstChild("Kid")
+  if kd then
+    local ok, c = pcall(function() local m = kd:Clone(); m.Parent = f; m:ScaleTo(m:GetScale() * 0.075); return m end)
+    if ok and c then
+      for _, d in ipairs(c:GetDescendants()) do if d:IsA("BasePart") then d.Anchored = true; d.Color = d.Color:Lerp(C(40, 24, 16), 0.55); d.Transparency = math.max(d.Transparency, 0.35); d.CastShadow = false end; if d:IsA("Decal") then d.Transparency = 0.5 end end
+      S._cRef = c
+    end
+  end
+end, pad = 0.1, far = 0.6, focus = 6.4, focusR = 1.4})
+
+return L

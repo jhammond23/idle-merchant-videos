@@ -1,0 +1,499 @@
+-- ReplicatedStorage.ShotLib_CT1 (Claude, 12-12): "I FROZE THE WHOLE TOWN" shots 801-821 (+851 = s810b). Before the freeze, except frame 0.
+local L = {}
+local RS = game:GetService("ReplicatedStorage")
+local H = require(RS:WaitForChild("CTShot"):Clone())
+local K, CA, X, W = H.K, H.CA, H.X, H.W
+local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
+local C = Color3.fromRGB
+local rad, sin, cos, clamp, pi, abs = math.rad, math.sin, math.cos, math.clamp, math.pi, math.abs
+local sm, lerp, look = H.sm, H.lerp, H.look
+local O = H.O
+local P = H.P
+local mk = function(n, light, fn, o) return H.mk(L, n, light, fn, o) end
+local act, pose, mix, face = H.act, H.pose, H.mix, H.face
+local GR = K.O.inside + V3(0, 0, 90)          -- gear room origin
+local KEYSPOT = GR + V3(5.7, 5.36, 0)
+local SOUP = K.O.soup
+local SEAT = SOUP + V3(4.6, -0.45, 0)          -- the king seated in his high chair (feet pos for CA.place), facing west
+local function ease(x) x = clamp(x, 0, 1); return x * x * (3 - 2 * x) end
+
+local liveSquare, frozenSquare, kidProps = H.liveSquare, H.frozenSquare, H.kidProps
+-- ===================== 801 FRAME 0 =====================
+-- the frozen square at noon: the kid large in front holding the golden key up; behind him the dragon frozen mid-flight, its fire an
+-- amber glass ribbon down to the square, pigeons hanging, the fountain frozen like glass, the clock tower behind. Crash zoom in 10 %.
+local KF0 = O + V3(3.5, 0, 21)
+mk(801, "ct_f0", function(lt, dur, S, t)
+  frozenSquare(t)
+  local kd = act(S, "Kid")
+  if kd then
+    H.place(kd, KF0, KF0 + V3(1.2, 0, 10))
+    pose(kd, mix(P.keyUp, P.keyUp, 0, lt + 3, 2)); face(kd, "grin1")
+    kidProps(S, kd, {key = "up", broom = "left"})
+  end
+  local pr = act(S, "Prince"); if pr then H.princeFrozen(S, pr) end
+  local kg = act(S, "King"); if kg then H.kingFrozen(S, kg) end
+  local z = sm(0, 0.3, lt)
+  local V = lerp(74, 66, z) - 1.5 * sm(0.3, dur, lt)
+  local cam = O + V3(H.knob(1, 6.8), H.knob(2, 1.25), H.knob(3, 32.5))
+  return look(cam, O + V3(H.knob(4, 0), H.knob(5, 31), H.knob(6, -40))), V, 0.0015
+end, {init = function(S) H.motes(O + V3(0, 14, 10), V3(70, 30, 70)) end, far = 0.12, focus = 12, focusR = 200, settle = 3})
+
+-- ===================== 802 the giant clock face, stuck at XII (worm's-eye tilt up the tower, snap zoom on the hands) =====================
+mk(802, "ct_noon", function(lt, dur, S, t)
+  liveSquare(t, {droot = CFrame.lookAt(K.O.tower + V3(-160 + 120 * lt, 190, -90), K.O.tower + V3(100, 190, -40)) * ANG(0, 0, rad(-10))})
+  local cc = H.clockCentre()
+  local tilt = sm(-0.1, 1.1, lt)
+  local aim = (K.O.tower + V3(0, 26, 16)):Lerp(cc + V3(0, 1.5, 0), tilt)
+  local z = sm(1.45, 1.75, lt)
+  local V = lerp(lerp(78, 70, tilt), 21, z)
+  local cam = O + V3(7, 1.6, -50)
+  return look(cam, aim), V, 0.002 + 0.012 * (sm(1.45, 1.6, lt) - sm(1.6, 1.9, lt))
+end, {far = 0.05, focus = 140, focusR = 200})
+
+-- ===================== 803 I started it: the kid at the top of the tower beside the pendulum as it swings once =====================
+local pendulum = H.pendulum
+mk(803, "ct_tower", function(lt, dur, S, t)
+  H.freezeAll(false)
+  local sw = cos(pi * sm(-0.15, dur + 0.15, lt)) * rad(16)
+  pendulum(sw)
+  local kd = act(S, "Kid")
+  if kd then
+    H.place(kd, GR + V3(11.5, 0, -11), GR + V3(4.4, 0, -6.2))
+    pose(kd, mix(P.lookup, P.gasp, sm(0.2, 0.9, lt) * 0.6, lt, 3)); face(kd, "determined")
+    kidProps(S, kd, {broom = "left"})
+  end
+  local u = sm(-0.15, dur, lt)
+  local cam = (GR + V3(-2, 5.5, -24)):Lerp(GR + V3(7.5, 4.6, -16.5), u)
+  return look(cam, GR + V3(lerp(5, 10.6, u), lerp(5, 4.2, u), lerp(-6, -11, u))), lerp(64, 52, u), 0.002
+end, {far = 0.2, focus = 10, focusR = 14})
+
+-- ===================== 804 the whole town stopped (flash-forward): bird's-eye whip pan onto the busy square, everything snaps still =====================
+local SNAP = 5.88
+mk(804, "ct_noon", function(lt, dur, S, t)
+  local frozen = t >= SNAP
+  H.freezeAll(frozen)
+  H.hands(0)
+  H.crowd(math.min(t, SNAP), "busy", {sub = "early"})
+  H.fountain(frozen and 1 or 0, t)
+  H.flockAt(math.min(t, SNAP), nil, 5.25)
+  local rb = H.WS.ribbon; if rb then H.hide(rb.model, true) end
+  H.dragonFly(CFrame.lookAt(O + V3(-220 + 90 * math.min(t - 5.14, SNAP - 5.14), 120, 140), O + V3(200, 120, 160)), math.min(t, SNAP) * 1.0, 1)
+  -- the juggler's balls and a falling apple (props built at init)
+  local pr = S._cProps
+  if pr then
+    local jg
+    for _, m in ipairs(H.crowdList()) do if m:GetAttribute("Role") == "juggler" then jg = m; break end end
+    if jg and jg:FindFirstChild("Head") then X.ballsPose(pr.balls, jg.Head.Position + V3(0, 0.6, -1.2), math.min(t, SNAP)) end
+    local fall = clamp(math.min(t, SNAP) - 5.45, 0, 1)
+    pr.apple.CFrame = CF(pr.apple0 - V3(0, 16 * fall * fall, 0) * 0.5)
+  end
+  if frozen then S._cover = nil; K.light("ct_freeze") end
+  local a = rad(-50) * (1 - sm(-0.15, 0.4, lt))
+  local up = V3(sin(a), 0, -cos(a))
+  local h = lerp(170, 150, sm(-0.15, dur, lt))
+  return CFrame.lookAt(O + V3(0, h, 8), O + V3(0, 0, 6), up), 62, 0.001 + 0.02 * (1 - sm(-0.1, 0.35, lt))
+end, {init = function(S)
+  local f = H.props()
+  local apple0 = O + V3(64, 4.4, -18)
+  S._cProps = {balls = X.balls(f, 4), apple = K.ball(f, "Apple", 0.7, apple0, C(214, 40, 40), Enum.Material.SmoothPlastic), apple0 = apple0}
+end, far = 0.03, focus = 150, focusR = 200})
+
+-- ===================== 805 the king pays a bag of gold (low angle past the bag, the king grinning) =====================
+mk(805, "ct_noon", function(lt, dur, S, t)
+  liveSquare(t, {dragon = false})
+  local kg = act(S, "King")
+  if kg then
+    H.place(kg, SOUP + V3(3.6, 0, 0), SOUP + V3(-10, 0, 1))
+    local u = sm(-0.15, 0.45, lt)
+    pose(kg, mix(P.calm, P.bagUp, u, lt, 1))
+    H.fc(kg, {LeftLipCornerPuller = 1, RightLipCornerPuller = 1, LeftCheekRaiser = 0.7, RightCheekRaiser = 0.7, JawDrop = 0.25 + 0.1 * sin(lt * 9), LeftBrowRaiser = 0.5, RightBrowRaiser = 0.5})
+    local bag = act(S, "HeldBag"); if bag then H.hold(kg, "RightHand", bag, CF(0, -1.35, 0) * ANG(rad(sin(lt * 7) * 6), 0, 0)) end
+    local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(0.4, 4.1, 2.4)) * ANG(0, 0, rad(90))) end
+  end
+  local hp = kg and kg:FindFirstChild("Head") and kg.Head.Position or SOUP + V3(3.6, 6.5, 0)
+  local u = sm(-0.15, dur + 0.15, lt)
+  local cam = SOUP + V3(lerp(-6.2, -5.4, u), 2.4, lerp(-3.4, -2.8, u))
+  return look(cam, hp + V3(0.4, 0.9, 0.4)), 58, 0.002
+end, {far = 0.25, focus = 8, focusR = 6})
+
+-- ===================== 806 to whoever starts the clock: tracking down the long queue to the tower door =====================
+mk(806, "ct_noon", function(lt, dur, S, t)
+  local u = sm(-0.15, dur + 0.15, lt)
+  liveSquare(t, {droot = CFrame.lookAt(K.O.tower + V3(-120 + 90 * lt, 120, -110), K.O.tower + V3(160, 128, -60)) * ANG(rad(4), 0, rad(-14))})
+  local pr = act(S, "Prince")
+  if pr then
+    H.place(pr, O + V3(5.5, 0, -63.5), O + V3(-10, 0, -60))
+    pose(pr, mix(P.arms, P.arms, 0, lt, 5)); face(pr, "smug")
+    local b = act(S, "PrinceBucket"); if b then H.hold(pr, "RightHand", b, CF(0, -1.4, 0)) end
+  end
+  local cam = (O + V3(-50, 5.2, -39)):Lerp(O + V3(-24, 5.6, -50), u)
+  return look(cam, O + V3(lerp(-6, 0, u), lerp(9, 12, u), -72)), 64, 0.003
+end, {far = 0.1, focus = 30, focusR = 60})
+
+-- ===================== 807 the three portraits (slow slide along: 100 years, 50 years, 1 year — the same young face) =====================
+local HALL = K.O.hall
+mk(807, "ct_hall", function(lt, dur, S, t)
+  H.freezeAll(false)
+  local u = sm(-0.15, dur + 0.15, lt)
+  local x = lerp(-21, 20, u)
+  return look(HALL + V3(x, 17.2, -2.6), HALL + V3(x + 1.5, 17.6, -16)), 44, 0.0015
+end, {far = 0.1, focus = 14, focusR = 10})
+
+-- ===================== 808 the royal soup: the king's happy slurp, then a quick tilt to two townsfolk nodding =====================
+local seat = H.seat
+mk(808, "ct_noon", function(lt, dur, S, t)
+  liveSquare(t, {dragon = false})
+  local kg = act(S, "King")
+  local hp = SOUP + V3(4.6, 6, 0)
+  if kg then
+    local sl = 0.5 + 0.5 * sin(lt * 5)
+    seat(kg, mix(P.sitHand, P.slurp, 0.75 + 0.25 * sl, nil), lt, 1)
+    H.fc(kg, {Funneler = 0.9, JawDrop = 0.15, LeftEyeClosed = 0.85, RightEyeClosed = 0.85, LeftCheekRaiser = 0.6, RightCheekRaiser = 0.6, BrowLowerer = 0})
+    local sp = act(S, "Spoon"); if sp then H.hold(kg, "RightHand", sp, CF(0, -0.4, -0.2) * ANG(rad(-70), 0, 0)) end
+    hp = kg:FindFirstChild("Head") and kg.Head.Position or hp
+  end
+  -- two townsfolk by the table nod knowingly (the two watchers nearest the table's south end)
+  for _, m in ipairs(H.crowdList()) do
+    if m:GetAttribute("Role") == "watch" and (m:GetAttribute("Idx") or 0) % 2 == 0 then
+      local nod = sin(lt * 7) * 0.25
+      pose(m, {neck = {0.05 + nod, 0, 0}, rs = {0.6, 0, 1.0}, re = {1.7, 0, 0}, ls = {0.6, 0, -1.0}, le = {1.7, 0, 0}}); face(m, "wise")
+    end
+  end
+  local pan = sm(1.55, 1.95, lt)
+  local cam = hp + V3(-3.6, -0.2, 1.4)
+  local nodAt = SOUP + V3(-8, 5, 9)
+  local aim = (hp + V3(0, -0.4, 0)):Lerp(nodAt, pan)
+  return look(cam + V3(0, 0, 0) - V3(0, 0, pan * 1.5), aim), lerp(34, 44, pan), 0.0015 + 0.012 * (sm(1.55, 1.7, lt) - sm(1.7, 1.95, lt))
+end, {far = 0.3, focus = 4, focusR = 4})
+
+-- ===================== 809 the blacksmith hit the clock so hard (low angle from the cobbles; sparks) =====================
+local SMITHAT = O + V3(10.5, 0, -64.6)
+local HIT = 15.952
+mk(809, "ct_noon", function(lt, dur, S, t)
+  liveSquare(t, {dragon = false})
+  local sm_ = act(S, "Blacksmith")
+  if sm_ then
+    H.place(sm_, SMITHAT, SMITHAT + V3(0, 0, -10))
+    local wind = sm(-0.15, HIT - K.LS[9] - 0.25, lt)
+    local strike = sm(HIT - K.LS[9] - 0.2, HIT - K.LS[9], lt)
+    local spec = mix(mix(P.stand, P.windup, wind), P.swing, strike, lt, 4)
+    pose(sm_, spec); face(sm_, strike > 0.5 and "shout" or "angry")
+    local hm = act(S, "Hammer"); if hm then H.hold(sm_, "RightHand", hm, CF(0, -0.3, 0) * ANG(rad(-90), 0, 0) * CF(0, -0.6, 0)) end
+  end
+  if S._cSpark and t >= HIT and not S._cSparked then S._cSparked = true; S._cSpark:Emit(90) end
+  local u = sm(-0.15, dur + 0.15, lt)
+  return look(O + V3(17.5, 0.7, lerp(-52, -54, u)), O + V3(9.5, 7.5, -70)), 62, 0.002 + 0.03 * (sm(HIT - K.LS[9], HIT - K.LS[9] + 0.05, lt) - sm(HIT - K.LS[9] + 0.05, HIT - K.LS[9] + 0.4, lt))
+end, {init = function(S)
+  local f = H.props()
+  local hp = K.part(f, "SparkAt", V3(0.5, 0.5, 0.5), CF(O + V3(10.5, 6.8, -69.6)), C(255, 255, 255)); hp.Transparency = 1
+  S._cSpark = K.emitter(hp, "Sparks", {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = ColorSequence.new(C(255, 240, 160), C(255, 140, 40)), le = 1, li = 0,
+    s0 = 0.5, s1 = 0.1, a0 = 0, a1 = 0.3, l0 = 0.3, l1 = 0.7, v0 = 14, v1 = 30, spread = 70, acc = V3(0, -40, 0), dir = Enum.NormalId.Back})
+  S._cSparked = false
+end, far = 0.1, focus = 10, focusR = 12})
+
+-- ===================== 810 his hammer bounced back (whip pan with the flying hammer, ending wide on the forge) =====================
+local FLY0, FLY1 = 16.70, 18.42
+local function anvilTop()
+  local fg = workspace.CT:FindFirstChild("Forge"); return fg and fg:GetAttribute("AnvilTop") or K.O.forge + V3(0, 5, 0)
+end
+local function hammerAt(t)
+  local a = O + V3(10.5, 7.2, -68.6); local b = anvilTop() + V3(0, 0.5, 0)
+  local u = clamp((t - FLY0) / (FLY1 - FLY0), 0, 1)
+  local p = a:Lerp(b, u) + V3(0, 48 * 4 * u * (1 - u), 0)
+  local spin = u * 7 * pi
+  local land = (u >= 1) and 1 or 0
+  return CF(p) * ANG(spin * (1 - land), 0, 0) * (land == 1 and ANG(0, rad(30), rad(90)) or CF()), u
+end
+mk(810, "ct_noon", function(lt, dur, S, t)
+  liveSquare(t, {dragon = false})
+  local sm_ = act(S, "Blacksmith")
+  if sm_ then H.place(sm_, SMITHAT, SMITHAT + V3(0, 0, -10)); pose(sm_, mix(P.swing, P.stunned, sm(0, 0.5, lt), lt, 4)); face(sm_, "shock") end
+  local hm = act(S, "Hammer")
+  local cf, u = hammerAt(t)
+  if hm then hm:PivotTo(cf * CF(0, -2.2, 0)) end
+  if S._cDust and t >= FLY1 and not S._cDusted then S._cDusted = true; S._cDust:Emit(40) end
+  local cam = O + V3(-8, 9, -4)
+  local target = cf.Position:Lerp(K.O.forge + V3(0, 6, 0), sm(FLY1 - 0.15, FLY1 + 0.3, t) * 0.6)
+  local V = lerp(56, 40, sm(FLY1 - 0.5, FLY1, t))
+  return look(cam, target), V, 0.002 + 0.02 * (sm(FLY1, FLY1 + 0.05, t) - sm(FLY1 + 0.05, FLY1 + 0.35, t))
+end, {init = function(S)
+  local f = H.props()
+  local d = K.part(f, "AnvilDust", V3(1, 1, 1), CF(anvilTop()), C(255, 255, 255)); d.Transparency = 1
+  S._cDust = K.emitter(d, "Clang", {rate = 0, col = C(255, 226, 170), tex = "rbxasset://textures/particles/sparkles_main.dds", le = 1, li = 0, s0 = 0.5, s1 = 0.1, a0 = 0, a1 = 0.4, l0 = 0.3, l1 = 0.6, v0 = 10, v1 = 22, spread = 80, acc = V3(0, -30, 0)})
+  S._cDusted = false
+end, t0 = K.LS[10], t1 = 18.626, far = 0.05, focus = 60, focusR = 120})
+-- 851 (s810b) ...to his forge: the blacksmith's face drops (empty hands, the hammer far away)
+mk(851, "ct_noon", function(lt, dur, S, t)
+  liveSquare(t, {dragon = false})
+  local sm_ = act(S, "Blacksmith")
+  local hp = SMITHAT + V3(0, 7.4, 0)
+  if sm_ then
+    H.place(sm_, SMITHAT, SMITHAT + V3(-4, 0, 10))
+    pose(sm_, mix(P.stunned, {neck = {-0.15, 0.3, 0}, rs = {0.9, 0, 0.5}, re = {1.6, 0, 0}, ls = {0.9, 0, -0.5}, le = {1.6, 0, 0}}, sm(0, 0.35, lt), lt, 4))
+    H.fc(sm_, {JawDrop = 0.9, LeftUpperLidRaiser = 0.9, RightUpperLidRaiser = 0.9, LeftBrowRaiser = 1, RightBrowRaiser = 1, LowerLipDepressor = 0.6})
+    hp = sm_:FindFirstChild("Head") and sm_.Head.Position or hp
+    local hm = act(S, "Hammer"); if hm then hm:PivotTo(CF(0, -500, 0)) end
+  end
+  return look(hp + V3(-1.6, -0.3, 4.2), hp + V3(0, -0.2, 0)), lerp(34, 30, sm(0, dur, lt)), 0.0015
+end, {t0 = 18.626, t1 = K.LS[11], far = 0.4, focus = 4.5, focusR = 4})
+
+-- ===================== 811 the young prince shouted (Dutch tilt, low: the bully's first look; he stomps toward the tower) =====================
+local PRINCEAT = O + V3(2, 0, -57)
+mk(811, "ct_noon", function(lt, dur, S, t)
+  liveSquare(t, {dragon = false})
+  local pr = act(S, "Prince")
+  local hp = PRINCEAT + V3(0, 4.4, 0)
+  if pr then
+    local u = sm(-0.15, dur + 0.15, lt)
+    local p = PRINCEAT + V3(0, 0, lerp(6, 1.5, u))
+    H.place(pr, p, p + V3(0, 0, -10))
+    local st = sin(lt * 7)
+    pose(pr, {waist = {0.08, 0, 0}, neck = {0.15, 0, 0}, rh = {0.6 * math.max(0, st), 0, 0.05}, rk = {-0.7 * math.max(0, st), 0, 0}, lh = {0.6 * math.max(0, -st), 0, -0.05}, lk = {-0.7 * math.max(0, -st), 0, 0},
+      ls = {0.3, 0, -0.7}, le = {1.9, 0, 0}, rs = {0.3, 0, 0.7}, re = {1.9, 0, 0}})
+    H.fc(pr, {BrowLowerer = 1, LeftLipCornerPuller = 0.2, JawDrop = 0.1, LowerLipDepressor = 0.5})
+    hp = pr:FindFirstChild("Head") and pr.Head.Position or hp
+  end
+  return look(hp + V3(2.6, -3.6, -5.6), hp + V3(0, 0.3, 0)) * ANG(0, 0, rad(14)), 66, 0.002
+end, {far = 0.25, focus = 6, focusR = 8})
+
+-- ===================== 812 "Clock, I order you to tick!" (worm's-eye past the prince up to the giant clock face; lip sync) =====================
+mk(812, "ct_noon", function(lt, dur, S, t)
+  liveSquare(t, {dragon = false})
+  local pr = act(S, "Prince")
+  local hp = PRINCEAT + V3(0, 4.4, 0)
+  if pr then
+    H.place(pr, PRINCEAT, PRINCEAT + V3(-1.5, 0, -10))
+    pose(pr, mix(P.pointup, P.shout, 0.35 + 0.15 * sin(lt * 6), lt, 5))
+    H.talk(pr, t, "Prince", {BrowLowerer = 0.9})
+    hp = pr:FindFirstChild("Head") and pr.Head.Position or hp
+  end
+  local u = sm(-0.15, dur + 0.15, lt)
+  local cam = PRINCEAT + V3(lerp(6.4, 5.6, u), 0.8, lerp(1.2, 0.6, u))
+  return look(cam, (hp + V3(0, 1, 0)):Lerp(H.clockCentre(), 0.38)), 74, 0.002
+end, {far = 0.05, focus = 8, focusR = 200})
+
+-- ===================== 813 the clock did not tick (high angle from the clock down on the tiny prince; a feather drifts past) =====================
+mk(813, "ct_noon", function(lt, dur, S, t)
+  liveSquare(t, {dragon = false})
+  local pr = act(S, "Prince")
+  if pr then H.place(pr, PRINCEAT, PRINCEAT + V3(0, 0, -10)); pose(pr, mix(P.pointup, P.stand, sm(0.4, 1.2, lt), lt, 5)); H.fc(pr, {BrowLowerer = 0.6, JawDrop = 0.2}) end
+  local fe = S._cFeather
+  if fe then
+    local u = lt + 0.15
+    fe.CFrame = CF(O + V3(3.6 - u * 0.8 + sin(u * 3) * 0.5, 82.5 - u * 2.2, -66.6 + cos(u * 2.4) * 0.3)) * ANG(sin(u * 4) * 0.6, u * 1.5, 0.4)
+  end
+  local u = sm(-0.15, dur + 0.15, lt)
+  return look(O + V3(2.8, lerp(83, 82.2, u), -67.0), PRINCEAT + V3(0, 2, 0)), 40, 0.0015
+end, {init = function(S)
+  local f = H.props()
+  S._cFeather = K.ell(f, "Feather", V3(0.18, 0.06, 1.1), CF(O + V3(3, 82, -66)), C(236, 236, 240), Enum.Material.SmoothPlastic)
+end, far = 0.05, focus = 30, focusR = 60})
+
+-- ===================== 814 I sweep the tower stairs (top-down into the spiral stairwell; dust in the sunbeams) =====================
+local IN = K.O.inside
+mk(814, "ct_tower", function(lt, dur, S, t)
+  H.freezeAll(false)
+  local kd = act(S, "Kid")
+  local i = 19
+  local a = i * (2 * pi / 26)
+  local y = 84 - 2 - i * 0.9 + 0.45
+  local dir = V3(cos(a), 0, sin(a))
+  if kd then
+    local p = IN + dir * 9.2 + V3(0, y, 0)
+    local tang = V3(-sin(a), 0, cos(a))
+    H.place(kd, p, p - tang * 5)
+    local sw = sin(lt * 7)
+    pose(kd, mix(P.sweep, P.sweep, 0, lt, 2)); face(kd, "overlooked")
+    local br = act(S, "Broom")
+    if br then br:PivotTo(CF(p + V3(0, 2.6, 0) - tang * 1.0 + dir * (0.3 + 0.5 * sw)) * ANG(0, -a, 0) * ANG(rad(-35), 0, rad(sw * 18))) end
+  end
+  if S._cPuff and lt > 0 and not S._cPuffed then S._cPuffed = true; S._cPuff:Emit(30) end
+  local spin = lerp(0, 0.35, sm(-0.15, dur + 0.15, lt))
+  local up = V3(cos(spin + 0.6), 0, sin(spin + 0.6))
+  return CFrame.lookAt(IN + V3(0.2, 87, 0.1), IN + V3(0, 0, 0), up), 64, 0.001
+end, {init = function(S)
+  local f = H.props()
+  local a = 19 * (2 * pi / 26)
+  local d = K.part(f, "SweepDust", V3(2, 0.5, 2), CF(IN + V3(cos(a), 0, sin(a)) * 9.2 + V3(0, 84 - 2 - 19 * 0.9 + 0.6, 0)), C(255, 255, 255)); d.Transparency = 1
+  S._cPuff = K.emitter(d, "Puff", {rate = 0, col = C(230, 210, 180), s0 = 0.6, s1 = 2.2, a0 = 0.5, a1 = 0.8, l0 = 1.4, l1 = 2.2, v0 = 1, v1 = 3, spread = 90, acc = V3(0, 0.6, 0)})
+  S._cPuffed = false
+end, far = 0.1, focus = 22, focusR = 40})
+
+-- ===================== 815 the prince dumps my mop bucket on my head (side wide, locked; the queue laughs) =====================
+local KDOOR = O + V3(-1.3, 0, -65.4)
+local PDOOR = O + V3(1.9, 0, -65.0)
+local DUMP = 27.70
+mk(815, "ct_noon", function(lt, dur, S, t)
+  local lau = sm(28.2, 28.6, t)
+  H.WS.laughAt = KDOOR
+  liveSquare(t, {dragon = false, sub = (lau > 0.5) and "laughAtKid" or nil})
+  local kd = act(S, "Kid")
+  if kd then
+    H.place(kd, KDOOR, KDOOR + V3(0.6, 0, 10))
+    local hit = sm(DUMP + 0.35, DUMP + 0.6, t)
+    pose(kd, mix(P.stand, P.drip, hit, lt, 2)); face(kd, hit > 0.5 and "hurt" or "overlooked")
+    kidProps(S, kd, {broom = "left"})
+  end
+  local pr = act(S, "Prince")
+  local tip = sm(DUMP - 0.3, DUMP + 0.25, t)
+  if pr then
+    H.place(pr, PDOOR, PDOOR + V3(-10, 0, 1))
+    pose(pr, mix(mix(P.arms, P.dump, sm(-0.15, 0.5, lt)), P.dump, tip, lt, 5))
+    H.fc(pr, {LeftLipCornerPuller = 1, RightLipCornerPuller = 0.4, LeftEyeClosed = 0.3, RightEyeClosed = 0.3, JawDrop = 0.35 * lau})
+    local b = act(S, "PrinceBucket")
+    if b and kd and kd:FindFirstChild("Head") then
+      local over = kd.Head.Position + V3(0.5, 2.4, 0)
+      b:PivotTo(CF(over) * ANG(0, 0, rad(lerp(0, 150, tip))))
+    end
+  end
+  -- the water: a falling sheet from the bucket onto the kid's head, then a splash
+  local wt = S._cWater
+  if wt and kd and kd:FindFirstChild("Head") then
+    local hp = kd.Head.Position
+    local u = clamp((t - DUMP) / 0.45, 0, 1)
+    for i, d in ipairs(wt) do
+      local fall = clamp(u * 1.4 - i * 0.04, 0, 1)
+      d.CFrame = CF(hp + V3(0.2 + (i % 3) * 0.2 - 0.2, 2.2 - fall * 3.4 + (i % 4) * 0.25, (i % 5) * 0.22 - 0.44))
+      d.Transparency = (u > 0 and fall < 1) and 0.3 or 1
+    end
+    if u >= 0.85 and not S._cSplashed then S._cSplashed = true; S._cSplash:Emit(70) end
+  end
+  return look(O + V3(13.5, 4.4, -57.2), O + V3(-1.5, 4.2, -65.5)), 52, 0.0015
+end, {init = function(S)
+  local f = H.props()
+  S._cWater = {}
+  for i = 1, 22 do local d = K.ell(f, "Splash", V3(0.9, 1.4, 0.9), CF(0, -500, 0), C(170, 214, 245), Enum.Material.Glass); d.Transparency = 1; S._cWater[i] = d end
+  local sp = K.part(f, "SplashAt", V3(1, 0.4, 1), CF(KDOOR + V3(0, 5.2, 0)), C(255, 255, 255)); sp.Transparency = 1
+  S._cSplash = K.emitter(sp, "Splash", {rate = 0, col = C(210, 236, 255), s0 = 0.3, s1 = 0.1, a0 = 0.1, a1 = 0.4, l0 = 0.5, l1 = 0.9, v0 = 8, v1 = 14, spread = 80, acc = V3(0, -40, 0), tex = "rbxasset://textures/particles/sparkles_main.dds", le = 0.4})
+  S._cSplashed = false
+end, far = 0.05, focus = 16, focusR = 30})
+
+-- ===================== 816 I wanted one day when nobody laughed at me (close-up, slow push; hair dripping; the crowd soft behind) =====================
+mk(816, "ct_noon", function(lt, dur, S, t)
+  H.WS.laughAt = KDOOR
+  liveSquare(t, {dragon = false, sub = "laughAtKid"})
+  local kd = act(S, "Kid")
+  local hp = KDOOR + V3(0, 4.3, 0)
+  if kd then
+    H.place(kd, KDOOR, KDOOR + V3(0.6, 0, 10))
+    pose(kd, mix(P.drip, P.drip, 0, lt, 2)); face(kd, "hurt")
+    kidProps(S, kd, {broom = "left"})
+    hp = kd:FindFirstChild("Head") and kd.Head.Position or hp
+  end
+  if S._cDrip then S._cDrip.Parent.CFrame = CF(hp + V3(0, 0.4, 0)) end
+  local u = sm(-0.15, dur + 0.15, lt)
+  return look(hp + V3(0.7, 0.15, lerp(3.6, 2.9, u)), hp + V3(0, 0.05, 0)), lerp(34, 30, u), 0.0012
+end, {init = function(S)
+  local f = H.props()
+  local d = K.part(f, "DripAt", V3(1.1, 0.3, 1.1), CF(0, -500, 0), C(255, 255, 255)); d.Transparency = 1
+  S._cDrip = K.emitter(d, "Drips", {rate = 14, col = C(200, 230, 255), s0 = 0.09, s1 = 0.07, a0 = 0.1, a1 = 0.3, l0 = 0.6, l1 = 0.9, v0 = 0, v1 = 0.5, spread = 10, acc = V3(0, -22, 0), dir = Enum.NormalId.Bottom,
+    shape = Enum.ParticleEmitterShape.Box, tex = "rbxasset://textures/particles/sparkles_main.dds", le = 0.5})
+end, far = 0.6, focus = 3.2, focusR = 1.6})
+
+-- ===================== 817 One morning, I swept up to the gears (pull-back reveal from the kid to the whole gear room) =====================
+mk(817, "ct_tower", function(lt, dur, S, t)
+  H.freezeAll(false)
+  pendulum(sin(t * 1.2) * rad(0))
+  local kd = act(S, "Kid")
+  local rise = sm(-0.15, 0.7, lt)
+  local p = GR + V3(14, lerp(-2.4, 0, rise), -11.4)
+  local hp = p + V3(0, 4.4, 0)
+  if kd then
+    H.place(kd, p, GR + V3(2, 0, 0))
+    pose(kd, mix(P.climbStep, P.lookup, sm(0.4, 1.0, lt), lt, 2)); face(kd, sm(0.6, 1.2, lt) > 0.5 and "shocked" or "overlooked")
+    kidProps(S, kd, {broom = "left"})
+    hp = kd:FindFirstChild("Head") and kd.Head.Position or hp
+  end
+  local u = sm(-0.15, dur + 0.15, lt) ^ 0.8
+  local cam = (hp + V3(-3.2, 0.6, 3.0)):Lerp(GR + V3(19, 17, -19), u)
+  local aim = hp:Lerp(GR + V3(-1, 10, 3), u)
+  return look(cam, aim), lerp(44, 78, u), 0.002
+end, {far = 0.1, focus = 12, focusR = 30})
+
+-- ===================== 818 A golden key with the king's crown (over the kid's shoulder to the key; it glints) =====================
+local KIDGEAR = GR + V3(4.4, 0, -3.6)
+local function keyInGear(S, pull)
+  local key = act(S, "Key1")
+  if key then
+    -- jammed between the great wheel and the pinion: shaft into the mesh (+Z), the crowned bow toward the kid (-Z)
+    key:PivotTo(CF(KEYSPOT + V3(0, 0, -1.8 - 2.2 * (pull or 0))) * ANG(rad(90), 0, 0) * ANG(0, rad(-20), 0))
+  end
+  return key
+end
+L.keyInGear = keyInGear
+mk(818, "ct_tower", function(lt, dur, S, t)
+  H.freezeAll(false)
+  keyInGear(S, 0)
+  local kd = act(S, "Kid")
+  local hp = KIDGEAR + V3(0, 4.4, 0)
+  if kd then
+    H.place(kd, KIDGEAR, KEYSPOT)
+    pose(kd, mix(P.stand, P.leanKey, sm(-0.15, 0.8, lt) * 0.6, lt, 2)); face(kd, "shocked")
+    kidProps(S, kd, {broom = "hide"})
+    hp = kd:FindFirstChild("Head") and kd.Head.Position or hp
+  end
+  if S._cGlint and t > 35.3 and not S._cGlinted then S._cGlinted = true; S._cGlint:Emit(16) end
+  local u = sm(-0.15, dur + 0.15, lt)
+  local cam = hp + V3(lerp(-1.6, -1.2, u), lerp(0.7, 0.5, u), lerp(-3.4, -2.6, u))
+  return look(cam, KEYSPOT + V3(0, 0, -1.2)), lerp(50, 40, u), 0.0012
+end, {init = function(S)
+  local f = H.props()
+  local g = K.part(f, "GlintAt", V3(0.3, 0.3, 0.3), CF(KEYSPOT + V3(0, 0.3, -2.4)), C(255, 255, 255)); g.Transparency = 1
+  S._cGlint = K.emitter(g, "Glint", {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 240, 180), le = 1, li = 0, s0 = 1.6, s1 = 0, a0 = 0, a1 = 0.2, l0 = 0.4, l1 = 0.6, v0 = 0, v1 = 0.5, spread = 180})
+  S._cGlinted = false
+end, far = 0.3, focus = 3.5, focusR = 2.5})
+
+-- ===================== 819 was jammed in the rusty gears (extreme wide: the whole gear train held by one key; the kid small) =====================
+mk(819, "ct_tower", function(lt, dur, S, t)
+  H.freezeAll(false)
+  keyInGear(S, 0)
+  local kd = act(S, "Kid")
+  if kd then H.place(kd, KIDGEAR, KEYSPOT); pose(kd, mix(P.lookup, P.lookup, 0, lt, 2)); face(kd, "shocked"); kidProps(S, kd, {broom = "hide"}) end
+  local u = sm(-0.15, dur + 0.15, lt)
+  return look(GR + V3(lerp(-17, -15, u), 21, -19.5), GR + V3(1, 9, 2)), 82, 0.001
+end, {far = 0.05, focus = 30, focusR = 60})
+
+-- ===================== 820 I pulled the key out and kept it (low angle: a foot on the gear, the yank, the pop, the pocket) =====================
+local POP = 39.30
+mk(820, "ct_tower", function(lt, dur, S, t)
+  H.freezeAll(false)
+  local pull = sm(POP - 0.05, POP + 0.12, t)
+  local kd = act(S, "Kid")
+  local hp = KIDGEAR + V3(0, 4.4, 0)
+  if kd then
+    H.place(kd, KIDGEAR + V3(0.3, 0, -0.4), KEYSPOT)
+    local strain = sin(lt * 30) * 0.03 * (1 - pull)
+    local pocket = sm(39.75, 40.2, t)
+    local spec = mix(mix(P.yank, P.yank, 0), {neck = {-0.3, 0, 0}, rs = {0.4, 0, 0.1}, re = {1.2, 0, 0}, ls = {0.2, 0, -0.1}}, pocket, lt, 2)
+    spec.waist = {(spec.waist and spec.waist[1] or 0) + strain + 0.25 * pull * (1 - pocket), 0, 0}
+    pose(kd, spec); face(kd, pocket > 0.5 and "grin1" or (pull > 0.5 and "shocked" or "determined"))
+    kidProps(S, kd, {broom = "hide"})
+    hp = kd:FindFirstChild("Head") and kd.Head.Position or hp
+    local key = act(S, "Key1")
+    if key then
+      if pull < 1 then keyInGear(S, pull * 0.6)
+      elseif pocket < 0.95 then H.hold(kd, "RightHand", key, CF(0, -0.9, 0) * ANG(pi, 0, 0))
+      else key:PivotTo(CF(0, -500, 0)) end
+    end
+  end
+  if S._cPop and t >= POP and not S._cPopped then S._cPopped = true; S._cPop:Emit(36) end
+  local u = sm(-0.15, dur + 0.15, lt)
+  return look(GR + V3(lerp(1.0, 1.4, u), 1.0, lerp(-9.4, -8.6, u)), hp + V3(0.3, 0.6, 1.2)), 62, 0.0015 + 0.02 * (sm(POP, POP + 0.04, t) - sm(POP + 0.04, POP + 0.3, t))
+end, {init = function(S)
+  local f = H.props()
+  local g = K.part(f, "PopAt", V3(0.3, 0.3, 0.3), CF(KEYSPOT + V3(0, 0, -1.4)), C(255, 255, 255)); g.Transparency = 1
+  S._cPop = K.emitter(g, "Pop", {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = ColorSequence.new(C(255, 230, 150), C(190, 110, 60)), le = 0.8, li = 0.2, s0 = 0.5, s1 = 0.1, a0 = 0, a1 = 0.4, l0 = 0.4, l1 = 0.8, v0 = 6, v1 = 12, spread = 60, acc = V3(0, -20, 0), dir = Enum.NormalId.Front})
+  S._cPopped = false
+end, far = 0.2, focus = 6, focusR = 6})
+
+-- ===================== 821 For one second, nothing made a sound (slow push-in on the great wheel; dust hangs) =====================
+mk(821, "ct_tower2", function(lt, dur, S, t)
+  H.freezeAll(t > 41.2)
+  local kd = act(S, "Kid")
+  if kd then H.place(kd, KIDGEAR + V3(1.2, 0, -1.6), KEYSPOT); pose(kd, mix(P.lookup, P.lookup, 0, 0, 2)); face(kd, "shocked"); kidProps(S, kd, {broom = "hide"}) end
+  local key = act(S, "Key1"); if key then key:PivotTo(CF(0, -500, 0)) end
+  local u = sm(-0.15, dur + 0.15, lt)
+  return look(GR + V3(-2, 10.4, lerp(-21, -13.5, u)), GR + V3(-2, 10.4, 0)), lerp(60, 52, u), 0.0008
+end, {far = 0.1, focus = 15, focusR = 10})
+
+return L
