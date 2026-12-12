@@ -50,7 +50,7 @@ mk(930, "au_drain", function(lt, dur, S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local lift = sm(T.eyes - 0.15, T.eyes + 0.05, t)
   local h, p, d = heroWalk(S, t, {face = (lift > 0.5) and "unbothered" or "down", neck = {-0.22 * (1 - lift), 0, 0}, amp = 0.5})
-  if h then H.heroAura(S, h, t, {trailLen = 2.6, drift = V3(0, 0.7, 0), curl = 0.5}) end
+  if h then H.heroAura(S, h, t, {trailLen = 2.6, drift = V3(0, 0.7, 0), curl = 0.5, gs = H.knob(11, 1.5), gop = H.knob(12, 2.2), light = H.knob(13, 1.2), flow = V3(0, 0.9, 0) - d * 0.4}) end
   local fh = h and h:FindFirstChild("FaceHead")
   local c = fh and fh.Position or (p + V3(0, 4.3, 0))
   local push = sm(0, dur, lt)

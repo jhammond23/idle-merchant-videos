@@ -244,7 +244,7 @@ function H.heroAura(S, m, t, o)
     local eh = S._eyes; if not (eh and eh.F and eh.F.Parent) then eh = X.eyes(m); S._eyes = eh end
     local eon = o.eyes or a.eyes
     if (eon > 0.5) ~= (m:GetAttribute("Silver") == true) then m:SetAttribute("Silver", eon > 0.5 or nil); HEROFACE[m] = nil end
-    X.eyesSet(eh, eon, {t = st, len = o.trailLen or (a.slow and 3.4 or 2.4), life = o.life or (a.slow and 0.9 or 0.5), drift = o.drift, flow = o.flow, curl = o.curl, wisp = 1, ts = a.slow and 0.4 or 1, wscale = o.wscale, glint = o.glint, gs = o.gs, gop = o.gop, topa = o.topa})
+    X.eyesSet(eh, eon, {t = st, len = o.trailLen or (a.slow and 3.4 or 2.4), life = o.life or (a.slow and 0.9 or 0.5), drift = o.drift, flow = o.flow, curl = o.curl, wisp = 1, ts = a.slow and 0.4 or 1, wscale = o.wscale, glint = o.glint, gs = o.gs, gop = o.gop, topa = o.topa, light = o.light})
     X.rim(m, o.rim or a.rim)
     X.backLight(X.sub("Lights"), m, (o.rim or a.rim))
   end
