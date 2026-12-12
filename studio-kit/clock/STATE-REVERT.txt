@@ -1,0 +1,8 @@
+Studio 1d3cb4a4 (CT-Bank.rbxl window, a fresh copy of StudioBank-v2 made for this episode) -- changes by the CT ("I Froze the Whole Town") builder, 12-12.
+NOTHING PUBLISHED. save_place writes back to C:\Users\jake2\Downloads\roblox\story-videos\clock\CT-Bank.rbxl only.
+Workspace attributes at session start: StageModule=Lev3Stage, Slow=3, Seq="1", Preroll=8, FocusPos=nil (+ GolemSha, KitSha, WolfSha, StudioBankBuild untouched).
+CHANGES (revert = undo each):
+ 1. RS.ShotLib_P1/P2/P3 renamed -> RS.Lev3_ShotLib_P1/P2/P3 (parked so the director only loads the CT libs). Revert: rename back.
+ 2. ADDED: workspace.CT (the whole town, tower interior, hall), workspace.Stage children (per shot), terrain round X -10200..-5800 / Z 5800..11200.
+    RS: CTCommon, CTWorld, CTCast, CTFX, CTEmber, CTStills, ShotLib_CT*, CT_LipSync; SS: CTStage. Revert: delete them; terrain: require(RS.CTWorld).purgeTerrain().
+ 3. Workspace attrs set for filming: StageModule=CTStage, FocusPos=(-8000,10,8000). Revert: StageModule=Lev3Stage, FocusPos=nil.
