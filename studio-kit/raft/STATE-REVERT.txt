@@ -22,3 +22,4 @@ No GH_* object, camera or Lighting property touched by the purge (GH_Gate1 still
 - Workspace attributes untouched (Seq=1, StageModule=Lev3Stage, Slow=3, Preroll=8). No Play session used.
 - Saved once to FF-Bank.rbxl (the only file we may save). No generate_* calls. RS.Serpents (Astra's module) not installed yet: FFStills falls back to RS.FFSerpentsStub.
 - 12-11 Gate 2 re-takes: Play stopped; kit e4164fee installed in Edit (FFStage, ShotLib_FF); FFCAM/FF655/FF656 cleared; workspace attrs Seq=1, StageModule=FFStage, Slow=5 (was 3), FocusPos=(64000,10,-1900), Preroll=8. Saved to FF-Bank.rbxl only.
+- 12-11 Gate 3 (remaining serpent shots): Play stopped; kit 3835780f installed in Edit; FFCAM/FF655/FF656 cleared; Slow back to 5 (armada 643-646 and 652 were filmed at Slow=8, the rest at 4). Saved to FF-Bank.rbxl only. 18/18 capture folders used.
