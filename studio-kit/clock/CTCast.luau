@@ -480,17 +480,17 @@ function CA.portraits(hall)
       part(pm, "PaintedColumn", V3(0.9, H2 * 2, 0.4), CF(c + V3(-W2 + 0.8, 0, 0.4)), tn.col, M.Marble)
       for k = 0, 4 do part(pm, "DrapeFold", V3(0.25, H2 * 2, 0.25), CF(c + V3(-W2 + 1.6 + k * 0.45, 0, 0.34)), tn.drape:Lerp(C(0, 0, 0), 0.18), M.Fabric) end
       -- the king's bust
-      local king = CA.king(pm, V3(c.X, 0, c.Z + 1.1), V3(c.X - 0.4, 0, c.Z + 20), {scale = 1.55})
+      local king = CA.king(pm, V3(c.X, 0, c.Z + 1.1), V3(c.X - 0.4, 0, c.Z + 20), {scale = (cv:GetAttribute("KS") or 1.9)})
       CA.pose(king, {neck = {0.04, -0.1, 0}, rs = {0.12, 0, 0.06}, re = {0.35, 0, 0}, ls = {0.12, 0, -0.06}, le = {0.35, 0, 0}})
       CA.face(king, "smile")
       local hd = king:FindFirstChild("Head")
-      local dy = (c.Y + 1.7) - hd.Position.Y
+      local dy = (c.Y + (cv:GetAttribute("KY") or 1.6)) - hd.Position.Y
       king:PivotTo(king:GetPivot() + V3(0, dy, 0))
       local bottom, left, right = c.Y - H2 + 0.05, c.X - W2 + 0.05, c.X + W2 - 0.05
       for _, d in ipairs(king:GetDescendants()) do
         if d:IsA("BasePart") then
           d.Anchored = true
-          if d.Position.Y < bottom or d.Position.X < left or d.Position.X > right then d.Transparency = 1 end
+          if d.Position.Y < bottom or d.Position.X < left or d.Position.X > right or d.Name:find("Leg") or d.Name:find("Foot") then d.Transparency = 1 end
           if tn.mono > 0 and d.Transparency < 1 then local cc = d.Color; local y = 0.3 * cc.R + 0.59 * cc.G + 0.11 * cc.B; d.Color = cc:Lerp(Color3.new(y, y * 0.92, y * 0.8), tn.mono) end
         end
       end
