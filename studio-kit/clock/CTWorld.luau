@@ -475,13 +475,23 @@ function W.tower(par)
   end
   -- the bird's nest wedged in the south hands (twigs, a straw cup, two eggs)
   local N = K.model("Nest", faces.ClockS)
-  local nc = c + V3(0, 88 + 9.2, 17.25 + 1.6)
-  ell(N, "NestCup", V3(3.2, 1.4, 2.6), CF(nc), C(150, 112, 70), M.Grass)
+  local nc = c + V3(0, 88 + 9.4, 17.25 + 2.0)
   local rng = Random.new(8)
-  for i = 1, 22 do local a = rng:NextNumber(0, 2 * pi); local p = nc + V3(cos(a) * 1.5, rng:NextNumber(-0.4, 0.5), sin(a) * 1.1)
-    part(N, "Twig", V3(0.14, 0.14, rng:NextNumber(1.4, 2.6)), CFrame.lookAt(p, p + V3(rng:NextNumber(-1, 1), rng:NextNumber(-0.4, 0.4), rng:NextNumber(-1, 1))), C(110, 80, 50), M.Wood) end
-  ell(N, "Egg", V3(0.6, 0.75, 0.6), CF(nc + V3(-0.4, 0.55, 0.2)), C(210, 230, 236), M.SmoothPlastic)
-  ell(N, "Egg", V3(0.6, 0.75, 0.6), CF(nc + V3(0.35, 0.5, -0.1)), C(210, 230, 236), M.SmoothPlastic)
+  local TW = {C(122, 88, 54), C(104, 74, 46), C(140, 104, 64), C(96, 70, 44)}
+  for layer = 0, 3 do
+    local r0 = 1.05 + layer * 0.28
+    for k = 1, 16 do
+      local a = (k / 16) * 2 * pi + layer * 0.4
+      local p = nc + V3(cos(a) * r0, -0.55 + layer * 0.3, sin(a) * r0 * 0.8)
+      local tw = part(N, "Twig", V3(0.16, 0.16, rng:NextNumber(0.9, 1.6)), CFrame.lookAt(p, p + V3(-sin(a), rng:NextNumber(-0.25, 0.25), cos(a))), TW[rng:NextInteger(1, 4)], M.Wood)
+    end
+  end
+  disc(N, "NestFloor", nc + V3(0, -0.6, 0), 2.4, 0.3, C(86, 62, 40), M.Grass)
+  for i = 1, 14 do local a = rng:NextNumber(0, 2 * pi); local p = nc + V3(cos(a) * 1.7, rng:NextNumber(-0.5, 0.4), sin(a) * 1.3)
+    part(N, "Straw", V3(0.08, 0.08, rng:NextNumber(1.2, 2.4)), CFrame.lookAt(p, p + V3(cos(a), rng:NextNumber(-0.6, 0.1), sin(a))), C(200, 170, 110), M.Fabric) end
+  ell(N, "Egg", V3(0.55, 0.7, 0.55), CF(nc + V3(-0.35, -0.15, 0.1)), C(196, 226, 236), M.SmoothPlastic)
+  ell(N, "Egg", V3(0.55, 0.7, 0.55), CF(nc + V3(0.3, -0.18, -0.15)) * ANG(0, 0, 0.3), C(196, 226, 236), M.SmoothPlastic)
+  part(N, "Feather", V3(0.05, 0.25, 0.9), CF(nc + V3(1.4, 0.2, 0.6)) * ANG(0.3, 0.6, 0.2), C(236, 236, 240), M.SmoothPlastic)
   -- cobwebs across the lower numerals (thin pale strands)
   local CW = K.model("Cobwebs", faces.ClockS)
   local cfc = c + V3(0, 88, 17.25 + 0.5)
