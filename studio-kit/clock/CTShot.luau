@@ -432,6 +432,7 @@ function H.kidProps(S, kd, o)
   local bag = H.act(S, "CarryBag")
   if bag then
     if o.bag == "shoulder" then H.hold(kd, "RightHand", bag, CF(0, 0.2, 0.8))
+    elseif o.bag == "hip" then H.hold(kd, "RightHand", bag, CF(0, -0.75, 0.1) * ANG(0, rad(30), 0))
     elseif o.bagCF then bag:PivotTo(o.bagCF)
     else bag:PivotTo(CF(0, -500, 0)) end
   end

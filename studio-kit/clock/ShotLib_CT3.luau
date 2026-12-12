@@ -101,17 +101,27 @@ end, {far = 0.1, focus = 12, focusR = 8})
 -- ===================== 839 For once, nobody was laughing at me (orbit round the kid on the dragon's back, against the sky; ends on a stop) =====================
 mk(839, "ct_freeze", function(lt, dur, S, t)
   local E = H.frozenSquare(t)
-  local kd = kidOnDragon(S, E, lt, {face = "winning", spec = mix(P.bagShoulder, P.bagShoulder, 0, lt, 2)})
+  -- standing tall on the dragon's back: chest out, the heavy gold bag hanging from his right hand at his hip, the broom planted at his left
+  local WIN = {neck = {0.14, 0, 0}, waist = {-0.06, 0, 0}, rs = {0.12, 0, 0.32}, re = {0.2, 0, 0}, ls = {0.05, 0, -0.1}, rh = {0.05, 0, 0.1}, lh = {-0.05, 0, -0.1}}
+  local kd = act(S, "Kid")
+  if kd and E then
+    local m = H.rider(E)
+    local p = m.Position + V3(0, 0.25, 0)
+    H.place(kd, p, p + m.LookVector * 10)
+    pose(kd, mix(WIN, WIN, 0, lt, 2)); face(kd, "winning")
+    H.kidProps(S, kd, {broom = "left", bag = "hip"})
+  end
   local hp = (kd and kd:FindFirstChild("Head")) and kd.Head.Position or (E and H.rider(E).Position or O) + V3(0, 4.6, 0)
   local fwd = E and H.rider(E).LookVector or V3(1, 0, 0)
   fwd = V3(fwd.X, 0, fwd.Z).Unit
   local base = math.atan2(fwd.Z, fwd.X)
+  -- a high orbit that ends on a stop: the kid, the dragon's spined back and wings, and the tiny frozen town ninety studs below
   local u = 1 - (1 - sm(-0.15, dur + 0.15, lt)) ^ 2.2
-  local a = base + rad(lerp(H.knob(5, -70), H.knob(6, 10), u))
-  -- low and wider: the kid tall on the dragon's back against the sky, the spined back and both wings framing him
-  local cam = hp + V3(cos(a) * H.knob(1, 17), lerp(H.knob(2, -3.0), H.knob(3, -3.6), u), sin(a) * H.knob(1, 17))
-  return look(cam, hp + V3(0, -1.5, 0)), H.knob(4, 62), 0.0008
-end, {far = 0.02, focus = 9, focusR = 4})
+  local a = base + rad(lerp(H.knob(5, -100), H.knob(6, -25), u))
+  local R = H.knob(1, 15)
+  local cam = hp + V3(cos(a) * R, lerp(H.knob(2, 6.0), H.knob(3, 4.0), u), sin(a) * R)
+  return look(cam, hp + V3(0, H.knob(7, -3.2), 0)), H.knob(4, 62), 0.0008
+end, {far = 0.02, focus = 15, focusR = 5, over = {dof = false}})
 
 -- ===================== 840 Nothing moved (the whole frozen town from high above; extreme wide, locked, held) =====================
 mk(840, "ct_freeze", function(lt, dur, S, t)
