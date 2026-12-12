@@ -485,10 +485,22 @@ function CA.hero(par, pos, face, o)
     if a:IsA("Accessory") and a.Name:lower():find("hair") then local hd = a:FindFirstChild("Handle"); if hd then hd.Color = H.hair; if hd:IsA("MeshPart") then hd.TextureID = "" ; hd.Material = M.SmoothPlastic end end end
   end
   local u = sz(m, "UpperTorso"); local l = sz(m, "LowerTorso")
-  -- rolled sleeves (round, moss green) with a darker rolled cuff above the elbow
-  for _, a in ipairs({"LeftUpperArm", "RightUpperArm"}) do local s = sz(m, a); local d = math.min(s.X, s.Z) * 0.86 + 0.06
-    local sl = part(m, "Sleeve", V3(s.Y * 0.62, d, d), CF(), H.moss, M.Fabric, CYLT); CA.weld(m, a, sl, CF(0, s.Y * 0.18, 0) * ANG(0, 0, rad(90)))
-    local cf2 = part(m, "Cuff", V3(0.16, d + 0.07, d + 0.07), CF(), H.moss2, M.Fabric, CYLT); CA.weld(m, a, cf2, CF(0, -s.Y * 0.12, 0) * ANG(0, 0, rad(90))) end
+  -- a few messy chestnut tufts (soft, short, brown: never spiky or pale)
+  local hd = m:FindFirstChild("Head")
+  if hd then
+    local s = hd.Size
+    for k, t in ipairs({{-0.28, 0.62, -0.38, 30, -20}, {0.05, 0.66, -0.42, 10, 25}, {0.32, 0.58, -0.3, -25, 15}, {-0.1, 0.62, 0.2, 40, 0}, {0.36, 0.42, 0.1, -10, -50}}) do
+      local tf = K.ell(m, "Tuft", V3(0.34, 0.2, 0.5), CF(), H.hair:Lerp(C(90, 50, 28), (k % 2) * 0.3), M.SmoothPlastic)
+      CA.weld(m, "Head", tf, CF(t[1] * s.X, t[2] * s.Y, t[3] * s.Z) * ANG(rad(t[4]), rad(t[5]), rad(k * 17)))
+    end
+  end
+  -- sleeves: the upper arms are the tunic (moss green cloth), rolled to a cuff just above the elbow; bare forearms
+  for _, a in ipairs({"LeftUpperArm", "RightUpperArm"}) do
+    dye(a, H.moss)
+    local s = sz(m, a); local d = math.min(s.X, s.Z) * 0.92 + 0.04
+    local cf2 = part(m, "Cuff", V3(0.2, d, d), CF(), H.moss2, M.Fabric, CYLT); CA.weld(m, a, cf2, CF(0, -s.Y * 0.36, 0) * ANG(0, 0, rad(90)))
+  end
+  if bc then bc.LeftArmColor3 = H.moss; bc.RightArmColor3 = H.moss end
   -- the tunic hem over the trousers, a rope belt
   if not clothFrom(m, "AUCloth_Tunic") then
     local hm = part(m, "TunicHem", V3(l.X + 0.08, l.Y * 0.8, l.Z + 0.08), CF(), H.moss, M.Fabric); CA.weld(m, "LowerTorso", hm, CF(0, l.Y * 0.1, 0))
@@ -502,9 +514,9 @@ function CA.hero(par, pos, face, o)
     local pk = part(m, "Pocket", V3(0.36, 0.3, 0.03), CF(), C(92, 64, 40), M.Fabric); CA.weld(m, "LowerTorso", pk, CF(sx * l.X * 0.32, -l.Y * 0.05, -(l.Z / 2 + 0.03)) * ANG(0, 0, rad(sx * 10)))
   end
   -- the rust neckerchief: a knotted band and a small triangle hanging to one side
-  local nb = part(m, "Neckerchief", V3(0.18, u.Z * 0.78, u.X * 0.5), CF(), H.rust, M.Fabric, CYLT); CA.weld(m, "UpperTorso", nb, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
-  local tri = K.wedge(m, "NeckTri", V3(0.04, 0.42, 0.5), CF(), H.rust, M.Fabric); CA.weld(m, "UpperTorso", tri, CF(u.X * 0.12, u.Y * 0.3, -(u.Z / 2 + 0.03)) * ANG(0, rad(90), 0) * ANG(rad(180), 0, 0))
-  ball(m, "NeckKnot", 0.16, V3(), H.rust, M.Fabric); CA.weld(m, "UpperTorso", m.NeckKnot, CF(u.X * 0.2, u.Y * 0.44, -(u.Z / 2 + 0.05)))
+  local nb = part(m, "Neckerchief", V3(0.14, u.Z * 0.7, u.X * 0.46), CF(), H.rust, M.Fabric, CYLT); CA.weld(m, "UpperTorso", nb, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
+  local tri = K.wedge(m, "NeckTri", V3(0.04, 0.32, 0.36), CF(), H.rust, M.Fabric); CA.weld(m, "UpperTorso", tri, CF(u.X * 0.12, u.Y * 0.3, -(u.Z / 2 + 0.03)) * ANG(0, rad(90), 0) * ANG(rad(180), 0, 0))
+  ball(m, "NeckKnot", 0.13, V3(), H.rust, M.Fabric); CA.weld(m, "UpperTorso", m.NeckKnot, CF(u.X * 0.2, u.Y * 0.44, -(u.Z / 2 + 0.05)))
   -- scuffed boots: a darker cuff and a pale scuff on each toe
   for _, n in ipairs({"LeftLowerLeg", "RightLowerLeg"}) do local s = sz(m, n)
     local bt = part(m, "Boot", V3(s.X + 0.06, s.Y * 0.5, s.Z + 0.06), CF(), H.boot, M.Leather); CA.weld(m, n, bt, CF(0, -s.Y * 0.25, 0))
@@ -522,7 +534,7 @@ function CA.hero(par, pos, face, o)
   local fh = m:FindFirstChild("FaceHead")
   if fh and o.hay ~= false then
     local hs = fh.Size
-    local hcf = fh.CFrame * CF(hs.X * (CA.HAYX or 0.1), -hs.Y * (CA.HAYY or 0.21), -hs.Z * 0.47) * ANG(rad(CA.HAYP or 4), rad(CA.HAYYAW or -42), rad(CA.HAYR or 0))
+    local hcf = fh.CFrame * CF(hs.X * (CA.HAYX or 0.1), -hs.Y * (CA.HAYY or 0.21), -hs.Z * 0.47) * ANG(rad(CA.HAYP or -6), rad(CA.HAYYAW or -26), rad(CA.HAYR or 0))
     local hay = CA.hay(m, hcf)
     for _, p in ipairs(hay:GetDescendants()) do if p:IsA("BasePart") then p.Anchored = false; p.Massless = true; local w = Instance.new("WeldConstraint"); w.Part0 = fh; w.Part1 = p; w.Parent = p end end
   end

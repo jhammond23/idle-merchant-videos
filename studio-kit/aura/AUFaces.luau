@@ -68,7 +68,7 @@ end
 local EYE = {40, 26, 20}          -- very dark brown (plain brown eyes)
 local IRIS = {92, 58, 34}
 local LINE = {44, 28, 22}
-local BROW = {84, 46, 26}
+local BROW = {70, 38, 22}
 local WHITE = {255, 255, 255}
 local EYES = {{192, 192}, {366, 192}}
 -- half-lidded eyes: lid = how far the lid comes down (0 = open, 1 = shut); look = vertical gaze offset
@@ -90,16 +90,14 @@ local function eyes(b, lid, look, o)
     -- the lid line (heavy, with a little flick at the outer corner)
     local pts = {}
     for i = 0, 8 do local x = cx - rx - 3 + i * (2 * rx + 6) / 8; pts[#pts + 1] = {x, lidY(x), 1} end
-    local outer = (k == 1) and {cx - rx - 10, lidY(cx - rx) - 5, 0.4} or {cx + rx + 10, lidY(cx + rx) - 5, 0.4}
-    if k == 1 then table.insert(pts, 1, outer) else pts[#pts + 1] = outer end
     poly(b, pts, 9, LINE)
   end
 end
 local function brows(b, o)
   o = o or {}
   local lift = o.lift or 0
-  poly(b, {{156, 128 - lift, 0.7}, {190, 120 - lift, 1}, {226, 122 - lift, 0.8}}, 12, BROW)
-  poly(b, {{330, 120 - lift - (o.cock or 3), 0.8}, {366, 116 - lift - (o.cock or 3), 1}, {402, 122 - lift - (o.cock or 3), 0.7}}, 12, BROW)
+  poly(b, {{154, 126 - lift, 0.8}, {190, 118 - lift, 1.1}, {228, 121 - lift, 0.9}}, 17, BROW)
+  poly(b, {{328, 119 - lift - (o.cock or 3), 0.9}, {366, 115 - lift - (o.cock or 3), 1.1}, {404, 121 - lift - (o.cock or 3), 0.8}}, 17, BROW)
 end
 local function mouth(b, kind)
   if kind == "flat" then
