@@ -368,10 +368,10 @@ function X.pebbles(par, centre, nNear, nFar, seed)
   local F = K.model("Pebbles", par)
   local rng = Random.new(seed or 4)
   local list = {}
-  local function add(p0, s)
+  local function add(p0, s, hmin, hmax)
     local p = K.ell(F, "Pebble", V3(s, s * rng:NextNumber(0.55, 0.8), s * rng:NextNumber(0.7, 1.1)), CF(p0), PCOL[rng:NextInteger(1, #PCOL)], M.Slate)
     p.CastShadow = true
-    list[#list + 1] = {p = p, p0 = p0, h = rng:NextNumber(2, 5), st = rng:NextNumber(0, 0.8), rot = V3(rng:NextNumber(-1, 1), rng:NextNumber(-1, 1), rng:NextNumber(-1, 1)).Unit, w = rng:NextNumber(0.3, 0.8), ph = rng:NextNumber(0, 6), r0 = ANG(rng:NextNumber(0, 6), rng:NextNumber(0, 6), rng:NextNumber(0, 6))}
+    list[#list + 1] = {p = p, p0 = p0, h = rng:NextNumber(hmin or 2, hmax or 5), st = rng:NextNumber(0, 0.8), rot = V3(rng:NextNumber(-1, 1), rng:NextNumber(-1, 1), rng:NextNumber(-1, 1)).Unit, w = rng:NextNumber(0.3, 0.8), ph = rng:NextNumber(0, 6), r0 = ANG(rng:NextNumber(0, 6), rng:NextNumber(0, 6), rng:NextNumber(0, 6))}
   end
   for i = 1, nNear do
     local a = rng:NextNumber(0, 2 * pi); local r = rng:NextNumber(2, 14)
@@ -379,7 +379,7 @@ function X.pebbles(par, centre, nNear, nFar, seed)
   end
   for i = 1, nFar do
     local a = rng:NextNumber(0, 2 * pi); local r = rng:NextNumber(10, K.R - 3)
-    add(O + V3(cos(a) * r, 0.5, sin(a) * r), rng:NextNumber(0.5, 1.1))
+    add(O + V3(cos(a) * r, 0.5, sin(a) * r), rng:NextNumber(0.5, 1.1), 3, 10)
   end
   return {F = F, list = list}
 end
