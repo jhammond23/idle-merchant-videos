@@ -61,34 +61,34 @@ function W.purgeOld()
 end
 
 -- ===== the cobbles: concentric rings of stones round the dais (the boom, the pebbles and the pool read from any height) =====
-local COB = {C(188, 174, 154), C(176, 164, 148), C(198, 186, 166), C(166, 156, 142), C(184, 168, 150), C(204, 192, 172), C(172, 158, 140)}
+local COB = {C(164, 150, 132), C(152, 140, 126), C(176, 162, 142), C(142, 132, 120), C(160, 144, 124), C(182, 170, 150), C(148, 134, 116), C(170, 158, 140)}
 function W.cobbles(par)
   local F = K.folder("Cobbles", par); F:ClearAllChildren()
-  local base = disc(F, "Mortar", O + V3(0, -0.15, 0), K.R * 2 + 6, 0.4, C(112, 104, 96), M.Concrete)
+  disc(F, "Mortar", O + V3(0, -0.15, 0), K.R * 2 + 6, 0.4, C(86, 80, 74), M.Concrete)
+  T:FillCylinder(CF(O + V3(0, 4, 0)), 12, K.R + 3, M.Air)
   local rng = Random.new(41)
-  local r = 15.6; local ring = 0
+  local r = 15.55; local ring = 0
   while r < K.R do
     local accent = (ring % 9 == 4)
-    local rw = accent and 1.0 or 1.38
-    local n = math.max(12, math.floor(2 * pi * r / (accent and 1.3 or 2.05)))
+    local rw = accent and 0.9 or 1.06
+    local n = math.max(12, math.floor(2 * pi * r / (accent and 1.05 or 1.42)))
     local a0 = rng:NextNumber(0, 2 * pi)
     local seg = 2 * pi / n
     local chunk = Instance.new("Folder"); chunk.Name = "Ring" .. ring
     for i = 0, n - 1 do
-      local a = a0 + (i + rng:NextNumber(-0.06, 0.06)) * seg
-      local len = 2 * pi * r / n - 0.16
-      local h = rng:NextNumber(0.42, 0.56)
-      local col = accent and C(118, 112, 110):Lerp(C(140, 132, 126), rng:NextNumber()) or COB[rng:NextInteger(1, #COB)]:Lerp(C(150, 140, 126), rng:NextNumber(0, 0.25))
-      local p = O + V3(sin(a) * r, h / 2 - 0.2, -cos(a) * r)
-      local cf = CFrame.lookAt(p, p + V3(sin(a), 0, -cos(a))) * ANG(rad(rng:NextNumber(-1.2, 1.2)), 0, rad(rng:NextNumber(-1.5, 1.5)))
-      local s = part(chunk, "Cobble", V3(len, h, rw - 0.14), cf, col, accent and M.Basalt or M.Slate)
+      local a = a0 + (i + rng:NextNumber(-0.08, 0.08)) * seg
+      local len = 2 * pi * r / n - rng:NextNumber(0.12, 0.2)
+      local h = rng:NextNumber(0.4, 0.58)
+      local col = accent and C(92, 88, 90):Lerp(C(118, 112, 110), rng:NextNumber()) or COB[rng:NextInteger(1, #COB)]:Lerp(C(128, 118, 106), rng:NextNumber(0, 0.3))
+      local p = O + V3(sin(a) * r, h / 2 - 0.22, -cos(a) * r)
+      local cf = CFrame.lookAt(p, p + V3(sin(a), 0, -cos(a))) * ANG(rad(rng:NextNumber(-2, 2)), rad(rng:NextNumber(-3, 3)), rad(rng:NextNumber(-2.5, 2.5)))
+      local s = part(chunk, "Cobble", V3(len, h, rw - rng:NextNumber(0.1, 0.16)), cf, col, accent and M.Basalt or M.Slate)
       s.CastShadow = false
     end
     chunk.Parent = F
     r += rw; ring += 1
-    if ring % 3 == 0 then task.wait() end
+    task.wait()
   end
-  -- the kerb and gutter round the square
   K.ring(F, "Kerb", CF(O + V3(0, 0.15, 0)), K.R + 0.9, 1.6, C(150, 142, 132), M.Granite, 96)
   return "cobbles rings " .. ring
 end
@@ -544,7 +544,7 @@ function W.thouse(par, cf0, w, d, o)
     for _, sz in ipairs({1, -1}) do
       local gz = (sz > 0) and (front + 0.02) or (-d - 0.02)
       for _, sx in ipairs({-1, 1}) do
-        wedge(m, "Gable", V3(0.4, rh, half), cf0 * CF(sx * half / 2, H + rh / 2, gz - 0.2 * sz) * ANG(0, sx > 0 and pi / 2 or -pi / 2, 0), plaster, M.Plaster)
+        wedge(m, "Gable", V3(0.4, rh, half), cf0 * CF(sx * half / 2, H + rh / 2, gz - 0.2 * sz) * ANG(0, sx > 0 and -pi / 2 or pi / 2, 0), plaster, M.Plaster)
       end
     end
     P("KingPost", V3(0.45, rh, 0.3), CF(0, H + rh / 2, front + 0.1), TIMBER, M.Wood)
@@ -563,7 +563,7 @@ function W.thouse(par, cf0, w, d, o)
       P("Roof", V3(w + 2 * ov, 0.7, sl), CF(0, H + rh / 2 - ov * sin(pitch) / 2 + 0.35, zc + sz * (half / 2 + ov * cos(pitch) / 2 - 0.05)) * ANG(sz * pitch, 0, 0), roofC, M.ClayRoofTiles)
     end
     for _, sx in ipairs({-1, 1}) do for _, sz in ipairs({-1, 1}) do
-      wedge(m, "Gable", V3(0.4, rh, half), cf0 * CF(sx * (w / 2 + 0.1), H + rh / 2, zc + sz * half / 2) * ANG(0, sz > 0 and 0 or pi, 0), plaster, M.Plaster)
+      wedge(m, "Gable", V3(0.4, rh, half), cf0 * CF(sx * (w / 2 + 0.1), H + rh / 2, zc + sz * half / 2) * ANG(0, sz > 0 and pi or 0, 0), plaster, M.Plaster)
     end end
     P("Ridge", V3(w + 2 * ov + 0.2, 0.9, 0.9), CF(0, H + rh + 0.25, zc), roofC:Lerp(C(0, 0, 0), 0.25), M.ClayRoofTiles)
     -- a dormer on the front slope
@@ -662,7 +662,7 @@ function W.stable(par)
     local r = P("Thatch", V3(w + 3, 1.4, sl + 1.5), CF(0, h + rh / 2 - 0.2, -d / 2 + sz * (half / 2 + 0.6)) * ANG(sz * pitch, 0, 0), C(196, 160, 92), M.Fabric)
     tex(r, "thatch", 6, C(255, 240, 210), {Enum.NormalId.Top})
   end
-  for _, sx in ipairs({-1, 1}) do for _, sz in ipairs({-1, 1}) do wedge(S, "Gable", V3(0.6, rh, half), cf0 * CF(sx * w / 2, h + rh / 2, -d / 2 + sz * half / 2) * ANG(0, sz > 0 and 0 or pi, 0), wood2, M.WoodPlanks) end end
+  for _, sx in ipairs({-1, 1}) do for _, sz in ipairs({-1, 1}) do wedge(S, "Gable", V3(0.6, rh, half), cf0 * CF(sx * w / 2, h + rh / 2, -d / 2 + sz * half / 2) * ANG(0, sz > 0 and pi or 0, 0), wood2, M.WoodPlanks) end end
   P("HayLoft", V3(3.4, 3, 0.4), CF(0, h + 2.0, 1.5), C(40, 30, 22), M.SmoothPlastic)
   P("LoftHay", V3(3.2, 1.2, 1.2), CF(0, h + 0.9, 1.8), C(220, 186, 96), M.Fabric)
   P("Beam", V3(0.6, 0.6, 5), CF(0, h + 3.8, 2.6), C(90, 60, 38), M.Wood)
