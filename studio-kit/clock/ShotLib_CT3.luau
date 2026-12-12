@@ -230,7 +230,7 @@ local function kingKey(S, kg, draw, turn)
   local rh = kg:FindFirstChild("RightHand"); local ut = kg:FindFirstChild("UpperTorso")
   if not (rh and ut) then return end
   local collar = ut.CFrame * CF(0, ut.Size.Y * 0.42, -ut.Size.Z * 0.4)
-  local inHand = rh.CFrame * CF(0, -0.7, -0.3) * ANG(pi, 0, 0) * ANG(0, (turn or 0) * pi / 2, 0)
+  local inHand = rh.CFrame * CF(0, -0.7, -0.3) * ANG(pi, 0, 0) * ANG(0, pi / 2 + (turn or 0) * pi / 2, 0)   -- face-on to him first
   local keyCF = collar:Lerp(inHand, draw)
   local key = kc:FindFirstChild("Key2"); if key then key:PivotTo(keyCF * CF(0, -0.9, 0)) end
   -- the chain hangs from his neck to the key's bow
