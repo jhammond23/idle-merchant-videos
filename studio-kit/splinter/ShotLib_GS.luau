@@ -207,16 +207,25 @@ local function dangleKid(S, g, t, faceDir, kick)
 end
 L.dangleKid = dangleKid
 -- lean the held thumb toward -Z (the camera side) by tilt degrees, then slide the hand so the thumb-tip stone centre sits at target
-local function tiltWrist(g, wr, tilt, target)
+local function tiltWrist(g, wr, tilt, target, tiltZ)
   local root = g.Root.CFrame
   local W = root * wr
-  local W2 = CF(W.Position) * ANG(-rad(tilt), 0, 0) * (W - W.Position)
+  local W2 = CF(W.Position) * ANG(0, 0, rad(tiltZ or 0)) * ANG(-rad(tilt), 0, 0) * (W - W.Position)
   HG.wrists[g] = {R = root:ToObjectSpace(W2)}; HG.pose(g, {sit = 0, rightArm = "rise", rise = 0.5})
   local st = gpart(g, "RThumbTip")
   local W3 = W2 + (target - st.Position)
   return root:ToObjectSpace(W3)
 end
 L.tiltWrist = tiltWrist
+-- slide the sword part-way out of the thumb-tip along its own axis (re-fastened so it rides the thumb)
+local function pullSword(g, d)
+  local sp = gpart(g, "Splinter"); if not sp or d == 0 then return end
+  local j = sp:FindFirstChild("Fastener"); if not j or not j.Part0 then return end
+  j.Enabled = false; sp.Anchored = true
+  sp.CFrame = sp.CFrame * CF(0, d, 0)
+  j.C0 = j.Part0.CFrame:ToObjectSpace(sp.CFrame); j.Enabled = true; sp.Anchored = false
+end
+L.pullSword = pullSword
 
 -- ===== client-local effects =====
 local function fx(S) local f = S.stage:FindFirstChild("ClientFX"); if not f then f = Instance.new("Folder"); f.Name = "ClientFX"; f.Parent = S.stage end; return f end
@@ -351,12 +360,13 @@ end
 L.holdWrist = holdWrist
 mk(701, "gs_f0", function(lt, dur, S, t)
   local g = giant(S)
-  local key = table.concat({knob(1, 55), knob(2, 50), knob(3, -6)}, ",")
+  local key = table.concat({knob(1, 0), knob(2, 50), knob(3, -6), knob(11, 75)}, ",")
   if g and S._f0key ~= key then
     S._f0key = key; S._wr = nil; HG.wrists[g] = nil
-    S._wr = {R = tiltWrist(g, holdWrist(g, 0.5), knob(1, 55), O + V3(6, knob(2, 50), knob(3, -6)))}
+    S._wr = {R = tiltWrist(g, holdWrist(g, 0.5), knob(1, 0), O + V3(6, knob(2, 50), knob(3, -6)), knob(11, 75))}
   end
   g = gpose(S, {sit = knob(4, 0.4) + 0.03 * sm(0, 1.4, lt), slide = knob(5, 0.8) + 0.08 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.5, blink = 0.1, headPitch = knob(7, -14), headYaw = knob(6, -55), brow = 0.35})
+  pullSword(g, knob(12, 2.5))
   local fy = rad(knob(8, 180))
   dangleKid(S, g, t, V3(math.sin(fy), 0, math.cos(fy)), 1)
   local kg = act(S, "King")
