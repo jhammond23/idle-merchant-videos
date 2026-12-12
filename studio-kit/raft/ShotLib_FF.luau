@@ -709,7 +709,12 @@ local function riderInit(S)
     local rn = m:IsA("Model") and m:GetAttribute("Rider")
     if rn and m:FindFirstChild("Head") then
       local r = S.stage:FindFirstChild(rn)
-      if r then S._roff[m] = {r, yawFrame(m.Head.RiderSpot):ToObjectSpace(r:GetPivot())}; S._riders[#S._riders + 1] = r end
+      if r then
+        -- the offset is cached on the rider the first time (a quick re-run must not pick up the last shot's tumble)
+        local off = r:GetAttribute("ROff")
+        if typeof(off) ~= "CFrame" then off = yawFrame(m.Head.RiderSpot):ToObjectSpace(r:GetPivot()); r:SetAttribute("ROff", off) end
+        S._roff[m] = {r, off}; S._riders[#S._riders + 1] = r
+      end
     end
   end
   prep(S._riders)
@@ -1027,14 +1032,14 @@ local NIGHT, DAWN, SUNSET, FOG = K.PRE.ff_night, K.PRE.ff_dawn, K.PRE.ff_sunset,
 -- (same curves as FFStage.nrPose / dockPose)
 local function G_nrPose(t, rb)
   local r = (t < 23.2) and rb * clamp((t - 22.55) / 0.65, 0, 1) or (rb + (0.8 - rb) * sm(23.2, 26.6, t))
-  return {rise = r, arc = 0.12 + 0.3 * sm(23.2, 26.2, t), twist = 0.18 * sm(23.6, 26.4, t), headPitch = lerp(12, -6, sm(22.9, 24.4, t)), headYaw = 0, swim = 0.3 + t * 0.22, blink = 0, waterY = 0}
+  return {rise = r, arc = 0.06 + 0.42 * sm(23.4, 26.2, t), twist = 0.42 * sm(23.6, 26.4, t), headPitch = lerp(0, 30, sm(22.9, 24.6, t)) - 18 * sm(24.6, 26.2, t), headYaw = 0, swim = 0.3 + t * 0.22, blink = 0, waterY = 0}
 end
 local function G_dockPose(t)
   local a = sm(56.2, 57.6, t); local b = sm(57.9, 58.9, t)
   return {rise = lerp(0.6, 0.47, a) + 0.05 * b, arc = lerp(0.75, 0.9, a) + 0.1 * b, twist = 0.15, headPitch = lerp(-6, 16, a) + 10 * b, headYaw = -6 + 4 * b, swim = 0.2 + t * 0.2, blink = 0, waterY = 0}
 end
 local CA_TUMBLE = {neck = {0.4, 0, 0}, waist = {0.3, 0, 0.3}, rs = {2.6, 0, 0.6}, ls = {2.2, 0, -0.9}, re = {0.5, 0, 0}, le = {0.4, 0, 0}, rh = {0.9, 0, 0.4}, lh = {-0.4, 0, -0.5}, rk = {-1.2, 0, 0}, lk = {-0.3, 0, 0}}
-local function snoutOf(m) local h = m.Head; return (h.CFrame * CF(0, h.Size.Y * 0.28, -h.Size.Z * 0.32)).Position end
+local function snoutOf(m) local h = m.Head; return (h.CFrame * CF(0, -h.Size.Y * 0.1, -h.Size.Z * 0.3)).Position end
 local function c0(m) return m:GetAttribute("C0Pivot") or m:GetPivot() end
 local function glide(m, off) if m then m:PivotTo(c0(m) * off) end end
 local function flat(v) local f = V3(v.X, 0, v.Z); return (f.Magnitude > 1e-3) and f.Unit or V3(0, 0, -1) end
@@ -1056,12 +1061,12 @@ local function riderMix(S, t, look)
   end
 end
 -- the raft rides the snout, kept level (a gentle rock), once the snout is above its resting height
-local function rideRaft(S, m, t, raftName, kidName, lift)
+local function rideRaft(S, m, t, raftName, kidName, lift, onHead)
   local raft, kid = act(S, raftName or "HeroRaft"), act(S, kidName or "HeroKid")
   if not raft then return end
   S._r0 = S._r0 or raft:GetPivot()
   if kid and not S._kOff then S._kOff = S._r0:ToObjectSpace(kid:GetPivot()) end
-  local sn = snoutOf(m)
+  local sn = onHead and m.Head.RiderSpot.WorldPosition or snoutOf(m)
   local cf
   if sn.Y + (lift or 0.55) > S._r0.Position.Y then
     local f = flat(m.Head.CFrame.LookVector)
@@ -1098,7 +1103,7 @@ local function waterCross(m, water)
   return best
 end
 local function upperLinks(m, a, b) local l = {m.Head}; for i = a, b, -2 do l[#l + 1] = m.Body:FindFirstChild(string.format("Link%02d", i)) end; return l end
-local function nightOver(x) local o = lerpPre(NIGHT, DAWN, x); o.moon = 0; return o end
+local function nightOver(x) local o = lerpPre(NIGHT, DAWN, x); o.moon = 0; o.clock = (NIGHT.clock + (DAWN.clock + 24 - NIGHT.clock) * x) % 24; return o end
 
 -- ================= 614  slid under me.  (water level by the raft: a dark ridge breaks the glassy sea beside it; the raft rocks) =================
 local function nrInit(S, face)
@@ -1112,8 +1117,9 @@ mk(614, "ff_night", function(lt, dur, S, t)
   local fwd, side = S._f614, S._s614
   -- the body lies along the surface beside the raft and slides past (its back just breaking the water)
   local slide = -70 + 48 * (t - 17.4)
-  m:PivotTo(CFrame.lookAt(R + side * 15 + fwd * slide + V3(0, S._lift or 18, 0), R + side * 15 + fwd * (slide + 10)))
-  spose(S, m, {rise = 0, arc = -0.06, twist = 0, headPitch = 0, swim = 1.2 + t * 1.6})
+  local B = V3(R.X, S._lift or -10, R.Z) + side * 30
+  m:PivotTo(CFrame.lookAt(B + fwd * slide, B + fwd * (slide + 10)))
+  spose(S, m, {rise = 0, arc = -0.06, twist = 0, headPitch = 0, swim = 1.2 + t * 1.6, waterY = -60})
   local raft, kid = act(S, "HeroRaft"), act(S, "HeroKid")
   if raft then
     S._r0 = S._r0 or raft:GetPivot()
@@ -1123,16 +1129,17 @@ mk(614, "ff_night", function(lt, dur, S, t)
     raft:PivotTo(cf); if kid then kid:PivotTo(cf * S._kOff) end
   end
   idle(kid, t, 1.3, P.hug)
-  if kid then M.lookAt(kid, R + side * 15 + V3(0, 1, 0), 0.7) end
+  if kid then M.lookAt(kid, R + side * 30 + V3(0, 1, 0), 0.7) end
   for i = 1, 4 do
-    local p = R + side * 15 + fwd * (-12 + i * 9) + V3(0, 0.3, 0)
+    local p = V3(R.X, 0.3, R.Z) + side * 27 + fwd * (-14 + i * 9)
     local sp = S.stage:FindFirstChild("Ridge" .. i); if sp and not S["_rg" .. i] then sp.CFrame = CF(p) end
     splashAt(S, "Ridge" .. i, t, 17.78 + i * 0.12, 26)
   end
   local u = sm(-0.4, dur + 0.4, lt)
-  local cam = R - side * 6.5 - fwd * 2.5 + V3(0, 1.7 + 0.15 * sin(t * 2), 0)
-  return look(cam, R + side * 15 + fwd * (2 + 4 * u) + V3(0, 0.8, 0)), 58, 0.0012
-end, {need = {"HeroSerp", "HeroRaft", "HeroKid", "BigMoon"}, focus = 15, focusR = 10, far = 0.25, over = {moon = 0},
+  local tg = R + fwd * 8 + side * 7.8
+  local cam = tg + (R - fwd * 33.5 - side * 20 + V3(0, 21.6, 0) - tg) * lerp(1.0, 0.86, u)
+  return look(cam, tg + V3(0, 0.6 * sin(t * 1.5), 0)), 60, 0.0012
+end, {need = {"HeroSerp", "HeroRaft", "HeroKid", "BigMoon"}, focus = 30, focusR = 22, far = 0.2, over = {moon = 0},
   init = function(S)
     nrInit(S, "shocked")
     local R = mark(S, "raft")
@@ -1140,11 +1147,12 @@ end, {need = {"HeroSerp", "HeroRaft", "HeroKid", "BigMoon"}, focus = 15, focusR 
     S._f614, S._s614 = f, V3(-f.Z, 0, f.X)
     -- lift so the back just breaks the surface
     local m = act(S, "HeroSerp")
-    m:PivotTo(CFrame.lookAt(R + S._s614 * 15, R + S._s614 * 15 + f)); SV.pose(m, {rise = 0, arc = -0.06, twist = 0, headPitch = 0})
-    local top = -1e9; for _, l in ipairs(m.Body:GetChildren()) do if l:IsA("BasePart") then top = math.max(top, l.Position.Y + l.Size.Y * 0.42) end end
-    S._lift = -top + 1.4
-    local cam = R - S._s614 * 6.5
-    setMoon(S, cam + (R + S._s614 * 15 - cam).Unit * 2600 + V3(0, 240, 0), 520)
+    local B0 = V3(R.X, 0, R.Z) + S._s614 * 30
+    m:PivotTo(CFrame.lookAt(B0, B0 + f)); SV.pose(m, {rise = 0, arc = -0.06, twist = 0, headPitch = 0})
+    local top = -1e9; for i = 10, 28 do local l = m.Body:FindFirstChild(string.format("Link%02d", i)); if l then top = math.max(top, l.Position.Y + l.Size.Y * 0.46) end end
+    S._lift = -top + 4.5
+    local cam = R - f * 33.5 - S._s614 * 20 + V3(0, 21.6, 0)
+    setMoon(S, cam + (R + f * 8 + S._s614 * 7.8 - cam).Unit * 2600 + V3(0, 900, 0), 560)
   end})
 
 -- ================= 618  The serpent didn't eat me.  (low from the water: the head breaks the surface, the raft balanced on its snout) =================
@@ -1152,7 +1160,7 @@ local function nrTick(S, t)
   local m = act(S, "HeroSerp")
   glide(m, CF())
   spose(S, m, G_nrPose(t, mark(S, "rb") or 0.2))
-  local cf = rideRaft(S, m, t)
+  local cf = rideRaft(S, m, t, nil, nil, 0.7, true)
   local kid = act(S, "HeroKid")
   idle(kid, t, 1.3, P.hug)
   if t > 23.1 and not S._spl then S._spl = true; svSplash(S, m, 1.4) end
@@ -1165,16 +1173,16 @@ mk(618, "ff_night", function(lt, dur, S, t)
   local R = mark(S, "raft")
   local f, sd = S._f, S._s
   local u = sm(-0.4, dur + 0.4, lt)
-  local cam = R + f * 46 + sd * 16 + V3(0, 1.4 + 0.6 * u, 0)
   local rp = cf and cf.Position or R
-  return look(cam, R:Lerp(rp, 0.85) + V3(0, -6 + 4 * u, 0)), 60, 0.0015 + 0.004 * math.exp(-((t - 23.2) / 0.2) ^ 2)
+  local cam = R + f * 24 + sd * 62 + V3(0, lerp(10, rp.Y + 3, sm(23.0, 24.2, t)), 0)
+  return look(cam, R:Lerp(rp, 0.95) + V3(0, -5 + 3 * u, 0)), 46, 0.0015 + 0.004 * math.exp(-((t - 23.2) / 0.2) ^ 2)
 end, {need = {"HeroSerp", "HeroRaft", "HeroKid", "BigMoon"}, focus = 48, focusR = 40, far = 0.1, over = {moon = 0},
   init = function(S)
     nrInit(S, "shocked")
     local m = act(S, "HeroSerp"); local R = mark(S, "raft")
     S._f = flat(c0(m).LookVector); S._s = V3(-S._f.Z, 0, S._f.X)
-    local cam = R + S._f * 46 + S._s * 16
-    setMoon(S, cam + ((R + V3(0, 26, 0)) - cam).Unit * 2600, 640)
+    local cam = R + S._f * 20 + S._s * 58 + V3(0, 14, 0)
+    setMoon(S, cam + ((R + V3(0, 26, 0)) - cam).Unit * 2600, 560)
   end})
 
 -- ================= 619  It lifted me up, raft and all,  (wide, the giant moon behind: the neck rises, the tiny raft on top) =================
@@ -1190,8 +1198,8 @@ end, {need = {"HeroSerp", "HeroRaft", "HeroKid", "BigMoon"}, focus = 240, focusR
     local m = act(S, "HeroSerp"); local R = mark(S, "raft")
     local f = flat(c0(m).LookVector); local sd = V3(-f.Z, 0, f.X)
     glide(m, CF()); SV.pose(m, G_nrPose(26.3, mark(S, "rb") or 0.2))
-    local e = snoutOf(m); S._end = e
-    S._cam = R + f * 230 + sd * 120 + V3(0, 6, 0)
+    local e = m.Head.RiderSpot.WorldPosition; S._end = e
+    S._cam = R + f * 110 + sd * 230 + V3(0, 5, 0)
     setMoon(S, S._cam + (e + V3(0, 6, 0) - S._cam).Unit * 2600, 520)
     SV.pose(m, G_nrPose(24.3, mark(S, "rb") or 0.2))
   end})
@@ -1199,13 +1207,13 @@ end, {need = {"HeroSerp", "HeroRaft", "HeroKid", "BigMoon"}, focus = 240, focusR
 -- ================= 620  and carried me to an island.  (chase alongside the neck at dawn: sea stacks and spray race past, the island ahead) =================
 mk(620, "ff_night", function(lt, dur, S, t)
   local u = sm(-0.5, dur + 0.5, lt)
-  S._ffOver = nightOver(0.35 + 0.65 * u)
+  S._ffOver = nightOver(0.8 + 0.2 * u)
   local m = act(S, "HeroSerp")
   local q0, d = mark(S, "q0"), mark(S, "qd")
   local s = 74 * (t - 25.9)
   m:PivotTo(CFrame.lookAt(q0 + d * s, q0 + d * (s + 10)))
   spose(S, m, {rise = 0.5 + 0.03 * sin(t * 2.4), arc = 0.42, twist = 0.1 * sin(t * 1.3), headPitch = 2 + 3 * sin(t * 2.4), headYaw = 4 * sin(t * 1.7), swim = t * 3.2})
-  local cf = rideRaft(S, m, t)
+  local cf = rideRaft(S, m, t, nil, nil, 0.7, true)
   local kid = act(S, "HeroKid")
   idle(kid, t, 1.3, {waist = {-0.35, 0, 0}, neck = {0.35, 0, 0}, rs = {0.6, 0, 0.5}, re = {0.6, 0, 0}, ls = {0.6, 0, -0.5}, le = {0.6, 0, 0}, rh = {1.3, 0, 0.15}, lh = {1.3, 0, -0.15}, rk = {-1.9, 0, 0}, lk = {-1.9, 0, 0}})
   local wc = waterCross(m)
@@ -1213,10 +1221,15 @@ mk(620, "ff_night", function(lt, dur, S, t)
   cascades(S, "Fall", upperLinks(m, 38, 30), 14, 0)
   local H = m.Head.Position
   local sd = V3(-d.Z, 0, d.X)
-  local cam = H + sd * 24 - d * (10 - 4 * u) + V3(0, 3, 0)
-  return look(cam, H + d * 34 + V3(0, -4, 0)), 62, 0.003
-end, {need = {"HeroSerp", "HeroRaft", "HeroKid", "Stack1"}, focus = 26, focusR = 30, far = 0.12, over = nightOver(0.35),
-  init = function(S) nrInit(S, "determined"); setMoon(S, V3(0, -3000, 0), 10) end})
+  local cam = H - d * (30 - 5 * u) + sd * 11 + V3(0, 17, 0)
+  return look(cam, H + d * 45 + V3(0, -9, 0)), 54, 0.003
+end, {need = {"HeroSerp", "HeroRaft", "HeroKid"}, focus = 34, focusR = 30, far = 0.06, over = nightOver(0.8),
+  init = function(S)
+    nrInit(S, "determined"); setMoon(S, V3(0, -3000, 0), 10)
+    -- after 619 the raft is up in the air: start this run from its resting pose on the night sea
+    local raft, kid = act(S, "HeroRaft"), act(S, "HeroKid")
+    if raft and kid then S._kOff = raft:GetPivot():ToObjectSpace(kid:GetPivot()); local p = raft:GetPivot(); S._r0 = CF(mark(S, "raft")) * (p - p.Position) end
+  end})
 
 -- ================= 623  All of them riding sea serpents.  (wide lagoon: dozens of heads rise in a wave toward camera, riders on every head) =================
 local function lagInit(S, hidePair)
@@ -1226,7 +1239,7 @@ local function lagInit(S, hidePair)
   for _, m in ipairs(serpents(S, "Lag")) do
     local row = m:GetAttribute("Row") or 0
     local lod = (m:GetAttribute("Variant") or ""):find("_lod") ~= nil
-    S._lag[#S._lag + 1] = {m, {t0 = 32.78 + (5 - row) * 0.21 + rng:NextNumber(0, 0.2), d = rng:NextNumber(0.75, 1.05), r = rng:NextNumber(0.5, 0.82), a = rng:NextNumber(-0.1, 0.45), tw = rng:NextNumber(-0.5, 0.5),
+    S._lag[#S._lag + 1] = {m, {t0 = 32.78 + (5 - row) * 0.21 + rng:NextNumber(0, 0.2), d = rng:NextNumber(0.75, 1.05), r = rng:NextNumber(0.52, 0.8), a = rng:NextNumber(-0.15, 0.3), tw = rng:NextNumber(-0.55, 0.55),
       sw = rng:NextNumber(0, 6), hp = rng:NextNumber(-12, 6), hy = rng:NextNumber(-25, 25), lod = lod}}
   end
   local kidS, teach = act(S, "KidSerp"), act(S, "TeachSerp")
@@ -1248,16 +1261,16 @@ mk(623, "ff_dawn", function(lt, dur, S, t)
   lagTick(S, t, false)
   riderMix(S, t)
   local u = sm(-0.4, dur + 0.4, lt)
-  local c = mark(S, "cam0")
-  return look(c + V3(0, -6 * u, 18 * u), V3(64000, 14, 1100)), 64, 0.0015
+  local c = mark(S, "cam0") + V3(0, 34, -20)
+  return look(c + V3(0, -6 * u, 20 * u), V3(64000, 16, 1000)), 60, 0.0015
 end, {need = {"KidSerp", "TeachSerp"}, focus = 220, focusR = 200, far = 0.03, probe = 8,
   init = function(S) lagInit(S, true) end})
 
 -- ================= 626-629  training in the lagoon =================
 local function pairTick(S, t, kidPose, teachPose, kidOff)
   local kidS, teach = act(S, "KidSerp"), act(S, "TeachSerp")
-  spose(S, kidS, {rise = 0.42 + 0.015 * sin(t * 1.6), arc = 0.2, twist = 0.08, headPitch = -4 + 2 * sin(t * 1.6), swim = t * 0.7})
-  spose(S, teach, {rise = 0.5 + 0.015 * sin(t * 1.4 + 1), arc = 0.22, twist = -0.1, headPitch = -4 + 2 * sin(t * 1.4 + 1), headYaw = 8, swim = 1 + t * 0.7})
+  spose(S, kidS, {rise = 0.42 + 0.012 * sin(t * 1.6), arc = 0.2, twist = 0, headPitch = -4 + 2 * sin(t * 1.6), swim = 0.15 * sin(t * 0.9)})
+  spose(S, teach, {rise = 0.5 + 0.012 * sin(t * 1.4 + 1), arc = 0.2, twist = 0, headPitch = -4 + 2 * sin(t * 1.4 + 1), headYaw = 6, swim = 0.15 * sin(t * 0.8 + 1)})
   local kid, tr = S._kidR, S._teachR
   if kidOff and kid then kid:PivotTo(kidOff(kid:GetPivot())) end
   if kid then M.idle(kid, t, 1.3); if kidPose then M.over(kid, kidPose) end end
@@ -1278,8 +1291,8 @@ mk(626, "ff_dawn", function(lt, dur, S, t)
   local K0 = kidS.Head.RiderSpot.WorldPosition; local T0 = teach.Head.RiderSpot.WorldPosition
   local mid = K0:Lerp(T0, 0.5)
   local u = sm(-0.4, dur + 0.4, lt)
-  return look(mid + V3(-4 + 3 * u, 1.5, -28 + 3 * u), mid + V3(0, 2.2, 0)), 46, 0.0015
-end, {need = {"KidSerp", "TeachSerp"}, focus = 27, focusR = 12, far = 0.15, init = function(S) pairInit(S, "determined", "smile") end})
+  return look(K0 + V3(-30 + 2 * u, 6, -40 + 4 * u), mid + V3(0, 3, 0)), 44, 0.0015
+end, {need = {"KidSerp", "TeachSerp"}, focus = 50, focusR = 16, far = 0.15, init = function(S) pairInit(S, "determined", "smile") end})
 
 mk(627, "ff_dawn", function(lt, dur, S, t)
   lagTick(S, t, true)
@@ -1297,12 +1310,12 @@ end, {need = {"KidSerp"}, focus = 11, focusR = 4, far = 0.25, init = function(S)
 
 mk(628, "ff_dawn", function(lt, dur, S, t)
   lagTick(S, t, true)
-  local tf, te = 41.28, 41.66
+  local tf, te = 41.22, 41.8
   local x = clamp((t - tf) / (te - tf), 0, 1)
   local kidS = act(S, "KidSerp")
   local top = kidS.Head.RiderSpot.WorldPosition
   local f = flat(c0(kidS).LookVector); local sd = V3(-f.Z, 0, f.X)
-  local entry = V3(top.X, 0, top.Z) - sd * 6 + f * 1.5
+  local entry = V3(top.X, 0, top.Z) + f * 9 - sd * 1.5
   local kidS2, teach, kid, tr = pairTick(S, t, (t < tf) and {rs = {1.6 * sin(t * 10), 0, 1.3}, ls = {-1.6 * sin(t * 10), 0, -1.3}, waist = {0.2, 0, 0.35 * sin(t * 6)}, rk = {-0.6, 0, 0}, lk = {-0.5, 0, 0}} or CA_TUMBLE,
     nil, function(cf)
       if t < tf then return cf * ANG(0, 0, 0.22 * sin(t * 6)) end
@@ -1319,7 +1332,7 @@ mk(628, "ff_dawn", function(lt, dur, S, t)
   splashAt(S, "KidSplash", t, te, 90)
   if t > te and not S._ps then S._ps = true; S.emit("PairSpray1", 30) end
   local mid = top:Lerp(act(S, "TeachSerp").Head.RiderSpot.WorldPosition, 0.4)
-  return look(mid - sd * 46 + V3(0, -4, 0), mid + V3(0, -7, 0)), 50, 0.0012 + 0.004 * math.exp(-((t - te - 0.05) / 0.12) ^ 2)
+  return look(mid - sd * 44 + V3(0, -4, 0), mid + V3(0, -6.5, 0)), 52, 0.0012 + 0.004 * math.exp(-((t - te - 0.05) / 0.12) ^ 2)
 end, {need = {"KidSerp", "TeachSerp"}, focus = 46, focusR = 16, far = 0.1, init = function(S) pairInit(S, "shocked", "smile") end})
 
 mk(629, "ff_dawn", function(lt, dur, S, t)
@@ -1329,10 +1342,11 @@ mk(629, "ff_dawn", function(lt, dur, S, t)
     nil, function(cf) return cf + V3(0, -2.6 * climb, 0) end)
   if kid and not S._kd and climb < 0.1 then S._kd = true; kidFace(S, kid, "determined") end
   local H = kid and kid.Head.Position or kidS.Head.Position
-  local sun = flat(game:GetService("Lighting"):GetSunDirection())
   local u = sm(-0.4, dur + 0.4, lt)
-  local cam = H - sun * (15 - 2 * u) + V3(0, -6.5, 0)
-  return look(cam, H + sun * 4 + V3(0, -1.2, 0)), 48, 0.0012
+  local f = flat(c0(kidS).LookVector); local sd = V3(-f.Z, 0, f.X)
+  local fk = kid and flat(kid:GetPivot().LookVector) or f
+  local cam = H + fk * (9.5 - 1.5 * u) - sd * 5 + V3(0, -6.5, 0)
+  return look(cam, H + V3(0, -0.2, 0)), 46, 0.0012
 end, {need = {"KidSerp"}, focus = 15, focusR = 6, far = 0.3, over = SUNSET, init = function(S) pairInit(S, "determined", "smile") end})
 
 -- ================= 630 / 631  home through the fog =================
@@ -1350,8 +1364,8 @@ mk(630, "ff_fog", function(lt, dur, S, t)
   local m, rd = fogTick(S, t)
   local F = rd and rd:GetPivot() or m.Head.CFrame
   local u = sm(-0.4, dur + 0.4, lt)
-  return look((F * CF(1.7, 2.5, 5.6 - 0.6 * u)).Position, (F * CF(0, 1.2, -40)).Position), 52, 0.0012
-end, {need = {"HeroSerp", "HeroSerp_Rider"}, focus = 8, focusR = 6, far = 0.3, init = fogInit})
+  return look((F * CF(3.6, 5.2, 20 - 2.5 * u)).Position, (F * CF(0, -2.5, -40)).Position), 50, 0.0012
+end, {need = {"HeroSerp", "HeroSerp_Rider"}, focus = 20, focusR = 12, far = 0.25, over = {atmD = 0.66, haze = 2.8}, init = fogInit})
 mk(631, "ff_fog", function(lt, dur, S, t)
   local u = sm(-0.4, dur + 0.4, lt)
   S._ffOver = {atmD = lerp(0.5, 0.36, u), haze = lerp(2.2, 1.7, u)}
@@ -1374,6 +1388,10 @@ local function dockInit(S)
   riderInit(S)
   local h = act(S, "HeroSerp_Rider"); if h then pcall(HF.prepareHead, h); pcall(HF.set, h, "grin0") end
   hideNear("Town", {V3(63998, 0, -1846), V3(64002.5, 0, -1857.5)}, 6.5)
+  local pier = workspace.FF:FindFirstChild("Pier", true)
+  if pier then for _, p in ipairs(pier:GetChildren()) do
+    if p:IsA("BasePart") and (p.Name == "LampPost" or p.Name == "LampArm" or p.Name == "Lamp") and p.Position.Z < -1840 then _G.FF_HID[p] = p.CFrame; p:SetAttribute("OrigSize", p.Size); p.CFrame = p.CFrame + V3(0, -400, 0) end
+  end end
   S._cr = crowd(S, town(V3(64000, 5, -1890), 70), {{"gasp", 5}, {"idle", 1}}, 0, 0.5, "shock")
   local l = {act(S, "LittleKid"), act(S, "Captain")}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
   pcall(S.face, act(S, "LittleKid"), "smile"); pcall(S.face, act(S, "Captain"), "shock")
@@ -1394,8 +1412,8 @@ mk(636, "ff_gold", function(lt, dur, S, t)
   local cap = act(S, "Captain"); if cap then idle(cap, t, 0.2, P.gasp); M.lookAt(cap, m.Head.Position, 0.6) end
   tick(S, S._cr, t, {look = m.Head.Position})
   local u = sm(-0.4, dur + 0.4, lt)
-  return look(V3(63988.2 + 1.2 * u, 9.2, -1853.5 + 0.8 * u), V3(63998, 8.6 - 0.8 * u, -1844.5)), 52, 0.0012
-end, {need = {"HeroSerp", "KidRaft", "LittleKid", "Captain"}, focus = 13, focusR = 8, far = 0.2, init = dockInit})
+  return look(V3(64034 - 1.5 * u, 12, -1838 + 1 * u), V3(63999, 10.5 - 0.8 * u, -1848)), 56, 0.0012
+end, {need = {"HeroSerp", "KidRaft", "LittleKid", "Captain"}, focus = 36, focusR = 16, far = 0.15, init = dockInit})
 mk(637, "ff_gold", function(lt, dur, S, t)
   local m = dockTick(S, t)
   rideRaft(S, m, t, "KidRaft", "LittleKid", 0.5)

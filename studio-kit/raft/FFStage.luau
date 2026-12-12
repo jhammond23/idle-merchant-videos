@@ -673,7 +673,7 @@ G.SHOTS[656] = colossalSet   -- the first exile beat (plays before 655)
 -- =====================================================================================
 -- GATE 3 (12-11): the remaining serpent shots. Shots that share a set share one stage, so a take can film them back to back (runq).
 -- =====================================================================================
-local function snoutOf(m) local h = m.Head; return (h.CFrame * CF(0, h.Size.Y * 0.28, -h.Size.Z * 0.32)).Position end
+local function snoutOf(m) local h = m.Head; return (h.CFrame * CF(0, -h.Size.Y * 0.1, -h.Size.Z * 0.3)).Position end
 G.snoutOf = snoutOf
 local function moon(sz)
   local mo = K.part(stage(), "BigMoon", V3(sz, sz, sz), CF(0, -3000, 0), C(228, 238, 255), M.Neon, Enum.PartType.Ball); mo.CastShadow = false
@@ -693,10 +693,10 @@ local function stack(name, base, w, h, rng)
 end
 
 -- ---------- 614 / 618 / 619 / 620: the night rise. The hero's serpent comes up under the raft and lifts it high; then it carries him off at dawn ----------
-local NR_S = 2.6
+local NR_S = 1.8
 function G.nrPose(t, rb)
   local r = (t < 23.2) and rb * math.clamp((t - 22.55) / 0.65, 0, 1) or (rb + (0.8 - rb) * sm(23.2, 26.6, t))
-  return {rise = r, arc = 0.12 + 0.3 * sm(23.2, 26.2, t), twist = 0.18 * sm(23.6, 26.4, t), headPitch = lerp(12, -6, sm(22.9, 24.4, t)), headYaw = 0, swim = 0.3 + t * 0.22, blink = 0, waterY = 0}
+  return {rise = r, arc = 0.06 + 0.42 * sm(23.4, 26.2, t), twist = 0.42 * sm(23.6, 26.4, t), headPitch = lerp(0, 30, sm(22.9, 24.6, t)) - 18 * sm(24.6, 26.2, t), headYaw = 0, swim = 0.3 + t * 0.22, blink = 0, waterY = 0}
 end
 local function nightRise()
   local P = O.night
@@ -705,9 +705,9 @@ local function nightRise()
   local m = G.serpent({name = "HeroSerp", variant = "hero", scale = NR_S, at = V3(P.X - 20, 0, P.Z + 150), yaw = 8, pose = G.nrPose(23.2, 0.2)})
   -- the rise value at which the snout reaches the surface
   local rb = 0.2
-  for r = 0.02, 0.9, 0.01 do SV.pose(m, {rise = r}); if snoutOf(m).Y > 0.5 then rb = r; break end end
+  for r = 0.02, 0.9, 0.01 do SV.pose(m, {rise = r}); if m.Head.RiderSpot.WorldPosition.Y > 0.6 then rb = r; break end end
   SV.pose(m, G.nrPose(23.2, rb))
-  local sn = snoutOf(m)
+  local sn = m.Head.RiderSpot.WorldPosition
   G.put(m, "RiderSpot", m.Head.RiderSpot.WorldPosition + V3(P.X - sn.X, 0, P.Z - sn.Z))
   m:SetAttribute("C0Pivot", m:GetPivot())
   SV.pose(m, G.nrPose(22.0, rb))
@@ -721,7 +721,12 @@ local function nightRise()
   local rng = Random.new(620)
   for i = 1, 9 do
     local side = (i % 2 == 0) and 1 or -1
-    stack("Stack" .. i, Q0 + d * (60 + i * 55) + sd * side * rng:NextNumber(42, 80), rng:NextNumber(14, 24), rng:NextNumber(28, 62), rng)
+    local b = Q0 + d * (60 + i * 55) + sd * side * rng:NextNumber(42, 80)
+    local w, h = rng:NextNumber(16, 26), rng:NextNumber(30, 64)
+    T:FillCylinder(CF(b.X, (h - 10) / 2, b.Z), h + 10, w / 2, M.Rock)
+    T:FillBall(V3(b.X + rng:NextNumber(-2, 2), h - w * 0.2, b.Z + rng:NextNumber(-2, 2)), w * 0.42, M.Rock)
+    T:FillBall(V3(b.X + rng:NextNumber(-w * 0.3, w * 0.3), h * 0.4, b.Z + rng:NextNumber(-w * 0.3, w * 0.3)), w * 0.6, M.Slate)
+    table.insert(_G.FFEXTRAS, {CF(b.X, (h + w) / 2 + 0.03, b.Z), V3(w * 1.8, h + w, w * 1.8)})
   end
   marks({raft = V3(P.X, 0.4, P.Z), rb = rb, q0 = Q0, qd = d})
 end
@@ -777,11 +782,12 @@ function G.dockPose(t)
   return {rise = lerp(0.6, 0.47, a) + 0.05 * b, arc = lerp(0.75, 0.9, a) + 0.1 * b, twist = 0.15, headPitch = lerp(-6, 16, a) + 10 * b, headYaw = -6 + 4 * b, swim = 0.2 + t * 0.2, blink = 0, waterY = 0}
 end
 local function dockSet()
-  local m = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.8, at = V3(64000, 0, -1700), yaw = 8, pose = G.dockPose(57.7), rider = "hero"})
+  local m = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.8, at = V3(64000, 0, -1700), yaw = 8, pose = G.dockPose(57.7)})
   local sn = snoutOf(m)
   G.put(m, "RiderSpot", m.Head.RiderSpot.WorldPosition + (V3(63998, 8.0, -1843.5) - sn))
   m:SetAttribute("C0Pivot", m:GetPivot())
   SV.pose(m, G.dockPose(56.2))
+  G.rider(m, "hero")   -- seated after the final pose, so the client caches the right offset
   local raft, kid = newKidRaft(V3(63998, 9, -1838))
   local cap = CA.captain(stage(), V3(64002.5, 5, -1857.5), V3(63999, 5, -1840))
   CA.pale(cap, 0.45)
