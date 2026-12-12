@@ -26,7 +26,8 @@ X.spr = spr
 _G.AUSPR = _G.AUSPR or {}
 local function noise2(x, y) return math.noise(x, y, 0.37) end
 local SPRITE = {
-  col = {128, 32, function(u, v) local d = math.abs(u - 0.5) * 2; return math.clamp(1 - d, 0, 1) ^ 1.8 end},
+  -- beams map the texture's U along their length and V across their width: the falloff is across V
+  col = {32, 128, function(u, v) local d = math.abs(v - 0.5) * 2; return math.clamp(1 - d, 0, 1) ^ 1.8 end},
   dot = {64, 64, function(u, v) local d = math.sqrt((u - 0.5) ^ 2 + (v - 0.5) ^ 2) * 2; return math.clamp(1 - d, 0, 1) ^ 2 end},
   star = {128, 128, function(u, v)
     local x, y = (u - 0.5) * 2, (v - 0.5) * 2; local r = math.sqrt(x * x + y * y)
