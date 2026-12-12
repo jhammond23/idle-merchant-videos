@@ -377,6 +377,9 @@ mk(847, "ct_freeze", function(lt, dur, S, t)
   local dh = V3(dir.X, 0, dir.Z).Unit; local side = dh:Cross(V3(0, 1, 0))
   local cam = V3(kh.X, KINGSTAND.Y, kh.Z) + dh * H.knob(1, 6.5) + side * H.knob(2, 3.6) + V3(0, H.knob(3, 1.6), 0)
   S._camPos = cam
+  local stt = workspace.CT.SoupTable
+  H.hide(stt:FindFirstChild("HighChair"), true)
+  for _, pp in ipairs(stt:GetChildren()) do if pp.Name:find("Parasol") then pp.LocalTransparencyModifier = 1 end end
   H.hideNear(cam, 12); H.birdClear(cam, 10)
   local a0 = kh:Lerp(kpos + V3(0, 0.6, 0), H.knob(4, 0.45))
   local w = sm(TURN + 0.15 - K.LS[47], TURN + 1.0 - K.LS[47], lt)
