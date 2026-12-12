@@ -61,6 +61,11 @@ function W.terrain()
     {-300, 1900, 620}, {-1400, 1500, 560}, {-1950, 400, 520}, {-1900, -600, 500}}
   for _, h in ipairs(far) do T:FillBall(V3(x0 + h[1], -h[3] * 0.62, z0 + h[2]), h[3], M.Grass); T:FillBall(V3(x0 + h[1] * 1.04, -h[3] * 0.7, z0 + h[2] * 1.04), h[3] * 0.9, M.LeafyGrass); task.wait() end
   for i = 0, 34 do local a = i / 34; T:FillBlock(CF(x0 + 380 + sin(a * 5) * 50, -2.5, z0 - 900 + a * 1900), V3(30, 5, 64), M.Water) end
+  -- the town sits on cobbled ground just under the paving (no meadow grass poking through the square)
+  for x = -260, 220, 120 do for z = -260, 220, 120 do
+    T:FillBlock(CF(x0 + x + 60, 2, z0 + z + 60), V3(120, 12, 120), M.Air)
+    T:FillBlock(CF(x0 + x + 60, -5, z0 + z + 60), V3(120, 8, 120), M.Cobblestone)
+  end end
   return "terrain"
 end
 

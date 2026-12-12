@@ -36,11 +36,11 @@ X.bez = bez
 
 -- ===== the fire ribbon =====
 -- pts = {p0 (mouth), p1, p2, p3 (foot on the cobbles)}. state: 0 = live fire, 1 = frozen (amber glass). Returns a handle.
-local AMBER, AMBER2, CORE, FROST = C(255, 150, 46), C(255, 186, 80), C(255, 110, 26), C(214, 236, 255)
+local AMBER, AMBER2, CORE, FROST = C(255, 136, 40), C(255, 178, 76), C(255, 92, 18), C(214, 236, 255)
 function X.ribbon(par, pts, o)
   o = o or {}
   local f = K.model("FireRibbon", par)
-  local N = o.n or 44
+  local N = o.n or 84
   local h = {model = f, segs = {}, cores = {}, licks = {}, embers = {}, frost = {}, steps = {}, pts = pts}
   local rng = Random.new(o.seed or 17)
   local prev = bez(pts[1], pts[2], pts[3], pts[4], 0)
@@ -50,20 +50,21 @@ function X.ribbon(par, pts, o)
     local mid = (prev + p) / 2
     local d = p - prev
     -- width: narrow at the mouth, widest near the foot (a slide); a lazy twist so it reads as flame, not a pipe
-    local w = 2.6 + 6.2 * u ^ 0.7
-    local th = 1.4 + 1.6 * u ^ 0.6
+    local w = 2.4 + 5.6 * u ^ 0.8 + 0.5 * sin(u * 23)
+    local th = 1.5 + 1.3 * u ^ 0.7
     local side = d:Cross(V3(0, 1, 0)); if side.Magnitude < 1e-3 then side = V3(1, 0, 0) end; side = side.Unit
     local up = side:Cross(d).Unit
-    local twist = sin(u * 7 + 0.6) * 0.18
-    local cf = CFrame.fromMatrix(mid, side, up) * ANG(0, 0, twist)
-    local s = K.ell(f, "Glass", V3(w, th, d.Magnitude * 1.9), cf, AMBER, M.Glass)
-    s.CastShadow = false; s.Transparency = 0.18
+    local twist = sin(u * 5 + 0.6) * 0.12
+    local cf = CFrame.lookAt(mid, mid + d, up) * ANG(0, 0, twist)
+    local L = math.max(d.Magnitude * 3.2, 1.2)
+    local s = K.ell(f, "Glass", V3(w, th, L), cf, AMBER, M.Glass)
+    s.CastShadow = false; s.Transparency = 0.3
     h.segs[i] = s
-    local c = K.ell(f, "Core", V3(w * 0.5, th * 0.45, d.Magnitude * 1.7), cf * CF(0, -th * 0.05, 0), CORE, M.Neon)
-    c.CastShadow = false; c.Transparency = 0.35
+    local c = K.ell(f, "Core", V3(w * 0.42, th * 0.42, L * 0.95), cf * CF(0, -th * 0.04, 0), CORE, M.Neon)
+    c.CastShadow = false; c.Transparency = 0.45
     h.cores[i] = c
     -- frozen flame licks along both edges, swept back toward the mouth
-    if i % 2 == 0 then
+    if i % 4 == 0 then
       for _, sx in ipairs({-1, 1}) do
         local L = rng:NextNumber(1.6, 3.4) * (0.6 + u * 0.7)
         local lp = (cf * CF(sx * w * 0.42, th * 0.15, 0)).Position
@@ -76,19 +77,19 @@ function X.ribbon(par, pts, o)
     -- frost rim on the top edges (cold fire)
     if i % 3 == 1 then
       for _, sx in ipairs({-1, 1}) do
-        local fr = part(f, "Frost", V3(0.25, 0.2, d.Magnitude * 2.4), cf * CF(sx * w * 0.36, th * 0.42, 0), FROST, M.Glass)
+        local fr = part(f, "Frost", V3(0.25, 0.2, d.Magnitude * 3.4), cf * CF(sx * w * 0.36, th * 0.42, 0), FROST, M.Glass)
         fr.Transparency = 0.3; fr.CastShadow = false
         h.frost[#h.frost + 1] = fr
       end
     end
     -- amber "steps" on the top surface (where the kid's feet land)
-    if u > 0.08 and i % 2 == 1 then
-      local st = part(f, "Step", V3(w * 0.62, 0.22, d.Magnitude * 0.8), cf * CF(0, th * 0.47, 0), C(255, 196, 110), M.Glass)
+    if u > 0.08 and i % 3 == 1 then
+      local st = part(f, "Step", V3(w * 0.62, 0.22, d.Magnitude * 1.2), cf * CF(0, th * 0.47, 0), C(255, 196, 110), M.Glass)
       st.Transparency = 0.35; st.CastShadow = false
       h.steps[#h.steps + 1] = {p = st, u = u}
     end
     -- hanging embers round the ribbon
-    for k = 1, 2 do
+    for k = 1, (i % 2 == 0) and 1 or 0 do
       local ep = mid + side * rng:NextNumber(-w, w) + up * rng:NextNumber(-1, 3) + V3(0, rng:NextNumber(-1, 2), 0)
       local e = ball(f, "Ember", rng:NextNumber(0.18, 0.42), ep, C(255, 170, 70), M.Neon)
       e.CastShadow = false
@@ -134,9 +135,9 @@ function X.ribbonState(h, state, t)
   for i, s in ipairs(h.segs) do
     s.Color = AMBER:Lerp(C(255, 200, 90), live * 0.5)
     s.Material = (state > 0.5) and M.Glass or M.Neon
-    s.Transparency = (state > 0.5) and 0.16 or (0.25 + 0.15 * sin(t * 30 + i))
+    s.Transparency = (state > 0.5) and 0.3 or (0.3 + 0.15 * sin(t * 30 + i))
   end
-  for i, c in ipairs(h.cores) do c.Transparency = (state > 0.5) and 0.38 or (0.1 + 0.1 * sin(t * 24 + i * 1.7)); c.Color = CORE:Lerp(C(255, 230, 140), live * 0.6) end
+  for i, c in ipairs(h.cores) do c.Transparency = (state > 0.5) and 0.45 or (0.1 + 0.1 * sin(t * 24 + i * 1.7)); c.Color = CORE:Lerp(C(255, 230, 140), live * 0.6) end
   for _, fr in ipairs(h.frost) do fr.Transparency = (state > 0.5) and 0.3 or 1 end
   for _, st in ipairs(h.steps) do st.p.Transparency = (state > 0.5) and 0.35 or 1 end
   for _, e in ipairs(h.embers) do
@@ -176,20 +177,20 @@ function X.ringSet(h, cf, r, alpha, thick, sheet)
 end
 
 -- ===== pigeons =====
-local GREY, GREY2, NECK = C(150, 154, 166), C(112, 116, 130), C(96, 140, 120)
+local GREY, GREY2, NECK = C(118, 122, 138), C(92, 96, 112), C(82, 128, 112)
 function X.bird(par, s)
   s = s or 1
   local b = K.model("Pigeon", par)
   local body = K.ell(b, "Body", V3(0.9, 0.85, 1.6) * s, CF(), GREY, M.SmoothPlastic)
-  local breast = K.ell(b, "Breast", V3(0.8, 0.8, 0.9) * s, CF(), C(170, 160, 176), M.SmoothPlastic)
+  local breast = K.ell(b, "Breast", V3(0.8, 0.8, 0.9) * s, CF(), C(140, 128, 150), M.SmoothPlastic)
   local neck = K.ell(b, "Neck", V3(0.55, 0.6, 0.55) * s, CF(), NECK, M.SmoothPlastic)
   local head = K.ell(b, "Head", V3(0.46, 0.46, 0.52) * s, CF(), GREY2, M.SmoothPlastic)
   local beak = part(b, "Beak", V3(0.12, 0.1, 0.28) * s, CF(), C(60, 56, 56), M.SmoothPlastic)
   local tail = part(b, "Tail", V3(0.7, 0.08, 0.8) * s, CF(), GREY2, M.SmoothPlastic)
   local parts = {Body = body, Breast = breast, Neck = neck, Head = head, Beak = beak, Tail = tail}
   for _, sd in ipairs({"L", "R"}) do
-    parts["Wing" .. sd] = part(b, "Wing" .. sd, V3(1.2, 0.08, 0.9) * s, CF(), GREY, M.SmoothPlastic)
-    parts["Tip" .. sd] = part(b, "Tip" .. sd, V3(1.0, 0.07, 0.6) * s, CF(), C(70, 72, 84), M.SmoothPlastic)
+    parts["Wing" .. sd] = K.ell(b, "Wing" .. sd, V3(1.25, 0.12, 0.9) * s, CF(), GREY, M.SmoothPlastic)
+    parts["Tip" .. sd] = K.ell(b, "Tip" .. sd, V3(1.1, 0.1, 0.6) * s, CF(), C(58, 60, 72), M.SmoothPlastic)
   end
   for _, p in pairs(parts) do p.CastShadow = true end
   return {m = b, p = parts, s = s}
@@ -267,19 +268,19 @@ function X.fountainWater(par, centre)
   local rng = Random.new(21)
   -- central plume up to y 24, falling back in a crown of 8 arcs
   local top = centre + V3(0, FW.yFin + 1.2, 0)
-  local peak = centre + V3(0, 24, 0)
-  tube({top, top:Lerp(peak, 0.5), peak}, 0.45)
-  for k = 0, 7 do
-    local a = rad(k * 45 + 22)
-    local land = centre + V3(cos(a) * 2.2, FW.yTop + 0.2, sin(a) * 2.2)
-    tube(arcPts(peak, land, 1.6, 6), 0.22)
+  local peak = centre + V3(0, 19.5, 0)
+  tube({top, top:Lerp(peak, 0.5), peak}, 0.32)
+  for k = 0, 13 do
+    local a = rad(k * (360 / 14) + 10)
+    local land = centre + V3(cos(a) * 2.5, FW.yTop + 0.2, sin(a) * 2.5)
+    tube(arcPts(peak, land, 0.9, 6), 0.1)
   end
   -- four arcs from the lion spouts into the middle bowl
   for k = 0, 3 do
     local a = rad(k * 90)
     local sp = centre + V3(cos(a) * 1.5, FW.yTop + 2.0, sin(a) * 1.5)
     local land = centre + V3(cos(a) * 4.6, FW.yMid + 0.3, sin(a) * 4.6)
-    tube(arcPts(sp, land, 1.8, 7), 0.28)
+    tube(arcPts(sp, land, 1.8, 7), 0.2)
   end
   -- overflow sheets from the middle bowl rim to the basin
   for k = 0, 7 do
@@ -311,7 +312,7 @@ end
 -- state 0 = running water (shimmer, falling drops), 1 = frozen like glass
 function X.fountainState(h, state, t)
   for i, p in ipairs(h.tubes) do
-    if state > 0.5 then p.Material = M.Glass; p.Color = C(214, 238, 252); p.Transparency = 0.12
+    if state > 0.5 then p.Material = M.Glass; p.Color = C(176, 222, 250); p.Transparency = 0.3
     else p.Material = M.Glass; p.Color = C(170, 214, 242); p.Transparency = 0.3 + 0.12 * sin(t * 18 + i * 0.7) end
   end
   for _, pl in ipairs(h.pools) do pl.Color = (state > 0.5) and C(196, 228, 246) or C(120, 186, 220); pl.Material = (state > 0.5) and M.Ice or M.Glass; pl.Transparency = (state > 0.5) and 0.1 or 0.25 end

@@ -214,7 +214,7 @@ function H.unhideAll() for _, m in ipairs(crowdList()) do if m:GetAttribute("Hid
 
 -- ===== the dragon (client-side Ember) =====
 -- the frozen pose, relative to O: position of the root, heading (deg, 0 = +X), pitch (deg, - = nose down), roll, wing clock
-H.DRAGON = {pos = V3(-46, 36, -52), yaw = 14, pitch = -18, roll = -9, clock = 2.37}
+H.DRAGON = {pos = V3(-80, 89, -86), yaw = 45, pitch = -26, roll = -6, clock = 2.37}
 function H.dragonPose()
   local d = H.DRAGON
   local a = workspace:GetAttribute("CTDRAGON")
@@ -266,16 +266,23 @@ function H.rider(E) return E.RiderMount.WorldCFrame end
 function H.eye(E, side) local g = E.Model:FindFirstChild("Eye globe " .. (side or 1)); local p = g and g:FindFirstChildWhichIsA("BasePart"); return p and p.Position or O, p end
 
 -- ===== the frozen fire ribbon (built once from the frozen dragon's mouth) =====
-H.FOOT = V3(30, 0, -26)
+H.FOOT = V3(-24, 0, 4)
+function H.footPos()
+  local a = workspace:GetAttribute("CTFOOT")
+  if a and a ~= "" then local q = {}; for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; return V3(q[1], 0, q[2]), q[3], q[4] end
+  return H.FOOT
+end
 function H.ribbon(state)
   local E = H.dragonFrozen(0); if not E then return nil end
   if not (WS.ribbon and WS.ribbon.model and WS.ribbon.model.Parent) then
     X.clear("Ribbon")
     local m0, d0 = H.mouth(E)
-    local foot = O + H.FOOT
+    local fp, k1, k2 = H.footPos()
+    local foot = O + fp
     local L = (foot - m0).Magnitude
-    local p1 = m0 + d0 * L * 0.42
-    local p2 = foot + V3(0, L * 0.34, 0) + (V3(m0.X, 0, m0.Z) - V3(foot.X, 0, foot.Z)).Unit * L * 0.12
+    local hz = V3(foot.X - m0.X, 0, foot.Z - m0.Z)
+    local p1 = m0 + d0 * L * (k1 or 0.42)
+    local p2 = foot - hz.Unit * L * (k2 or 0.3) + V3(0, L * 0.05, 0)
     WS.ribbon = X.ribbon(X.sub("Ribbon"), {m0 + d0 * 0.6, p1, p2, foot}, {state = state or 1})
   end
   if state then X.ribbonState(WS.ribbon, state, os.clock()) end
