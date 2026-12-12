@@ -54,7 +54,7 @@ function X.vein(col, u, glow)
     local y = v:GetAttribute("Y") or 0
     local f = clamp((y - 3.9) / (maxY - 3.9), 0, 1)
     local on = col and u > 0 and f <= u
-    if on then v.Material = M.Neon; v.Color = col:Lerp(C(255, 255, 255), 0.25); v.Transparency = 0.05
+    if on then v.Material = M.Neon; v.Color = col; v.Transparency = 0.15
     else v.Material = M.Glass; v.Color = C(226, 230, 244); v.Transparency = 0.22 end
   end
   local vl = S:FindFirstChild("VeinLight")

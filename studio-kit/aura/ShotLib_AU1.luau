@@ -81,9 +81,9 @@ mk(902, "au_noon", function(lt, dur, S, t)
   if bl then bl.CFrame = CF(O + V3(0.15, 4.6, 3.3)); local e = bl:FindFirstChildOfClass("ParticleEmitter"); if e then e.Rate = (lt > 1.15) and 60 or 0 end end
   -- worm's-eye at the stone's foot: tilt up with the light as it climbs, quick tilt back down to her on the bloom
   local up = sm(0.1, 1.0, lt) * (1 - sm(1.1, 1.4, lt))
-  local cam = O + V3(H.knob(1, 1.9), H.knob(2, 3.05), H.knob(3, 5.4))
-  local aim = (O + V3(0.0, 5.2, 2.6)):Lerp(O + V3(-0.2, 15.5, 0.6), up)
-  return look(cam, aim), lerp(H.knob(7, 82), 76, up), 0.002
+  local cam = O + V3(H.knob(1, 3.9), H.knob(2, 3.2), H.knob(3, 4.9))
+  local aim = (O + V3(-0.4, 5.6, 1.8)):Lerp(O + V3(-0.6, 13.5, 0.6), up)
+  return look(cam, aim), lerp(H.knob(7, 82), 80, up), 0.002
 end, {far = 0.25, focus = 3.5, focusR = 14, init = function(S)
   local f = X.sub("Props")
   local p = X.invis(f, "Bloom", CF(0, -500, 0), V3(1.5, 1.5, 1.5))
