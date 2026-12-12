@@ -252,7 +252,7 @@ end
 function X.eyesSet(h, on, o)
   if not h then return end
   o = o or {}
-  local over = (on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16
+  local over = ((on > 0 and on < 1) and (0.22 - 0.06 * on) or 0.16) * 0.8
   local fh = h.fh
   for k, e in ipairs(h.eyes) do
     e.p.Transparency = 1 - on
@@ -278,7 +278,7 @@ end
 function X.rim(m, a)
   local hl = m:FindFirstChild("AuraRim")
   if not hl then hl = Instance.new("Highlight"); hl.Name = "AuraRim"; hl.FillTransparency = 1; hl.OutlineColor = C(220, 230, 255); hl.DepthMode = Enum.HighlightDepthMode.Occluded; hl.Adornee = m; hl.Parent = m end
-  hl.OutlineTransparency = 1 - 0.65 * clamp(a, 0, 1)
+  hl.OutlineTransparency = 1 - 0.45 * clamp(a, 0, 1)
   hl.Enabled = a > 0.01
 end
 -- the silver back light (a spot behind and above him)
@@ -467,7 +467,8 @@ function X.drainPrep(roots, keep)
       if not isKept(d) and not d:GetAttribute("KeepColour") then
         local pos
         local bp = d:IsA("BasePart") and d or d:FindFirstAncestorWhichIsA("BasePart")
-        if bp then pos = bp.Position end
+        if bp then pos = bp.Position
+        else local md = d:FindFirstAncestorWhichIsA("Model"); if md then pos = md:GetPivot().Position end end
         if pos then
           local dist = V3(pos.X - O.X, 0, pos.Z - O.Z).Magnitude
           -- originals persist as attributes (AUC0 / AUT0) so a restart never loses them while the world is grey
