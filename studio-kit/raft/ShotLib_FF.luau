@@ -727,7 +727,7 @@ local function spose(S, m, p)
     local F = yawFrame(spot)
     local s = m:GetAttribute("StudScale") or 42.8
     local feet = (spot.WorldCFrame * CF(0, 1.15 * s, 0)).Position
-    e[1]:PivotTo((F - F.Position) + feet + V3(0, e[1]:GetAttribute("Hip") or 2.9, 0))
+    e[1]:PivotTo((F - F.Position) * ANG(0, rad(S._oldYaw or 0), 0) + feet + V3(0, e[1]:GetAttribute("Hip") or 2.9, 0))   -- S._oldYaw: 656 turns him to face the lens
   elseif e then e[1]:PivotTo(yawFrame(m.Head.RiderSpot) * e[2]) end
 end
 local STANCE = {rs = {0.15, 0, 0.32}, ls = {0.15, 0, -0.32}, re = {0.25, 0, 0}, le = {0.25, 0, 0}, rh = {0.08, 0, 0.12}, lh = {0.08, 0, -0.12}}
@@ -737,7 +737,7 @@ local function riderTick(S, t, look)
   for i, r in ipairs(S._riders or {}) do
     M.idle(r, t, (r:GetAttribute("Seed") or i) * 0.7)
     M.over(r, r.Name:find("Colossal") and OLDSTANCE or STANCE)
-    if look then M.lookAt(r, look, 0.5) end
+    if look and not (S._oldYaw and r.Name:find("Colossal")) then M.lookAt(r, look, 0.5) end
   end
 end
 -- Astra's splash(), with its particles slowed to the filming speed (its own tweens still run in real time)
@@ -942,7 +942,7 @@ local function colTick(S, t)
   return col
 end
 local function colInit(S)
-  S._c0 = nil; S._cs = nil
+  S._c0 = nil; S._cs = nil; S._oldYaw = nil
   riderInit(S)
   S._fg = serpents(S, "Army")
 end
@@ -984,18 +984,19 @@ local function flutter(S, t)
   local r = S.stage:FindFirstChild("Colossal_Rider"); if not r then return end
   local pole, flag, st = r:FindFirstChild("BannerPole"), r:FindFirstChild("Banner"), r:FindFirstChild("BannerStripe")
   if not (pole and flag) then return end
-  local col = act(S, "Colossal"); local F = yawFrame(col.Head.RiderSpot)
+  local F = r:GetPivot()   -- the banner turns with him
   local base = (F - F.Position) + pole.Position + V3(0, pole.Size.Y / 2 - 1.6, 0)
   local cf = base * ANG(0, 0.22 * sin(t * 7.3) + 0.08 * sin(t * 13.1), 0) * CF(-flag.Size.X / 2, 0, 0)
   flag.CFrame = cf; if st then st.CFrame = cf * CF(0, 0.4, 0.01) end
 end
 -- 656: a medium on the colossal's brow as it rises out of the water mountain: the tiny old man with the white beard, staff and banner
 mkAt(656, 86.55, 87.18, "ff_storm", function(lt, dur, S, t)
+  local q = attrNums("FF656") or {-5, 6.2, -23.5, -2.2, 4.0, 0, 40, 180}   -- up-slope of him, as close to the rising crown as the lens can sit
+  S._oldYaw = q[8] or 180   -- he turns to face the lens: behind him the brow drops away to the sea far below
   local col = colTick(S, t)
   flutter(S, t)
   local rd = S.stage:FindFirstChild("Colossal_Rider")
   local F = rd and rd:GetPivot() or yawFrame(col.Head.RiderSpot)
-  local q = attrNums("FF656") or {-11, -4.5, -15, 0, 2.6, 0, 32}
   local u = sm(-0.4, dur + 0.4, lt)
   local pos = (F * CF(q[1], q[2], q[3] + 1.5 * u)).Position
   local tgt = (F * CF(q[4], q[5], q[6])).Position
