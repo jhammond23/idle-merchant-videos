@@ -216,7 +216,7 @@ function H.unhideAll() for _, m in ipairs(crowdList()) do if m:GetAttribute("Hid
 -- the frozen pose, relative to O: position of the root, heading (deg, 0 = +X), pitch (deg, - = nose down), roll, wing clock
 H.DRAGON = {pos = V3(-80, 89, -86), yaw = 45, pitch = -26, roll = -6, clock = 2.37}
 function H.dragonPose()
-  local d = H.DRAGON
+  local d = WS.dOverride or H.DRAGON
   local a = workspace:GetAttribute("CTDRAGON")
   if a and a ~= "" then local q = {}; for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; d = {pos = V3(q[1], q[2], q[3]), yaw = q[4], pitch = q[5], roll = q[6], clock = q[7] or 2.37} end
   local dir = V3(cos(rad(d.yaw)), 0, sin(rad(d.yaw)))
@@ -270,15 +270,20 @@ H.FOOT = V3(-26, 0, -6)
 function H.footPos()
   local a = workspace:GetAttribute("CTFOOT")
   if a and a ~= "" then local q = {}; for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; return V3(q[1], 0, q[2]), q[3], q[4] end
+  if WS.footOverride then return WS.footOverride[1], WS.footOverride[2], WS.footOverride[3] end
   return H.FOOT
 end
 function H.ribbon(state)
   -- keep the dragon as frozenSquare left it (awake or not); freeze it only if nothing has yet
   local E = (WS.dKey and H.dragon()) or H.dragonFrozen(0); if not E then return nil end
+  -- rebuild when the dragon placement or the foot changes (frame 0 has its own placement)
+  local fp, k1, k2 = H.footPos()
+  local rkey = tostring(H.dragonPose()) .. tostring(fp)
+  if WS.ribbon and WS.ribbonKey ~= rkey then WS.ribbon = nil end
   if not (WS.ribbon and WS.ribbon.model and WS.ribbon.model.Parent) then
     X.clear("Ribbon")
+    WS.ribbonKey = rkey
     local m0, d0 = H.mouth(E)
-    local fp, k1, k2 = H.footPos()
     local foot = O + fp
     local L = (foot - m0).Magnitude
     local hz = V3(foot.X - m0.X, 0, foot.Z - m0.Z)
@@ -542,6 +547,7 @@ function H.mk(L, n, light, fn, o)
       H.hide(workspace.CT:FindFirstChild("Bunting"), false)
       X.clear("Props")
       WS.handsAt = nil; WS.dKey = nil; WS.laughAt = nil; WS.showAt = nil
+      WS.dOverride = o.dragon; WS.footOverride = o.foot     -- per-shot dragon placement (frame 0 only); nil = the story placement
       for k in pairs(S) do if type(k) == "string" and k:sub(1, 2) == "_c" then S[k] = nil end end
       K.light(light, o.over)
       if o.init then o.init(S, t1 - t0, t0) end
