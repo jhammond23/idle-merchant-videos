@@ -473,14 +473,17 @@ mk(818, "ct_tower", function(lt, dur, S, t)
   end
   if S._cGlint and t > 35.3 and not S._cGlinted then S._cGlinted = true; S._cGlint:Emit(16) end
   local u = sm(-0.15, dur + 0.15, lt)
-  local cam = hp + V3(lerp(-1.6, -1.2, u), lerp(0.7, 0.5, u), lerp(-3.4, -2.6, u))
-  return look(cam, KEYSPOT + V3(0, 0, -1.2)), lerp(50, 40, u), 0.0012
+  -- over his right shoulder: the back of his copper hair big on one side, the glinting key sharp in the wheel's teeth
+  local dir = ((KEYSPOT - hp) * V3(1, 0, 1)).Unit
+  local right = dir:Cross(V3(0, 1, 0))
+  local cam = hp - dir * lerp(H.knob(1, 3.4), H.knob(2, 2.6), u) + right * H.knob(3, 1.3) + V3(0, H.knob(4, 0.55), 0)
+  return look(cam, KEYSPOT + V3(0, 0.2, 0)), lerp(H.knob(5, 46), H.knob(6, 40), u), 0.0012
 end, {init = function(S)
   local f = H.props()
   local g = K.part(f, "GlintAt", V3(0.3, 0.3, 0.3), CF(KEYSPOT + V3(0, 0.3, -2.4)), C(255, 255, 255)); g.Transparency = 1
   S._cGlint = K.emitter(g, "Glint", {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 240, 180), le = 1, li = 0, s0 = 1.6, s1 = 0, a0 = 0, a1 = 0.2, l0 = 0.4, l1 = 0.6, v0 = 0, v1 = 0.5, spread = 180})
   S._cGlinted = false
-end, far = 0.3, focus = 3.5, focusR = 2.5})
+end, far = 0.3, focus = 4.5, focusR = 3})
 
 -- ===================== 819 was jammed in the rusty gears (extreme wide: the whole gear train held by one key; the kid small) =====================
 mk(819, "ct_tower", function(lt, dur, S, t)
