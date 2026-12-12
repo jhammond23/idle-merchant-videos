@@ -320,6 +320,34 @@ function H.flock()
   return WS.flock
 end
 -- t = story time; tFreeze = when they stop (nil = never); takeoff = when they burst up
+-- the king's eyes come alive after the blink: bigger glossy black eyes with a white glint over the face's eye dashes.
+-- open 0 = hidden (the plain frozen face), 1 = wide open; between = a sly squint (vertical scale)
+local KEYES = {{V3(0.135, 0.19, -0.575), V3(0.24, 0, -0.97)}, {V3(-0.14, 0.19, -0.575), V3(-0.24, 0, -0.97)}}
+function H.kingEyes(S, kg, open)
+  local hd = kg and kg:FindFirstChild("Head"); if not hd then return end
+  if not (S._cKEyes and S._cKEyes[1].Parent) then
+    S._cKEyes = {}
+    local f = X.sub("Props")
+    for i = 1, 2 do
+      local e = K.ell(f, "KingEye", V3(0.1, 0.18, 0.03), CF(0, -500, 0), C(14, 10, 12), Enum.Material.SmoothPlastic); e.CastShadow = false
+      local g = K.ball(f, "KingGlint", 0.05, V3(0, -500, 0), C(255, 255, 255), Enum.Material.Neon); g.CastShadow = false
+      S._cKEyes[i] = e; S._cKEyes[i + 2] = g
+    end
+  end
+  local sc = hd.Size.Y / 1.18
+  for i = 1, 2 do
+    local e, g = S._cKEyes[i], S._cKEyes[i + 2]
+    if open <= 0.02 then e.CFrame = CF(0, -500, 0); g.CFrame = CF(0, -500, 0)
+    else
+      local lp, ln = KEYES[i][1] * sc, KEYES[i][2]
+      local p = hd.CFrame:PointToWorldSpace(lp); local n = hd.CFrame:VectorToWorldSpace(ln)
+      local cf = CFrame.lookAt(p + n * 0.012 * sc, p + n, hd.CFrame.UpVector)
+      e.Size = V3(0.1, 0.18 * math.max(0.15, open), 0.03) * sc; e.CFrame = cf
+      g.Size = V3(0.05, 0.05, 0.05) * sc * math.min(1, open * 1.4)
+      g.CFrame = cf * CF(0.022 * sc * (i == 1 and 1 or 1), 0.04 * sc * open, -0.02 * sc)
+    end
+  end
+end
 -- the dragon's neck keels (big dark spikes right in front of the rider): hidden for shots from the saddle
 function H.keels(hide)
   local E = WS.E; local k = E and E.Model and E.Model:FindFirstChild("Neck keels", true)
