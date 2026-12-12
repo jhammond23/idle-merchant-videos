@@ -305,7 +305,7 @@ mk(812, "ct_noon", function(lt, dur, S, t)
   end
   -- worm's-eye from in front of him: the boss's shouting face low in frame, the giant silent clock high above
   local u = sm(-0.15, dur + 0.15, lt)
-  local cam = PRINCEAT + V3(lerp(H.knob(1, 4.4), 3.8, u), H.knob(2, 0.5), lerp(H.knob(3, 7.4), 6.8, u))
+  local cam = PRINCEAT + V3(lerp(H.knob(1, 4.6), 4.0, u), H.knob(2, 1.5), lerp(H.knob(3, 8.2), 7.6, u))
   local dP, dC = (hp + V3(0, 0.3, 0) - cam).Unit, (H.clockCentre() - cam).Unit
   local wP = H.knob(4, 0.56)
   return look(cam, cam + (dP * wP + dC * (1 - wP)).Unit * 10), H.knob(7, 74), 0.002

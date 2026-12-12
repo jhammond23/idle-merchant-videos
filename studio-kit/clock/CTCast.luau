@@ -363,12 +363,12 @@ function CA.prince(par, pos, face, kidHeight)
   CA.noCape(m)
   local u = sz(m, "UpperTorso"); local l = sz(m, "LowerTorso")
   for _, f in ipairs({-1, 1}) do
-    local t = part(m, "Tabard", V3(u.X * 0.88, u.Y * 1.5, 0.08), CF(), C(232, 186, 66), M.Fabric)
-    weld(m, "UpperTorso", t, CF(0, -u.Y * 0.26, f * (u.Z / 2 + 0.06)))
-    local tr = part(m, "TabardTrim", V3(u.X * 0.92, 0.16, 0.1), CF(), C(180, 34, 44), M.Fabric)
-    weld(m, "UpperTorso", tr, CF(0, -u.Y * 1.0, f * (u.Z / 2 + 0.07)))
-    local st = part(m, "TabardCrown", V3(0.55, 0.4, 0.05), CF(), C(180, 34, 44), M.Fabric)
-    weld(m, "UpperTorso", st, CF(0, u.Y * 0.05, f * (u.Z / 2 + 0.11)))
+    local t = part(m, "Tabard", V3(u.X * 0.84, u.Y * 1.3, 0.06), CF(), C(232, 186, 66), M.Fabric)
+    weld(m, "UpperTorso", t, CF(0, -u.Y * 0.36, f * (u.Z / 2 + 0.04)))
+    local tr = part(m, "TabardTrim", V3(u.X * 0.88, 0.14, 0.08), CF(), C(40, 70, 150), M.Fabric)
+    weld(m, "UpperTorso", tr, CF(0, -u.Y * 0.98, f * (u.Z / 2 + 0.05)))
+    local st = part(m, "TabardCrown", V3(0.55, 0.4, 0.05), CF(), C(40, 70, 150), M.Fabric)
+    weld(m, "UpperTorso", st, CF(0, -u.Y * 0.05, f * (u.Z / 2 + 0.08)))
   end
   local h = m:FindFirstChild("Head")
   if h then
