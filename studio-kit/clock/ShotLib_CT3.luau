@@ -258,18 +258,18 @@ mk(846, "ct_freeze", function(lt, dur, S, t)
     S._k2 = kingKey(S, kg, draw, 0)
     local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(0.4, 4.1, 2.4)) * ANG(0, 0, rad(90))) end
   end
-  if S._cGlint and t > DRAW1 and not S._cGlinted then S._cGlinted = true; S._cGlint:Emit(18) end
+  if S._cGlint and t > DRAW1 and not S._cGlinted then S._cGlinted = true; S._cGlint:Emit(7) end
   if S._cGlint and kg and kg:FindFirstChild("RightHand") then S._cGlint.Parent.CFrame = kg.RightHand.CFrame * CF(0, -1.4, -0.3) end
   local kp = kingHead(kg)
   local u = sm(-0.15, dur + 0.15, lt)
   -- medium from his front-right, slightly low: his calm smile and the golden key rising from his collar into his hand, glinting
   local kk = (S._k2 and draw > 0.05) and S._k2.Position or kp + V3(0, -1.4, 0)
   local aim = kp:Lerp(kk, H.knob(7, 0.45))
-  return look(kp + V3(lerp(H.knob(1, -9.5), H.knob(2, -8.5), u), H.knob(3, -0.2), H.knob(4, 3.6)), aim + V3(0, H.knob(5, -0.2), 0)), H.knob(6, 52), 0.0008
+  return look(kp + V3(lerp(H.knob(1, -9.5), H.knob(2, -8.5), u), H.knob(3, -0.2), H.knob(4, -3.8)), aim + V3(0, H.knob(5, -0.2), 0)), H.knob(6, 52), 0.0008
 end, {init = function(S)
   local f = H.props()
   local g = K.part(f, "GlintAt", V3(0.3, 0.3, 0.3), CF(0, -500, 0), C(255, 255, 255)); g.Transparency = 1
-  S._cGlint = K.emitter(g, "Glint", {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 240, 180), le = 1, li = 0, s0 = 1.8, s1 = 0, a0 = 0, a1 = 0.2, l0 = 0.4, l1 = 0.6, v0 = 0, v1 = 0.5, spread = 180})
+  S._cGlint = K.emitter(g, "Glint", {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 240, 180), le = 0.8, li = 0, s0 = 0.9, s1 = 0, a0 = 0, a1 = 0.2, l0 = 0.4, l1 = 0.6, v0 = 0, v1 = 0.5, spread = 180})
   S._cGlinted = false
 end, far = 0.3, focus = 7, focusR = 3})
 
