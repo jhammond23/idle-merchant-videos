@@ -76,10 +76,15 @@ local function mix(a, b, x, t, seed)
 end
 L.pose, L.mix = pose, mix
 local P = CA.POSES
+-- the kid's HeroFaceKit faces are client-built EditableImages: track them client-side (the HeroFace attribute replicates from the server build, where the image does not)
+local KIDFACE = setmetatable({}, {__mode = "k"})
+local function kidFace(m, name)
+  if KIDFACE[m] ~= name then KIDFACE[m] = name; pcall(HF.set, m, name) end
+end
 local function face(m, name)
   if not m then return end
   if m:GetAttribute("IsKid") then
-    if m:GetAttribute("HeroFace") ~= name then pcall(HF.set, m, name) end
+    kidFace(m, name)
   elseif m:GetAttribute("Fc") ~= name then m:SetAttribute("Fc", name); pcall(SC.face, m, name) end
 end
 -- talking: the kid swaps HeroFaceKit grin faces, house cast drive FaceControls
@@ -88,7 +93,7 @@ local function talk(m, t, who, rest)
   if m:GetAttribute("IsKid") then
     local name = rest or "grin0"
     if on then if r > 0.45 and j > 0.25 then name = "grinO" elseif j > 0.45 then name = "grin2" elseif j > 0.14 then name = "grin1" else name = "grin0" end end
-    if m:GetAttribute("HeroFace") ~= name then pcall(HF.set, m, name) end
+    kidFace(m, name)
     return j
   end
   local h = m:FindFirstChild("Head"); local fc = h and h:FindFirstChildOfClass("FaceControls")
@@ -190,6 +195,8 @@ local function dangleKid(S, g, t, faceDir, kick)
   local gp = gripCF(g).Position
   local w = sin(t * 8.5) * (kick or 1)
   local spec = {}; for j, v in pairs(DANGLE) do spec[j] = v end
+  spec.rs = {knob(13, 3.0), 0, knob(14, 0.12)}; spec.ls = {knob(13, 3.0), 0, -knob(14, 0.12)}
+  face(k, "shocked")
   spec.rh = {0.35 + 0.4 * w, 0, 0.12}; spec.lh = {-0.1 - 0.4 * w, 0, -0.12}
   spec.rk = {-0.35 - 0.45 * math.max(0, w), 0, 0}; spec.lk = {-0.35 - 0.45 * math.max(0, -w), 0, 0}
   pose(k, spec)
