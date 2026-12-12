@@ -979,7 +979,7 @@ mk(747, "gs_noon", function(lt, dur, S, t)
   local g = giant(S); if g then palmHold(S, g) end
   local kd = act(S, "QuarryKid"); if kd then talk(kd, t, "Hero", "grin0"); pose(kd, mix(P.cool, {neck = {0.25, 0, 0}, rs = {0.35, 0, 0.12}, ls = {0.35, 0, -0.12}}, 0.5, t, 3)) end
   local hd = kd and kd:FindFirstChild("Head"); local hp = hd and hd.Position or O + V3(0, 13, -72)
-  return look(hp + V3(1.8, -3.0, -4.4), hp + V3(0, -0.6, 0)), 50, 0.001
+  return look(hp + V3(2.6, -1.1, -5.2), hp + V3(0, -0.4, 0)), 50, 0.001
 end, {settle = 3, focus = 5})
 -- 748 "so pay for every ouch.": closer, a smirk; the giant behind him
 mk(748, "gs_noon", function(lt, dur, S, t)
