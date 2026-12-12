@@ -66,19 +66,50 @@ mk(955, "au_night", function(lt, dur, S, t)
 end, {far = 0.25, focus = 7, focusR = 5})
 
 -- ===================== 957 the king's dragon was not the king's anymore (low, dead centre, symmetrical; wings open; silver rain; the collar falls) =====================
+-- the gold crest collar (a prop of its own once it unclasps): a gold band, rivets, and the royal sun crest
+local function collarProp(S)
+  local c = S._collar; if c and c.Parent then return c end
+  local m = K.model("CrestCollar", X.sub("Props"))
+  local R = 3.4
+  K.ring(m, "Band", CF(), R, 0.9, C(236, 186, 70), Enum.Material.Foil, 36)
+  K.ring(m, "BandEdge", CF(0, 0.42, 0), R + 0.05, 0.22, C(255, 214, 110), Enum.Material.Foil, 36)
+  for k = 0, 11 do local a = k / 12 * 2 * pi; K.ball(m, "Rivet", 0.28, (CF(cos(a) * (R + 0.42), 0.1, sin(a) * (R + 0.42))).Position, C(255, 226, 140), Enum.Material.Foil) end
+  -- the crest: a sun disc with rays, standing up off the band
+  local cr = CF(0, 0.3, -R - 0.3)
+  local d = K.part(m, "Crest", V3(0.3, 2.4, 2.4), cr * CF(0, 1.0, 0) * ANG(0, rad(90), 0), C(255, 206, 80), Enum.Material.Foil, Enum.PartType.Cylinder)
+  for k = 0, 7 do local a = k / 8 * 2 * pi; K.part(m, "CrestRay", V3(0.32, 0.7, 0.18), cr * CF(cos(a) * 1.6, 1.0 + sin(a) * 1.6, 0) * ANG(0, 0, a - pi / 2), C(255, 214, 100), Enum.Material.Foil) end
+  K.ball(m, "CrestGem", 0.6, (cr * CF(0, 1.0, -0.2)).Position, C(150, 30, 50), Enum.Material.Glass)
+  m.WorldPivot = CF()
+  S._collar = m
+  return m
+end
 mk(957, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
   H.world(S, t)
   H.crowd(t, "back", {u = 1, from = LAND, back = 12})
   local h = heroStill(S, t, {face = "smirk"})
   if h then H.heroAura(S, h, t, {poolAt = STOP, starMult = 3, starR = 14}) end
-  local rise = sm(0, 1.0, lt)
   local E = dragonAt(S, t, {wings = 1, lower = 0, awake = 1, gaze = STOP + V3(0, 2, 6)})
   H.dragonPaint("silver")
   H.dragonSilver(1)
+  -- the collar unclasps (103.9), falls and lands in the foreground (104.31), crest up
+  local col = E and E.Model:FindFirstChild("Riveted furnace collar")
+  local cp = collarProp(S)
+  if t >= T.collar0 then
+    if col then H.hide(col, true) end
+    local u = clamp((t - T.collar0) / (T.collar1 - T.collar0), 0, 1)
+    local top = STOP + V3(0, 15, -9)
+    local land = STOP + V3(H.knob(9, -1.6), 0.45, H.knob(10, 4.2))
+    local p = top:Lerp(land, u * u)
+    local tilt = ANG(rad(70) * (1 - u), rad(20) * (1 - u), 0)
+    cp:PivotTo(CF(p) * ANG(0, rad(-160), 0) * tilt)
+  else
+    if col then H.hide(col, false) end
+    cp:PivotTo(CF(0, -500, 0))
+  end
   local u = sm(0, dur - 1.0, lt)
-  local cam = STOP + V3(0, lerp(1.3, 0.9, u), lerp(H.knob(3, 8), 12, u))
-  return look(cam, STOP + V3(0, H.knob(5, 12), H.knob(6, -14))), lerp(H.knob(7, 76), 82, u), 0.001
+  local cam = STOP + V3(0, lerp(1.0, 0.8, u), lerp(H.knob(3, 6.5), 9.0, u))
+  return look(cam, STOP + V3(0, H.knob(5, 11), H.knob(6, -16))), lerp(H.knob(7, 82), 86, u), 0.001
 end, {far = 0.0, focus = 20, focusR = 60, over = {dof = false}})
 
 return L
