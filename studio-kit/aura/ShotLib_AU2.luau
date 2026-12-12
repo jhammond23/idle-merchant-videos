@@ -146,7 +146,7 @@ mk(937, "au_night", function(lt, dur, S, t)
   if h then H.heroAura(S, h, t) end
   local push = sm(0, dur, lt)
   local side = V3(toH.Z, 0, -toH.X)
-  local cam = H.PRINCE + toH * lerp(H.knob(1, 12), H.knob(2, 10.5), push) + side * H.knob(4, 1.5) + V3(0, H.knob(3, 6.2), 0)
+  local cam = H.PRINCE + toH * lerp(H.knob(1, 12), H.knob(2, 10.5), push) + side * H.knob(4, 1.5) + V3(0, H.knob(3, 4.8), 0)
   return look(cam, H.PRINCE + V3(0, H.knob(5, 5.2), 0)), H.knob(7, 44), 0.0006
 end, {far = 0.2, focus = 7, focusR = 30})
 
