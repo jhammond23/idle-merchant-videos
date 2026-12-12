@@ -1,0 +1,583 @@
+{
+  "title": "The Giant Eye Bowed to Me",
+  "series": "The Tiny Town",
+  "episode": 3,
+  "length_seconds": 106.166667,
+  "summary": "A tiny rider flies through an air hole to free the giants and finds wet footprints on a shelf of worlds.",
+  "frame_0": "A boy wearing a silver thimble carries his button and trails a red thread on a blue dragonfly. The clock and roofs fall away beneath them. A gold eye looks through a sunlit air hole overhead. The title reads THE GIANT EYE / BOWED TO ME.",
+  "package_differences": [],
+  "posting_thumbnail": "tiny-town-3-thumbnail.jpg",
+  "posting_thumbnail_frame": 0,
+  "cover": "tiny-town-3-cover.png",
+  "edition": "Clean",
+  "movie": "tiny-town-3-clean.mp4",
+  "story_frames": 3185,
+  "black_tail_frames": 0,
+  "frame_rate": 30,
+  "camera": "Moving portrait camera in a separate local Roblox Studio film. Multiple staged shots on the production voice clock.",
+  "shot_changes": [
+    2.366667,
+    4.366667,
+    6.9,
+    8.5,
+    11.5,
+    14.6,
+    16.033333,
+    17.933333,
+    21.133333,
+    23.366667,
+    27.8,
+    31.9,
+    35.3,
+    38.166667,
+    41.733333,
+    45.133333,
+    48.333333,
+    51.3,
+    54.566667,
+    56.633333,
+    58.6,
+    67.633333,
+    70.666667,
+    74.333333,
+    77.1,
+    80.433333,
+    82.733333,
+    85.833333,
+    89.5,
+    91.866667,
+    93.733333,
+    99.1,
+    101.433333
+  ],
+  "story_voice": "Producer-supplied tt3-voice-final.mp3. Includes the prince splice and the original pauses. No words replaced or retimed.",
+  "voice_sha256": "067bb3b731c5edbbcb1cb07a267d7a6ee8162d0bd179e70ed15b3bd3fb31a3e9",
+  "story_animation": "The Tiny Town returning company with the giants’ drawer, rainbow, fairy lights, watcher and shelf of worlds. Three local Studio blocking stills were used to compare framing when Flow was unavailable.",
+  "audio": {
+    "music": "Original score by Astra, generated locally for this production with src/sound.py. Plucked strings, celesta, horns, reeds, bowed harmony and an unresolved rise.",
+    "intro": "Jake’s house coin sound, library/identity/hearthbell/v001/audio/intro_ding_coin.wav",
+    "original_effects": "Custom wing tones, air, water, filament hum, glass resonances, pitched thuds, air through the lid and additional chimes. Built with src/sound.py. The chant layers are derived from the two Tiny knight phrases in the supplied recording.",
+    "recordings": [
+      {
+        "id": "sk_stadium-crowd-applause",
+        "file": "sk_stadium-crowd-applause.mp3",
+        "title": "Stadium Crowd Applause",
+        "src": "soundza/soundkit (GitHub)",
+        "license": "CC0-1.0",
+        "dur": 5.88,
+        "loop": false
+      },
+      {
+        "id": "kn_beltHandle1",
+        "file": "kn_beltHandle1.wav",
+        "title": "beltHandle1",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.28,
+        "loop": false
+      },
+      {
+        "id": "kn_bookClose",
+        "file": "kn_bookClose.wav",
+        "title": "bookClose",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.23,
+        "loop": false
+      },
+      {
+        "id": "kn_bookFlip1",
+        "file": "kn_bookFlip1.wav",
+        "title": "bookFlip1",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.77,
+        "loop": false
+      },
+      {
+        "id": "kn_cloth1",
+        "file": "kn_cloth1.wav",
+        "title": "cloth1",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.66,
+        "loop": false
+      },
+      {
+        "id": "kn_cloth2",
+        "file": "kn_cloth2.wav",
+        "title": "cloth2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.42,
+        "loop": false
+      },
+      {
+        "id": "kn_cloth3",
+        "file": "kn_cloth3.wav",
+        "title": "cloth3",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.48,
+        "loop": false
+      },
+      {
+        "id": "kn_cloth4",
+        "file": "kn_cloth4.wav",
+        "title": "cloth4",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.38,
+        "loop": false
+      },
+      {
+        "id": "kn_clothBelt",
+        "file": "kn_clothBelt.wav",
+        "title": "clothBelt",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.72,
+        "loop": false
+      },
+      {
+        "id": "kn_clothBelt2",
+        "file": "kn_clothBelt2.wav",
+        "title": "clothBelt2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.75,
+        "loop": false
+      },
+      {
+        "id": "kn_creak1",
+        "file": "kn_creak1.wav",
+        "title": "creak1",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.66,
+        "loop": false
+      },
+      {
+        "id": "kn_creak2",
+        "file": "kn_creak2.wav",
+        "title": "creak2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.83,
+        "loop": false
+      },
+      {
+        "id": "kn_creak3",
+        "file": "kn_creak3.wav",
+        "title": "creak3",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.34,
+        "loop": false
+      },
+      {
+        "id": "kn_doorClose_2",
+        "file": "kn_doorClose_2.wav",
+        "title": "doorClose_2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.61,
+        "loop": false
+      },
+      {
+        "id": "kn_footstep02",
+        "file": "kn_footstep02.wav",
+        "title": "footstep02",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.24,
+        "loop": false
+      },
+      {
+        "id": "kn_footstep06",
+        "file": "kn_footstep06.wav",
+        "title": "footstep06",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.24,
+        "loop": false
+      },
+      {
+        "id": "kn_footstep07",
+        "file": "kn_footstep07.wav",
+        "title": "footstep07",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.26,
+        "loop": false
+      },
+      {
+        "id": "kn_handleSmallLeather",
+        "file": "kn_handleSmallLeather.wav",
+        "title": "handleSmallLeather",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.34,
+        "loop": false
+      },
+      {
+        "id": "kn_handleSmallLeather2",
+        "file": "kn_handleSmallLeather2.wav",
+        "title": "handleSmallLeather2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.31,
+        "loop": false
+      },
+      {
+        "id": "kn_metalClick",
+        "file": "kn_metalClick.wav",
+        "title": "metalClick",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.45,
+        "loop": false
+      },
+      {
+        "id": "kn_metalLatch",
+        "file": "kn_metalLatch.wav",
+        "title": "metalLatch",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.26,
+        "loop": false
+      },
+      {
+        "id": "kn_metalPot1",
+        "file": "kn_metalPot1.wav",
+        "title": "metalPot1",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 1.46,
+        "loop": false
+      },
+      {
+        "id": "kn_metalPot2",
+        "file": "kn_metalPot2.wav",
+        "title": "metalPot2",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.94,
+        "loop": false
+      },
+      {
+        "id": "kn_metalPot3",
+        "file": "kn_metalPot3.wav",
+        "title": "metalPot3",
+        "src": "Kenney RPG Audio (CC0 mirror on GitHub)",
+        "license": "CC0-1.0",
+        "dur": 0.91,
+        "loop": false
+      },
+      {
+        "id": "fs_chest-open-antique-trunk-1",
+        "file": "fs_chest-open-antique-trunk-1.mp3",
+        "title": "chest-open-antique-trunk-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Opening Antique Trunk - Latches and Opening.wav](https://freesound.org/people/OverlookHotelRecords/sounds/271378/) by OverlookHotelRecords",
+        "license": "CC0-1.0",
+        "dur": 6.74,
+        "loop": false,
+        "note": "Full public HQ MP3."
+      },
+      {
+        "id": "fs_chest-open-metal-lid-2",
+        "file": "fs_chest-open-metal-lid-2.mp3",
+        "title": "chest-open-metal-lid-2.mp3",
+        "src": "Freesound via GPT download 11-30: [Foley_Object_Metal_Chest_Open&Close_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/570484/) by Nox_Sound",
+        "license": "CC0-1.0",
+        "dur": 12.02,
+        "loop": false,
+        "note": "Full public HQ MP3."
+      },
+      {
+        "id": "fs_cliff-wind-pyrenees-loop-1",
+        "file": "fs_cliff-wind-pyrenees-loop-1.flac",
+        "title": "cliff-wind-pyrenees-loop-1.wav",
+        "src": "Freesound via GPT download 11-30: [Tramontane Wind on Top of the Canigou Mountain (French Pyrenees)](https://freesound.org/people/davidlagarde/sounds/759918/) by davidlagarde",
+        "license": "CC0-1.0",
+        "dur": 46.0,
+        "loop": true,
+        "note": "46.0 s seamless loop, 2 s wrap crossfade."
+      },
+      {
+        "id": "fs_cliff-wind-swiss-alps-loop-2",
+        "file": "fs_cliff-wind-swiss-alps-loop-2.flac",
+        "title": "cliff-wind-swiss-alps-loop-2.wav",
+        "src": "Freesound via GPT download 11-30: [mountain wind heavy strong gusts Swiss Alps.flac](https://freesound.org/people/kyles/sounds/454092/) by kyles",
+        "license": "CC0-1.0",
+        "dur": 46.0,
+        "loop": true,
+        "note": "46.0 s seamless loop, 2 s wrap crossfade."
+      },
+      {
+        "id": "fs_magic-hum-resonant-bass-1",
+        "file": "fs_magic-hum-resonant-bass-1.mp3",
+        "title": "magic-hum-resonant-bass-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Water Heater Resonant Bass.wav](https://freesound.org/people/theoddcastdark/sounds/634435/) by theoddcastdark",
+        "license": "CC0-1.0",
+        "dur": 36.6,
+        "loop": false,
+        "note": "Full public HQ MP3."
+      },
+      {
+        "id": "fs_magic-hum-singing-bowl-2",
+        "file": "fs_magic-hum-singing-bowl-2.mp3",
+        "title": "magic-hum-singing-bowl-2.mp3",
+        "src": "Freesound via GPT download 11-30: [Singing Bowl, long without reverb](https://freesound.org/people/hollandm/sounds/573805/) by hollandm",
+        "license": "CC0-1.0",
+        "dur": 127.03,
+        "loop": false,
+        "note": "Full public HQ MP3."
+      },
+      {
+        "id": "fs_magic-sparkle-chime-bar-2",
+        "file": "fs_magic-sparkle-chime-bar-2.flac",
+        "title": "magic-sparkle-chime-bar-2.wav",
+        "src": "Freesound via GPT download 11-30: [chimes bar](https://freesound.org/people/urupin/sounds/122056/) by urupin",
+        "license": "CC0-1.0",
+        "dur": 2.4,
+        "loop": false,
+        "note": "Selected excerpt with short edge fades."
+      },
+      {
+        "id": "fs_magic-sparkle-wind-chimes-1",
+        "file": "fs_magic-sparkle-wind-chimes-1.flac",
+        "title": "magic-sparkle-wind-chimes-1.wav",
+        "src": "Freesound via GPT download 11-30: [chimes](https://freesound.org/people/opalmirage/sounds/666751/) by opalmirage",
+        "license": "CC0-1.0",
+        "dur": 2.4,
+        "loop": false,
+        "note": "Selected excerpt with short edge fades."
+      },
+      {
+        "id": "fs_rock-crack-fracture-1",
+        "file": "fs_rock-crack-fracture-1.mp3",
+        "title": "rock-crack-fracture-1.mp3",
+        "src": "Freesound via GPT download 11-30: [RockCrack03](https://freesound.org/people/falcospizaetus/sounds/489905/) by falcospizaetus",
+        "license": "CC0-1.0",
+        "dur": 4.18,
+        "loop": false,
+        "note": "Full public HQ MP3."
+      },
+      {
+        "id": "fs_stone-grind-dragged-slab-1",
+        "file": "fs_stone-grind-dragged-slab-1.mp3",
+        "title": "stone-grind-dragged-slab-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy Stone Scraping, Being Dragged](https://freesound.org/people/CheatinSloth/sounds/738784/) by CheatinSloth",
+        "license": "CC0-1.0",
+        "dur": 27.84,
+        "loop": false,
+        "note": "Full public HQ MP3."
+      },
+      {
+        "id": "fs_stone-grind-heavy-door-2",
+        "file": "fs_stone-grind-heavy-door-2.mp3",
+        "title": "stone-grind-heavy-door-2.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy stone door opens 2](https://freesound.org/people/PostProdDog/sounds/578491/) by PostProdDog",
+        "license": "CC0-1.0",
+        "dur": 14.42,
+        "loop": false,
+        "note": "Full public HQ MP3."
+      },
+      {
+        "id": "fs_sword-draw-machete-ring-1",
+        "file": "fs_sword-draw-machete-ring-1.mp3",
+        "title": "sword-draw-machete-ring-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Sword draw unsheathe](https://freesound.org/people/SamsterBirdies/sounds/581594/) by SamsterBirdies",
+        "license": "CC0-1.0",
+        "dur": 3.08,
+        "loop": false,
+        "note": "Full public HQ MP3."
+      },
+      {
+        "id": "fs_town-square-quiet-chatter-loop-2",
+        "file": "fs_town-square-quiet-chatter-loop-2.flac",
+        "title": "town-square-quiet-chatter-loop-2.wav",
+        "src": "Freesound via GPT download 11-30: [Village Square, Kardamyli, Ciccadas and distant chat.aif](https://freesound.org/people/surrey_film/sounds/162238/) by surrey_film",
+        "license": "CC0-1.0",
+        "dur": 42.0,
+        "loop": true,
+        "note": "42.0 s seamless loop, 2 s wrap crossfade."
+      },
+      {
+        "id": "fs_town-square-swallows-market-loop-1",
+        "file": "fs_town-square-swallows-market-loop-1.flac",
+        "title": "town-square-swallows-market-loop-1.wav",
+        "src": "Freesound via GPT download 11-30: [Village square voices birds](https://freesound.org/people/Martin.Sadoux/sounds/422585/) by Martin.Sadoux and [S13-06 Crowd walla at outdoor farmers’ market.wav](https://freesound.org/people/craigsmith/sounds/675026/) by craigsmith",
+        "license": "CC0-1.0",
+        "dur": 46.0,
+        "loop": true,
+        "note": "46.0 s seamless loop, 2 s wrap crossfade. Village voices and swallows with a distant outdoor market."
+      },
+      {
+        "id": "fs_wind-gust-heavy-1",
+        "file": "fs_wind-gust-heavy-1.mp3",
+        "title": "wind-gust-heavy-1.mp3",
+        "src": "Freesound via GPT download 11-30: [Heavy gusts of wind](https://freesound.org/people/SamsterBirdies/sounds/565140/) by SamsterBirdies",
+        "license": "CC0-1.0",
+        "dur": 55.09,
+        "loop": false,
+        "note": "Full public HQ MP3."
+      },
+      {
+        "id": "fs_wind-gust-trees-2",
+        "file": "fs_wind-gust-trees-2.flac",
+        "title": "wind-gust-trees-2.wav",
+        "src": "Freesound via GPT download 11-30: [medium heavy wind gusts 1](https://freesound.org/people/Yoyodaman234/sounds/331222/) by Yoyodaman234",
+        "license": "CC0-1.0",
+        "dur": 8.0,
+        "loop": false,
+        "note": "Selected excerpt with short edge fades."
+      },
+      {
+        "id": "fs_wing-flaps-close-bird-2",
+        "file": "fs_wing-flaps-close-bird-2.mp3",
+        "title": "wing-flaps-close-bird-2.mp3",
+        "src": "Freesound via GPT download 11-30: [bird wings flapping.wav](https://freesound.org/people/21100495/sounds/655322/) by 21100495",
+        "license": "CC0-1.0",
+        "dur": 11.26,
+        "loop": false,
+        "note": "Full public HQ MP3."
+      }
+    ],
+    "effects_events": 312,
+    "score_events": 610,
+    "pcm_mix": {
+      "sr": 48000,
+      "samples": 5096000,
+      "voice_gain": 0.9638290236239705,
+      "fx_gain": 1.2022644346174132,
+      "effect_boosts_s_dB": [
+        [
+          39.58,
+          39.93,
+          2.2
+        ],
+        [
+          42.1,
+          44.96,
+          1.7
+        ],
+        [
+          56.1,
+          57.85,
+          1.4
+        ],
+        [
+          72.42,
+          72.75,
+          1.1
+        ],
+        [
+          100.01,
+          101.74,
+          1.41
+        ],
+        [
+          9.51,
+          10.82,
+          1.7
+        ],
+        [
+          12.19,
+          12.44,
+          1.68
+        ],
+        [
+          15.456,
+          15.699,
+          3.6
+        ],
+        [
+          16.34,
+          17.23,
+          2.64
+        ],
+        [
+          18.11,
+          20.19,
+          2.7
+        ],
+        [
+          21.27,
+          22.64,
+          1.48
+        ],
+        [
+          26.01,
+          27.79,
+          4.65
+        ],
+        [
+          31.526,
+          31.903,
+          3.5
+        ]
+      ],
+      "music_gain": 1.0471285480508998,
+      "master_db": 0.1800000000000015,
+      "master_levels": [
+        -14.1,
+        -1.8
+      ]
+    },
+    "house_ding_sha256": "36913d7df174707a8a73cf1f23b13ad2013dfa436e368eb1bb29a52e3f64cdd5",
+    "recording_checksums": {
+      "sk_stadium-crowd-applause.mp3": "e5ae60d011bc58730439c4e265d734307af523cb8149bb32c98649756906ba6a",
+      "kn_beltHandle1.wav": "36c8faa39b6ab876219bb7c9f99c4c113867d8b637e0c77e385504d4bc55eddb",
+      "kn_bookClose.wav": "9a96a26837ad17b285b0166aee077de66bd4899ef559913896b2d62dca9ce47b",
+      "kn_bookFlip1.wav": "74c8c06eadc63f83d221f48907f90216407732d4c8f49585351c9774bb907013",
+      "kn_cloth1.wav": "61bfa24ba6274ceb493cecab286a84ec868c8288df2f639faf381d1a3293b070",
+      "kn_cloth2.wav": "2220de336a2467fa6ad25d708e4f5200d98cad124f731b919b6919bc6b3b1424",
+      "kn_cloth3.wav": "09433cdf96583200c26cc6abbe81c962473e2b084d5eebbc1d04478eec1572c6",
+      "kn_cloth4.wav": "270506bbe3178bb292464d712730e8ab5d197fb68c270f60184765d7e6bf2cc2",
+      "kn_clothBelt.wav": "df4ee49223c42d9b86903700e947eee9124c48b44be2702231b1d72e9f6267cd",
+      "kn_clothBelt2.wav": "7ec22fa9916c72fe1bcd5cd4f2cd5eea5acdeadb18c69c8ca11d270a48c9d116",
+      "kn_creak1.wav": "25474b10bc9d62108596d1de553328b98d6ec2609aa81ff5cac86c89fdb80630",
+      "kn_creak2.wav": "53d81d4ba6944f824b75efd964b86c56af88288d05ed41c715357cf970d4a43b",
+      "kn_creak3.wav": "3f8fc7f4a9706e9b6ca0a78a8e5e7c6ce22a7cb74f82cc1445a8a2971597af68",
+      "kn_doorClose_2.wav": "06913cafb15a3fb1c5a3516c594830fed9654e74bea43359f0f3731b21b628db",
+      "kn_footstep02.wav": "6c03433d576d4273e716383823aba224484e6afd071c1436ffa7028d0201d77a",
+      "kn_footstep06.wav": "d405c0cd13eda5ce76dab0c8498265e400a1dba29b89febdf916d6b8f2745e44",
+      "kn_footstep07.wav": "781c7368f72daa55327102f520bd51c8d5820bc16b474fd93740eb5945470a6d",
+      "kn_handleSmallLeather.wav": "fa1e7d907ae746a626e6314786b663b73024ca0e2cb1263959ba4457439dcd01",
+      "kn_handleSmallLeather2.wav": "b27fac4f85a2aa55b112f93165620d7b66cce68db8d241206c4a794158961ebf",
+      "kn_metalClick.wav": "2bfab229088b5f99e8d3024b1f6b122eecc995b26ff13e59ced9822b27c840f5",
+      "kn_metalLatch.wav": "be529bbe2b06ce02d900d02231347a3a7c70b68a678cd70d8d089c8a215f5077",
+      "kn_metalPot1.wav": "31c78e5176d533089165c10e594c83b0edb7b407841f2893b584ba41bc13c66b",
+      "kn_metalPot2.wav": "0a5997b3c9300352689513d55e925bf51030b21e158d10006216ae03d13e9792",
+      "kn_metalPot3.wav": "c697d07f3a1d9e7db3078a095f8f5cb60f99205ee9879850ec83c2078b0ab463",
+      "fs_chest-open-antique-trunk-1.mp3": "5b98deaf5b6c9fcf1ea41fa67e805ea904c7bc6d6e3b2e267aeea4a691c86100",
+      "fs_chest-open-metal-lid-2.mp3": "0447883c7a98dc6c8029bcfeb6aea3d5d0576d2ad2e0d13e986d48724680322b",
+      "fs_cliff-wind-pyrenees-loop-1.flac": "9ed3dd71a62ba997234a2b42e530e2dc5d08bb83bcb17d5be45db81362cc9a8f",
+      "fs_cliff-wind-swiss-alps-loop-2.flac": "cb3a3edd46f2cac67274d4f04e6e033bf963132b54075a2395d047840382216b",
+      "fs_magic-hum-resonant-bass-1.mp3": "f1a1e76b7a8fc6f743b780f29dc6a79dceba6f9fbb2a0ac633065c00b56a6d6a",
+      "fs_magic-hum-singing-bowl-2.mp3": "8c20131e8d13dba8fc28442d165d24464dfb4625f8a7b35c2fa843245b23f5d7",
+      "fs_magic-sparkle-chime-bar-2.flac": "8d1aaf01a27fe97a2e83f2be9e7bdb7e4f17bfdc133224d01870b16ccc4dae32",
+      "fs_magic-sparkle-wind-chimes-1.flac": "18a3b74d2d8b259a6fc31668e7296ae017e7468d108d94e06f6104e0df6ab7dd",
+      "fs_rock-crack-fracture-1.mp3": "ca875252384f7b120114d2f3f498584178d8f13d9c584b9193581e5e28aa57af",
+      "fs_stone-grind-dragged-slab-1.mp3": "78fffecad254912aa81e0c7669ffd4f5939f45380e438169d128afa5ead6bd3b",
+      "fs_stone-grind-heavy-door-2.mp3": "916f883a0e05a413d674f5b80c997126047f3d06ff99b77bbff0c9166c867c78",
+      "fs_sword-draw-machete-ring-1.mp3": "54867c71cc28bb503b37a0032518d43ebeaffe1b89b7a0d7599df771b7cfd22b",
+      "fs_town-square-quiet-chatter-loop-2.flac": "b51aa5cc1928ba96608e42cafe7b8d8ef2b6634117cf7c2499b5867ab8887766",
+      "fs_town-square-swallows-market-loop-1.flac": "f7c66c44533778ee0801f1e70d435fbbe06710c124d68521a3bd1a1cf6d1c9d2",
+      "fs_wind-gust-heavy-1.mp3": "79d549be210f71affa0805697ce6f9cd5717393bc1a59487694c2a00fdb80895",
+      "fs_wind-gust-trees-2.flac": "ddfe567840044d7fc828f5071f98d802d2c5b2c3587be1a593b103e06c499d93",
+      "fs_wing-flaps-close-bird-2.mp3": "0ee77a04d904d1beca4267006b8720834307cab108cd9ba98397a2ea62f20bde"
+    }
+  },
+  "review_notes": [
+    "An isolated 20 ms splice tick at 63.63 s was muted in the mix during the supplied silence. The input and the dry stem are preserved. No words or timing changed.",
+    "The final word is followed by a full second on the footprints. The rising chord cuts on the last picture.",
+    "Three townspeople watch the sunlight through their glass sky in the second shot. The full jar is revealed later from the rim. Only frames 71–130 changed in this revision. The soundtrack and lettering are unchanged."
+  ],
+  "production_resolution": "Native 2880 by 1620 Studio frames rotated and downsampled to portrait 1080 by 1920.",
+  "master_sha256": "1d47cff57e0abf7936424254c88b46d1c59346892456111798904873c337cfcf",
+  "ai_disclosure": "Use the channel’s AI audio disclosure for the supplied synthetic voice performances.",
+  "thumbnail_source": "Clean Studio plate at the same frame and exposure as the film, before lettering."
+}
