@@ -511,7 +511,7 @@ G.SHOTS[601] = function()
         local lod = row >= 2
         n = n + 1
         local ride = (not lod) and rng:NextNumber() < 0.7
-        G.serpent({name = "Army" .. n, variant = ARMY[rng:NextInteger(1, #ARMY)] .. (lod and "_lod" or ""), scale = rng:NextNumber(1.1, 1.5), at = V3(x, 0, z + rng:NextNumber(-25, 25)),
+        G.serpent({name = "Army" .. n, variant = ARMY[rng:NextInteger(1, #ARMY)] .. (lod and "_lod" or ""), scale = rng:NextNumber(1.8, 2.3) + row * 0.2, at = V3(x, 0, z + rng:NextNumber(-25, 25)),
           yaw = rng:NextNumber(-20, 20), pose = {rise = rng:NextNumber(0.62, 1), arc = rng:NextNumber(-0.25, 0.55), twist = rng:NextNumber(-0.6, 0.6), swim = rng:NextNumber(0, 6)}, paint = true,
           rider = ride and RIDERS[rng:NextInteger(1, #RIDERS)] or nil, seed = n})
         if not lod then nf = nf + 1 end
@@ -532,9 +532,9 @@ local function nightEye(kind)
   nightLightServer()
   local raft, kid = nightRaft({face = V3(P.X + 10, 1.6, P.Z + 10)})
   -- the root stays level (the body is ~1,200 studs long: tilting it would lift the tail out of the sea); roll about the long axis turns the eye up for the top-down
-  local m = G.serpent({name = "NightSerp", variant = "hero", scale = NIGHT_S, at = V3(P.X, -60, P.Z + 60), yaw = (kind == 615) and 150 or 200, roll = (kind == 617) and 80 or 0,
+  local m = G.serpent({name = "NightSerp", variant = "hero", scale = (kind == 617) and 9 or NIGHT_S, at = V3(P.X, -60, P.Z + 60), yaw = (kind == 615) and 150 or 200, roll = (kind == 617) and 80 or 0,
     pose = {rise = 0, arc = 0.1, swim = 0.6, blink = (kind == 615) and 1 or 0, waterY = (kind == 615) and -900 or 0}})
-  local E = (kind == 615) and V3(P.X + 4, -24, P.Z + 6) or V3(P.X + 0.5, -8.5, P.Z + 0.8)
+  local E = (kind == 615) and V3(P.X + 4, -24, P.Z + 6) or V3(P.X + 0.5, -11, P.Z + 0.8)
   G.put(m, "EyeR", E)
   local n = m.Head.EyeR.WorldCFrame.LookVector
   if kind == 617 then
@@ -621,31 +621,32 @@ G.SHOTS[641] = function()
   marks({heroHead = hero.Head.Position, army = n})
 end
 
--- ---------- 653-655: the first exile's colossal rises behind the island ----------
+-- ---------- 653-655: the first exile's colossal rises beside the island ----------
+-- The colossal holds one tall pose (rise .86); the client lifts the whole creature out of the deep (root Y), so the head comes up inside the
+-- water mountain first, then the neck pours up out of the sea. Head xz sits east of the island so both read from our side.
 local COLS = 1.6
+local CHEAD = V3(64750, 0, 1500)
 local function colossalSet()
-  local col = G.serpent({name = "Colossal", variant = "colossal", scale = COLS, at = V3(64150, 0, 3000), yaw = 0, pose = {rise = 0.88, arc = 0.06, headPitch = -10, blink = 1, eyeGlow = 0.2}, rider = "old"})
-  -- the head ends just south of the island at full rise
+  local col = G.serpent({name = "Colossal", variant = "colossal", scale = COLS, at = V3(65400, 0, 2700), yaw = 36, pose = {rise = 0.86, arc = 0.06, headPitch = 6, swim = 0.2, blink = 1, eyeGlow = 0.1}, rider = "old"})
   local hp = col.Head.Position
-  G.put(col, "RiderSpot", col.Head.RiderSpot.WorldPosition + V3(64060 - hp.X, 0, 1760 - hp.Z))
-  -- the rise at which the eye sits at the waterline (the 'eye opens in the water mountain' moment)
-  local rE = 0.2
-  for r = 0, 0.6, 0.01 do SV.pose(col, {rise = r, headPitch = 4}); if col.Head.Eye.WorldPosition.Y > 6 then rE = r; break end end
-  local hE = col.Head.Position
-  local eyeE = col.Head.Eye.WorldPosition
-  SV.pose(col, {rise = rE - 0.1})
-  -- the water mountain over the rising head
-  extraBall(V3(hE.X, -230, hE.Z), 380)
+  G.put(col, "RiderSpot", col.Head.RiderSpot.WorldPosition + V3(CHEAD.X - hp.X, 0, CHEAD.Z - hp.Z))
+  SV.pose(col, {})
+  local eyeFull = col.Head.Eye.WorldPosition
+  local D0 = col.Head.Position.Y + 600
+  G.put(col, "RiderSpot", col.Head.RiderSpot.WorldPosition + V3(0, -D0, 0))
+  SV.pose(col, {})
+  -- the water mountain over the head
+  extraBall(V3(CHEAD.X, -230, CHEAD.Z), 380)
   for i = 1, 10 do G.cascade("Fall" .. i, 12) end
-  G.spray("ColSplash", V3(hE.X, 0, hE.Z), 26, {spread = 40})
-  -- our side: the hero and the army in the foreground, at sea north of the island, looking south at it
-  local hero = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.3, at = V3(64010, 0, 470), yaw = 180, pose = {rise = 0.72, arc = 0.15, headYaw = 0, headPitch = 4}, paint = true, rider = "hero"})
+  G.spray("ColSplash", V3(CHEAD.X, 0, CHEAD.Z), 26, {spread = 40})
+  -- our side: the hero and the army in the foreground, at sea north of the island, looking south-east at it
+  local hero = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.3, at = V3(63990, 0, 470), yaw = 150, pose = {rise = 0.72, arc = 0.15, headYaw = 0, headPitch = 4}, paint = true, rider = "hero"})
   local rng = Random.new(55)
   local spots = {{63930, 430, 1.2}, {64090, 440, 1.25}, {63870, 520, 1.1}, {64150, 520, 1.15}, {63990, 560, 1.0}, {64060, 600, 1.05}}
   for i, q in ipairs(spots) do
-    G.serpent({name = "Army" .. i, variant = ARMY[(i % #ARMY) + 1], scale = q[3], at = V3(q[1], 0, q[2]), yaw = 180 + rng:NextNumber(-12, 12), pose = {rise = rng:NextNumber(0.6, 0.9), arc = rng:NextNumber(0, 0.4), twist = rng:NextNumber(-0.4, 0.4)}, paint = true, rider = RIDERS[rng:NextInteger(1, #RIDERS)], seed = i})
+    G.serpent({name = "Army" .. i, variant = ARMY[(i % #ARMY) + 1], scale = q[3], at = V3(q[1], 0, q[2]), yaw = 150 + rng:NextNumber(-12, 12), pose = {rise = rng:NextNumber(0.6, 0.9), arc = rng:NextNumber(0, 0.4), twist = rng:NextNumber(-0.4, 0.4)}, paint = true, rider = RIDERS[rng:NextInteger(1, #RIDERS)], seed = i})
   end
-  marks({rE = rE, headE = hE, eyeE = eyeE, colRoot = col:GetPivot().Position})
+  marks({D0 = D0, eyeFullY = eyeFull.Y, head = CHEAD, headFullY = hp.Y})
 end
 G.SHOTS[653] = colossalSet
 G.SHOTS[654] = colossalSet

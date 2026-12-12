@@ -776,8 +776,8 @@ mk(601, "ff_f0", function(lt, dur, S, t)
   riderTick(S, t)
   local H = mark(S, "heroHead")
   local u = sm(-0.5, dur + 0.5, lt)
-  local pos = H + V3(6.5, -12 + 1.5 * u, -27 + 2 * u)
-  return look(pos, H + V3(0, 9, 18)), 72, 0.0015
+  local pos = H + V3(14 - 1.5 * u, -6 + 1.2 * u, -20 + 2.5 * u)
+  return look(pos, H + V3(-2, 5, 12)), 70, 0.0015
 end, {need = {"HeroSerp"}, focus = 40, focusR = 400, far = 0.04, probe = 8,
   init = function(S)
     riderInit(S)
@@ -910,44 +910,50 @@ end, {need = {"HeroSerp"}, focus = 60, focusR = 500, far = 0.04,
 -- ================= 653-655  the first exile's colossal, behind the island =================
 local function colTick(S, t)
   local col = act(S, "Colossal")
-  local rE = mark(S, "rE")
-  local rise
-  if t < 85.15 then rise = rE - 0.1
-  elseif t < 86.5 then rise = rE - 0.1 + 0.1 * eout((t - 85.15) / 1.1)
-  else rise = rE + (0.88 - rE) * (1 - (1 - clamp((t - 86.5) / 2.0, 0, 1)) ^ 2.6) end
-  local b = 1 - eout((t - 85.3) / 0.55)
-  spose(S, col, {rise = rise, blink = b, eyeGlow = 0.15 + 0.85 * sm(85.3, 86.7, t), headPitch = lerp(4, -12, sm(86.5, 88.4, t)), swim = 0.1 + t * 0.1})
+  local D0, eF = mark(S, "D0"), mark(S, "eyeFullY")
+  local eye = (t < 84.95) and -340 or lerp(-340, 70, eout((t - 84.95) / 1.1))
+  local lift = eye - (eF - D0)
+  if t >= 86.55 then lift = lerp(lift, D0, 1 - (1 - clamp((t - 86.55) / 1.9, 0, 1)) ^ 2.4) end
+  S._c0 = S._c0 or col:GetPivot()
+  col:PivotTo(S._c0 + V3(0, lift, 0))
+  local b = 1 - eout((t - 85.35) / 0.5)
+  spose(S, col, {blink = b, eyeGlow = 0.1 + 0.9 * sm(85.35, 86.4, t), headPitch = lerp(6, -12, sm(86.5, 88.4, t)), swim = 0.2 + 0.06 * sin(t * 0.7), waterY = 0})
   if t > 86.55 and not S._cs then S._cs = true; svSplash(S, col, 2) end
   splashAt(S, "ColSplash", t, 86.55, 70)
   local parts = {col.Head}; for i = 38, 20, -2 do parts[#parts + 1] = col.Body:FindFirstChild(string.format("Link%02d", i)) end
   cascades(S, "Fall", parts, (t > 86.5) and lerp(90, 40, sm(87.6, 88.6, t)) or 0, 0)
   for _, m in ipairs(S._fg) do spose(S, m, {swim = (m:GetAttribute("swim") or 0) + t * 0.6, headYaw = yawTo(m, col.Head.Position) * 0.6, headPitch = 8 * sm(86.5, 88.2, t)}) end
-  spose(S, act(S, "HeroSerp"), {swim = 0.3 + t * 0.5, headYaw = 0, headPitch = 6 * sm(86.5, 88.2, t)})
+  spose(S, act(S, "HeroSerp"), {swim = 0.3 + t * 0.5, headYaw = yawTo(act(S, "HeroSerp"), col.Head.Position) * 0.5, headPitch = 6 * sm(86.5, 88.2, t)})
   riderTick(S, t, col.Head.Position)
   return col
 end
 local function colInit(S)
+  S._c0 = nil; S._cs = nil
   riderInit(S)
   S._fg = serpents(S, "Army")
 end
+local COLOVER = {rays = 0.14, atmD = 0.17, haze = 0.9}
 mk(653, "ff_storm", function(lt, dur, S, t)
   colTick(S, t)
   local u = sm(-0.5, dur + 0.5, lt)
-  local pos = V3(64000, 12, 230):Lerp(V3(64004, 10, 330), u)
-  return look(pos, V3(64060, 140, 1800)), 64, 0.0012
-end, {need = {"Colossal", "HeroSerp"}, focus = 1200, focusR = 2000, far = 0, over = {rays = 0.12}, init = colInit})
+  local H = mark(S, "head")
+  local pos = V3(63880, 13, 300):Lerp(V3(63900, 11, 430), u)
+  return look(pos, H:Lerp(V3(64350, 0, 1250), 0.35) + V3(0, 90, 0)), lerp(46, 40, u), 0.0012
+end, {need = {"Colossal", "HeroSerp"}, focus = 1200, focusR = 2000, far = 0, over = COLOVER, init = colInit})
 mk(654, "ff_storm", function(lt, dur, S, t)
   local col = colTick(S, t)
   local e = col.Head.Eye.WorldPosition
   local u = sm(-0.5, dur + 0.5, lt)
-  return look(V3(64006, 26, 340), e + V3(0, 8 * u, 0)), lerp(11, 9, u), 0.0008
-end, {need = {"Colossal"}, focus = 1400, focusR = 600, far = 0, over = {rays = 0.12}, init = colInit})
+  return look(V3(63905, 26, 340), e + V3(0, 10 * u, 0)), lerp(9, 7.5, u), 0.0008
+end, {need = {"Colossal"}, focus = 1500, focusR = 700, far = 0, over = COLOVER, init = colInit})
 mk(655, "ff_storm", function(lt, dur, S, t)
   local col = colTick(S, t)
   local u = sm(-0.5, dur + 0.5, lt)
-  local pos = V3(64002, 5, 370) + V3(0, 0, 10 * u)
-  local tgt = mark(S, "headE"):Lerp(col.Head.Position, 0.85) + V3(0, -420, 0)
-  return look(pos, tgt), 84, 0.0012 + 0.006 * sm(86.5, 87.2, t) * (1 - sm(87.6, 88.4, t))
-end, {need = {"Colossal", "HeroSerp"}, focus = 1500, focusR = 2000, far = 0, over = {rays = 0.15}, init = colInit})
+  local H = mark(S, "head")
+  local k = sm(86.6, 88.4, t)
+  local pos = V3(63890, 5, 330) + V3(0, 0, 10 * u)
+  local tgt = (H + V3(-120, 160, -30)):Lerp(H + V3(-190, 980, -50), k)
+  return look(pos, tgt), lerp(70, 84, k), 0.0012 + 0.006 * sm(86.5, 87.2, t) * (1 - sm(87.6, 88.4, t))
+end, {need = {"Colossal", "HeroSerp"}, focus = 1500, focusR = 2000, far = 0, over = COLOVER, init = colInit})
 
 return L
