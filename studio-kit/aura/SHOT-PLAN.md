@@ -233,3 +233,26 @@ Sound design list: the dry crack; THE BOOM; pebble clicks on lift-off; star chim
 
 ## PM decisions (12-12, producer)
 All five open decisions above are ACCEPTED: (1) the dragon goes grey in the drain and gets its colour back with its silver eyes (s955); (2) the king's gold crest collar unclasps and falls on the last line (s957); (3) the aura-reader's blank page inks itself with a patch of night (s943); (4) frame 0 leaves out the prince's bow and the dragon; (5) the dragon is planted early (bored on the gate tower s909, looking up at the black sky s933). Signature text moment = the stick-it caption at s946, as specified. Use the measured gaps from the JSON.
+
+## Builder changes at Gate 1 (12-12, AU builder)
+Nothing in the beats, words, cut times or the checklist changed. These are build decisions and angle tweaks found on camera; each one is in the kit (`studio-kit/aura/`).
+- **World geometry (marks):** stone at the square centre on a 3-step dais (top y 2.7); house fronts on r 69.5; gate towers at x ±19, z -88; balcony floor y 22 at z -81; dragon perch on the west tower top (-19, 45, -86); lectern east (17, 0, 3); stable door south-west (bearing 232°). The hero's path (`AUShot.H.PATH`): stable door → crowd lane → handprint (27.4-34.7) → down the south steps → strolling south to his stop at (5, 0, 48.6) by 80.3, facing south. The prince stands on the first step south-east (6.6, 0.9, 12.4) from s912 on. The dragon lands with its chest at (5, 0, 30), right behind his stop.
+- **The drain:** in-engine (method 1), a radial wave from the stone (r = 0 → 140 studs over 48.05-49.2): every BasePart / texture / clothing / non-face SurfaceAppearance under `workspace.AU` greys to its own luminance (originals stored as attributes AUC0/AUT0, restored by `ST.finish`). The hero is not in the list. The grade after the drain also carries Saturation -0.1 to kill the warm cast; cobbles stay pale grey. Test still: g11.
+- **Sky:** a neon dome of rings; black from the zenith to the "edge" elevation (40° in normal shots, 63° in frame 0), a soft 20° gradient to a pale grey band above the roofs; three fixed stars.
+- **The gold pillar:** built as four layered, untextured Bezier beams (one curve feet→crown; it bends by moving the control points) plus 16 ribbon/fleck emitters along the spine, the crown of five flares and the nine fan rays. The bow lands the crown at the pool's edge, 6.6 studs from the hero on the prince's side.
+- **Eyes:** the hero's face set (`AUFaces`, drawn at runtime, nothing uploaded) has a silver-eyed variant used from 51.604; the eye cores are small neon points on top, the smoke ribbon is three beams (thin core, additive smoke sheath, a pale blue-indigo veil so it still reads against the pale sky) plus a smoke particle stream. Trails are longer in s931-s932.
+- **The dragon:** Astra's Ember rig forked as `AUEmber` (scale 0.42 → ~67 x 32 x 55 studs, wine-red hide, gold scutes/horns/belly, jaw welded shut, teeth/fire/fireball hidden, furnace seams and their lights removed). The riveted collar is the gold crest collar; at 103.9 it swaps for a separate prop that falls and lies crest-up in the left foreground (104.31). Silver eyes = a silver neon shell over each eye globe plus 3x smoke ribbons; the colour wave runs outward from the eyes (grey → wine-red) over 1.2 s.
+- **s901 frame 0:** story moment 64.8 (spears down, before the bow); camera low front-left 7.6 studs, V 84→76. Brightness: mean 130.8, black 27.0 % (PASS).
+- **s902:** camera at the stone's foot, front-right (3.9, 3.2, 4.9), not dead centre, so the girl's arm and the vein are both visible.
+- **s907:** whip ends front-left of Guard 1 (shield raised high, spear held aside); the second guard's shield is parked out of frame.
+- **s909:** camera moved to the south-east (17, 2.6, 41) so the pillar and the dragon on its tower do not overlap.
+- **s913:** the hero leans on the RIGHT door post (clear of the swung-open upper leaf); the horse's head is at the half-door.
+- **s918:** the prince faces the stone (where the hero stands), camera low in front of him (Dutch 12).
+- **s925:** low FRONT three-quarter (2.4, 3.3, 10.6) instead of dead side-on, so the split and the silver inner faces read; the two kids moved onto the dais steps either side.
+- **s927:** ends high over the gate front looking south (−9, 12, −33) so the pebble field reads over the crowd.
+- **s929:** test still taken from the front at eye height; the planned high descending wide stays for filming.
+- **s938/s939:** the planned tight angles do not show the arc. Use the wide side-on view (g15: crown touching at the pool's edge, the boy in colour at the far end) for s939; s938 becomes a medium-wide side tracking shot of the lean.
+- **s943:** the book slid off the lectern FRONT; low over the book with the reader behind it (her face shows), the page inks in the first 1.1 s.
+- **s955:** head-on from 15 studs, slightly high (the eyes sit high on this rig's head; the black rings low on the snout are its nostrils).
+- **s957:** camera STOP + (0, 0.9, 12.5) looking up to (0, 15, −14), V 86→90, pull back to 12.5.
+- **Uploads:** none. `upload_image` of five sprite PNGs was refused by the tool ("Image Url is not trusted"); all particles use built-in textures.

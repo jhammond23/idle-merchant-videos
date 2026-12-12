@@ -42,7 +42,7 @@ local F0 = O + V3(3.0, 0, 27.0)
 mk(901, "au_f0", function(lt, dur, S, t)
   local ts = F0T + lt
   H.park(S, {"Hero", "Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"})
-  H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 56)})
+  H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 63)})
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
   H.crowd(ts, "gasp")
   H.hideNear(F0, 7)
