@@ -752,7 +752,8 @@ mk(729, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = lerp(0.0, 0.62, u), slide = lerp(0, 0.72, u), blink = lerp(1, 0.7, u), rightArm = "rise", rise = 0.9})
   hangKid(S, g, t, 0.6)
   crowd(t, "gasp")
-  return look(O + V3(8, 0.9, -48), O + V3(-18, 120, 230)), 72, 0.004
+  -- from high north-west of the town: roofs and the packed square below, the whole hill sitting up behind the wall, trees and birds sliding off
+  return look((O + V3(-111, 45, -212)):Lerp(O + V3(-104, 43, -197), u), O + V3(-10, 115, 170)), 70, 0.004
 end, {settle = 3})
 
 -- 730 the hill was a giant: the face rises, eyes opening; medium from the wall walk
