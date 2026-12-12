@@ -98,12 +98,12 @@ mk(957, "au_night", function(lt, dur, S, t)
   H.world(S, t)
   H.crowd(t, "back", {u = 1, from = LAND, back = 12})
   local h = heroStill(S, t, {face = "smirk", neck = {-0.06, rad(-8), 0.04}})
-  local cam0 = STOP + V3(H.knob(4, 1.6), H.knob(5, 1.85), H.knob(6, 8.0))
+  local cam0 = STOP + V3(H.knob(4, 2.6), H.knob(5, 1.75), H.knob(6, 5.4))
   local flow = V3(H.knob(15, 0.35), 0.8, -0.5)
-  if h then H.heroAura(S, h, t, {poolAt = STOP, pool = H.knob(16, 3.6), starMult = H.knob(17, 3), starR = 12, cam = cam0, rim = 0, gs = 1.4, gop = 1.6, topa = 1.4,
+  if h then H.heroAura(S, h, t, {poolAt = STOP, pool = H.knob(16, 3.6), starMult = H.knob(17, 6), starR = 12, cam = cam0, rim = 0, gs = 1.4, gop = 1.6, topa = 1.4,
     flow = flow, trailLen = 3.0}) end
-  local headAt = STOP + V3(H.knob(1, 3.4), H.knob(2, 2.4), H.knob(3, -9.5))
-  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 1, awake = 1, lower = 1, lowerAt = lowerFor(headAt), headYaw = rad(H.knob(13, -55)), headRoll = rad(H.knob(14, 0))})
+  local headAt = STOP + V3(H.knob(1, 4.0), H.knob(2, 3.4), H.knob(3, -9.5))
+  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 1, awake = 1, lower = 1, lowerAt = lowerFor(headAt), headYaw = rad(H.knob(13, -46)), headRoll = rad(H.knob(14, 0))})
   H.dragonPaint("silver")
   H.dragonSilver(1, {t = t, len = 2.0, gs = H.knob(18, 1.5), gop = 1.8, topa = 1.4, flow = flow, cam = cam0})
   -- the collar unclasps (103.9), slides off the lowered neck, lands in the foreground (104.31), crest up
@@ -113,10 +113,10 @@ mk(957, "au_night", function(lt, dur, S, t)
     if col then H.hide(col, true) end
     local u = clamp((t - T.collar0) / (T.collar1 - T.collar0), 0, 1)
     local top = STOP + V3(4.5, 6, -5)
-    local land = STOP + V3(H.knob(11, 3.6), 0.4, H.knob(12, 1.2))
+    local land = STOP + V3(H.knob(11, 3.4), 0.4, H.knob(12, -1.6))
     local p = top:Lerp(land, u * u)
     local tilt = ANG(rad(70) * (1 - u), rad(20) * (1 - u), 0)
-    cp:PivotTo(CF(p) * ANG(0, rad(180 + 25), 0) * tilt * ANG(rad(-6), 0, rad(4)))
+    cp:PivotTo(CF(p) * ANG(0, rad(H.knob(19, 172)), 0) * tilt * ANG(rad(-6), 0, rad(4)))
   else
     if col then H.hide(col, false) end
     cp:PivotTo(CF(0, -500, 0))
@@ -124,7 +124,7 @@ mk(957, "au_night", function(lt, dur, S, t)
   -- a slow pull back and down, stopping at 105.25 (lt 2.36), then the hold
   local u = sm(0, 2.36, lt)
   local cam = cam0 + V3(0, -0.15 * u, 1.4 * u)
-  return look(cam, STOP + V3(H.knob(7, 2.2), H.knob(8, 3.3), H.knob(9, -4))), lerp(H.knob(10, 62), H.knob(10, 62) + 6, u), 0.001
+  return look(cam, STOP + V3(H.knob(7, 1.8), H.knob(8, 3.8), H.knob(9, -5))), lerp(H.knob(10, 68), H.knob(10, 68) + 6, u), 0.001
 end, {far = 0.0, focus = 8, focusR = 40, over = {dof = false}})
 
 return L
