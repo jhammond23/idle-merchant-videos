@@ -322,7 +322,7 @@ end
 -- t = story time; tFreeze = when they stop (nil = never); takeoff = when they burst up
 -- the king's eyes come alive after the blink: bigger glossy black eyes with a white glint over the face's eye dashes.
 -- open 0 = hidden (the plain frozen face), 1 = wide open; between = a sly squint (vertical scale)
-local KEYES = {{V3(0.135, 0.19, -0.575), V3(0.24, 0, -0.97)}, {V3(-0.14, 0.19, -0.575), V3(-0.24, 0, -0.97)}}
+local KEYES = {{V3(0.072, 0.185, -0.588), V3(0.12, 0, -0.99)}, {V3(-0.078, 0.185, -0.588), V3(-0.12, 0, -0.99)}}
 function H.kingEyes(S, kg, open)
   local hd = kg and kg:FindFirstChild("Head"); if not hd then return end
   if not (S._cKEyes and S._cKEyes[1].Parent) then
@@ -330,7 +330,7 @@ function H.kingEyes(S, kg, open)
     local f = X.sub("Props")
     for i = 1, 2 do
       local e = K.ell(f, "KingEye", V3(0.1, 0.18, 0.03), CF(0, -500, 0), C(14, 10, 12), Enum.Material.SmoothPlastic); e.CastShadow = false
-      local g = K.ball(f, "KingGlint", 0.05, V3(0, -500, 0), C(255, 255, 255), Enum.Material.Neon); g.CastShadow = false
+      local g = K.ball(f, "KingGlint", 0.035, V3(0, -500, 0), C(255, 255, 255), Enum.Material.SmoothPlastic); g.CastShadow = false
       S._cKEyes[i] = e; S._cKEyes[i + 2] = g
     end
   end
@@ -342,9 +342,9 @@ function H.kingEyes(S, kg, open)
       local lp, ln = KEYES[i][1] * sc, KEYES[i][2]
       local p = hd.CFrame:PointToWorldSpace(lp); local n = hd.CFrame:VectorToWorldSpace(ln)
       local cf = CFrame.lookAt(p + n * 0.012 * sc, p + n, hd.CFrame.UpVector)
-      e.Size = V3(0.1, 0.18 * math.max(0.15, open), 0.03) * sc; e.CFrame = cf
-      g.Size = V3(0.05, 0.05, 0.05) * sc * math.min(1, open * 1.4)
-      g.CFrame = cf * CF(0.022 * sc * (i == 1 and 1 or 1), 0.04 * sc * open, -0.02 * sc)
+      e.Size = V3(0.085, 0.15 * math.max(0.15, open), 0.03) * sc; e.CFrame = cf
+      g.Size = V3(0.035, 0.035, 0.035) * sc * math.min(1, open * 1.4)
+      g.CFrame = cf * CF(0.017 * sc, 0.032 * sc * open, -0.018 * sc)
     end
   end
 end
