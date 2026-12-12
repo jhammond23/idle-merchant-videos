@@ -337,7 +337,7 @@ mk(941, "au_night", function(lt, dur, S, t)
   local drop = sm(T.bookDrop - 0.05, T.bookDrop + 0.4, t)
   if rd then
     H.place(rd, (cf0 * CF(0, 0, 1.7)).Position, (cf0 * CF(0, 0, -6)).Position)
-    pose(rd, mix(P.readBook, P.handsMouth, sm(T.bookDrop - 0.2, T.bookDrop + 0.2, t), lt, 1))
+    pose(rd, mix(add(P.stand, {neck = {-0.12, 0, 0}, rs = {0.9, 0, 0.1}, re = {0.6, 0, 0}}), P.handsMouth, sm(T.bookDrop - 0.2, T.bookDrop + 0.2, t), lt, 1))
     H.fc(rd, {JawDrop = 0.35 * drop, LeftUpperLidRaiser = 0.4 + 0.6 * drop, RightUpperLidRaiser = 0.4 + 0.6 * drop, LeftBrowRaiser = 0.5 + 0.5 * drop, RightBrowRaiser = 0.5 + 0.5 * drop})
     H.key(rd, 0.7, C(226, 230, 255))
   end
@@ -352,7 +352,7 @@ mk(941, "au_night", function(lt, dur, S, t)
   local push = sm(0, T.bookDrop - K.LS[41], lt)
   local head = rd and rd:FindFirstChild("Head") and rd.Head.Position or (cf0 * CF(0, 4.4, 1.7)).Position
   local rp0 = (cf0 * CF(0, 0, 1.7)).Position
-  local cam = V3(rp0.X, head.Y, rp0.Z) + V3(H.knob(1, -1.2), H.knob(2, 0.2), lerp(H.knob(3, -3.8), -3.1, push))
+  local cam = V3(rp0.X, head.Y, rp0.Z) + V3(H.knob(1, -2.6), H.knob(2, -1.2), lerp(H.knob(3, 2.6), 2.2, push))
   local aim = head:Lerp(BOOKP + V3(0, 0.6, 0), sm(T.bookDrop + 0.05, T.bookDrop + 0.5, t))
   return look(cam, aim), H.knob(7, 50), 0.0006
 end, {far = 0.3, focus = 5.5, focusR = 3, camClear = 6})
