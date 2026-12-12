@@ -233,7 +233,7 @@ mk(918, "au_noon", function(lt, dur, S, t)
   return roll(look(cam, H.PRINCE + V3(0, H.knob(5, 4.0), 0) + toH * 0.4), H.knob(8, 12)), H.knob(7, 64), 0.002
 end, {far = 0.25, focus = 5, focusR = 6})
 
--- ===================== 923 STILLNESS (no words): extreme wide, dead profile, locked; only he moves =====================
+-- ===================== 923 STILLNESS (no words): locked; he strolls past in the foreground, the frozen prince and pillar behind (as filmed at Gate 2) =====================
 local GUARDKIT = {"Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"}
 local function keep(list, more) local o = {}; for _, v in ipairs(list) do o[#o + 1] = v end; for _, v in ipairs(more or {}) do o[#o + 1] = v end; return o end
 mk(923, "au_hush", function(lt, dur, S, t)
@@ -245,8 +245,8 @@ mk(923, "au_hush", function(lt, dur, S, t)
   local h, p, d = heroWalk(S, t)
   local mid = H.heroAt(39.6)
   local side = V3(-d.Z, 0, d.X)
-  local cam = mid + side * H.knob(1, 26) + V3(0, H.knob(2, 3.0), 0) + d * H.knob(3, 1.5)
-  return look(cam, mid + V3(0, H.knob(5, 3.6), 0) - side * 2 - d * H.knob(6, 4)), H.knob(7, 50), 0.0004
+  local cam = mid + side * H.knob(1, 2.5) + V3(0, H.knob(2, 3.4), 0) + d * H.knob(3, 10)
+  return look(cam, mid + V3(0, H.knob(5, 3.2), 0) - side * 2 - d * H.knob(6, -1)), H.knob(7, 58), 0.0004
 end, {far = 0.02, focus = 26, focusR = 80, over = {dof = false}})
 
 -- ===================== 924 behind me, the Aura Stone (his face fills the right half; focus slides to the stone's silver hairline) =====================
@@ -260,9 +260,9 @@ mk(924, "au_hush", function(lt, dur, S, t)
   local f = -d
   local r = f:Cross(V3(0, 1, 0)).Unit
   local back = sm(0, dur, lt)
-  local cam = head + d * lerp(H.knob(1, 3.0), 3.3, back) + r * H.knob(2, -0.2) + V3(0, H.knob(3, 0.05), 0)
-  local aim = head - d * 6 - r * H.knob(4, 1.6) + V3(0, H.knob(5, 0.8), 0)
-  return look(cam, aim), H.knob(7, 44), 0.0006
+  local cam = head + d * lerp(H.knob(1, 3.0), 3.3, back) + r * H.knob(2, -1.2) + V3(0, H.knob(3, 0.05), 0)
+  local aim = head - d * 6 - r * H.knob(4, -2.5) + V3(0, H.knob(5, 0.8), 0)
+  return look(cam, aim), H.knob(7, 56), 0.0006
 end, {far = 0.45, focusR = 2.5, focus = function(lt, dur) return lerp(3.0, 23, sm(0.25, 0.95, lt)) end})
 
 -- ===================== 926 boom rolled across the cobbles (a ring of force; ground camera racing out with it) =====================
