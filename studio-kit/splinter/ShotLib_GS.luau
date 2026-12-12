@@ -1062,17 +1062,28 @@ end})
 -- 755 and the blacksmith's empty boots: macro, the boots fill and overflow; the blacksmith laughs
 mk(755, "gs_gold", function(lt, dur, S, t)
   local s = act(S, "Blacksmith"); if s then pose(s, mix(P.laugh, P.laugh2, sin(t * 9) * 0.5 + 0.5, t, 3)); face(s, "laugh") end
-  if S._fall then for i, q in ipairs(S._fall) do local tt = lt + 0.5 - q.d; if tt < 0 then q.p.Transparency = 1 else q.p.Transparency = 0; local y = math.max(q.y1, q.y0 - 18 * tt * tt); q.p.CFrame = CF(q.x.X, y, q.x.Z) * ANG(tt * 7, 0, rad(90)) end end end
-  local b = act(S, "Boots"); local bp = b and b:GetPivot().Position or O + V3(-1.2, 3, 6.4)
-  return look(bp + V3(3.2, 2.4, 4.4), bp + V3(0, 2.2, 0)), 40, 0.001
+  if S._fall then for i, q in ipairs(S._fall) do local tt = lt + 0.4 - q.d; if tt < 0 then q.p.Transparency = 1 else q.p.Transparency = 0; local y = math.max(q.y1, q.y0 - 22 * tt * tt); q.p.CFrame = CF(q.x.X, y, q.x.Z) * ANG(tt * 7 * (y > q.y1 and 1 or 0) + q.r, q.r * 2, rad(90)) end end end
+  local mid = S._bootMid or O + V3(-1.2, 5.9, 6.15)
+  local u = sm(-0.5, dur + 0.5, lt)
+  return look((mid + V3(3.0, 3.4, 4.6)):Lerp(mid + V3(2.4, 3.0, 3.8), u), mid + V3(-0.2, -0.6, 0)), 42, 0.001
 end, {settle = 3, focus = 5, init = function(S)
-  local b = S.stage:FindFirstChild("Boots"); local bp = b and b:GetPivot().Position or O + V3(-1.2, 3, 6.4)
+  local b = S.stage:FindFirstChild("Boots")
+  local ops = {}
+  if b then for _, d in ipairs(b:GetDescendants()) do if d.Name == "Opening" and d:IsA("BasePart") then ops[#ops + 1] = d.Position end end end
+  if #ops == 0 then ops = {O + V3(-0.06, 5.9, 6.15), O + V3(-2.34, 5.9, 6.15)} end
+  S._bootMid = (ops[1] + ops[#ops]) / 2
   S._fall = {}; local rng = Random.new(4)
-  for i = 1, 80 do
+  local cnt = {0, 0}
+  for i = 1, 90 do
     local c = K.part(fx(S), "BootCoin", V3(0.14, 0.7, 0.7), CF(), ({C(250, 206, 72), C(236, 186, 60), C(255, 222, 110)})[i % 3 + 1], Enum.Material.Metal, Enum.PartType.Cylinder); c.Reflectance = 0.25
-    local sx = (i % 2 == 0) and 1.1 or -1.1
-    local pos = (b and b:GetPivot() or CF(bp)) * CF(sx + rng:NextNumber(-0.5, 0.5), 0, 0.25 + rng:NextNumber(-0.5, 0.5))
-    S._fall[i] = {p = c, x = pos.Position, y0 = bp.Y + 12 + rng:NextNumber(0, 6), y1 = bp.Y + 2.9 + math.min(i, 60) * 0.03 + rng:NextNumber(0, 0.4), d = i * 0.018}
+    local k = (i % 2) + 1; cnt[k] += 1
+    local op = ops[math.min(k, #ops)]
+    local n = cnt[k]
+    -- the first coins drop inside the shaft; later ones heap above the cuff and spill over
+    local spread = n < 25 and 0.35 or 0.35 + (n - 25) * 0.05
+    local x = op + V3(rng:NextNumber(-spread, spread), 0, rng:NextNumber(-spread, spread))
+    local y1 = op.Y - 1.6 + math.min(n, 25) * 0.07 + math.max(0, n - 25) * 0.02 - math.max(0, spread - 0.6) * 0.8
+    S._fall[i] = {p = c, x = x, y0 = op.Y + 9 + rng:NextNumber(0, 5), y1 = y1, d = i * 0.016, r = rng:NextNumber(-0.6, 0.6)}
   end
 end})
 
