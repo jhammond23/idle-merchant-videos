@@ -17,8 +17,9 @@ K.O = {
   steps = O + V3(0, 0, -66),               -- foot of the grand stairs
   balcony = O + V3(0, 46, -100),           -- the king's balcony rail centre
   church = O + V3(84, 0, -6),              -- foot of the church tower (west front)
-  gate = O + V3(0, 0, 196),                -- south gate
-  hill = O + V3(-30, 0, 330),              -- middle of the green hill (the lying giant)
+  gate = O + V3(0, 0, 72),                 -- south gate, straight off the square's south edge onto the hill
+  hill = O + V3(-12, 0, 180),              -- HillGiant root at home (asleep east-west just outside the south wall)
+  wallC = O + V3(0, 0, -80), wallRX = 252, wallRZ = 152,
   quarry = V3(43000, 0, 0),                -- the quarry floor
 }
 K.FOCUS = O + V3(0, 10, 0)

@@ -281,7 +281,7 @@ function W.square(par)
     local r = part(S, "Ray", V3(1.4, 1.02, 40), CFrame.lookAt(p + V3(0, -0.38, 0), O + V3(0, -0.38, 0)), C(150, 140, 128), M.Slate)
   end
   -- the south road to the gate and a lane east and west
-  local rd = part(S, "Road", V3(18, 1, 140), CF(O + V3(0, -0.42, 134)), C(168, 156, 140), M.Cobblestone); tex(rd, "quay", 6, C(214, 202, 186), {Enum.NormalId.Top})
+  local rd = part(S, "Road", V3(18, 1, 22), CF(O + V3(0, -0.42, 70)), C(168, 156, 140), M.Cobblestone); tex(rd, "quay", 6, C(214, 202, 186), {Enum.NormalId.Top})
   for _, sx in ipairs({-1, 1}) do
     local ln = part(S, "Lane", V3(120, 1, 12), CF(O + V3(sx * 135, -0.42, 30)), C(168, 156, 140), M.Cobblestone); tex(ln, "quay", 6, C(214, 202, 186), {Enum.NormalId.Top})
   end
@@ -319,8 +319,8 @@ function W.houses(par)
   local spots = {
     -- west side, fronts facing east into the square
     {V3(-87, 0, -42), V3(0, 0, -42)}, {V3(-87, 0, -19), V3(0, 0, -19)}, {V3(-87, 0, 4), V3(0, 0, 4)}, {V3(-87, 0, 27), V3(0, 0, 27)}, {V3(-87, 0, 50), V3(0, 0, 50)},
-    -- south side either side of the road, facing north
-    {V3(-55, 0, 77), V3(-55, 0, 0)}, {V3(-31, 0, 77), V3(-31, 0, 0)}, {V3(31, 0, 77), V3(31, 0, 0)}, {V3(55, 0, 77), V3(55, 0, 0)},
+    -- the castle avenue corners (north-west and north-east of the square), facing the square
+    {V3(-100, 0, -62), V3(0, 0, -62)}, {V3(100, 0, -70), V3(0, 0, -70)},
     -- east side north and south of the church, facing west
     {V3(88, 0, -46), V3(0, 0, -46)}, {V3(88, 0, 42), V3(0, 0, 42)},
     -- the castle corners, facing south
@@ -338,13 +338,14 @@ function W.houses(par)
     local step = 26 / r
     local a = rng:NextNumber(0, step)
     while a < 2 * pi do
-      local p = V3(sin(a) * r * 1.18, 0, cos(a) * r * 0.92)
-      local inRoad = math.abs(p.X) < 16 and p.Z > 40
-      local inCastle = p.Z < -70 and math.abs(p.X) < 76
-      local inChurch = p.X > 64 and p.X < 176 and math.abs(p.Z) < 30
+      local p = V3(sin(a) * r * 1.2, 0, cos(a) * r * 0.78 - 70)
+      local inSquare = math.abs(p.X) < 96 and p.Z > -78 and p.Z < 80
+      local inCastle = p.Z < -66 and math.abs(p.X) < 80
+      local inChurch = p.X > 64 and p.X < 176 and math.abs(p.Z) < 34
       local inLane = math.abs(p.Z - 30) < 9 and math.abs(p.X) > 76
-      local outside = (p.X / 236) ^ 2 + (p.Z / 188) ^ 2 > 0.86
-      if not (inRoad or inCastle or inChurch or inLane or outside) then
+      local outside = (p.X / (K.O.wallRX - 16)) ^ 2 + ((p.Z + 80) / (K.O.wallRZ - 16)) ^ 2 > 0.9
+      local inRoad = false
+      if not (inRoad or inCastle or inChurch or inLane or outside or inSquare) then
         local w, d, h = rng:NextNumber(14, 22), rng:NextNumber(12, 16), ({14, 14, 21, 21, 28})[rng:NextInteger(1, 5)]
         local face = CFrame.lookAt(O + p, O + V3(0, 0, 0))
         W.house(H, CF((O + p)) * face.Rotation, w, d, h, rng:NextInteger(1, 9999))
@@ -515,22 +516,23 @@ end
 -- ===== the town wall: an oval ring with round towers and the south gate =====
 function W.wall(par)
   local Wl = K.model("TownWall", par)
-  local RX, RZ, H, TH = 246, 196, 24, 8
+  local RX, RZ, H, TH = K.O.wallRX, K.O.wallRZ, 24, 8
+  local C0 = K.O.wallC
   local stone, st2 = C(178, 170, 156), C(214, 206, 190)
-  local function at(a) return O + V3(sin(a) * RX, 0, cos(a) * RZ) end
+  local function at(a) return C0 + V3(sin(a) * RX, 0, cos(a) * RZ) end
   local N = 64
   for i = 0, N - 1 do
     local a0, a1 = (i / N) * 2 * pi, ((i + 1) / N) * 2 * pi
     local p0, p1 = at(a0), at(a1)
     local mid = (p0 + p1) / 2
-    local gap = math.abs(mid.X - O.X) < 15 and mid.Z > O.Z + 150
+    local gap = math.abs(mid.X - O.X) < 15 and mid.Z > O.Z + 40
     if not gap then
       local len = (p1 - p0).Magnitude + 0.6
       local cf = CFrame.lookAt(mid, mid + (p1 - p0)) -- Z along the wall
       local seg = part(Wl, "Wall", V3(TH, H, len), cf * CF(0, H / 2, 0), stone, M.Slate); tex(seg, "quay", 6, st2)
       part(Wl, "Walk", V3(TH + 1.2, 0.8, len), cf * CF(0, H + 0.4, 0), C(150, 140, 126), M.Slate)
       -- merlons on the outer edge
-      local outward = (mid - O); outward = V3(outward.X, 0, outward.Z).Unit
+      local outward = (mid - C0); outward = V3(outward.X, 0, outward.Z).Unit
       local side = (cf.RightVector:Dot(outward) > 0) and 1 or -1
       for k = 0, math.floor(len / 4) - 1 do
         local m = part(Wl, "Merlon", V3(1.6, 3.2, 2.2), cf * CF(side * (TH / 2 - 0.6), H + 2.4, -len / 2 + 2 + k * 4), stone, M.Slate); tex(m, "quay", 3, st2)
@@ -599,7 +601,6 @@ function W.dressing(par)
   local bb = K.folder("Bunting", par)
   for _, z in ipairs({-34, 46}) do W.bunting(bb, O + V3(-74, 27, z), O + V3(74, 27, z + 8), {seed = z, sag = 5, fh = 2.4, gap = 3.2}) end
   W.bunting(bb, O + V3(-74, 25, -60), O + V3(-30, 30, -66), {seed = 2, sag = 2, fh = 2.4, gap = 3.2}); W.bunting(bb, O + V3(74, 25, -60), O + V3(30, 30, -66), {seed = 5, sag = 2, fh = 2.4, gap = 3.2})
-  for i = 0, 2 do W.bunting(bb, O + V3(-12, 19, 80 + i * 40), O + V3(12, 19, 84 + i * 40), {seed = i + 3, sag = 1.6, fh = 2.2, gap = 3}) end
   -- market stalls, barrels, crates along the square edges
   local stalls = {{V3(-60, 0, -36), 90}, {V3(-60, 0, -6), 90}, {V3(-60, 0, 24), 90}, {V3(-40, 0, 54), 0}, {V3(40, 0, 54), 0}, {V3(60, 0, 30), -90}, {V3(60, 0, -34), -90}}
   for i, s in ipairs(stalls) do W.prop("MarketStall", D, O + s[1], s[2]) end
@@ -610,20 +611,21 @@ function W.dressing(par)
   end
   W.prop("HayWagon", D, O + V3(-48, 0, 40), 30)
   W.prop("MerchantCart", D, O + V3(46, 0, -42), -60)
-  for _, p in ipairs({V3(-70, 0, -60), V3(70, 0, -60), V3(-70, 0, 60), V3(70, 0, 60), V3(-14, 0, 90), V3(14, 0, 120), V3(-14, 0, 150), V3(14, 0, 178)}) do W.lamp(D, O + p, 11) end
+  for _, p in ipairs({V3(-70, 0, -60), V3(70, 0, -60), V3(-70, 0, 60), V3(70, 0, 60), V3(-14, 0, 58), V3(14, 0, 58)}) do W.lamp(D, O + p, 11) end
   -- town trees and the meadows outside the wall
-  for _, p in ipairs({V3(-140, 0, 120), V3(150, 0, 110), V3(-170, 0, -60), V3(170, 0, -90), V3(-110, 0, -150), V3(120, 0, -150)}) do W.tree(D, O + p, 1.3, nil) end
+  for _, p in ipairs({V3(-170, 0, -40), V3(170, 0, -110), V3(-110, 0, -170), V3(120, 0, -170), V3(-150, 0, 10), V3(160, 0, 20)}) do W.tree(D, O + p, 1.3, nil) end
   local OT = K.folder("Outside", par); OT:ClearAllChildren()
   for i = 1, 110 do
     local a = rng:NextNumber(0, 2 * pi); local r = rng:NextNumber(300, 900)
     local p = O + V3(sin(a) * r, 0, cos(a) * r)
-    local inHill = math.abs(p.X - K.O.hill.X) < 330 and math.abs(p.Z - K.O.hill.Z) < 120
-    local inRoad = math.abs(p.X - O.X) < 30 and p.Z > O.Z
+    local inHill = math.abs(p.X - K.O.hill.X) < 340 and p.Z > O.Z + 60 and p.Z < O.Z + 420
+    local inRoad = false
     if not inHill and not inRoad then W.tree(OT, p, rng:NextNumber(1.6, 2.6), (rng:NextNumber() < 0.35) and "pine" or nil, i) end
     if i % 15 == 0 then task.wait() end
   end
-  -- dirt road from the gate south past the hill
-  for i = 0, 20 do T:FillBlock(CF(O.X + sin(i * 0.35) * 8, -1.5, O.Z + 210 + i * 30), V3(16, 3, 34), M.Ground) end
+  -- a dirt apron outside the gate, the road forking east and west along the wall (the hill lies right across the way)
+  T:FillBlock(CF(O.X, -1.5, O.Z + 84), V3(30, 3, 22), M.Ground)
+  for i = 0, 14 do for _, sx in ipairs({-1, 1}) do T:FillBlock(CF(O.X + sx * (24 + i * 24), -1.5, O.Z + 92 - i * 2), V3(26, 3, 14), M.Ground) end end
   return "dressing"
 end
 

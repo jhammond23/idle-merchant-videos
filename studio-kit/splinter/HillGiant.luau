@@ -1,5 +1,6 @@
 -- Hill Giant | local -Z faces the town, +X is his right.
 local G = {}
+G.wrists = setmetatable({}, {__mode = "k"})  -- GS film-builder addition, see bodyPose
 local V,C,A = Vector3.new,CFrame.new,CFrame.Angles
 local X,Y,Z = Vector3.xAxis,Vector3.yAxis,Vector3.zAxis
 local rad,clamp,sin,cos,pi = math.rad, math.clamp, math.sin, math.cos, math.pi
@@ -354,6 +355,10 @@ local function bodyPose(m,p,put,at)
         thumb=b*C(0,0,-17)*A(.18,rad(13)*p.reach,0)
         curl=math.max(0,curl-.18*p.reach)
     end
+    -- GS film-builder addition (12-12): optional wrist overrides in root-local unscaled space, so palmOut / layInHands can meet the
+    -- film town's real balcony. Set G.wrists[model] = {R = CFrame or nil, L = CFrame or nil}; nil = Astra's preset. Nothing else changed.
+    local ov = G.wrists and G.wrists[m]
+    if ov and ov.R then wr = ov.R end
     at(m.Root.KneelSpot,C(18,0,-265.5)*A(0,pi,0))
     local cut=hands(m,p,put,at,curl,1,wr,b,thumb,0,.14)
     local pinch=p.leftHand=="pinch" and p.pinch or 0
@@ -362,6 +367,7 @@ local function bodyPose(m,p,put,at)
     wl=wl:Lerp(C(-61,82,-164)*A(rad(15),rad(-11),rad(7)),fan)
     local pickup=C(cut.Position+cut.UpVector*(p.pluck*16)-X*(p.pluck*p.pluck*22))
     wl=wl:Lerp(pickup*pinchBasis*socketInHand:Inverse(),pinch)
+    if ov and ov.L then wl = ov.L end
     local lbase=C(-20,1,-13)*A(.3,rad(48+fan*7),0)
     local ltip=lbase*C(0,0,-17)*A(.31,rad(-10),0)
     lbase=lbase:Lerp(aim(V(-21,1,-13),grasp(-12.4,9.7,3),X),pinch)
