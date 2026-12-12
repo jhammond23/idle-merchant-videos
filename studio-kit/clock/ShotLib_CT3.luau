@@ -88,7 +88,7 @@ mk(838, "ct_freeze", function(lt, dur, S, t)
   local u = sm(-0.15, dur - 0.6, lt)
   local ru = lerp(H.knob(9, 0.34), 0.06, u)
   local p, d = X.ribbonWalk(rb, ru)
-  p = p + V3(0, math.abs(d.Y) * H.knob(8, 3.2), 0)          -- where the ice is steep, stand on its top, not in it
+  p = p + V3(0, math.abs(d.Y) * H.knob(10, 3.2), 0)          -- where the ice is steep, stand on its top, not in it
   local hop = sm(dur - 0.75, dur - 0.2, lt)
   local m = H.rider(E).Position + V3(0, 0.25, 0)
   local pp = p:Lerp(m, hop) + V3(0, 1.4 * sin(pi * hop), 0)
@@ -102,8 +102,10 @@ mk(838, "ct_freeze", function(lt, dur, S, t)
   end
   local side = V3(-up.Z, 0, up.X)
   -- tracking alongside on his right, a little ahead and above so his determined face reads, rising with him; the town falls away below
-  local cam = pp - side * lerp(H.knob(1, -9), H.knob(2, -11), u) + up * H.knob(3, 3.5) + V3(0, lerp(H.knob(4, 7.5), H.knob(5, 6.5), u), 0)
-  return look(cam, pp + V3(0, H.knob(6, 1.0), 0) + up * 1.5), H.knob(7, 64), 0.0015
+  -- a chase from above and behind him, flying up the frozen fire with him: his back, the amber stairs ahead,
+  -- the dragon's back coming closer, the square dropping away below
+  local cam = pp - up * lerp(H.knob(1, 9), H.knob(2, 7), u) + side * H.knob(3, 3) + V3(0, lerp(H.knob(4, 7), H.knob(5, 5), u), 0)
+  return look(cam, pp + V3(0, H.knob(6, 2.0), 0) + up * H.knob(7, 6)), H.knob(8, 64), 0.0015
 end, {far = 0.1, focus = 12, focusR = 8})
 
 -- ===================== 839 For once, nobody was laughing at me (orbit round the kid on the dragon's back, against the sky; ends on a stop) =====================
