@@ -459,8 +459,8 @@ end)
 mk(704, "gs_noon", function(lt, dur, S, t)
   -- the slate nail is on the east-north-east side: slow macro slide up across the nail and its pale rim to the dome
   local u = sm(-0.5, dur + 0.5, lt)
-  local cam = (O + V3(16.5, 5.2, -16.5)):Lerp(O + V3(15.5, 6.6, -15.2), u)
-  return look(cam, (O + V3(3, 4.0, -2)):Lerp(O + V3(3, 5.2, -2), u)), 46, 0.001
+  local cam = (O + V3(21.5, 9.2, -21.5)):Lerp(O + V3(19.5, 8.6, -19.5), u)
+  return look(cam, O + V3(1, 4.5, -1)), 50, 0.001
 end, {init = function(S) emitterAt(S, "Motes", O + V3(0, 5, 0), {box = V3(10, 6, 10), rate = 20, col = C(255, 244, 220), s0 = 0.12, s1 = 0.08, a0 = 0.2, a1 = 0.5, l0 = 3, l1 = 5, v0 = 0.1, v1 = 0.4, shape = Enum.ParticleEmitterShape.Box, le = 0.6}) end})
 
 -- 705 nobody has moved the sword in a thousand years: top-down slowly rotating over the worn ring, the queue, the crowd
@@ -1128,7 +1128,7 @@ mk(758, "gs_gold", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, blink = 0.1, leftHand = "openReveal", spread = u, headPitch = -21, headYaw = 15, gazeY = -7, rightArm = "rise", rise = 0.92})
   local rv = gpart(g, "Reveal"); local rp = rv and rv.WorldPosition or O + V3(0, 100, 100)
   local cu = sm(-0.5, dur + 0.5, lt)
-  return look((O + V3(-80, 250, 215)):Lerp(O + V3(-88, 242, 218), cu), O + V3(-212, 104, 240)), 62, 0.002
+  return look((O + V3(-280, 130, 176)):Lerp(O + V3(-272, 126, 182), cu), O + V3(-214, 96, 238)), 52, 0.002
 end, {settle = 3})
 -- 759 six more swords: a slow push across the fingertips
 mk(759, "gs_gold", function(lt, dur, S, t)
