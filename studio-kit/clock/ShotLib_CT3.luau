@@ -104,8 +104,9 @@ mk(838, "ct_freeze", function(lt, dur, S, t)
   -- tracking alongside on his right, a little ahead and above so his determined face reads, rising with him; the town falls away below
   -- a chase from above and behind him, flying up the frozen fire with him: his back, the amber stairs ahead,
   -- the dragon's back coming closer, the square dropping away below
-  local cam = pp - up * lerp(H.knob(1, 9), H.knob(2, 7), u) + side * H.knob(3, 3) + V3(0, lerp(H.knob(4, 7), H.knob(5, 5), u), 0)
-  return look(cam, pp + V3(0, H.knob(6, 2.0), 0) + up * H.knob(7, 6)), H.knob(8, 64), 0.0015
+  H.keels(hop > 0.2)
+  local cam = pp - up * lerp(H.knob(1, 15), H.knob(2, 12), u) + side * H.knob(3, 5) + V3(0, lerp(H.knob(4, 9), H.knob(5, 7), u), 0)
+  return look(cam, pp + V3(0, H.knob(6, 2.0), 0) + up * H.knob(7, 10)), H.knob(8, 60), 0.0015
 end, {far = 0.1, focus = 12, focusR = 8})
 
 -- ===================== 839 For once, nobody was laughing at me (orbit round the kid on the dragon's back, against the sky; ends on a stop) =====================

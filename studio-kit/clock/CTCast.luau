@@ -355,7 +355,7 @@ function CA.makeApron(u, l)
   end
   local fu = -(u.Z / 2 + (CA.APRFU or 0.025))     -- hugging the chest
   local fl = -(l.Z / 2 + (CA.APRFL or 0.05))
-  local R = 2.4
+  local R = CA.APRR or 1.25
   shell("ApronBib", "UpperTorso", fu, u.X * 0.56, u.Y * 0.6, -u.Y * 0.19, R, 0.05, APR_CANVAS, M.Fabric)
   shell("ApronBibHem", "UpperTorso", fu - 0.012, u.X * 0.56, 0.07, u.Y * 0.11, R, 0.05, APR_HEM, M.Fabric)
   shell("ApronSkirt", "LowerTorso", fl, l.X * 0.86, l.Y * 2.1, -l.Y * 0.62, R, 0.05, APR_CANVAS, M.Fabric)
