@@ -225,7 +225,7 @@ mk(918, "au_noon", function(lt, dur, S, t)
     pose(pr, mix(P.laughBend, P.laughBend, 0, nil)); pose(pr, add(P.laughBend, {waist = {-0.45 + 0.08 * sin(lt * 14), 0, 0}, neck = {0.5, 0, 0}, rs = {0.2, 0, 0}, re = {1.9, 0, 0}, ls = {0.9, 0, -0.2}, le = {0.2, 0, 0}}))
     H.fc(pr, {JawDrop = 0.75 + 0.15 * sin(lt * 14), LeftEyeClosed = 0.85, RightEyeClosed = 0.85, LeftLipCornerPuller = 1, RightLipCornerPuller = 1, LeftCheekRaiser = 1, RightCheekRaiser = 1})
   end
-  H.world(S, t, {pillar = {jitter = lt}})
+  H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.35})
   H.crowd(t, "laugh", {at = O + V3(-0.2, 0, 3.4)})
   local toH = (O + V3(-0.2, 0, 3.4) - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
   local sideV = V3(toH.Z, 0, -toH.X)
@@ -240,7 +240,7 @@ local function kp(more) local o = {}; for _, v in ipairs(GK) do o[#o + 1] = v en
 mk(903, "au_f0", function(lt, dur, S, t)
   local ts = 63.6 + lt
   H.park(S, kp({"Hero"}))
-  H.world(S, ts, {pillar = {bright = 0}, skyEdge = 48})
+  H.world(S, ts, {pillar = {bright = 0}, skyEdge = 48, splitGlow = 0.3})
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
   H.crowd(ts, "gasp"); H.guards(S, ts, {dropped = true})
   local h, p, d = heroWalk(S, ts)
@@ -288,8 +288,8 @@ mk(906, "au_noon", function(lt, dur, S, t)
   X.vein(C(255, 140, 40), sm(0.35, 0.8, lt), 1)
   local sp = S._sp; if sp then sp.p.CFrame = CFrame.lookAt(O + V3(0, 16.0, 0.4), O + V3(-1.2, 22, -8)); sp.e.Rate = (t > T.sparks - 0.25) and 120 or 0 end
   local push = sm(0.1, 0.8, lt)
-  local cam = p + V3(H.knob(1, 3.0) - 0.8 * push, H.knob(2, 1.3), H.knob(3, 3.6) - 1.0 * push)
-  return roll(look(cam, p + V3(-0.3, 4.4, 0)), 8), H.knob(7, 62), 0.002
+  local cam = p + V3(H.knob(1, 3.1) - 0.3 * push, H.knob(2, 1.2), H.knob(3, -0.4) + 0.5 * push)
+  return roll(look(cam, p + V3(-0.4, 3.9, 0.2)), 8), H.knob(7, 58), 0.002
 end, {far = 0.25, focus = 4, focusR = 6, init = function(S)
   local p1, e1 = X.sparks(X.sub("Props"), "Arc"); e1.Speed = NumberRange.new(16, 22); e1.SpreadAngle = Vector2.new(6, 6); e1.Acceleration = V3(0, -24, 0); e1.Lifetime = NumberRange.new(1.0, 1.3)
   S._sp = {p = p1, e = e1}
@@ -306,16 +306,16 @@ mk(908, "au_noon", function(lt, dur, S, t)
     local fing = sm(1.05, 1.35, lt)
     pose(pr, mix(add(P.strut, H.stroll(lt * 1.4, 0.8)), P.oneFinger, fing, lt, 2)); face(pr, "smile")
   end
-  H.world(S, t, {pillarMul = 0.8})
+  H.world(S, t, {pillarMul = 0.6})
   H.crowd(t, t > T.blazed and "cheer" or "idle")
   local up = sm(T.blazed - 0.05, T.blazed + 0.6, t)
   local back = (O + V3(1.4, 0, 3.7) - pp); back = V3(back.X, 0, back.Z); back = back.Magnitude > 0.1 and -back.Unit or V3(0, 0, 1)
   local cam0 = pp + V3(0, 0, 1) * lerp(5.5, 9, w) + V3(1.2, 2.6, 0)
-  local cam1 = O + V3(H.knob(1, 6), H.knob(2, 1.6), H.knob(3, 17))
+  local cam1 = O + V3(H.knob(1, 8), H.knob(2, 1.2), H.knob(3, 27))
   local aim0 = pp + V3(0, 3.4, 0)
   local aim1 = O + V3(1.4, H.knob(5, 26), 3.7)
-  return look(cam0:Lerp(cam1, up), aim0:Lerp(aim1, up)), lerp(56, H.knob(7, 86), up), 0.002 + 0.004 * up * (1 - up)
-end, {far = 0.15, focus = 8, focusR = 20, over = {bloom = 0.25}})
+  return look(cam0:Lerp(cam1, up), aim0:Lerp(aim1, up)), lerp(56, H.knob(7, 84), up), 0.002 + 0.004 * up * (1 - up)
+end, {far = 0.15, focus = 8, focusR = 20, over = {bloom = 0.2, bthr = 2.0}})
 
 -- 911 hundred years! (high crane sweeping over the cheering crowd toward the pillar)
 mk(911, "au_noon", function(lt, dur, S, t)
@@ -340,15 +340,15 @@ mk(912, "au_noon", function(lt, dur, S, t)
     H.place(pr, H.PRINCE, H.PRINCE + V3(-1, 0, 6))
     pose(pr, mix(mix(P.stand, P.bow, b1, lt, 2), P.bowPeek, b2, lt, 2)); face(pr, b2 > 0.5 and "smile" or "laugh")
   end
-  H.world(S, t, {pillarMul = 0.85})
+  H.world(S, t, {pillarMul = 0.4})
   H.crowd(t, "cheer", {at = H.PRINCE})
   local f = V3(-1, 0, 6).Unit; local side = V3(f.Z, 0, -f.X)
   local snap = sm(twice, twice + 0.18, lt)
   local head = (pr and pr:FindFirstChild("Head") and pr.Head.Position) or (H.PRINCE + V3(0, 3.0, 0) + f * 0.9)
-  local cam = H.PRINCE + side * H.knob(1, -11) + V3(0, H.knob(2, 2.4), 0)
+  local cam = H.PRINCE + side * H.knob(1, -15) + V3(0, H.knob(2, 2.4), 0)
   local aim = (H.PRINCE + V3(0, 3.8, 0)):Lerp(head, snap)
   return look(cam, aim), lerp(H.knob(7, 56), 16, snap), 0.001
-end, {far = 0.2, focus = 14, focusR = 6, over = {bloom = 0.25}})
+end, {far = 0.2, focus = 15, focusR = 6, over = {bloom = 0.2, bthr = 2.0}})
 
 -- ===================== 914-922: the walk up, nothing, the laugh, the shrug, the hush =====================
 -- 914 I walked up slowly, chewing a piece of straw (profile track at knee height through the crowd)
@@ -402,11 +402,11 @@ mk(917, "au_noon", function(lt, dur, S, t)
   local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, O + V3(-0.2, 0, 3.4)); pose(pr, add(P.laughBend, {waist = {-0.3 + 0.06 * sin(lt * 14), 0, 0}})); face(pr, "laugh") end
   local bk = act(S, "BakerSon"); if bk then H.place(bk, O + V3(-9, 0, 15), O + V3(-0.2, 0, 3.4)); pose(bk, P.laugh); face(bk, "laugh") end
   local sd = act(S, "SmithDaughter"); if sd then H.place(sd, O + V3(9.5, 0, 15.5), O + V3(-0.2, 0, 3.4)); pose(sd, P.point); face(sd, "laugh") end
-  H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.6})
+  H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.3})
   H.crowd(t, "laugh", {at = O + V3(-0.2, 0, 3.4)})
   H.guards(S, t, {face = "laugh"})
   local eye = O + V3(-0.2, 7.0, 3.45)
-  local a = rad(lerp(-75, 75, sm(0, dur, lt)))
+  local a = rad(lerp(-80, 35, sm(0, dur, lt)))
   local dir = V3(math.sin(a), -0.18, math.cos(a))
   return look(eye + V3(0, 0, 0.6), eye + dir * 10), H.knob(7, 58), 0.002
 end, {far = 0.2, focus = 14, focusR = 10, camClear = 2})
@@ -455,7 +455,7 @@ mk(921, "au_hush", function(lt, dur, S, t)
     pose(pr, mix(add(P.laughBend, {waist = {-0.2 * (1 - th) + 0.05 * sin(lt * 12) * (1 - th), 0, 0}}), P.touchThroat, th, lt, 2))
     H.fc(pr, {JawDrop = 0.6, LeftLipCornerPuller = 0.8 * (1 - th), RightLipCornerPuller = 0.8 * (1 - th), LeftInnerBrowRaiser = th, RightInnerBrowRaiser = th, LeftBrowLowerer = 0.4 * th, LeftEyeClosed = 0.6 * (1 - th), RightEyeClosed = 0.6 * (1 - th)})
   end
-  H.world(S, t, {pillarMul = 0.55})
+  H.world(S, t, {pillarMul = 0.3})
   H.crowd(t, "hush", {at = H.PRINCE})
   local head = H.PRINCE + V3(0, 3.2, 0)
   local side = V3(f.Z, 0, -f.X)
@@ -482,8 +482,8 @@ mk(922, "au_hush", function(lt, dur, S, t)
   if fe then local fu = sm(0.2, dur, lt); local p0 = A_:Lerp(B_, 0.58) + V3(0, 0.2, 0); fe.CFrame = CF(p0 + V3(0.6 * sin(lt * 3), -7 * fu, 0.4 * cos(lt * 2.4))) * ANG(0, lt * 2, 0.6 * sin(lt * 3.2)) end
   local push = sm(0, dur, lt)
   local mid = A_:Lerp(B_, 0.5)
-  local cam = mid + V3(H.knob(1, 3), H.knob(2, -13), lerp(H.knob(3, 21), 18, push))
-  return roll(look(cam, mid + V3(0, H.knob(5, -0.5), 0)), 10), H.knob(7, 60), 0.0004
+  local cam = mid + V3(H.knob(1, 2), H.knob(2, -4.5), lerp(H.knob(3, 10), 8.5, push))
+  return roll(look(cam, mid + V3(0, H.knob(5, 0.3), 0)), 10), H.knob(7, 64), 0.0004
 end, {far = 0.0, focus = 20, focusR = 30, over = {dof = false}, init = function(S)
   local f = X.sub("Props")
   S._doves = {}; for i = 1, 12 do S._doves[i] = X.bird(f, 0.95) end

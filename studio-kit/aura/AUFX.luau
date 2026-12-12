@@ -716,7 +716,7 @@ function X.boom(par)
     local a = Instance.new("Attachment"); a.Name = "P" .. k; a.Parent = hold
     local e = Instance.new("ParticleEmitter"); e.Name = "Puff"; e.Texture = K.SPR.smoke; e.Rate = 0; e.EmissionDirection = Enum.NormalId.Front
     e.Color = CS(C(236, 232, 224), C(210, 206, 200)); e.LightEmission = 0.05; e.LightInfluence = 0.7
-    e.Size = NS({NK(0, 1.0), NK(0.5, 2.6), NK(1, 3.6)}); e.Transparency = NS({NK(0, 0.45), NK(0.6, 0.7), NK(1, 1)})
+    e.Size = NS({NK(0, 1.0), NK(0.5, 2.6), NK(1, 3.6)}); e.Transparency = NS({NK(0, 0.6), NK(0.6, 0.8), NK(1, 1)})
     e.Lifetime = NumberRange.new(0.7, 1.1); e.Speed = NumberRange.new(9, 15); e.SpreadAngle = Vector2.new(25, 12); e.Drag = 3.5; e.Acceleration = V3(0, 2, 0)
     e.Rotation = NumberRange.new(0, 360); e.RotSpeed = NumberRange.new(-40, 40); e.Parent = a
     puffs[k] = {a = a, e = e}
@@ -735,7 +735,7 @@ function X.boomSet(h, centre, r, a)
     local dir = V3(math.cos(an), 0, math.sin(an))
     local p = centre + dir * r + V3(0, 0.4, 0)
     q.a.WorldCFrame = CFrame.lookAt(p, p + dir + V3(0, 0.25, 0))
-    q.e.Rate = 26 * math.clamp(a, 0, 1)
+    q.e.Rate = 13 * math.clamp(a, 0, 1)
   end
 end
 

@@ -249,6 +249,7 @@ function H.hideClient(name, on) local f = X.folder():FindFirstChild(name); if f 
 -- the hero's aura applied for story time t (m = the hero model)
 function H.heroAura(S, m, t, o)
   o = o or {}
+  WS.auraTouched = true
   local st = o.storyT or t
   local a = H.aura(st)
   local hrp = m and m:FindFirstChild("HumanoidRootPart")
@@ -527,7 +528,7 @@ function H.world(S, t, o)
   local a = H.aura(t)
   -- the stone
   X.vein(nil, 0)
-  X.split(a.split, 1)
+  X.split(a.split, o.splitGlow or 1)
   if a.split <= 0 then X.seam(a.seam, 1) end
   -- the drain
   H.drain(o.drainR or a.drainR)
@@ -583,8 +584,17 @@ function H.mk(L, n, light, fn, o)
       local ov = o.over
       if S._cover then ov = {}; for k2, v2 in pairs(o.over or {}) do ov[k2] = v2 end; for k2, v2 in pairs(S._cover) do ov[k2] = v2 end end
       K.light(light, ov)
-      WS.dTouched = false
+      WS.dTouched = false; WS.auraTouched = false
       local a, b, c = fn(t - t0, t1 - t0, S, t)
+      -- a shot that does not run the hero's aura leaves no eye glow, rim or silver eyes from an earlier shot (quick-staged takes)
+      if not WS.auraTouched then
+        local h = S.stage and S.stage:FindFirstChild("Hero")
+        if h then
+          if h:GetAttribute("Silver") then h:SetAttribute("Silver", nil); HEROFACE[h] = nil end
+          if S._eyes then X.eyesSet(S._eyes, 0, {}) end
+          X.rim(h, 0); X.backLight(X.sub("Lights"), h, 0)
+        end
+      end
       -- a shot that does not pose the dragon leaves it on its tower (before the landing) or parks it out of sight (frame 0 does its own)
       if not WS.dTouched and n ~= 901 then
         if t < T.shadow then H.perch(S, t) else H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1}) end
