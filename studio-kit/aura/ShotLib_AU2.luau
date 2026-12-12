@@ -241,7 +241,7 @@ mk(939, "au_night", function(lt, dur, S, t)
 end, {far = 0.0, focus = 34, focusR = 80, over = {dof = false, bloom = 0.25, bthr = 1.9}})
 
 mk(943, "au_night", function(lt, dur, S, t)
-  H.park(S, {"Hero", "Reader", "BlankBook", "Quill"})
+  H.park(S, {"Hero", "BlankBook", "Quill"})
   H.world(S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local h, p, d = heroWalk(S, t)
