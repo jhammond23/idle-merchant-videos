@@ -255,22 +255,22 @@ mk(943, "au_night", function(lt, dur, S, t)
   local side = V3(toH.Z, 0, -toH.X)
   H.hideNear(rp, 5)
   local head = (rd and rd:FindFirstChild("Head") and rd.Head.Position) or (rp + V3(0, 4.5, 0))
-  local cam = head + toH * H.knob(1, 4.6) + side * H.knob(2, -1.1) + V3(0, H.knob(3, -0.9), 0)
+  local cam = head + toH * H.knob(1, 6.2) + side * H.knob(2, -1.3) + V3(0, H.knob(3, -0.5), 0)
   if rd then
     H.place(rd, rp, rp + toH * 10)
     pose(rd, add(P.readBook, {neck = {0.08, 0, 0}}))
     H.talk(rd, t, "Reader", {LeftUpperLidRaiser = 0.7, RightUpperLidRaiser = 0.7, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9})
-    H.key(rd, 1, C(226, 232, 255))
+    H.key(rd, 0.55, C(226, 232, 255))
     head = rd.Head.Position
   end
   -- the book open in her hands, the page tipped up toward us; the patch of night spreads over the blank page
   local bk = act(S, "BlankBook")
   if bk then
-    if not bk:GetAttribute("Small") then bk:ScaleTo(bk:GetScale() * 0.45); bk:SetAttribute("Small", true) end
+    if not bk:GetAttribute("Small") then bk:ScaleTo(bk:GetScale() * 0.3); bk:SetAttribute("Small", true) end
     local bp = rp + toH * 1.15 + V3(0, 2.75, 0)
     local lh = rd and rd:FindFirstChild("LeftHand"); local rh = rd and rd:FindFirstChild("RightHand")
-    if lh and rh then bp = (lh.Position + rh.Position) / 2 + toH * 0.25 + V3(0, 0.25, 0) end
-    local n = (toH * 0.75 + V3(0, 0.66, 0)).Unit
+    if lh and rh then bp = (lh.Position + rh.Position) / 2 + toH * 0.2 + V3(0, -0.15, 0) end
+    local n = (toH * 0.55 + V3(0, 0.84, 0)).Unit
     local xv = V3(0, 1, 0):Cross(n).Unit
     bk:PivotTo(CFrame.fromMatrix(bp, xv, n))
     local ink = sm(0.0, 1.0, lt)
@@ -292,8 +292,8 @@ mk(943, "au_night", function(lt, dur, S, t)
   end
   -- stars falling around her
   local sf = H.starfall(); X.starfallSet(sf, rp, 4 + lt, {mult = 1.3, radius = 7, t = t})
-  return look(cam, head + V3(0, H.knob(5, -1.0), 0)), H.knob(7, 50), 0.0004
-end, {far = 0.5, focus = 4.7, focusR = 2.2, camClear = 4, init = function(S)
+  return look(cam, head + V3(0, H.knob(5, -1.25), 0)), H.knob(7, 44), 0.0004
+end, {far = 0.5, focus = 6.3, focusR = 2.4, camClear = 4, init = function(S)
   local hold = X.invis(X.sub("Props"), "LensHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   S._lens = {X.bb(hold, "star4", 0.35, C(240, 244, 255), {br = 3, name = "Lens1"}), X.bb(hold, "star4", 0.35, C(240, 244, 255), {br = 3, name = "Lens2"})}
 end})
