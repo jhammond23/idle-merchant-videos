@@ -339,18 +339,22 @@ mk(849, "ct_freeze", function(lt, dur, S, t)
   return look(cam, eye + out * 1.2), lerp(H.knob(4, 34), H.knob(4, 34) * 0.95, z), 0.0006 + 0.01 * (z - sm(OPEN + 0.08, OPEN + 0.4, t))
 end, {init = function(S)
   local f = H.props()
-  local kd = S.stage:FindFirstChild("Kid")
+  local kd = true
   if kd then
     for _, o in ipairs(f:GetChildren()) do if o.Name == "KidReflection" then o:Destroy() end end
-    local ok, c = pcall(function() local m = kd:Clone(); m.Name = "KidReflection"; m.Parent = f; m:ScaleTo(m:GetScale() * H.knob(5, 0.15)); return m end)
-    if ok and c then
-      -- a bright little mirror image on the black of the pupil: the kid's own colours, washed toward the sky
-      for _, d in ipairs(c:GetDescendants()) do
-        if d:IsA("BasePart") then d.Anchored = true; d.CanQuery = false; d.Color = d.Color:Lerp(C(200, 226, 255), 0.25); if d.Transparency < 1 then d.Transparency = 0.2 end; d.CastShadow = false; d.Material = Enum.Material.SmoothPlastic end
-        if d:IsA("Decal") then d.Transparency = 0.3 end
-      end
-      S._cRef = c
-    end
+    -- a tiny mirror image of the kid (built from simple parts: copper hair, sky-blue tunic, apron, broom), facing out of the eye
+    local m = K.model("KidReflection", f)
+    local sc = H.knob(5, 1.0)
+    local function bx(n, sz, p, col) local q = K.part(m, n, sz * sc, CF(p * sc), col, Enum.Material.SmoothPlastic); q.CanQuery = false; q.CastShadow = false; q.Transparency = 0.15; return q end
+    local function bl(n, d, p, col) local q = K.ball(m, n, d * sc, p * sc, col, Enum.Material.SmoothPlastic); q.CanQuery = false; q.CastShadow = false; q.Transparency = 0.15; return q end
+    bl("Head", 0.3, V3(0, 0.78, 0), C(250, 214, 184)); bl("Hair", 0.33, V3(0, 0.84, 0.04), C(214, 110, 52))
+    bx("Tunic", V3(0.34, 0.32, 0.18), V3(0, 0.47, 0), C(140, 200, 250)); bx("Apron", V3(0.26, 0.3, 0.02), V3(0, 0.44, -0.1), C(250, 242, 222))
+    bx("ArmL", V3(0.09, 0.3, 0.09), V3(-0.22, 0.47, 0), C(140, 200, 250)); bx("ArmR", V3(0.09, 0.3, 0.09), V3(0.22, 0.5, 0), C(140, 200, 250))
+    bx("LegL", V3(0.12, 0.3, 0.12), V3(-0.08, 0.15, 0), C(90, 80, 84)); bx("LegR", V3(0.12, 0.3, 0.12), V3(0.08, 0.15, 0), C(90, 80, 84))
+    bx("Broom", V3(0.035, 0.95, 0.035), V3(0.3, 0.55, -0.04), C(220, 180, 120)); bl("Straw", 0.16, V3(0.3, 0.08, -0.04), C(250, 226, 150))
+    bl("Bag", 0.2, V3(-0.2, 0.72, 0.06), C(255, 214, 90))
+    m.WorldPivot = CF()
+    S._cRef = m
   end
 end, pad = 0.1, far = 0.6, focus = 6.4, focusR = 1.4})
 
