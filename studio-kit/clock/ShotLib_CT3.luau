@@ -101,7 +101,7 @@ mk(838, "ct_freeze", function(lt, dur, S, t)
   end
   local side = V3(-up.Z, 0, up.X)
   -- tracking alongside on his right, a little ahead and above so his determined face reads, rising with him; the town falls away below
-  local cam = pp - side * lerp(H.knob(1, -9), H.knob(2, -11), u) + up * H.knob(3, 3.5) + V3(0, lerp(H.knob(4, 3.5), H.knob(5, 5.5), u), 0)
+  local cam = pp - side * lerp(H.knob(1, -9), H.knob(2, -11), u) + up * H.knob(3, 3.5) + V3(0, lerp(H.knob(4, 7.5), H.knob(5, 6.5), u), 0)
   return look(cam, pp + V3(0, H.knob(6, 1.0), 0) + up * 1.5), H.knob(7, 64), 0.0015
 end, {far = 0.1, focus = 12, focusR = 8})
 
@@ -148,8 +148,12 @@ mk(841, "ct_freeze", function(lt, dur, S, t)
   local kg = act(S, "King"); if kg then H.kingFrozen(S, kg, {bag = false}) end
   local kp = kingHead(kg)
   local eye = E and (H.rider(E).Position + V3(0, 4.7, 0)) or O + V3(0, 60, -30)
+  H.keels(true)
+  -- his POV: a slow push down the line of his look toward the tiny king at his soup table
   local u = sm(-0.15, dur + 0.15, lt)
-  return look(eye + V3(0, 0, 0) + (kp - eye).Unit * 1.2, kp + V3(0, -1.5, 0)), lerp(44, 30, u), 0.0008
+  local d = (kp - eye).Unit
+  H.birdClear(eye + d * 20, 20)
+  return look(eye + d * lerp(1.2, H.knob(1, 22), u), kp + V3(0, -1.5, 0)), lerp(44, H.knob(2, 32), u), 0.0008
 end, {far = 0.05, focus = 60, focusR = 60})
 
 -- ===================== 842 the king blinked (crash-in close-up on his face) =====================
@@ -164,7 +168,9 @@ mk(842, "ct_freeze", function(lt, dur, S, t)
   end
   local kp = kingHead(kg)
   local z = sm(-0.1, 0.12, lt)
-  return look(kp + V3(-3.4, -0.1, 0.5), kp + V3(0, 0.15, 0)), lerp(34, 19, z), 0.0008 + 0.008 * (z - sm(0.12, 0.4, lt))
+  -- crash-in from his front-right, above the rim of the bowl (no long lens)
+  local cam = kp + V3(H.knob(1, -3.0), H.knob(2, 0.9), H.knob(3, 2.2))
+  return look(kp + (cam - kp) * lerp(1.6, 1.0, z), kp + V3(0, 0.1, 0)), lerp(36, 28, z), 0.0008 + 0.008 * (z - sm(0.12, 0.4, lt))
 end, {far = 0.4, focus = 3.4, focusR = 1.5})
 
 -- ===================== 843 He looked at his empty hand and smiled (medium, dutch: something is wrong; hold the smile) =====================
@@ -209,7 +215,8 @@ mk(844, "ct_freeze", function(lt, dur, S, t)
     local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(0.4, 4.1, 2.4)) * ANG(0, 0, rad(90))) end
   end
   local kp = kingHead(kg)
-  return look(SOUP + V3(-3.4, 0.7, -2.4), kp + V3(0, 0.4, 0)), 66, 0.0008
+  -- low from the north-west, clear of the table: he rises into frame against the sky, the only other thing moving
+  return look(SOUP + V3(H.knob(1, -2.5), H.knob(2, 1.0), H.knob(3, -9.5)), kp + V3(0, H.knob(4, -0.6), 0)), H.knob(5, 60), 0.0008
 end, {far = 0.2, focus = 6, focusR = 4})
 
 -- ===================== 845 "It was never the soup." (over the kid's shoulder from the dragon's back down to the king: long lens) =====================
@@ -230,6 +237,7 @@ mk(845, "ct_freeze", function(lt, dur, S, t)
   if kg then kingLooksUp(S, kg, t, lt) end
   local kp = kingHead(kg)
   local kd = kidOnDragon(S, E, lt, {face = "shocked", faceTo = V3(kp.X, 0, kp.Z), spec = mix(P.lookDown, P.lookDown, 0, lt, 2)})
+  H.keels(true)
   local hp = (kd and kd:FindFirstChild("Head")) and kd.Head.Position or O + V3(0, 60, -30)
   local dir = (kp - hp).Unit
   local side = dir:Cross(V3(0, 1, 0)).Unit
@@ -331,9 +339,9 @@ mk(847, "ct_freeze", function(lt, dur, S, t)
   if t > TURN + 0.3 then X.ringSet(r2, CFrame.lookAt(p2, p2 + dir) * ANG(rad(90), 0, 0), lerp(0.6, 2.6, u2), 0.7 - 0.3 * u2, 0.16) end
   -- the camera sits low past the key, then tilts up the line after the ring
   -- low, just past the key in his fingers, then the camera tilts up the line after the ring to the dragon's head
-  local cam = kpos - dir * H.knob(1, 3.4) + V3(0, H.knob(2, -1.6), 0) + dir:Cross(V3(0, 1, 0)).Unit * H.knob(3, 1.4)
-  H.hideNear(cam, 10); H.birdClear(cam, 10)
-  local aim = kpos:Lerp(eye, clamp(u * 1.1, 0, 0.9))
+  local cam = kpos - dir * H.knob(1, 5.5) + V3(0, H.knob(2, -1.2), 0) + dir:Cross(V3(0, 1, 0)).Unit * H.knob(3, 2.2)
+  H.hideNear(cam, 14); H.birdClear(cam, 10)
+  local aim = kpos:Lerp(kingHead(kg), H.knob(4, 0.35) * (1 - sm(0.05, 0.4, u))):Lerp(eye, clamp(u * 1.1, 0, 0.9))
   return look(cam, aim), lerp(H.knob(5, 50), 58, u), 0.001
 end, {far = 0.05, focus = 4, focusR = 200})
 
@@ -341,6 +349,7 @@ end, {far = 0.05, focus = 4, focusR = 200})
 mk(848, "ct_freeze", function(lt, dur, S, t)
   local E = H.frozenSquare(t)
   local kd = kidOnDragon(S, E, lt, {face = "shocked", spec = mix(P.lookDown, P.gasp, 0.35, lt, 2)})
+  H.keels(true)
   local hp = (kd and kd:FindFirstChild("Head")) and kd.Head.Position or O + V3(0, 60, -30)
   local fwd = E and H.rider(E).LookVector or V3(1, 0, 0)
   fwd = V3(fwd.X, 0, fwd.Z).Unit

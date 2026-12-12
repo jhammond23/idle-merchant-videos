@@ -165,9 +165,15 @@ function CA.heroFace(m, name)
   if not m:GetAttribute("FacePrepped") then pcall(HF.prepareHead, m, C(240, 192, 156)); m:SetAttribute("FacePrepped", true) end
   pcall(HF.set, m, name)
   local fh = m:FindFirstChild("FaceHead")
-  if fh and not fh:FindFirstChild("freckles") then
+  -- the freckles are an EditableImage, which never replicates: build them where they are seen (Edit, or the Play client),
+  -- never on the Play server (a server-made decal shows as a magenta checkerboard on the client)
+  local RSv = game:GetService("RunService")
+  local isServer = RSv:IsRunning() and RSv:IsServer()
+  local old = fh and fh:FindFirstChild("freckles")
+  if old and RSv:IsRunning() and RSv:IsClient() and not old:GetAttribute("Local") then old:Destroy(); old = nil end
+  if fh and not old and not isServer then
     local img = freckleImage()
-    if img then local d = Instance.new("Decal"); d.Name = "freckles"; d.Face = Enum.NormalId.Front; d.TextureContent = Content.fromObject(img); d.Parent = fh end
+    if img then local d = Instance.new("Decal"); d.Name = "freckles"; d:SetAttribute("Local", true); d.Face = Enum.NormalId.Front; d.TextureContent = Content.fromObject(img); d.Parent = fh end
   end
 end
 

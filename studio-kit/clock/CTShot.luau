@@ -320,6 +320,11 @@ function H.flock()
   return WS.flock
 end
 -- t = story time; tFreeze = when they stop (nil = never); takeoff = when they burst up
+-- the dragon's neck keels (big dark spikes right in front of the rider): hidden for shots from the saddle
+function H.keels(hide)
+  local E = WS.E; local k = E and E.Model and E.Model:FindFirstChild("Neck keels", true)
+  if k then k.LocalTransparencyModifier = hide and 1 or 0; k.CastShadow = not hide end
+end
 -- hide the pigeons that would sit right in front of a lens (within r of the camera); nil cam shows them all
 function H.birdClear(cam, r)
   if not (WS.flock and WS.flock[1]) then return end
