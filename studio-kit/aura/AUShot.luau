@@ -376,6 +376,7 @@ function H.dragon()
 end
 -- pose: o = {root CFrame, clock, air, wings, awake, lower, gaze, coil}
 function H.dragonPose(o)
+  WS.dTouched = true
   local E = H.dragon(); if not E then return nil end
   local key = string.format("%s|%.2f|%.2f|%.2f|%.2f|%.2f|%s|%.2f|%s|%.3f|%.3f", tostring(o.root), o.clock or 1, o.awake or 1, o.wings or 0, o.air or 0, o.lower or 0, tostring(o.lowerAt), o.coil or 0, tostring(o.gaze), o.headYaw or 0, o.headRoll or 0)
   if WS.dKey ~= key then
@@ -548,7 +549,12 @@ function H.mk(L, n, light, fn, o)
       local ov = o.over
       if S._cover then ov = {}; for k2, v2 in pairs(o.over or {}) do ov[k2] = v2 end; for k2, v2 in pairs(S._cover) do ov[k2] = v2 end end
       K.light(light, ov)
+      WS.dTouched = false
       local a, b, c = fn(t - t0, t1 - t0, S, t)
+      -- a shot that does not pose the dragon leaves it on its tower (before the landing) or parks it out of sight (frame 0 does its own)
+      if not WS.dTouched and n ~= 901 then
+        if t < T.shadow then H.perch(S, t) else H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1}) end
+      end
       if a and typeof(a) == "CFrame" then H.camClear(a.Position, o.camClear or 4.5) end
       local ca = workspace:GetAttribute("AUCAM")
       if ca and ca ~= "" then local q = {}; for w in ca:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; a, b, c = look(O + V3(q[1], q[2], q[3]), O + V3(q[4], q[5], q[6])), q[7] or 60, 0.001 end
