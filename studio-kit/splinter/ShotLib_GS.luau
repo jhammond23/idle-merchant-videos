@@ -877,7 +877,7 @@ end, {settle = 3})
 mk(739, "gs_noon", function(lt, dur, S, t)
   local SH = {rs = {2.8, 0, 0.25}, re = {0.25, 0, 0}, waist = {-0.15, 0, 0}, neck = {0.35, 0, 0}, ls = {0.15, 0, -0.35}, le = {0.25, 0, 0}}
   local kg = act(S, "King"); if kg then talk(kg, t, "King"); pose(kg, mix(SH, SH, 0, t, 1)) end
-  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = 4, headYaw = 0, rightArm = "rise", rise = 1})
+  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = knob(11, 2), headYaw = knob(12, -55), rightArm = "rise", rise = 1})
   local hp = headPos(g)
   local kp = BAL + V3(0, 4, 1.5)
   local cam = kp + V3(knob(6, -3.5), knob(7, 2.5), knob(8, -2.8))
