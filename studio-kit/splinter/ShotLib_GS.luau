@@ -1106,9 +1106,20 @@ end, {settle = 3})
 mk(757, "gs_gold", function(lt, dur, S, t)
   local u = sm(-0.3, dur + 0.2, lt)
   local g = gpose(S, {kneel = 1, lower = lerp(0.6, 1, u)})
-  local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.palms, P.palms, 0, t, 3)); face(kd, u > 0.8 and "winning" or "shocked") end
+  local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.palms, P.palms, 0, t, 3)); face(kd, u > 0.75 and "winning" or "shocked") end
+  local lh, rh = kd and kd:FindFirstChild("LeftHand"), kd and kd:FindFirstChild("RightHand")
+  local hands = (lh and rh) and (lh.Position + rh.Position) / 2 or O + V3(0, 3.3, 93)
+  -- the splinter-sword comes down out of the giant's fingertips and settles across his open palms
+  if g and not S._sw then local ok, sw = pcall(HG.detach, g, "Splinter", fx(S)); if ok then S._sw = sw end end
+  if S._sw then
+    local d = sm(0, 0.75, lt)
+    local rest = CF(hands + V3(0, 0.45, 0)) * ANG(0, 0, rad(90)) * ANG(0, rad(90), 0)
+    local from = CF(hands + V3(1.5, 7, 4)) * ANG(rad(40), 0, rad(70))
+    S._sw.CFrame = from:Lerp(rest, d)
+  end
   local hd = kd and kd:FindFirstChild("Head"); local hp = hd and hd.Position or O + V3(0, 5, 92)
-  return look(hp + V3(4.2, 0.8, -5.6), hp + V3(0, -0.8, 1.4)), 44, 0.001
+  local cu = sm(-0.5, dur + 0.5, lt)
+  return look((hp + V3(5.2, 0.6, 3.6)):Lerp(hp + V3(4.4, 0.4, 3.0), cu), hp:Lerp(hands, 0.45)), 46, 0.001
 end, {settle = 3, focus = 6})
 -- 758 then the giant opened his other hand: medium on the hand turning open
 mk(758, "gs_gold", function(lt, dur, S, t)
