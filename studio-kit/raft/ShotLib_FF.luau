@@ -1729,7 +1729,7 @@ end, {need = {"Colossal", "HeroSerp", "DomeSpray1"}, focus = 12, focusR = 8, far
     -- two of the army in front of him, in frame, so their heads are seen turning to the dome
     local hero = act(S, "HeroSerp"); local H = mark(S, "head")
     local P = hero.Head.Position; local d = flat(H - P); local sd = V3(-d.Z, 0, d.X)
-    for name, off in pairs({Army5 = {70, -16}, Army6 = {112, 22}}) do
+    for name, off in pairs({Army5 = {190, -28}, Army6 = {265, 38}}) do
       local m = act(S, name)
       if m then local hp = m.Head.Position; local tg = P + d * off[1] + sd * off[2]; m:PivotTo(m:GetPivot() + V3(tg.X - hp.X, 0, tg.Z - hp.Z)); spose(S, m, {}) end
     end
