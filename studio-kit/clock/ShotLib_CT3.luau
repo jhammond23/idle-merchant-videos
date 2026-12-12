@@ -161,7 +161,8 @@ mk(843, "ct_freeze", function(lt, dur, S, t)
   end
   local kp = kingHead(kg)
   local u = sm(-0.15, dur + 0.15, lt)
-  return look(kp + V3(-5.6, -0.9, lerp(-2.6, -2.2, u)), kp + V3(0, -0.9, -0.4)) * ANG(0, 0, rad(-11)), 44, 0.0008
+  -- from across the table, above the rim of the giant bowl: his face and the empty hand in one frame, tilted
+  return look(kp + V3(H.knob(1, -5.2), H.knob(2, 0.6), lerp(H.knob(3, -3.4), H.knob(4, -3.0), u)), kp + V3(0, H.knob(5, -0.9), -0.4)) * ANG(0, 0, rad(-11)), H.knob(6, 46), 0.0008
 end, {far = 0.3, focus = 6, focusR = 3})
 
 -- ===================== 844 The king said, (low angle: he stands up, the only other thing moving in the town) =====================
