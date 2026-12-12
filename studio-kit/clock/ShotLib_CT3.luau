@@ -76,7 +76,8 @@ mk(837, "ct_freeze", function(lt, dur, S, t)
   -- low on the cobbles behind and beside him, looking up the whole length of the frozen fire to the dragon's jaws
   local cam = foot - up * H.knob(1, 7.5) + side * H.knob(2, 4.5) + V3(0, H.knob(3, 0.8), 0)
   H.birdClear(cam, 9)
-  return look(cam, X.ribbonPoint(rb, H.knob(4, 0.4)) + V3(0, H.knob(5, 2), 0)), H.knob(6, 66), 0.0008
+  local hp = (kd and kd:FindFirstChild("Head")) and kd.Head.Position or foot + V3(0, 4, 0)
+  return look(cam, hp:Lerp(X.ribbonPoint(rb, H.knob(4, 0.45)), H.knob(5, 0.42))), H.knob(6, 70), 0.0008
 end, {init = function(S) H.motes(O + H.FOOT + V3(0, 10, 0), V3(40, 24, 40)) end, far = 0.05, focus = 10, focusR = 60})
 
 -- ===================== 838 like stairs, onto the dragon's back (tracking alongside, rising with him; the town falls away) =====================
