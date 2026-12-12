@@ -416,7 +416,7 @@ function X.skyDome(par)
       local w = 2 * pi * r / cnt + 0.6
       local hgt = R * rad(step) + 0.6
       local p = O + V3(cos(a) * r, y, sin(a) * r)
-      local pc = part(F, "Sky", V3(w, hgt, 1), CFrame.lookAt(p, O + V3(0, y * 0.0, 0)) * ANG(re, 0, 0), C(4, 4, 12), M.Neon)
+      local pc = part(F, "Sky", V3(w, hgt, 1), CFrame.lookAt(p, O), C(4, 4, 12), M.Neon)
       pc.CastShadow = false; pc.Transparency = 1
       seg[#seg + 1] = pc
     end
