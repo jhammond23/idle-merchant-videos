@@ -121,13 +121,13 @@ K.PRE = {
   au_hush = {clock = 12.6, br = 3.5, ex = 0.16, amb = C(150, 140, 128), out = C(188, 180, 170), atmD = 0.2, atmC = C(214, 230, 252), atmDecay = C(150, 192, 240), haze = 0.5, glare = 0.2, off = 0.05,
     tint = C(255, 250, 244), sat = 0.26, con = 0.12, bloom = 0.4, bsize = 24, bthr = 1.5, rays = 0.04, cloud = {0.38, 0.6, C(255, 255, 255)}, stars = 0, lat = 40},
   -- after the drain: the same daylight, the world grey (in-engine), a neutral pale sky, contrast +0.2
-  au_drain = {clock = 12.6, br = 3.0, ex = -0.12, amb = C(150, 150, 154), out = C(180, 180, 186), atmD = 0.26, atmC = C(228, 228, 232), atmDecay = C(196, 198, 204), haze = 0.5, glare = 0.05, off = 0.05,
+  au_drain = {envS = 0.15, clock = 12.6, br = 3.0, ex = -0.12, amb = C(150, 150, 154), out = C(180, 180, 186), atmD = 0.26, atmC = C(228, 228, 232), atmDecay = C(196, 198, 204), haze = 0.5, glare = 0.05, off = 0.05,
     tint = C(246, 248, 255), sat = -0.12, con = 0.2, bloom = 0.35, bsize = 24, bthr = 1.6, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
   -- the black noon: au_drain + the black sky dome (top third), sunlight down 30 %, silver back lights on the hero
-  au_night = {clock = 12.6, br = 2.2, ex = -0.08, amb = C(140, 142, 154), out = C(166, 168, 182), atmD = 0.24, atmC = C(222, 224, 234), atmDecay = C(190, 194, 210), haze = 0.4, glare = 0.0, off = 0.05,
+  au_night = {envS = 0.15, clock = 12.6, br = 2.2, ex = -0.08, amb = C(140, 142, 154), out = C(166, 168, 182), atmD = 0.24, atmC = C(222, 224, 234), atmDecay = C(190, 194, 210), haze = 0.4, glare = 0.0, off = 0.05,
     tint = C(242, 245, 255), sat = -0.1, con = 0.2, bloom = 0.38, bsize = 24, bthr = 1.45, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
   -- frame 0: au_night, a touch brighter (brightness check: mean >= 85, black < 35 %)
-  au_f0 = {clock = 12.6, br = 2.6, ex = 0.1, amb = C(150, 152, 164), out = C(178, 180, 194), atmD = 0.24, atmC = C(226, 228, 238), atmDecay = C(196, 200, 214), haze = 0.4, glare = 0.0, off = 0.05,
+  au_f0 = {envS = 0.15, clock = 12.6, br = 2.6, ex = 0.1, amb = C(150, 152, 164), out = C(178, 180, 194), atmD = 0.24, atmC = C(226, 228, 238), atmDecay = C(196, 200, 214), haze = 0.4, glare = 0.0, off = 0.05,
     tint = C(244, 247, 255), sat = -0.08, con = 0.2, bloom = 0.34, bsize = 24, bthr = 1.5, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
 }
 local L = game:GetService("Lighting")
@@ -137,7 +137,7 @@ function K.light(name, over)
   local p = K.PRE[name]; if not p then return end
   if over then local q = {}; for k, v in pairs(p) do q[k] = v end; for k, v in pairs(over) do q[k] = v end; p = q end
   L.ClockTime = p.clock; L.Brightness = p.br; L.ExposureCompensation = p.ex; L.Ambient = p.amb; L.OutdoorAmbient = p.out
-  L.GeographicLatitude = p.lat or 30; L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = 1
+  L.GeographicLatitude = p.lat or 30; L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = p.envS or 1
   local a = eff("Atmosphere", "AUAtm"); a.Density = p.atmD; a.Color = p.atmC; a.Decay = p.atmDecay; a.Haze = p.haze; a.Glare = p.glare; a.Offset = p.off or 0
   local cc = eff("ColorCorrectionEffect", "AUCC"); cc.TintColor = p.tint; cc.Saturation = p.sat; cc.Contrast = p.con; cc.Enabled = true
   local b = eff("BloomEffect", "AUBloom"); b.Intensity = p.bloom; b.Size = p.bsize or 24; b.Threshold = p.bthr or 1.5

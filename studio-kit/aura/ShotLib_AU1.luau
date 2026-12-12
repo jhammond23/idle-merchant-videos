@@ -42,7 +42,7 @@ local F0 = O + V3(3.4, 0, 27.0)
 mk(901, "au_f0", function(lt, dur, S, t)
   local ts = F0T + lt
   H.park(S, {"Hero", "Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"})
-  H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 30)})
+  H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 42)})
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
   H.crowd(ts, "gasp")
   H.hideNear(F0, 8)
@@ -55,11 +55,11 @@ mk(901, "au_f0", function(lt, dur, S, t)
     local d = V3(H.knob(10, -0.86), 0, H.knob(11, 0.52)).Unit
     local p = F0 + d * lt * 0.9
     H.place(h, p, p + d)
-    local turn = rad(H.knob(12, -38))
+    local turn = rad(H.knob(12, 62))
     pose(h, add(add(P.pockets, H.stroll(0.22 + lt * 0.45, 1.0)), {neck = {-0.06, turn * 0.65, 0.08}, waist = {0, turn * 0.35, 0}}))
     CA.handsIn(h, true); face(h, "unbothered")
     H.heroAura(S, h, ts, {storyT = ts, trailLen = 3.2, drift = V3(H.knob(13, 1.6), H.knob(14, 1.4), H.knob(15, -1.6)), curl = 0.8, wscale = 1.2,
-      centreAt = function() return F0 end, poolAt = p, cam = cam})
+      centreAt = function() return F0 end, poolAt = p, cam = cam, pool = H.knob(16, 5)})
   end
   local z = sm(0, 0.3, lt)
   local V = lerp(H.knob(7, 80), H.knob(8, 72), z) - 1.5 * sm(0.3, dur, lt)
