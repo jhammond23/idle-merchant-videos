@@ -855,7 +855,7 @@ end
 
 -- one-way grey for a subtree (the staged principals after the drain); keep(d) -> true leaves d in colour
 -- the staged principals go a DARKER grey than the world (no lift, x0.74): pale faces and clothes read as grey, not as white blobs
-local function dgrey(c, f) local g = K.grey(c, 0); f = f or 0.74; return Color3.new(g.R * f, g.G * f, g.B * f) end
+local function dgrey(c, f) local g = K.grey(c, 0); f = f or 0.86; return Color3.new(0.1 + g.R * f, 0.1 + g.G * f, 0.1 + g.B * f * 1.01) end
 function X.greyNow(root, keep)
   local saved = DR.items; local savedP = DR.prepped; local savedS = DR.state
   DR.items = {}
@@ -878,12 +878,12 @@ function X.greyNow(root, keep)
         if d.Name == "Head" and it.tex and it.tex ~= "" then
           -- keep the face texture (its eyes and mouth) and grey it with a translucent grey fill (a Highlight): the face still reads
           local hl = d:FindFirstChild("AUGreyFace") or Instance.new("Highlight")
-          hl.Name = "AUGreyFace"; hl.Adornee = d; hl.FillColor = Color3.fromRGB(128, 128, 134); hl.FillTransparency = 0.42; hl.OutlineTransparency = 1
+          hl.Name = "AUGreyFace"; hl.Adornee = d; hl.FillColor = Color3.fromRGB(128, 128, 134); hl.FillTransparency = 0.5; hl.OutlineTransparency = 1
           hl.DepthMode = Enum.HighlightDepthMode.Occluded; hl.Parent = d
         elseif it.tex and it.tex ~= "" then d.TextureID = "" end
       elseif it.k == "tex" then d.Color3 = dgrey(it.c0, 0.8)
       elseif it.k == "sa" then
-        if d.Parent and d.Parent.Name == "Head" then local sk = SKIN_HEAD; local y = lum(sk); local t = Color3.new(y / sk.R, y / sk.G, y / sk.B); local mx = math.max(t.R, t.G, t.B) / 0.72; d.Color = Color3.new(t.R / mx, t.G / mx, t.B / mx)
+        if d.Parent and d.Parent.Name == "Head" then local sk = SKIN_HEAD; local y = lum(sk); local t = Color3.new(y / sk.R, y / sk.G, y / sk.B); local mx = math.max(t.R, t.G, t.B) / 0.85; d.Color = Color3.new(t.R / mx, t.G / mx, t.B / mx)
         else d:Destroy() end
       elseif it.k == "cloth" then if d:IsA("Shirt") then d.ShirtTemplate = "" else d.PantsTemplate = "" end end
     end

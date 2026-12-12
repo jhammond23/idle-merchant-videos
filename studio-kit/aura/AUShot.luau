@@ -556,7 +556,7 @@ function H.world(S, t, o)
   -- pebbles (also used by frame 0)
   if a.pebbles <= 0 and not o.pebbles then H.hideClient("Pebbles", true) else H.hideClient("Pebbles", false) end
   -- after the drain the staged principals are grey too (all but the hero; the book's night ink keeps its colour)
-  if S and (o.drainR or a.drainR) >= 140 and not S._greyed then
+  if S and (o.drainR or a.drainR) >= 20 and not S._greyed then
     S._greyed = true
     X.greyNow(S.stage, function(d) local h = S.stage:FindFirstChild("Hero"); return (h and d:IsDescendantOf(h)) end)
   end

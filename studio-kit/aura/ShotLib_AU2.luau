@@ -139,7 +139,7 @@ mk(937, "au_night", function(lt, dur, S, t)
   local up = sm(0.15, 0.7, lt)
   if pr then
     H.place(pr, H.PRINCE, H.PRINCE + toH * 10)
-    pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {-0.15 * up, rad(-25) * up, 0}}))
+    pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {-0.25 * up, 0, 0}}))
     H.fc(pr, {JawDrop = 0.25, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9, LeftUpperLidRaiser = 0.6, RightUpperLidRaiser = 0.6})
     H.key(pr, 1)
   end
