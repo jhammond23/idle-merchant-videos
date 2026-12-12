@@ -125,10 +125,10 @@ K.PRE = {
     tint = C(246, 248, 255), sat = -0.12, con = 0.2, bloom = 0.35, bsize = 24, bthr = 1.6, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
   -- the black noon: au_drain + the black sky dome (top third), sunlight down 30 %, silver back lights on the hero
   au_night = {clock = 12.6, br = 2.2, ex = -0.08, amb = C(140, 142, 154), out = C(166, 168, 182), atmD = 0.24, atmC = C(222, 224, 234), atmDecay = C(190, 194, 210), haze = 0.4, glare = 0.0, off = 0.05,
-    tint = C(242, 245, 255), sat = -0.1, con = 0.2, bloom = 0.5, bsize = 26, bthr = 1.2, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
+    tint = C(242, 245, 255), sat = -0.1, con = 0.2, bloom = 0.38, bsize = 24, bthr = 1.45, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
   -- frame 0: au_night, a touch brighter (brightness check: mean >= 85, black < 35 %)
   au_f0 = {clock = 12.6, br = 2.6, ex = 0.1, amb = C(150, 152, 164), out = C(178, 180, 194), atmD = 0.24, atmC = C(226, 228, 238), atmDecay = C(196, 200, 214), haze = 0.4, glare = 0.0, off = 0.05,
-    tint = C(244, 247, 255), sat = -0.08, con = 0.2, bloom = 0.52, bsize = 26, bthr = 1.2, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
+    tint = C(244, 247, 255), sat = -0.08, con = 0.2, bloom = 0.34, bsize = 24, bthr = 1.5, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
 }
 local L = game:GetService("Lighting")
 local function eff(cls, name) local e = L:FindFirstChildOfClass(cls); if not e then e = Instance.new(cls); e.Name = name; e.Parent = L end; return e end

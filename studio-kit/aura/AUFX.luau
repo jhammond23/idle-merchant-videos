@@ -129,12 +129,12 @@ function X.split(u, glow)
   local function move(p, rot) p.CFrame = rot * cf0(p) end
   move(S.HalfL, rotL); move(S.HalfR, rotR)
   for _, v in ipairs(S.Vein:GetChildren()) do move(v, v.Name == "VeinL" and rotL or rotR) end
-  for _, g in ipairs(S.InnerL:GetChildren()) do move(g, rotL); g.Transparency = (u > 0.02) and (1 - 0.6 * (glow or 1)) or 1 end
-  for _, g in ipairs(S.InnerR:GetChildren()) do move(g, rotR); g.Transparency = (u > 0.02) and (1 - 0.6 * (glow or 1)) or 1 end
+  for _, g in ipairs(S.InnerL:GetChildren()) do move(g, rotL); g.Transparency = (u > 0.02) and (1 - 0.42 * (glow or 1)) or 1 end
+  for _, g in ipairs(S.InnerR:GetChildren()) do move(g, rotR); g.Transparency = (u > 0.02) and (1 - 0.42 * (glow or 1)) or 1 end
   local pw = S:FindFirstChild("PalmWorn"); if pw then pw.Transparency = (u > 0.02) and 1 or 0 end
   for _, s in ipairs(S.Seam:GetChildren()) do if u > 0.05 then s.Transparency = 1 end end
   local cl = S:FindFirstChild("CrackLight"); local l = cl and cl:FindFirstChildOfClass("PointLight")
-  if l and u > 0.02 then l.Brightness = 5 * (glow or 1); l.Range = 18; l.Color = C(220, 230, 255) end
+  if l and u > 0.02 then l.Brightness = 1.6 * (glow or 1); l.Range = 12; l.Color = C(220, 230, 255) end
 end
 function X.stoneReset() X.split(0, 0); X.seam(0); X.vein(nil, 0) end
 
@@ -380,8 +380,8 @@ end
 -- the one gold star (a scripted part): a warm Neon sphere with a star glint and a warm light
 function X.goldStar(par)
   local g = part(par, "GoldStar", V3(0.42, 0.42, 0.42), CF(0, -500, 0), X.GOLD, M.Neon, Enum.PartType.Ball); g.CastShadow = false
-  K.plight(g, C(255, 200, 110), 2.6, 7, false)
-  local e = emitter(g, "Glint", {tex = spr("star"), rate = 6, col = C(255, 206, 120), le = 1, li = 0, size = NS({NK(0, 2.0), NK(0.5, 2.4), NK(1, 1.8)}), l0 = 0.6, l1 = 0.6, v0 = 0, v1 = 0, a0 = 0.05, a1 = 0.2, rs0 = -10, rs1 = 10})
+  K.plight(g, C(255, 200, 110), 1.4, 6, false)
+  local e = emitter(g, "Glint", {tex = spr("star"), rate = 6, col = C(255, 196, 100), le = 1, li = 0, size = NS({NK(0, 1.3), NK(0.5, 1.6), NK(1, 1.2)}), l0 = 0.6, l1 = 0.6, v0 = 0, v1 = 0, a0 = 0.15, a1 = 0.3, rs0 = -10, rs1 = 10})
   e.LockedToPart = true; X.use(e, "star")
   return g
 end
