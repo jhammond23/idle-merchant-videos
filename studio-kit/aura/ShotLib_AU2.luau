@@ -120,11 +120,11 @@ mk(939, "au_night", function(lt, dur, S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local h, p, d = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
-  local tgt = p + V3(0, 0, -1.5)
-  local fromP = (H.PRINCE - tgt); fromP = V3(fromP.X, 0, fromP.Z).Unit
+  local B = H.BOWAT or (p + V3(0, 0, -6.6))
+  local fromP = (H.PRINCE - B); fromP = V3(fromP.X, 0, fromP.Z).Unit
   local side = V3(fromP.Z, 0, -fromP.X)
-  local cam = tgt - fromP * H.knob(1, 3.2) + side * H.knob(2, 1.6) + V3(0, H.knob(3, 0.7), 0)
-  return look(cam, tgt + fromP * 10 + V3(0, H.knob(5, 6.5), 0)), H.knob(7, 92), 0.001
+  local cam = B + fromP * H.knob(1, 2.6) + side * H.knob(2, 1.6) + V3(0, H.knob(3, 0.8), 0)
+  return look(cam, B - fromP * 3 + V3(0, H.knob(5, 2.2), 0) - side * 0.6), H.knob(7, 92), 0.001
 end, {far = 0.1, focus = 8, focusR = 30})
 
 -- ===================== 943 nobody has seen this aura (low over the fallen book: the blank page inks itself with night; tilt up and rack to him) =====================

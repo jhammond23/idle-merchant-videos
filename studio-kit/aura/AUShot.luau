@@ -446,7 +446,9 @@ function H.world(S, t, o)
   local pl = H.pillar()
   local pr = S and H.act(S, "Prince")
   local hp = H.heroAt(t)
-  local po = H.pillarAt(t, hp + V3(0, 0, -1.5))
+  local toP = V3(H.PRINCE.X - hp.X, 0, H.PRINCE.Z - hp.Z).Unit
+  H.BOWAT = hp + toP * 6.6                          -- the crown bows to the pool's edge, between the prince and the hero
+  local po = H.pillarAt(t, H.BOWAT)
   if o.pillar then for k2, v2 in pairs(o.pillar) do po[k2] = v2 end end
   local base = o.pillarBase or (pr and pr:FindFirstChild("HumanoidRootPart") and CF(V3(pr.HumanoidRootPart.Position.X, pr.HumanoidRootPart.Position.Y - (pr:GetAttribute("Hip") or 2.5), pr.HumanoidRootPart.Position.Z)) * pr.HumanoidRootPart.CFrame.Rotation) or CF(H.PRINCE)
   X.pillarSet(pl, base, po)
