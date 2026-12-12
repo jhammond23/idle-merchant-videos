@@ -379,6 +379,8 @@ local function mk(n, light, fn, o)
     init = function(S)
       pcall(function() workspace.Terrain.Decoration = false end)
       unhideAll()
+      -- client-only FX live in Stage.ClientFX, which the server's stage clear never removes: start every shot clean
+      do local old = S.stage and S.stage:FindFirstChild("ClientFX"); if old then old:Destroy() end end
       do local g0 = S.stage and S.stage:FindFirstChild("HillGiant"); if g0 then HG.wrists[g0] = nil end end
       if o.box then hideBox(o.box[1], o.box[2], o.box[3], o.box[4]) end
       if o.hideGiant then
@@ -1049,16 +1051,18 @@ end, {settle = 3, init = function(S)
   end
 end})
 -- 754 the square: the square knee-deep in gold, people wading and laughing
-mk(754, "gs_gold", function(lt, dur, S, t)
-  crowd(t, "wade")
-  return look((O + V3(30, 13, 40)):Lerp(O + V3(27, 13.5, 36), sm(-0.5, dur + 0.5, lt)), O + V3(0, 2, -2)), 62, 0.002
-end, {settle = 3, hideGiant = true, init = function(S)
+local function goldSea(S)
   local sea = K.part(fx(S), "GoldSea", V3(150, 2.4, 128), CF(O + V3(0, 1.0, 0)), C(232, 180, 56), Enum.Material.Metal); sea.Reflectance = 0.25
   local tx = Instance.new("Texture"); tx.Texture = "rbxasset://textures/particles/sparkles_main.dds"; tx.StudsPerTileU = 3; tx.StudsPerTileV = 3; tx.Face = Enum.NormalId.Top; tx.Color3 = C(255, 240, 170); tx.Transparency = 0.2; tx.Parent = sea
   local rng = Random.new(8)
   for i = 1, 700 do local c = K.part(fx(S), "SeaCoin", V3(0.16, 1.0, 1.0), CF(O + V3(rng:NextNumber(-60, 60), 2.3 + rng:NextNumber(0, 0.4), rng:NextNumber(-50, 50))) * ANG(rng:NextNumber(-0.5, 0.5), rng:NextNumber(0, 6), rad(90)), ({C(250, 206, 72), C(236, 186, 60), C(255, 222, 110)})[i % 3 + 1], Enum.Material.Metal, Enum.PartType.Cylinder); c.Reflectance = 0.25 end
   emitterAt(S, "Glitter", O + V3(0, 3, 0), {box = V3(80, 2, 80), rate = 200, col = C(255, 230, 140), s0 = 0.3, s1 = 0.05, a0 = 0.1, a1 = 0.4, l0 = 0.5, l1 = 1.0, v0 = 0.5, v1 = 2, shape = Enum.ParticleEmitterShape.Box, le = 1, tex = "rbxasset://textures/particles/sparkles_main.dds"})
-end})
+end
+L.goldSea = goldSea
+mk(754, "gs_gold", function(lt, dur, S, t)
+  crowd(t, "wade")
+  return look((O + V3(30, 13, 40)):Lerp(O + V3(27, 13.5, 36), sm(-0.5, dur + 0.5, lt)), O + V3(0, 2, -2)), 62, 0.002
+end, {settle = 3, hideGiant = true, init = function(S) goldSea(S) end})
 -- 755 and the blacksmith's empty boots: macro, the boots fill and overflow; the blacksmith laughs
 mk(755, "gs_gold", function(lt, dur, S, t)
   local s = act(S, "Blacksmith"); if s then pose(s, mix(P.laugh, P.laugh2, sin(t * 9) * 0.5 + 0.5, t, 3)); face(s, "laugh") end
@@ -1067,6 +1071,7 @@ mk(755, "gs_gold", function(lt, dur, S, t)
   local u = sm(-0.5, dur + 0.5, lt)
   return look((mid + V3(knob(1, 7), knob(2, 2.2), knob(3, -1.5))):Lerp(mid + V3(knob(1, 7) * 0.8, knob(2, 2.2) * 0.9, knob(3, -1.5) * 0.8), u), mid + V3(knob(4, -1.5), knob(5, -0.6), knob(6, 2))), knob(7, 44), 0.001
 end, {settle = 3, focus = 5, init = function(S)
+  goldSea(S)
   local b = S.stage:FindFirstChild("Boots")
   local ops = {}
   if b then for _, d in ipairs(b:GetDescendants()) do if d.Name == "Opening" and d:IsA("BasePart") then ops[#ops + 1] = d.Position end end end
