@@ -401,12 +401,15 @@ mk(848, "ct_freeze", function(lt, dur, S, t)
   local side = V3(-fwd.Z, 0, fwd.X)
   local m = E and H.rider(E).Position or hp - V3(0, 4.6, 0)
   local cam0 = hp + fwd * 3.0 + side * 0.8 + V3(0, 0.1, 0)
-  local cam1 = m + side * H.knob(3, 2.4) + fwd * H.knob(4, 2.0) + V3(0, H.knob(5, 1.4), 0)
+  -- the base of the head: between the two (shut) eyes, a little back along the neck
+  local headC = m + fwd * 14
+  if E then local e1 = H.eye(E, 1); local e2 = H.eye(E, -1); headC = (e1 + e2) / 2 end
+  local cam1 = m + side * H.knob(3, 3.2) + (headC - m).Unit * H.knob(4, 1.0) + V3(0, H.knob(5, 2.2), 0)
   local cam = cam0:Lerp(cam1, tilt)
-  local aim = (hp + V3(0, -0.1, 0)):Lerp(m + fwd * H.knob(6, 14) + V3(0, H.knob(7, -3.0), 0), tilt)
+  local aim = (hp + V3(0, -0.1, 0)):Lerp(m:Lerp(headC, H.knob(6, 0.72)) + V3(0, H.knob(7, 0), 0), tilt)
   if S._cRumble then S._cRumble.Rate = 0 end
   return look(cam, aim), lerp(42, H.knob(8, 60), tilt), 0.001 + 0.005 * sm(0.3, dur, lt) + 0.02 * (tilt - sm(1.05, 1.4, lt))
-end, {far = 0.4, focus = 3, focusR = 2})
+end, {far = 0.25, focus = function(lt) return lerp(3, 14, sm(0.72, 1.12, lt)) end, focusR = 6})
 
 -- ===================== 849 dragon opened its eyes (CLIFF: the huge gold eye snaps open, the kid tiny in its reflection; hard cut on "eyes.") =====================
 local OPEN = 100.42
