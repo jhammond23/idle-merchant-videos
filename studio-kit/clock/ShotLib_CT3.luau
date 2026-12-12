@@ -100,8 +100,9 @@ mk(838, "ct_freeze", function(lt, dur, S, t)
     H.kidProps(S, kd, {broom = "left", bag = "hip"})
   end
   local side = V3(-up.Z, 0, up.X)
-  local cam = pp + side * lerp(11, 13, u) - up * 2 + V3(0, lerp(1.5, 3.5, u), 0)
-  return look(cam, pp + V3(0, 2.6, 0) + up * 2.2), 62, 0.0015
+  -- tracking alongside on his left, a little ahead so his determined face reads, rising with him; the town falls away below
+  local cam = pp - side * lerp(H.knob(1, 10), H.knob(2, 12), u) + up * H.knob(3, 3) + V3(0, lerp(H.knob(4, 1.0), H.knob(5, 2.5), u), 0)
+  return look(cam, pp + V3(0, H.knob(6, 1.6), 0) + up * 1.5), H.knob(7, 64), 0.0015
 end, {far = 0.1, focus = 12, focusR = 8})
 
 -- ===================== 839 For once, nobody was laughing at me (orbit round the kid on the dragon's back, against the sky; ends on a stop) =====================
