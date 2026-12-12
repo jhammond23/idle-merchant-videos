@@ -347,8 +347,8 @@ function CA.makeApron(u, l)
     res.Parent = F
     return res
   end
-  local fu = -(u.Z / 2 + (CA.APRFU or 0.06))      -- just proud of the chest
-  local fl = -(l.Z / 2 + (CA.APRFL or 0.1))
+  local fu = -(u.Z / 2 + (CA.APRFU or 0.025))     -- hugging the chest
+  local fl = -(l.Z / 2 + (CA.APRFL or 0.05))
   local R = 2.4
   shell("ApronBib", "UpperTorso", fu, u.X * 0.56, u.Y * 0.6, -u.Y * 0.19, R, 0.05, APR_CANVAS, M.Fabric)
   shell("ApronBibHem", "UpperTorso", fu - 0.012, u.X * 0.56, 0.07, u.Y * 0.11, R, 0.05, APR_HEM, M.Fabric)
@@ -399,7 +399,7 @@ function CA.kid(par, pos, face, o)
     local ap = part(m, "Apron", V3(u.X * 0.74, u.Y * 0.62, 0.04), CF(), APR_CANVAS, M.Fabric); weld(m, "UpperTorso", ap, CF(0, -u.Y * 0.18, -((u.Z + 0.16) / 2 + 0.03)))
     local ap2 = part(m, "ApronSkirt", V3(l.X * 0.96, l.Y * 2.4, 0.04), CF(), APR_CANVAS, M.Fabric); weld(m, "LowerTorso", ap2, CF(0, -l.Y * 0.75, -((l.Z + 0.24) / 2 + 0.03)))
   end
-  local tie = part(m, "ApronTie", V3(l.X * 0.98, 0.1, l.Z + 0.04), CF(), APR_HEM, M.Fabric); weld(m, "LowerTorso", tie, CF(0, l.Y * 0.3, 0))
+  local tie = part(m, "ApronTie", V3(l.X * 0.9, 0.08, l.Z + 0.02), CF(), APR_HEM, M.Fabric); weld(m, "LowerTorso", tie, CF(0, l.Y * 0.3, 0))
   for _, sx in ipairs({-1, 1}) do local st = part(m, "ApronStrap", V3(0.12, 0.08, u.Z * 0.9), CF(), APR_HEM, M.Fabric); weld(m, "UpperTorso", st, CF(sx * u.X * 0.22, u.Y * 0.47, 0)) end
 
   -- stitch marks round two patches

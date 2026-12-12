@@ -37,9 +37,12 @@ mk(801, "ct_f0", function(lt, dur, S, t)
   local z = sm(0, 0.3, lt)
   local V = lerp(H.knob(7, 77), H.knob(8, 70), z) - 1.5 * sm(0.3, dur, lt)
   H.hideNear(KF0, 8)
-  local cam = O + V3(H.knob(1, 14), H.knob(2, 1.4), H.knob(3, 56))
-  return look(cam, O + V3(H.knob(4, -11), H.knob(5, 52), H.knob(6, -40))), V, 0.0015
-end, {init = function(S) H.motes(O + V3(0, 14, 10), V3(70, 30, 70)) end, far = 0.12, focus = 12, focusR = 200, settle = 3})
+  local cam = O + V3(H.knob(1, 14), H.knob(2, 2.6), H.knob(3, 56))
+  return look(cam, O + V3(H.knob(4, -16), H.knob(5, 50), H.knob(6, -40))), V, 0.0015
+end, {init = function(S) H.motes(O + V3(0, 14, 10), V3(70, 30, 70)) end, far = 0.12, focus = 12, focusR = 200, settle = 3,
+  -- frame 0 (the thumbnail) has its own placement of the frozen dragon: diving at the camera from the upper left, close,
+  -- its ribbon pouring from the jaws down behind the kid to the cobbles on the right
+  dragon = {pos = V3(-25, 42, -60), yaw = 83.4, pitch = -14, roll = -6, clock = 2.37}, foot = {V3(24, 0, 30), 0.1, 0.34}})
 
 -- ===================== 802 the giant clock face, stuck at XII (worm's-eye tilt up the tower, snap zoom on the hands) =====================
 mk(802, "ct_noon", function(lt, dur, S, t)
