@@ -449,7 +449,9 @@ function CA.crowd(par, spots, o)
   return out
 end
 
--- ===== the three portraits (ViewportFrames on the hall canvases): the same young king, 100, 50 and 1 year ago =====
+-- ===== the three portraits: the same young king, 100, 50 and 1 year ago =====
+-- Each is a deep gilt shadow-box: a painted backdrop, the king's bust (a cast clone, everything below the frame hidden) and a tinted
+-- varnish pane in front (sepia, faded, bright). Real geometry, so it renders the same in Edit stills and in Play.
 function CA.portraits(hall)
   local P = hall:FindFirstChild("Portraits", true); if not P then return 0 end
   local n = 0
@@ -457,39 +459,43 @@ function CA.portraits(hall)
     local f = P:FindFirstChild("Frame" .. i)
     local cv = f and f:FindFirstChild("Canvas")
     if cv then
-      local old = cv:FindFirstChildOfClass("SurfaceGui"); if old then old:Destroy() end
-      local g = Instance.new("SurfaceGui"); g.Face = Enum.NormalId.Back; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 60; g.LightInfluence = 0.6; g.Parent = cv
-      local bg = Instance.new("Frame"); bg.Size = UDim2.fromScale(1, 1); bg.BorderSizePixel = 0; bg.Parent = g
-      local vp = Instance.new("ViewportFrame"); vp.Size = UDim2.fromScale(1, 1); vp.BackgroundTransparency = 1; vp.Parent = g
-      local cam = Instance.new("Camera"); cam.FieldOfView = 26; cam.Parent = vp; vp.CurrentCamera = cam
-      local wm = Instance.new("WorldModel"); wm.Parent = vp
-      -- backdrop: drapery and a painted sky window behind the king
-      local orig = V3(0, 0, 0)
-      local back = part(wm, "Backdrop", V3(14, 18, 0.5), CF(orig + V3(0, 4, 4)), C(110, 30, 40), M.Fabric)
-      local win = part(wm, "Window", V3(4, 6, 0.4), CF(orig + V3(2.6, 6.4, 3.6)), C(150, 190, 230), M.SmoothPlastic)
-      local col = part(wm, "Column", V3(1.4, 18, 1.4), CF(orig + V3(-3.6, 4, 3.2)), C(220, 210, 190), M.Marble)
-      local king = CA.king(wm, orig + V3(0, 0, 0), orig + V3(0, 0, -10))
-      CA.pose(king, {neck = {0.02, -0.1, 0}, rs = {0.35, 0, 0.3}, re = {1.2, 0, 0}, ls = {0.1, 0, -0.12}})
-      local head = king:FindFirstChild("Head")
-      local hp = head and head.Position or orig + V3(0, 5.5, 0)
-      cam.CFrame = CFrame.lookAt(hp + V3(0.6, -0.2, -9.5), hp + V3(0, -1.1, 0))
-      local tone
-      if i == 1 then
-        -- 100 years ago: sepia (every colour to its luminance, then a warm brown multiply)
-        for _, d in ipairs(wm:GetDescendants()) do if d:IsA("BasePart") then local c = d.Color; local y = 0.3 * c.R + 0.59 * c.G + 0.11 * c.B; d.Color = Color3.new(y, y, y); if d:IsA("MeshPart") then d.TextureID = d.TextureID end end end
-        vp.ImageColor3 = C(236, 196, 140); vp.Ambient = C(170, 150, 120); vp.LightColor = C(255, 236, 200); bg.BackgroundColor3 = C(120, 96, 70); tone = "sepia"
-      elseif i == 2 then
-        -- 50 years ago: faded colour
-        for _, d in ipairs(wm:GetDescendants()) do if d:IsA("BasePart") then local c = d.Color; local y = 0.3 * c.R + 0.59 * c.G + 0.11 * c.B; d.Color = c:Lerp(Color3.new(y, y, y), 0.55) end end
-        vp.ImageColor3 = C(246, 232, 206); vp.Ambient = C(190, 180, 164); vp.LightColor = C(255, 246, 230); bg.BackgroundColor3 = C(196, 180, 156); vp.ImageTransparency = 0.06; tone = "faded"
-      else
-        vp.ImageColor3 = C(255, 255, 255); vp.Ambient = C(150, 140, 130); vp.LightColor = C(255, 250, 240); bg.BackgroundColor3 = C(110, 30, 40); tone = "bright"
+      local old = f:FindFirstChild("Painting"); if old then old:Destroy() end
+      local g0 = cv:FindFirstChildOfClass("SurfaceGui"); if g0 then g0:Destroy() end
+      local pm = K.model("Painting", f)
+      local c = cv.Position                     -- canvas centre, wall face toward +Z
+      local W2, H2 = 4.8, 6.3
+      -- deepen the gilt frame into a shadow box
+      for _, e in ipairs({{V3(0, 6.9, 1.4), V3(11.6, 1.2, 3.2)}, {V3(0, -6.9, 1.4), V3(11.6, 1.2, 3.2)}, {V3(-5.4, 0, 1.4), V3(1.2, 15, 3.2)}, {V3(5.4, 0, 1.4), V3(1.2, 15, 3.2)}}) do
+        part(pm, "GiltBox", e[2], CF(c + e[1]), C(214, 168, 60), M.Foil)
       end
-      vp.LightDirection = V3(-0.6, -0.7, -0.4)
-      -- canvas grain + a soft varnish vignette
-      local grain = Instance.new("ImageLabel"); grain.Size = UDim2.fromScale(1, 1); grain.BackgroundTransparency = 1; grain.Image = K.TEX.ancient; grain.ScaleType = Enum.ScaleType.Tile; grain.TileSize = UDim2.fromOffset(160, 160)
-      grain.ImageTransparency = (i == 1) and 0.72 or ((i == 2) and 0.8 or 0.9); grain.ImageColor3 = (i == 1) and C(120, 90, 60) or C(150, 130, 110); grain.Parent = g
-      cv:SetAttribute("Tone", tone)
+      -- the painted backdrop: red drapery, a marble column, a sky window
+      local tones = {
+        {drape = C(110, 84, 60), col = C(170, 150, 120), sky = C(190, 170, 136), pane = C(170, 124, 72), paneT = 0.42, mono = 1.0},
+        {drape = C(150, 90, 86), col = C(214, 206, 190), sky = C(186, 206, 220), pane = C(238, 228, 206), paneT = 0.5, mono = 0.5},
+        {drape = C(150, 28, 40), col = C(230, 222, 206), sky = C(130, 186, 240), pane = C(255, 250, 240), paneT = 0.88, mono = 0},
+      }
+      local tn = tones[i]
+      part(pm, "Drape", V3(W2 * 2, H2 * 2, 0.2), CF(c + V3(0, 0, 0.2)), tn.drape, M.Fabric)
+      part(pm, "PaintedSky", V3(3.2, 4.4, 0.1), CF(c + V3(2.4, 2.8, 0.32)), tn.sky, M.SmoothPlastic)
+      part(pm, "PaintedColumn", V3(1.2, H2 * 2, 0.4), CF(c + V3(-3.5, 0, 0.4)), tn.col, M.Marble)
+      for k = 0, 4 do part(pm, "DrapeFold", V3(0.3, H2 * 2, 0.25), CF(c + V3(-2.6 + k * 0.55, 0, 0.34)), tn.drape:Lerp(C(0, 0, 0), 0.18), M.Fabric) end
+      -- the king's bust
+      local king = CA.king(pm, V3(c.X, 0, c.Z + 1.6), V3(c.X - 0.4, 0, c.Z + 20), {scale = 1.55})
+      CA.pose(king, {neck = {0.02, -0.12, 0}, rs = {0.25, 0, 0.25}, re = {1.1, 0, 0}, ls = {0.15, 0, -0.12}})
+      local hd = king:FindFirstChild("Head")
+      local dy = (c.Y + 2.6) - hd.Position.Y
+      king:PivotTo(king:GetPivot() + V3(0, dy, 0))
+      local bottom, left, right = c.Y - H2 + 0.05, c.X - W2 + 0.05, c.X + W2 - 0.05
+      for _, d in ipairs(king:GetDescendants()) do
+        if d:IsA("BasePart") then
+          d.Anchored = true
+          if d.Position.Y < bottom or d.Position.X < left or d.Position.X > right then d.Transparency = 1 end
+          if tn.mono > 0 and d.Transparency < 1 then local cc = d.Color; local y = 0.3 * cc.R + 0.59 * cc.G + 0.11 * cc.B; d.Color = cc:Lerp(Color3.new(y, y * 0.92, y * 0.8), tn.mono) end
+        end
+      end
+      -- the varnish pane in front (sepia / faded / bright)
+      local pane = part(pm, "Varnish", V3(W2 * 2, H2 * 2, 0.05), CF(c + V3(0, 0, 2.95)), tn.pane, M.SmoothPlastic)
+      pane.Transparency = tn.paneT; pane.CastShadow = false
       n += 1
     end
   end

@@ -961,7 +961,6 @@ function W.hall(par)
     local p = H + V3(k * 13, 17, 16.4)
     local g = part(Hh, "TallWindow", V3(5, 16, 0.5), CF(p), C(255, 248, 230), M.Neon)
     part(Hh, "WindowArch", V3(5.6, 1.2, 1), CF(p + V3(0, 8.6, 0)), GOLD, M.Metal)
-    local b = cyl(Hh, "SunBeam", p + V3(0, 0, -0.4), p + V3(-6, -16, -22), 2.6, C(255, 238, 200), M.Neon); b.Transparency = 0.93; b.CastShadow = false
   end
   local ceil = part(Hh, "Ceiling", V3(70, 1, 34), CF(H + V3(0, 34, 0)), C(120, 80, 50), M.WoodPlanks)
   for k = -3, 3 do part(Hh, "CeilingBeam", V3(1.6, 2, 34), CF(H + V3(k * 10, 32.8, 0)), C(96, 60, 36), M.Wood) end
