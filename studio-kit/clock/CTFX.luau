@@ -327,12 +327,20 @@ function X.fountainWater(par, centre)
   local rng = Random.new(21)
   -- central plume up to y 24, falling back in a crown of 8 arcs
   local top = centre + V3(0, FW.yFin + 1.2, 0)
-  local peak = centre + V3(0, 19.5, 0)
-  tube({top, top:Lerp(peak, 0.5), peak}, 0.32)
-  for k = 0, 13 do
-    local a = rad(k * (360 / 14) + 10)
-    local land = centre + V3(cos(a) * 2.5, FW.yTop + 0.2, sin(a) * 2.5)
-    tube(arcPts(peak, land, 0.9, 6), 0.1)
+  local peak = centre + V3(0, 18.2, 0)
+  tube({top, top:Lerp(peak, 0.5), peak}, 0.34)
+  -- the crown: a water umbrella. Each arc leaves the top outward and a little up, then falls in a parabola into the middle bowl
+  for k = 0, 15 do
+    local a = rad(k * (360 / 16) + 10)
+    local d = V3(cos(a), 0, sin(a))
+    local R, rise, land = 4.9, 2.2, FW.yMid + 0.3
+    local g = (peak.Y + rise) - land
+    local pts = {}
+    for i = 0, 12 do
+      local u = i / 12
+      pts[#pts + 1] = centre + d * (0.35 + R * u) + V3(0, peak.Y - centre.Y + rise * u - g * u * u, 0)
+    end
+    tube(pts, 0.12)
   end
   -- four arcs from the lion spouts into the middle bowl
   for k = 0, 3 do
