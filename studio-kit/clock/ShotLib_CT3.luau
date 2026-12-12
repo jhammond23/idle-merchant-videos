@@ -342,6 +342,7 @@ mk(847, "ct_freeze", function(lt, dur, S, t)
   -- the camera sits low past the key, then tilts up the line after the ring
   -- low, just past the key in his fingers, then the camera tilts up the line after the ring to the dragon's head
   local cam = kpos - dir * H.knob(1, 5.5) + V3(0, H.knob(2, -1.2), 0) + dir:Cross(V3(0, 1, 0)).Unit * H.knob(3, 2.2)
+  cam = V3(cam.X, math.max(cam.Y, H.knob(6, 2.3)), cam.Z)          -- stay above the dais
   H.hideNear(cam, 14); H.birdClear(cam, 10)
   local aim = kpos:Lerp(kingHead(kg), H.knob(4, 0.35) * (1 - sm(0.05, 0.4, u))):Lerp(eye, clamp(u * 1.1, 0, 0.9))
   return look(cam, aim), lerp(H.knob(5, 50), 58, u), 0.001
