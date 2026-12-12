@@ -1141,6 +1141,7 @@ mk(760, "gs_gold", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, blink = 0.1, leftHand = "openReveal", spread = 1, headPitch = -21, headYaw = 15, gazeY = -7, rightArm = "rise", rise = 0.92})
   local rv = gpart(g, "Reveal"); local rp = rv and rv.WorldPosition or O + V3(0, 100, 100)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((O + V3(-140, 180, 230)):Lerp(O + V3(-148, 172, 232), u), O + V3(-225, 106, 238)), 54, 0.001
+  -- from out west, low: the open hand with its six swords and flags against the sky, his face behind
+  return look((O + V3(-352, 79, 215)):Lerp(O + V3(-340, 83, 218), u), O + V3(-216, 128, 236)), 56, 0.001
 end, {settle = 3})
 return L
