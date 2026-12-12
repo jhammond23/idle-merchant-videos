@@ -333,7 +333,7 @@ mk(849, "ct_freeze", function(lt, dur, S, t)
   end
   -- the kid's reflection on the cornea (a tiny dark copy, standing on the dragon's back behind the camera)
   local ref = S._cRef
-  if ref then ref:PivotTo(CFrame.lookAt(eye + out * H.knob(6, 2.3) + V3(0, H.knob(7, -0.5), 0), eye + out * 10)); H.hide(ref, aw < 0.6) end
+  if ref then ref:PivotTo(CFrame.lookAt(eye + out * H.knob(6, 2.25) + V3(0, H.knob(7, -0.35), 0), eye + out * 10)); H.hide(ref, aw < 0.6) end
   local z = sm(OPEN, OPEN + 0.08, t)
   local cam = eye + out * H.knob(2, 9.6) + V3(0, H.knob(3, 0), 0)
   return look(cam, eye + out * 1.2), lerp(H.knob(4, 34), H.knob(4, 34) * 0.95, z), 0.0006 + 0.01 * (z - sm(OPEN + 0.08, OPEN + 0.4, t))
@@ -344,7 +344,7 @@ end, {init = function(S)
     for _, o in ipairs(f:GetChildren()) do if o.Name == "KidReflection" then o:Destroy() end end
     -- a tiny mirror image of the kid (built from simple parts: copper hair, sky-blue tunic, apron, broom), facing out of the eye
     local m = K.model("KidReflection", f)
-    local sc = H.knob(5, 1.0)
+    local sc = H.knob(5, 0.55)
     local function bx(n, sz, p, col) local q = K.part(m, n, sz * sc, CF(p * sc), col, Enum.Material.SmoothPlastic); q.CanQuery = false; q.CastShadow = false; q.Transparency = 0.15; return q end
     local function bl(n, d, p, col) local q = K.ball(m, n, d * sc, p * sc, col, Enum.Material.SmoothPlastic); q.CanQuery = false; q.CastShadow = false; q.Transparency = 0.15; return q end
     bl("Head", 0.3, V3(0, 0.78, 0), C(250, 214, 184)); bl("Hair", 0.33, V3(0, 0.84, 0.04), C(214, 110, 52))
