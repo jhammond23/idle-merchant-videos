@@ -71,7 +71,7 @@ mk(837, "ct_freeze", function(lt, dur, S, t)
     local w = sin(lt * 7)
     pose(kd, mix(P.climbStep, {rh = {0.8 + 0.3 * w, 0, 0.05}, lh = {0.3 - 0.3 * w, 0, -0.05}, rk = {-0.8, 0, 0}, lk = {-0.4, 0, 0}, waist = {-0.18, 0, 0}, neck = {0.3, 0, 0}, ls = {0.4, 0, -0.2}, rs = {-0.2, 0, 0.2}}, step, lt, 2))
     face(kd, "determined")
-    H.kidProps(S, kd, {broom = "left", bag = "shoulder"})
+    H.kidProps(S, kd, {broom = "left", bag = "hip"})
   end
   -- low on the cobbles behind and beside him, looking up the whole length of the frozen fire to the dragon's jaws
   local cam = foot - up * H.knob(1, 7.5) + side * H.knob(2, 4.5) + V3(0, H.knob(3, 0.8), 0)
@@ -97,7 +97,7 @@ mk(838, "ct_freeze", function(lt, dur, S, t)
     local w = sin(lt * 8)
     pose(kd, mix({rh = {0.7 + 0.4 * w, 0, 0.05}, lh = {0.3 - 0.4 * w, 0, -0.05}, rk = {-0.6 - 0.3 * w, 0, 0}, lk = {-0.6 + 0.3 * w, 0, 0}, waist = {-0.2, 0, 0}, neck = {0.25, 0, 0}, ls = {0.5 * w, 0, -0.2}, rs = {-0.3, 0, 0.3}}, P.bagShoulder, hop, lt, 2))
     face(kd, hop > 0.6 and "grin1" or "determined")
-    H.kidProps(S, kd, {broom = "left", bag = "shoulder"})
+    H.kidProps(S, kd, {broom = "left", bag = "hip"})
   end
   local side = V3(-up.Z, 0, up.X)
   local cam = pp + side * lerp(11, 13, u) - up * 2 + V3(0, lerp(1.5, 3.5, u), 0)
