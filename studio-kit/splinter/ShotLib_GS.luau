@@ -784,11 +784,11 @@ end, {settle = 3, init = function(S) S._birds = birds(S, O + V3(20, 170, 150), 2
 mk(732, "gs_noon", function(lt, dur, S, t)
   if not S._wr then local g0 = giant(S); if g0 then S._wr = {R = holdWrist(g0, 0.9)} end end
   local u = sm(-0.3, dur + 0.3, lt)
-  local g = gpose(S, {sit = 1, slide = 1, blink = 0, headPitch = -8, headYaw = lerp(-10, -25, u), gazeX = -10, gazeY = -6, rightArm = "rise", rise = lerp(0.96, 1, u)})
+  local g = gpose(S, {sit = 1, slide = 1, blink = 0, headPitch = knob(1, -14), headYaw = lerp(knob(2, -40), knob(3, -50), u), gazeX = knob(4, 8), gazeY = -8, rightArm = "rise", rise = lerp(0.96, 1, u)})
   hangKid(S, g, t, 0.4)
   local hp = headPos(g); local gr = gripCF(g).Position
-  local side = (gr - hp); local cam = hp + side * 0.35 + V3(0, 14, 0) + (hp - gr).Unit:Cross(V3(0, 1, 0)) * 26
-  return look(cam, gr:Lerp(hp, 0.25)), 48, 0.002
+  local cam = (O + V3(knob(5, -130), knob(6, 215), knob(7, 90))):Lerp(O + V3(knob(5, -130) + 6, knob(6, 215) - 3, knob(7, 90) - 6), u)
+  return look(cam, hp:Lerp(gr, knob(8, 0.6))), knob(9, 60), 0.002
 end, {settle = 3})
 
 -- 733 the giant set me down: low in the square, the hand descending with the kid onto the cobbles
