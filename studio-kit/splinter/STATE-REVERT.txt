@@ -7,3 +7,7 @@ Workspace attributes at session start: StageModule=FFStage, FocusPos=(64000,10,-
 ADDED (revert = delete): workspace.GS (town, castle clone, church, wall, houses, quarry, crowd), terrain in X 37400..44600 / Z -2600..2600,
   RS: GSCommon, GSWorld, GSGiant, GSCast, GSStills, ShotLib_GS, GS_LipSync; SS: GSInstall, GSStage.
   Revert terrain: require(RS.GSWorld).purgeTerrain().
+12-12 additions: ServerScriptService.GSHotFetch (Script; in Play it fetches ShotLib_GS at workspace.GSHot sha into RS.GS_SRC for client hot-swap) - revert = delete it and RS.GS_SRC if present.
+Workspace attributes now: Slow=2.5, GSCAM="" and GSK="" (tuning overrides, empty = off), GSHot=<last sha>.
+RS.HillGiant = Astra's module + the marked GS fork (G.wrists override; right-shoulder trees slide forward). Astra's original is untouched in her folder.
+Hill giant content installed into C:\Users\jake2\AppData\Local\Roblox\Versions\version-7f4fdf0456f844a4\content\hillgiant\ (54 files, Astra's package).
