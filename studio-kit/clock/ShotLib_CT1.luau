@@ -172,7 +172,7 @@ mk(808, "ct_noon", function(lt, dur, S, t)
   end
   -- a 3/4 medium close-up from his right: eyes shut in bliss over the rim, steam curling; then a quick tilt to the nodders
   local pan = sm(1.55, 1.95, lt)
-  local cam = hp + V3(H.knob(1, -6.2), H.knob(2, 3.2), H.knob(3, 3.2))
+  local cam = hp + V3(H.knob(1, -9.4), H.knob(2, 4.2), H.knob(3, 5.4))
   local nodAt = SOUP + V3(-8, 5, 9)
   local aim = (hp + V3(-1.6, -0.5, 0.3)):Lerp(nodAt, pan)
   return look(cam + V3(0, 0.3 * pan, 0), aim), lerp(H.knob(4, 40), 48, pan), 0.0015 + 0.012 * (sm(1.55, 1.7, lt) - sm(1.7, 1.95, lt))
