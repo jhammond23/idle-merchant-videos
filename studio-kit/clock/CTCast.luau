@@ -332,12 +332,9 @@ local PATCH = {C(150, 70, 60), C(90, 120, 150), C(170, 140, 90), C(110, 130, 80)
 -- ===== the kid's cloth apron: curved canvas shells (CSG, built once in Edit into ServerStorage.CTApron) =====
 -- each piece is a slice of a vertical cylinder shell (radius R) so it curves round the body; offsets are stored torso-local.
 local APR_CANVAS, APR_HEM = C(196, 170, 132), C(150, 124, 92)
-function CA.makeApron(u, l)
-  local SSv = game:GetService("ServerStorage")
-  local old = SSv:FindFirstChild("CTApron"); if old then old:Destroy() end
-  local F = Instance.new("Folder"); F.Name = "CTApron"
+local function shellMaker(F)
   local base = CF(0, 600, 0)
-  local function shell(name, limb, frontZ, w, h, yc, R, t, col, mat)
+  return function(name, limb, frontZ, w, h, yc, R, t, col, mat, back)
     -- frontZ: torso-local z of the apex (outer surface, negative = in front); yc: torso-local y of the piece centre
     local zc = frontZ + R
     local o = K.part(workspace, "o", V3(h, 2 * R, 2 * R), base * CF(0, yc, zc) * ANG(0, 0, rad(90)), col, mat, Enum.PartType.Cylinder)
@@ -349,10 +346,18 @@ function CA.makeApron(u, l)
     o:Destroy(); i:Destroy(); bx:Destroy()
     if not res then return nil end
     res.Name = name; res.UsePartColor = true; res.Color = col; res.Material = mat; res.Anchored = true; res.CanCollide = false; res.CanQuery = false; res.CanTouch = false; res.CastShadow = true
-    res:SetAttribute("Limb", limb); res:SetAttribute("Off", base:ToObjectSpace(res.CFrame))
+    local off = base:ToObjectSpace(res.CFrame)
+    if back then off = ANG(0, math.pi, 0) * off end          -- the same shell turned round onto the back
+    res:SetAttribute("Limb", limb); res:SetAttribute("Off", off)
     res.Parent = F
     return res
   end
+end
+function CA.makeApron(u, l)
+  local SSv = game:GetService("ServerStorage")
+  local old = SSv:FindFirstChild("CTApron"); if old then old:Destroy() end
+  local F = Instance.new("Folder"); F.Name = "CTApron"
+  local shell = shellMaker(F)
   local fu = -(u.Z / 2 + (CA.APRFU or 0.025))     -- hugging the chest
   local fl = -(l.Z / 2 + (CA.APRFL or 0.05))
   local R = CA.APRR or 1.25
@@ -362,6 +367,33 @@ function CA.makeApron(u, l)
   shell("ApronSkirtHem", "LowerTorso", fl - 0.008, l.X * 0.86, 0.06, -l.Y * 0.62 - l.Y * 1.05 + 0.05, R, 0.05, APR_HEM, M.Fabric)
   F.Parent = SSv
   return #F:GetChildren()
+end
+-- the prince's gold tabard: curved cloth front and back, a blue hem and a small blue crown crest (ServerStorage.CTTabard)
+function CA.makeTabard(u)
+  local SSv = game:GetService("ServerStorage")
+  local old = SSv:FindFirstChild("CTTabard"); if old then old:Destroy() end
+  local F = Instance.new("Folder"); F.Name = "CTTabard"
+  local shell = shellMaker(F)
+  local fz = -(u.Z / 2 + 0.03); local R = 1.3
+  local GOLDT, BLUE = C(226, 180, 64), C(40, 70, 150)
+  for _, back in ipairs({false, true}) do
+    shell("Tabard", "UpperTorso", fz, u.X * 0.78, u.Y * 1.25, -u.Y * 0.33, R, 0.05, GOLDT, M.Fabric, back)
+    shell("TabardHem", "UpperTorso", fz - 0.008, u.X * 0.78, 0.1, -u.Y * 0.33 - u.Y * 0.625 + 0.07, R, 0.05, BLUE, M.Fabric, back)
+  end
+  shell("TabardCrest", "UpperTorso", fz - 0.01, 0.42, 0.34, -u.Y * 0.08, R, 0.04, BLUE, M.Fabric)
+  shell("TabardCrestGold", "UpperTorso", fz - 0.018, 0.22, 0.1, -u.Y * 0.08 + 0.05, R, 0.04, C(255, 214, 90), M.Foil)
+  F.Parent = SSv
+  return #F:GetChildren()
+end
+-- weld stored cloth pieces (a ServerStorage folder) onto a character; returns true if used
+local function clothFrom(m, folder)
+  local ok, SSv = pcall(function() return game:GetService("ServerStorage") end)
+  local F = ok and SSv and SSv:FindFirstChild(folder); if not F then return false end
+  for _, pc in ipairs(F:GetChildren()) do
+    local c = pc:Clone()
+    if not weld(m, pc:GetAttribute("Limb"), c, pc:GetAttribute("Off")) then return false end
+  end
+  return true
 end
 -- weld the stored apron pieces onto a kid (server or Edit); returns true if the cloth apron was used
 local function clothApron(m)
@@ -414,14 +446,16 @@ function CA.prince(par, pos, face, kidHeight)
   local m = CA.cast("Prince", "Prince", pos, face, par, {height = kidHeight or 5.05})
   CA.noCape(m)
   local u = sz(m, "UpperTorso"); local l = sz(m, "LowerTorso")
-  for _, f in ipairs({-1, 1}) do
+  if clothFrom(m, "CTTabard") then
+    -- cloth tabard in place; only the circlet below
+  else for _, f in ipairs({-1, 1}) do
     local t = part(m, "Tabard", V3(u.X * 0.84, u.Y * 1.3, 0.06), CF(), C(232, 186, 66), M.Fabric)
     weld(m, "UpperTorso", t, CF(0, -u.Y * 0.36, f * (u.Z / 2 + 0.04)))
     local tr = part(m, "TabardTrim", V3(u.X * 0.88, 0.14, 0.08), CF(), C(40, 70, 150), M.Fabric)
     weld(m, "UpperTorso", tr, CF(0, -u.Y * 0.98, f * (u.Z / 2 + 0.05)))
     local st = part(m, "TabardCrown", V3(0.55, 0.4, 0.05), CF(), C(40, 70, 150), M.Fabric)
     weld(m, "UpperTorso", st, CF(0, -u.Y * 0.05, f * (u.Z / 2 + 0.08)))
-  end
+  end end
   local h = m:FindFirstChild("Head")
   if h then
     local s = h.Size
