@@ -159,7 +159,8 @@ mk(808, "ct_noon", function(lt, dur, S, t)
     local hd = kg:FindFirstChild("Head")
     if hd then hp = hd.Position; hcf = hd.CFrame end
     local bw = act(S, "TableBowl")
-    if bw then bw:PivotTo(CF((hcf * CF(0, -1.15, -1.75)).Position) * (hcf - hcf.Position) * ANG(rad(32 + 6 * sl), 0, 0) * CF(0, -0.6, 0)) end
+    -- the king faces -X: the bowl stands in front of his mouth, tipped toward him (its near rim at his lips)
+    if bw then bw:PivotTo(CF(hp + V3(H.knob(5, -2.45), H.knob(6, -0.45), 0)) * ANG(0, 0, -rad(H.knob(7, 28) + 5 * sl))) end
     local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(-0.6, 4.52, 1.4)) * ANG(0, rad(20), rad(90))) end
   end
   -- two townsfolk by the table nod knowingly (the two watchers nearest the table's south end)
@@ -171,10 +172,10 @@ mk(808, "ct_noon", function(lt, dur, S, t)
   end
   -- a 3/4 medium close-up from his right: eyes shut in bliss over the rim, steam curling; then a quick tilt to the nodders
   local pan = sm(1.55, 1.95, lt)
-  local cam = (hcf * CF(H.knob(1, -3.6), H.knob(2, -0.3), H.knob(3, -5.0))).Position
+  local cam = hp + V3(H.knob(1, -3.0), H.knob(2, 0.5), H.knob(3, 4.6))
   local nodAt = SOUP + V3(-8, 5, 9)
-  local aim = (hp + V3(0, -0.6, 0)):Lerp(nodAt, pan)
-  return look(cam + V3(0, 0.3 * pan, 0), aim), lerp(H.knob(4, 40), 46, pan), 0.0015 + 0.012 * (sm(1.55, 1.7, lt) - sm(1.7, 1.95, lt))
+  local aim = (hp + V3(-1.0, -0.5, 0)):Lerp(nodAt, pan)
+  return look(cam + V3(0, 0.3 * pan, 0), aim), lerp(H.knob(4, 44), 48, pan), 0.0015 + 0.012 * (sm(1.55, 1.7, lt) - sm(1.7, 1.95, lt))
 end, {far = 0.3, focus = 6, focusR = 5})
 
 -- ===================== 809 the blacksmith hit the clock so hard (low angle from the cobbles; sparks) =====================
