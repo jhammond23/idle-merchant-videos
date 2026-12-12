@@ -379,6 +379,7 @@ local function mk(n, light, fn, o)
     init = function(S)
       pcall(function() workspace.Terrain.Decoration = false end)
       unhideAll()
+      do local g0 = S.stage and S.stage:FindFirstChild("HillGiant"); if g0 then HG.wrists[g0] = nil end end
       if o.box then hideBox(o.box[1], o.box[2], o.box[3], o.box[4]) end
       S._wr = nil; S._treesGone = nil; S._f0key = nil; S._kOff = nil
       K.light(light, o.over)
@@ -755,6 +756,7 @@ end, {settle = 3})
 
 -- 730 the hill was a giant: the face rises, eyes opening; medium from the wall walk
 mk(730, "gs_noon", function(lt, dur, S, t)
+  if not S._wr then local g0 = giant(S); if g0 then S._wr = {R = holdWrist(g0, 0.9)} end end
   local u = sm(-0.3, dur + 0.3, lt)
   local g = gpose(S, {sit = lerp(0.62, 0.86, u), slide = lerp(0.72, 0.85, u), blink = lerp(0.7, 0.05, sm(0.2, 1.0, lt)), brow = 0.3, headYaw = -20 * u, rightArm = "rise", rise = lerp(0.9, 0.93, u)})
   hangKid(S, g, t, 0.5)
@@ -764,6 +766,7 @@ end, {settle = 3})
 
 -- 731 trees slid off his shoulders like crumbs: low on the meadow looking up the shoulder
 mk(731, "gs_noon", function(lt, dur, S, t)
+  if not S._wr then local g0 = giant(S); if g0 then S._wr = {R = holdWrist(g0, 0.9)} end end
   local u = sm(-0.3, dur + 0.3, lt)
   local g = gpose(S, {sit = lerp(0.86, 0.97, u), slide = lerp(0.85, 1, u), blink = 0.05, headYaw = -20, rightArm = "rise", rise = lerp(0.93, 0.96, u)})
   hangKid(S, g, t, 0.5)
@@ -774,6 +777,7 @@ end, {settle = 3, init = function(S) S._birds = birds(S, O + V3(20, 170, 150), 2
 
 -- 732 the sword was a splinter in his thumb: over the amber eye to the thumb, the kid hanging on the hilt
 mk(732, "gs_noon", function(lt, dur, S, t)
+  if not S._wr then local g0 = giant(S); if g0 then S._wr = {R = holdWrist(g0, 0.9)} end end
   local u = sm(-0.3, dur + 0.3, lt)
   local g = gpose(S, {sit = 1, slide = 1, blink = 0, headPitch = -8, headYaw = lerp(-10, -25, u), gazeX = -10, gazeY = -6, rightArm = "rise", rise = lerp(0.96, 1, u)})
   hangKid(S, g, t, 0.4)
