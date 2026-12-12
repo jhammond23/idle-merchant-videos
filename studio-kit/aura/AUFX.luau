@@ -663,9 +663,9 @@ function X.skyDome(par)
   return {F = F, mp = mp, em = em, cid = cid, dir = dir, n = #rows * NA, stars = stars, bandN = bandN}
 end
 X.PALESKY = C(112, 114, 126)
-X.ZENITH = C(6, 6, 24)
-X.LOWNIGHT = C(26, 26, 76)
-X.BAND = C(52, 52, 112)
+X.ZENITH = C(10, 10, 40)
+X.LOWNIGHT = C(30, 30, 90)
+X.BAND = C(70, 72, 140)
 -- show: 0..1 (the pale neutral sky appears with the drain); cover: 0..1 (the night pours from the zenith down to 'edge' degrees)
 function X.skySet(h, cover, edge, show, t)
   edge = edge or 42
@@ -682,7 +682,7 @@ function X.skySet(h, cover, edge, show, t)
       a = a * a * (3 - 2 * a)
       local pale = X.PALESKY:Lerp(C(128, 128, 134), clamp((15 - el) / 15, 0, 1))
       local night = X.ZENITH:Lerp(X.LOWNIGHT, clamp((90 - el) / (90 - edge + 4), 0, 1) ^ 1.5)
-      local band = math.exp(-(math.abs(dv:Dot(h.bandN)) / 0.13) ^ 2) * 0.6
+      local band = math.exp(-(math.abs(dv:Dot(h.bandN)) / 0.16) ^ 2) * 0.85
       h.em:SetColor(h.cid[k], pale:Lerp(night:Lerp(X.BAND, band), a))
     end
   end
