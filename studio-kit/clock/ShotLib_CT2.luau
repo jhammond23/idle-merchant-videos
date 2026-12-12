@@ -40,7 +40,7 @@ mk(822, "ct_noon", function(lt, dur, S, t)
   if t >= TICK then
     -- the burst: a white-blue ring leaves the rim of the face and rushes outward (seen face-on), a second one just behind it
     local cf = CF(cc + V3(0, 0, 0.6)) * ANG(rad(90), 0, 0)
-    X.ringSet(r, cf, lerp(13.5, 95, u ^ 0.9), 1 - 0.5 * u, lerp(0.6, 1.8, u), 0.3 * (1 - u))
+    X.ringSet(r, cf, lerp(13.5, 95, u ^ 0.9), 1 - 0.5 * u, lerp(0.6, 1.8, u), 0.12 * (1 - sm(TICK, TICK + 0.25, t)))
     local u2 = clamp((t - TICK - 0.14) / 0.8, 0, 1)
     X.ringSet(r2, cf, lerp(13.5, 70, u2 ^ 0.9), (u2 > 0) and (0.7 - 0.5 * u2) or 0, 0.45)
     S.flashLevel = 0.18 * (1 - sm(TICK, TICK + 0.18, t))
