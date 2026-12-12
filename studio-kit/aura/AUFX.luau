@@ -289,7 +289,7 @@ end
 
 -- ===================== the hero's aura: STARFALL =====================
 -- eyes: two Neon spheres + PointLights on his FaceHead; smoke ribbons (Beams to trailing attachments); wisps
-X.EYE = {x = 0.152, y = 0.082, z = 0.445}    -- FaceHead-local fractions of its size (the drawn eyes on the face decal)
+X.EYE = {x = 0.15, y = 0.1, z = 0.46}    -- FaceHead-local fractions of its size (the drawn eyes on the face decal)
 -- ===== a glowing eye: a soft halo and a hot core (billboards, pulled 0.25 studs toward the camera so the head never clips them),
 -- a soft light, and a smoke ribbon = two chains of soft billboard puffs (a wide tapered sheath + a thin bright line) that follow
 -- the eye's recent path (history) and drift back and up; with no history (Edit stills) they lie along a curve behind the head.
@@ -301,9 +301,9 @@ function X.glowEye(par, name, scale)
   local lp = invis(F, "Light", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   local h = {F = F, s = scale, hold = hold, lp = lp, hist = {}}
   h.light = K.plight(lp, C(200, 218, 255), 0, 4 * scale, false)
-  h.halo = X.bb(hold, "glow", 0.5 * scale, C(170, 194, 255), {br = 1.5, off = V3(0, 0, 0.25 * scale), name = "Halo"})
-  h.core = X.bb(hold, "core", 0.13 * scale, C(238, 244, 255), {br = 2.5, off = V3(0, 0, 0.3 * scale), name = "Core"})
-  h.glint = X.bb(hold, "star4", 0.55 * scale, C(226, 236, 255), {br = 2, off = V3(0, 0, 0.32 * scale), name = "Glint"})
+  h.halo = X.bb(hold, "glow", 0.5 * scale, C(170, 194, 255), {br = 1.4, off = V3(0, 0, 0.12 * scale), name = "Halo"})
+  h.core = X.bb(hold, "core", 0.13 * scale, C(238, 244, 255), {br = 2.5, off = V3(0, 0, 0.14 * scale), name = "Core"})
+  h.glint = X.bb(hold, "star4", 0.55 * scale, C(226, 236, 255), {br = 2, off = V3(0, 0, 0.15 * scale), name = "Glint"})
   h.sheath, h.line = {}, {}
   for k = 1, NR do
     h.sheath[k] = X.bb(hold, "glow", 0.4 * scale, X.SILVER, {br = 1.8, name = "Sheath"})
@@ -340,7 +340,7 @@ function X.glowEyeSet(h, pos, fr, on, o)
   X.bbSet(h.halo, pos, 0.5 * s * (0.94 + 0.08 * tw) * (on > 0 and on < 1 and (1.5 - 0.5 * on) or 1), 1 - 0.45 * on)
   X.bbSet(h.core, pos, 0.13 * s, 1 - 0.8 * on)
   X.bbSet(h.glint, pos, 0.55 * s * (0.85 + 0.3 * tw), 1 - 0.45 * on * (o.glint or 1), 20 + 10 * tw)
-  h.light.Brightness = 0.9 * on
+  h.light.Brightness = 0.35 * on; h.light.Range = 2.6 * s
   h.wisp.Rate = 10 * on * (o.wisp or 1); h.wisp.TimeScale = o.ts or 1
   local len = (o.len or 2.6) * s
   local life = o.life or 0.5
@@ -399,7 +399,7 @@ function X.backLight(par, m, a)
   local l = p:FindFirstChildOfClass("SpotLight") or K.slight(p, C(210, 222, 255), 0, 12, Enum.NormalId.Front, 40, false)
   local hrp = m and m:FindFirstChild("HumanoidRootPart")
   if hrp then p.CFrame = CFrame.lookAt(hrp.Position - hrp.CFrame.LookVector * 4 + V3(0, 4.5, 0), hrp.Position + V3(0, 2.4, 0)) end
-  l.Brightness = 2.2 * a
+  l.Brightness = 1.2 * a
 end
 
 -- ===== the starfall: scripted 4-point glints (billboards), deterministic on story time so stills and takes match.

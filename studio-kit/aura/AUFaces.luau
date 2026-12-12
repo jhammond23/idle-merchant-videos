@@ -135,7 +135,7 @@ local function draw(name)
   if sil then
     local rest = name:sub(7)
     local m = ({[""] = "flat", Smirk = "smirk", Talk0 = "talk0", Talk1 = "talk1", Talk2 = "talk2", TalkO = "talkO"})[rest] or "flat"
-    eyes(b, rest == "Blink" and 1.0 or 0.42, 2, {silver = true}); brows(b, rest == "Smirk" and {lift = 2, cock = 6} or nil)
+    eyes(b, rest == "Blink" and 1.0 or 0.3, 2, {silver = true}); brows(b, rest == "Smirk" and {lift = 2, cock = 6} or nil)
     mouth(b, m)
   elseif name == "blink" then
     eyes(b, 1.0, 0); brows(b)
