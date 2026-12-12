@@ -133,8 +133,9 @@ mk(806, "ct_noon", function(lt, dur, S, t)
     pose(pr, mix(P.arms, P.arms, 0, lt, 5)); face(pr, "smug")
     local b = act(S, "PrinceBucket"); if b then H.hold(pr, "RightHand", b, CF(0, -1.4, 0)) end
   end
-  local cam = (O + V3(-50, 5.2, -39)):Lerp(O + V3(-24, 5.6, -50), u)
-  return look(cam, O + V3(lerp(-6, 0, u), lerp(9, 12, u), -72)), 64, 0.003
+  -- tracking alongside the queue at a medium distance, the whole line of townsfolk leading the eye to the oak door
+  local cam = (O + V3(H.knob(1, -48), H.knob(2, 6.5), H.knob(3, -33))):Lerp(O + V3(H.knob(4, -17), H.knob(5, 7.5), H.knob(6, -42)), u)
+  return look(cam, (O + V3(-26, 4.5, -56)):Lerp(O + V3(-1, 8, -71), u)), H.knob(7, 58), 0.003
 end, {far = 0.1, focus = 30, focusR = 60})
 
 -- ===================== 807 the three portraits (slow slide along: 100 years, 50 years, 1 year — the same young face) =====================
