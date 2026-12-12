@@ -1029,7 +1029,7 @@ mk(653, "ff_storm", function(lt, dur, S, t)
   sinkCol(S, colTick(S, t))
   domeTick(S, t)
   local u = sm(-0.5, dur + 0.5, lt)
-  local q = attrN("FF653") or {63815, 20, 422, 64420, 95, 1290, 52}
+  local q = attrN("FF653") or {63740, 70, 330, 64560, 25, 1450, 52}
   local pos = V3(q[1], q[2], q[3])   -- locked off: the foreground necks hold their places, nothing sweeps the lens
   return look(pos, V3(q[4], q[5], q[6])), q[7] - 4 * u, 0.0012
 end, {need = {"Colossal", "HeroSerp", "DomeSpray1"}, focus = 1200, focusR = 2000, far = 0, over = COLOVER, init = colInit})
