@@ -452,14 +452,14 @@ end, {far = 0.1, focus = 12, focusR = 30})
 -- ===================== 818 A golden key with the king's crown (over the kid's shoulder to the key; it glints) =====================
 local KIDGEAR = GR + V3(4.4, 0, -3.6)
 local JAM = rad(24)
-local MESHDIR = V3(0.547, 0.837, 0)               -- from the key's bow toward the mesh point (perpendicular to the line of centres)                            -- the pendulum hangs stuck mid-swing while the key jams the train
+local MESHDIR = V3(-0.547, -0.837, 0)               -- from the key's bow toward the mesh point (perpendicular to the line of centres)                            -- the pendulum hangs stuck mid-swing while the key jams the train
 local function keyInGear(S, pull)
   H.pendulum(JAM)
   local key = act(S, "Key1")
   if key then
     -- jammed in the mesh between the great wheel and the pinion, lying flat on the teeth: the shaft points into the mesh,
-    -- the crowned bow sticks out down-left, its face toward the kid (-Z)
-    key:PivotTo(CF(KEYSPOT - MESHDIR * 1.4 + V3(0, 0, -1.4 - 2.2 * (pull or 0))) * ANG(0, 0, rad(146.8)))
+    -- the crowned bow sticks out up-right above the pinion, its face toward the kid (-Z)
+    key:PivotTo(CF(KEYSPOT - MESHDIR * 1.4 + V3(0, 0, -1.4 - 2.2 * (pull or 0))) * ANG(0, 0, rad(-33.2)))
   end
   return key
 end
