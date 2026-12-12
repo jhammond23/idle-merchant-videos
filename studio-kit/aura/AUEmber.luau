@@ -9,7 +9,7 @@ local TweenService=game:GetService("TweenService")
 local Ember={}
 Ember.SCALE=0.42
 Ember.TINTS={hide={132,30,48},scute={214,166,74},horn={196,150,64},wing={146,40,58},iris={236,176,56},iron={200,160,70},
-    hide_g={120,120,124},scute_g={168,168,170},horn_g={150,150,152},wing_g={128,128,132},iris_g={236,176,56},iron_g={160,160,162},iris_s={222,230,250}}
+    hide_g={120,120,124},scute_g={168,168,170},horn_g={150,150,152},wing_g={128,128,132},iris_g={236,176,56},iron_g={160,160,162},iris_s={168,190,255}}
 local function SC(f) local S=Ember.SCALE;return f-f.Position+f.Position*S end
 
 local V,C,A=Vector3.new,CFrame.new,CFrame.Angles
@@ -154,6 +154,7 @@ local function material(kind)
     for y=0,dim-1 do for x=0,dim-1 do
         local i=y*dim+x;local val,h,r,c,variation=field(bk,(x+.5)/dim,(y+.5)/dim)
         heights[i+1]=h;local base=bk=="iris" and 11 or 7
+        if kind:sub(-2)=="_s" then r=math.max(r,.78) end -- AU: the silver iris is matte (no chrome reflections); the glow comes from billboards
         rgba(color,i*4,tint[1]*val-base*c,tint[2]*val+(variation-.5)*13-9*c,tint[3]*val+(variation-.5)*8-4*c)
         rgba(rough,i*4,255*r,255*r,255*r)
     end end
@@ -820,7 +821,7 @@ local function construct(parent,cframe)
     end
     local wingBeat=nil
     local now,zero,paused=0,0,false
-    local mix={};local action={name="idle",time=0};local gaze=nil;local lower=nil;local flight=nil
+    local mix={};local action={name="idle",time=0};local gaze=nil;local lower=nil;local flight=nil;local headYawAdd,headRollAdd=0,0
     local lastHead=C();local disposed=false;local chainGlance=nil
     local lastRender=nil
     local attention,lastObjective,neckYaw,neckPitch=nil,nil,0,0
@@ -965,9 +966,9 @@ local function construct(parent,cframe)
             local follow=1-math.exp(-math.max(0,now-lastRender)*8.6)
             turn=neckYaw+(turn-neckYaw)*follow;tilt=neckPitch+(tilt-neckPitch)*follow
         end
-        lastRender=now;neckYaw,neckPitch=turn,tilt;yaw+=turn;pitch+=tilt
+        lastRender=now;neckYaw,neckPitch=turn,tilt;yaw+=turn+headYawAdd;pitch+=tilt
         hp+=V(0,inhale*1.65-jerk*2.8,-jerk*3.9+inhale*.7)
-        local headCF=C(hp)*A(0,yaw,0)*A(pitch+inhale*.18-jerk*.31+gape*.07,0,.027*sin(now*1.3)+.12*co)
+        local headCF=C(hp)*A(0,yaw,0)*A(pitch+inhale*.18-jerk*.31+gape*.07,0,.027*sin(now*1.3)+.12*co+headRollAdd)
         head.cf=headCF;lastHead=headCF
         gape=0;jaw.cf=headCF*C(0,-1.36,1.30)
         local dir=headCF.LookVector
@@ -1165,7 +1166,7 @@ local function construct(parent,cframe)
         for _,k in {"air","wings","awake","squint","glow","coil","lower"} do
             if o[k]~=nil then mix[k]={from=o[k],to=o[k],time=t-10,d=1e-3} end
         end
-        gaze=o.gaze;lower=o.lowerAt;flight=nil;attention=nil;lastRender=nil;chainGlance=nil
+        gaze=o.gaze;lower=o.lowerAt;headYawAdd=o.headYaw or 0;headRollAdd=o.headRoll or 0;flight=nil;attention=nil;lastRender=nil;chainGlance=nil
         action={name=o.action or "idle",time=t-(o.actionT or 0)}
         wingBeat=nil
         now=t;render()

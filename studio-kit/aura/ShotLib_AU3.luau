@@ -102,7 +102,7 @@ mk(957, "au_night", function(lt, dur, S, t)
   if h then H.heroAura(S, h, t, {poolAt = STOP, starMult = 2.4, starR = 12, cam = cam0, rim = 0, gs = 1.3, gop = 1.4, topa = 1.3,
     flow = V3(-0.5, 0.6, -0.6), trailLen = 2.6}) end
   local headAt = STOP + V3(H.knob(1, 3.6), H.knob(2, 3.4), H.knob(3, -1.2))
-  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 1, awake = 1, lower = 1, lowerAt = lowerFor(headAt)})
+  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 1, awake = 1, lower = 1, lowerAt = lowerFor(headAt), headYaw = rad(H.knob(13, -40)), headRoll = rad(H.knob(14, 0))})
   H.dragonPaint("silver")
   H.dragonSilver(1, {t = t, len = 2.4})
   -- the collar unclasps (103.9), slides off the lowered neck, lands in the foreground (104.31), crest up

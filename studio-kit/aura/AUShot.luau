@@ -373,10 +373,10 @@ end
 -- pose: o = {root CFrame, clock, air, wings, awake, lower, gaze, coil}
 function H.dragonPose(o)
   local E = H.dragon(); if not E then return nil end
-  local key = string.format("%s|%.2f|%.2f|%.2f|%.2f|%.2f|%s|%.2f|%s", tostring(o.root), o.clock or 1, o.awake or 1, o.wings or 0, o.air or 0, o.lower or 0, tostring(o.lowerAt), o.coil or 0, tostring(o.gaze))
+  local key = string.format("%s|%.2f|%.2f|%.2f|%.2f|%.2f|%s|%.2f|%s|%.3f|%.3f", tostring(o.root), o.clock or 1, o.awake or 1, o.wings or 0, o.air or 0, o.lower or 0, tostring(o.lowerAt), o.coil or 0, tostring(o.gaze), o.headYaw or 0, o.headRoll or 0)
   if WS.dKey ~= key then
     WS.dKey = key
-    E:freezeAt({root = o.root, clock = o.clock or 1, air = o.air or 0, wings = o.wings or 0, awake = o.awake or 1, squint = o.squint or 0, glow = 0, coil = o.coil or 0, lower = o.lower or 0, lowerAt = o.lowerAt, action = "idle", actionT = 0, gaze = o.gaze})
+    E:freezeAt({root = o.root, clock = o.clock or 1, air = o.air or 0, wings = o.wings or 0, awake = o.awake or 1, squint = o.squint or 0, glow = 0, coil = o.coil or 0, lower = o.lower or 0, lowerAt = o.lowerAt, action = "idle", actionT = 0, gaze = o.gaze, headYaw = o.headYaw, headRoll = o.headRoll})
     H.dragonSeams()
   end
   return E
@@ -399,14 +399,20 @@ function H.dragonSilver(on, o)
   local E = WS.E; if not E then return end
   WS.dEyes = WS.dEyes or {}
   local mid, a, b = H.dragonEyes()
-  local fwd = E.Model:GetPivot().LookVector
+  local camP = o.cam or workspace.CurrentCamera.CFrame.Position
+  -- the head's forward: level, perpendicular to the eye axis, on the camera's side (the head may be turned: never the model pivot)
+  local fwd = (a and b) and (b - a).Unit:Cross(V3(0, 1, 0)) or E.Model:GetPivot().LookVector
+  if mid and fwd:Dot(camP - mid) < 0 then fwd = -fwd end
   for k, pos in ipairs({a, b}) do
     local h = WS.dEyes[k]
     if not (h and h.F and h.F.Parent) then h = X.glowEye(X.sub("DragonEyes"), "DEye" .. k, 2.4); WS.dEyes[k] = h end
     if pos and on > 0 then
       local fr = CFrame.lookAt(pos, pos + fwd)
       local side = ((pos - mid):Dot(fr.RightVector) > 0) and 1 or -1
-      X.glowEyeSet(h, pos + fwd * 0.35, fr, on, {t = o.t, len = o.len or 3.2, life = 0.5, side = side, drift = V3(0, 1.2, 0), curl = 0.5, glint = 1})
+      -- out of the eye globe (radius 0.92) toward the camera, so the glow sits on the silver iris, never inside the ball
+      local toCam = (camP - pos).Unit
+      X.glowEyeSet(h, pos + toCam * 0.8, fr, on, {t = o.t, len = o.len or 3.2, life = 0.5, side = side, drift = V3(0, 1.2, 0), curl = 0.5, glint = 1,
+        camPos = camP, gs = o.gs or 1, gop = o.gop or 1.2, topa = o.topa or 1.2, flow = o.flow})
     else
       X.glowEyeSet(h, V3(0, -500, 0), CF(), 0, {})
     end
