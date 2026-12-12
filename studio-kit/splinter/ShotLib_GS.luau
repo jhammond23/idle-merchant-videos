@@ -588,25 +588,34 @@ mk(715, "gs_noon", function(lt, dur, S, t)
   local coin = act(S, "PaidCoin")
   if coin then local u = sm(0.0, 0.5, lt); coin.CFrame = CF((bp + V3(0, 3.4, 0.4)):Lerp(bp + V3(0, 0.9, 0), u)) * ANG(lt * 9, 0, rad(90)); coin.Transparency = (lt > 0.62) and 1 or 0 end
   crowd(t, "idle")
-  return look(bp + V3(1.8, 2.2, 3.4), bp + V3(0, 1.2, 0)), 40, 0.001
+  local kp = kg and kg:FindFirstChild("Head") and kg.Head.Position or bp + V3(-1.5, 1.5, -1.5)
+  return look(bp + V3(knob(9, 1.2), knob(10, 2.0), knob(11, 3.2)), (bp + V3(0, 0.8, 0)):Lerp(kp, 0.45)), 44, 0.001
 end, {init = function(S) local c = K.part(fx(S), "PaidCoin", V3(0.14, 0.9, 0.9), CF(), C(240, 196, 64), Enum.Material.Metal, Enum.PartType.Cylinder); c.Reflectance = 0.3 end, focus = 4})
 
+-- the kid stands on the lower tread, chest against the stone's south face (the visible dome is wider than the old mark)
+local function hugKid(S)
+  local kd = act(S, "QuarryKid"); if not kd then return nil end
+  local p = O + V3(0.2, knob(2, 4.1), knob(1, 9.0))
+  kd:PivotTo(CFrame.lookAt(p, p + V3(0, 0, -10)))
+  return kd
+end
+L.hugKid = hugKid
 -- 716 and grabbed the stone: low wide; the kid hugs the stone itself; the queue laughs
 mk(716, "gs_noon", function(lt, dur, S, t)
-  local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.hugstone, P.hugstone, 0, t, 3)); face(kd, "determined") end
+  local kd = hugKid(S); if kd then pose(kd, mix(P.hugstone, P.hugstone, 0, t, 3)); face(kd, "determined") end
   local kg = act(S, "King"); if kg then pose(kg, mix(P.laugh, P.laugh2, sin(t * 8) * 0.5 + 0.5, t, 1)); face(kg, "laugh") end
   crowd(t, "laugh")
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((O + V3(11, 1.4, 17)):Lerp(O + V3(10, 1.6, 15), u), O + V3(0, 4.5, 2)), 54, 0.002
+  return look((O + V3(10, 2.2, 22)):Lerp(O + V3(9, 2.4, 20), u), O + V3(0, 4.5, 7)), 54, 0.002
 end)
 
 -- 717 the stone was warm: macro on the rope-wrapped hands, a heat shimmer and thin steam
 mk(717, "gs_noon", function(lt, dur, S, t)
-  local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.hugstone, P.hugstone, 0, t * 0.5, 3)) end
+  local kd = hugKid(S); if kd then pose(kd, mix(P.hugstone, P.hugstone, 0, t * 0.5, 3)) end
   local h = kd and kd:FindFirstChild("RightHand")
   local hp = h and h.Position or O + V3(1, 4, 5)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((hp + V3(2.6, 0.9, 2.4)):Lerp(hp + V3(2.0, 0.7, 1.8), u), hp + V3(-0.6, 0.1, -0.6)), 36, 0.001
+  return look((hp + V3(knob(3, 2.6), knob(4, 1.6), knob(5, 1.0))):Lerp(hp + V3(knob(3, 2.6) * 0.8, knob(4, 1.6) * 0.8, knob(5, 1.0) * 0.8), u), hp + V3(-0.5, -0.1, -0.3)), 36, 0.001
 end, {init = function(S)
   emitterAt(S, "Steam", O + V3(0, 5.5, 4.2), {box = V3(6, 2, 2), rate = 26, col = C(255, 255, 255), s0 = 0.5, s1 = 1.8, a0 = 0.75, a1 = 0.9, l0 = 1.2, l1 = 2.2, v0 = 0.6, v1 = 1.4, acc = V3(0, 1.4, 0), shape = Enum.ParticleEmitterShape.Box, li = 0.5})
   emitterAt(S, "Shimmer", O + V3(0, 6, 3.5), {box = V3(5, 1, 1), rate = 40, col = C(255, 230, 200), s0 = 0.08, s1 = 0.05, a0 = 0.4, a1 = 0.7, l0 = 0.6, l1 = 1.0, v0 = 1.5, v1 = 2.5, acc = V3(0, 2, 0), shape = Enum.ParticleEmitterShape.Box, le = 0.8})
@@ -614,11 +623,11 @@ end, focus = 3})
 
 -- 718 rocks are never warm: the kid's face, puzzled, a slight push
 mk(718, "gs_noon", function(lt, dur, S, t)
-  local kd = act(S, "QuarryKid"); if kd then pose(kd, mix(P.hugstone, {neck = {0.25, -0.3, 0.1}, waist = {-0.35, 0, 0}, rs = {1.35, 0, -0.45}, ls = {1.35, 0, 0.45}, re = {1.0, 0, 0}, le = {1.0, 0, 0}}, sm(0, 0.6, lt), t, 3)); face(kd, "overlooked") end
+  local kd = hugKid(S); if kd then pose(kd, mix(P.hugstone, {neck = {0.2, knob(6, 0.6), 0}, waist = {-0.3, 0.15, 0}, rs = {1.35, 0, -0.45}, ls = {1.35, 0, 0.45}, re = {1.0, 0, 0}, le = {1.0, 0, 0}}, sm(0, 0.6, lt), t, 3)); face(kd, "overlooked") end
   crowd(t, "laugh")
   local hd = kd and kd:FindFirstChild("Head"); local hp = hd and hd.Position or O + V3(0, 5, 5.6)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((hp + V3(3.6, 0.3, 2.8)):Lerp(hp + V3(2.7, 0.25, 2.1), u), hp + V3(0, 0.05, 0)), 36, 0.001
+  return look((hp + V3(knob(7, 3.6), 0.3, knob(8, -0.4))):Lerp(hp + V3(knob(7, 3.6) * 0.78, 0.25, knob(8, -0.4) * 0.78), u), hp + V3(0, 0.05, 0)), 36, 0.001
 end, {focus = 3.5})
 
 -- 719 the hill groaned again: long lens from the square past the stone to the hill; a tree on it sways
