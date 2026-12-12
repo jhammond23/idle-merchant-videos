@@ -910,7 +910,7 @@ end, {settle = 3})
 -- 742 "Who charged a coin": the giant close, slow jaw (lip sync)
 mk(742, "gs_noon", function(lt, dur, S, t)
   local j = lipAt("Giant", t)
-  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, brow = 0.2, jaw = clamp(j * 1.1, 0, 1), headPitch = knob(2, -30), headYaw = knob(1, -85), gazeY = -12, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = knob(5, 0.25)})
+  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, brow = 0.2, jaw = clamp(j * 1.1, 0, 1), headPitch = knob(6, -10), headYaw = knob(1, -85), gazeY = -12, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = knob(5, 0.25)})
   local hp = headPos(g)
   local el, er = gpart(g, "EyeL"), gpart(g, "EyeR")
   local f = el and (el.WorldCFrame.LookVector + er.WorldCFrame.LookVector) or V3(-1, 0, 0); f = V3(f.X, 0, f.Z).Unit
