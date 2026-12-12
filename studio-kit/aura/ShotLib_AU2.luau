@@ -106,7 +106,7 @@ mk(935, "au_night", function(lt, dur, S, t)
   local ang = lerp(a0, a1, u)
   local dir = (d * math.cos(ang) + left * math.sin(ang)).Unit
   local dist = lerp(H.knob(3, 7.5), H.knob(4, 9.5), u)
-  local hgt = lerp(0.8, H.knob(5, 7.0), u)
+  local hgt = lerp(0.8, H.knob(5, 4.6), u)
   local cam = p + dir * dist + V3(0, hgt, 0)
   return look(cam, p + V3(0, lerp(2.4, 1.2, u), 0)), lerp(68, H.knob(7, 62), u), 0.001
 end, {far = 0.0, focus = 16, focusR = 40, over = {dof = false}})

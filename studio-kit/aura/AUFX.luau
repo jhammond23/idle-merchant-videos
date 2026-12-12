@@ -43,6 +43,8 @@ local IMG = {
     local rx = math.clamp(1 - math.abs(y) / 0.02, 0, 1) * math.clamp(1 - math.abs(x), 0, 1) ^ 2.2
     local ry = math.clamp(1 - math.abs(x) / 0.02, 0, 1) * math.clamp(1 - math.abs(y), 0, 1) ^ 2.2
     return math.clamp(rx + ry, 0, 1) end},
+  -- a flat disc with a soft feathered rim (the pool body)
+  disc = {128, function(u, v) local r = math.sqrt((u * 2 - 1) ^ 2 + (v * 2 - 1) ^ 2); local x = math.clamp((1 - r) / 0.28, 0, 1); return x * x * (3 - 2 * x) end},
   -- a soft round glow (eye halos, ribbon puffs, pool light)
   glow = {64, function(u, v) local r = math.sqrt((u * 2 - 1) ^ 2 + (v * 2 - 1) ^ 2); return math.clamp(1 - r, 0, 1) ^ 2.2 end},
   -- a tighter glow with a hot centre (eye cores)
@@ -483,28 +485,26 @@ end
 function X.pool(par)
   local P = K.model("NightPool", par)
   local top = part(P, "Face", V3(14, 0.02, 14), CF(0, -500, 0), C(255, 255, 255)); top.Transparency = 1; top.CastShadow = false
-  local g = Instance.new("SurfaceGui"); g.Name = "Night"; g.Face = Enum.NormalId.Top; g.LightInfluence = 0; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 36; g.Brightness = 1.15; g.Parent = top
+  local g = Instance.new("SurfaceGui"); g.Name = "Night"; g.Face = Enum.NormalId.Top; g.LightInfluence = 0; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 36; g.Brightness = 1.0; g.Parent = top
   local root = Instance.new("Frame"); root.Size = UDim2.fromScale(1, 1); root.BackgroundTransparency = 1; root.Parent = g
   local glowImg = X.img("glow"); local starImg = X.img("star4")
-  -- the body: concentric discs, lit from within (lighter indigo in the middle), the outer ones fading out (a feathered edge)
-  for i = 0, 15 do
-    local u = i / 15                                   -- 0 = the rim, 1 = the centre
-    local sz = 1.0 - 0.9 * u
-    local col = C(22, 22, 74):Lerp(C(58, 60, 150), u ^ 1.3)
-    local tr = (u < 0.28) and (0.92 - u * 3.0) or 0.06
-    local f = Instance.new("Frame"); f.Name = "L" .. i; f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.fromScale(0.5, 0.5); f.Size = UDim2.fromScale(sz, sz)
-    f.BackgroundColor3 = col; f.BackgroundTransparency = math.clamp(tr, 0.06, 0.95); f.BorderSizePixel = 0; f.Parent = root
-    local c = Instance.new("UICorner"); c.CornerRadius = UDim.new(0.5, 0); c.Parent = f
+  -- the body: a deep indigo disc with a soft feathered rim (one smooth image, no steps), lit from within by a softer, lighter centre
+  local function img(name, x, y, w, hgt, col, tr, kind, z)
+    local il = Instance.new("ImageLabel"); il.Name = name; il.AnchorPoint = Vector2.new(0.5, 0.5); il.Position = UDim2.fromScale(x, y); il.Size = UDim2.fromScale(w, hgt)
+    il.BackgroundTransparency = 1; il.ImageColor3 = col; il.ImageTransparency = tr; local c = X.img(kind); if c then il.ImageContent = c end; il.ZIndex = z or 1; il.Parent = root
+    return il
   end
+  img("Body", 0.5, 0.5, 1.0, 1.0, C(16, 16, 52), 0.02, "disc", 1)
+  img("Body2", 0.5, 0.5, 0.8, 0.8, C(26, 26, 76), 0.15, "disc", 1)
   -- the inner light and the milky band
   local function blob(name, x, y, w, hgt, rot, col, tr, img)
     local il = Instance.new("ImageLabel"); il.Name = name; il.AnchorPoint = Vector2.new(0.5, 0.5); il.Position = UDim2.fromScale(x, y); il.Size = UDim2.fromScale(w, hgt)
     il.Rotation = rot or 0; il.BackgroundTransparency = 1; il.ImageColor3 = col; il.ImageTransparency = tr; if img then il.ImageContent = img end; il.ZIndex = 2; il.Parent = root
     return il
   end
-  blob("InnerLight", 0.5, 0.5, 0.75, 0.75, 0, C(120, 130, 240), 0.55, glowImg)
-  blob("Milky", 0.5, 0.5, 0.95, 0.22, 32, C(170, 176, 250), 0.6, glowImg)
-  blob("Milky2", 0.46, 0.53, 0.6, 0.1, 32, C(220, 224, 255), 0.65, glowImg)
+  blob("InnerLight", 0.5, 0.5, 0.7, 0.7, 0, C(70, 76, 170), 0.5, glowImg)
+  blob("Milky", 0.5, 0.5, 0.95, 0.2, 32, C(120, 128, 210), 0.68, glowImg)
+  blob("Milky2", 0.46, 0.53, 0.6, 0.08, 32, C(190, 196, 240), 0.72, glowImg)
   -- stars inside: many small glints, a few bigger ones, denser along the milky band
   local rng = Random.new(11)
   local stars = {}
