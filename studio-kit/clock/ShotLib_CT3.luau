@@ -288,14 +288,14 @@ end, {t0 = 92.868, t1 = K.LS[46], far = 0.35, focus = 4.4, focusR = 2.5})
 
 -- ===================== 846 He pulled a second golden key from his collar (medium, slight push; it glints) =====================
 local DRAW0, DRAW1 = 94.7, 95.75
-local function kingKey(S, kg, draw, turn)
+local function kingKey(S, kg, draw, turn, over)
   local kc = kg:FindFirstChild("ChainKey"); if not kc then return end
   CA.kingKey(kg, draw > 0.02 and 1 or 0)
   local rh = kg:FindFirstChild("RightHand"); local ut = kg:FindFirstChild("UpperTorso")
   if not (rh and ut) then return end
   local collar = ut.CFrame * CF(0, ut.Size.Y * 0.42, -ut.Size.Z * 0.4)
   local inHand = rh.CFrame * CF(0, -0.7, -0.3) * ANG(pi, 0, 0) * ANG(0, pi / 2 + (turn or 0) * pi / 2, 0)   -- face-on to him first
-  local keyCF = collar:Lerp(inHand, draw)
+  local keyCF = over or collar:Lerp(inHand, draw)
   local key = kc:FindFirstChild("Key2"); if key then key:PivotTo(keyCF * CF(0, -0.9, 0)) end
   -- the chain hangs from his neck to the key's bow
   local a, b = collar.Position + V3(0, -0.3, 0), (keyCF * CF(0, 0.9, 0)).Position   -- from under the collar, hanging low below his chin
@@ -351,7 +351,13 @@ mk(847, "ct_freeze", function(lt, dur, S, t)
     pose(kg, mix(P.keyRaise, P.keyRaise, 0, lt, 1))
     H.fc(kg, {LeftLipCornerPuller = 0.85, RightLipCornerPuller = 0.55, LeftCheekRaiser = 0.45, RightCheekRaiser = 0.3, LeftEyeClosed = 0.2, RightEyeClosed = 0.15, LeftBrowLowerer = 0.25})
     H.kingEyes(S, kg, 0.55)
-    keyCF = kingKey(S, kg, 1, sm(TURN, TURN + 0.18, t))
+    -- the key held upright beside his face, its crowned bow toward the camera; one quarter turn on TURN
+    local rh = kg:FindFirstChild("RightHand")
+    local grip = rh and rh.Position or kingHead(kg)
+    local cp = S._camPos or (grip + V3(1, 0, 1))
+    local toC = V3(cp.X - grip.X, 0, cp.Z - grip.Z).Unit
+    local up = CFrame.lookAt(grip, grip + toC) * ANG(0, math.pi, 0)
+    keyCF = kingKey(S, kg, 1, 0, (up - up.Position + grip + V3(0, 1.75, 0)) * ANG(0, sm(TURN, TURN + 0.18, t) * math.pi / 2, 0))
   end
   local kpos = keyCF and keyCF.Position or SOUP + V3(2, 7, 0)
   local kh = kingHead(kg)
@@ -369,12 +375,13 @@ mk(847, "ct_freeze", function(lt, dur, S, t)
   -- ONE move: low in front of him (between him and the dragon, off the line), looking up at his sly face and the raised key;
   -- as the ring fires, the camera tilts up after it to the dragon high above
   local dh = V3(dir.X, 0, dir.Z).Unit; local side = dh:Cross(V3(0, 1, 0))
-  local cam = V3(kh.X, KINGSTAND.Y, kh.Z) + dh * H.knob(1, 4.2) + side * H.knob(2, 2.6) + V3(0, H.knob(3, 2.0), 0)
+  local cam = V3(kh.X, KINGSTAND.Y, kh.Z) + dh * H.knob(1, 6.5) + side * H.knob(2, 3.6) + V3(0, H.knob(3, 1.6), 0)
+  S._camPos = cam
   H.hideNear(cam, 12); H.birdClear(cam, 10)
-  local a0 = kh:Lerp(kpos, H.knob(4, 0.45))
+  local a0 = kh:Lerp(kpos + V3(0, 0.6, 0), H.knob(4, 0.45))
   local w = sm(TURN + 0.15 - K.LS[47], TURN + 1.0 - K.LS[47], lt)
   local aim = a0:Lerp(eye, w)
-  return look(cam, aim), lerp(H.knob(5, 58), H.knob(6, 64), w), 0.001 + 0.004 * (w - w * w)
+  return look(cam, aim), lerp(H.knob(5, 48), H.knob(6, 62), w), 0.001 + 0.004 * (w - w * w)
 end, {far = 0.05, focus = 4.5, focusR = 200})
 
 -- ===================== 848 Under my feet, the frozen (the kid's shocked face as he looks down; a fast tilt down past his shoes to the scales) =====================
