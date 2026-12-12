@@ -289,45 +289,54 @@ end
 -- returns the clock-face centre CF (facing out of the south face) for the hands
 local function clockFace(par, cf, r, name)
   local F = K.model(name or "ClockFace", par)
-  -- cf: centre, LookVector = out of the wall
-  local dial = part(F, "Dial", V3(0.4, r * 2, r * 2), cf * ANG(0, rad(90), 0), BLUE, M.SmoothPlastic, CYLT)
-  dial.Material = M.Glass; dial.Reflectance = 0.05; dial.Transparency = 0
-  local star = part(F, "DialInner", V3(0.42, r * 1.24, r * 1.24), cf * CF(0, 0, 0.02) * ANG(0, rad(90), 0), C(46, 92, 180), M.SmoothPlastic, CYLT)
-  -- stars painted on the blue
+  -- cf: centre, LookVector = out of the wall. out(z) = z studs in front of the wall plane.
+  local function out(z) return cf * CF(0, 0, -z) end
+  local DIAL, DIAL2, DIAL3 = C(22, 46, 116), C(30, 62, 146), C(40, 80, 170)
+  part(F, "Dial", V3(0.6, r * 2, r * 2), out(0) * ANG(0, rad(90), 0), DIAL, M.SmoothPlastic, CYLT)
+  part(F, "DialField", V3(0.05, r * 1.25, r * 1.25), out(0.31) * ANG(0, rad(90), 0), DIAL2, M.SmoothPlastic, CYLT)
+  part(F, "DialHeart", V3(0.05, r * 0.5, r * 0.5), out(0.32) * ANG(0, rad(90), 0), DIAL3, M.SmoothPlastic, CYLT)
+  -- a gilt sunburst round the hub and painted stars on the blue
+  for k = 0, 15 do part(F, "Ray", V3(0.22, r * 0.2, 0.05), out(0.33) * ANG(0, 0, rad(k * 22.5)) * CF(0, r * 0.2, 0), C(232, 190, 96), M.Metal) end
   local rng = Random.new(12)
-  for i = 1, 26 do local a = rng:NextNumber(0, 2 * pi); local rr = rng:NextNumber(r * 0.2, r * 0.6); local s = rng:NextNumber(0.25, 0.5)
-    part(F, "Star", V3(s, s, 0.08), cf * CF(cos(a) * rr, sin(a) * rr, 0.24) * ANG(0, 0, rad(45)), C(250, 220, 120), M.Neon) end
-  -- the gold chapter ring and the outer rim
+  for i = 1, 22 do local a = rng:NextNumber(0, 2 * pi); local rr = rng:NextNumber(r * 0.34, r * 0.58); local s = rng:NextNumber(0.25, 0.42)
+    part(F, "Star", V3(s, s, 0.05), out(0.33) * CF(cos(a) * rr, sin(a) * rr, 0) * ANG(0, 0, rad(45)), C(236, 206, 120), M.Metal) end
+  -- the gold chapter ring and the gilded rim; a carved stone surround behind
   local ring = Instance.new("Model"); ring.Name = "Rim"; ring.Parent = F
-  K.ring(ring, "RimSeg", cf * ANG(rad(90), 0, 0), r + 0.2, 1.0, GOLD, M.Metal, 48)
-  K.ring(ring, "ChapterSeg", cf * CF(0, 0, 0.1) * ANG(rad(90), 0, 0), r * 0.66, 0.35, GOLD, M.Metal, 40)
-  K.ring(ring, "OuterSeg", cf * CF(0, 0, -0.2) * ANG(rad(90), 0, 0), r + 1.4, 1.6, STONE2, M.Limestone, 48)
-  -- numerals and minute marks
+  K.ring(ring, "RimSeg", out(0.3) * ANG(rad(90), 0, 0), r + 0.15, 1.0, GOLD, M.Metal, 56)
+  K.ring(ring, "ChapterSeg", out(0.34) * ANG(rad(90), 0, 0), r * 0.64, 0.32, GOLD, M.Metal, 48)
+  K.ring(ring, "InnerSeg", out(0.34) * ANG(rad(90), 0, 0), r * 0.96, 0.22, GOLD, M.Metal, 56)
+  K.ring(ring, "OuterSeg", out(0.05) * ANG(rad(90), 0, 0), r + 1.5, 1.8, C(232, 214, 182), M.Limestone, 56)
+  -- numerals and minute marks (clockwise as you look at the face)
   for i = 0, 59 do
     local a = rad(i * 6)
     local d = V3(-sin(a), cos(a), 0)
     local big = (i % 5 == 0)
-    part(F, big and "HourMark" or "MinMark", V3(big and 0.5 or 0.18, big and 1.3 or 0.6, 0.12), cf * CF(d * (r - 0.9)) * CF(0, 0, 0.26) * ANG(0, 0, a), GOLD, M.Metal)
+    part(F, big and "HourMark" or "MinMark", V3(big and 0.55 or 0.2, big and 1.1 or 0.5, 0.08), out(0.35) * CF(d * (r - 0.55)) * ANG(0, 0, a), GOLD, M.Metal)
     if big then
       local h = i / 5
-      W.label(F, "Numeral", cf * CF(d * (r * 0.83)) * CF(0, 0, 0.27), 3.4, 2.3, ROMAN[h + 1], GOLD, nil, Enum.NormalId.Front)
+      local lab = W.label(F, "Numeral", out(0.37) * CF(d * (r * 0.79)), 4.6, 3.0, ROMAN[h + 1], C(255, 214, 96), Font.new("rbxasset://fonts/families/Merriweather.json", Enum.FontWeight.Heavy), Enum.NormalId.Front)
+      local tl = lab:FindFirstChildOfClass("SurfaceGui"):FindFirstChildOfClass("TextLabel"); tl.TextStrokeColor3 = C(60, 36, 12); tl.TextStrokeTransparency = 0.35
     end
   end
-  -- hub and the two hands (both at XII); "MinuteHand" / "HourHand" models pivot round the hub
-  ball(F, "Hub", 1.4, (cf * CF(0, 0, 0.7)).Position, GOLD, M.Metal)
+  -- hub and the two hands (both at XII): dark iron under gold so they read from the square
   local function hand(name, len, w, z)
     local h = K.model(name, F)
-    local base = cf * CF(0, 0, z)
-    part(h, "Shaft", V3(w, len, 0.2), base * CF(0, len / 2, 0), GOLD, M.Metal)
-    part(h, "Spade", V3(w * 2.6, w * 2.6, 0.22), base * CF(0, len * 0.82, 0) * ANG(0, 0, rad(45)), GOLD, M.Metal)
-    part(h, "Tip", V3(w * 0.5, len * 0.14, 0.2), base * CF(0, len * 1.04, 0), GOLD, M.Metal)
-    part(h, "Tail", V3(w * 1.2, len * 0.22, 0.2), base * CF(0, -len * 0.11, 0), GOLD, M.Metal)
-    part(h, "TailDisc", V3(0.2, w * 2.4, w * 2.4), base * CF(0, -len * 0.24, 0) * ANG(0, rad(90), 0), GOLD, M.Metal, CYLT)
-    h:SetAttribute("Hub", base.Position); h.WorldPivot = base
+    local base = out(z)
+    part(h, "ShaftBack", V3(w * 1.5, len * 0.96, 0.12), base * CF(0, len * 0.48, 0.08), C(30, 28, 34), M.Metal)
+    part(h, "Shaft", V3(w, len, 0.16), base * CF(0, len / 2, 0), GOLD, M.Metal)
+    part(h, "SpadeBack", V3(w * 3.4, w * 3.4, 0.12), base * CF(0, len * 0.8, 0.08) * ANG(0, 0, rad(45)), C(30, 28, 34), M.Metal)
+    part(h, "Spade", V3(w * 2.8, w * 2.8, 0.18), base * CF(0, len * 0.8, 0) * ANG(0, 0, rad(45)), GOLD, M.Metal)
+    part(h, "Tip", V3(w * 0.55, len * 0.16, 0.16), base * CF(0, len * 1.04, 0), GOLD, M.Metal)
+    for k = 0, 9 do local a = rad(k * 36); part(h, "Scroll", V3(w * 0.45, w * 0.7, 0.16), base * CF(cos(a) * w * 1.3, len * 0.42 + sin(a) * w * 1.3, 0) * ANG(0, 0, a), GOLD, M.Metal) end
+    part(h, "Tail", V3(w * 1.2, len * 0.22, 0.16), base * CF(0, -len * 0.11, 0), GOLD, M.Metal)
+    part(h, "TailDisc", V3(0.18, w * 2.6, w * 2.6), base * CF(0, -len * 0.24, 0) * ANG(0, rad(90), 0), GOLD, M.Metal, CYLT)
+    h:SetAttribute("Z", z); h.WorldPivot = base
     return h
   end
-  hand("HourHand", r * 0.52, 0.7, 0.45)
-  hand("MinuteHand", r * 0.78, 0.5, 0.6)
+  hand("HourHand", r * 0.52, 0.75, 0.55)
+  hand("MinuteHand", r * 0.8, 0.55, 0.8)
+  part(F, "Hub", V3(0.5, 1.8, 1.8), out(1.05) * ANG(0, rad(90), 0), GOLD, M.Metal, CYLT)
+  ball(F, "HubCap", 0.9, (out(1.3)).Position, C(255, 220, 120), M.Metal)
   F:SetAttribute("Centre", cf.Position); F:SetAttribute("Normal", cf.LookVector); F:SetAttribute("R", r)
   return F
 end
@@ -337,18 +346,25 @@ function W.setHands(face, minuteDeg, hourDeg)
   if not face then return end
   local c, n = face:GetAttribute("Centre"), face:GetAttribute("Normal")
   local base = CFrame.lookAt(c, c + n)
-  for _, pair in ipairs({{"MinuteHand", minuteDeg or 0, 0.6}, {"HourHand", hourDeg or 0, 0.45}}) do
+  for _, pair in ipairs({{"MinuteHand", minuteDeg or 0}, {"HourHand", hourDeg or 0}}) do
     local h = face:FindFirstChild(pair[1])
-    if h then h:PivotTo(base * CF(0, 0, pair[3]) * ANG(0, 0, rad(pair[2]))) end
+    if h then h:PivotTo(base * CF(0, 0, -(h:GetAttribute("Z") or 0.6)) * ANG(0, 0, rad(pair[2]))) end
   end
 end
 
 function W.tower(par)
   local Tw = K.model("ClockTower", par)
   local c = TW
+  local HONEY = C(236, 206, 158)
   local function blockT(name, size, pos, col, mat, tk)
     local p = part(Tw, name, size, CF(pos), col or STONE, mat or M.Limestone)
-    tex(p, tk or "quay", 5, (col or STONE):Lerp(C(255, 255, 255), 0.45))
+    tex(p, tk or "quay", 4, col and col:Lerp(HONEY, 0.5) or HONEY)
+    return p
+  end
+  local TRIM = C(226, 204, 166)
+  local function trim(name, size, cf0, col)
+    local p = part(Tw, name, size, cf0, col or TRIM, M.Limestone)
+    tex(p, "quay", 2.5, C(246, 228, 196))
     return p
   end
   -- plinth (rusticated) and the steps up to the door
@@ -356,12 +372,37 @@ function W.tower(par)
   blockT("BaseBand", V3(31.4, 4.8, 31.4), c + V3(0, 3.6, 0), STONED, M.Slate)
   -- shaft with string courses and corner quoins
   blockT("Shaft", V3(30, 68.8, 30), c + V3(0, 35.6, 0))
-  for y = 22, 66, 16 do part(Tw, "Course", V3(31.2, 1.2, 31.2), CF(c + V3(0, y, 0)), STONE2, M.Limestone) end
+  for y = 22, 66, 16 do trim("Course", V3(31.4, 1.3, 31.4), CF(c + V3(0, y, 0))); part(Tw, "CourseShadow", V3(31.0, 0.4, 31.0), CF(c + V3(0, y - 0.85, 0)), C(150, 126, 96), M.Limestone) end
+  -- depth: two pilaster strips on every face of the shaft (three bays), stepped corner buttresses at the base
+  for _, f in ipairs({V3(0, 0, 1), V3(1, 0, 0), V3(-1, 0, 0), V3(0, 0, -1)}) do
+    local side = f:Cross(V3(0, 1, 0))
+    for _, k in ipairs({-1, 1}) do
+      local p = c + f * 15.5 + side * k * 6.5 + V3(0, 38, 0)
+      trim("Pilaster", V3(2.2, 60, 1.0), CFrame.lookAt(p, p + f), C(222, 198, 158))
+    end
+    -- a carved shield with the golden key and crown above every face's lowest course (the king's arms)
+    local sp = c + f * 15.9 + V3(0, 28.5, 0)
+    local sh = trim("Shield", V3(4.6, 5.6, 0.8), CFrame.lookAt(sp, sp + f), C(214, 188, 150))
+    local skf = CFrame.lookAt(sp + f * 0.5, sp + f * 2)
+    part(Tw, "ShieldField", V3(3.8, 4.6, 0.1), skf, C(40, 70, 140), M.SmoothPlastic)
+    part(Tw, "ShieldKey", V3(0.45, 3.0, 0.12), skf * CF(0, -0.3, -0.05), GOLD, M.Metal)
+    K.ring(Tw, "ShieldBow", skf * CF(0, 1.45, -0.05) * ANG(rad(90), 0, 0), 0.65, 0.3, GOLD, M.Metal, 14)
+    part(Tw, "ShieldBit", V3(0.9, 0.4, 0.12), skf * CF(0.45, -1.6, -0.05), GOLD, M.Metal)
+    part(Tw, "ShieldCrown", V3(1.6, 0.5, 0.12), skf * CF(0, 2.3, -0.05), GOLD, M.Metal)
+  end
+  for _, sx in ipairs({-1, 1}) do for _, sz in ipairs({-1, 1}) do
+    for k = 0, 2 do
+      local w = 5.2 - k * 1.2
+      local h = 8 - k * 1.5
+      local y = 1.2 + k * 7 + h / 2
+      trim("Buttress", V3(w, h, w), CF(c + V3(sx * (15.8 + (2 - k) * 0.6), y, sz * (15.8 + (2 - k) * 0.6))), C(214, 190, 150))
+    end
+  end end
   for _, sx in ipairs({-1, 1}) do for _, sz in ipairs({-1, 1}) do
     for k = 0, 16 do
       local y = 3.2 + k * 4
       local big = k % 2 == 0
-      local q = part(Tw, "Quoin", V3(big and 4.4 or 2.6, 3.8, big and 2.6 or 4.4), CF(c + V3(sx * (15 - (big and 1.9 or 1) + 0.6), y, sz * (15 - (big and 1 or 1.9) + 0.6))), C(236, 222, 194), M.Limestone)
+      local q = trim("Quoin", V3(big and 4.4 or 2.6, 3.8, big and 2.6 or 4.4), CF(c + V3(sx * (15 - (big and 1.9 or 1) + 0.6), y, sz * (15 - (big and 1 or 1.9) + 0.6))))
     end
   end end
   -- slit windows up the shaft (all four faces)
@@ -369,14 +410,16 @@ function W.tower(par)
     for _, y in ipairs({30, 46, 60}) do
       local p = c + f[1] * 15.1 + V3(0, y, 0)
       local w = part(Tw, "Slit", V3(1.6, 5, 0.4), CFrame.lookAt(p, p + f[1]), C(36, 30, 28), M.Slate)
-      part(Tw, "SlitArch", V3(2.6, 0.8, 0.6), CFrame.lookAt(p + V3(0, 2.8, 0), p + V3(0, 2.8, 0) + f[1]), C(236, 222, 194), M.Limestone)
+      trim("SlitArch", V3(2.8, 0.9, 0.7), CFrame.lookAt(p + V3(0, 2.9, 0), p + V3(0, 2.9, 0) + f[1]))
+      trim("SlitSill", V3(2.8, 0.5, 0.8), CFrame.lookAt(p + V3(0, -2.7, 0), p + V3(0, -2.7, 0) + f[1]))
     end
   end
   -- the wide oak door (arched), iron studs and bands, a lantern each side
   local D = K.model("OakDoor", Tw)
   local dz = c.Z + 15.2
-  part(D, "DoorArch", V3(14, 2.2, 1.2), CF(c.X, 14.4, dz + 0.2), C(236, 222, 194), M.Limestone)
-  for _, sx in ipairs({-1, 1}) do part(D, "DoorJamb", V3(2, 13.4, 1.4), CF(c.X + sx * 6.2, 7.9, dz + 0.2), C(236, 222, 194), M.Limestone) end
+  trim("DoorArch", V3(14.4, 2.4, 1.6), CF(c.X, 14.4, dz + 0.3))
+  trim("DoorHood", V3(16, 0.9, 2.4), CF(c.X, 16.0, dz + 0.6))
+  for _, sx in ipairs({-1, 1}) do trim("DoorJamb", V3(2.2, 13.4, 1.6), CF(c.X + sx * 6.3, 7.9, dz + 0.3)) end
   local leafCol = OAK
   for _, sx in ipairs({-1, 1}) do
     local lf = part(D, "DoorLeaf", V3(5.2, 12, 0.8), CF(c.X + sx * 2.65, 7.2, dz + 0.1), leafCol, M.WoodPlanks)
@@ -393,7 +436,7 @@ function W.tower(par)
   -- the iron gear door (east of the oak door): a riveted iron plate with a big gear emblem
   local G = K.model("GearDoor", Tw)
   local gx = c.X + 10.5
-  part(G, "GearFrame", V3(6.4, 9.4, 0.9), CF(gx, 5.9, dz + 0.2), C(236, 222, 194), M.Limestone)
+  trim("GearFrame", V3(6.6, 9.6, 1.0), CF(gx, 5.9, dz + 0.25))
   local plate = part(G, "GearPlate", V3(5.2, 8.2, 0.6), CF(gx, 5.9, dz + 0.55), C(70, 72, 80), M.DiamondPlate)
   for k = 0, 11 do local a = rad(k * 30); part(G, "Tooth", V3(0.7, 0.7, 0.4), CF(gx + sin(a) * 2.0, 6.8 + cos(a) * 2.0, dz + 0.95) * ANG(0, 0, -a), C(96, 98, 106), M.Metal) end
   part(G, "GearDisc", V3(0.4, 3.6, 3.6), CF(gx, 6.8, dz + 0.9) * ANG(0, rad(90), 0), C(96, 98, 106), M.Metal, CYLT)
@@ -404,10 +447,16 @@ function W.tower(par)
   blockT("ClockStage", V3(34, 36, 34), c + V3(0, 88, 0))
   for i = -3, 3 do for _, f in ipairs({{V3(0, 0, 1), V3(1, 0, 0)}, {V3(1, 0, 0), V3(0, 0, 1)}, {V3(-1, 0, 0), V3(0, 0, 1)}, {V3(0, 0, -1), V3(1, 0, 0)}}) do
     local p = c + f[1] * 15.6 + f[2] * (i * 4.4) + V3(0, 68.6, 0)
-    wedge(Tw, "Corbel", V3(1.6, 2.6, 2.2), CFrame.lookAt(p, p - f[1]) * ANG(0, 0, pi), STONE2, M.Limestone)
+    wedge(Tw, "Corbel", V3(1.6, 2.6, 2.2), CFrame.lookAt(p, p - f[1]) * ANG(0, 0, pi), C(214, 190, 150), M.Limestone)
   end end
-  part(Tw, "StageCourseLo", V3(35.4, 1.4, 35.4), CF(c + V3(0, 70.4, 0)), STONE2, M.Limestone)
-  part(Tw, "StageCourseHi", V3(35.6, 1.8, 35.6), CF(c + V3(0, 106.2, 0)), STONE2, M.Limestone)
+  trim("StageCourseLo", V3(35.6, 1.6, 35.6), CF(c + V3(0, 70.4, 0)))
+  trim("StageCourseHi", V3(36.4, 2.2, 36.4), CF(c + V3(0, 106.3, 0)))
+  trim("StageCornice", V3(37.4, 1.0, 37.4), CF(c + V3(0, 107.6, 0)))
+  part(Tw, "FriezeBand", V3(34.3, 2.4, 34.3), CF(c + V3(0, 103.6, 0)), C(40, 70, 140), M.SmoothPlastic)
+  for _, f in ipairs({V3(0, 0, 1), V3(1, 0, 0), V3(-1, 0, 0), V3(0, 0, -1)}) do
+    local side = f:Cross(V3(0, 1, 0))
+    for k = -7, 7 do ball(Tw, "FriezeStud", 0.7, c + f * 17.2 + side * k * 2.2 + V3(0, 103.6, 0), GOLD, M.Metal) end
+  end
   -- clock faces on all four sides (the south face is the hero face)
   local faces = K.folder("Clocks", Tw)
   for _, f in ipairs({{V3(0, 0, 1), "ClockS"}, {V3(1, 0, 0), "ClockE"}, {V3(-1, 0, 0), "ClockW"}, {V3(0, 0, -1), "ClockN"}}) do
@@ -416,7 +465,7 @@ function W.tower(par)
     -- carved surround
     for _, sx in ipairs({-1, 1}) do
       local p = cc + f[1] * 0.3 + (f[1]:Cross(V3(0, 1, 0))) * sx * 15.2
-      part(Tw, "Pilaster", V3(2.2, 34, 1.2), CFrame.lookAt(p, p + f[1]), C(236, 222, 194), M.Limestone)
+      trim("ClockPilaster", V3(2.4, 34, 1.4), CFrame.lookAt(p, p + f[1]))
     end
   end
   -- the bird's nest wedged in the south hands (twigs, a straw cup, two eggs)
@@ -443,7 +492,7 @@ function W.tower(par)
   for _, sx in ipairs({-1, 1}) do for _, sz in ipairs({-1, 1}) do
     blockT("BelfryPier", V3(6, 22, 6), bc + V3(sx * 11, 0, sz * 11), STONE)
     local pin = c + V3(sx * 13.5, 131, sz * 13.5)
-    part(Tw, "Pinnacle", V3(3, 6, 3), CF(pin + V3(0, 3, 0)), STONE2, M.Limestone)
+    part(Tw, "Pinnacle", V3(3, 6, 3), CF(pin + V3(0, 3, 0)), C(214, 190, 150), M.Limestone)
     local cone = wedge(Tw, "PinnacleTop", V3(3, 4, 1.5), CF(pin + V3(0, 8, 0.75)), SLATE, M.Slate)
     wedge(Tw, "PinnacleTop", V3(3, 4, 1.5), CF(pin + V3(0, 8, -0.75)) * ANG(0, pi, 0), SLATE, M.Slate)
     ball(Tw, "PinnacleBall", 1.0, pin + V3(0, 10.4, 0), GOLD, M.Metal)
@@ -452,10 +501,10 @@ function W.tower(par)
     local side = f:Cross(V3(0, 1, 0))
     local p = bc + f * 13 + V3(0, 9, 0)
     part(Tw, "BelfryLintel", V3(16, 4, 3), CFrame.lookAt(p, p + f), STONE, M.Limestone)
-    part(Tw, "BelfrySill", V3(16, 1.4, 3.4), CFrame.lookAt(bc + f * 13 + V3(0, -10.4, 0), bc + f * 13 + V3(0, -10.4, 0) + f), STONE2, M.Limestone)
+    part(Tw, "BelfrySill", V3(16, 1.4, 3.4), CFrame.lookAt(bc + f * 13 + V3(0, -10.4, 0), bc + f * 13 + V3(0, -10.4, 0) + f), C(214, 190, 150), M.Limestone)
     part(Tw, "Louver", V3(10, 0.4, 2), CFrame.lookAt(bc + f * 12.4 + V3(0, -6, 0), bc + f * 12.4 + V3(0, -6, 0) + f) * ANG(rad(-25), 0, 0), C(90, 64, 44), M.Wood)
   end
-  part(Tw, "BelfryFloor", V3(28, 1.4, 28), CF(bc + V3(0, -10.6, 0)), STONE2, M.Limestone)
+  part(Tw, "BelfryFloor", V3(28, 1.4, 28), CF(bc + V3(0, -10.6, 0)), C(214, 190, 150), M.Limestone)
   part(Tw, "BelfryCeil", V3(29, 3, 29), CF(bc + V3(0, 12.5, 0)), STONE, M.Limestone)
   local bell = ell(Tw, "Bell", V3(9, 9, 9), CF(bc + V3(0, 1.5, 0)), C(176, 128, 56), M.Metal)
   part(Tw, "BellLip", V3(1.2, 10.2, 10.2), CF(bc + V3(0, -2.2, 0)) * ANG(0, 0, rad(90)), C(166, 118, 50), M.Metal, CYLT)
@@ -469,7 +518,7 @@ function W.tower(par)
     local s0 = 30.6 * (1 - u) + 0.6
     local p = part(Tw, "SpireCourse", V3(s0, H / 24 + 0.15, s0), CF(c.X, sb + (i + 0.5) * H / 24, c.Z), (i % 2 == 0) and SLATE or SLATE:Lerp(C(40, 50, 70), 0.25), M.Slate)
   end
-  part(Tw, "SpireBand", V3(31, 1.4, 31), CF(c.X, sb + 0.4, c.Z), STONE2, M.Limestone)
+  part(Tw, "SpireBand", V3(31, 1.4, 31), CF(c.X, sb + 0.4, c.Z), C(214, 190, 150), M.Limestone)
   local tip = V3(c.X, sb + H, c.Z)
   part(Tw, "FinialRod", V3(0.5, 10, 0.5), CF(tip + V3(0, 5, 0)), GOLD, M.Metal)
   ball(Tw, "FinialOrb", 2.2, tip + V3(0, 2.4, 0), GOLD, M.Metal)
@@ -568,7 +617,9 @@ function W.castle(par)
     local m = keep:Clone()
     for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") then d.Anchored = true end end
     local cf, sz = m:GetBoundingBox()
-    m:PivotTo(CF(O.X + 330, 100 + sz.Y / 2 - 6, O.Z - 520) * ANG(0, rad(200), 0) * cf:ToObjectSpace(m:GetPivot()))
+    m:PivotTo(CF(O.X + 330, 96 + sz.Y / 2, O.Z - 520) * ANG(0, rad(200), 0) * cf:ToObjectSpace(m:GetPivot()))
+    T:FillBlock(CF(O.X + 330, 98, O.Z - 520), V3(sz.X + 30, 8, sz.Z + 30), M.LeafyGrass)
+    T:FillBlock(CF(O.X + 330, 80, O.Z - 520), V3(sz.X + 70, 30, sz.Z + 70), M.Grass)
     m.Name = "Keep"; m.Parent = Cs
   end
   return Cs
@@ -715,7 +766,7 @@ function W.stairwell(par)
   for i = 0, 31 do
     local a = (i / 32) * 2 * pi
     local p = I + V3(cos(a) * (R + 0.9), H / 2, sin(a) * (R + 0.9))
-    local s = part(S, "WellWall", V3(2.6, H, 2 * pi * (R + 0.9) / 32 + 0.3), CFrame.lookAt(p, I + V3(0, H / 2, 0)) * ANG(0, rad(90), 0), STONE2, M.Limestone)
+    local s = part(S, "WellWall", V3(2.6, H, 2 * pi * (R + 0.9) / 32 + 0.3), CFrame.lookAt(p, I + V3(0, H / 2, 0)) * ANG(0, rad(90), 0), C(214, 190, 150), M.Limestone)
     tex(s, "quay", 4, C(250, 236, 210))
   end
   -- 3.5 turns of steps, 26 per turn, each 1.2 high; the deepest steps fade into shadow
@@ -801,11 +852,11 @@ function W.gearRoom(par)
   -- room 44 x 30 x 40; floor planks, stone walls, roof beams; the back of the clock face is the south wall's round window
   local fl = part(G, "Floor", V3(44, 1, 40), CF(I + V3(0, -0.5, 0)), C(132, 96, 64), M.WoodPlanks); tex(fl, "drift", 4, C(190, 150, 110), {Enum.NormalId.Top})
   for _, w in ipairs({{V3(-22.5, 15, 0), V3(1, 30, 40)}, {V3(22.5, 15, 0), V3(1, 30, 40)}, {V3(0, 15, -20.5), V3(46, 30, 1)}}) do
-    local p = part(G, "Wall", w[2], CF(I + w[1]), STONE2, M.Limestone); tex(p, "quay", 5, C(240, 222, 192))
+    local p = part(G, "Wall", w[2], CF(I + w[1]), C(214, 190, 150), M.Limestone); tex(p, "quay", 5, C(240, 222, 192))
   end
   -- south wall with the clock-face window (from inside: the dial is translucent, lit by the sun)
   local sw = I + V3(0, 15, 20.5)
-  local swall = part(G, "SouthWall", V3(46, 30, 1), CF(sw + V3(0, 0, 0.5)), STONE2, M.Limestone); tex(swall, "quay", 5, C(240, 222, 192))
+  local swall = part(G, "SouthWall", V3(46, 30, 1), CF(sw + V3(0, 0, 0.5)), C(214, 190, 150), M.Limestone); tex(swall, "quay", 5, C(240, 222, 192))
   local glow = part(G, "FaceGlow", V3(0.3, 20, 20), CF(sw + V3(0, 0, -0.1)) * ANG(0, rad(90), 0), C(226, 238, 255), M.Neon, CYLT); glow.Transparency = 0.12
   local win = part(G, "FaceWindow", V3(0.3, 20.4, 20.4), CF(sw + V3(0, 0, -0.35)) * ANG(0, rad(90), 0), C(150, 186, 236), M.Glass, CYLT); win.Transparency = 0.55
   K.ring(G, "FaceFrame", CF(sw + V3(0, 0, -0.4)) * ANG(rad(90), 0, 0), 10.3, 0.9, C(110, 84, 60), M.CorrodedMetal, 40)
