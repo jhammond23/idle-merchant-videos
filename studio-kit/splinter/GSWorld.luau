@@ -599,7 +599,7 @@ function W.dressing(par)
   end
   -- bunting across the square and the road
   local bb = K.folder("Bunting", par)
-  for _, z in ipairs({-34, 46}) do W.bunting(bb, O + V3(-74, 27, z), O + V3(74, 27, z + 8), {seed = z, sag = 5, fh = 2.4, gap = 3.2}) end
+  for _, z in ipairs({46}) do W.bunting(bb, O + V3(-74, 27, z), O + V3(74, 27, z + 8), {seed = z, sag = 5, fh = 2.4, gap = 3.2}) end
   W.bunting(bb, O + V3(-74, 25, -60), O + V3(-30, 30, -66), {seed = 2, sag = 2, fh = 2.4, gap = 3.2}); W.bunting(bb, O + V3(74, 25, -60), O + V3(30, 30, -66), {seed = 5, sag = 2, fh = 2.4, gap = 3.2})
   -- market stalls, barrels, crates along the square edges
   local stalls = {{V3(-60, 0, -36), 90}, {V3(-60, 0, -6), 90}, {V3(-60, 0, 24), 90}, {V3(-40, 0, 54), 0}, {V3(40, 0, 54), 0}, {V3(60, 0, 30), -90}, {V3(60, 0, -34), -90}}

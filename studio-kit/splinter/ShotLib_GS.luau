@@ -300,15 +300,21 @@ local function wind(w, yaw, ph) pcall(W.wind, w, yaw, ph) end
 
 -- ===================== SHOTS =====================
 -- 701 FRAME 0: the kid hangs on the rising thumb above the rooftops, the hill half sat up behind the wall, the king small below
+local function holdWrist(g, rise)
+  HG.pose(g, {sit = 0, rightArm = "rise", rise = rise})
+  local palm = gpart(g, "Palm")
+  return g.Root.CFrame:ToObjectSpace(palm.WorldCFrame) * CF(0, -10, 20)
+end
+L.holdWrist = holdWrist
 mk(701, "gs_f0", function(lt, dur, S, t)
-  local g = gpose(S, {sit = 0.56 + 0.03 * sm(0, 1.4, lt), slide = 0.62 + 0.08 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.91 + 0.02 * sm(0, 1.4, lt), blink = 0.15})
+  local g = gpose(S, {sit = 0.5 + 0.03 * sm(0, 1.4, lt), slide = 0.55 + 0.08 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.62, blink = 0.2, headPitch = -6, headYaw = -45, brow = 0.3})
   hangKid(S, g, t, 1.2)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.gasp, P.lookup, 0.5, t, 1)); face(kg, "shock") end
   crowd(t, "gasp")
   local gr = gripCF(g).Position
-  local cam = O + V3(34, 2.4, -46) + V3(-2, 0.6, 1) * sm(-0.5, 1.4, lt)
-  return look(cam, gr:Lerp(O + V3(-40, 120, 120), 0.35) + V3(0, -12, 0)), 68, 0.002
-end, {settle = 3})
+  local cam = O + V3(16, 2.2, -62) + V3(-1, 0.4, 1.5) * sm(-0.5, 1.4, lt)
+  return look(cam, O + V3(-2, 62, 70)), 70, 0.002
+end, {settle = 3, init = function(S) local g = giant(S); if g then S._wr = {R = holdWrist(g, 0.62)} end end})
 
 -- 702 the king charges one coin: low push-in past the bucket rim at the booth, the queue behind
 mk(702, "gs_noon", function(lt, dur, S, t)
@@ -601,6 +607,7 @@ end)
 
 -- 729 THEN THE GREEN HILL SAT UP: extreme low angle from the square, wide; grass and trees sliding; long shadow
 mk(729, "gs_noon", function(lt, dur, S, t)
+  if not S._wr then local g0 = giant(S); if g0 then S._wr = {R = holdWrist(g0, 0.9)} end end
   local u = sm(-0.2, dur + 0.4, lt)
   local g = gpose(S, {sit = lerp(0.0, 0.62, u), slide = lerp(0, 0.72, u), blink = lerp(1, 0.7, u), rightArm = "rise", rise = 0.9})
   hangKid(S, g, t, 0.6)

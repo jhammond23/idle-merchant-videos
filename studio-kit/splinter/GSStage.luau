@@ -139,13 +139,22 @@ local function square(o)
 end
 G.square = square
 
+-- hold the right wrist where a sit-0 rise put it (root-local), so the hand stays over the square while the body sits up
+function G.holdWrist(g, rise)
+  HG.pose(g, {sit = 0, rightArm = "rise", rise = rise})
+  local palm = g:FindFirstChild("Palm", true)
+  return g.Root.CFrame:ToObjectSpace(palm.WorldCFrame) * CF(0, -10, 20)
+end
 G.SHOTS[701] = function()  -- frame 0: the kid on the rising thumb above the rooftops, the hill half sat up, the king small below
-  local g = G.giant({sit = 0.56, rightArm = "rise", rise = 0.91, slide = 0.62, blink = 0.15, headPitch = -14, headYaw = -42, brow = 0.3})
+  local g = G.giant({sit = 0, rightArm = "rise", rise = 0.62, blink = 1})
+  HG.wrists[g] = {R = G.holdWrist(g, 0.62)}
+  HG.pose(g, {sit = 0.5, slide = 0.55, blink = 0.2, headPitch = -6, headYaw = -45, brow = 0.3})
+  G.hideBuried(g, "rise")
   G.pullStep(); bootsAt(0)
   local gr = G.grip(g)
-  local k = kid(gr.Position - V3(0, 6.0, 0) + V3(0.4, 0, 0.9), O + V3(30, 0, -40), "shocked", "hang")
-  k:SetAttribute("Hang", true)
-  king(O + V3(9, 0, -16), O + V3(-30, 60, 120), "gasp")
+  local k = kid(gr.Position - V3(0, 4, 0), gr.Position + V3(0, -4, -10), "shocked", "hang")
+  k:SetAttribute("Hang", true); k:SetAttribute("FaceDir", V3(0, 0, -1))
+  king(O + V3(5, 0, -9), O + V3(-5, 60, 40), "gasp")
   marks({grip = gr.Position})
 end
 G.SHOTS[702] = function() square({boots = false}); boothKing("hero") end
@@ -232,7 +241,7 @@ local function riseStage(r0)
   G.pullStep(); bootsAt(0)
   local gr = G.grip(g)
   local k = kid(gr.Position - V3(0, 6, 0), O + V3(0, 0, 30), "shocked", "hang")
-  k:SetAttribute("Hang", true)
+  k:SetAttribute("Hang", true); k:SetAttribute("FaceDir", V3(0.5, 0, -0.85).Unit)
   boothKing("gasp")
   return g, k
 end
