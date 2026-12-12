@@ -311,6 +311,14 @@ function H.hideNear(p, r)
     if on ~= (m:GetAttribute("Hidden") or false) then m:SetAttribute("Hidden", on or nil); H.hide(m, on) end
   end
 end
+-- hide any townsperson standing within r studs of the camera (so nobody blocks the lens)
+function H.camClear(p, r)
+  for _, m in ipairs(crowdList()) do
+    local hrp = m:FindFirstChild("HumanoidRootPart")
+    local near = hrp and (hrp.Position - p).Magnitude < r + 1.5
+    if near ~= (m:GetAttribute("CamHidden") or false) then m:SetAttribute("CamHidden", near or nil); if not m:GetAttribute("Hidden") then H.hide(m, near) end end
+  end
+end
 function H.unhideAll() for _, m in ipairs(crowdList()) do if m:GetAttribute("Hidden") then m:SetAttribute("Hidden", nil); H.hide(m, false) end end end
 
 -- ===== the drain (world grey) =====
@@ -471,6 +479,7 @@ function H.mk(L, n, light, fn, o)
       if S._cover then ov = {}; for k2, v2 in pairs(o.over or {}) do ov[k2] = v2 end; for k2, v2 in pairs(S._cover) do ov[k2] = v2 end end
       K.light(light, ov)
       local a, b, c = fn(t - t0, t1 - t0, S, t)
+      if a and typeof(a) == "CFrame" then H.camClear(a.Position, o.camClear or 4.5) end
       local ca = workspace:GetAttribute("AUCAM")
       if ca and ca ~= "" then local q = {}; for w in ca:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; a, b, c = look(O + V3(q[1], q[2], q[3]), O + V3(q[4], q[5], q[6])), q[7] or 60, 0.001 end
       return a, b, c
