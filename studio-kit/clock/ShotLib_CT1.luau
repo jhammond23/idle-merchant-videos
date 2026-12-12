@@ -51,7 +51,7 @@ mk(802, "ct_noon", function(lt, dur, S, t)
   local V = lerp(lerp(78, 70, tilt), H.knob(4, 15), z)
   local cam = O + V3(H.knob(1, 9), H.knob(2, 1.6), H.knob(3, 2))
   return look(cam, aim), V, 0.002 + 0.012 * (sm(1.45, 1.6, lt) - sm(1.6, 1.9, lt))
-end, {far = 0.05, focus = 140, focusR = 200})
+end, {far = 0.0, focus = 96, focusR = 50, over = {dof = false}})
 
 -- ===================== 803 I started it: the kid at the top of the tower beside the pendulum as it swings once =====================
 local pendulum = H.pendulum
@@ -99,7 +99,7 @@ end, {init = function(S)
   local f = H.props()
   local apple0 = O + V3(64, 4.4, -18)
   S._cProps = {balls = X.balls(f, 4), apple = K.ball(f, "Apple", 0.7, apple0, C(214, 40, 40), Enum.Material.SmoothPlastic), apple0 = apple0}
-end, far = 0.03, focus = 150, focusR = 200})
+end, far = 0.03, focus = 150, focusR = 200, over = {dof = false}})
 
 -- ===================== 805 the king pays a bag of gold (low angle past the bag, the king grinning) =====================
 mk(805, "ct_noon", function(lt, dur, S, t)

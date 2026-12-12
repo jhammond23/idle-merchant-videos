@@ -118,7 +118,7 @@ mk(840, "ct_freeze", function(lt, dur, S, t)
   kidOnDragon(S, E, lt, {face = "winning"})
   local kg = act(S, "King"); if kg then H.kingFrozen(S, kg, {bag = false}) end
   return look(O + V3(H.knob(1, 150), H.knob(2, 230), H.knob(3, 190)), O + V3(H.knob(4, -14), 10, H.knob(5, -26))), H.knob(6, 64), 0.0004
-end, {far = 0.02, focus = 200, focusR = 300})
+end, {far = 0.02, focus = 200, focusR = 300, over = {dof = false}})
 
 -- ===================== 841 Then, down in the square (the kid's view from the dragon down to the tiny king; slow push) =====================
 mk(841, "ct_freeze", function(lt, dur, S, t)

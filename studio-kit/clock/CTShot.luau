@@ -546,7 +546,9 @@ function H.mk(L, n, light, fn, o)
       if o.init then o.init(S, t1 - t0, t0) end
     end,
     update = function(t, k, S)
-      K.light(light, S._cover or o.over)
+      local ov = o.over
+      if S._cover then ov = {}; for k2, v2 in pairs(o.over or {}) do ov[k2] = v2 end; for k2, v2 in pairs(S._cover) do ov[k2] = v2 end end
+      K.light(light, ov)
       local a, b, c = fn(t - t0, t1 - t0, S, t)
       for _, m in ipairs(S.stage:GetChildren()) do
         if m:GetAttribute("IsKid") and KIDFACE[m] == nil then H.face(m, "overlooked") end

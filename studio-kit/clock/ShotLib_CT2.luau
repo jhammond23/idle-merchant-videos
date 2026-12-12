@@ -48,7 +48,7 @@ mk(822, "ct_noon", function(lt, dur, S, t)
   local V = lerp(lerp(40, 34, sm(-0.15, TICK - K.LS[22] - 0.15, lt)), 15, z)
   local cam = O + V3(4.5, 6.5, -22)
   return look(cam, cc), V + 8 * sm(TICK + 0.05, TICK + 0.6, t), 0.002 + 0.03 * (z - sm(TICK + 0.02, TICK + 0.4, t))
-end, {far = 0.05, focus = 60, focusR = 200})
+end, {far = 0.05, focus = 60, focusR = 200, over = {dof = false}})
 
 -- ===================== 823 And the whole town stopped (bird's-eye: the ring sweeps out under the camera; everything it touches freezes) =====================
 mk(823, "ct_noon", function(lt, dur, S, t)
@@ -70,7 +70,7 @@ mk(823, "ct_noon", function(lt, dur, S, t)
   S._cover = {sat = lerp(0.3, 0.2, g), amb = C(150, 140, 130):Lerp(C(146, 152, 168), g), out = C(186, 180, 174):Lerp(C(180, 186, 200), g), tint = C(255, 249, 240):Lerp(C(246, 250, 255), g)}
   local u = sm(-0.15, dur + 0.15, lt)
   return CFrame.lookAt(O + V3(8, lerp(185, 172, u), 34), O + V3(0, 0, -14), V3(0, 0, -1)), 76, 0.0015
-end, {far = 0.02, focus = 170, focusR = 200})
+end, {far = 0.02, focus = 170, focusR = 200, over = {dof = false}})
 
 -- ===================== 824 Birds hung in the air (the camera glides through the frozen flock; only the camera moves) =====================
 mk(824, "ct_freeze", function(lt, dur, S, t)
@@ -104,7 +104,7 @@ mk(826, "ct_freeze", function(lt, dur, S, t)
   local cam = near:Lerp(far, u)
   local aim = eye:Lerp(H.rider(E).Position + V3(0, -6, 0), u)
   return look(cam, aim), lerp(34, 74, u), 0.001
-end, {far = 0.05, focus = 60, focusR = 200})
+end, {far = 0.05, focus = 60, focusR = 200, over = {dof = false}})
 
 -- ===================== 827 SHARE MOMENT: the fire hung over the square like an orange ribbon (extreme wide, slow crane up; the kid tiny below) =====================
 mk(827, "ct_freeze", function(lt, dur, S, t)
@@ -122,7 +122,7 @@ mk(827, "ct_freeze", function(lt, dur, S, t)
   local cam = O + V3(H.knob(1, 104), lerp(H.knob(2, 6), H.knob(3, 34), u), H.knob(4, 66))
   local aim = rb and X.ribbonPoint(rb, 0.45) or O + V3(10, 30, -30)
   return look(cam, aim + V3(0, lerp(-6, 4, u), 0)), H.knob(5, 70), 0.0008
-end, {init = function(S) H.motes(O + V3(30, 14, -10), V3(80, 30, 80)) end, far = 0.03, focus = 120, focusR = 200})
+end, {init = function(S) H.motes(O + V3(30, 14, -10), V3(80, 30, 80)) end, far = 0.03, focus = 120, focusR = 200, over = {dof = false}})
 
 -- ===================== 828 I was the only one who could move (tracking beside him at kid height through the frozen crowd; a hanging apple) =====================
 local WALK0, WALK1 = O + V3(-46, 0, 8), O + V3(-26, 0, 24)
