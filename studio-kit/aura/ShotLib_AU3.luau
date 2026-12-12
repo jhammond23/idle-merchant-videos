@@ -142,7 +142,7 @@ mk(953, "au_night", function(lt, dur, S, t)
   H.dragonPaint("grey")
   local mid, a, b = H.dragonEyes()
   local em = mid or (STOP + V3(0, 3, -9))
-  local side = V3(H.knob(1, -7.5), H.knob(2, 0.6), H.knob(3, 0.5))
+  local side = V3(H.knob(1, -9.5), H.knob(2, 0.8), H.knob(3, 0.5))
   return look(em + side, em + V3(H.knob(4, 1.5), H.knob(5, -0.8), H.knob(6, 0.8))), H.knob(7, 62), 0.0005
 end, {far = 0.1, focus = 8, focusR = 12})
 
@@ -157,9 +157,9 @@ mk(954, "au_night", function(lt, dur, S, t)
   local E = dragonAt(S, t, {wings = 0.6, lower = 1, awake = 1 - shut})
   H.dragonPaint("grey")
   local em = H.dragonEyes() or (STOP + V3(0, 3, -9))
-  local cam = em + V3(H.knob(1, -7), H.knob(2, 1.4), H.knob(3, 2.5))
-  local aim = em:Lerp(STOP + V3(0, 3, 0), H.knob(8, 0.3)) + V3(H.knob(4, 0), H.knob(5, -0.3), H.knob(6, 0))
-  return look(cam, aim), H.knob(7, 60), 0.0002
+  local cam = em + V3(H.knob(1, -6), H.knob(2, 2.0), H.knob(3, -6))
+  local aim = em:Lerp(STOP + V3(0, 3, 0), H.knob(8, 0.45)) + V3(H.knob(4, 0), H.knob(5, -0.3), H.knob(6, 0))
+  return look(cam, aim), H.knob(7, 56), 0.0002
 end, {far = 0.15, focus = 10, focusR = 8})
 
 -- ===================== 956 the same silver as mine (his profile in front of the dragon's silver eye; rack from its eye to his) =====================
