@@ -499,22 +499,20 @@ function H.perch(S, t, o)
   if E then H.dragonPaint((t >= T.drain + 0.6) and "grey" or "normal") end
   return E
 end
--- the horse looking out of the stable's half-door
-function H.horse(S, pos, fdir, lt)
+-- the horse looking out of the stable's half-door: its head pokes out over the lower door (head ~2 studs ahead of the pivot)
+function H.horse(S, door, fdir, lt)
   local hm = S._horse
   if not (hm and hm.Parent) then
     local src = workspace:FindFirstChild("Bank") and workspace.Bank.Creatures:FindFirstChild("Warhorse")
     if not src then return end
     hm = src:Clone()
     for _, d in ipairs(hm:GetDescendants()) do if d:IsA("BasePart") then d.Anchored = true; d.CanCollide = false end end
-    local cf, sz = hm:GetBoundingBox()
-    hm:ScaleTo(hm:GetScale() * (6.2 / sz.Y))
+    hm:ScaleTo(hm:GetScale() * 0.8)
     hm.Parent = X.sub("Props")
     S._horse = hm
   end
-  local cf, sz = hm:GetBoundingBox()
-  local back = pos - fdir * (sz.Z * 0.5 - 1.6) - fdir * 0.0
-  local rel = cf:ToObjectSpace(hm:GetPivot())
-  hm:PivotTo(CFrame.lookAt(V3(back.X, sz.Y / 2 + 0.05, back.Z), V3(back.X, sz.Y / 2 + 0.05, back.Z) + fdir) * ANG(0, rad(H.HORSEYAW or 0), 0) * rel)
+  local pp = door - fdir * (1.7 - 0.25 * math.sin((lt or 0) * 1.4))
+  local base = V3(pp.X, door.Y, pp.Z)
+  hm:PivotTo(CFrame.lookAt(base, base + fdir) * ANG(rad(-6 + 4 * math.sin((lt or 0) * 1.4)), rad(H.HORSEYAW or 12), 0))
 end
 return H

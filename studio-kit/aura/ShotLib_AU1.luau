@@ -193,21 +193,21 @@ mk(913, "au_noon", function(lt, dur, S, t)
   H.crowd(t, "idle", {at = K.O.stable})
   local st = workspace.AU:FindFirstChild("Stable")
   local door = st and st:GetAttribute("Door") or K.O.stable
-  local fdir = st and st:GetAttribute("Facing") or V3(0.7, 0, -0.7)
+  local fdir = st and st:GetAttribute("Facing") or V3(0.79, 0, -0.62)
   local right = fdir:Cross(V3(0, 1, 0)).Unit
   local h = act(S, "Hero")
+  local hp = door + right * 3.7 + fdir * 0.55
   if h then
-    local p = door + right * 3.4 + fdir * 0.2
-    H.place(h, p, p + fdir - right * 0.35)
-    pose(h, add(P.lean, {neck = {-0.06, -0.15 + 0.08 * sin(lt * 1.3), 0}}))
+    H.place(h, hp, hp + fdir - right * 0.5)
+    pose(h, add(P.lean, {neck = {-0.08, -0.12 + 0.06 * sin(lt * 1.3), 0.05}}))
     CA.handsIn(h, false)
     face(h, "unbothered")
   end
-  H.horse(S, door + fdir * 0.4 - right * 0.6, fdir, lt)
+  H.horse(S, door + fdir * 0.2, fdir, lt)
   local u = sm(0.25, dur, lt)
-  local eye = (h and h:FindFirstChild("Head") and h.Head.Position) or (door + V3(0, 4.3, 0))
-  local cam = (eye + fdir * 12 + right * 4 + V3(0, 1, 0)):Lerp(eye + fdir * H.knob(1, 4.4) - right * H.knob(2, 0.8) + V3(0, H.knob(3, -0.2), 0), u)
-  return look(cam, eye + V3(0, -0.5, 0) - right * 0.2), lerp(66, H.knob(7, 48), u), 0.0015
+  local eye = (h and h:FindFirstChild("Head") and h.Head.Position) or (hp + V3(0, 4.3, 0))
+  local cam = (eye + fdir * 14 - right * 4 + V3(0, 1, 0)):Lerp(eye + fdir * H.knob(1, 5.2) - right * H.knob(2, 1.8) + V3(0, H.knob(3, -0.3), 0), u)
+  return look(cam, eye + V3(0, -0.5, 0) - right * 1.0), lerp(66, H.knob(7, 50), u), 0.0015
 end, {far = 0.35, focus = 4.6, focusR = 3})
 
 -- ===================== 918 and the prince laughed loudest (low, Dutch 12) =====================
