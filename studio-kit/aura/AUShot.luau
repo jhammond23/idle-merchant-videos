@@ -374,12 +374,27 @@ function H.dragonPose(o)
   if WS.dKey ~= key then
     WS.dKey = key
     E:freezeAt({root = o.root, clock = o.clock or 1, air = o.air or 0, wings = o.wings or 0, awake = o.awake or 1, squint = o.squint or 0, glow = 0, coil = o.coil or 0, lower = o.lower or 0, lowerAt = o.lowerAt, action = "idle", actionT = 0, gaze = o.gaze})
+    H.dragonSeams()
   end
   return E
+end
+-- the furnace seams of Astra's rig become the gold belly plates (grey after the drain, until the colour wave reaches them)
+function H.dragonSeams()
+  local E = WS.E; if not E then return end
+  local grey = (WS.dPaint == "grey")
+  for _, p in ipairs(E.Model:GetDescendants()) do
+    if p:IsA("BasePart") and (p.Name == "Furnace seam" or p.Name == "Luminous neck seam" or p.Name == "Cinder pore") then
+      local g = grey or (WS.dPaint == "wave" and WS.dWaveR and WS.dEye and (p.Position - WS.dEye).Magnitude > WS.dWaveR)
+      p.Color = g and C(150, 150, 152) or C(214, 168, 74); p.Material = Enum.Material.Metal
+    end
+    if p:IsA("PointLight") and p.Parent and p.Parent:IsA("BasePart") and (p.Parent.Name:find("bounce") or p.Parent.Name:find("seam")) then p.Enabled = false end
+  end
 end
 -- paint: grey (the drain), or the colour wave from the eyes (u 0..1), silver eyes
 function H.dragonPaint(mode, u, eyePos)
   local E = WS.E; local Ember = WS.Ember; if not (E and Ember) then return end
+  WS.dPaint = mode; WS.dWaveR = (u or 0) * 60; WS.dEye = eyePos
+  H.dragonSeams()
   Ember.paint(E.Model, function(p, kind)
     if kind == "iris" then return (mode == "silver" or (mode == "wave" and u > 0)) and "_s" or "" end
     if mode == "grey" then return "_g" end
