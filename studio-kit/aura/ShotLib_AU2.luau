@@ -249,7 +249,7 @@ mk(943, "au_night", function(lt, dur, S, t)
   local L = K.O.lectern
   local rd = act(S, "Reader")
   local bookP = L + V3(0.6, 0.33, 3.0)                    -- it slid off the lectern's front onto the cobbles
-  if rd then H.place(rd, L + V3(1.7, 0, 0.9), bookP + V3(0, 0, 2)); pose(rd, P.handsMouth); H.fc(rd, {JawDrop = 0.3, LeftUpperLidRaiser = 1, RightUpperLidRaiser = 1, LeftBrowRaiser = 1, RightBrowRaiser = 1}) end
+  -- (the reader is not in this shot: the page and the boy)
   H.hideNear(L, 8)
   local bk = act(S, "BlankBook")
   if bk then
