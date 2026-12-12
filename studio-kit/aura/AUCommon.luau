@@ -41,7 +41,7 @@ K.TEX = {
 }
 -- particle sprites (built-in until the aura sprites are uploaded; AUTEX overrides)
 K.SPR = {star = "rbxasset://textures/particles/sparkles_main.dds", glow = "rbxasset://textures/particles/sparkles_main.dds", smoke = "rbxasset://textures/particles/smoke_main.dds",
-  dot = "rbxasset://textures/whiteCircle.png", ring = "rbxasset://textures/particles/explosion01_shockwave_main.dds", spark = "rbxasset://textures/particles/fire_sparks_main.dds",
+  dot = "rbxasset://textures/whiteCircle.png", ring = "rbxasset://textures/particles/explosion01_shockwave_main.dds", spark = "rbxasset://textures/particles/sparkles_main.dds",
   wisp = "rbxasset://textures/particles/smoke_main.dds"}
 local FACES = Enum.NormalId:GetEnumItems()
 function K.tex(p, key, spt, tint, faces, tr)

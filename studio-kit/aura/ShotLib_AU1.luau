@@ -121,10 +121,12 @@ mk(907, "au_noon", function(lt, dur, S, t)
   local g = act(S, "Guard1")
   local lift = sm(0.25, 0.6, lt)
   if g then
-    pose(g, mix(P.spearHold, add(P.shieldUp, {neck = {0.05 - 0.2 * sm(1.2, 1.6, lt), 0, 0}}), lift, lt, 1))
-    H.fc(g, {LeftLipCornerPuller = 0.4 + 0.6 * sm(1.1, 1.5, lt), RightLipCornerPuller = 0.4 + 0.6 * sm(1.1, 1.5, lt), LeftCheekRaiser = 0.6, RightCheekRaiser = 0.6, JawDrop = 0.15})
+    pose(g, mix(P.spearHold, add(P.shieldUp, {ls = {1.1, 0, -0.2}, le = {0.6, 0, 0}, neck = {0.12 - 0.25 * sm(1.2, 1.6, lt), 0, 0}, rs = {0.1, 0, 0.25}, re = {0.3, 0, 0}}), lift, lt, 1))
+    H.fc(g, {LeftLipCornerPuller = 0.5 + 0.5 * sm(1.1, 1.5, lt), RightLipCornerPuller = 0.5 + 0.5 * sm(1.1, 1.5, lt), LeftCheekRaiser = 0.7, RightCheekRaiser = 0.7, JawDrop = 0.2})
     local lh = g:FindFirstChild("LeftHand"); local sh = act(S, "Shield1")
-    if lh and sh then sh:PivotTo(CFrame.lookAt(lh.Position + V3(0, 0.6, 0.7), lh.Position + V3(0.3, 4, 10))) end
+    if lh and sh then sh:PivotTo(CFrame.lookAt(lh.Position + V3(0, 0.9, 0.8), lh.Position + V3(0, 6, 10))) end
+    local sp = act(S, "Spear1"); local gp0 = O + V3(H.GX[1], 0, H.GZ)
+    if sp then sp:PivotTo(CF(gp0 + V3(1.4, 0, -0.6)) * ANG(rad(-8), 0, rad(-10))) end
   end
   local sd = act(S, "SmithDaughter"); if sd then H.place(sd, O + V3(0.2, 2.7, 3.1), O + V3(0.2, 0, 0)); pose(sd, P.slapHand); face(sd, "smile") end
   X.vein(C(255, 140, 40), 1, 1)
@@ -139,9 +141,9 @@ mk(907, "au_noon", function(lt, dur, S, t)
   end
   -- whip pan onto the shield and settle close on the grin over the rim
   local gp = O + V3(H.GX[1], 0, H.GZ)
-  local cam = (O + V3(-6, 12, -4)):Lerp(gp + V3(H.knob(1, -3.2), H.knob(2, 5.6), H.knob(3, 5.2)), sm(0.2, 0.9, lt))
-  local aim = (O + V3(-1, 18, -6)):Lerp(gp + V3(-0.4, 5.4, 0), sm(0.15, 0.85, lt))
-  return look(cam, aim), lerp(70, H.knob(7, 58), sm(0.2, 1.2, lt)), 0.002
+  local cam = (O + V3(-6, 12, -4)):Lerp(gp + V3(H.knob(1, -5.0), H.knob(2, 4.4), H.knob(3, 6.2)), sm(0.2, 0.9, lt))
+  local aim = (O + V3(-1, 18, -6)):Lerp(gp + V3(0.3, H.knob(5, 5.6), -0.4), sm(0.15, 0.85, lt))
+  return look(cam, aim), lerp(70, H.knob(7, 62), sm(0.2, 1.2, lt)), 0.002
 end, {far = 0.2, focus = 6, focusR = 10, init = function(S)
   local f = X.sub("Props")
   local p1, e1 = X.sparks(f, "Arc"); e1.Speed = NumberRange.new(16, 22); e1.SpreadAngle = Vector2.new(6, 6); e1.Acceleration = V3(0, -24, 0); e1.Lifetime = NumberRange.new(1.0, 1.3)
