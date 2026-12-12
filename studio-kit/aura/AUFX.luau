@@ -301,9 +301,9 @@ function X.glowEye(par, name, scale)
   local lp = invis(F, "Light", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   local h = {F = F, s = scale, hold = hold, lp = lp, hist = {}}
   h.light = K.plight(lp, C(200, 218, 255), 0, 4 * scale, false)
-  h.halo = X.bb(hold, "glow", 0.95 * scale, C(176, 198, 255), {br = 2.2, off = V3(0, 0, 0.25 * scale), name = "Halo"})
-  h.core = X.bb(hold, "core", 0.34 * scale, C(238, 244, 255), {br = 4, off = V3(0, 0, 0.3 * scale), name = "Core"})
-  h.glint = X.bb(hold, "star4", 0.9 * scale, C(226, 236, 255), {br = 3, off = V3(0, 0, 0.32 * scale), name = "Glint"})
+  h.halo = X.bb(hold, "glow", 0.5 * scale, C(170, 194, 255), {br = 1.5, off = V3(0, 0, 0.25 * scale), name = "Halo"})
+  h.core = X.bb(hold, "core", 0.13 * scale, C(238, 244, 255), {br = 2.5, off = V3(0, 0, 0.3 * scale), name = "Core"})
+  h.glint = X.bb(hold, "star4", 0.55 * scale, C(226, 236, 255), {br = 2, off = V3(0, 0, 0.32 * scale), name = "Glint"})
   h.sheath, h.line = {}, {}
   for k = 1, NR do
     h.sheath[k] = X.bb(hold, "glow", 0.4 * scale, X.SILVER, {br = 1.8, name = "Sheath"})
@@ -337,9 +337,9 @@ function X.glowEyeSet(h, pos, fr, on, o)
   end
   h.hold.CFrame = CF(pos); h.lp.CFrame = CF(pos + fr.LookVector * 0.3 * s)
   local tw = 0.5 + 0.5 * math.sin((t or 0) * 3.1 + s)
-  X.bbSet(h.halo, pos, 0.95 * s * (0.94 + 0.08 * tw) * (on > 0 and on < 1 and (1.3 - 0.3 * on) or 1), 1 - 0.62 * on)
-  X.bbSet(h.core, pos, 0.34 * s, 1 - 0.95 * on)
-  X.bbSet(h.glint, pos, 0.9 * s * (0.85 + 0.3 * tw), 1 - 0.55 * on * (o.glint or 1), 20 + 10 * tw)
+  X.bbSet(h.halo, pos, 0.5 * s * (0.94 + 0.08 * tw) * (on > 0 and on < 1 and (1.5 - 0.5 * on) or 1), 1 - 0.45 * on)
+  X.bbSet(h.core, pos, 0.13 * s, 1 - 0.8 * on)
+  X.bbSet(h.glint, pos, 0.55 * s * (0.85 + 0.3 * tw), 1 - 0.45 * on * (o.glint or 1), 20 + 10 * tw)
   h.light.Brightness = 0.9 * on
   h.wisp.Rate = 10 * on * (o.wisp or 1); h.wisp.TimeScale = o.ts or 1
   local len = (o.len or 2.6) * s
@@ -352,12 +352,13 @@ function X.glowEyeSet(h, pos, fr, on, o)
     local curl = (o.curl or 0.6) * math.sin(u * 3.4 + (t or 0) * 1.7 + s) * 0.12 * len
     local p = base + back * len * u * 0.85 + side * len * (0.12 * u + 0.22 * u * u) + up * len * (0.08 * u + 0.25 * u * u) + side * curl + drift * u * u
     -- the sheath widens a little then tapers to nothing; the line tapers from the eye
-    local w = (0.34 + 0.5 * math.sin(math.min(1, u * 1.25) * math.pi * 0.9)) * s * (o.wscale or 1)
-    local trS = 1 - on * (0.62 * (1 - u) ^ 0.8)
-    local trL = 1 - on * (0.85 * (1 - u) ^ 1.6)
+    local w = (0.08 + 0.42 * math.sin(math.min(1, u * 1.25) * math.pi * 0.9)) * s * (o.wscale or 1)
+    local fin = math.min(1, u / 0.18)
+    local trS = 1 - on * (0.6 * fin * (1 - u) ^ 0.8)
+    local trL = 1 - on * (0.8 * math.min(1, u / 0.1) * (1 - u) ^ 1.6)
     local col = X.SILVER:Lerp(C(160, 178, 255), math.min(1, u * 1.3)):Lerp(C(110, 120, 220), math.max(0, u - 0.6) * 2)
     X.bbSet(h.sheath[k], p, w, (len > 0.05) and trS or 1, nil, col)
-    X.bbSet(h.line[k], p, 0.13 * s * (1 - 0.8 * u), (len > 0.05) and trL or 1)
+    X.bbSet(h.line[k], p, 0.09 * s * (1 - 0.8 * u), (len > 0.05) and trL or 1)
   end
 end
 -- the hero's two eyes (handles kept in S._eyes); faceHead-local placement from X.EYE
