@@ -521,8 +521,10 @@ mk(709, "gs_noon", function(lt, dur, S, t)
   end
   local pr = act(S, "Prince"); if pr then local d = sm(0.6, 1.3, lt); pose(pr, mix(P.cool, P.gasp, d, t, 4)); face(pr, d > 0.5 and "shock" or "smug") end
   crowd(t, lt > 0.8 and "laugh" or "idle")
-  return look(O + V3(-36, 5.5, 44), O + V3(-38, 3, 0)), 50, 0.002
-end, {box = {-75, -16, -12, 16}, clear = 20})
+  -- head-on down the team from the west end: the rows recede to the stone, the domino sits toward camera
+  local cam = (O + V3(-73.5, 7.6, 7.2)):Lerp(O + V3(-71.5, 7.3, 6.4), sm(-0.5, dur + 0.5, lt))
+  return look(cam, O + V3(-38, 3, 0)), 62, 0.002
+end, {box = {-75, -16, -12, 16}})
 
 -- 710 every time someone pulls: over the queue, push to the farmer heaving on the hilt
 mk(710, "gs_noon", function(lt, dur, S, t)
