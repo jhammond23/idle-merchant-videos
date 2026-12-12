@@ -662,11 +662,13 @@ mk(638, "ff_gold", function(lt, dur, S, t)
     M.over(cap, {rs = {2.25 + jit, 0, 0.08}, re = {0.04, 0, 0}, ls = {-0.35, 0, -1.05}, le = {0.15, 0, 0}, waist = {0.16, 0, 0}, neck = {0.32, 0.12, 0}})
     pcall(S.face, cap, "shock")
     M.talk(cap, t, "Captain", 1.2)
+    local fg = cap:FindFirstChild("IndexFinger"); local hd = cap:FindFirstChild("RightHand")
+    if fg and hd then fg.Color = cap.Head.Color; fg.Material = Enum.Material.SmoothPlastic; fg.Size = Vector3.new(hd.Size.X * 0.2, hd.Size.Y * 0.62, hd.Size.Z * 0.22) end
   end
   local H = mark(S, "capHead")
   local u = sm(-0.4, dur + 0.4, lt)
-  local pos = H + V3(6.4, -1.9, 4.6):Lerp(V3(5.6, -1.7, 4.0), u)
-  return look(pos, H + V3(0.9, 0.9, 0.9)), 48, 0.002
+  local pos = H + V3(7.6, -1.2, 5.4):Lerp(V3(6.8, -1.1, 4.8), u)
+  return look(pos, H + V3(0.4, 2.2, 0.2)), 56, 0.002
 end, {need = {"Captain"}, focus = function(lt, dur) return 8.4 - 1.2 * sm(-0.4, dur + 0.4, lt) end, focusR = 2.6, far = 0.5,
   init = function(S) prep({act(S, "Captain")}) end})
 
