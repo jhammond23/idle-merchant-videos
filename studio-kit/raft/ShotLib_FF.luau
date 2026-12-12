@@ -1617,9 +1617,9 @@ mk(652, "ff_storm", function(lt, dur, S, t)
   local F = rd and rd:GetPivot() or hero.Head.CFrame
   local u = sm(-0.4, dur + 0.4, lt)
   local H = mark(S, "head")
-  local cam = (F * CF(2.2, 3.4, 6.5 - u)).Position
-  return look(cam, V3(H.X, 120, H.Z)), 46, 0.0012
-end, {need = {"Colossal", "HeroSerp"}, focus = 9, focusR = 6, far = 0.15, over = COLOVER,
+  local cam = (F * CF(4.2, 4.6, 12 - 1.5 * u)).Position
+  return look(cam, V3(H.X, 90, H.Z)), 46, 0.0012
+end, {need = {"Colossal", "HeroSerp"}, focus = 14, focusR = 8, far = 0.12, over = COLOVER,
   init = function(S)
     colInit(S)
     local rng = Random.new(652)
