@@ -162,14 +162,14 @@ mk(808, "ct_noon", function(lt, dur, S, t)
     local hd = kg:FindFirstChild("Head")
     if hd then hp = hd.Position end
     local bw = act(S, "TableBowl")
-    if bw then bw:PivotTo(CF(hp + V3(H.knob(5, -2.0), H.knob(6, -1.45), 0)) * ANG(0, 0, -rad(H.knob(7, 16) + 3 * sl)) * ANG(0, rad(90), 0)) end
+    if bw then bw:PivotTo(CF(hp + V3(H.knob(5, -2.0), H.knob(6, -1.75), 0)) * ANG(0, 0, -rad(H.knob(7, 18) + 3 * sl)) * ANG(0, rad(90), 0)) end
     local fx = bw and bw:FindFirstChild("SteamFX", true)
     if fx and not fx:GetAttribute("Big") then
       fx:SetAttribute("Big", true); fx.Rate = 12; fx.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.25, 0.6), NumberSequenceKeypoint.new(1, 1)})
       fx.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(1, 2.4)}); fx:Emit(6)
     end
-    local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(-1.2, 4.0, 2.2)) * ANG(0, rad(70), rad(90))) end
-    local bag = act(S, "TableBag"); if bag then bag:PivotTo(CF(SOUP + V3(1.0, 4.0, -3.4)) * ANG(0, rad(30), 0)) end
+    local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(0.6, 4.0, -3.4)) * ANG(0, rad(10), rad(90))) end
+    local bag = act(S, "TableBag"); if bag then bag:PivotTo(CF(SOUP + V3(1.4, 4.0, -3.6)) * ANG(0, rad(30), 0)); H.hide(bag, true) end
   end
   -- two townsfolk behind his high chair nod knowingly (the secret everyone "knows")
   local k = 0
@@ -185,8 +185,8 @@ mk(808, "ct_noon", function(lt, dur, S, t)
   -- medium 3/4 from his front-left at eye level: the happy slurp over the rim, steam rising, the nodders soft behind him;
   -- at the end the focus racks back to the nodders
   local u = sm(-0.15, dur + 0.15, lt)
-  local cam = hp + V3(lerp(H.knob(1, -9.6), H.knob(2, -8.8), u), H.knob(3, -0.1), H.knob(4, 6.6))
-  return look(cam, hp + V3(-0.9, H.knob(16, -0.35), -0.8)), H.knob(14, 46), 0.0012
+  local cam = hp + V3(lerp(H.knob(1, -11), H.knob(2, -10.2), u), H.knob(3, 0.9), H.knob(4, 7.6))
+  return look(cam, hp + V3(-0.9, H.knob(16, 0.1), -0.8)), H.knob(14, 42), 0.0012
 end, {far = 0.35, focus = function(lt, dur) return lerp(10.5, 18, sm(1.6, 2.1, lt)) end, focusR = 3,
   over = {ex = -0.06, tint = C(255, 240, 220), sat = 0.34}})
 
