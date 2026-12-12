@@ -152,9 +152,9 @@ function W.stone(par)
   local cuts = {}
   local function cut(p, n)
     n = n.Unit
-    local cf = CFrame.lookAt(p, p + n) * CF(0, 0, -15)   -- a 30-stud box whose back face sits on the plane through p (normal n)
-    cuts[#cuts + 1] = part(tmp, "Cut", V3(40, 40, 30), base * cf * CF(0, 0, 0), GRAN, M.Slate)
-    cuts[#cuts].CFrame = base * CFrame.lookAt(p, p + n) * CF(0, 0, -15)
+    local up = (math.abs(n.Y) > 0.8) and V3(0, 0, 1) or V3(0, 1, 0)
+    local cf = CFrame.lookAt(p, p + n, up) * CF(0, 0, -15)   -- a 30-stud box whose back face sits on the plane through p (normal n)
+    cuts[#cuts + 1] = part(tmp, "Cut", V3(40, 40, 30), base * cf, GRAN, M.Slate)
   end
   -- taper: the sides lean in, the back leans forward, the front leans back a little
   cut(V3(-2.85, 0, 0), V3(-1, 0.07, 0)); cut(V3(2.85, 0, 0), V3(1, 0.075, 0))
