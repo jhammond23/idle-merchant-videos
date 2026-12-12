@@ -870,18 +870,18 @@ mk(738, "gs_noon", function(lt, dur, S, t)
   local kg = act(S, "King"); if kg then local j = talk(kg, t, "King"); pose(kg, mix({rs = {2.5, 0, 0.3}, re = {0.5, 0, 0}, neck = {0.25 + j * 0.15, 0, 0}, ls = {0.15, 0, -0.35}, le = {0.25, 0, 0}}, {rs = {2.9, 0, 0.2}, re = {0.2, 0, 0}, waist = {-0.15, 0, 0}, neck = {0.35 + j * 0.15, 0, 0}, ls = {0.15, 0, -0.35}, le = {0.25, 0, 0}}, sin(t * 6) * 0.5 + 0.5, t, 1)) end
   local kh = kg and kg:FindFirstChild("Head")
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((BAL + V3(knob(1, 6), knob(2, 0.5), knob(3, 15))):Lerp(BAL + V3(knob(1, 6) * 0.8, knob(2, 0.5) + 0.3, knob(3, 15) * 0.82), u), (kh and kh.Position or BAL + V3(0, 4.6, 1.5)) + V3(0, knob(4, -0.6), 0)), knob(5, 40), 0.002
+  return look((BAL + V3(6, 0.5, 15)):Lerp(BAL + V3(4.8, 0.8, 12.3), u), (kh and kh.Position or BAL + V3(0, 4.6, 1.5)) + V3(0, -0.6, 0)), 40, 0.002
 end, {settle = 3})
 
 -- 739 "Kneel, giant!": over the king's shoulder up at the giant's calm face far above
 mk(739, "gs_noon", function(lt, dur, S, t)
   local SH = {rs = {2.8, 0, 0.25}, re = {0.25, 0, 0}, waist = {-0.15, 0, 0}, neck = {0.35, 0, 0}, ls = {0.15, 0, -0.35}, le = {0.25, 0, 0}}
   local kg = act(S, "King"); if kg then talk(kg, t, "King"); pose(kg, mix(SH, SH, 0, t, 1)) end
-  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = knob(11, 2), headYaw = knob(12, -55), rightArm = "rise", rise = 1})
+  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = -4, headYaw = -80, rightArm = "rise", rise = 1})
   local hp = headPos(g)
   local kp = BAL + V3(0, 4, 1.5)
-  local cam = kp + V3(knob(6, -3.5), knob(7, 2.5), knob(8, -2.8))
-  return look(cam, hp:Lerp(kp, knob(9, 0.06))), knob(10, 56), 0.002
+  local cam = kp + V3(-2.6, -0.6, -3)
+  return look(cam, hp:Lerp(kp, 0.22)), 70, 0.002
 end, {settle = 3, init = function(S)
   -- the balcony canopy would roof the shot: hide it for this angle only
   local cs = K.root():FindFirstChild("Balcony", true)
