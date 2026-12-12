@@ -409,10 +409,10 @@ end)
 
 -- 704 that stone is not a stone: macro slide over the granite, the slate nail edge and faint ridges
 mk(704, "gs_noon", function(lt, dur, S, t)
-  -- the nail side of the thumb-tip faces west-south-west: slow macro slide across the nail edge and the whorls
+  -- the slate nail is on the east-north-east side: slow macro slide up across the nail and its pale rim to the dome
   local u = sm(-0.5, dur + 0.5, lt)
-  local cam = (O + V3(knob(1, -12.5), knob(2, 5.5), knob(3, 9.5))):Lerp(O + V3(knob(4, -10.6), knob(5, 6.8), knob(6, 7.4)), u)
-  return look(cam, (O + V3(knob(7, -5.5), knob(8, 4.5), knob(9, 3.5))):Lerp(O + V3(-4.8, 6.0, 3.0), u)), knob(10, 34), 0.001
+  local cam = (O + V3(12.5, 5.2, -9.2)):Lerp(O + V3(11.8, 7.0, -8.2), u)
+  return look(cam, (O + V3(5, 4.3, -3.5)):Lerp(O + V3(4.8, 6.0, -3.2), u)), 40, 0.001
 end, {init = function(S) emitterAt(S, "Motes", O + V3(0, 5, 0), {box = V3(10, 6, 10), rate = 20, col = C(255, 244, 220), s0 = 0.12, s1 = 0.08, a0 = 0.2, a1 = 0.5, l0 = 3, l1 = 5, v0 = 0.1, v1 = 0.4, shape = Enum.ParticleEmitterShape.Box, le = 0.6}) end})
 
 -- 705 nobody has moved the sword in a thousand years: top-down slowly rotating over the worn ring, the queue, the crowd
@@ -429,14 +429,14 @@ mk(706, "gs_noon", function(lt, dur, S, t)
   local s = act(S, "Blacksmith")
   if s then
     local b = sin(t * 9) * 0.5 + 0.5
-    local A = knob(11, 1.75)
+    local A = 1.75
     local HV = {waist = {-0.32 - 0.08 * b, 0, 0}, neck = {-0.2, 0, 0}, rs = {A + 0.06 * b, 0, 0.1}, ls = {A + 0.06 * b, 0, -0.1}, re = {0.15, 0, 0}, le = {0.15, 0, 0}, rh = {0.45, 0, 0.1}, lh = {-0.15, 0, -0.1}, rk = {-0.35, 0, 0}, lk = {-0.15, 0, 0}}
     pose(s, mix(HV, HV, 0, t, 3)); face(s, "angry")
   end
   local kg = act(S, "King"); if kg then pose(kg, mix(P.laugh, P.laugh2, sin(t * 6) * 0.5 + 0.5, t, 1)); face(kg, "laugh") end
   crowd(t, "cheer")
-  local cam = (O + V3(knob(1, 6), knob(2, 5.5), knob(3, 16))):Lerp(O + V3(knob(4, 5), knob(5, 5.8), knob(6, 14.2)), sm(-0.5, dur + 0.5, lt))
-  return look(cam, O + V3(knob(7, 0), knob(8, 10), knob(9, 2.5))), knob(10, 46), 0.004
+  local cam = (O + V3(9, 5, 14)):Lerp(O + V3(8, 5.3, 12.6), sm(-0.5, dur + 0.5, lt))
+  return look(cam, O + V3(0, 10.2, 2.5)), 46, 0.004
 end)
 
 -- 707 his boots came off: wide, locked; he flies backward out of them, the boots stay on the step
