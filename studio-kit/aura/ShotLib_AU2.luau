@@ -261,7 +261,7 @@ mk(943, "au_night", function(lt, dur, S, t)
     end
   end
   local u = sm(1.2, dur, lt)
-  local cam = (bookP + V3(H.knob(1, -0.6), H.knob(2, 2.2), H.knob(3, 3.2))):Lerp(bookP + V3(-1.5, 1.8, 3.6), u)
+  local cam = (bookP + V3(H.knob(1, -0.6), H.knob(2, 2.2), H.knob(3, 3.2))):Lerp(bookP + V3(-1.5, 5.6, 3.8), u)   -- rises to look over the crowd's heads
   local aim = (bookP + V3(0.4, 1.6, -1.4)):Lerp(p + V3(0, 3, 0), u)
   return look(cam, aim), H.knob(7, 64), 0.001
 end, {far = 0.3, focus = function(lt, dur) return lerp(3.0, 30, sm(1.2, dur, lt)) end, focusR = 3, camClear = 9})
