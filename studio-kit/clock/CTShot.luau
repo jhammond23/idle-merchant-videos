@@ -322,7 +322,7 @@ end
 -- t = story time; tFreeze = when they stop (nil = never); takeoff = when they burst up
 -- the king's eyes come alive after the blink: bigger glossy black eyes with a white glint over the face's eye dashes.
 -- open 0 = hidden (the plain frozen face), 1 = wide open; between = a sly squint (vertical scale)
-local KEYES = {{V3(0.154, 0.185, -0.572), V3(0.27, 0, -0.96)}, {V3(-0.159, 0.185, -0.572), V3(-0.27, 0, -0.96)}}
+local KEYES = {{V3(0.086, 0.185, -0.584), V3(0.15, 0, -0.99)}, {V3(-0.089, 0.185, -0.584), V3(-0.15, 0, -0.99)}}
 function H.kingEyes(S, kg, open)
   local hd = kg and kg:FindFirstChild("Head"); if not hd then return end
   if not (S._cKEyes and S._cKEyes[1].Parent) then
