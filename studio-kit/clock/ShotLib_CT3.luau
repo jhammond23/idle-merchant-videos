@@ -324,13 +324,19 @@ mk(849, "ct_freeze", function(lt, dur, S, t)
   local eye, ep = E and H.eye(E, 1) or O, nil
   if E then eye, ep = H.eye(E, 1) end
   local out = V3(0, 0, 1)
-  if ep and E then out = (ep.Position - H.rider(E).Position); out = V3(out.X, 0, out.Z).Unit end
+  -- outward from the side of the head: from the other eye through this one, swung a little forward (a 3/4 view of the eye)
+  if ep and E then
+    local e2 = H.eye(E, 2)
+    local lat = (ep.Position - e2); lat = V3(lat.X, 0, lat.Z).Unit
+    local fwd = (ep.Position - H.rider(E).Position); fwd = V3(fwd.X, 0, fwd.Z).Unit
+    out = (lat + fwd * H.knob(1, 0.35)).Unit
+  end
   -- the kid's reflection on the cornea (a tiny dark copy, standing on the dragon's back behind the camera)
   local ref = S._cRef
   if ref then ref:PivotTo(CFrame.lookAt(eye + out * 2.32 + V3(0.15, 0.25, 0), eye + out * 10) * CF(0, 0, 0)) ; H.hide(ref, aw < 0.6) end
   local z = sm(OPEN, OPEN + 0.08, t)
-  local cam = eye + out * 6.6 + V3(0, 0.3, 0)
-  return look(cam, eye + out * 1.2), lerp(32, 30.4, z), 0.0006 + 0.01 * (z - sm(OPEN + 0.08, OPEN + 0.4, t))
+  local cam = eye + out * H.knob(2, 7.4) + V3(0, H.knob(3, 0.4), 0)
+  return look(cam, eye + out * 1.2), lerp(H.knob(4, 34), H.knob(4, 34) * 0.95, z), 0.0006 + 0.01 * (z - sm(OPEN + 0.08, OPEN + 0.4, t))
 end, {init = function(S)
   local f = H.props()
   local kd = S.stage:FindFirstChild("Kid")
