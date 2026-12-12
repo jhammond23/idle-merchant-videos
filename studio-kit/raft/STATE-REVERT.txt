@@ -21,3 +21,4 @@ No GH_* object, camera or Lighting property touched by the purge (GH_Gate1 still
 - workspace.FF = world (ocean/coast/harbor/island/islandSet, ~28.6k parts incl. Act) + FF terrain. Palace Rail recoloured to marble live.
 - Workspace attributes untouched (Seq=1, StageModule=Lev3Stage, Slow=3, Preroll=8). No Play session used.
 - Saved once to FF-Bank.rbxl (the only file we may save). No generate_* calls. RS.Serpents (Astra's module) not installed yet: FFStills falls back to RS.FFSerpentsStub.
+- 12-11 Gate 2 re-takes: Play stopped; kit e4164fee installed in Edit (FFStage, ShotLib_FF); FFCAM/FF655/FF656 cleared; workspace attrs Seq=1, StageModule=FFStage, Slow=5 (was 3), FocusPos=(64000,10,-1900), Preroll=8. Saved to FF-Bank.rbxl only.
