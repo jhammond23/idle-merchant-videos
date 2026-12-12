@@ -325,7 +325,7 @@ local PATCH = {C(150, 70, 60), C(90, 120, 150), C(170, 140, 90), C(110, 130, 80)
 
 -- ===== the kid's cloth apron: curved canvas shells (CSG, built once in Edit into ServerStorage.CTApron) =====
 -- each piece is a slice of a vertical cylinder shell (radius R) so it curves round the body; offsets are stored torso-local.
-local APR_CANVAS, APR_HEM = C(190, 168, 128), C(120, 94, 64)
+local APR_CANVAS, APR_HEM = C(164, 128, 90), C(104, 76, 50)
 function CA.makeApron(u, l)
   local SSv = game:GetService("ServerStorage")
   local old = SSv:FindFirstChild("CTApron"); if old then old:Destroy() end
@@ -356,9 +356,9 @@ function CA.makeApron(u, l)
   shell("ApronSkirtHem", "LowerTorso", fl - 0.012, l.X * 0.86, 0.08, -l.Y * 0.62 - l.Y * 1.05 + 0.06, R, 0.05, APR_HEM, M.Fabric)
   -- two stitched patches near the centre line (where the curve is almost flat): a darker stitched border, the patch cloth inside
   shell("PatchStitch", "LowerTorso", fl - 0.012, 0.42, 0.38, -l.Y * 0.95, R, 0.04, C(84, 62, 44), M.Fabric)
-  shell("Patch", "LowerTorso", fl - 0.022, 0.35, 0.31, -l.Y * 0.95, R, 0.04, C(112, 130, 150), M.Fabric)
+  shell("Patch", "LowerTorso", fl - 0.022, 0.35, 0.31, -l.Y * 0.95, R, 0.04, C(120, 150, 176), M.Fabric)
   shell("PatchStitch", "UpperTorso", fu - 0.012, 0.32, 0.3, -u.Y * 0.32, R, 0.04, C(84, 62, 44), M.Fabric)
-  shell("Patch", "UpperTorso", fu - 0.022, 0.26, 0.24, -u.Y * 0.32, R, 0.04, C(160, 124, 84), M.Fabric)
+  shell("Patch", "UpperTorso", fu - 0.022, 0.26, 0.24, -u.Y * 0.32, R, 0.04, C(206, 186, 146), M.Fabric)
   F.Parent = SSv
   return #F:GetChildren()
 end
@@ -399,7 +399,7 @@ function CA.kid(par, pos, face, o)
     local ap = part(m, "Apron", V3(u.X * 0.74, u.Y * 0.62, 0.04), CF(), APR_CANVAS, M.Fabric); weld(m, "UpperTorso", ap, CF(0, -u.Y * 0.18, -((u.Z + 0.16) / 2 + 0.03)))
     local ap2 = part(m, "ApronSkirt", V3(l.X * 0.96, l.Y * 2.4, 0.04), CF(), APR_CANVAS, M.Fabric); weld(m, "LowerTorso", ap2, CF(0, -l.Y * 0.75, -((l.Z + 0.24) / 2 + 0.03)))
   end
-  local tie = part(m, "ApronTie", V3(l.X + 0.06, 0.12, l.Z + 0.08), CF(), APR_HEM, M.Fabric); weld(m, "LowerTorso", tie, CF(0, l.Y * 0.3, 0))
+  local tie = part(m, "ApronTie", V3(l.X * 0.98, 0.1, l.Z + 0.04), CF(), APR_HEM, M.Fabric); weld(m, "LowerTorso", tie, CF(0, l.Y * 0.3, 0))
   for _, sx in ipairs({-1, 1}) do local st = part(m, "ApronStrap", V3(0.12, 0.08, u.Z * 0.9), CF(), APR_HEM, M.Fabric); weld(m, "UpperTorso", st, CF(sx * u.X * 0.22, u.Y * 0.47, 0)) end
 
   -- stitch marks round two patches
