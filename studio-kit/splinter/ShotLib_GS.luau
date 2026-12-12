@@ -658,7 +658,7 @@ mk(721, "gs_noon", function(lt, dur, S, t)
   local fl = sm(1.0, 1.12, lt) * (1 - sm(1.12, 1.5, lt))
   local g = gpose(S, {sit = 0, blink = 1, rightArm = "rise", rise = 0.012 * fl})
   local kd = hugKid(S); if kd then pose(kd, mix(P.hugstone, P.recoil, sm(1.05, 1.3, lt), t, 3)); face(kd, "shocked") end
-  if lt > 1.0 and not S._puffed then S._puffed = true; local e = act(S, "Puff"); if e then e:Emit(60) end end
+  if lt > 1.0 and not S._puffed then S._puffed = true; local e = act(S, "Puff"); e = e and (e:IsA("ParticleEmitter") and e or e:FindFirstChildOfClass("ParticleEmitter")); if e then e:Emit(60) end end
   crowd(t, lt > 1.1 and "gasp" or "idle")
   local cam = (O + V3(8, 1.8, 15)):Lerp(O + V3(6.2, 2.4, 12), sm(1.0, 1.15, lt))
   return look(cam, O + V3(0, 5, 0)), 44, 0.002 + 0.03 * fl
