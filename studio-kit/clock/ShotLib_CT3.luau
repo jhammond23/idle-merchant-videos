@@ -156,6 +156,8 @@ mk(843, "ct_freeze", function(lt, dur, S, t)
     local spec = mix(P.slurp, {neck = {-0.45, 0.2, 0}, waist = {-0.2, 0, 0}, rs = {0.9, 0, 0.1}, re = {1.2, 0, 0}, ls = {0.95, 0, -0.18}, le = {0.75, 0, 0}}, look1)
     spec = mix(spec, {neck = {0.05, 0.1, 0}, waist = {-0.1, 0, 0}, rs = {0.6, 0, 0.1}, re = {0.9, 0, 0}, ls = {0.95, 0, -0.18}, le = {0.75, 0, 0}}, sm(0.9, 1.5, lt))
     H.kingFrozen(S, kg, {bag = false, face = true, drops = false, spec = spec})
+    -- the bowl has been pushed to his right; the empty spot is on his left
+    local bw = act(S, "TableBowl"); if bw then bw:PivotTo(CF(SOUP + V3(0.4, 4.95, -2.4))) end
     local smile = sm(0.85, 1.6, lt)
     H.fc(kg, {LeftLipCornerPuller = 0.9 * smile, RightLipCornerPuller = 0.55 * smile, LeftCheekRaiser = 0.5 * smile, RightCheekRaiser = 0.3 * smile, LeftEyeClosed = 0.25 * smile, RightEyeClosed = 0.2 * smile, LeftBrowLowerer = 0.3 * smile})
   end
@@ -163,7 +165,7 @@ mk(843, "ct_freeze", function(lt, dur, S, t)
   local u = sm(-0.15, dur + 0.15, lt)
   -- medium, dutch tilt, from his front-left: his face (blank, then the slow sly smile) high in frame,
   -- the empty spot on the cloth where the gold bag sat low in frame (its pressed ring and two dropped coins)
-  return look(kp + V3(lerp(H.knob(1, -8.6), H.knob(2, -8.0), u), H.knob(3, 0.3), H.knob(4, 4.2)), kp + V3(H.knob(5, -0.7), H.knob(6, -1.5), H.knob(7, 0.9))) * ANG(0, 0, rad(-11)), H.knob(8, 46), 0.0008
+  return look(kp + V3(lerp(H.knob(1, -11.5), H.knob(2, -10.6), u), H.knob(3, 0.9), H.knob(4, 1.2)), kp + V3(H.knob(5, -1.2), H.knob(6, -1.7), H.knob(7, 0.9))) * ANG(0, 0, rad(-11)), H.knob(8, 42), 0.0008
 end, {init = function(S)
   -- the empty spot: a faint pressed ring in the cloth and two coins the bag left behind
   local f = H.props()
@@ -171,7 +173,7 @@ end, {init = function(S)
   for i, q in ipairs({V3(1.55, 3.955, 1.55), V3(2.35, 3.955, 2.6)}) do
     local c = K.disc(f, "Coin", SOUP + q, 0.34, 0.06, C(236, 186, 70), Enum.Material.Metal); c.CFrame = c.CFrame * ANG(rad(i * 7), 0, 0)
   end
-end, far = 0.3, focus = 9.5, focusR = 3})
+end, far = 0.3, focus = 11.5, focusR = 4})
 
 -- ===================== 844 The king said, (low angle: he stands up, the only other thing moving in the town) =====================
 mk(844, "ct_freeze", function(lt, dur, S, t)
