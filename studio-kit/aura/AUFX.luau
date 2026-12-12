@@ -306,8 +306,8 @@ function X.glowEye(par, name, scale)
   h.glint = X.bb(hold, "star4", 0.55 * scale, C(226, 236, 255), {br = 2, off = V3(0, 0, 0.15 * scale), name = "Glint"})
   h.sheath, h.line = {}, {}
   for k = 1, NR do
-    h.sheath[k] = X.bb(hold, "glow", 0.4 * scale, X.SILVER, {br = 1.8, name = "Sheath"})
-    h.line[k] = X.bb(hold, "core", 0.12 * scale, X.SILVER, {br = 3, name = "Line"})
+    h.sheath[k] = X.bb(hold, "glow", 0.4 * scale, X.SILVER, {br = 1.3, name = "Sheath"})
+    h.line[k] = X.bb(hold, "core", 0.12 * scale, C(240, 246, 255), {br = 3.2, name = "Line"})
   end
   h.wisp = emitter(lp, "Wisp", {tex = K.SPR.smoke, rate = 0, col = CS(C(214, 224, 255), C(150, 166, 250)), le = 0.8, li = 0, size = NS({NK(0, 0.1 * scale), NK(0.4, 0.4 * scale), NK(1, 0)}),
     l0 = 0.8, l1 = 1.2, v0 = 0.3 * scale, v1 = 0.5 * scale, spread = 60, acc = V3(0, 0.6 * scale, 0), drag = 2, a0 = 0.55, a1 = 0.85, rs0 = -40, rs1 = 40})
@@ -352,13 +352,14 @@ function X.glowEyeSet(h, pos, fr, on, o)
     local curl = (o.curl or 0.6) * math.sin(u * 3.4 + (t or 0) * 1.7 + s) * 0.12 * len
     local p = base + back * len * u * 0.85 + side * len * (0.12 * u + 0.22 * u * u) + up * len * (0.08 * u + 0.25 * u * u) + side * curl + drift * u * u
     -- the sheath widens a little then tapers to nothing; the line tapers from the eye
-    local w = (0.08 + 0.42 * math.sin(math.min(1, u * 1.25) * math.pi * 0.9)) * s * (o.wscale or 1)
+    local w = (0.1 + 0.55 * math.sin(math.min(1, u * 1.25) * math.pi * 0.9)) * s * (o.wscale or 1)
     local fin = math.min(1, u / 0.18)
-    local trS = 1 - on * (0.6 * fin * (1 - u) ^ 0.8)
-    local trL = 1 - on * (0.8 * math.min(1, u / 0.1) * (1 - u) ^ 1.6)
-    local col = X.SILVER:Lerp(C(160, 178, 255), math.min(1, u * 1.3)):Lerp(C(110, 120, 220), math.max(0, u - 0.6) * 2)
+    local trS = 1 - on * (0.68 * fin * (1 - u) ^ 0.7)
+    local trL = 1 - on * (0.88 * math.min(1, u / 0.1) * (1 - u) ^ 1.3)
+    -- pale silver-blue near the eye, deepening to blue-indigo at the tail (so it reads against the pale grey world)
+    local col = C(206, 218, 255):Lerp(C(142, 160, 255), math.min(1, u * 1.6)):Lerp(C(96, 104, 214), math.max(0, u - 0.5) * 2)
     X.bbSet(h.sheath[k], p, w, (len > 0.05) and trS or 1, nil, col)
-    X.bbSet(h.line[k], p, 0.09 * s * (1 - 0.8 * u), (len > 0.05) and trL or 1)
+    X.bbSet(h.line[k], p, 0.12 * s * (1 - 0.8 * u), (len > 0.05) and trL or 1)
   end
 end
 -- the hero's two eyes (handles kept in S._eyes); faceHead-local placement from X.EYE
