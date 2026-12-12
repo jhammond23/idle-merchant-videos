@@ -53,7 +53,7 @@ mk(901, "au_f0", function(lt, dur, S, t)
     H.place(h, p, p + V3(0, 0, 1))
     pose(h, add(add(P.pockets, H.stroll(0.18 + lt * 0.5, 1.0)), {neck = {0.02, -0.1, 0.1}}))
     CA.handsIn(h, true); face(h, "unbothered")
-    H.heroAura(S, h, ts, {storyT = ts, trailLen = 3.4, drift = V3(1.2, 0.5, -0.4), curl = 0.8})
+    H.heroAura(S, h, ts, {storyT = ts, trailLen = 3.6, drift = V3(H.knob(11, -2.6), H.knob(12, 1.2), H.knob(13, -0.6)), curl = 0.8, wscale = 1.3})
   end
   local z = sm(0, 0.3, lt)
   local V = lerp(H.knob(7, 84), H.knob(8, 76), z) - 1.5 * sm(0.3, dur, lt)
