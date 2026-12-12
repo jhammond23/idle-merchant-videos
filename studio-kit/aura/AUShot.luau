@@ -222,7 +222,7 @@ function H.starfall() return H.ensure("Starfall", function(f) return X.starfall(
 function H.pool() return H.ensure("Pool", function(f) return X.pool(f) end) end
 function H.sky() return H.ensure("Sky", function(f) return X.skyDome(f) end) end
 function H.goldStar() local g = WS.GoldStar; if g and g.Parent then return g end; WS.GoldStar = X.goldStar(X.sub("GoldStar")); return WS.GoldStar end
-function H.pebbles() return H.ensure("Pebbles", function(f) return X.pebbles(f, O + V3(5, 0, 28), 24, 150, 4) end) end
+function H.pebbles() return H.ensure("Pebbles", function(f) return X.pebbles(f, O + V3(5, 0, 28), 24, 230, 4) end) end
 function H.hideClient(name, on) local f = X.folder():FindFirstChild(name); if f then H.hide(f, on) end end
 
 -- the hero's aura applied for story time t (m = the hero model)

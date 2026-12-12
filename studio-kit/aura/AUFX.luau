@@ -379,7 +379,7 @@ function X.pebbles(par, centre, nNear, nFar, seed)
   end
   for i = 1, nFar do
     local a = rng:NextNumber(0, 2 * pi); local r = rng:NextNumber(10, K.R - 3)
-    add(O + V3(cos(a) * r, 0.5, sin(a) * r), rng:NextNumber(0.3, 0.7))
+    add(O + V3(cos(a) * r, 0.5, sin(a) * r), rng:NextNumber(0.5, 1.1))
   end
   return {F = F, list = list}
 end
