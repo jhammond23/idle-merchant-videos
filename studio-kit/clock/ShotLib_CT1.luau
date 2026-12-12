@@ -42,7 +42,7 @@ mk(801, "ct_f0", function(lt, dur, S, t)
 end, {init = function(S) H.motes(O + V3(0, 14, 10), V3(70, 30, 70)) end, far = 0.12, focus = 12, focusR = 200, settle = 3,
   -- frame 0 (the thumbnail) has its own placement of the frozen dragon: diving at the camera from the upper left, close,
   -- its ribbon pouring from the jaws down behind the kid to the cobbles on the right
-  dragon = {pos = V3(-25, 42, -60), yaw = 83.4, pitch = -14, roll = -6, clock = 2.37}, foot = {V3(24, 0, 30), 0.1, 0.34}})
+  dragon = {pos = V3(-25, 42, -60), yaw = 83.4, pitch = -14, roll = -24, clock = 2.37}, foot = {V3(24, 0, 30), 0.1, 0.34}})
 
 -- ===================== 802 the giant clock face, stuck at XII (worm's-eye tilt up the tower, snap zoom on the hands) =====================
 mk(802, "ct_noon", function(lt, dur, S, t)
