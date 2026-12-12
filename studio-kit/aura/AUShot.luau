@@ -509,6 +509,7 @@ function H.world(S, t, o)
   H.BOWAT = hp + toP * 6.6                          -- the crown bows to the pool's edge, between the prince and the hero
   local po = H.pillarAt(t, H.BOWAT)
   if o.pillar then for k2, v2 in pairs(o.pillar) do po[k2] = v2 end end
+  if o.pillarMul then po.bright = po.bright * o.pillarMul; po.fanBright = (po.fanBright or 1) * o.pillarMul end
   local base = o.pillarBase or (pr and pr:FindFirstChild("HumanoidRootPart") and CF(V3(pr.HumanoidRootPart.Position.X, pr.HumanoidRootPart.Position.Y - (pr:GetAttribute("Hip") or 2.5), pr.HumanoidRootPart.Position.Z)) * pr.HumanoidRootPart.CFrame.Rotation) or CF(H.PRINCE)
   X.pillarSet(pl, base, po)
   if po.bright <= 0.001 then H.hideClient("Pillar", true) else H.hideClient("Pillar", false) end

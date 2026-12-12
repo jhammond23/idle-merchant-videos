@@ -140,13 +140,14 @@ mk(937, "au_night", function(lt, dur, S, t)
     pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {0.25 * up, rad(-25) * up, 0}}))
     H.fc(pr, {JawDrop = 0.25, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9, LeftUpperLidRaiser = 0.6, RightUpperLidRaiser = 0.6})
   end
-  H.world(S, t)
+  H.world(S, t, {pillarMul = H.knob(9, 0.45)})
   H.crowd(t, "gasp", {at = hp0})
   local h = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
   local push = sm(0, dur, lt)
-  local cam = H.PRINCE + toH * lerp(H.knob(1, 7.5), H.knob(2, 6.2), push) + V3(0, H.knob(3, 5.6), 0)
-  return look(cam, H.PRINCE + V3(0, H.knob(5, 6.6), 0)), H.knob(7, 64), 0.0006
+  local side = V3(toH.Z, 0, -toH.X)
+  local cam = H.PRINCE + toH * lerp(H.knob(1, 12), H.knob(2, 10.5), push) + side * H.knob(4, 1.5) + V3(0, H.knob(3, 6.2), 0)
+  return look(cam, H.PRINCE + V3(0, H.knob(5, 5.2), 0)), H.knob(7, 44), 0.0006
 end, {far = 0.2, focus = 7, focusR = 30})
 
 -- ===================== 946 THE STICK-IT: "Your aura shows off. Mine doesn't have to." (close 3/4, slightly low, locked; lip sync) =====================
@@ -173,7 +174,7 @@ end, {far = 0.45, focus = 3, focusR = 1.6})
 -- ===================== 947 Then the king's (the prince: mouth open, nothing to say; a huge shadow slides over him; he looks up) =====================
 mk(947, "au_night", function(lt, dur, S, t)
   H.park(S, {"Prince"})
-  H.world(S, t)
+  H.world(S, t, {pillarMul = 0.5})
   H.crowd(t, "gasp", {at = STOP})
   local toH = (STOP - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
   local pr = act(S, "Prince")
@@ -187,8 +188,10 @@ mk(947, "au_night", function(lt, dur, S, t)
     H.fc(pr, {JawDrop = 0.65, LeftBrowRaiser = 0.9, RightBrowRaiser = 0.9, LeftUpperLidRaiser = 0.8 + 0.2 * up, RightUpperLidRaiser = 0.8 + 0.2 * up})
     local hd = pr:FindFirstChild("Head"); if hd then head = hd.Position end
   end
-  local cam = head + toH * H.knob(1, 2.6) + V3(H.knob(2, 0.4), H.knob(3, 1.5), 0)
-  return look(cam, head + V3(0, H.knob(5, -0.25), 0)), H.knob(7, 52), 0.0006 + 0.004 * sm(T.shadow, T.shadow + 0.2, t) * (1 - sm(T.shadow + 0.3, T.shadow + 0.7, t))
+  local side = V3(toH.Z, 0, -toH.X)
+  local cam = head + toH * H.knob(1, 3.2) + side * H.knob(2, 0.6) + V3(0, H.knob(3, 0.7), 0)
+  X.pebblesSet(H.pebbles(), 1, t, STOP, cam)
+  return look(cam, head + V3(0, H.knob(5, 0.1), 0)), H.knob(7, 50), 0.0006 + 0.004 * sm(T.shadow, T.shadow + 0.2, t) * (1 - sm(T.shadow + 0.3, T.shadow + 0.7, t))
 end, {far = 0.4, focus = 2.8, focusR = 2})
 
 mk(938, "au_night", function(lt, dur, S, t)
