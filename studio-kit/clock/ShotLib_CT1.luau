@@ -451,13 +451,15 @@ end, {far = 0.1, focus = 12, focusR = 30})
 
 -- ===================== 818 A golden key with the king's crown (over the kid's shoulder to the key; it glints) =====================
 local KIDGEAR = GR + V3(4.4, 0, -3.6)
-local JAM = rad(24)                            -- the pendulum hangs stuck mid-swing while the key jams the train
+local JAM = rad(24)
+local MESHDIR = V3(0.547, 0.837, 0)               -- from the key's bow toward the mesh point (perpendicular to the line of centres)                            -- the pendulum hangs stuck mid-swing while the key jams the train
 local function keyInGear(S, pull)
   H.pendulum(JAM)
   local key = act(S, "Key1")
   if key then
-    -- jammed between the great wheel and the pinion: shaft into the mesh (+Z), the crowned bow toward the kid (-Z)
-    key:PivotTo(CF(KEYSPOT + V3(0, 0, -1.8 - 2.2 * (pull or 0))) * ANG(rad(90), 0, 0) * ANG(0, rad(-20), 0))
+    -- jammed in the mesh between the great wheel and the pinion, lying flat on the teeth: the shaft points into the mesh,
+    -- the crowned bow sticks out down-left, its face toward the kid (-Z)
+    key:PivotTo(CF(KEYSPOT - MESHDIR * 1.4 + V3(0, 0, -1.4 - 2.2 * (pull or 0))) * ANG(0, 0, rad(146.8)))
   end
   return key
 end
@@ -479,10 +481,10 @@ mk(818, "ct_tower", function(lt, dur, S, t)
   local dir = ((KEYSPOT - hp) * V3(1, 0, 1)).Unit
   local right = dir:Cross(V3(0, 1, 0))
   local cam = hp - dir * lerp(H.knob(1, 4.2), H.knob(2, 3.4), u) + right * H.knob(3, 1.3) + V3(0, H.knob(4, 0.55), 0)
-  return look(cam, KEYSPOT + V3(0, 0.2, 0)), lerp(H.knob(5, 54), H.knob(6, 46), u), 0.0012
+  return look(cam, KEYSPOT - MESHDIR * 1.6 + V3(0, 0.3, -1.4)), lerp(H.knob(5, 54), H.knob(6, 46), u), 0.0012
 end, {init = function(S)
   local f = H.props()
-  local g = K.part(f, "GlintAt", V3(0.3, 0.3, 0.3), CF(KEYSPOT + V3(0, 0.3, -2.4)), C(255, 255, 255)); g.Transparency = 1
+  local g = K.part(f, "GlintAt", V3(0.3, 0.3, 0.3), CF(KEYSPOT - MESHDIR * 2.3 + V3(0, 0, -1.7)), C(255, 255, 255)); g.Transparency = 1
   S._cGlint = K.emitter(g, "Glint", {rate = 0, tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(255, 240, 180), le = 1, li = 0, s0 = 1.6, s1 = 0, a0 = 0, a1 = 0.2, l0 = 0.4, l1 = 0.6, v0 = 0, v1 = 0.5, spread = 180})
   S._cGlinted = false
 end, far = 0.3, focus = 4.5, focusR = 3})
