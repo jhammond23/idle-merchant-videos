@@ -384,10 +384,9 @@ function H.dragonSeams()
   local grey = (WS.dPaint == "grey")
   for _, p in ipairs(E.Model:GetDescendants()) do
     if p:IsA("BasePart") and (p.Name == "Furnace seam" or p.Name == "Luminous neck seam" or p.Name == "Cinder pore") then
-      local g = grey or (WS.dPaint == "wave" and WS.dWaveR and WS.dEye and (p.Position - WS.dEye).Magnitude > WS.dWaveR)
-      p.Color = g and C(150, 150, 152) or C(214, 168, 74); p.Material = Enum.Material.Metal
+      p.Transparency = 1                -- the furnace glow lines (red vertex colours) are not part of the king's dragon
     end
-    if p:IsA("PointLight") and p.Parent and p.Parent:IsA("BasePart") and (p.Parent.Name:find("bounce") or p.Parent.Name:find("seam")) then p.Enabled = false end
+    if p:IsA("Light") and p.Parent and p.Parent:IsA("BasePart") and (p.Parent.Name:find("bounce") or p.Parent.Name:find("seam") or p.Parent.Name:find("heat")) then p.Enabled = false end
   end
 end
 -- paint: grey (the drain), or the colour wave from the eyes (u 0..1), silver eyes
