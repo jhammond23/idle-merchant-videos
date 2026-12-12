@@ -8,7 +8,9 @@ return function(sha, only)
     if not only or table.find(only, name) then
       local ok, s = pcall(HS.GetAsync, HS, "https://raw.githubusercontent.com/jhammond23/idle-merchant-videos/" .. sha .. "/studio-kit/aura/" .. name .. ".luau", true)
       if ok then
-        local m = parent:FindFirstChild(name) or Instance.new("ModuleScript"); m.Name = name; m.Source = s; m.Parent = parent
+        -- a fresh instance every install, so a plain require() never returns a stale cached module
+        local old = parent:FindFirstChild(name); if old then old:Destroy() end
+        local m = Instance.new("ModuleScript"); m.Name = name; m.Source = s; m.Parent = parent
         out[#out + 1] = name .. " " .. #s
       else out[#out + 1] = name .. " -- " .. tostring(s):sub(1, 60) end
     end
