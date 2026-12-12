@@ -214,10 +214,10 @@ mk(938, "au_night", function(lt, dur, S, t)
   local h, p, d = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
   local side = V3(toH.Z, 0, -toH.X)
-  local mid = H.PRINCE:Lerp(hp0, H.knob(8, 0.3))
+  local mid = H.PRINCE:Lerp(hp0, H.knob(8, 0.22))
   local u = sm(0, dur, lt)
-  local cam = mid + side * H.knob(1, 24) + toH * lerp(-2, 2, u) + V3(0, H.knob(3, 7), 0)
-  return look(cam, mid + toH * lerp(-2, 2, u) + V3(0, H.knob(5, 14), 0)), H.knob(7, 74), 0.0006
+  local cam = mid + side * H.knob(1, 26) + toH * lerp(-2, 2, u) + V3(0, H.knob(3, 7), 0)
+  return look(cam, mid + toH * lerp(-2, 2, u) + V3(0, H.knob(5, 14), 0)), H.knob(7, 80), 0.0006
 end, {far = 0.05, focus = 24, focusR = 60, over = {dof = false, bloom = 0.25, bthr = 1.9}})
 mk(939, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero", "Prince"})
@@ -235,8 +235,8 @@ mk(939, "au_night", function(lt, dur, S, t)
   if h then H.heroAura(S, h, t) end
   local side = V3(toH.Z, 0, -toH.X)
   local mid = H.PRINCE:Lerp(hp0, H.knob(8, 0.5))
-  local cam = mid + side * H.knob(1, 34) + V3(0, H.knob(3, 6), 0)
-  return look(cam, mid + V3(0, H.knob(5, 10), 0)), H.knob(7, 70), 0.0004
+  local cam = mid + side * H.knob(1, 36) + V3(0, H.knob(3, 8), 0)
+  return look(cam, mid + V3(0, H.knob(5, 11), 0)), H.knob(7, 86), 0.0004
 end, {far = 0.0, focus = 34, focusR = 80, over = {dof = false, bloom = 0.25, bthr = 1.9}})
 
 mk(943, "au_night", function(lt, dur, S, t)

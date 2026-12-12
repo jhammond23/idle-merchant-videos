@@ -236,7 +236,7 @@ mk(957, "au_night", function(lt, dur, S, t)
   -- a slow pull back and down, stopping at 105.25 (lt 2.36), then the hold
   local u = sm(0, 2.36, lt)
   local cam = cam0 + V3(0, -0.15 * u, 1.4 * u)
-  return look(cam, STOP + V3(H.knob(7, 1.5), H.knob(8, 3.8), H.knob(9, -5))), lerp(H.knob(10, 70), H.knob(10, 70) + 6, u), 0.001
+  return look(cam, STOP + V3(H.knob(7, 0.6), H.knob(8, 3.8), H.knob(9, -5))), lerp(H.knob(10, 70), H.knob(10, 70) + 6, u), 0.001
 end, {far = 0.0, focus = 8, focusR = 40, over = {dof = false}})
 
 return L
