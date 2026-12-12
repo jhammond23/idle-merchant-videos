@@ -36,18 +36,22 @@ mk(822, "ct_noon", function(lt, dur, S, t)
   local cc = H.clockCentre()
   local r = H.ring("Burst")
   local r2 = H.ring("Burst2")
-  local u = clamp((t - TICK) / 0.55, 0, 1)
+  local u = clamp((t - TICK) / 0.8, 0, 1)
   if t >= TICK then
+    -- the burst: a white-blue ring leaves the rim of the face and rushes outward (seen face-on), a second one just behind it
     local cf = CF(cc + V3(0, 0, 0.6)) * ANG(rad(90), 0, 0)
-    X.ringSet(r, cf, lerp(13.5, 95, u ^ 0.7), 1 - 0.5 * u, lerp(0.5, 1.6, u), 0.25 * (1 - u))
-    local u2 = clamp((t - TICK - 0.12) / 0.6, 0, 1)
-    X.ringSet(r2, cf, lerp(13.5, 70, u2 ^ 0.7), (u2 > 0) and (0.7 - 0.5 * u2) or 0, 0.4)
-    S.flashLevel = 0.35 * (1 - sm(TICK, TICK + 0.25, t))
+    X.ringSet(r, cf, lerp(13.5, 95, u ^ 0.9), 1 - 0.5 * u, lerp(0.6, 1.8, u), 0.3 * (1 - u))
+    local u2 = clamp((t - TICK - 0.14) / 0.8, 0, 1)
+    X.ringSet(r2, cf, lerp(13.5, 70, u2 ^ 0.9), (u2 > 0) and (0.7 - 0.5 * u2) or 0, 0.45)
+    S.flashLevel = 0.18 * (1 - sm(TICK, TICK + 0.18, t))
   else X.ringSet(r, CF(0, -500, 0), 1, 0); X.ringSet(r2, CF(0, -500, 0), 1, 0); S.flashLevel = nil end
+  -- low in the square looking up the tower; on the TICK a crash dolly flies up the line of sight to the face (no long lens),
+  -- then the lens widens as the ring blasts out past the frame
   local z = sm(TICK - 0.12, TICK + 0.02, t)
-  local V = lerp(lerp(40, 34, sm(-0.15, TICK - K.LS[22] - 0.15, lt)), 15, z)
-  local cam = O + V3(4.5, 6.5, -22)
-  return look(cam, cc), V + 8 * sm(TICK + 0.05, TICK + 0.6, t), 0.002 + 0.03 * (z - sm(TICK + 0.02, TICK + 0.4, t))
+  local cam0 = O + V3(4.5, 6.5, -22)
+  local cam = cam0:Lerp(cc, H.knob(1, 0.42) * z)
+  local V = lerp(lerp(40, 36, sm(-0.15, TICK - K.LS[22] - 0.15, lt)), H.knob(2, 34), z)
+  return look(cam, cc), V + H.knob(3, 10) * sm(TICK + 0.05, TICK + 0.7, t), 0.002 + 0.03 * (z - sm(TICK + 0.02, TICK + 0.4, t))
 end, {far = 0.05, focus = 60, focusR = 200, over = {dof = false}})
 
 -- ===================== 823 And the whole town stopped (bird's-eye: the ring sweeps out under the camera; everything it touches freezes) =====================
