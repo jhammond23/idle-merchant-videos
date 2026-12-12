@@ -867,6 +867,11 @@ end, {need = {"HeroSerp", "KidRaft", "LittleKid", "Erupt"}, focus = 30, focusR =
   init = function(S)
     S._r0 = nil; S._kOff = nil; S._spl = nil
     hideNear("Town", {V3(63996.5, 0, -1853.6)}, 7)
+    -- the pier-tip lamps stand in the eyeline: out for this shot (restored at the next shot)
+    local pier = workspace.FF:FindFirstChild("Pier", true)
+    if pier then for _, p in ipairs(pier:GetChildren()) do
+      if p:IsA("BasePart") and (p.Name == "LampPost" or p.Name == "LampArm" or p.Name == "Lamp") and p.Position.Z < -1840 then _G.FF_HID[p] = p.CFrame; p:SetAttribute("OrigSize", p.Size); p.CFrame = p.CFrame + V3(0, -400, 0) end
+    end end
     riderInit(S)
     S._cr = crowd(S, town(V3(64000, 5, -1880), 70), {{"gasp", 5}, {"idle", 1}}, 54.3, 0.5, "shock")
     local l = {act(S, "LittleKid")}; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
