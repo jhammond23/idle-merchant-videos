@@ -70,7 +70,7 @@ end, {far = 0.25, focus = 7, focusR = 5})
 local function collarProp(S)
   local c = S._collar; if c and c.Parent then return c end
   local m = K.model("CrestCollar", X.sub("Props"))
-  local R = 3.4
+  local R = 3.0
   K.ring(m, "Band", CF(), R, 0.9, C(236, 186, 70), Enum.Material.Foil, 36)
   K.ring(m, "BandEdge", CF(0, 0.42, 0), R + 0.05, 0.22, C(255, 214, 110), Enum.Material.Foil, 36)
   for k = 0, 11 do local a = k / 12 * 2 * pi; K.ball(m, "Rivet", 0.28, (CF(cos(a) * (R + 0.42), 0.1, sin(a) * (R + 0.42))).Position, C(255, 226, 140), Enum.Material.Foil) end
@@ -99,10 +99,11 @@ mk(957, "au_night", function(lt, dur, S, t)
     if col then H.hide(col, true) end
     local u = clamp((t - T.collar0) / (T.collar1 - T.collar0), 0, 1)
     local top = STOP + V3(0, 15, -9)
-    local land = STOP + V3(H.knob(9, -1.6), 0.45, H.knob(10, 4.2))
+    local land = STOP + V3(H.knob(9, -4.6), 0.45, H.knob(10, 1.4))
     local p = top:Lerp(land, u * u)
     local tilt = ANG(rad(70) * (1 - u), rad(20) * (1 - u), 0)
-    cp:PivotTo(CF(p) * ANG(0, rad(-160), 0) * tilt)
+    -- the crest turned toward the camera (local -Z faces +Z world), a slight lean where it lies on the cobbles
+    cp:PivotTo(CF(p) * ANG(0, rad(180 + 25), 0) * tilt * ANG(rad(-6), 0, rad(4)))
   else
     if col then H.hide(col, false) end
     cp:PivotTo(CF(0, -500, 0))
