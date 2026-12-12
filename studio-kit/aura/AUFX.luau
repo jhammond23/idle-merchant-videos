@@ -348,7 +348,8 @@ function X.glowEyeSet(h, pos, fr, on, o)
   h.wisp.Rate = 10 * on * (o.wisp or 1); h.wisp.TimeScale = o.ts or 1
   local len = (o.len or 2.6) * s
   local life = o.life or 0.5
-  local back = -fr.LookVector; local up = fr.UpVector; local side = fr.RightVector * (o.side or 1)
+  -- o.flow (world vector) overrides "back from the face" (a face turned to the camera would hide its own ribbon behind the head)
+  local back = o.flow and o.flow.Unit or -fr.LookVector; local up = fr.UpVector; local side = fr.RightVector * (o.side or 1) * (o.flow and 0.4 or 1)
   local drift = o.drift or V3()
   for k = 1, NR do
     local u = (k - 0.5) / NR
@@ -478,8 +479,8 @@ end
 function X.goldStar(par)
   local g = part(par, "GoldStar", V3(0.3, 0.3, 0.3), CF(0, -500, 0), X.GOLD, M.Neon, Enum.PartType.Ball); g.CastShadow = false
   K.plight(g, C(255, 200, 110), 1.4, 6, false)
-  X.bb(g, "glow", 1.4, C(255, 196, 96), {br = 2, tr = 0.4, name = "GoldGlow"})
-  X.bb(g, "star4", 1.5, C(255, 214, 130), {br = 3, tr = 0.05, name = "GoldGlint", off = V3(0, 0, 0.1)})
+  X.bb(g, "glow", 0.85, C(255, 196, 96), {br = 2, tr = 0.55, name = "GoldGlow"})
+  X.bb(g, "star4", 1.7, C(255, 214, 130), {br = 3, tr = 0.0, name = "GoldGlint", off = V3(0, 0, 0.1)})
   return g
 end
 -- the patch of night: a round piece of starry night sky lying on the cobbles. Lit from within (a brighter indigo centre, a soft light),
@@ -632,9 +633,8 @@ function X.skyDome(par)
   local mp = AS:CreateMeshPartAsync(Content.fromObject(em), {CollisionFidelity = Enum.CollisionFidelity.Box})
   mp.Name = "SkyMesh"; mp.Anchored = true; mp.CanCollide = false; mp.CanQuery = false; mp.CanTouch = false; mp.CastShadow = false
   mp.Material = M.Neon; mp.Color = C(255, 255, 255); mp.Transparency = 1
-  -- the mesh is built centred on its bounding box: put the dome's centre on the square
-  local cy = (R + R * math.sin(rad(rows[#rows]))) / 2
-  mp.CFrame = CF(O + V3(0, cy, 0)); mp.Parent = F
+  -- CreateMeshPartAsync keeps the mesh origin (= the dome's centre): put it on the square (the rim at -5 deg sinks under the roofs)
+  mp.CFrame = CF(O); mp.Parent = F
   local bandN = V3(0.62, 0.35, -0.7).Unit
   -- sky stars (4-point glints, denser along the band)
   local hold = invis(F, "StarHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
