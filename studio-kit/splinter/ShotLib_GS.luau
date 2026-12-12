@@ -900,7 +900,7 @@ end, {settle = 3})
 -- 741 the giant asked: from the crowd looking up as the head lowers over the rooftops
 mk(741, "gs_noon", function(lt, dur, S, t)
   local u = sm(-0.4, dur + 0.3, lt)
-  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = lerp(0, -30, u), headYaw = lerp(0, -40, u), gazeY = -10, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
+  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = lerp(0, knob(2, -30), u), headYaw = lerp(-20, knob(1, -85), u), gazeY = -10, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
   crowd(t, "lookup")
   local hp = headPos(g)
   -- from the west side of the square (clear of the raised arm), past townsfolk up at the lowering face
@@ -910,7 +910,7 @@ end, {settle = 3})
 -- 742 "Who charged a coin": the giant close, slow jaw (lip sync)
 mk(742, "gs_noon", function(lt, dur, S, t)
   local j = lipAt("Giant", t)
-  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, brow = 0.2, jaw = clamp(j * 1.1, 0, 1), headPitch = -30, headYaw = -40, gazeY = -12, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
+  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, brow = 0.2, jaw = clamp(j * 1.1, 0, 1), headPitch = knob(2, -30), headYaw = knob(1, -85), gazeY = -12, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
   local hp = headPos(g)
   local el, er = gpart(g, "EyeL"), gpart(g, "EyeR")
   local f = el and (el.WorldCFrame.LookVector + er.WorldCFrame.LookVector) or V3(-1, 0, 0); f = V3(f.X, 0, f.Z).Unit
@@ -921,7 +921,7 @@ end, {settle = 3})
 -- 743 "to pull my splinter?": the splinter held up between two fingers over the crowd
 mk(743, "gs_noon", function(lt, dur, S, t)
   local j = lipAt("Giant", t)
-  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, jaw = clamp(j * 1.1, 0, 1), headPitch = -30, headYaw = -40, gazeY = -12, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
+  local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, jaw = clamp(j * 1.1, 0, 1), headPitch = knob(2, -30), headYaw = knob(1, -85), gazeY = -12, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
   crowd(t, "lookup")
   local pp = gpart(g, "PinchPoint"); local p = pp and pp.WorldPosition or O + V3(0, 150, 60)
   return look(O + V3(-44, 3.2, -26), p), 60, 0.002
