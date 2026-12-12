@@ -226,11 +226,14 @@ mk(845, "ct_freeze", function(lt, dur, S, t)
   local hp = (kd and kd:FindFirstChild("Head")) and kd.Head.Position or O + V3(0, 60, -30)
   local dir = (kp - hp).Unit
   local side = dir:Cross(V3(0, 1, 0)).Unit
-  local cam = hp - dir * 2.6 + side * 1.2 + V3(0, 0.6, 0)
-  local d = (kp - cam).Magnitude
-  local V = math.deg(2 * math.atan(5.2 / d))
-  return look(cam, kp + V3(0, -0.8, 0)), V, 0.0004
-end, {t0 = K.LS[45], t1 = 92.868, far = 0.05, focus = 70, focusR = 12})
+  -- over the kid's shoulder, then the camera dives the whole height down the line of his look, through the cold air,
+  -- and lands a few studs above the king, who is looking straight up at us, calm and amused (no long lens: V 30+)
+  local cam0 = hp - dir * 2.6 + side * 1.2 + V3(0, 0.6, 0)
+  local cam1 = kp - dir * H.knob(1, 11) + side * H.knob(2, 1.5)
+  local w = sm(H.knob(3, 0.1), H.knob(4, 0.95), lt)
+  local cam = cam0:Lerp(cam1, w)
+  return look(cam, kp + V3(0, lerp(-0.8, -0.3, w), 0)), lerp(H.knob(5, 32), H.knob(6, 34), w), 0.0004 + 0.004 * (w - w * w)
+end, {t0 = K.LS[45], t1 = 92.868, far = 0.15, focus = function(lt, dur) return lerp(70, 11, sm(0.1, 0.95, lt)) end, focusR = 6})
 -- 852 (s845b) "It was the key." (closer: the king looking up, calm and amused, in daylight)
 mk(852, "ct_freeze", function(lt, dur, S, t)
   H.frozenSquare(t)
