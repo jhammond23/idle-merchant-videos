@@ -215,8 +215,8 @@ mk(844, "ct_freeze", function(lt, dur, S, t)
     local sp = act(S, "Spoon"); if sp then sp:PivotTo(CF(SOUP + V3(0.4, 4.1, 2.4)) * ANG(0, 0, rad(90))) end
   end
   local kp = kingHead(kg)
-  -- low from the north-west, clear of the table: he rises into frame against the sky, the only other thing moving
-  return look(SOUP + V3(H.knob(1, -2.5), H.knob(2, 1.0), H.knob(3, -9.5)), kp + V3(0, H.knob(4, -0.6), 0)), H.knob(5, 60), 0.0008
+  -- low across the tabletop, face-on: he rises into frame against the sky and looks straight at us, the only other thing moving
+  return look(SOUP + V3(H.knob(1, -2.0), H.knob(2, 4.3), H.knob(3, -2.6)), kp + V3(0, H.knob(4, -0.9), 0)), H.knob(5, 60), 0.0008
 end, {far = 0.2, focus = 6, focusR = 4})
 
 -- ===================== 845 "It was never the soup." (over the kid's shoulder from the dragon's back down to the king: long lens) =====================
