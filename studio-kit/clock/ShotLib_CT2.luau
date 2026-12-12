@@ -63,8 +63,11 @@ mk(823, "ct_noon", function(lt, dur, S, t)
   local tw = K.O.tower
   local r = H.ring("Ground"); local r2 = H.ring("Ground2")
   local rad0 = 16 + math.max(0, t - H.FREEZE0) * H.RINGV
-  X.ringSet(r, CF(V3(tw.X, 1.2, tw.Z)), rad0, 1, math.max(1.2, rad0 * 0.012), 0.12)
-  X.ringSet(r2, CF(V3(tw.X, 0.8, tw.Z)), math.max(4, rad0 - 14), 0.5, math.max(0.8, rad0 * 0.008))
+  X.ringSet(r, CF(V3(tw.X, 1.2, tw.Z)), rad0, 1, math.max(1.8, rad0 * 0.016), 0.2)
+  X.ringSet(r2, CF(V3(tw.X, 0.8, tw.Z)), math.max(4, rad0 - 14), 0.5, math.max(1.0, rad0 * 0.01))
+  -- inside the ring the ground takes a thin cold frost tint (no glow: a matte sheet just above the cobbles)
+  r.sheet.Material = Enum.Material.SmoothPlastic; r.sheet.Color = C(176, 214, 255)
+  r.sheet.CFrame = CF(V3(tw.X, 0.14, tw.Z)) * ANG(0, 0, rad(90))
   -- the grade cools as the ring passes under the camera
   local g = sm(H.tf(O) - 0.05, H.tf(O) + 0.25, t)
   S._cover = {sat = lerp(0.3, 0.2, g), amb = C(150, 140, 130):Lerp(C(146, 152, 168), g), out = C(186, 180, 174):Lerp(C(180, 186, 200), g), tint = C(255, 249, 240):Lerp(C(246, 250, 255), g)}
