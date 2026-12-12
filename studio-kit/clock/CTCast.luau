@@ -393,7 +393,7 @@ function CA.king(par, pos, face, o)
   -- the second key on a gold chain, hidden under his collar until s846 (Transparency 1)
   local u = sz(m, "UpperTorso")
   local kc = K.model("ChainKey", m)
-  local key = CA.key(kc, CF(), 0.7, "Key2")
+  local key = CA.key(kc, CF(), 1.0, "Key2")
   for i = 0, 9 do part(kc, "Chain", V3(0.1, 0.1, 0.3), CF(), C(255, 206, 80), M.Foil) end
   for _, p in ipairs(kc:GetDescendants()) do if p:IsA("BasePart") then p.Transparency = 1; p:SetAttribute("T0", p.Name == "Glint" and 1 or 0) end; if p:IsA("PointLight") then p.Enabled = false end end
   m:SetAttribute("IsKing", true)
