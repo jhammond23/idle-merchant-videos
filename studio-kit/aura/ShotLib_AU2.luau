@@ -72,7 +72,7 @@ mk(931, "au_drain", function(lt, dur, S, t)
   local a = rad(H.knob(4, 6) + 20 * tilt)
   local side = left * cos(a) + d * sin(a)
   local cam = head + side * H.knob(1, 4.2) + V3(0, H.knob(2, -0.2), 0)
-  return look(cam, head + V3(0, -0.55, 0) - d * 0.9), H.knob(7, 56), 0.001
+  return look(cam, head + V3(0, H.knob(5, -0.35), 0) - d * H.knob(6, 0.35)), H.knob(7, 64), 0.001
 end, {far = 0.5, focus = 2.6, focusR = 1.6})
 
 -- ===================== 933 the noon sky went black (worm's-eye from behind his legs, tilting up to the zenith; the dragon looks up) =====================
