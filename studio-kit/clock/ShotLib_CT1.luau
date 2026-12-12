@@ -25,8 +25,9 @@ local KF0 = O + V3(4.5, 0, 25.5)
 mk(801, "ct_f0", function(lt, dur, S, t)
   frozenSquare(t)
   local kd = act(S, "Kid")
+  local KF0 = O + V3(H.knob(9, 4.5), 0, H.knob(10, 25.5))
   if kd then
-    H.place(kd, KF0, KF0 + V3(1.2, 0, 10))
+    H.place(kd, KF0, KF0 + V3(H.knob(11, 1.2), 0, 10))
     pose(kd, mix(P.keyUp, P.keyUp, 0, lt + 3, 2)); face(kd, "grin1")
     kidProps(S, kd, {key = "up", broom = "hide"})
   end
