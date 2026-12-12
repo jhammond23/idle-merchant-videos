@@ -893,7 +893,8 @@ mk(740, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, slide = 1, blink = 0.12 + 0.6 * sm(0.6, 0.8, lt) * (1 - sm(0.8, 1.0, lt)), headPitch = 2, headYaw = 12, gazeX = 8, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
   local hp = headPos(g)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((O + V3(knob(11, -260), knob(12, 90), knob(13, -40))):Lerp(O + V3(knob(11, -260) + 10, knob(12, 90) + 5, knob(13, -40) + 8), u), hp:Lerp(O + V3(0, 40, -100), knob(14, 0.45))), knob(15, 58), 0.002
+  -- far out in front of him (west): the whole seated giant, serene, eyes on the splinter in his pinch; the town small at his feet
+  return look((O + V3(-430, 190, 40)):Lerp(O + V3(-420, 193, 47), u), O + V3(-80, 165, 140)), 58, 0.002
 end, {settle = 3})
 
 -- 741 the giant asked: from the crowd looking up as the head lowers over the rooftops
