@@ -330,9 +330,12 @@ mk(847, "ct_freeze", function(lt, dur, S, t)
   local p2 = kpos:Lerp(eye, u2 ^ 1.25)
   if t > TURN + 0.3 then X.ringSet(r2, CFrame.lookAt(p2, p2 + dir) * ANG(rad(90), 0, 0), lerp(0.6, 2.6, u2), 0.7 - 0.3 * u2, 0.16) end
   -- the camera sits low past the key, then tilts up the line after the ring
-  local cam = kpos - dir * 3.4 + V3(0, -1.6, 0) + dir:Cross(V3(0, 1, 0)).Unit * 1.4
-  local aim = kpos:Lerp(eye, clamp(u * 1.1, 0, 0.9))
-  return look(cam, aim), lerp(50, 58, u), 0.001
+  local cam = kpos - dir * H.knob(1, 4.4) + V3(0, H.knob(2, -1.6), 0) + dir:Cross(V3(0, 1, 0)).Unit * H.knob(3, 1.8)
+  H.hideNear(cam, 9); H.birdClear(cam, 8)
+  -- start on his sly face and the key in his fingers, then tilt up the line after the ring to the dragon's head
+  local kh = kingHead(kg)
+  local aim = kpos:Lerp(kh, H.knob(4, 0.45) * (1 - sm(0, 0.35, u))):Lerp(eye, clamp(u * 1.1, 0, 0.9))
+  return look(cam, aim), lerp(H.knob(5, 52), 58, u), 0.001
 end, {far = 0.05, focus = 4, focusR = 200})
 
 -- ===================== 848 Under my feet, the frozen (the kid's shocked face as he looks down; a fast tilt down past his shoes to the scales) =====================
