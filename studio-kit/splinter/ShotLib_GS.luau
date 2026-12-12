@@ -336,13 +336,16 @@ local CROWDF
 _G.GS_HID = _G.GS_HID or {}
 local function setHidden(m, on) for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") or d:IsA("Decal") then d.LocalTransparencyModifier = on and 1 or 0 end end end
 local function unhideAll() for m, v in pairs(_G.GS_HID) do if v then setHidden(m, false) end end; _G.GS_HID = {} end
-local function clearCam(S, cp, r)
+local function clearCam(S, cf, r, V)
   CROWDF = (CROWDF and CROWDF.Parent) and CROWDF or K.root():FindFirstChild("Crowd")
   if not CROWDF then return end
+  local cp, lv = cf.Position, cf.LookVector
+  local cosA = math.cos(math.rad(math.min(80, (V or 60) / 2 + 12)))
   for _, m in ipairs(CROWDF:GetChildren()) do
     local h = m:FindFirstChild("Head") or m.PrimaryPart
     if h then
-      local near = (h.Position - cp).Magnitude < r
+      local d = h.Position - cp; local dist = d.Magnitude
+      local near = dist < 3.5 or (dist < r and d:Dot(lv) > cosA * dist)
       if near ~= (_G.GS_HID[m] or false) then
         _G.GS_HID[m] = near
         for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") or d:IsA("Decal") then d.LocalTransparencyModifier = near and 1 or 0 end end
@@ -373,7 +376,7 @@ local function mk(n, light, fn, o)
       end
       local ca = workspace:GetAttribute("GSCAM")
       if ca and ca ~= "" then local q = {}; for w in ca:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; a, b, c = look(V3(q[1], q[2], q[3]), V3(q[4], q[5], q[6])), q[7] or 60, 0.001 end
-      if a then clearCam(S, a.Position, o.clear or 7) end
+      if a then clearCam(S, a, o.clear or 9, b) end
       return a, b, c
     end}
   return L[n]
@@ -474,7 +477,7 @@ mk(707, "gs_noon", function(lt, dur, S, t)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.laugh, P.laugh2, sin(t * 9) * 0.5 + 0.5, t, 1)); face(kg, "laugh") end
   crowd(t, "laugh")
   return look(O + V3(19, 5, 24), O + V3(0, 4.5, 9)), 56, 0.002
-end)
+end, {clear = 17})
 
 -- 708 the prince tied on twenty horses: tracking down the team from the smug prince
 mk(708, "gs_noon", function(lt, dur, S, t)
