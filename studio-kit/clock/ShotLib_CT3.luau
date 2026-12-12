@@ -165,7 +165,7 @@ mk(843, "ct_freeze", function(lt, dur, S, t)
   local u = sm(-0.15, dur + 0.15, lt)
   -- medium, dutch tilt, from his front-left: his face (blank, then the slow sly smile) high in frame,
   -- the empty spot on the cloth where the gold bag sat low in frame (its pressed ring and two dropped coins)
-  return look(kp + V3(lerp(H.knob(1, -11.5), H.knob(2, -10.6), u), H.knob(3, 0.9), H.knob(4, 1.2)), kp + V3(H.knob(5, -1.2), H.knob(6, -1.7), H.knob(7, 0.9))) * ANG(0, 0, rad(-11)), H.knob(8, 42), 0.0008
+  return look(kp + V3(lerp(H.knob(1, -12.5), H.knob(2, -11.6), u), H.knob(3, 0.2), H.knob(4, 1.6)), kp + V3(H.knob(5, -1.2), H.knob(6, -1.25), H.knob(7, 1.0))) * ANG(0, 0, rad(-11)), H.knob(8, 40), 0.0008
 end, {init = function(S)
   -- the empty spot: a faint pressed ring in the cloth and two coins the bag left behind
   local f = H.props()
