@@ -376,7 +376,7 @@ end
 -- ===================== scenes shared by all the shot libs =====================
 local P = CA.POSES
 local act, pose, mix, face = H.act, H.pose, H.mix, H.face
-H.SEAT = K.O.soup + V3(4.6, -0.45, 0)
+H.SEAT = K.O.soup + V3(4.6, 0.05, 0)
 -- the live square before noon (crowd busy, fountain running, pigeons pecking, the dragon on its loop)
 function H.liveSquare(t, o)
   o = o or {}
