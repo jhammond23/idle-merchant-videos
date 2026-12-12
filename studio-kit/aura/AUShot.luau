@@ -257,7 +257,8 @@ function H.heroAura(S, m, t, o)
   local gs = H.goldStar()
   if (o.gold ~= false) and (o.storyT or t) >= T.stars then
     local u = sm(T.stars + 0.8, T.pool0, o.storyT or t)
-    local land = feet + V3(-1.3, 0.48, -0.4)
+    local hrp2 = m and m:FindFirstChild("HumanoidRootPart")
+    local land = feet + V3(0, 0.75, 0) + (hrp2 and (-hrp2.CFrame.RightVector * 1.5 + hrp2.CFrame.LookVector * 0.4) or V3(-1.4, 0, 0))
     gs.CFrame = CF((feet + V3(-6, 16, -3)):Lerp(land, u) + V3(0, 0.15 * sin((o.storyT or t) * 2), 0))
     gs.Transparency = 0
   else gs.CFrame = CF(0, -500, 0) end

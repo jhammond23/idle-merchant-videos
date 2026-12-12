@@ -321,9 +321,9 @@ function X.starfallSet(h, centre, a, o)
 end
 -- the one gold star (a scripted part): a warm Neon sphere with a star glint and a warm light
 function X.goldStar(par)
-  local g = part(par, "GoldStar", V3(0.35, 0.35, 0.35), CF(0, -500, 0), X.GOLD, M.Neon, Enum.PartType.Ball); g.CastShadow = false
-  K.plight(g, C(255, 200, 110), 2.2, 6, false)
-  local e = emitter(g, "Glint", {tex = spr("star"), rate = 4, col = C(255, 214, 140), le = 1, li = 0, size = NS({NK(0, 1.4), NK(0.5, 1.7), NK(1, 1.2)}), l0 = 0.6, l1 = 0.6, v0 = 0, v1 = 0, a0 = 0.1, a1 = 0.3, rs0 = -10, rs1 = 10})
+  local g = part(par, "GoldStar", V3(0.42, 0.42, 0.42), CF(0, -500, 0), X.GOLD, M.Neon, Enum.PartType.Ball); g.CastShadow = false
+  K.plight(g, C(255, 200, 110), 2.6, 7, false)
+  local e = emitter(g, "Glint", {tex = spr("star"), rate = 6, col = C(255, 206, 120), le = 1, li = 0, size = NS({NK(0, 2.0), NK(0.5, 2.4), NK(1, 1.8)}), l0 = 0.6, l1 = 0.6, v0 = 0, v1 = 0, a0 = 0.05, a1 = 0.2, rs0 = -10, rs1 = 10})
   e.LockedToPart = true
   return g
 end
@@ -335,7 +335,15 @@ function X.pool(par)
   local top = part(P, "Face", V3(14, 0.02, 14), CF(0, -500, 0), C(255, 255, 255)); top.Transparency = 1; top.CastShadow = false
   local g = Instance.new("SurfaceGui"); g.Name = "Night"; g.Face = Enum.NormalId.Top; g.LightInfluence = 0; g.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud; g.PixelsPerStud = 24; g.Brightness = 1.0; g.Parent = top
   -- concentric discs: a deep core, lighter indigo rings, a soft silver rim, feathered by rising transparency
-  local layers = {{1.0, C(58, 60, 132), 0.6}, {0.92, C(46, 46, 108), 0.3}, {0.82, C(38, 38, 92), 0.12}, {0.66, C(32, 32, 80), 0.0}, {0.4, C(28, 28, 70), 0.0}}
+  -- a smooth radial gradient: many thin concentric discs, the outer ones lighter and more transparent (a feathered edge)
+  local layers = {}
+  for i = 0, 13 do
+    local u = i / 13                                     -- 0 = the rim, 1 = the centre
+    local sz = 1.0 - 0.92 * u
+    local col = C(66, 70, 150):Lerp(C(14, 14, 44), math.clamp(u * 1.4, 0, 1))
+    local tr = (i == 0) and 0.72 or ((i == 1) and 0.55 or ((i == 2) and 0.35 or 0))
+    layers[#layers + 1] = {sz, col, tr}
+  end
   for i, L in ipairs(layers) do
     local f = Instance.new("Frame"); f.Name = "L" .. i; f.AnchorPoint = Vector2.new(0.5, 0.5); f.Position = UDim2.fromScale(0.5, 0.5); f.Size = UDim2.fromScale(L[1], L[1])
     f.BackgroundColor3 = L[2]; f.BackgroundTransparency = L[3]; f.BorderSizePixel = 0; f.Parent = g
