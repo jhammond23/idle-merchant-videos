@@ -100,22 +100,22 @@ end
 K.PRE = {
   -- bright noon in the square: blue sky, white clouds, warm sun, saturated
   ct_noon = {clock = 12.7, br = 3.4, ex = 0.14, amb = C(150, 140, 130), out = C(186, 180, 174), atmD = 0.22, atmC = C(214, 230, 250), atmDecay = C(150, 190, 235), haze = 0.6, glare = 0.25, off = 0.05,
-    tint = C(255, 249, 240), sat = 0.3, con = 0.12, bloom = 0.35, bthr = 1.25, rays = 0.05, cloud = {0.42, 0.6, C(255, 255, 255)}, stars = 0, lat = 22},
+    tint = C(255, 249, 240), sat = 0.3, con = 0.12, bloom = 0.35, bthr = 1.25, rays = 0.05, cloud = {0.42, 0.6, C(255, 255, 255)}, stars = 0, lat = 48},
   -- frame 0: the freeze grade, a touch brighter (brightness check: mean >= 85, black < 35 %)
   ct_f0 = {clock = 12.9, br = 3.7, ex = 0.34, amb = C(160, 166, 182), out = C(196, 202, 214), atmD = 0.2, atmC = C(214, 232, 252), atmDecay = C(160, 200, 240), haze = 0.5, glare = 0.2, off = 0.04,
-    tint = C(248, 251, 255), sat = 0.22, con = 0.12, bloom = 0.38, bthr = 1.25, rays = 0.05, cloud = {0.44, 0.6, C(255, 255, 255)}, stars = 0, lat = 22},
+    tint = C(248, 251, 255), sat = 0.22, con = 0.12, bloom = 0.38, bthr = 1.25, rays = 0.05, cloud = {0.44, 0.6, C(255, 255, 255)}, stars = 0, lat = 48},
   -- the freeze: noon, slightly cool shadows, ~10 % less saturation, never dark
   ct_freeze = {clock = 12.7, br = 3.4, ex = 0.16, amb = C(146, 152, 168), out = C(180, 186, 200), atmD = 0.22, atmC = C(214, 232, 252), atmDecay = C(150, 192, 240), haze = 0.55, glare = 0.2, off = 0.05,
-    tint = C(246, 250, 255), sat = 0.2, con = 0.13, bloom = 0.36, bthr = 1.25, rays = 0.05, cloud = {0.42, 0.6, C(248, 252, 255)}, stars = 0, lat = 22},
+    tint = C(246, 250, 255), sat = 0.2, con = 0.13, bloom = 0.36, bthr = 1.25, rays = 0.05, cloud = {0.42, 0.6, C(248, 252, 255)}, stars = 0, lat = 48},
   -- inside the tower: warm dusty sunbeams (late morning sun low through the slit windows), amber fill
   ct_tower = {clock = 9.6, br = 3.0, ex = 0.42, amb = C(120, 92, 66), out = C(170, 136, 104), atmD = 0.34, atmC = C(255, 220, 170), atmDecay = C(220, 160, 100), haze = 1.4, glare = 0.6, off = 0.1,
-    tint = C(255, 238, 214), sat = 0.24, con = 0.16, bloom = 0.5, bthr = 1.0, rays = 0.12, cloud = {0.3, 0.5, C(255, 236, 214)}, stars = 0, lat = 22},
+    tint = C(255, 238, 214), sat = 0.24, con = 0.16, bloom = 0.5, bthr = 1.0, rays = 0.12, cloud = {0.3, 0.5, C(255, 236, 214)}, stars = 0, lat = 48},
   -- the tower interior after the key is pulled (stillness): same, a touch cooler
   ct_tower2 = {clock = 9.6, br = 3.0, ex = 0.38, amb = C(116, 96, 80), out = C(164, 140, 118), atmD = 0.34, atmC = C(250, 224, 190), atmDecay = C(210, 165, 120), haze = 1.4, glare = 0.5, off = 0.1,
-    tint = C(252, 240, 226), sat = 0.18, con = 0.17, bloom = 0.45, bthr = 1.0, rays = 0.1, cloud = {0.3, 0.5, C(255, 236, 214)}, stars = 0, lat = 22},
+    tint = C(252, 240, 226), sat = 0.18, con = 0.17, bloom = 0.45, bthr = 1.0, rays = 0.1, cloud = {0.3, 0.5, C(255, 236, 214)}, stars = 0, lat = 48},
   -- the castle hall: bright window light, warm stone
   ct_hall = {clock = 11.2, br = 3.2, ex = 0.5, amb = C(140, 120, 104), out = C(180, 166, 150), atmD = 0.2, atmC = C(240, 228, 210), atmDecay = C(200, 180, 150), haze = 0.6, glare = 0.2, off = 0.05,
-    tint = C(255, 246, 236), sat = 0.24, con = 0.12, bloom = 0.4, bthr = 1.1, rays = 0.06, cloud = {0.4, 0.6, C(255, 255, 255)}, stars = 0, lat = 22},
+    tint = C(255, 246, 236), sat = 0.24, con = 0.12, bloom = 0.4, bthr = 1.1, rays = 0.06, cloud = {0.4, 0.6, C(255, 255, 255)}, stars = 0, lat = 48},
 }
 local L = game:GetService("Lighting")
 local function eff(cls, name) local e = L:FindFirstChildOfClass(cls); if not e then e = Instance.new(cls); e.Name = name; e.Parent = L end; return e end

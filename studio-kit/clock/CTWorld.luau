@@ -529,7 +529,7 @@ function W.houses(par)
     local p = O + s[1]
     local face
     if math.abs(s[1].X) >= 95 then face = V3(O.X, 0, p.Z) elseif s[1].Z > 80 then face = V3(p.X, 0, O.Z) else face = V3(p.X, 0, O.Z) end
-    local cf = CFrame.lookAt(p, face)
+    local cf = CFrame.lookAt(p, p + (p - face))   -- local +Z (the house front) faces the square
     -- every third one is a bank timber house, the rest built plaster houses
     if #src > 0 and i % 3 == 0 then placeFacing(src[(i * 5) % #src + 1], H, p, face, kmC)
     else W.house(H, CF(p) * cf.Rotation * CF(0, 0, 0), s[3], 16, s[4], 1000 + i * 37) end
@@ -548,7 +548,7 @@ function W.houses(par)
       local inLane = math.abs(p.Z - 30) < 9 and math.abs(p.X) > 80
       if not (inTower or inRoad or inLane) then
         local w, d, h = rng:NextNumber(14, 22), rng:NextNumber(12, 16), ({14, 21, 21, 28, 28, 35})[rng:NextInteger(1, 6)]
-        local face = CFrame.lookAt(O + p, O)
+        local face = CFrame.lookAt(O + p, O + p * 2)    -- fronts face the square
         W.house(H, CF(O + p) * face.Rotation, w, d, h, rng:NextInteger(1, 9999))
         n += 1
         if n % 4 == 0 then task.wait() end

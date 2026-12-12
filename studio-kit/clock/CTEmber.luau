@@ -1,4 +1,6 @@
 -- Ember / The King Sold My Dragon. Local +Y is up, -Z is forward.
+-- CT fork (Claude, 12-12, "I Froze the Whole Town"): Astra's EmberDragon unchanged except api:freezeAt (an instant, paused pose:
+-- root, clock, blend values, gape, gaze) used for the dragon frozen mid-flight and its eyes snapping open.
 -- Create with EmberDragon.new(parent, floorCFrame). See README for cue and targeting details.
 local RunService=game:GetService("RunService")
 local TweenService=game:GetService("TweenService")
@@ -1146,6 +1148,20 @@ local function construct(parent,cframe)
     function api:glow(intensity) begin();blend("glow",math.clamp(intensity or 1,0,3),.45,1);return self end
     function api:idle() pose("idle");return self end
     function api:seek(seconds) paused=true;sample(zero+math.max(0,seconds));return self end
+    -- CT: o = {root=CFrame, clock=number, air, wings, awake, squint, glow, coil, lower (instant values), action="roar", actionT=0.8, gaze=Vector3|nil}
+    function api:freezeAt(o)
+        paused=true
+        if o.root then root=o.root end
+        local t=o.clock or now
+        for _,k in {"air","wings","awake","squint","glow","coil","lower"} do
+            if o[k]~=nil then mix[k]={from=o[k],to=o[k],time=t-10,d=1e-3} end
+        end
+        gaze=o.gaze;lower=nil;flight=nil;attention=nil;lastRender=nil;chainGlance=nil
+        action={name=o.action or "idle",time=t-(o.actionT or 0)}
+        wingBeat=nil
+        now=t;render()
+        return self
+    end
     function api:resume() paused=false;return self end
     local connection;local elapsed=0
     local function disconnect() if connection then connection:Disconnect();connection=nil end end
