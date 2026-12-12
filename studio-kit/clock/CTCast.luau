@@ -269,7 +269,7 @@ function CA.hammer(par, cf, s)
   part(h, "Grip", V3(0.42, 1.3, 0.42) * s, cf * CF(0, 0.85 * s, 0), C(84, 52, 32), M.Leather)
   for k = 0, 2 do part(h, "GripWrap", V3(0.46, 0.08, 0.46) * s, cf * CF(0, (0.4 + k * 0.45) * s, 0), C(60, 36, 22), M.Leather) end
   part(h, "Pommel", V3(0.5, 0.22, 0.5) * s, cf * CF(0, 0.1 * s, 0), C(150, 150, 160), M.Metal)
-  part(h, "HammerHead", V3(2.2, 1.0, 1.0) * s, cf * CF(0, 4.3 * s, 0), C(96, 96, 102), M.Metal)
+  part(h, "HammerHead", V3(2.2, 1.0, 1.0) * s, cf * CF(0, 4.3 * s, 0), C(78, 78, 84), M.Slate)
   for _, sx in ipairs({-1, 1}) do
     part(h, "Face", V3(0.22, 1.12, 1.12) * s, cf * CF(sx * 1.15 * s, 4.3 * s, 0), C(176, 176, 186), M.Metal)
     part(h, "Band", V3(0.16, 1.08, 1.08) * s, cf * CF(sx * 0.62 * s, 4.3 * s, 0), C(196, 150, 70), M.Metal)
