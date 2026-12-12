@@ -258,9 +258,10 @@ mk(903, "au_f0", function(lt, dur, S, t)
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
   H.crowd(ts, "gasp", {at = O}); H.guards(S, ts, {dropped = true})
   local h = act(S, "Hero")
-  local d = V3(H.knob(10, -0.55), 0, H.knob(11, 0.84)).Unit
-  local p = O + V3(H.knob(12, 4.0), 0, H.knob(13, 16.5)) + d * lt * 0.9
-  local cam = O + V3(H.knob(1, 10), H.knob(2, 0.8), H.knob(3, -1) + 24) + V3(0, 0, -0.25 * lt)
+  local d = V3(H.knob(10, 0.85), 0, H.knob(11, 0.5)).Unit
+  local p = O + V3(H.knob(12, 8.0), 0, H.knob(13, 16.5)) + d * lt * 0.9
+  local cam = O + V3(H.knob(1, 12), H.knob(2, 1.0), H.knob(3, 7) + 24) + V3(0, 0, -0.4 * lt)
+  H.hideNear((cam + p) / 2, 6.5)
   if h then
     H.place(h, p, p + d)
     pose(h, add(add(P.pockets, H.stroll(0.3 + lt * 0.72, 1.0)), {neck = {-0.04, rad(18), 0.05}}))
@@ -284,8 +285,8 @@ mk(903, "au_f0", function(lt, dur, S, t)
       X.bbSet(g, O + V3(side * ph * 2.4, y + ph * 1.5, 2.1 + ph * 1.2), 0.45 + 0.3 * (1 - ph), 1 - 0.85 * math.sin(math.pi * ph), lt * 40 + k * 20)
     end
   end
-  return look(cam, O + V3(H.knob(4, 1), H.knob(5, 9), H.knob(6, 3))), H.knob(7, 74), 0.0006
-end, {far = 0.1, focus = 7, focusR = 30, init = function(S)
+  return look(cam, O + V3(H.knob(4, 2.5), H.knob(5, 8.5), H.knob(6, 3))), H.knob(7, 56), 0.0006
+end, {far = 0.1, focus = 15, focusR = 40, camClear = 3, init = function(S)
   local hold = X.invis(X.sub("Props"), "SeamHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   local sl = {glows = {}, motes = {}}
   for k = 1, 14 do sl.glows[k] = X.bb(hold, "glow", 2, C(214, 226, 255), {br = 2.2, name = "SeamGlow"}) end
