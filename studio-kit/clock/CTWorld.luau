@@ -703,9 +703,9 @@ function W.soupTable(par)
   ball(ch, "BackOrb", 1.1, p + V3(6.25, 9.8, 1.85), GOLD, M.Metal); ball(ch, "BackOrb", 1.1, p + V3(6.25, 9.8, -1.85), GOLD, M.Metal)
   for _, sz in ipairs({-1, 1}) do for _, sx in ipairs({-1, 1}) do part(ch, "Leg", V3(0.4, 2.5, 0.4), CF(p + V3(4.6 + sx * 1.4, 1.25, sz * 1.4)), GOLD, M.Metal) end end
   -- the parasol (striped red/white, gold fringe)
-  -- the parasol shades the front of the table (south-west corner), so the king stays visible from the sky
-  part(St, "ParasolPole", V3(0.4, 14, 0.4), CF(p + V3(-3.2, 7, 5.4)), C(96, 62, 38), M.Wood)
-  local pc = p + V3(-1.6, 13.6, 3.8)
+  -- the parasol stands at the south-east corner of the dais, so the king stays visible from the dragon in the north-west
+  part(St, "ParasolPole", V3(0.4, 14, 0.4), CF(p + V3(5.6, 7, 9.2)), C(96, 62, 38), M.Wood)
+  local pc = p + V3(4.4, 13.6, 7.6)
   for i = 0, 15 do
     local a = rad(i * 22.5)
     local q = pc + V3(cos(a) * 4.2, -0.9, sin(a) * 4.2)

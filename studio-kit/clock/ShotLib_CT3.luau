@@ -153,7 +153,7 @@ mk(841, "ct_freeze", function(lt, dur, S, t)
   local u = sm(-0.15, dur + 0.15, lt)
   local d = (kp - eye).Unit
   H.birdClear(eye + d * 20, 20)
-  return look(eye + d * lerp(1.2, H.knob(1, 22), u), kp + V3(0, -1.5, 0)), lerp(44, H.knob(2, 32), u), 0.0008
+  return look(eye + d * lerp(1.2, H.knob(1, 7), u), kp + V3(0, -1.5, 0)), lerp(44, H.knob(2, 30), u), 0.0008
 end, {far = 0.05, focus = 60, focusR = 60})
 
 -- ===================== 842 the king blinked (crash-in close-up on his face) =====================
