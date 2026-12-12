@@ -62,8 +62,7 @@ function X.sprite(kind)
 end
 -- put a procedural sprite on an emitter / beam / trail (falls back to the built-in texture if EditableImages are unavailable)
 function X.use(inst, kind)
-  local c = X.sprite(kind); if c then pcall(function() inst.TextureContent = c end) end
-  return inst
+  return inst          -- kept for later: EditableImage sprites render as untextured bands on Beams, so the built-in textures are used
 end
 -- aura palette
 X.SILVER, X.PALEBLUE, X.INDIGO, X.INDIGO2, X.GOLD = C(235, 240, 255), C(150, 170, 255), C(20, 18, 60), C(8, 8, 28), C(255, 200, 110)
@@ -153,16 +152,16 @@ function X.pillar(par)
     local a = Instance.new("Attachment"); a.Name = "S" .. i; a.Parent = anchor
     h.segs[i] = a
   end
+  -- the body: three layered untextured beams, each ONE smooth Bezier from the feet to the crown (soft falloff by layering)
+  h.a0 = Instance.new("Attachment"); h.a0.Name = "Base"; h.a0.Parent = anchor
+  h.a1 = Instance.new("Attachment"); h.a1.Name = "Tip"; h.a1.Parent = anchor
+  for k, w in ipairs({{11, 0.9, 0.55}, {6, 0.78, 0.7}, {2.6, 0.35, 1}}) do
+    local b = Instance.new("Beam"); b.Name = "Body" .. k; b.Attachment0 = h.a0; b.Attachment1 = h.a1
+    b.Width0 = w[1]; b.Width1 = w[1] * 0.45; b.FaceCamera = true; b.LightEmission = w[3]; b.LightInfluence = 0; b.Segments = 48
+    b.Texture = ""; b.Color = GOLDSEQ; b.Transparency = NS({NK(0, 1), NK(0.04, w[2]), NK(0.9, w[2] + (1 - w[2]) * 0.3), NK(1, 1)}); b.Parent = anchor
+    h.beams[#h.beams + 1] = {b = b, t = w[2], k = k}
+  end
   for i = 1, NSEG do
-    -- the soft body column (two beams: a wide faint glow and a brighter core)
-    for k, w in ipairs({{9.0, 0.55}, {3.0, 0.1}}) do
-      local b = Instance.new("Beam"); b.Name = "Col" .. i .. "_" .. k; b.Attachment0 = h.segs[i - 1]; b.Attachment1 = h.segs[i]
-      b.Width0 = w[1] * (1 - (i - 1) / NSEG * 0.5); b.Width1 = w[1] * (1 - i / NSEG * 0.5); b.FaceCamera = true; b.LightEmission = 0.7; b.LightInfluence = 0
-      b.Texture = spr("glow"); b.TextureMode = Enum.TextureMode.Stretch; b.TextureSpeed = 0.6
-      b.Color = GOLDSEQ; b.Transparency = NS(w[2]); b.Segments = 4; b.Parent = anchor
-      X.use(b, "col")
-      h.beams[#h.beams + 1] = {b = b, t = w[2], i = i}
-    end
     -- light ribbons rising up the spine and gold-leaf flecks
     local p = invis(F, "Seg" .. i, CF(0, -500, 0), V3(2.4, 3.5, 2.4))
     local e = emitter(p, "Ribbon", {tex = spr("wisp"), rate = 35, col = CS(C(255, 176, 36), C(255, 214, 110)), le = 0.55, li = 0, size = NS({NK(0, 2.2), NK(0.4, 3.6), NK(1, 0)}),
@@ -185,8 +184,7 @@ function X.pillar(par)
   for k = 1, 9 do
     local a = Instance.new("Attachment"); a.Name = "Ray" .. k; a.Parent = anchor
     local b = Instance.new("Beam"); b.Name = "Ray" .. k; b.Attachment0 = fanA; b.Attachment1 = a; b.Width0 = 0.9; b.Width1 = 4.2; b.FaceCamera = true; b.LightEmission = 0.8; b.LightInfluence = 0
-    b.Texture = spr("glow"); b.TextureMode = Enum.TextureMode.Stretch; b.Color = GOLDSEQ; b.Transparency = NS({NK(0, 0.15), NK(0.8, 0.35), NK(1, 1)}); b.Segments = 4; b.Parent = anchor
-    X.use(b, "col")
+    b.Texture = ""; b.Color = GOLDSEQ; b.Transparency = NS({NK(0, 0.15), NK(0.8, 0.35), NK(1, 1)}); b.Segments = 4; b.Parent = anchor
     h.rays[k] = {a = a, b = b}
   end
   local lp = invis(F, "GoldLight", CF(0, -500, 0)); h.light = K.plight(lp, C(255, 200, 90), 0, 60, false); h.lightP = lp
@@ -219,9 +217,15 @@ function X.pillarSet(h, base, o)
     h.segs[i].WorldPosition = p
   end
   local gold = C(255, 184, 44):Lerp(C(200, 180, 140), 1 - (o.sat or 1))
+  -- the Bezier beams: control points (p0, c1, c2, c3)
+  local ax0 = (c1 - p0); local ax1 = (c3 - c2)
+  if ax0.Magnitude < 0.01 then ax0 = V3(0, 1, 0) end; if ax1.Magnitude < 0.01 then ax1 = V3(0, 1, 0) end
+  h.a0.WorldCFrame = CFrame.fromMatrix(p0, ax0.Unit, (math.abs(ax0.Unit.Y) > 0.9 and V3(0, 0, 1) or V3(0, 1, 0)):Cross(ax0.Unit).Unit:Cross(ax0.Unit))
+  h.a1.WorldCFrame = CFrame.fromMatrix(c3, ax1.Unit, (math.abs(ax1.Unit.Y) > 0.9 and V3(0, 0, 1) or V3(0, 1, 0)):Cross(ax1.Unit).Unit:Cross(ax1.Unit))
   for _, bb in ipairs(h.beams) do
+    bb.b.CurveSize0 = ax0.Magnitude; bb.b.CurveSize1 = ax1.Magnitude
     local tr = 1 - (1 - bb.t) * bright
-    bb.b.Transparency = NS(clamp(tr, 0, 1))
+    bb.b.Transparency = NS({NK(0, 1), NK(0.04, clamp(tr, 0, 1)), NK(0.9, clamp(tr + (1 - tr) * 0.3, 0, 1)), NK(1, 1)})
     bb.b.Color = CS(gold, gold:Lerp(C(255, 214, 120), 0.3))
   end
   for _, em in ipairs(h.ems) do
