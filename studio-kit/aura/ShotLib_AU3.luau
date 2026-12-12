@@ -65,6 +65,123 @@ mk(955, "au_night", function(lt, dur, S, t)
   return look(cam, em + V3(0, H.knob(5, 0.4), 0)), H.knob(7, 56), 0.001
 end, {far = 0.25, focus = 7, focusR = 5})
 
+-- ===================== 949 and its wings covered the falling stars (worm's-eye beside him, up into the wing roof) =====================
+mk(949, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = LAND})
+  local h = heroStill(S, t, {neck = {0.12, 0, 0}})
+  local cam0 = STOP + V3(H.knob(1, 1.3), H.knob(2, 1.2), H.knob(3, 1.0))
+  if h then H.heroAura(S, h, t, {poolAt = STOP, starMult = 2.4, starR = 12, cam = cam0, gs = 1.4, gop = 1.8, topa = 1.4, flow = V3(0, 0.8, -0.6), light = 0.4}) end
+  local u = sm(0, dur, lt)
+  local E = dragonAt(S, t, {wings = lerp(0.75, 1, u), gaze = STOP + V3(0, 3, 0)})
+  H.dragonPaint("grey")
+  local aim = STOP + V3(H.knob(4, 0.2), H.knob(5, 18), H.knob(6, -12))
+  return look(cam0, aim:Lerp(STOP + V3(0, 22, -6), u)), H.knob(7, 96), 0.0004
+end, {far = 0.0, focus = 20, focusR = 60, over = {dof = false}})
+
+-- ===================== 950 the whole town backed away (over the king's shoulder on the balcony, pulling back) =====================
+mk(950, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero", "King"})
+  H.world(S, t)
+  local u = sm(0, dur, lt)
+  H.crowd(t, "back", {u = 0.4 + 0.6 * u, from = LAND, back = 3 + 9 * u})
+  local h = heroStill(S, t)
+  if h then H.heroAura(S, h, t, {poolAt = STOP}) end
+  local E = dragonAt(S, t, {wings = 0.7, gaze = STOP + V3(0, 3, 0)})
+  H.dragonPaint("grey")
+  local B = K.O.balcony
+  local kg = act(S, "King"); if kg then H.place(kg, B + V3(0, -1.0, 0.6), B + V3(0, -1, 20)); pose(kg, P.gripRail); face(kg, "shock") end
+  local cam = B + V3(H.knob(1, 1.4), H.knob(2, 2.6), lerp(H.knob(3, -2.6), -4.2, u))
+  return look(cam, LAND + V3(H.knob(4, 0), H.knob(5, 0), H.knob(6, 6))), lerp(H.knob(7, 54), 62, u), 0.0005
+end, {far = 0.15, focus = 3.5, focusR = 4})
+
+-- ===================== 951 I still didn't turn around (frontal medium, eye level, locked; the snout right behind his shoulder) =====================
+mk(951, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "back", {u = 1, from = LAND, back = 12})
+  local blink = sm(0.55, 0.7, lt) * (1 - sm(0.85, 1.0, lt))
+  local h = heroStill(S, t, {face = (blink > 0.5) and "blink" or "unbothered"})
+  local cam = STOP + V3(H.knob(1, 0.3), H.knob(2, 4.3), H.knob(3, 6.8))
+  if h then H.heroAura(S, h, t, {poolAt = STOP, cam = cam, gs = 1.3, gop = 1.5, flow = V3(0.4, 0.7, -1), eyes = 1 - blink}) end
+  local headAt = STOP + V3(H.knob(8, 2.6), H.knob(9, 3.6), H.knob(10, -7.5))
+  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 0.6, awake = 1, lower = 1, lowerAt = L.lowerFor(headAt), headYaw = rad(H.knob(11, -20))})
+  H.dragonPaint("grey")
+  return look(cam, STOP + V3(H.knob(4, 0.9), H.knob(5, 3.9), H.knob(6, -2))), H.knob(7, 50), 0.0002
+end, {far = 0.25, focus = 7, focusR = 4})
+
+-- ===================== 952 That dragon had never bowed, not even to the king (it rears; extreme low; the king waves at 93.15) =====================
+mk(952, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero", "King"})
+  H.world(S, t)
+  H.crowd(t, "back", {u = 1, from = LAND, back = 12})
+  local h = heroStill(S, t)
+  if h then H.heroAura(S, h, t, {poolAt = STOP}) end
+  local E = dragonAt(S, t, {wings = 0.55, gaze = LAND + V3(0, 40, 40)})
+  H.dragonPaint("grey")
+  local B = K.O.balcony
+  local wave = sm(T.kingWave - 0.15, T.kingWave + 0.1, t)
+  local kg = act(S, "King"); if kg then H.place(kg, B + V3(0, -1.0, 0.6), B + V3(0, -1, 20)); pose(kg, mix(P.gripRail, P.armsWide, wave, t, 1)); face(kg, "shout") end
+  local u = sm(0, T.kingWave - K.LS[52], lt)
+  local cam = STOP + V3(H.knob(1, 3.2), H.knob(2, 0.5), H.knob(3, -4))
+  local em = H.dragonEyes() or (LAND + V3(0, 24, 15))
+  local aim = (LAND + V3(0, 9, 4)):Lerp(em, u)
+  aim = aim:Lerp(B + V3(0, 1, 0), 0.25 * sm(T.kingWave - 0.3, T.kingWave + 0.2, t))
+  return look(cam, aim), H.knob(7, 84), 0.0004
+end, {far = 0.0, focus = 30, focusR = 80, over = {dof = false}})
+
+-- ===================== 953 The dragon lowered its head to the cobbles (crane down WITH the head, beside its eye) =====================
+mk(953, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "back", {u = 1, from = LAND, back = 12})
+  local h = heroStill(S, t)
+  if h then H.heroAura(S, h, t, {poolAt = STOP}) end
+  local low = sm(0, dur - 0.15, lt)
+  local E = dragonAt(S, t, {wings = 0.6, lower = low})
+  H.dragonPaint("grey")
+  local mid, a, b = H.dragonEyes()
+  local em = mid or (STOP + V3(0, 3, -9))
+  local side = V3(H.knob(1, -6.5), H.knob(2, 1.0), H.knob(3, 3.5))
+  return look(em + side, em + V3(H.knob(4, 2), H.knob(5, -1.2), H.knob(6, 5))), H.knob(7, 70), 0.0005
+end, {far = 0.1, focus = 8, focusR = 12})
+
+-- ===================== 954 and closed its golden eyes (three-quarter on the head, locked; the boy small past the snout; silence) =====================
+mk(954, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "back", {u = 1, from = LAND, back = 12})
+  local h = heroStill(S, t)
+  if h then H.heroAura(S, h, t, {poolAt = STOP}) end
+  local shut = sm(K.LS[54] + 0.25, T.closed, t)
+  local E = dragonAt(S, t, {wings = 0.6, lower = 1, awake = 1 - shut})
+  H.dragonPaint("grey")
+  local em = H.dragonEyes() or (STOP + V3(0, 3, -9))
+  local cam = em + V3(H.knob(1, -8), H.knob(2, 1.6), H.knob(3, 7))
+  return look(cam, em + V3(H.knob(4, 2.5), H.knob(5, -0.6), H.knob(6, 3.5))), H.knob(7, 62), 0.0002
+end, {far = 0.15, focus = 10, focusR = 8})
+
+-- ===================== 956 the same silver as mine (his profile in front of the dragon's silver eye; rack from its eye to his) =====================
+mk(956, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "back", {u = 1, from = LAND, back = 12})
+  local smile = sm(0.6, 1.1, lt)
+  local h = heroStill(S, t, {face = (smile > 0.5) and "smirk" or "unbothered"})
+  local E = dragonAt(S, t, {wings = 0.6, lower = 1, awake = 1})
+  H.dragonPaint("silver")
+  local em, ea, eb = H.dragonEyes()
+  em = em or (STOP + V3(0, 3, -9))
+  local cam = STOP + V3(H.knob(1, 7.5), H.knob(2, 4.2), H.knob(3, 3.5))
+  if h then H.heroAura(S, h, t, {poolAt = STOP, cam = cam, gs = 1.4, gop = 1.6, flow = V3(0.6, 0.7, -0.4)}) end
+  H.dragonSilver(1, {t = t, gs = 1.8, gop = 1.8, topa = 1.3, len = 2.4, flow = V3(0.6, 0.7, -0.4), cam = cam})
+  local head = h and h:FindFirstChild("Head") and h.Head.Position or (STOP + V3(0, 4.4, 0))
+  local near = (ea and eb) and (((ea - cam).Magnitude < (eb - cam).Magnitude) and ea or eb) or em
+  local aim = head:Lerp(near, H.knob(8, 0.45)) + V3(0, H.knob(5, 0), 0)
+  return look(cam, aim), H.knob(7, 30), 0.0002
+end, {far = 0.6, focusR = 1.5, focus = function(lt, dur) return lerp(13, 8, sm(0.4, 1.0, lt)) end})
+
 -- ===================== 957 the king's dragon was not the king's anymore (low, dead centre, symmetrical; wings open; silver rain; the collar falls) =====================
 -- the gold crest collar (a prop of its own once it unclasps): a gold band, rivets, and the royal sun crest
 local function collarProp(S)
@@ -103,7 +220,9 @@ mk(957, "au_night", function(lt, dur, S, t)
   if h then H.heroAura(S, h, t, {poolAt = STOP, pool = H.knob(16, 3.6), starMult = H.knob(17, 6), starR = 12, cam = cam0, rim = 0, gs = 1.4, gop = 1.6, topa = 1.4,
     flow = flow, trailLen = 3.0}) end
   local headAt = STOP + V3(H.knob(1, 4.0), H.knob(2, 3.4), H.knob(3, -9.5))
-  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 1, awake = 1, lower = 1, lowerAt = lowerFor(headAt), headYaw = rad(H.knob(13, -46)), headRoll = rad(H.knob(14, 0))})
+  local mv = sm(0, 1.3, lt)
+  local la = (STOP + V3(0, 0, -4.5)):Lerp(lowerFor(headAt), mv)
+  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = lerp(0.6, 1, sm(0, 2.0, lt)), awake = 1, lower = 1, lowerAt = la, headYaw = rad(H.knob(13, -46)) * mv, headRoll = rad(H.knob(14, 0))})
   H.dragonPaint("silver")
   H.dragonSilver(1, {t = t, len = 2.0, gs = H.knob(18, 2.2), gop = 1.8, topa = 1.4, flow = flow, cam = cam0})
   -- the collar unclasps (103.9), slides off the lowered neck, lands in the foreground (104.31), crest up

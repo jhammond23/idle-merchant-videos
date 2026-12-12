@@ -26,6 +26,10 @@ X.spr = spr
 -- (NOT on ParticleEmitters or Beams, tested 12-12), so every soft sprite of the aura is a billboard. Cached per client in _G.AUIMG.
 _G.AUIMG = _G.AUIMG or {}
 local IMG = {
+  -- a soft shockwave ring (the boom): a bright thin rim with a soft inner wash, nothing in the middle
+  ring = {256, function(u, v)
+    local x, y = u * 2 - 1, v * 2 - 1; local r = math.sqrt(x * x + y * y)
+    return math.clamp(math.exp(-((r - 0.9) / 0.045) ^ 2) + 0.35 * math.exp(-((r - 0.78) / 0.12) ^ 2), 0, 1) end},
   -- a 4-point glint: a bright core, a soft halo, four tapered rays and a faint diagonal cross
   star4 = {128, function(u, v)
     local x, y = u * 2 - 1, v * 2 - 1; local r = math.sqrt(x * x + y * y)
@@ -694,6 +698,26 @@ function X.skySet(h, cover, edge, show, t)
     st.b.g.Enabled = vis * show > 0.01
     st.b.g.Size = UDim2.fromScale(st.sz * (0.85 + 0.3 * tw), st.sz * (0.85 + 0.3 * tw))
   end
+end
+
+-- ===================== the boom: a ring of force running out from the stone along the cobbles =====================
+function X.boom(par)
+  local F = K.model("Boom", par)
+  local top = part(F, "Ring", V3(2, 0.05, 2), CF(0, -500, 0), C(255, 255, 255)); top.Transparency = 1; top.CastShadow = false
+  local g = Instance.new("SurfaceGui"); g.Face = Enum.NormalId.Top; g.LightInfluence = 0; g.Brightness = 2.2; g.SizingMode = Enum.SurfaceGuiSizingMode.FixedSize; g.CanvasSize = Vector2.new(1024, 1024); g.Parent = top
+  local il = Instance.new("ImageLabel"); il.Size = UDim2.fromScale(1, 1); il.BackgroundTransparency = 1; il.ImageColor3 = C(236, 240, 255)
+  local c = X.img("ring"); if c then il.ImageContent = c end; il.Parent = g
+  local dust = emitter(top, "Dust", {tex = K.SPR.smoke, rate = 0, col = CS(C(232, 232, 236), C(200, 200, 206)), le = 0.1, li = 0.6, size = NS({NK(0, 0.6), NK(1, 2.4)}),
+    l0 = 0.5, l1 = 0.9, v0 = 1, v1 = 3, spread = 180, acc = V3(0, 1.5, 0), drag = 3, a0 = 0.55, a1 = 1, rs0 = -30, rs1 = 30})
+  return {F = F, top = top, il = il, dust = dust}
+end
+-- r = ring radius (studs), a = 0..1 strength
+function X.boomSet(h, centre, r, a)
+  if a <= 0.001 or r <= 0.05 then h.top.CFrame = CF(0, -500, 0); h.dust.Rate = 0; return end
+  h.top.Size = V3(2 * r / 0.9 + 0.1, 0.05, 2 * r / 0.9 + 0.1)
+  h.top.CFrame = CF(centre + V3(0, 0.12, 0))
+  h.il.ImageTransparency = 1 - math.clamp(a, 0, 1) * 0.85
+  h.dust.Rate = 0
 end
 
 -- ===================== the drain: the world goes greyscale as a wave from the stone (in-engine, once) =====================

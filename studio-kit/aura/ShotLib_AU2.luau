@@ -112,6 +112,85 @@ mk(935, "au_night", function(lt, dur, S, t)
 end, {far = 0.0, focus = 16, focusR = 40, over = {dof = false}})
 
 -- ===================== 938 then his aura leaned toward (high three-quarter from behind the prince, along the bending pillar to the hero) =====================
+-- ===================== 932 silver light trailed from my eyes like smoke (still slow: rear 3/4, low, pulling back; the ribbons stream to the lens) =====================
+mk(932, "au_drain", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = H.heroAt(t)})
+  local ts = T.slow0 + (K.LS[32] - T.slow0) * 0.6 + lt * 0.6
+  local h, p, d = heroWalk(S, ts, {amp = 0.55})
+  if h then H.heroAura(S, h, t, {trailLen = H.knob(11, 4.6), life = 0.9, drift = V3(0, 0.5, 0), curl = 1.0, wscale = 1.3, gs = 1.3, gop = 1.6, topa = 1.6, light = 0.3,
+    flow = V3(0, 0.3, 0) - d}) end
+  local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.4, 0))
+  local right = V3(-d.Z, 0, d.X)
+  local u = sm(0, dur, lt)
+  local cam = head - d * lerp(H.knob(1, 2.4), H.knob(2, 3.8), u) + right * H.knob(3, 1.5) + V3(0, H.knob(4, -0.7), 0)
+  return look(cam, head + d * 3 + V3(0, H.knob(5, -0.2), 0) - right * 0.3), H.knob(7, 62), 0.0006
+end, {far = 0.3, focus = 3, focusR = 3})
+
+-- ===================== 937 the prince's gold aura flickered (frontal medium, slightly high, slow push; two dips) =====================
+mk(937, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero", "Prince"})
+  local hp0 = H.heroAt(t)
+  local toH = (hp0 - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
+  local pr = act(S, "Prince")
+  local up = sm(0.15, 0.7, lt)
+  if pr then
+    H.place(pr, H.PRINCE, H.PRINCE + toH * 10)
+    pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {0.25 * up, rad(-25) * up, 0}}))
+    H.fc(pr, {JawDrop = 0.25, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9, LeftUpperLidRaiser = 0.6, RightUpperLidRaiser = 0.6})
+  end
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = hp0})
+  local h = heroWalk(S, t)
+  if h then H.heroAura(S, h, t) end
+  local push = sm(0, dur, lt)
+  local cam = H.PRINCE + toH * lerp(H.knob(1, 7.5), H.knob(2, 6.2), push) + V3(0, H.knob(3, 5.6), 0)
+  return look(cam, H.PRINCE + V3(0, H.knob(5, 6.6), 0)), H.knob(7, 64), 0.0006
+end, {far = 0.2, focus = 7, focusR = 30})
+
+-- ===================== 946 THE STICK-IT: "Your aura shows off. Mine doesn't have to." (close 3/4, slightly low, locked; lip sync) =====================
+local STOP = K.O.stop
+mk(946, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = STOP})
+  local h = act(S, "Hero")
+  local cam
+  if h then
+    H.place(h, STOP, STOP + V3(0, 0, 1))
+    pose(h, add(P.pockets, {neck = {-0.05, rad(H.knob(10, 14)), 0}}))
+    CA.handsIn(h, true)
+    H.talk(h, t, "Hero", "unbothered")
+    local head = h:FindFirstChild("Head") and h.Head.Position or (STOP + V3(0, 4.4, 0))
+    cam = head + V3(H.knob(1, 1.5), H.knob(2, -0.45), H.knob(3, 2.7))
+    H.heroAura(S, h, t, {poolAt = STOP, gs = 1.3, gop = 1.5, light = 0.3, topa = 1.3, flow = V3(-0.5, 0.6, -1), trailLen = 3.0, cam = cam})
+    return look(cam, head + V3(H.knob(4, 0.1), H.knob(5, -0.75), 0)), H.knob(7, 46), 0.0003
+  end
+  return look(STOP + V3(0, 4, 4), STOP + V3(0, 4, 0)), 50, 0
+end, {far = 0.45, focus = 3, focusR = 1.6})
+
+-- ===================== 947 Then the king's (the prince: mouth open, nothing to say; a huge shadow slides over him; he looks up) =====================
+mk(947, "au_night", function(lt, dur, S, t)
+  H.park(S, {"Prince"})
+  H.world(S, t)
+  H.crowd(t, "gasp", {at = STOP})
+  local toH = (STOP - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
+  local pr = act(S, "Prince")
+  local sh = sm(T.shadow - 0.1, T.shadow + 0.3, t)
+  local up = sm(T.shadow + 0.05, T.shadow + 0.4, t)
+  S._cover = {ex = K.PRE.au_night.ex - 1.2 * sh * (1 - 0.3 * sm(T.shadow + 0.3, T.shadow + 0.6, t))}
+  local head = H.PRINCE + V3(0, 4.1, 0)
+  if pr then
+    H.place(pr, H.PRINCE + toH * 1.6, H.PRINCE + toH * 10)
+    pose(pr, add(mix(P.stand, P.lookup, up, lt, 3), {neck = {0.35 * up, 0, 0}}))
+    H.fc(pr, {JawDrop = 0.65, LeftBrowRaiser = 0.9, RightBrowRaiser = 0.9, LeftUpperLidRaiser = 0.8 + 0.2 * up, RightUpperLidRaiser = 0.8 + 0.2 * up})
+    local hd = pr:FindFirstChild("Head"); if hd then head = hd.Position end
+  end
+  local cam = head + toH * H.knob(1, 2.6) + V3(H.knob(2, 0.4), H.knob(3, 1.5), 0)
+  return look(cam, head + V3(0, H.knob(5, -0.25), 0)), H.knob(7, 52), 0.0006 + 0.004 * sm(T.shadow, T.shadow + 0.2, t) * (1 - sm(T.shadow + 0.3, T.shadow + 0.7, t))
+end, {far = 0.4, focus = 2.8, focusR = 2})
+
 mk(938, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero", "Prince"})
   local hp0 = H.heroAt(t)

@@ -233,6 +233,81 @@ mk(918, "au_noon", function(lt, dur, S, t)
   return roll(look(cam, H.PRINCE + V3(0, H.knob(5, 4.0), 0) + toH * 0.4), H.knob(8, 12)), H.knob(7, 64), 0.002
 end, {far = 0.25, focus = 5, focusR = 6})
 
+-- ===================== 923 STILLNESS (no words): extreme wide, dead profile, locked; only he moves =====================
+local GUARDKIT = {"Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"}
+local function keep(list, more) local o = {}; for _, v in ipairs(list) do o[#o + 1] = v end; for _, v in ipairs(more or {}) do o[#o + 1] = v end; return o end
+mk(923, "au_hush", function(lt, dur, S, t)
+  H.park(S, keep(GUARDKIT, {"Hero", "Prince"}))
+  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, H.PRINCE + V3(-1, 0, 6)); pose(pr, P.stunned or P.stand); H.fc(pr, {JawDrop = 0.3, LeftBrowRaiser = 0.6, RightBrowRaiser = 0.6}) end
+  H.world(S, t)
+  H.crowd(t, "hush")
+  H.guards(S, t, {face = "shock"})
+  local h, p, d = heroWalk(S, t)
+  local mid = H.heroAt(39.6)
+  local side = V3(-d.Z, 0, d.X)
+  local cam = mid + side * H.knob(1, 26) + V3(0, H.knob(2, 3.0), 0) + d * H.knob(3, 1.5)
+  return look(cam, mid + V3(0, H.knob(5, 3.6), 0) - side * 2 - d * H.knob(6, 4)), H.knob(7, 50), 0.0004
+end, {far = 0.02, focus = 26, focusR = 80, over = {dof = false}})
+
+-- ===================== 924 behind me, the Aura Stone (his face fills the right half; focus slides to the stone's silver hairline) =====================
+mk(924, "au_hush", function(lt, dur, S, t)
+  H.park(S, {"Hero"})
+  H.world(S, t)
+  H.crowd(t, "hush")
+  local h, p, d = heroWalk(S, t)
+  local hd = h and h:FindFirstChild("Head")
+  local head = hd and hd.Position or (p + V3(0, 4.4, 0))
+  local f = -d
+  local r = f:Cross(V3(0, 1, 0)).Unit
+  local back = sm(0, dur, lt)
+  local cam = head + d * lerp(H.knob(1, 3.0), 3.3, back) + r * H.knob(2, -0.2) + V3(0, H.knob(3, 0.05), 0)
+  local aim = head - d * 6 - r * H.knob(4, 1.6) + V3(0, H.knob(5, 0.8), 0)
+  return look(cam, aim), H.knob(7, 44), 0.0006
+end, {far = 0.45, focusR = 2.5, focus = function(lt, dur) return lerp(3.0, 23, sm(0.25, 0.95, lt)) end})
+
+-- ===================== 926 boom rolled across the cobbles (a ring of force; ground camera racing out with it) =====================
+mk(926, "au_hush", function(lt, dur, S, t)
+  H.park(S, keep(GUARDKIT, {"Hero"}))
+  H.world(S, t)
+  H.guards(S, t, {face = "shock"})
+  local tb = t - T.boom
+  local r = (tb > 0) and (7.5 + tb * 26) or 0
+  local bm = H.boom(); X.boomSet(bm, O, r, (tb > 0) and (1 - sm(1.3, 1.8, tb)) or 0)
+  local recoil = clamp((r - 30) / 12, 0, 1)
+  H.crowd(t, (recoil > 0) and "back" or "hush", {u = recoil, from = O, back = 1.2 * recoil})
+  local h, p, d = heroWalk(S, t)
+  local hd = H.heroAt(t)
+  local dir = V3(hd.X - O.X, 0, hd.Z - O.Z).Unit
+  local side = V3(-dir.Z, 0, dir.X)
+  local rc = clamp(math.max(r, 8) - H.knob(1, 5), 4, 40)
+  local cam = O + dir * rc + side * H.knob(2, 1.6) + V3(0, H.knob(3, 1.5), 0)
+  local aim = O + dir * (rc + 10) + side * 0.4 + V3(0, H.knob(5, 0.9), 0)
+  return look(cam, aim), H.knob(7, 74), 0.004 * (1 - sm(0, 0.6, tb))
+end, {far = 0.1, focus = 8, focusR = 20, camClear = 3})
+
+-- ===================== 928 all the colour drained out of the square (the grey wave from the stone; ends on the prince's grey sleeves) =====================
+mk(928, "au_hush", function(lt, dur, S, t)
+  H.park(S, keep(GUARDKIT, {"Hero", "Prince"}))
+  local pr = act(S, "Prince")
+  local look2 = sm(T.drain + 0.6, T.drain1 + 0.3, t)
+  if pr then H.place(pr, H.PRINCE, H.PRINCE + V3(-1, 0, 6)); pose(pr, mix(P.stunned or P.stand, P.lookDown, look2, lt, 2)); H.fc(pr, {JawDrop = 0.45 * look2, LeftBrowRaiser = 0.8, RightBrowRaiser = 0.8, LeftUpperLidRaiser = 0.6, RightUpperLidRaiser = 0.6}) end
+  H.world(S, t)
+  -- the light follows the wave: hush daylight to the drained grey preset
+  local w = sm(T.drain, T.drain1, t)
+  S._cover = {ex = lerp(0.16, -0.12, w), br = lerp(3.5, 3.0, w), sat = lerp(0.26, -0.12, w), con = lerp(0.12, 0.2, w), envS = lerp(1, 0.15, w), rays = lerp(0.04, 0, w)}
+  H.crowd(t, "gasp")
+  H.guards(S, t, {face = "shock"})
+  local h, p, d = heroWalk(S, t)
+  if h then H.heroAura(S, h, t, {eyes = 0}) end
+  local u = sm(H.knob(8, 1.0), dur - 0.05, lt)
+  local ph = H.PRINCE + V3(0, 4.3, 0)
+  local cam0 = O + V3(H.knob(1, 22), H.knob(2, 12), H.knob(3, 30))
+  local cam1 = ph + V3(-1.2, 0.9, 4.2)
+  local aim0 = O + V3(0, 3.5, 0)
+  local aim1 = ph + V3(0, -0.9, 0)
+  return look(cam0:Lerp(cam1, u), aim0:Lerp(aim1, u)), lerp(H.knob(7, 70), 52, u), 0.0008
+end, {far = 0.05, focus = function(lt, dur) return lerp(36, 4.5, sm(1.0, dur, lt)) end, focusR = 30})
+
 -- ===================== 925 cracked in two (low, side-on; snap push on "cracked", then dead still) =====================
 mk(925, "au_hush", function(lt, dur, S, t)
   H.park(S, {"BakerSon", "SmithDaughter"})
