@@ -924,7 +924,9 @@ mk(743, "gs_noon", function(lt, dur, S, t)
   local g = gpose(S, {sit = 1, slide = 1, blink = 0.1, jaw = clamp(j * 1.1, 0, 1), headPitch = -30, headYaw = -60, gazeY = -12, rightArm = "rise", rise = 1, leftHand = "pinch", pinch = 1, pluck = 1})
   crowd(t, "lookup")
   local pp = gpart(g, "PinchPoint"); local p = pp and pp.WorldPosition or O + V3(0, 150, 60)
-  return look(O + V3(-44, 3.2, -26), p), 60, 0.002
+  -- out west of the wall, close under the pinch: the tiny sword between two huge fingertips, his amber eye above
+  local u = sm(-0.5, dur + 0.5, lt)
+  return look((O + V3(-204, 124, 96)):Lerp(O + V3(-196, 127, 102), u), O + V3(-128, 152, 148)), 46, 0.002
 end, {settle = 3})
 
 -- 744 the whole town pointed at the king: reverse from behind the king, every finger on him
