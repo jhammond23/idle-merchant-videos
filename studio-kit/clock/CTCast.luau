@@ -331,7 +331,7 @@ local PATCH = {C(150, 70, 60), C(90, 120, 150), C(170, 140, 90), C(110, 130, 80)
 
 -- ===== the kid's cloth apron: curved canvas shells (CSG, built once in Edit into ServerStorage.CTApron) =====
 -- each piece is a slice of a vertical cylinder shell (radius R) so it curves round the body; offsets are stored torso-local.
-local APR_CANVAS, APR_HEM = C(164, 128, 90), C(104, 76, 50)
+local APR_CANVAS, APR_HEM = C(196, 170, 132), C(150, 124, 92)
 function CA.makeApron(u, l)
   local SSv = game:GetService("ServerStorage")
   local old = SSv:FindFirstChild("CTApron"); if old then old:Destroy() end
@@ -356,15 +356,10 @@ function CA.makeApron(u, l)
   local fu = -(u.Z / 2 + (CA.APRFU or 0.025))     -- hugging the chest
   local fl = -(l.Z / 2 + (CA.APRFL or 0.05))
   local R = CA.APRR or 1.25
+  -- one plain canvas bib and skirt, edges hemmed in the same cloth (patches dropped: on camera they read as windows)
   shell("ApronBib", "UpperTorso", fu, u.X * 0.56, u.Y * 0.6, -u.Y * 0.19, R, 0.05, APR_CANVAS, M.Fabric)
-  shell("ApronBibHem", "UpperTorso", fu - 0.012, u.X * 0.56, 0.07, u.Y * 0.11, R, 0.05, APR_HEM, M.Fabric)
   shell("ApronSkirt", "LowerTorso", fl, l.X * 0.86, l.Y * 2.1, -l.Y * 0.62, R, 0.05, APR_CANVAS, M.Fabric)
-  shell("ApronSkirtHem", "LowerTorso", fl - 0.012, l.X * 0.86, 0.08, -l.Y * 0.62 - l.Y * 1.05 + 0.06, R, 0.05, APR_HEM, M.Fabric)
-  -- two stitched patches near the centre line (where the curve is almost flat): a darker stitched border, the patch cloth inside
-  shell("PatchStitch", "LowerTorso", fl - 0.012, 0.42, 0.38, -l.Y * 0.95, R, 0.04, C(84, 62, 44), M.Fabric)
-  shell("Patch", "LowerTorso", fl - 0.022, 0.35, 0.31, -l.Y * 0.95, R, 0.04, C(120, 150, 176), M.Fabric)
-  shell("PatchStitch", "UpperTorso", fu - 0.012, 0.32, 0.3, -u.Y * 0.32, R, 0.04, C(84, 62, 44), M.Fabric)
-  shell("Patch", "UpperTorso", fu - 0.022, 0.26, 0.24, -u.Y * 0.32, R, 0.04, C(206, 186, 146), M.Fabric)
+  shell("ApronSkirtHem", "LowerTorso", fl - 0.008, l.X * 0.86, 0.06, -l.Y * 0.62 - l.Y * 1.05 + 0.05, R, 0.05, APR_HEM, M.Fabric)
   F.Parent = SSv
   return #F:GetChildren()
 end
