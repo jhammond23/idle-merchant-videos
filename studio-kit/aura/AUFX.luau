@@ -451,6 +451,7 @@ end
 -- o = {mult (1..2.4: how many small stars), radius, height, bigOn, t (story time for twinkles)}
 function X.starfallSet(h, centreAt, tau, o)
   o = o or {}
+  if typeof(centreAt) == "Vector3" then local c0 = centreAt; centreAt = function() return c0 end end
   local R = o.radius or 9; local Hh = o.height or 28
   local tt = o.t or tau
   local nSmall = math.floor(SMALL * math.clamp((o.mult or 1) / 2.4, 0, 1))
