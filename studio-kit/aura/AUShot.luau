@@ -433,6 +433,12 @@ function H.world(S, t, o)
   local base = o.pillarBase or (pr and pr:FindFirstChild("HumanoidRootPart") and CF(V3(pr.HumanoidRootPart.Position.X, pr.HumanoidRootPart.Position.Y - (pr:GetAttribute("Hip") or 2.5), pr.HumanoidRootPart.Position.Z)) * pr.HumanoidRootPart.CFrame.Rotation) or CF(H.PRINCE)
   X.pillarSet(pl, base, po)
   if po.bright <= 0.001 then H.hideClient("Pillar", true) else H.hideClient("Pillar", false) end
+  -- the aura pieces are off before their moments (frame 0 is a flash-forward that sets its own story time)
+  if (o.auraT or t) < T.stars then
+    local sf = WS.Starfall; if sf and sf.p and sf.p.Parent then X.starfallSet(sf, O, 0); for _, e in ipairs({sf.s1, sf.s2, sf.s3}) do e:Clear() end end
+    local gs = WS.GoldStar; if gs and gs.Parent then gs.CFrame = CF(0, -500, 0) end
+  end
+  if (o.auraT or t) < T.pool0 then local pl2 = WS.Pool; if pl2 and pl2.P and pl2.P.Parent then X.poolSet(pl2, O, 0) end end
   -- pebbles (also used by frame 0)
   if a.pebbles <= 0 and not o.pebbles then H.hideClient("Pebbles", true) else H.hideClient("Pebbles", false) end
   -- after the drain the staged principals are grey too (all but the hero; the book's night ink keeps its colour)

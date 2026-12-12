@@ -107,9 +107,9 @@ mk(904, "au_noon", function(lt, dur, S, t)
   local rd = act(S, "Reader"); if rd then H.place(rd, K.O.lectern + V3(1.6, 0, 0.4), O + V3(0, 0, 3)); pose(rd, P.readBook); face(rd, "smile") end
   local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(3.2, 0, 23), O); pose(pr, P.strut); face(pr, "smile") end
   H.perch(S, t)
-  local cam = (O + V3(H.knob(1, -10), H.knob(2, 40), H.knob(3, 64))):Lerp(O + V3(-4, 14, 34), u)
-  local aim = (O + V3(0, 4, -18)):Lerp(O + V3(0, 3.5, 2), u)
-  return look(cam, aim), lerp(H.knob(7, 74), 64, u), 0.001
+  local cam = (O + V3(H.knob(1, -10), H.knob(2, 40), H.knob(3, 64))):Lerp(O + V3(-5, 11, 46), u)
+  local aim = (O + V3(0, 4, -18)):Lerp(O + V3(0, 8, -22), u)
+  return look(cam, aim), lerp(H.knob(7, 74), 72, u), 0.001
 end, {far = 0.05, focus = 60, focusR = 120})
 
 -- ===================== 907 sparks that bounced off a guard's shield (chase the arc over the stone, whip onto the shield, the grin) =====================
