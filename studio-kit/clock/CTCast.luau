@@ -325,7 +325,7 @@ local PATCH = {C(150, 70, 60), C(90, 120, 150), C(170, 140, 90), C(110, 130, 80)
 
 -- ===== the kid's cloth apron: curved canvas shells (CSG, built once in Edit into ServerStorage.CTApron) =====
 -- each piece is a slice of a vertical cylinder shell (radius R) so it curves round the body; offsets are stored torso-local.
-local APR_CANVAS, APR_HEM = C(222, 206, 170), C(150, 124, 90)
+local APR_CANVAS, APR_HEM = C(206, 188, 150), C(140, 112, 80)
 function CA.makeApron(u, l)
   local SSv = game:GetService("ServerStorage")
   local old = SSv:FindFirstChild("CTApron"); if old then old:Destroy() end
@@ -350,8 +350,8 @@ function CA.makeApron(u, l)
   local fu = -(u.Z / 2 + (CA.APRFU or 0.06))      -- just proud of the chest
   local fl = -(l.Z / 2 + (CA.APRFL or 0.1))
   local R = 2.4
-  shell("ApronBib", "UpperTorso", fu, u.X * 0.74, u.Y * 0.66, -u.Y * 0.16, R, 0.05, APR_CANVAS, M.Fabric)
-  shell("ApronBibHem", "UpperTorso", fu - 0.012, u.X * 0.74, 0.07, u.Y * 0.16, R, 0.05, APR_HEM, M.Fabric)
+  shell("ApronBib", "UpperTorso", fu, u.X * 0.66, u.Y * 0.66, -u.Y * 0.16, R, 0.05, APR_CANVAS, M.Fabric)
+  shell("ApronBibHem", "UpperTorso", fu - 0.012, u.X * 0.66, 0.07, u.Y * 0.16, R, 0.05, APR_HEM, M.Fabric)
   shell("ApronSkirt", "LowerTorso", fl, l.X * 1.0, l.Y * 2.5, -l.Y * 0.8, R, 0.05, APR_CANVAS, M.Fabric)
   shell("ApronSkirtHem", "LowerTorso", fl - 0.012, l.X * 1.0, 0.08, -l.Y * 0.8 - l.Y * 1.25 + 0.06, R, 0.05, APR_HEM, M.Fabric)
   -- two stitched patches near the centre line (where the curve is almost flat): a darker stitched border, the patch cloth inside
