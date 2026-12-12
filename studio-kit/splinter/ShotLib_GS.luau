@@ -934,8 +934,9 @@ mk(744, "gs_noon", function(lt, dur, S, t)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.gasp, P.gulp, sm(0.6, 1.4, lt), t, 1)); face(kg, "shock") end
   crowd(t, "point", {at = BAL + V3(0, 4, 0), t0 = -0.1})
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((BAL + V3(4.5, 4.2, -2.4)):Lerp(BAL + V3(4.0, 4.8, -2.9), u), O + V3(-2, 0, 6)), 60, 0.002
-end, {settle = 3})
+  -- from among the crowd, behind their raised pointing arms, up to the king on his balcony
+  return look((O + V3(knob(1, 5), knob(2, 5.2), knob(3, 22))):Lerp(O + V3(knob(1, 5), knob(2, 5.2) + 0.4, knob(3, 22) - 2.5), u), BAL + V3(0, knob(4, 1), 0)), knob(5, 46), 0.002
+end, {settle = 3, clear = 3})
 
 -- 745 the giant held out his palm to the king: side wide, the open palm arrives before the balcony
 mk(745, "gs_noon", function(lt, dur, S, t)
