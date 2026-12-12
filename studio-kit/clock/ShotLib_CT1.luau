@@ -229,11 +229,29 @@ mk(810, "ct_noon", function(lt, dur, S, t)
   local cf, u = hammerAt(t)
   if hm then hm:PivotTo(cf * CF(0, -2.2, 0)) end
   if S._cDust and t >= FLY1 and not S._cDusted then S._cDusted = true; S._cDust:Emit(40) end
-  local cam = O + V3(-8, 9, -4)
-  local target = cf.Position:Lerp(K.O.forge + V3(0, 6, 0), sm(FLY1 - 0.15, FLY1 + 0.3, t) * 0.6)
-  local V = lerp(56, 40, sm(FLY1 - 0.5, FLY1, t))
+  -- a chase camera flies beside and above the spinning hammer (the square, the dial and the crowd far below),
+  -- then whips down to a wide on the forge as it lands on the anvil
+  local hp = cf.Position
+  local A, B = O + V3(10.5, 7.2, -68.6), anvilTop()
+  local d = ((B - A) * V3(1, 0, 1)).Unit
+  local side = V3(d.Z, 0, -d.X)
+  local chase = hp - side * H.knob(1, 12) - d * H.knob(2, 4) + V3(0, H.knob(3, 6), 0)
+  local fwd = ((O - K.O.forge) * V3(1, 0, 1)).Unit
+  local endCam = B + fwd * H.knob(4, 15) + V3(fwd.Z, 0, -fwd.X) * H.knob(5, -3) + V3(0, H.knob(6, 5.5), 0)
+  local w = sm(FLY1 - 0.5, FLY1 - 0.02, t)
+  local cam = chase:Lerp(endCam, w)
+  local target = (hp + d * 2.5):Lerp(B + V3(0, 1.2, 0), w)
+  local V = lerp(H.knob(7, 50), H.knob(8, 48), w)
   return look(cam, target), V, 0.002 + 0.02 * (sm(FLY1, FLY1 + 0.05, t) - sm(FLY1 + 0.05, FLY1 + 0.35, t))
 end, {init = function(S)
+  local hm = act(S, "Hammer")
+  local hd = hm and (hm:FindFirstChild("HammerHead") or hm:FindFirstChildWhichIsA("BasePart"))
+  if hd and not hd:FindFirstChild("Whoosh") then
+    local a0 = Instance.new("Attachment"); a0.Position = V3(0, 0.6, 0); a0.Parent = hd
+    local a1 = Instance.new("Attachment"); a1.Position = V3(0, -0.6, 0); a1.Parent = hd
+    local tr = Instance.new("Trail"); tr.Name = "Whoosh"; tr.Attachment0 = a0; tr.Attachment1 = a1; tr.Lifetime = 0.22; tr.FaceCamera = true
+    tr.Color = ColorSequence.new(C(255, 255, 255)); tr.Transparency = NumberSequence.new(0.35, 1); tr.LightEmission = 0.3; tr.Parent = hd
+  end
   local f = H.props()
   local d = K.part(f, "AnvilDust", V3(1, 1, 1), CF(anvilTop()), C(255, 255, 255)); d.Transparency = 1
   S._cDust = K.emitter(d, "Clang", {rate = 0, col = C(255, 226, 170), tex = "rbxasset://textures/particles/sparkles_main.dds", le = 1, li = 0, s0 = 0.5, s1 = 0.1, a0 = 0, a1 = 0.4, l0 = 0.3, l1 = 0.6, v0 = 10, v1 = 22, spread = 80, acc = V3(0, -30, 0)})
