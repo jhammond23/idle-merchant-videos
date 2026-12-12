@@ -432,7 +432,7 @@ end, far = 0.6, focus = 3.2, focusR = 1.6})
 -- ===================== 817 One morning, I swept up to the gears (pull-back reveal from the kid to the whole gear room) =====================
 mk(817, "ct_tower", function(lt, dur, S, t)
   H.freezeAll(false)
-  pendulum(sin(t * 1.2) * rad(0))
+  pendulum(rad(24))
   local kd = act(S, "Kid")
   local rise = sm(-0.15, 0.7, lt)
   local p = GR + V3(14, lerp(-2.4, 0, rise), -11.4)
@@ -451,7 +451,9 @@ end, {far = 0.1, focus = 12, focusR = 30})
 
 -- ===================== 818 A golden key with the king's crown (over the kid's shoulder to the key; it glints) =====================
 local KIDGEAR = GR + V3(4.4, 0, -3.6)
+local JAM = rad(24)                            -- the pendulum hangs stuck mid-swing while the key jams the train
 local function keyInGear(S, pull)
+  H.pendulum(JAM)
   local key = act(S, "Key1")
   if key then
     -- jammed between the great wheel and the pinion: shaft into the mesh (+Z), the crowned bow toward the kid (-Z)
