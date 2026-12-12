@@ -6,3 +6,4 @@ CHANGES (revert = undo each):
  2. ADDED: workspace.CT (the whole town, tower interior, hall), workspace.Stage children (per shot), terrain round X -10200..-5800 / Z 5800..11200.
     RS: CTCommon, CTWorld, CTCast, CTFX, CTEmber, CTStills, ShotLib_CT*, CT_LipSync; SS: CTStage. Revert: delete them; terrain: require(RS.CTWorld).purgeTerrain().
  3. Workspace attrs set for filming: StageModule=CTStage, FocusPos=(-8000,10,8000). Revert: StageModule=Lev3Stage, FocusPos=nil.
+12-12 Gate 1 additions: terrain Air fills inside the interior sets (hall box at (-8600,18,9400) size 76x42x40; stairwell (-8000,43,9400) 34x90x34; gear room (-8000,15,9491) 50x44x46). Hall rebuilt (stacked portraits). SoupTable HighChair seat/legs raised 0.5 in place.
