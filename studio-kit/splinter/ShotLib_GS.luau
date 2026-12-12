@@ -459,8 +459,8 @@ end)
 mk(704, "gs_noon", function(lt, dur, S, t)
   -- the slate nail is on the east-north-east side: slow macro slide up across the nail and its pale rim to the dome
   local u = sm(-0.5, dur + 0.5, lt)
-  local cam = (O + V3(12.5, 5.2, -9.2)):Lerp(O + V3(11.8, 7.0, -8.2), u)
-  return look(cam, (O + V3(5, 4.3, -3.5)):Lerp(O + V3(4.8, 6.0, -3.2), u)), 40, 0.001
+  local cam = (O + V3(16.5, 5.2, -16.5)):Lerp(O + V3(15.5, 6.6, -15.2), u)
+  return look(cam, (O + V3(3, 4.0, -2)):Lerp(O + V3(3, 5.2, -2), u)), 46, 0.001
 end, {init = function(S) emitterAt(S, "Motes", O + V3(0, 5, 0), {box = V3(10, 6, 10), rate = 20, col = C(255, 244, 220), s0 = 0.12, s1 = 0.08, a0 = 0.2, a1 = 0.5, l0 = 3, l1 = 5, v0 = 0.1, v1 = 0.4, shape = Enum.ParticleEmitterShape.Box, le = 0.6}) end})
 
 -- 705 nobody has moved the sword in a thousand years: top-down slowly rotating over the worn ring, the queue, the crowd
