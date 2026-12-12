@@ -266,7 +266,7 @@ function H.rider(E) return E.RiderMount.WorldCFrame end
 function H.eye(E, side) local g = E.Model:FindFirstChild("Eye globe " .. (side or 1)); local p = g and g:FindFirstChildWhichIsA("BasePart"); return p and p.Position or O, p end
 
 -- ===== the frozen fire ribbon (built once from the frozen dragon's mouth) =====
-H.FOOT = V3(-20, 0, 14)
+H.FOOT = V3(-26, 0, -6)
 function H.footPos()
   local a = workspace:GetAttribute("CTFOOT")
   if a and a ~= "" then local q = {}; for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; return V3(q[1], 0, q[2]), q[3], q[4] end
@@ -281,9 +281,9 @@ function H.ribbon(state)
     local foot = O + fp
     local L = (foot - m0).Magnitude
     local hz = V3(foot.X - m0.X, 0, foot.Z - m0.Z)
-    local d0h = V3(d0.X, d0.Y * 0.25, d0.Z).Unit       -- the fire leaves the jaws almost level, then falls (a slide)
-    local p1 = m0 + d0h * L * (k1 or 0.5)
-    local p2 = foot - hz.Unit * L * (k2 or 0.3) + V3(0, L * 0.05, 0)
+    local d0h = V3(d0.X, d0.Y * 0.6, d0.Z).Unit        -- the fire leaves the jaws, falls, and runs out onto the cobbles (a slide)
+    local p1 = m0 + d0h * L * (k1 or 0.34)
+    local p2 = foot - hz.Unit * L * (k2 or 0.26) + V3(0, L * 0.08, 0)
     WS.ribbon = X.ribbon(X.sub("Ribbon"), {m0 + d0 * 0.6, p1, p2, foot}, {state = state or 1})
   end
   if state then X.ribbonState(WS.ribbon, state, os.clock()) end
