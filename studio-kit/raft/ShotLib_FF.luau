@@ -1412,7 +1412,9 @@ mk(636, "ff_gold", function(lt, dur, S, t)
   local cap = act(S, "Captain"); if cap then idle(cap, t, 0.2, P.gasp); M.lookAt(cap, m.Head.Position, 0.6) end
   tick(S, S._cr, t, {look = m.Head.Position})
   local u = sm(-0.4, dur + 0.4, lt)
-  return look(V3(64034 - 1.5 * u, 12, -1838 + 1 * u), V3(63999, 10.5 - 0.8 * u, -1848)), 56, 0.0012
+  local hp = m.Head.Position
+  local tg = hp:Lerp(V3(63999, 10.5, -1848), sm(56.6, 57.5, t)) + V3(0, 0, 0)
+  return look(V3(64036 - 1.5 * u, 13, -1838 + 1 * u), tg), 58, 0.0012
 end, {need = {"HeroSerp", "KidRaft", "LittleKid", "Captain"}, focus = 36, focusR = 16, far = 0.15, init = dockInit})
 mk(637, "ff_gold", function(lt, dur, S, t)
   local m = dockTick(S, t)
@@ -1432,7 +1434,7 @@ mk(637, "ff_gold", function(lt, dur, S, t)
   local F = rd and rd:GetPivot() or m.Head.CFrame
   local ch = cap and cap.Head.Position or P0
   local u = sm(-0.4, dur + 0.4, lt)
-  local cam = (F * CF(2.1, 2.6, 3.6 - 0.6 * u)).Position
+  local cam = (F * CF(3.6, 3.4, 4.6 - 0.6 * u)).Position
   S._fd637 = (cam - ch).Magnitude
   return look(cam, ch + V3(0, -0.6, 0)), 46, 0.0012
 end, {need = {"HeroSerp", "Captain"}, focus = function(lt, dur, S) return S._fd637 or 16 end, focusR = 8, far = 0.25, init = function(S) dockInit(S); S._cap0 = nil end})
@@ -1471,8 +1473,8 @@ mk(644, "ff_clear", function(lt, dur, S, t)
   armTick(S, t)
   local u = (lt + 0.5) / (dur + 1)
   local z0 = -1545 - 16 * (t - 67.0)
-  local x = lerp(63640, 64330, u)
-  return look(V3(x, 46, z0 - 42), V3(x + 70, 40, z0 + 10)), 58, 0.002
+  local x = lerp(63700, 64300, u)
+  return look(V3(x, 44, z0 - 26), V3(x + 46, 42, z0 + 8)), 52, 0.002
 end, {need = {"HeroSerp"}, focus = 60, focusR = 50, far = 0.05, init = armInit})
 mk(645, "ff_clear", function(lt, dur, S, t)
   armTick(S, t)
