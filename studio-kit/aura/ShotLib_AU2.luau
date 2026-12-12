@@ -240,65 +240,85 @@ mk(939, "au_night", function(lt, dur, S, t)
   return look(cam, mid + V3(0, H.knob(5, 11), 0)), H.knob(7, 86), 0.0004
 end, {far = 0.0, focus = 34, focusR = 80, over = {dof = false, bloom = 0.25, bthr = 1.9}})
 
+local LECT = K.O.lectern
+local function lectCF() return CFrame.lookAt(LECT, V3(O.X, 0, O.Z + 3)) end
 mk(943, "au_night", function(lt, dur, S, t)
-  H.park(S, {"Hero", "BlankBook", "Quill"})
+  H.park(S, {"Reader", "BlankBook"})
   H.world(S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
-  local h, p, d = heroWalk(S, t)
-  if h then H.heroAura(S, h, t) end
-  local L = K.O.lectern
+  local cf0 = lectCF()
   local rd = act(S, "Reader")
-  local bookP = L + V3(0.6, 0.33, 3.0)                    -- it slid off the lectern's front onto the cobbles
-  -- (the reader is not in this shot: the page and the boy)
-  -- nobody stands between the page and the boy: clear the crowd around the line from the book to him
-  local bp0 = L + V3(0.6, 0.33, 3.0)
-  H.hideNear(bp0:Lerp(p, 0.45), (bp0 - p).Magnitude * 0.45 + 4)
+  local hp = H.heroAt(t)
+  -- she has stepped out in front of the lectern with the fallen book in her hands, facing the boy (no lectern between her and us)
+  local rp = (cf0 * CF(0, 0, 4.6)).Position
+  local toH = V3(hp.X - rp.X, 0, hp.Z - rp.Z).Unit
+  local side = V3(toH.Z, 0, -toH.X)
+  H.hideNear(rp, 5)
+  local head = (rd and rd:FindFirstChild("Head") and rd.Head.Position) or (rp + V3(0, 4.5, 0))
+  local cam = head + toH * H.knob(1, 4.6) + side * H.knob(2, -1.1) + V3(0, H.knob(3, -0.9), 0)
+  if rd then
+    H.place(rd, rp, rp + toH * 10)
+    pose(rd, add(P.readBook, {neck = {0.08, 0, 0}}))
+    H.talk(rd, t, "Reader", {LeftUpperLidRaiser = 0.7, RightUpperLidRaiser = 0.7, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9})
+    H.key(rd, 1, C(226, 232, 255))
+    head = rd.Head.Position
+  end
+  -- the book open in her hands, the page tipped up toward us; the patch of night spreads over the blank page
   local bk = act(S, "BlankBook")
   if bk then
-    bk:PivotTo(CF(bookP) * ANG(0, rad(-12), 0) * ANG(0, 0, rad(-3)))
-    local ink = sm(0.0, 1.1, lt)
+    if not bk:GetAttribute("Small") then bk:ScaleTo(bk:GetScale() * 0.45); bk:SetAttribute("Small", true) end
+    local bp = rp + toH * 1.15 + V3(0, 2.75, 0)
+    local lh = rd and rd:FindFirstChild("LeftHand"); local rh = rd and rd:FindFirstChild("RightHand")
+    if lh and rh then bp = (lh.Position + rh.Position) / 2 + toH * 0.25 + V3(0, 0.25, 0) end
+    local n = (toH * 0.75 + V3(0, 0.66, 0)).Unit
+    local xv = V3(0, 1, 0):Cross(n).Unit
+    bk:PivotTo(CFrame.fromMatrix(bp, xv, n))
+    local ink = sm(0.0, 1.0, lt)
     for _, pg in ipairs(bk:GetDescendants()) do
       if pg:IsA("Frame") and pg.Name == "Ink" then pg.Size = UDim2.fromScale(0.95 * ink, 0.95 * ink) end
       if pg:IsA("Frame") and pg.Name == "Star" then pg.BackgroundTransparency = 1 - ink end
     end
   end
-  local u = sm(1.2, dur, lt)
-  local cam = (bookP + V3(H.knob(1, -0.6), H.knob(2, 2.2), H.knob(3, 3.2))):Lerp(bookP + V3(-1.5, 5.6, 3.8), u)   -- rises to look over the crowd's heads
-  local aim = (bookP + V3(0.4, 1.6, -1.4)):Lerp(p + V3(0, 3, 0), u)
-  return look(cam, aim), H.knob(7, 64), 0.001
-end, {far = 0.3, focus = function(lt, dur) return lerp(3.0, 30, sm(1.2, dur, lt)) end, focusR = 3, camClear = 9})
+  -- starlight caught in her spectacles: a small glint on each lens, twinkling
+  local gl = S._lens
+  if gl and rd then
+    local k = 0
+    for _, q in ipairs(rd:GetChildren()) do
+      if q:IsA("BasePart") and q.Name == "SpecGlass" then
+        k += 1; local b = gl[k]
+        if b then local tw = 0.5 + 0.5 * math.sin(lt * 5 + k * 2.1); X.bbSet(b, q.Position + (cam - q.Position).Unit * 0.12 + V3(0.04, 0.05, 0), 0.32 + 0.12 * tw, 1 - (0.45 + 0.45 * tw), 15 + lt * 30) end
+      end
+    end
+  end
+  -- stars falling around her
+  local sf = H.starfall(); X.starfallSet(sf, rp, 4 + lt, {mult = 1.3, radius = 7, t = t})
+  return look(cam, head + V3(0, H.knob(5, -1.0), 0)), H.knob(7, 50), 0.0004
+end, {far = 0.5, focus = 4.7, focusR = 2.2, camClear = 4, init = function(S)
+  local hold = X.invis(X.sub("Props"), "LensHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
+  S._lens = {X.bb(hold, "star4", 0.35, C(240, 244, 255), {br = 3, name = "Lens1"}), X.bb(hold, "star4", 0.35, C(240, 244, 255), {br = 3, name = "Lens2"})}
+end})
 
 local STOP0 = K.O.stop
 -- ===================== Gate 3: 934 936 940 941 942 944 945 =====================
--- 934 stars began to fall slowly around me (crane down with the stars from roof height to the small girl; a star settles in her palm)
+-- 934 stars began to fall slowly around me: the share moment. The hero in colour, centred, low three-quarter front, hands in pockets,
+-- the hay, silver eyes and trails; stars glinting as they fall all around him against the indigo sky; the grey crowd soft behind
 mk(934, "au_night", function(lt, dur, S, t)
-  H.park(S, {"Hero", "SmallGirl"})
+  H.park(S, {"Hero"})
   H.world(S, t)
-  local gp = O + V3(H.knob(8, 3.4), 0, H.knob(9, 30.5))
-  H.hideNear(gp, 3.5)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
-  local h, p, d = heroWalk(S, t)
-  local g = act(S, "SmallGirl")
-  local land = sm(1.25, 1.7, lt)
-  local hand = gp + V3(0, 2.5, 0)
-  if g then
-    H.place(g, gp, p)
-    pose(g, mix(P.stand, P.palmOut, sm(0.5, 1.0, lt), lt, 2)); face(g, land > 0.6 and "smile" or "open")
-    H.key(g, 0.3 + 0.9 * land, C(220, 228, 255))
-    local rh = g:FindFirstChild("RightHand"); if rh then hand = rh.Position + V3(0, 0.35, 0) end
+  local h, p, d = heroWalk(S, t, {amp = 0.6})
+  local left = V3(d.Z, 0, -d.X)
+  local a = rad(H.knob(4, 38))
+  local dir = (d * math.cos(a) + left * math.sin(a)).Unit
+  local push = sm(0, dur, lt)
+  local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.4, 0))
+  local cam = p + dir * lerp(H.knob(1, 9.2), H.knob(2, 8.2), push) + V3(0, H.knob(3, 1.3), 0)
+  if h then
+    H.heroAura(S, h, t, {cam = cam, centreAt = function() return p end, starTau = 3.2 + lt, starMult = 2.4, starR = H.knob(8, 9),
+      gs = 1.45, gop = 1.8, topa = 1.5, light = 0.3, trailLen = 3.4, flow = V3(0, 0.75, 0) - d * 0.7, rim = 0.6})
   end
-  local st = S._star
-  if st then local top = hand + V3(-1.6, 7, 1.2); X.bbSet(st, top:Lerp(hand, sm(0.3, 1.5, lt)), 1.1 + 0.3 * land, 0.05, lt * 20) end
-  local u = sm(0, 1.6, lt)
-  local cam0 = gp + V3(-3, 22, 7)
-  local cam1 = gp + V3(H.knob(1, -1.6), H.knob(2, 3.0), H.knob(3, 3.6))
-  local cam = cam0:Lerp(cam1, u)
-  if h then H.heroAura(S, h, t, {cam = cam}) end
-  return look(cam, (gp + V3(-1, 10, -6)):Lerp(gp + V3(0, H.knob(5, 2.8), 0), u)), lerp(70, H.knob(7, 52), u), 0.0006
-end, {far = 0.3, focus = function(lt) return lerp(20, 4.2, sm(0, 1.6, lt)) end, focusR = 4, init = function(S)
-  local f = X.sub("Props"); local hold = X.invis(f, "StarHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
-  S._star = X.bb(hold, "star4", 1.2, C(230, 236, 255), {br = 2.6, name = "PalmStar"})
-end})
+  return look(cam, p + V3(0, H.knob(5, 4.6), 0)), H.knob(7, 64), 0.0005
+end, {far = 0.45, focus = function(lt) return lerp(9.6, 8.6, lt / 2.4) end, focusR = 3, camClear = 4})
 
 -- 936 the guards dropped their spears (low along the row from the cobbles, Dutch 10; one, two, three, four)
 mk(936, "au_night", function(lt, dur, S, t)

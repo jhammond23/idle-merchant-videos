@@ -125,36 +125,47 @@ mk(907, "au_noon", function(lt, dur, S, t)
   H.crowd(t, "idle")
   H.guards(S, t)
   local sh2 = act(S, "Shield2"); if sh2 then sh2:PivotTo(CF(O + V3(0, -300, 0))) end
+  -- Guard 1 steps up onto the dais for the gag (north side of the stone), turned toward the camera side; shield up toward the sparks
+  local gp = O + V3(-1.8, 2.7, -6.5)
   local g = act(S, "Guard1")
-  local lift = sm(0.25, 0.6, lt)
+  local lift = sm(0.1, 0.45, lt)
+  local grin = sm(0.9, 1.4, lt)
   if g then
-    pose(g, mix(P.spearHold, add(P.shieldUp, {ls = {1.1, 0, -0.2}, le = {0.6, 0, 0}, neck = {0.12 - 0.25 * sm(1.2, 1.6, lt), 0, 0}, rs = {0.1, 0, 0.25}, re = {0.3, 0, 0}}), lift, lt, 1))
-    H.fc(g, {LeftLipCornerPuller = 0.5 + 0.5 * sm(1.1, 1.5, lt), RightLipCornerPuller = 0.5 + 0.5 * sm(1.1, 1.5, lt), LeftCheekRaiser = 0.7, RightCheekRaiser = 0.7, JawDrop = 0.2})
+    H.place(g, gp, gp + V3(1, 0, 0.55))
+    pose(g, mix(P.spearHold, add(P.shieldUp, {ls = {1.1, 0, -0.2}, le = {0.6, 0, 0}, neck = {0.18 - 0.3 * grin, rad(25) * grin, 0}, rs = {0.1, 0, 0.25}, re = {0.3, 0, 0}}), lift, lt, 1))
+    H.fc(g, {LeftLipCornerPuller = 0.4 + 0.6 * grin, RightLipCornerPuller = 0.4 + 0.6 * grin, LeftCheekRaiser = 0.5 + 0.5 * grin, RightCheekRaiser = 0.5 + 0.5 * grin, JawDrop = 0.25 * grin})
     local lh = g:FindFirstChild("LeftHand"); local sh = act(S, "Shield1")
-    if lh and sh then sh:PivotTo(CFrame.lookAt(lh.Position + V3(0, 0.9, 0.8), lh.Position + V3(0, 6, 10))) end
-    local sp = act(S, "Spear1"); local gp0 = O + V3(H.GX[1], 0, H.GZ)
-    if sp then sp:PivotTo(CF(gp0 + V3(1.4, 0, -0.6)) * ANG(rad(-8), 0, rad(-10))) end
+    if lh and sh then sh:PivotTo(CFrame.lookAt(lh.Position + V3(0.3, 0.9, 0.7), lh.Position + V3(1.5, 6, 10))) end
+    local sp = act(S, "Spear1"); if sp then sp:PivotTo(CF(gp + V3(-1.2, 0, -0.8)) * ANG(rad(-8), 0, rad(-10))) end
   end
   local sd = act(S, "SmithDaughter"); if sd then H.place(sd, O + V3(0.2, 2.7, 3.1), O + V3(0.2, 0, 0)); pose(sd, P.slapHand); face(sd, "smile") end
   X.vein(C(255, 140, 40), 1, 1)
-  -- the arc of sparks: a stream from the stone top over to the shield, a shower off the shield face
+  -- the fountain: a ballistic arc from the stone top that LANDS on the shield face (flight 1.25 s, gravity 24), a shower bouncing off it
   local arc, shower = S._arc, S._shower
   local sh = act(S, "Shield1")
   if arc and sh then
-    arc.p.CFrame = CFrame.lookAt(O + V3(0, 16.0, 0.4), O + V3(-1.2, 22, -8))
-    arc.e.Rate = 120
-    shower.p.CFrame = CFrame.lookAt(sh:GetPivot().Position + V3(0, 0.3, 0.3), sh:GetPivot().Position + V3(0, 6, 8))
-    shower.e.Rate = lift > 0.5 and 220 or 0
+    local src = O + V3(0, 16.2, 0.2)
+    local dst = sh:GetPivot().Position + V3(0, 0.25, 0)
+    local T_ = 1.25
+    local vel = V3((dst.X - src.X) / T_, (dst.Y - src.Y + 12 * T_ * T_) / T_, (dst.Z - src.Z) / T_)
+    arc.p.CFrame = CFrame.lookAt(src, src + vel.Unit)
+    arc.e.Speed = NumberRange.new(vel.Magnitude * 0.97, vel.Magnitude * 1.03); arc.e.Lifetime = NumberRange.new(T_ - 0.03, T_ + 0.04)
+    arc.e.Rate = 140
+    shower.p.CFrame = CFrame.lookAt(dst, dst + V3(1, 4, 6))
+    shower.e.Rate = (lt > 0.15) and 220 or 0
   end
-  -- whip pan onto the shield and settle close on the grin over the rim
-  local gp = O + V3(H.GX[1], 0, H.GZ)
-  local cam = (O + V3(-6, 12, -4)):Lerp(gp + V3(H.knob(1, -5.0), H.knob(2, 4.4), H.knob(3, 6.2)), sm(0.2, 0.9, lt))
-  local aim = (O + V3(-1, 18, -6)):Lerp(gp + V3(0.3, H.knob(5, 5.6), -0.4), sm(0.15, 0.85, lt))
-  return look(cam, aim), lerp(70, H.knob(7, 62), sm(0.2, 1.2, lt)), 0.002
-end, {far = 0.2, focus = 6, focusR = 10, init = function(S)
+  -- the fountain arc and the shield in one frame from the first frame, then a push in to the grin over the rim
+  local u = sm(0.35, 1.7, lt)
+  local head = g and g:FindFirstChild("Head") and g.Head.Position or (gp + V3(0, 5.6, 0))
+  local cam0 = O + V3(H.knob(1, 10), H.knob(2, 6), H.knob(3, -1))
+  local aim0 = O + V3(H.knob(4, -1), H.knob(5, 11), H.knob(6, -4))
+  local cam1 = head + V3(2.6, 0.2, 1.6)
+  local aim1 = head + V3(0, -0.45, 0.2)
+  return look(cam0:Lerp(cam1, u), aim0:Lerp(aim1, u)), lerp(H.knob(7, 72), 50, u), 0.0012
+end, {far = 0.2, focus = function(lt) return lerp(12, 3.2, sm(0.35, 1.7, lt)) end, focusR = 6, camClear = 5, init = function(S)
   local f = X.sub("Props")
-  local p1, e1 = X.sparks(f, "Arc"); e1.Speed = NumberRange.new(16, 22); e1.SpreadAngle = Vector2.new(6, 6); e1.Acceleration = V3(0, -24, 0); e1.Lifetime = NumberRange.new(1.0, 1.3)
-  local p2, e2 = X.sparks(f, "Shower"); e2.SpreadAngle = Vector2.new(70, 70); e2.Speed = NumberRange.new(10, 18)
+  local p1, e1 = X.sparks(f, "Arc"); e1.SpreadAngle = Vector2.new(3, 3); e1.Acceleration = V3(0, -24, 0); e1.Drag = 0
+  local p2, e2 = X.sparks(f, "Shower"); e2.SpreadAngle = Vector2.new(70, 70); e2.Speed = NumberRange.new(8, 15)
   S._arc = {p = p1, e = e1}; S._shower = {p = p2, e = e2}
 end})
 
@@ -179,18 +190,20 @@ mk(910, "au_noon", function(lt, dur, S, t)
   local kg = act(S, "King")
   local B = K.O.balcony
   if kg then
-    local up = sm(0.0, 0.5, lt)
-    H.place(kg, B + V3(0, -1.0, 0.6 + 1.6 * up), B + V3(0, -1, 20))
-    pose(kg, mix(P.calm, P.armsWide, up, lt, 2))
-    H.fc(kg, {JawDrop = (t > T.kingLine) and (0.35 + 0.4 * (0.5 + 0.5 * sin(lt * 17))) or 0.2, LeftBrowRaiser = 0.9, RightBrowRaiser = 0.9, LeftLipCornerPuller = 0.6, RightLipCornerPuller = 0.6, LeftUpperLidRaiser = 0.5, RightUpperLidRaiser = 0.5})
+    local up = sm(0.0, 0.45, lt)
+    H.place(kg, B + V3(0, -1.0, 1.9), B + V3(0, -1, 20))
+    pose(kg, mix(P.calm, P.armsWide, 0.55 + 0.45 * up, lt, 2))
+    H.talk(kg, t, "King", {LeftBrowRaiser = 0.9, RightBrowRaiser = 0.9, LeftLipCornerPuller = 0.5, RightLipCornerPuller = 0.5, LeftUpperLidRaiser = 0.6, RightUpperLidRaiser = 0.6, JawDrop = (t < T.kingLine) and 0.15 or nil})
   end
   local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(1.4, 2.7, 3.7), O + V3(1.4, 0, 0)); pose(pr, P.strut) end
   H.perch(S, t)
-  local u = sm(0.0, 0.85, lt)
-  local cam = (B + V3(1.5, -16, 14)):Lerp(B + V3(H.knob(1, 0.5), H.knob(2, 2.7), H.knob(3, 9.2)), u)
-  local aim = (B + V3(0, -2, 0)):Lerp(B + V3(0, 2.6, 2.2), u)
-  return look(cam, aim), lerp(80, H.knob(7, 48), u), 0.002
-end, {far = 0.3, focus = 8, focusR = 6})
+  -- the king in frame from the first frame: a low angle up at him over the parapet, craning up to a frontal medium close-up
+  local u = sm(0.0, 1.1, lt)
+  local head = kg and kg:FindFirstChild("Head") and kg.Head.Position or (B + V3(0, 4.4, 1.9))
+  local cam = (B + V3(H.knob(1, 1.6), H.knob(2, -3.5), H.knob(3, 15))):Lerp(head + V3(0.4, 0.2, 6.2), u)
+  local aim = (head + V3(0, -0.6, 0)):Lerp(head + V3(0, -0.5, 0), u)
+  return look(cam, aim), lerp(H.knob(7, 58), 48, u), 0.002
+end, {far = 0.3, focus = function(lt) return lerp(14, 6.3, sm(0, 1.1, lt)) end, focusR = 4})
 
 -- ===================== 913 then it was my turn: whip to the stable; push in on him leaning in the door, hay in his mouth, the horse =====================
 mk(913, "au_noon", function(lt, dur, S, t)
@@ -236,18 +249,49 @@ end, {far = 0.25, focus = 5, focusR = 6})
 -- ===================== Gate 3: the rest of the ladder (903 905 906 908 911 912) =====================
 local GK = {"Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"}
 local function kp(more) local o = {}; for _, v in ipairs(GK) do o[#o + 1] = v end; for _, v in ipairs(more or {}) do o[#o + 1] = v end; return o end
--- 903 Mine broke it: INSIDE the split stone, looking out through the glowing gap at him walking away (a flash-forward, like frame 0)
+-- 903 Mine broke it: the AFTER picture (a flash-forward, like frame 0, but its own frame): low on the two split halves, silver light
+-- pouring from the seam, the grey crowd frozen around; the hero big in colour in front (about half the frame), walking away, hands in pockets
 mk(903, "au_f0", function(lt, dur, S, t)
   local ts = 63.6 + lt
   H.park(S, kp({"Hero"}))
-  H.world(S, ts, {pillar = {bright = 0}, skyEdge = 48, splitGlow = 0.3})
+  H.world(S, ts, {pillar = {bright = 0}, skyEdge = 50, splitGlow = 1})
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
-  H.crowd(ts, "gasp"); H.guards(S, ts, {dropped = true})
-  local h, p, d = heroWalk(S, ts)
-  local cam = O + V3(H.knob(1, 0.05), H.knob(2, 12.6), lerp(H.knob(3, -2.2), -1.0, sm(0, dur, lt)))
-  if h then H.heroAura(S, h, ts, {storyT = ts, cam = cam, gs = 1.6, gop = 1.6, topa = 1.4, rim = 0}) end
-  return look(cam, p + V3(0, H.knob(5, 2.5), 0)), H.knob(7, 62), 0.0008
-end, {far = 0.1, focus = 30, focusR = 30})
+  H.crowd(ts, "gasp", {at = O}); H.guards(S, ts, {dropped = true})
+  local h = act(S, "Hero")
+  local d = V3(H.knob(10, -0.55), 0, H.knob(11, 0.84)).Unit
+  local p = O + V3(H.knob(12, 4.0), 0, H.knob(13, 16.5)) + d * lt * 0.9
+  local cam = O + V3(H.knob(1, 10), H.knob(2, 0.8), H.knob(3, -1) + 24) + V3(0, 0, -0.25 * lt)
+  if h then
+    H.place(h, p, p + d)
+    pose(h, add(add(P.pockets, H.stroll(0.3 + lt * 0.72, 1.0)), {neck = {-0.04, rad(18), 0.05}}))
+    CA.handsIn(h, true); face(h, "unbothered")
+    H.heroAura(S, h, ts, {storyT = ts, centreAt = function() return p end, poolAt = p, cam = cam, rim = 0, gs = 1.5, gop = 1.6, topa = 1.5,
+      flow = V3(-d.X, 0.5, -d.Z), trailLen = 3.6, starMult = 1.6, starR = 10, pool = 4.5})
+  end
+  -- the light pouring out of the seam: a column of soft silver glows along the front of the seam, motes drifting out of it
+  local sl = S._seam
+  if sl then
+    for k, g in ipairs(sl.glows) do
+      local u = (k - 0.5) / #sl.glows
+      local y = 3.0 + u * 13.6
+      local wob = 0.06 * math.sin(lt * 3 + k)
+      X.bbSet(g, O + V3(0.05 + wob, y, 2.0), 1.2 + 2.6 * u, 1 - (0.55 + 0.25 * math.sin(lt * 2.2 + k * 0.7)) * (0.7 + 0.3 * u))
+    end
+    for k, g in ipairs(sl.motes) do
+      local ph = (lt * 0.35 + k / #sl.motes) % 1
+      local y = 3.5 + (k * 1.37 % 1) * 12.5
+      local side = (k % 2 == 0) and 1 or -1
+      X.bbSet(g, O + V3(side * ph * 2.4, y + ph * 1.5, 2.1 + ph * 1.2), 0.45 + 0.3 * (1 - ph), 1 - 0.85 * math.sin(math.pi * ph), lt * 40 + k * 20)
+    end
+  end
+  return look(cam, O + V3(H.knob(4, 1), H.knob(5, 9), H.knob(6, 3))), H.knob(7, 74), 0.0006
+end, {far = 0.1, focus = 7, focusR = 30, init = function(S)
+  local hold = X.invis(X.sub("Props"), "SeamHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
+  local sl = {glows = {}, motes = {}}
+  for k = 1, 14 do sl.glows[k] = X.bb(hold, "glow", 2, C(214, 226, 255), {br = 2.2, name = "SeamGlow"}) end
+  for k = 1, 12 do sl.motes[k] = X.bb(hold, "star4", 0.6, C(232, 238, 255), {br = 2.6, name = "SeamMote"}) end
+  S._seam = sl
+end})
 
 -- 905 the baker's son glowed green, like a pea (medium low frontal push; snap zoom OUT on "like" 7.273)
 mk(905, "au_noon", function(lt, dur, S, t)
