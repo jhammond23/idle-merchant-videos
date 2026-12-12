@@ -232,7 +232,8 @@ function X.ringSet(h, cf, r, alpha, thick, sheet)
 end
 
 -- ===== pigeons =====
-local GREY, GREY2, NECK = C(118, 122, 138), C(92, 96, 112), C(82, 128, 112)
+local GREY, GREY2, NECK = C(100, 104, 120), C(80, 84, 100), C(70, 120, 104)
+local TIPROT = {[1] = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, -1, 0), Vector3.new(0, 0, 1)), [-1] = CFrame.fromMatrix(Vector3.zero, Vector3.new(0, 1, 0), Vector3.new(0, 0, 1))}
 function X.bird(par, s)
   s = s or 1
   local b = K.model("Pigeon", par)
@@ -245,8 +246,9 @@ function X.bird(par, s)
   local parts = {Body = body, Breast = breast, Neck = neck, Head = head, Beak = beak, Tail = tail}
   for _, sd in ipairs({"L", "R"}) do
     parts["Wing" .. sd] = K.ell(b, "Wing" .. sd, V3(1.3, 0.1, 0.72) * s, CF(), GREY, M.SmoothPlastic)
-    parts["Bar" .. sd] = part(b, "Bar" .. sd, V3(0.9, 0.11, 0.08) * s, CF(), C(64, 66, 78), M.SmoothPlastic)
-    parts["Tip" .. sd] = K.ell(b, "Tip" .. sd, V3(1.4, 0.08, 0.5) * s, CF(), C(84, 88, 102), M.SmoothPlastic)
+    parts["Bar" .. sd] = part(b, "Bar" .. sd, V3(0.9, 0.11, 0.08) * s, CF(), C(48, 50, 60), M.SmoothPlastic)
+    -- primaries: a tapered wedge, pointed at the tip, swept trailing edge
+    parts["Tip" .. sd] = K.wedge(b, "Tip" .. sd, V3(0.07, 0.8, 1.55) * s, CF(), C(56, 58, 70), M.SmoothPlastic)
   end
   for _, p in pairs(parts) do p.CastShadow = true end
   return {m = b, p = parts, s = s}
@@ -267,13 +269,13 @@ function X.birdPose(q, cf, flap, fold)
     if fold > 0.5 then
       p["Wing" .. n].CFrame = cf * CF(sd * 0.45 * s, 0.12 * s, 0.25 * s) * ANG(0, sd * rad(-80), 0) * ANG(0, 0, sd * rad(70))
       p["Bar" .. n].CFrame = cf * CF(sd * 0.47 * s, 0.1 * s, 0.3 * s) * ANG(0, sd * rad(-80), 0) * ANG(0, 0, sd * rad(70))
-      p["Tip" .. n].CFrame = cf * CF(sd * 0.42 * s, 0.05 * s, 0.85 * s) * ANG(0, sd * rad(-85), 0) * ANG(0, 0, sd * rad(70))
+      p["Tip" .. n].CFrame = cf * CF(sd * 0.42 * s, 0.05 * s, 0.85 * s) * ANG(0, sd * rad(-85), 0) * ANG(0, 0, sd * rad(70)) * TIPROT[sd]
     else
       local w1 = sh * ANG(0, 0, sd * flap) * CF(sd * 0.6 * s, 0, 0)
       p["Wing" .. n].CFrame = w1
       p["Bar" .. n].CFrame = w1 * CF(sd * 0.05 * s, 0.01 * s, 0.12 * s)
       -- primaries: long, narrow, swept back
-      p["Tip" .. n].CFrame = w1 * CF(sd * 0.6 * s, 0, 0) * ANG(0, 0, -sd * flap * 0.25) * ANG(0, sd * rad(-14), 0) * CF(sd * 0.6 * s, 0, 0.12 * s)
+      p["Tip" .. n].CFrame = w1 * CF(sd * 0.55 * s, 0, 0) * ANG(0, 0, -sd * flap * 0.25) * ANG(0, sd * rad(-10), 0) * CF(sd * 0.75 * s, 0, 0.02 * s) * TIPROT[sd]
     end
   end
 end
