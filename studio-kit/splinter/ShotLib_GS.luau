@@ -173,6 +173,9 @@ local function hangKid(S, g, t, swing)
   local k = S.stage:FindFirstChild("QuarryKid"); if not k or not g then return end
   local st = gpart(g, "RThumbTip"); if not st then return end
   local D = k:GetAttribute("OutDir") or V3(0, 0, -1); D = V3(D.X, 0, D.Z).Unit
+  -- cling on the side the lens sees (25 deg off the camera line so he reads in three-quarter)
+  local cp = workspace.CurrentCamera.CFrame.Position - st.Position; cp = V3(cp.X, 0, cp.Z)
+  if cp.Magnitude > 2 and not S._fixOut then D = (ANG(0, rad(S._outRot or 25), 0) * cp.Unit) end
   local r = math.min(st.Size.X, st.Size.Z) * 0.42
   local sw = (swing or 1) * sin(t * 3.1) * 0.08
   local c = st.Position
