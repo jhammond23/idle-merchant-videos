@@ -266,7 +266,7 @@ local function riverBodyUpdate(list, front, swell)
 end
 
 -- ===== shot factory =====
-local PAD = 0.5
+local PAD = 0.3
 local function mk(n, light, fn, o)
   o = o or {}
   local t0, t1 = K.LS[n - 700], K.LS[n - 699]
@@ -301,13 +301,13 @@ local function holdWrist(g, rise)
 end
 L.holdWrist = holdWrist
 mk(701, "gs_f0", function(lt, dur, S, t)
-  local g = gpose(S, {sit = 0.5 + 0.03 * sm(0, 1.4, lt), slide = 0.55 + 0.08 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.5, blink = 0.2, headPitch = -6, headYaw = -45, brow = 0.3})
+  local g = gpose(S, {sit = 0.5 + 0.03 * sm(0, 1.4, lt), slide = 0.8 + 0.08 * sm(0, 1.4, lt), rightArm = "rise", rise = 0.5, blink = 0.15, headPitch = -14, headYaw = -55, brow = 0.35})
   hangKid(S, g, t, 1.2)
   local kg = act(S, "King"); if kg then pose(kg, mix(P.gasp, P.lookup, 0.5, t, 1)); face(kg, "shock") end
   crowd(t, "gasp")
   local gr = gripCF(g).Position
-  local cam = O + V3(14, 15.5, -86) + V3(-0.6, 0.5, 1.2) * sm(-0.5, 1.4, lt)
-  return look(cam, O + V3(-6, 112, 120)), 70, 0.002
+  local cam = O + V3(13, 49, -35) + V3(-0.5, -1.2, 1.5) * sm(-0.3, 1.2, lt)
+  return look(cam, O + V3(16, 138, 68)), 74, 0.002
 end, {settle = 3, init = function(S) local g = giant(S); if g then S._wr = {R = holdWrist(g, 0.5)} end end})
 
 -- 702 the king charges one coin: low push-in past the bucket rim at the booth, the queue behind
