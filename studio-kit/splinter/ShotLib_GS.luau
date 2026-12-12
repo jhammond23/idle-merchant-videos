@@ -788,7 +788,7 @@ mk(732, "gs_noon", function(lt, dur, S, t)
   hangKid(S, g, t, 0.4)
   local hp = headPos(g); local gr = gripCF(g).Position
   local cam = (O + V3(52, 150, -68)):Lerp(O + V3(49, 152, -62), u)
-  return look(cam, hp:Lerp(gr, 0.36)), 55, 0.002
+  return look(cam, hp:Lerp(gr, 0.5)), 58, 0.002
 end, {settle = 3})
 
 -- 733 the giant set me down: low in the square, the hand descending with the kid onto the cobbles
@@ -811,7 +811,10 @@ mk(733, "gs_noon", function(lt, dur, S, t)
     kd:PivotTo(CFrame.lookAt(p, p + V3(0, 0, 10))); pose(kd, mix(P.gasp, P.hero, u, t, 3)); face(kd, "shocked")
   end
   crowd(t, "gasp")
-  return look(O + V3(14, 2.5, 34), O + V3(0, 12 + 20 * (1 - u), 14)), 60, 0.002
+  local palm = g and gpart(g, "Palm"); local pp = palm and palm.WorldPosition or O + V3(0, 20, 14)
+  -- side-on and a little above the landing spot, tracking the open palm down with the kid riding in it
+  local cam = (O + V3(30, 30, 44)):Lerp(O + V3(22, 12, 34), u)
+  return look(cam, pp + V3(0, 3, 0)), 58, 0.002
 end, {settle = 3})
 
 -- 734 and plucked the sword out: close on the two-fingertip pinch pulling the sword free
