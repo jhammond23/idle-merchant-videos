@@ -174,16 +174,16 @@ mk(910, "au_noon", function(lt, dur, S, t)
   local B = K.O.balcony
   if kg then
     local up = sm(0.0, 0.5, lt)
-    H.place(kg, B + V3(0, -1.0 + 0.0 * up, 0.6 + 2.2 * up), B + V3(0, -1, 20))
+    H.place(kg, B + V3(0, -1.0, 0.6 + 1.6 * up), B + V3(0, -1, 20))
     pose(kg, mix(P.calm, P.armsWide, up, lt, 2))
     H.fc(kg, {JawDrop = (t > T.kingLine) and (0.35 + 0.4 * (0.5 + 0.5 * sin(lt * 17))) or 0.2, LeftBrowRaiser = 0.9, RightBrowRaiser = 0.9, LeftLipCornerPuller = 0.6, RightLipCornerPuller = 0.6, LeftUpperLidRaiser = 0.5, RightUpperLidRaiser = 0.5})
   end
   local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(1.4, 2.7, 3.7), O + V3(1.4, 0, 0)); pose(pr, P.strut) end
   H.perch(S, t)
   local u = sm(0.0, 0.85, lt)
-  local cam = (B + V3(1.5, -16, 14)):Lerp(B + V3(H.knob(1, 0.6), H.knob(2, 1.6), H.knob(3, 10.4)), u)
-  local aim = (B + V3(0, -2, 0)):Lerp(B + V3(0, 2.1, 2.8), u)
-  return look(cam, aim), lerp(80, H.knob(7, 50), u), 0.002
+  local cam = (B + V3(1.5, -16, 14)):Lerp(B + V3(H.knob(1, 0.5), H.knob(2, 2.7), H.knob(3, 9.2)), u)
+  local aim = (B + V3(0, -2, 0)):Lerp(B + V3(0, 2.6, 2.2), u)
+  return look(cam, aim), lerp(80, H.knob(7, 48), u), 0.002
 end, {far = 0.3, focus = 8, focusR = 6})
 
 -- ===================== 913 then it was my turn: whip to the stable; push in on him leaning in the door, hay in his mouth, the horse =====================

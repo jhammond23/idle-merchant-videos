@@ -64,7 +64,7 @@ end
 G.MARK = {
   Hero = {O + V3(-43.8, 0, 43.2), O + V3(-38, 0, 36)},
   Prince = {O + V3(6.6, 0.9, 12.4), O + V3(4, 0, 30)},
-  King = {K.O.balcony + V3(0, -1.0, 0.6), K.O.balcony + V3(0, -1.0, 20)},
+  King = {K.O.balcony + V3(0, -1.0, 0.8), K.O.balcony + V3(0, -1.0, 20)},
   BakerSon = {O + V3(-2.2, 0, 17.5), O + V3(0, 0, 0)},
   SmithDaughter = {O + V3(1.8, 0, 19.0), O + V3(0, 0, 0)},
   SmallGirl = {O + V3(-0.8, 0, 21.0), O + V3(0, 0, 0)},
