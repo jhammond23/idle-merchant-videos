@@ -1065,7 +1065,7 @@ mk(755, "gs_gold", function(lt, dur, S, t)
   if S._fall then for i, q in ipairs(S._fall) do local tt = lt + 0.4 - q.d; if tt < 0 then q.p.Transparency = 1 else q.p.Transparency = 0; local y = math.max(q.y1, q.y0 - 22 * tt * tt); q.p.CFrame = CF(q.x.X, y, q.x.Z) * ANG(tt * 7 * (y > q.y1 and 1 or 0) + q.r, q.r * 2, rad(90)) end end end
   local mid = S._bootMid or O + V3(-1.2, 5.9, 6.15)
   local u = sm(-0.5, dur + 0.5, lt)
-  return look((mid + V3(3.0, 3.4, 4.6)):Lerp(mid + V3(2.4, 3.0, 3.8), u), mid + V3(-0.2, -0.6, 0)), 42, 0.001
+  return look((mid + V3(knob(1, 7), knob(2, 2.2), knob(3, -1.5))):Lerp(mid + V3(knob(1, 7) * 0.8, knob(2, 2.2) * 0.9, knob(3, -1.5) * 0.8), u), mid + V3(knob(4, -1.5), knob(5, -0.6), knob(6, 2))), knob(7, 44), 0.001
 end, {settle = 3, focus = 5, init = function(S)
   local b = S.stage:FindFirstChild("Boots")
   local ops = {}
@@ -1074,16 +1074,16 @@ end, {settle = 3, focus = 5, init = function(S)
   S._bootMid = (ops[1] + ops[#ops]) / 2
   S._fall = {}; local rng = Random.new(4)
   local cnt = {0, 0}
-  for i = 1, 90 do
-    local c = K.part(fx(S), "BootCoin", V3(0.14, 0.7, 0.7), CF(), ({C(250, 206, 72), C(236, 186, 60), C(255, 222, 110)})[i % 3 + 1], Enum.Material.Metal, Enum.PartType.Cylinder); c.Reflectance = 0.25
+  for i = 1, 140 do
+    local c = K.part(fx(S), "BootCoin", V3(0.1, 0.42, 0.42), CF(), ({C(250, 206, 72), C(236, 186, 60), C(255, 222, 110)})[i % 3 + 1], Enum.Material.Metal, Enum.PartType.Cylinder); c.Reflectance = 0.25
     local k = (i % 2) + 1; cnt[k] += 1
     local op = ops[math.min(k, #ops)]
     local n = cnt[k]
     -- the first coins drop inside the shaft; later ones heap above the cuff and spill over
-    local spread = n < 25 and 0.35 or 0.35 + (n - 25) * 0.05
+    local spread = n < 40 and 0.4 or 0.4 + (n - 40) * 0.03
     local x = op + V3(rng:NextNumber(-spread, spread), 0, rng:NextNumber(-spread, spread))
-    local y1 = op.Y - 1.6 + math.min(n, 25) * 0.07 + math.max(0, n - 25) * 0.02 - math.max(0, spread - 0.6) * 0.8
-    S._fall[i] = {p = c, x = x, y0 = op.Y + 9 + rng:NextNumber(0, 5), y1 = y1, d = i * 0.016, r = rng:NextNumber(-0.6, 0.6)}
+    local y1 = op.Y - 1.5 + math.min(n, 40) * 0.04 + math.max(0, n - 40) * 0.012 - math.max(0, spread - 0.7) * 1.2
+    S._fall[i] = {p = c, x = x, y0 = op.Y + 9 + rng:NextNumber(0, 5), y1 = y1, d = i * 0.011, r = rng:NextNumber(-0.6, 0.6)}
   end
 end})
 
