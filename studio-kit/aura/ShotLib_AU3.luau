@@ -83,34 +83,47 @@ local function collarProp(S)
   S._collar = m
   return m
 end
+-- F (Gate 1 review): a low angle, the hero BIG in the foreground and the dragon's lowered head right beside him at his height,
+-- both silver-eyed faces to camera; the wings open behind; a silver star rain; the gold collar falls into the foreground.
+-- headAt = where the head should sit (world); AUEmber puts the head 16.5 local units (x0.42) short of lowerAt, toward its neck base,
+-- at lowerAt.Y - 0.64 local: so lowerAt = headAt + outward * 6.93 + (0, 0.27, 0).
+local function lowerFor(headAt)
+  local base = LAND + V3(0, 11, 5)
+  local d = V3(headAt.X - base.X, 0, headAt.Z - base.Z).Unit
+  return headAt + d * (16.5 * 0.42) + V3(0, 0.64 * 0.42, 0)
+end
+L.lowerFor = lowerFor
 mk(957, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
   H.world(S, t)
   H.crowd(t, "back", {u = 1, from = LAND, back = 12})
-  local h = heroStill(S, t, {face = "smirk"})
-  if h then H.heroAura(S, h, t, {poolAt = STOP, starMult = 3, starR = 14}) end
-  local E = dragonAt(S, t, {wings = 1, lower = 0, awake = 1, gaze = STOP + V3(0, 2, 6)})
+  local h = heroStill(S, t, {face = "smirk", neck = {-0.06, rad(-8), 0.04}})
+  local cam0 = STOP + V3(H.knob(4, -1.2), H.knob(5, 1.1), H.knob(6, 7.2))
+  if h then H.heroAura(S, h, t, {poolAt = STOP, starMult = 2.4, starR = 12, cam = cam0, rim = 0, gs = 1.3, gop = 1.4, topa = 1.3,
+    flow = V3(-0.5, 0.6, -0.6), trailLen = 2.6}) end
+  local headAt = STOP + V3(H.knob(1, 3.6), H.knob(2, 3.4), H.knob(3, -1.2))
+  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 1, awake = 1, lower = 1, lowerAt = lowerFor(headAt)})
   H.dragonPaint("silver")
-  H.dragonSilver(1)
-  -- the collar unclasps (103.9), falls and lands in the foreground (104.31), crest up
+  H.dragonSilver(1, {t = t, len = 2.4})
+  -- the collar unclasps (103.9), slides off the lowered neck, lands in the foreground (104.31), crest up
   local col = E and E.Model:FindFirstChild("Riveted furnace collar")
   local cp = collarProp(S)
   if t >= T.collar0 then
     if col then H.hide(col, true) end
     local u = clamp((t - T.collar0) / (T.collar1 - T.collar0), 0, 1)
-    local top = STOP + V3(0, 15, -9)
-    local land = STOP + V3(H.knob(9, -4.6), 0.45, H.knob(10, 1.4))
+    local top = STOP + V3(4.5, 6, -5)
+    local land = STOP + V3(H.knob(11, -2.6), 0.45, H.knob(12, 3.4))
     local p = top:Lerp(land, u * u)
     local tilt = ANG(rad(70) * (1 - u), rad(20) * (1 - u), 0)
-    -- the crest turned toward the camera (local -Z faces +Z world), a slight lean where it lies on the cobbles
     cp:PivotTo(CF(p) * ANG(0, rad(180 + 25), 0) * tilt * ANG(rad(-6), 0, rad(4)))
   else
     if col then H.hide(col, false) end
     cp:PivotTo(CF(0, -500, 0))
   end
-  local u = sm(0, dur - 1.0, lt)
-  local cam = STOP + V3(0, lerp(1.0, 0.9, u), lerp(H.knob(3, 10.5), 12.5, u))
-  return look(cam, STOP + V3(0, H.knob(5, 15), H.knob(6, -14))), lerp(H.knob(7, 86), 90, u), 0.001
-end, {far = 0.0, focus = 20, focusR = 60, over = {dof = false}})
+  -- a slow pull back and down, stopping at 105.25 (lt 2.36), then the hold
+  local u = sm(0, 2.36, lt)
+  local cam = cam0 + V3(0, -0.15 * u, 1.4 * u)
+  return look(cam, STOP + V3(H.knob(7, 1.5), H.knob(8, 4.4), H.knob(9, -2))), lerp(H.knob(10, 64), H.knob(10, 64) + 6, u), 0.001
+end, {far = 0.0, focus = 8, focusR = 40, over = {dof = false}})
 
 return L

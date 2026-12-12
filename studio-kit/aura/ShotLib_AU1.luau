@@ -42,7 +42,7 @@ local F0 = O + V3(3.4, 0, 27.0)
 mk(901, "au_f0", function(lt, dur, S, t)
   local ts = F0T + lt
   H.park(S, {"Hero", "Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"})
-  H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 42)})
+  H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 51)})
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
   H.crowd(ts, "gasp")
   H.hideNear(F0, 8)
@@ -60,7 +60,7 @@ mk(901, "au_f0", function(lt, dur, S, t)
     CA.handsIn(h, true); face(h, "unbothered")
     -- the ribbons stream back along his path (screen right) and up into the night, never hidden behind his head
     H.heroAura(S, h, ts, {storyT = ts, trailLen = H.knob(18, 4.6), drift = V3(H.knob(13, 0.4), H.knob(14, 2.2), H.knob(15, -0.4)), curl = 0.8, wscale = 1.25,
-      flow = V3(-d.X, 0.45, -d.Z), centreAt = function() return F0 end, poolAt = p, cam = cam, pool = H.knob(16, 5), gs = H.knob(17, 1.7), gop = H.knob(19, 2.0), topa = H.knob(20, 1.7)})
+      flow = V3(-d.X, 0.45, -d.Z), centreAt = function() return F0 end, poolAt = p, cam = cam, pool = H.knob(16, 5), gs = H.knob(17, 1.7), gop = H.knob(19, 1.8), topa = H.knob(20, 1.7), rim = 0})
   end
   local z = sm(0, 0.3, lt)
   local V = lerp(H.knob(7, 80), H.knob(8, 72), z) - 1.5 * sm(0.3, dur, lt)
