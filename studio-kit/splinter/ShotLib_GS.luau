@@ -335,7 +335,19 @@ local CROWDF
 -- the hidden set lives in _G: the director re-requires this module at every stage
 _G.GS_HID = _G.GS_HID or {}
 local function setHidden(m, on) for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") or d:IsA("Decal") then d.LocalTransparencyModifier = on and 1 or 0 end end end
-local function unhideAll() for m, v in pairs(_G.GS_HID) do if v then setHidden(m, false) end end; _G.GS_HID = {} end
+_G.GS_BOX = _G.GS_BOX or {}
+local function unhideAll()
+  for m, v in pairs(_G.GS_HID) do if v then setHidden(m, false) end end; _G.GS_HID = {}
+  for m in pairs(_G.GS_BOX) do setHidden(m, false) end; _G.GS_BOX = {}
+end
+-- hide every townsperson inside a box (x0,z0)-(x1,z1) relative to the square (e.g. where the horse team stands)
+local function hideBox(x0, z0, x1, z1)
+  local cr = K.root():FindFirstChild("Crowd"); if not cr then return end
+  for _, m in ipairs(cr:GetChildren()) do
+    local h = m:FindFirstChild("Head") or m.PrimaryPart
+    if h then local d = h.Position - O; if d.X > x0 and d.X < x1 and d.Z > z0 and d.Z < z1 then _G.GS_BOX[m] = true; setHidden(m, true) end end
+  end
+end
 local function clearCam(S, cf, r, V)
   CROWDF = (CROWDF and CROWDF.Parent) and CROWDF or K.root():FindFirstChild("Crowd")
   if not CROWDF then return end
@@ -343,9 +355,9 @@ local function clearCam(S, cf, r, V)
   local cosA = math.cos(math.rad(math.min(80, (V or 60) / 2 + 12)))
   for _, m in ipairs(CROWDF:GetChildren()) do
     local h = m:FindFirstChild("Head") or m.PrimaryPart
-    if h then
+    if h and not _G.GS_BOX[m] then
       local d = h.Position - cp; local dist = d.Magnitude
-      local near = dist < 3.5 or (dist < r and d:Dot(lv) > cosA * dist)
+      local near = dist < 5.5 or (dist < r and d:Dot(lv) > cosA * dist)
       if near ~= (_G.GS_HID[m] or false) then
         _G.GS_HID[m] = near
         for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") or d:IsA("Decal") then d.LocalTransparencyModifier = near and 1 or 0 end end
@@ -364,6 +376,7 @@ local function mk(n, light, fn, o)
     init = function(S)
       pcall(function() workspace.Terrain.Decoration = false end)
       unhideAll()
+      if o.box then hideBox(o.box[1], o.box[2], o.box[3], o.box[4]) end
       S._wr = nil; S._treesGone = nil; S._f0key = nil; S._kOff = nil
       K.light(light, o.over)
       if o.init then o.init(S, t1 - t0, t0) end
@@ -486,7 +499,7 @@ mk(708, "gs_noon", function(lt, dur, S, t)
   local u = sm(-0.5, dur + 0.5, lt)
   local cam = (O + V3(-2, 4.5, 20)):Lerp(O + V3(-40, 7, 24), u)
   return look(cam, O + V3(lerp(-8, -48, u), 4.5, 0)), 50, 0.002
-end)
+end, {box = {-75, -16, -12, 16}})
 
 -- 709 and all twenty sat down: side-on wide, a domino of horses sitting row by row; the prince's face drops
 mk(709, "gs_noon", function(lt, dur, S, t)
@@ -509,7 +522,7 @@ mk(709, "gs_noon", function(lt, dur, S, t)
   local pr = act(S, "Prince"); if pr then local d = sm(0.6, 1.3, lt); pose(pr, mix(P.cool, P.gasp, d, t, 4)); face(pr, d > 0.5 and "shock" or "smug") end
   crowd(t, lt > 0.8 and "laugh" or "idle")
   return look(O + V3(-36, 5.5, 44), O + V3(-38, 3, 0)), 50, 0.002
-end)
+end, {box = {-75, -16, -12, 16}, clear = 20})
 
 -- 710 every time someone pulls: over the queue, push to the farmer heaving on the hilt
 mk(710, "gs_noon", function(lt, dur, S, t)
