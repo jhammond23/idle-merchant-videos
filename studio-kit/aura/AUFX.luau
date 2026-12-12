@@ -733,6 +733,7 @@ function X.drainPrep(roots, keep)
   return #DR.items
 end
 local SKIN_HEAD = C(234, 190, 160)
+local WARM = {[M.Limestone] = M.Concrete, [M.Sandstone] = M.Concrete, [M.Brick] = M.Slate, [M.ClayRoofTiles] = M.Slate, [M.Grass] = M.Concrete, [M.LeafyGrass] = M.Concrete}
 local function greyItem(it, w)
   local d = it.d
   if not d.Parent then return end
@@ -741,6 +742,10 @@ local function greyItem(it, w)
   if it.k == "part" then
     d.Color = it.c0:Lerp(it.cg, w)
     if it.tex and it.tex ~= "" then d.TextureID = (w > 0.5) and "" or it.tex end
+    -- warm-textured materials read beige even when grey: swap to a neutral stone while drained
+    local m0 = d:GetAttribute("AUM0")
+    if w > 0.5 and WARM[d.Material] then d:SetAttribute("AUM0", d.Material.Name); d.Material = WARM[d.Material]
+    elseif w <= 0.5 and m0 then d.Material = Enum.Material[m0]; d:SetAttribute("AUM0", nil) end
   elseif it.k == "tex" then
     local g = K.grey(it.c0, 0.25)
     d.Color3 = it.c0:Lerp(g, w); d.Transparency = (d:IsA("Texture") and w > 0) and 0.35 * w or d.Transparency
@@ -787,6 +792,8 @@ end
 -- the terrain and the water go grey with the world
 function X.drainTerrain(w)
   local T = workspace.Terrain
+  DR.water = DR.water or T.WaterColor
+  T.WaterColor = DR.water:Lerp(C(150, 150, 154), w)
   DR.terr = DR.terr or {}
   for _, m in ipairs({M.Grass, M.LeafyGrass, M.Cobblestone, M.Ground, M.Mud, M.Rock}) do
     local c0 = DR.terr[m] or T:GetMaterialColor(m); DR.terr[m] = c0
