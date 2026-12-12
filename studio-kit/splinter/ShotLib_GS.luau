@@ -330,6 +330,26 @@ local function riverBodyUpdate(list, front, swell)
   end
 end
 
+-- hide townsfolk standing right in front of the lens (crowd members within r studs of the camera)
+local CROWDF
+-- the hidden set lives in _G: the director re-requires this module at every stage
+_G.GS_HID = _G.GS_HID or {}
+local function setHidden(m, on) for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") or d:IsA("Decal") then d.LocalTransparencyModifier = on and 1 or 0 end end end
+local function unhideAll() for m, v in pairs(_G.GS_HID) do if v then setHidden(m, false) end end; _G.GS_HID = {} end
+local function clearCam(S, cp, r)
+  CROWDF = (CROWDF and CROWDF.Parent) and CROWDF or K.root():FindFirstChild("Crowd")
+  if not CROWDF then return end
+  for _, m in ipairs(CROWDF:GetChildren()) do
+    local h = m:FindFirstChild("Head") or m.PrimaryPart
+    if h then
+      local near = (h.Position - cp).Magnitude < r
+      if near ~= (_G.GS_HID[m] or false) then
+        _G.GS_HID[m] = near
+        for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") or d:IsA("Decal") then d.LocalTransparencyModifier = near and 1 or 0 end end
+      end
+    end
+  end
+end
 -- ===== shot factory =====
 local PAD = 0.3
 local function mk(n, light, fn, o)
@@ -340,6 +360,7 @@ local function mk(n, light, fn, o)
     focus = function(t, S) local d = o.focus; if type(d) == "function" then return d(t - t0, t1 - t0, S) end; return d or 80 end,
     init = function(S)
       pcall(function() workspace.Terrain.Decoration = false end)
+      unhideAll()
       S._wr = nil; S._treesGone = nil; S._f0key = nil; S._kOff = nil
       K.light(light, o.over)
       if o.init then o.init(S, t1 - t0, t0) end
@@ -351,7 +372,8 @@ local function mk(n, light, fn, o)
         if m:GetAttribute("IsKid") and KIDFACE[m] == nil then kidFace(m, m:GetAttribute("HeroFace") or "overlooked") end
       end
       local ca = workspace:GetAttribute("GSCAM")
-      if ca and ca ~= "" then local q = {}; for w in ca:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; return look(V3(q[1], q[2], q[3]), V3(q[4], q[5], q[6])), q[7] or 60, 0.001 end
+      if ca and ca ~= "" then local q = {}; for w in ca:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end; a, b, c = look(V3(q[1], q[2], q[3]), V3(q[4], q[5], q[6])), q[7] or 60, 0.001 end
+      if a then clearCam(S, a.Position, o.clear or 7) end
       return a, b, c
     end}
   return L[n]
