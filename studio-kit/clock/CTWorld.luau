@@ -63,8 +63,8 @@ function W.terrain()
   for i = 0, 34 do local a = i / 34; T:FillBlock(CF(x0 + 380 + sin(a * 5) * 50, -2.5, z0 - 900 + a * 1900), V3(30, 5, 64), M.Water) end
   -- the town sits on cobbled ground just under the paving (no meadow grass poking through the square)
   for x = -260, 220, 120 do for z = -260, 220, 120 do
-    T:FillBlock(CF(x0 + x + 60, 2, z0 + z + 60), V3(120, 12, 120), M.Air)
-    T:FillBlock(CF(x0 + x + 60, -5, z0 + z + 60), V3(120, 8, 120), M.Cobblestone)
+    T:FillBlock(CF(x0 + x + 60, 4, z0 + z + 60), V3(120, 24, 120), M.Air)
+    T:FillBlock(CF(x0 + x + 60, -6.6, z0 + z + 60), V3(120, 8, 120), M.Cobblestone)
   end end
   return "terrain"
 end
@@ -234,7 +234,7 @@ function W.square(par)
     local p = O + dir * 30.5
     local st = part(S, "NumeralStone", V3(6.4, 0.5, 4.2), CFrame.lookAt(p + V3(0, 0.2, 0), p + V3(0, 0.2, 0) + dir), C(226, 216, 196), M.Marble)
     tex(st, "quay", 3, C(250, 244, 232), {Enum.NormalId.Top})
-    local lab = W.label(S, "Numeral", CFrame.lookAt(p + V3(0, 0.47, 0), p + V3(0, 0.47, 0) + dir) * ANG(rad(-90), 0, 0), 5.6, 3.4, ROMAN[i + 1], C(46, 64, 110), nil, Enum.NormalId.Front)
+    local lab = W.label(S, "Numeral", CFrame.lookAt(p + V3(0, 0.47, 0), p + V3(0, 0.47, 0) + dir) * ANG(rad(90), 0, 0), 5.6, 3.4, ROMAN[i + 1], C(46, 64, 110), nil, Enum.NormalId.Front)
     for _, r in ipairs({17, 24}) do
       local q = O + dir * r
       part(S, "HourLine", V3(0.9, 0.42, 5), CFrame.lookAt(q + V3(0, 0.05, 0), q + V3(0, 0.05, 0) + dir), C(120, 132, 154), M.Slate)
