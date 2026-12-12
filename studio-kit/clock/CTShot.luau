@@ -284,7 +284,7 @@ function H.ribbon(state)
     local d0h = V3(d0.X, d0.Y * 0.6, d0.Z).Unit        -- the fire leaves the jaws, falls, and runs out onto the cobbles (a slide)
     local p1 = m0 + d0h * L * (k1 or 0.34)
     local p2 = foot - hz.Unit * L * (k2 or 0.26) + V3(0, L * 0.08, 0)
-    WS.ribbon = X.ribbon(X.sub("Ribbon"), {m0 + d0 * 0.6, p1, p2, foot}, {state = state or 1})
+    WS.ribbon = X.ribbon(X.sub("Ribbon"), {m0 - d0 * 1.8, p1, p2, foot}, {state = state or 1})   -- starts inside the open jaws
   end
   if state then X.ribbonState(WS.ribbon, state, os.clock()) end
   return WS.ribbon

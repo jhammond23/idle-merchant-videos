@@ -115,16 +115,17 @@ mk(827, "ct_freeze", function(lt, dur, S, t)
   local kd = act(S, "Kid")
   local foot = O + H.FOOT
   if kd then
-    local p = foot + V3(-7, 0, 9)
+    local p = O + V3(-15, 0, 11)                 -- in the open cobbles beside the frozen fountain, looking up at the ribbon
     H.place(kd, p, foot + V3(0, 0, -8))
     pose(kd, mix(P.lookup, P.lookup, 0, lt + 5, 2)); face(kd, "shocked")
     H.kidProps(S, kd, {broom = "left"})
   end
   local pr = act(S, "Prince"); if pr then H.princeFrozen(S, pr) end
   local u = sm(-0.15, dur + 0.15, lt)
-  local cam = O + V3(H.knob(1, 104), lerp(H.knob(2, 6), H.knob(3, 34), u), H.knob(4, 66))
-  local aim = rb and X.ribbonPoint(rb, 0.45) or O + V3(10, 30, -30)
-  return look(cam, aim + V3(0, lerp(-6, 4, u), 0)), H.knob(5, 70), 0.0008
+  -- from above the west roofs, side-on to the ribbon so its whole S-curve reads; a slow crane up over the ridge
+  local cam = O + V3(H.knob(1, -135), lerp(H.knob(2, 30), H.knob(3, 52), u), H.knob(4, -2))
+  local aim = rb and X.ribbonPoint(rb, 0.45) or O + V3(-40, 30, -50)
+  return look(cam, aim + V3(0, lerp(-6, 4, u), 0)), H.knob(5, 66), 0.0008
 end, {init = function(S) H.motes(O + V3(30, 14, -10), V3(80, 30, 80)) end, far = 0.03, focus = 120, focusR = 200, over = {dof = false}})
 
 -- ===================== 828 I was the only one who could move (tracking beside him at kid height through the frozen crowd; a hanging apple) =====================
