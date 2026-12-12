@@ -793,7 +793,7 @@ end, {settle = 3})
 
 -- 733 the giant set me down: low in the square, the hand descending with the kid onto the cobbles
 mk(733, "gs_noon", function(lt, dur, S, t)
-  local u = sm(-0.3, dur + 0.2, lt)
+  local u = 0.78 * sm(-0.3, dur + 0.2, lt)
   local g = giant(S)
   if g then
     local hi = HOME:ToObjectSpace(CF(O + V3(-30, 150, 30)))
