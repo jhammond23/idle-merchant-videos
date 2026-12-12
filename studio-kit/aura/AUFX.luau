@@ -304,8 +304,9 @@ function X.glowEye(par, name, scale)
   h.halo = X.bb(hold, "glow", 0.5 * scale, C(170, 194, 255), {br = 1.4, off = V3(0, 0, 0.12 * scale), name = "Halo"})
   h.core = X.bb(hold, "core", 0.13 * scale, C(238, 244, 255), {br = 2.5, off = V3(0, 0, 0.14 * scale), name = "Core"})
   h.glint = X.bb(hold, "star4", 0.55 * scale, C(226, 236, 255), {br = 2, off = V3(0, 0, 0.15 * scale), name = "Glint"})
-  h.sheath, h.line = {}, {}
+  h.sheath, h.line, h.haze = {}, {}, {}
   for k = 1, NR do
+    h.haze[k] = X.bb(hold, "glow", 0.6 * scale, C(80, 92, 196), {br = 1, name = "Haze"})
     h.sheath[k] = X.bb(hold, "glow", 0.4 * scale, X.SILVER, {br = 1.3, name = "Sheath"})
     h.line[k] = X.bb(hold, "core", 0.12 * scale, C(240, 246, 255), {br = 3.2, name = "Line"})
   end
@@ -359,6 +360,8 @@ function X.glowEyeSet(h, pos, fr, on, o)
     -- pale silver-blue near the eye, deepening to blue-indigo at the tail (so it reads against the pale grey world)
     local col = C(206, 218, 255):Lerp(C(142, 160, 255), math.min(1, u * 1.6)):Lerp(C(96, 104, 214), math.max(0, u - 0.5) * 2)
     X.bbSet(h.sheath[k], p, w, (len > 0.05) and trS or 1, nil, col)
+    -- a soft blue-indigo haze around the ribbon: the contrast that makes the silver read against a pale grey world
+    X.bbSet(h.haze[k], p, w * 1.7, (len > 0.05) and (1 - on * 0.42 * fin * (1 - u) ^ 0.6) or 1)
     X.bbSet(h.line[k], p, 0.12 * s * (1 - 0.8 * u), (len > 0.05) and trL or 1)
   end
 end
