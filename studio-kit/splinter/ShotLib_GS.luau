@@ -943,8 +943,8 @@ mk(745, "gs_noon", function(lt, dur, S, t)
   local u = sm(-0.4, dur * 0.8, lt)
   local g = giant(S)
   if g then
-    local from = CF(BAL + V3(-40, 50, 90)) * ANG(0, rad(180), 0)
-    local to = CF(BAL + V3(0, -6, 26)) * ANG(0, rad(180), 0)
+    local from = CF(O + V3(-20, 90, 20)) * ANG(0, rad(170), 0)
+    local to = CF(O + V3(26, 6, -40)) * ANG(0, rad(150), 0)
     S._wr = {R = palmWrist(g, from:Lerp(to, u))}
     gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = -18, headYaw = -50, rightArm = "palmOut", reach = 1, leftHand = "rest"})
   end
@@ -953,8 +953,10 @@ mk(745, "gs_noon", function(lt, dur, S, t)
   return look(O + V3(85, 30, 30), O + V3(0, 48, -84)), 52, 0.002
 end, {settle = 3})
 
+-- the open palm waits at the foot of the king's stairs (east side), where the coin river will fill it
+local PALM_WAIT = CF(O + V3(26, 6, -40)) * ANG(0, rad(150), 0)
 local function palmHold(S, g)
-  S._wr = {R = palmWrist(g, CF(BAL + V3(0, -6, 26)) * ANG(0, rad(180), 0))}
+  S._wr = {R = palmWrist(g, PALM_WAIT)}
   gpose(S, {sit = 1, slide = 1, blink = 0.1, headPitch = -18, headYaw = -50, rightArm = "palmOut", reach = 1, leftHand = "rest"})
 end
 -- 746 I told the king: low from behind the kid on the stairs, looking up at the balcony
