@@ -1503,18 +1503,23 @@ end
 local function paintTick(S, t)
   for i, n in ipairs({"CoralP", "GoldP", "GreenP", "HeroSerp"}) do
     local m = act(S, n)
-    if m then glide(m, CF(0, 0, -5 * (t - 73))); spose(S, m, {swim = i + t * 0.8, rise = (m:GetAttribute("rise") or 0.7) + 0.015 * sin(t * 1.5 + i)}) end
+    if m then
+      -- the coral swims in open water (its painted side faced the coast rocks)
+      if n == "CoralP" then m:PivotTo((c0(m) + V3(300, 0, 200)) * CF(0, 0, -5 * (t - 73))) else glide(m, CF(0, 0, -5 * (t - 73))) end
+      spose(S, m, {swim = (n == "HeroSerp") and (4 + 0.25 * sin(t * 0.6)) or (i + t * 0.8), rise = (m:GetAttribute("rise") or 0.7) + 0.015 * sin(t * 1.5 + i)})
+    end
   end
   riderMix(S, t)
   -- the raft rides the hero's neck like a shield (on the link below the paint, on the painted side)
   local m = act(S, "HeroSerp"); local raft = act(S, "ShieldRaft")
   if m and raft then
-    local l = m.Body:FindFirstChild("Link27"); local ps = m.Head.PaintSpot.WorldCFrame
-    local n = ps.LookVector
+    local l = m.Body:FindFirstChild("Link27")
     local up = l.CFrame.LookVector
+    local n = l.CFrame:VectorToWorldSpace(V3(0.796, 0.605, 0)); n = (n - up * n:Dot(up)).Unit   -- the painted side of this link, square to the neck
     local pos = l.Position + n * (l.Size.X * 0.5 + 0.35)
     local cf = CFrame.fromMatrix(pos, up:Cross(n).Unit, n, -up)
-    raft:PivotTo(cf * ANG(0, rad(90), 0))
+    S._shieldN, S._shieldUp = n, up
+    raft:PivotTo(cf * ANG(0, rad(-90), 0))
     for i = 1, 3 do local r = act(S, "Lash" .. i); if r then local c = pos + up * ((i - 2) * 1.9) - n * 0.2; r.Size = V3(0.35, 0.35, l.Size.X * 1.25 + 2); r.CFrame = CFrame.lookAt(c, c + up:Cross(n).Unit) end end
   end
 end
@@ -1523,9 +1528,12 @@ mk(647, "ff_clear", function(lt, dur, S, t)
   paintTick(S, t)
   local m = act(S, "CoralP")
   local u = sm(-0.4, dur + 0.4, lt)
-  local cam, ps = onPaint(m, 13, 3, lerp(-22, -1, u))
-  local tg = ps.Position + ps.UpVector * lerp(-14, 0, u)
-  return look(cam, tg, (ps.UpVector + Vector3.yAxis * 2).Unit), 50, 0.0012
+  local ps = m.Head.PaintSpot.WorldCFrame
+  local n = flat(ps.LookVector)
+  local cam = ps.Position + n * 13 + V3(-n.Z, 0, n.X) * 3 + V3(0, lerp(-13, -1, u), 0)
+  cam = V3(cam.X, math.max(cam.Y, 7), cam.Z)   -- never under the water
+  local tg = ps.Position + V3(0, lerp(-9, 0, u), 0)
+  return look(cam, tg), 50, 0.0012
 end, {need = {"CoralP"}, focus = 13, focusR = 6, far = 0.3, init = paintInit})
 mk(648, "ff_clear", function(lt, dur, S, t)
   paintTick(S, t)
@@ -1542,24 +1550,25 @@ mk(649, "ff_clear", function(lt, dur, S, t)
   local m = act(S, "HeroSerp"); local raft = act(S, "ShieldRaft")
   local u = sm(-0.4, dur + 0.4, lt)
   local c = raft and raft:GetPivot().Position or m.Head.Position
-  local ps = m.Head.PaintSpot.WorldCFrame
-  local cam = c + ps.LookVector * lerp(24, 12, u) + ps.RightVector * 4 + V3(0, -2, 0)
-  return look(cam, c + ps.UpVector * 2.5), 48, 0.0012
+  local n, up = S._shieldN or V3(1, 0, 0), S._shieldUp or V3(0, 1, 0)
+  local cam = c + n * lerp(24, 13, u) + up:Cross(n).Unit * 3 - up * 2
+  return look(cam, c + up * 1.5, (up + Vector3.yAxis).Unit), 48, 0.0012
 end, {need = {"HeroSerp", "ShieldRaft"}, focus = function(lt, dur) return lerp(24, 12, sm(-0.4, dur + 0.4, lt)) end, focusR = 6, far = 0.3, init = paintInit})
 mk(650, "ff_clear", function(lt, dur, S, t)
   paintTick(S, t)
   local m = act(S, "HeroSerp")
   local u = sm(-0.4, dur + 0.4, lt)
-  local cam, ps = onPaint(m, lerp(11, 9.5, u), 1.2, -3.5)
+  local cam, ps = onPaint(m, lerp(15, 13, u), 1.2, -3.5)
   return look(cam + V3(0, -1.5, 0), ps.Position, (ps.UpVector + Vector3.yAxis * 2).Unit), 52, 0.0012
-end, {need = {"HeroSerp"}, focus = 10, focusR = 5, far = 0.3, init = paintInit})
+end, {need = {"HeroSerp"}, focus = 14, focusR = 6, far = 0.3, init = paintInit})
 
 -- ================= 651  Turns out, the fish liked us.  (a serpent nudges the captain off the dock: splash, seaweed, grins) =================
 mk(651, "ff_clear", function(lt, dur, S, t)
   local m = act(S, "NudgeSerp")
-  local push = sm(79.45, 79.8, t)
-  glide(m, CF(0, 0, 5 - 6.2 * push))
-  spose(S, m, {swim = t * 0.8, headPitch = 18 - 6 * push, rise = 0.45 + 0.01 * sin(t * 2)})
+  local push = sm(79.4, 79.8, t)
+  glide(m, CF(0, -6 * (1 - push), 3 * (1 - push)))
+  spose(S, m, {swim = t * 0.8, headPitch = 6 + 10 * push, rise = 0.45 + 0.01 * sin(t * 2)})
+  if t > 79.42 and not S._ns then S._ns = true; svSplash(S, m, 0.8) end
   for i, n in ipairs({"GrinSerp", "GrinSerp2"}) do local g = act(S, n); if g then spose(S, g, {swim = i + t * 0.9, headYaw = 10 * sin(t * 0.8 + i)}) end end
   local E = mark(S, "entry")
   local cap = act(S, "Captain")
@@ -1587,18 +1596,23 @@ mk(651, "ff_clear", function(lt, dur, S, t)
       end
     end
   end
-  splashAt(S, "CapSplash", t, te, 90)
+  splashAt(S, "CapSplash", t, te, 26)
   riderMix(S, t)
   for _, r in ipairs(S._riders or {}) do if t > 80.3 then M.gesture(r, t, "laugh", 80.3, {loop = true, seed = 1}) end end
   if t > 80.3 and not S._lf then S._lf = true; for _, r in ipairs(S._riders or {}) do pcall(S.face, r, "laugh") end end
   tick(S, S._cr, t)
   local u = sm(-0.4, dur + 0.4, lt)
-  return look(V3(63964 + 2 * u, 7.5, -1876 + 1 * u), V3(63990, 5.5 - 1.5 * sm(80.1, 80.8, t), -1854)), 56, 0.0012 + 0.004 * math.exp(-((t - te - 0.05) / 0.14) ^ 2)
-end, {need = {"NudgeSerp", "Captain", "Seaweed"}, focus = 28, focusR = 18, far = 0.12,
+  return look(V3(63962 + 1.5 * u, 9, -1826 - 1 * u), V3(63987, 5.5 - 1.2 * sm(80.1, 80.8, t), -1853)), 56, 0.0012 + 0.004 * math.exp(-((t - te - 0.05) / 0.14) ^ 2)
+end, {need = {"NudgeSerp", "Captain", "Seaweed"}, focus = 34, focusR = 20, far = 0.12,
   init = function(S)
-    S._cap0 = nil
+    S._cap0 = nil; S._ns = nil
+    local cs = S.stage:FindFirstChild("CapSplash"); local mi = cs and cs:FindFirstChild("Mist"); if mi then mi:Destroy() end   -- the mist puff hid him popping up
     riderInit(S)
     hideNear("Town", {V3(63991.5, 0, -1856), V3(63996, 0, -1856)}, 5)
+    local pier = workspace.FF:FindFirstChild("Pier", true)
+    if pier then for _, p in ipairs(pier:GetChildren()) do
+      if p:IsA("BasePart") and (p.Name == "LampPost" or p.Name == "LampArm" or p.Name == "Lamp") and p.Position.Z < -1840 then _G.FF_HID[p] = p.CFrame; p:SetAttribute("OrigSize", p.Size); p.CFrame = p.CFrame + V3(0, -400, 0) end
+    end end
     S._cr = crowd(S, town(V3(64000, 5, -1890), 70), {{"laugh", 4}, {"point", 2}, {"idle", 1}}, 80.25, 0.4)
     local l = {act(S, "Captain")}; for _, r in ipairs(S._riders) do l[#l + 1] = r end; for _, c in ipairs(S._cr) do l[#l + 1] = c.m end; prep(l)
     pcall(S.face, act(S, "Captain"), "smug")

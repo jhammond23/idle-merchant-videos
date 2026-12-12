@@ -854,20 +854,21 @@ for _, k in ipairs({647, 648, 649, 650}) do G.SHOTS[k] = paintSet end
 -- ---------- 651: a serpent nudges the captain off the dock ----------
 G.SHOTS[651] = function()
   local cap = CA.captain(stage(), V3(63991.5, 5, -1856), V3(63980, 5, -1856))
-  local m = G.serpent({name = "NudgeSerp", variant = "coral", scale = 1.5, at = V3(63930, 0, -1800), yaw = 70, pose = {rise = 0.45, arc = 0.55, headPitch = 18, twist = 0.1}, paint = true, rider = "TownKidBea", rs = 0.85, seed = 4})
+  -- faces east, toward the pier tip: the snout comes up under the captain from the water and flips him in
+  local m = G.serpent({name = "NudgeSerp", variant = "coral", scale = 1.5, at = V3(63900, 0, -1856), yaw = -90, pose = {rise = 0.45, arc = 0.55, headPitch = 6, twist = 0.1}, paint = true, rider = "TownKidBea", rs = 0.85, seed = 4})
   local sn = snoutOf(m)
-  G.put(m, "RiderSpot", m.Head.RiderSpot.WorldPosition + (V3(63989.5, 7.2, -1856) - sn))
+  G.put(m, "RiderSpot", m.Head.RiderSpot.WorldPosition + (V3(63987.5, 5.0, -1856) - sn))
   m:SetAttribute("C0Pivot", m:GetPivot())
   local m2 = G.serpent({name = "GrinSerp", variant = "gold", scale = 1.4, at = V3(63905, 0, -1890), yaw = 80, pose = {rise = 0.62, arc = 0.35, twist = -0.3, headPitch = -2}, paint = true, rider = "TownKidFinn", rs = 0.85, seed = 5})
   local m3 = G.serpent({name = "GrinSerp2", variant = "pearl", scale = 1.4, at = V3(63930, 0, -1760), yaw = 40, pose = {rise = 0.66, arc = 0.25, twist = 0.35, headPitch = -2}, paint = true, rider = "Mira", rs = 1, seed = 6})
-  G.spray("CapSplash", V3(63984, 0.2, -1856), 1.3, {spread = 22})
+  G.spray("CapSplash", V3(63984, 0.2, -1847), 1.3, {spread = 22})
   -- seaweed for his head when he pops up
   local sw = K.model("Seaweed", stage())
   local rng = Random.new(51)
   for i = 1, 7 do
     local p = K.part(sw, "Weed" .. i, V3(0.25, rng:NextNumber(1.4, 2.6), 0.08), CF(0, -300, 0), C(48 + rng:NextInteger(0, 30), 110 + rng:NextInteger(0, 40), 50), M.SmoothPlastic)
   end
-  marks({entry = V3(63984, 0, -1856)})
+  marks({entry = V3(63984, 0, -1847)})
 end
 G.SHOTS[652] = colossalSet
 
