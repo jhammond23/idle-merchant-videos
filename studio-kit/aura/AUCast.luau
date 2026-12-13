@@ -579,13 +579,11 @@ function CA.buildHeroCloth()
   local u, l = ut.Size, lt.Size
   local top = u.Y / 2
   local fit = function(...) return CA.fit(F, P, ...) end
-  -- sleeve heads: in the pockets pose the top of the sleeve rises and left a small V-notch of background against the torso's shoulder
-  -- (seen in the s946 test still). A fitted piece on the INNER top of each sleeve (the side against the torso) rises to close it; its edge
-  -- sits between arm and torso, out of sight. Knit on knit, so its overlap with the torso is unseen.
-  for _, sd in ipairs({"Left", "Right"}) do
-    local s = P[sd .. "UpperArm"].Size
-    local inner = (sd == "Right") and {V3(-3, s.Y / 2 - (CA.SHH or 0.42), -3), V3(CA.SHX or 0.05, s.Y / 2 + 0.3, 3)} or {V3(-(CA.SHX or 0.05), s.Y / 2 - (CA.SHH or 0.42), -3), V3(3, s.Y / 2 + 0.3, 3)}
-    fit(sd .. "UpperArm", "SleeveHead", H.moss, FAB, V3(CA.SHT or 0.07, CA.SHTY or 0.09, CA.SHT or 0.07), {box(inner[1], inner[2])})
+  -- rounded shoulders: in the pockets pose the top of the sleeve rises and left a small V-notch of background against the torso's shoulder
+  -- (seen in the s946 test still). A smooth knit ellipsoid sunk into each shoulder corner bridges it (no cut faces; knit on knit).
+  for _, sx in ipairs({-1, 1}) do
+    local e = K.ell(F, "ShoulderRound", CA.SHS or V3(0.56, 0.42, 0.78), CF(), H.moss, FAB); e.Anchored = true; e.CanQuery = false; e.CanTouch = false; e.CanCollide = false
+    e:SetAttribute("Limb", "UpperTorso"); e:SetAttribute("Off", CF(sx * u.X * (CA.SHXF or 0.36), top - (CA.SHYD or 0.2), 0))
   end
   -- knit cuffs at the wrists (the sleeves are the arm itself, dyed knit)
   for _, sd in ipairs({"Left", "Right"}) do
