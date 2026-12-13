@@ -505,13 +505,13 @@ end
 local function cutPart(sz, cf, shape)
   local p = Instance.new("Part"); p.Anchored = true; p.CanCollide = false; p.Size = sz; p.CFrame = cf
   if shape then p.Shape = shape end
-  p.Parent = workspace
+  p.Parent = (CA.WORK or workspace)
   return p
 end
 local function inflate(limb, t)
   local c = limb:Clone(); c:ClearAllChildren(); c.Anchored = true; c.CanCollide = false; c.Transparency = 0
   local tv = typeof(t) == "Vector3" and t or V3(t, t, t)
-  c.Size = limb.Size + tv * 2; c.CFrame = limb.CFrame; c.Parent = workspace
+  c.Size = limb.Size + tv * 2; c.CFrame = limb.CFrame; c.Parent = (CA.WORK or workspace)
   return c
 end
 -- a box between two limb-local corners a and b (optionally rotated about its centre): {size, cf}
@@ -528,7 +528,7 @@ function CA.fit(F, probe, limbName, name, col, mat, t, cuts, o)
     for _, u in ipairs(o.union) do extra[#extra + 1] = inflate(probe[u[1]], u[2]) end
     local ok, un = pcall(function() return base:UnionAsync(extra) end)
     for _, e in ipairs(extra) do e:Destroy() end
-    if ok and un then un.Parent = workspace; base:Destroy(); base = un else warn("fit union fail " .. name .. " " .. tostring(un)) end
+    if ok and un then un.Parent = (CA.WORK or workspace); base:Destroy(); base = un else warn("fit union fail " .. name .. " " .. tostring(un)) end
   end
   -- one cutter at a time (IntersectAsync with several parts keeps the part inside ANY of them, not inside all of them)
   local res = base
@@ -537,10 +537,10 @@ function CA.fit(F, probe, limbName, name, col, mat, t, cuts, o)
     local ok, r = pcall(function() return res:IntersectAsync({cp}) end)
     cp:Destroy(); res:Destroy()
     if not (ok and r) then warn("fit fail " .. name .. " " .. tostring(r)); return nil end
-    r.Parent = workspace; res = r
+    r.Parent = (CA.WORK or workspace); res = r
   end
   if o.sub then
-    res.Parent = workspace
+    res.Parent = (CA.WORK or workspace)
     local ss = {}; for _, c in ipairs(o.sub) do ss[#ss + 1] = cutPart(c[1], limb.CFrame * c[2], c[3]) end
     local ok2, r2 = pcall(function() return res:SubtractAsync(ss) end)
     for _, c in ipairs(ss) do c:Destroy() end
@@ -548,9 +548,9 @@ function CA.fit(F, probe, limbName, name, col, mat, t, cuts, o)
   end
   -- a true shell: take the body part(s) themselves out of the piece (it looks the same; only the cloth layer is left)
   if o.shell ~= false then
-    res.Parent = workspace
+    res.Parent = (CA.WORK or workspace)
     local bodies = {}
-    for _, nm in ipairs(o.shellOf or {limbName}) do local b = probe[nm]:Clone(); b:ClearAllChildren(); b.Anchored = true; b.Transparency = 0; b.Parent = workspace; bodies[#bodies + 1] = b end
+    for _, nm in ipairs(o.shellOf or {limbName}) do local b = probe[nm]:Clone(); b:ClearAllChildren(); b.Anchored = true; b.Transparency = 0; b.Parent = (CA.WORK or workspace); bodies[#bodies + 1] = b end
     local ok3, r3 = pcall(function() return res:SubtractAsync(bodies) end)
     for _, b in ipairs(bodies) do b:Destroy() end
     if ok3 and r3 then res:Destroy(); res = r3 else warn("fit shell fail " .. name .. " " .. tostring(r3)) end
@@ -566,7 +566,7 @@ end
 function CA.surf(limb, p, axis)
   local L = 12
   local sz = (axis == "y" or axis == "-y") and V3(0.03, L, 0.03) or ((axis == "x" or axis == "-x") and V3(L, 0.03, 0.03) or V3(0.03, 0.03, L))
-  local c = limb:Clone(); c:ClearAllChildren(); c.Anchored = true; c.Parent = workspace
+  local c = limb:Clone(); c:ClearAllChildren(); c.Anchored = true; c.Parent = (CA.WORK or workspace)
   local col = cutPart(sz, limb.CFrame * CF(p))
   local ok, r = pcall(function() return c:IntersectAsync({col}) end)
   c:Destroy(); col:Destroy()
@@ -591,7 +591,7 @@ function CA.buildHeroCloth()
   local SSv = game:GetService("ServerStorage")
   local old = SSv:FindFirstChild("AUCloth_Hero"); if old then old:Destroy() end
   local F = Instance.new("Folder"); F.Name = "AUCloth_Hero"
-  local P = CA.cast("Hero", "Probe", V3(0, 600, 0), V3(0, 600, -10), workspace, {scale = 0.92})
+  local P = CA.cast("Hero", "Probe", V3(0, 600, 0), V3(0, 600, -10), (CA.WORK or workspace), {scale = 0.92})
   local FAB, LEA = M.Fabric, M.Leather
   local ut, lt = P.UpperTorso, P.LowerTorso
   local u, l = ut.Size, lt.Size
@@ -727,7 +727,7 @@ function CA.buildTabard()
   local SSv = game:GetService("ServerStorage")
   local old = SSv:FindFirstChild("AUCloth_Tabard"); if old then old:Destroy() end
   local F = Instance.new("Folder"); F.Name = "AUCloth_Tabard"
-  local P = CA.cast("Prince", "Probe", V3(0, 600, 0), V3(0, 600, -10), workspace, {height = CA.PRINCEH or 4.81})
+  local P = CA.cast("Prince", "Probe", V3(0, 600, 0), V3(0, 600, -10), (CA.WORK or workspace), {height = CA.PRINCEH or 4.81})
   local u, l = P.UpperTorso.Size, P.LowerTorso.Size
   local gold, gold2, belt = C(232, 186, 66), C(196, 148, 40), C(120, 70, 40)
   local w = CA.TABW or 0.36
@@ -757,7 +757,7 @@ function CA.buildCastCloth()
   -- the blacksmith's daughter: leather glove cuffs fitted round her forearms (the 12-12 cylinders cut into her chest, hands to mouth)
   do
     local F = folder("AUCloth_SmithGloves")
-    local P = CA.cast("TownKidBea", "Probe", V3(0, 600, 0), V3(0, 600, -10), workspace, {scale = 0.92})
+    local P = CA.cast("TownKidBea", "Probe", V3(0, 600, 0), V3(0, 600, -10), (CA.WORK or workspace), {scale = 0.92})
     for _, sd in ipairs({"Left", "Right"}) do
       local sy = P[sd .. "LowerArm"].Size.Y
       CA.fit(F, P, sd .. "LowerArm", "GloveCuff", C(110, 72, 44), M.Leather, V3(0.045, 0, 0.045), {box(V3(-2, -sy / 2 - 0.02, -2), V3(2, -sy / 2 + 0.28, 2))})
@@ -767,7 +767,7 @@ function CA.buildCastCloth()
   -- the aura-reader: a shawl fitted over her shoulders, chest and back, with its point down her back (the 12-12 block let her forearms through)
   do
     local F = folder("AUCloth_Shawl")
-    local P = CA.cast("Grandma", "Probe", V3(0, 600, 0), V3(0, 600, -10), workspace, {scale = 0.98})
+    local P = CA.cast("Grandma", "Probe", V3(0, 600, 0), V3(0, 600, -10), (CA.WORK or workspace), {scale = 0.98})
     local u = P.UpperTorso.Size; local top = u.Y / 2
     local col = C(108, 70, 120)
     CA.fit(F, P, "UpperTorso", "Shawl", col, M.Fabric, V3(0.07, 0.05, 0.07), {box(V3(-3, top - u.Y * (CA.SHAWLY or 0.4), -3), V3(3, top + 0.3, 3))})
@@ -883,9 +883,14 @@ end
 -- So: build them once per session, on the Play server (they replicate to the client) or in an Edit session (stills), before dressing.
 function CA.ensureCloth(force)
   if _G.AUClothOK and not force then return "cloth cached" end
+  -- in Play the solid modelling works under the SERVER's camera (its contents never replicate), so clients only receive finished pieces
+  -- (building in workspace sent large create/remove packets and broke the client's replication on 12-13)
+  local RSv = game:GetService("RunService")
+  if RSv:IsRunning() and RSv:IsServer() then CA.WORK = workspace.CurrentCamera or workspace end
   local r = {}
   local ok1, e1 = pcall(CA.buildHeroCloth); r[#r + 1] = "hero " .. tostring(ok1 and e1 or ("ERR " .. tostring(e1)))
   local ok2, e2 = pcall(CA.buildCastCloth); r[#r + 1] = "cast " .. tostring(ok2 and e2 or ("ERR " .. tostring(e2)))
+  CA.WORK = nil
   _G.AUClothOK = true
   return table.concat(r, " | ")
 end
