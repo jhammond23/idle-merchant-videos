@@ -614,7 +614,16 @@ function CA.hero(par, pos, face, o)
   -- sleeves), legs trouser brown, feet boot leather. Hands, neck and face are the only skin.
   dye("UpperTorso", H.moss); dye("LowerTorso", H.moss)
   for _, n in ipairs({"LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm"}) do dye(n, H.moss, M.Fabric) end
-  for _, n in ipairs({"LeftHand", "RightHand"}) do dye(n, skin, M.SmoothPlastic) end
+  -- the hands: this rig RENDERS each hand in its upper arm's colour (the hand's own Color is ignored; tested 12-13: yellow upper arm ->
+  -- yellow hand), so with knit sleeves the real hands are hidden for good and a plain skin copy of each hand mesh is welded over it
+  for _, n in ipairs({"LeftHand", "RightHand"}) do
+    local hd = m:FindFirstChild(n)
+    if hd then
+      local c = hd:Clone(); c:ClearAllChildren(); c.Name = n .. "Skin"; c.Color = skin; c.Material = M.SmoothPlastic; c.Transparency = 0
+      CA.weld(m, n, c, CF())
+      hd.Transparency = 1
+    end
+  end
   for _, n in ipairs({"LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg"}) do dye(n, H.trousers) end
   for _, n in ipairs({"LeftFoot", "RightFoot"}) do dye(n, H.boot, M.Leather) end
   local head = m:FindFirstChild("Head"); if head then head.Color = skin end
@@ -642,7 +651,13 @@ end
 -- hide / show his hands (in the pockets)
 -- side = "Left" / "Right": only that hand (12-13: the hand that stays in its pocket is hidden in the lean and touch poses)
 function CA.handsIn(m, on, side)
-  for _, n in ipairs(side and {side .. "Hand"} or {"LeftHand", "RightHand"}) do local h = m:FindFirstChild(n); if h then h.LocalTransparencyModifier = on and 1 or 0; h.Transparency = on and 1 or 0 end end
+  for _, sd in ipairs(side and {side} or {"Left", "Right"}) do
+    local h = m:FindFirstChild(sd .. "Hand"); local sk = m:FindFirstChild(sd .. "HandSkin")
+    if sk then
+      if h then h.Transparency = 1 end
+      sk.LocalTransparencyModifier = on and 1 or 0; sk.Transparency = on and 1 or 0
+    elseif h then h.LocalTransparencyModifier = on and 1 or 0; h.Transparency = on and 1 or 0 end
+  end
 end
 -- ===== the prince: house Prince scaled to the hero's height, gold tabard (cloth), his short cape kept, a gold circlet =====
 function CA.prince(par, pos, face, kidHeight)
