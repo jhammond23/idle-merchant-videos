@@ -281,7 +281,7 @@ local PX = {
   pockets = {neck = {-0.12, 0.05, -0.05}, waist = {0.02, 0, 0.04}, rs = {-0.3, 0.3, -0.7}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {-0.3, -0.3, 0.7}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0},
     rh = {0.02, 0, 0.07}, lh = {0.04, 0, -0.02}, lk = {-0.14, 0, 0}},
   lean = {neck = {-0.08, 0.25, -0.05}, waist = {0, 0.15, -0.06}, rs = {-0.3, 0.3, -0.7}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {0.1, 0, 0.1}, le = {1.4, 0, 0}, rh = {0.1, 0, 0.12}, lh = {-0.05, 0, -0.05}, lk = {-0.2, 0, 0}},
-  touch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {-0.25, -0.3, 0.3}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0}},   -- the kids (hands visible)
+  touch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {0.05, 0, -0.1}},   -- the kids: the free arm hangs (12-13: the old pocket arm put the baker son's hand through his apron)
   heroTouch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {-0.3, -0.3, 0.7}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0}},   -- the hero: left hand in its pocket
   -- the hands just outside the pockets, in front of the hips (the 12-12 pockets pose): the waypoint when the hands go in
   pocketsOut = {neck = {-0.12, 0.05, -0.05}, waist = {0.02, 0, 0.04}, rs = {-0.25, 0.3, -0.3}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {-0.25, -0.3, 0.3}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0},
@@ -712,7 +712,10 @@ function CA.buildTabard()
   local w = CA.TABW or 0.36
   for _, side in ipairs({-1, 1}) do                                   -- -1 = front (-Z), 1 = back
     local z0, z1 = (side < 0) and -3 or 0, (side < 0) and 0 or 3
-    CA.fit(F, P, "UpperTorso", "Tabard", gold, M.Fabric, V3(0.05, 0, 0.05), {box(V3(-u.X * w, -u.Y / 2 - 0.1, z0), V3(u.X * w, u.Y / 2 - 0.22, z1))})
+    -- the chest panel starts under the belt, so a deep bow cannot push its lower edge into his thighs
+    local utY = P.LowerTorso.CFrame:ToObjectSpace(P.UpperTorso.CFrame).Y
+    local cut = (CA.PBELT0 or -0.1) + 0.03 - utY
+    CA.fit(F, P, "UpperTorso", "Tabard", gold, M.Fabric, V3(0.05, 0, 0.05), {box(V3(-u.X * w, cut, z0), V3(u.X * w, u.Y / 2 - 0.22, z1))})
     CA.fit(F, P, "LowerTorso", "TabardLow", gold, M.Fabric, V3(0.05, 0, 0.05), {box(V3(-u.X * w, -l.Y / 2 - 0.1, z0), V3(u.X * w, l.Y / 2 + 0.1, z1))})
     CA.fit(F, P, "LowerTorso", "TabardHem", gold2, M.Fabric, V3(0.065, 0, 0.065), {box(V3(-u.X * w - 0.02, -l.Y / 2 - 0.1, z0), V3(u.X * w + 0.02, -l.Y / 2 + 0.09, z1))})
   end
