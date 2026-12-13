@@ -319,7 +319,7 @@ local PX = {
 do
   local a = workspace:GetAttribute("AUSHT"); local q = {}
   if type(a) == "string" then for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end end
-  local dx, dy = q[1] or CA.SHDX or 0.1, q[2] or CA.SHDY or 0.12
+  local dx, dy = q[1] or CA.SHDX or 0, q[2] or CA.SHDY or 0          -- 0 since the shoulder caps (below) do the job
   CA.SHSINK = {dx, dy}
   local function sink(v, side) return {v[1], v[2], v[3], side * dx, -dy, 0} end
   PX.pockets.rs = sink(PX.pockets.rs, -1); PX.pockets.ls = sink(PX.pockets.ls, 1)
@@ -594,8 +594,15 @@ function CA.buildHeroCloth()
   local u, l = ut.Size, lt.Size
   local top = u.Y / 2
   local fit = function(...) return CA.fit(F, P, ...) end
-  -- (12-13: three fillers for the small shoulder V-notch in the pockets pose were tried and dropped -- torso shoulder caps (boxy
-  -- epaulettes), inner sleeve heads (dark angular planes), knit ellipsoids (covered the scarf, notch stayed on one side). Open item.)
+  -- shoulder caps: with a hand in its pocket the upper arm turns inward, its rounded top tilts and its inner corner swings out ~0.16,
+  -- leaving a small V of background between sleeve and tunic at the shoulder. A cap cut from the arm's OWN rest-pose top and welded to
+  -- the torso keeps the rest-pose shoulder line (continuous); the turned arm comes out beneath it. Shown only while that hand is in its
+  -- pocket (CA.handsIn); at rest it coincides with the arm.
+  for _, sd in ipairs({"Left", "Right"}) do
+    local ua = P[sd .. "UpperArm"]; local s = ua.Size
+    local cap = fit(sd .. "UpperArm", "ShoulderCap" .. sd, H.moss, FAB, CA.CAPT or 0.012, {box(V3(-2, s.Y / 2 - (CA.CAPH or 0.34), -2), V3(2, s.Y / 2 + 0.3, 2))})
+    if cap then cap:SetAttribute("Limb", "UpperTorso"); cap:SetAttribute("Off", ut.CFrame:ToObjectSpace(cap.CFrame)) end
+  end
   -- knit cuffs at the wrists (the sleeves are the arm itself, dyed knit)
   for _, sd in ipairs({"Left", "Right"}) do
     local s = P[sd .. "LowerArm"].Size
@@ -705,6 +712,7 @@ function CA.hero(par, pos, face, o)
   local SSv = game:GetService("ServerStorage")
   if not SSv:FindFirstChild("AUCloth_Hero") then pcall(CA.buildHeroCloth) end
   if not clothFrom(m, "AUCloth_Hero") then warn("AUCast.hero: AUCloth_Hero missing") end
+  for _, sd in ipairs({"Left", "Right"}) do local cap = m:FindFirstChild("ShoulderCap" .. sd); if cap then cap.Transparency = 1 end end
   m:SetAttribute("IsHero", true)
   CA.heroFace(m, o.face or "unbothered")
   -- the hay stalk at the right corner of his mouth (FaceHead-local), angled down and out
@@ -788,6 +796,7 @@ function CA.handsIn(m, on, side)
       if h then h.Transparency = 1 end
       sk.LocalTransparencyModifier = on and 1 or 0; sk.Transparency = on and 1 or 0
     elseif h then h.LocalTransparencyModifier = on and 1 or 0; h.Transparency = on and 1 or 0 end
+    local cap = m:FindFirstChild("ShoulderCap" .. sd); if cap then cap.Transparency = on and 0 or 1; cap.LocalTransparencyModifier = on and 0 or 1 end
   end
 end
 -- ===== the prince: house Prince scaled to the hero's height, gold tabard (cloth), his short cape kept, a gold circlet =====
