@@ -134,6 +134,9 @@ end
 function H.fc(m, props)
   if H.LF and running() and m then
     local jd = props.JawDrop or 0; local smv = math.max(props.LeftLipCornerPuller or 0, props.RightLipCornerPuller or 0)
+    -- Gate B: a real laugh (smile + eyes squeezed + jaw) reads as a laugh, not a gasp: squeezed lids, wide smile, the jaw bouncing with it
+    local ec = math.max(props.LeftEyeClosed or 0, props.RightEyeClosed or 0)
+    if smv > 0.5 and ec > 0.4 then H.LF.castFace(m, {t = _G.AUT or 0, expr = "smile", expr2 = "laugh", x = clamp((jd - 0.2) / 0.7, 0.35, 1), blink = false}); return end
     H.LF.castFace(m, {t = _G.AUT or 0, expr = (smv > 0.3) and "smile" or "neutral", expr2 = (jd > 0.25) and "gasp" or "open", x = clamp(math.max(jd / 0.7, (props.LeftUpperLidRaiser or 0) * 0.6), 0, 1)})
     return
   end
@@ -654,6 +657,22 @@ function H.crowdLife(t, mode, o)
 end
 -- ===== shot factory =====
 local PAD = 0.15
+-- Gate B: the slow-motion rock moments (UPGRADE-BRIEF #5). The shot function gets SLOWED story time as its 4th argument (the world, the
+-- people, the FX, the faces all hang) while lt (the camera's clock) stays real, so the framing still lands where the shot plan wants it.
+-- {k = speed, at = the story time that stays put} or {k, from = normal until this time, then slow (eased ramp)}. 901/925 do their own.
+H.SLOWMO = {
+  [926] = {k = 0.42, at = 43.454},          -- the boom ring rolls out in slow motion (hats hang, cloaks snap slowly)
+  [927] = {k = 0.42, at = 45.6},            -- pebbles drift up and hang
+  [928] = {k = 0.6, at = 48.4},             -- the grey wave rolls slowly (still completes before the cut)
+  [929] = {k = 0.45},                       -- he walks through the grey crowd, steps landing late
+  [930] = {k = 0.5, at = 51.604},           -- the eyes switch on exactly on "lit"
+  [931] = {k = 0.6, at = 52.556},           -- the tilt shot's world matches its own 0.6 clock
+  [940] = {k = 0.45},                       -- "I never looked back": the walk at the lens, hay and hair lagging
+  [947] = {k = 0.5, at = 84.2},             -- the riff after the stick-it line: the shadow slides over the prince
+  [948] = {k = 0.5, at = 84.976},           -- the landing in slow motion (touchdown stays on its beat)
+  [957] = {k = 0.35, from = 104.643},       -- the final hit on "anymore": the power frame hangs
+}
+H.SLOWMO_RAMP = 0.3
 function H.mk(L, n, light, fn, o)
   o = o or {}
   local t0, t1
@@ -676,12 +695,23 @@ function H.mk(L, n, light, fn, o)
       WS.dTouched = false; WS.auraTouched = false
       -- 12-13 v3: every FX emitter runs on the story clock (and a shot's slow-motion factor S._slowK); before, emitters made mid-session ran
       -- at real time, i.e. Slow-times too fast in the film
-      _G.AUT = t; S._tmid = (t0 + t1) / 2; _G.AUPEBR = nil
+      local tt = t
+      local sl = o.slow or H.SLOWMO[n]
+      if sl and workspace:GetAttribute("AUNOSLOW") ~= true then
+        if sl.from then
+          tt = (t <= sl.from) and t or (H.LF and H.LF.slow(t, nil, sl.k, sl.from, H.SLOWMO_RAMP) or t)
+          S._slowK = (t <= sl.from) and 1 or ((t - sl.from < H.SLOWMO_RAMP) and (1 - (1 - sl.k) * (t - sl.from) / H.SLOWMO_RAMP) or sl.k)
+        else
+          local at = sl.at or (t0 + t1) / 2
+          tt = at + (t - at) * sl.k; S._slowK = sl.k
+        end
+      end
+      _G.AUT = tt; S._tmid = (t0 + t1) / 2; _G.AUPEBR = nil
       local SLOWv = running() and (workspace:GetAttribute("Slow") or 3) or 1
       _G.AUTS = (S._slowK or 1) / SLOWv
       S._tsn = (S._tsn or 0) + 1
       if S._tsn % 12 == 1 then for _, d in ipairs(X.folder():GetDescendants()) do if d:IsA("ParticleEmitter") and not d:GetAttribute("OwnTS") then d.TimeScale = _G.AUTS end end end
-      local a, b, c = fn(t - t0, t1 - t0, S, t)
+      local a, b, c = fn(t - t0, t1 - t0, S, tt)
       -- a shot that does not run the hero's aura leaves no eye glow, rim or silver eyes from an earlier shot (quick-staged takes)
       if not WS.auraTouched then
         local h = S.stage and S.stage:FindFirstChild("Hero")
@@ -693,7 +723,7 @@ function H.mk(L, n, light, fn, o)
       end
       -- a shot that does not pose the dragon leaves it on its tower (before the landing) or parks it out of sight (frame 0 does its own)
       if not WS.dTouched and n ~= 901 then
-        if t < T.shadow then H.perch(S, t) else H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1}) end
+        if tt < T.shadow then H.perch(S, tt) else H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1}) end
       end
       if a and typeof(a) == "CFrame" then H.camClear(a.Position, o.camClear or 4.5) end
       local ca = workspace:GetAttribute("AUCAM")
@@ -742,9 +772,13 @@ function H.horse(S, door, fdir, lt)
         if n:find("caparison") or n:find("breastplate") or n:find("crinet") or n:find("chanfron") or n:find("stirrup") or n:find("seat") or n:find("girth")
           or n:find("piping") or n:find("hem") or n:find("heraldic") or n:find("brass") or n:find("rosette") or n:find("peytral") or n:find("saddle") or n:find("trim") or n:find("keeper") or n:find("lozenge") or d.Material == Enum.Material.Metal then
           d.Transparency = 1
-        elseif d.Name == "EyeL" or d.Name == "EyeR" then d.Material = Enum.Material.SmoothPlastic; d.Color = Color3.fromRGB(34, 24, 20)
-        elseif n:find("catchlight") then d.Material = Enum.Material.SmoothPlastic; d.Color = Color3.fromRGB(230, 230, 230); d.Size = d.Size * 0.6
+        -- Gate B: no cartoon white ring round the eye, no stick reins, no second glint (all read as a plush toy)
+        elseif n:find("sclera") or n:find("secondary glint") or n:find("rein") or n:find("cantle") or n:find("pommel") or n:find("skirt") or n:find("binding") then d.Transparency = 1
+        elseif d.Name == "EyeL" or d.Name == "EyeR" or n:find("pupil") then d.Material = Enum.Material.SmoothPlastic; d.Color = Color3.fromRGB(22, 15, 12); d.Reflectance = 0.05
+        elseif n:find("socket") then d.Color = Color3.fromRGB(46, 30, 22)
+        elseif n:find("catchlight") then d.Material = Enum.Material.SmoothPlastic; d.Color = Color3.fromRGB(200, 200, 200); d.Size = d.Size * 0.4
         elseif d.Material == Enum.Material.SmoothPlastic and d.Transparency < 0.5 and not (n:find("tail") or n:find("forelock") or n:find("mane")) then d.Material = Enum.Material.Leather end
+        if (d.Name == "EyeL" or d.Name == "EyeR" or n:find("pupil") or n:find("socket") or n:find("catchlight")) and d.Transparency < 1 then d.Size = d.Size * (H.HORSEEYE or 0.62) end
         if n:find("ear") and not n:find("gear") then ears[#ears + 1] = {p = d, off = piv:ToObjectSpace(d.CFrame), x = piv:PointToObjectSpace(d.Position).X} end
       end
     end
@@ -755,6 +789,7 @@ function H.horse(S, door, fdir, lt)
   end
   local pp = door - fdir * (2.9 - 0.25 * math.sin((lt or 0) * 1.4))
   local base = V3(pp.X, door.Y - 0.6, pp.Z)
-  hm:PivotTo(CFrame.lookAt(base, base + fdir) * ANG(rad(-6 + 4 * math.sin((lt or 0) * 1.4)), rad(H.HORSEYAW or 12), 0))
+  local hk = {}; local ha = workspace:GetAttribute("AUHORSE"); if ha and ha ~= "" then for w in ha:gmatch("[%-%d%.]+") do hk[#hk + 1] = tonumber(w) end end
+  hm:PivotTo(CFrame.lookAt(base, base + fdir) * ANG(rad((hk[2] or -4) + 4 * math.sin((lt or 0) * 1.4)), rad(hk[1] or H.HORSEYAW or 50), 0))
 end
 return H

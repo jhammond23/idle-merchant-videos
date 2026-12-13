@@ -288,7 +288,7 @@ L.DFX = {
   neutral = {lid = 0.28}, smile = {lid = 0.32, sm = 0.45}, proud = {lid = 0.22, lift = 4, sm = 0.4}, shout = {lid = 0.05, lift = 10, sm = 0.15},
   shaken = {lid = 0.02, lift = 8, worry = 1, fr = 0.35}, bored = {lid = 0.55, lift = -2, fr = 0.15}, awe = {lid = 0.0, lift = 9, worry = 0.4, j = 0.12},
   smug = {lid = 0.4, s = 0.6, cock = 6, lift = 1}, unsure = {lid = 0.2, worry = 0.8, fr = 0.25, press = 0.5}, stunned = {lid = 0.0, lift = 12, j = 0.45, r = 0.3},
-  laugh = {lid = 0.62, sm = 0.85, j = 0.4, lift = 3}, cheer = {lid = 0.25, sm = 0.7, j = 0.45, lift = 6}, gasp = {lid = 0.0, lift = 10, j = 0.38, r = 0.55, worry = 0.3},
+  laugh = {lid = 0.74, sm = 1, j = 0.8, w = 1, lift = 5}, cheer = {lid = 0.25, sm = 0.7, j = 0.45, lift = 6}, gasp = {lid = 0.0, lift = 10, j = 0.38, r = 0.55, worry = 0.3},
   grin = {lid = 0.35, sm = 0.9, s = 0.2}, open = {lid = 0.1, lift = 6, j = 0.3}, shock = {lid = 0.0, lift = 11, j = 0.4, r = 0.4, worry = 0.4}, whisper = {lid = 0.12, lift = 6, worry = 0.5},
 }
 L.FACEMAP = {smile = "smile", neutral = "neutral", laugh = "laugh", shock = "shock", open = "open", grin = "grin", sad = "unsure", angry = "shaken", proud = "proud", happy = "smile", surprised = "gasp", scared = "shaken"}
@@ -334,7 +334,7 @@ function L.castFace(m, o)
   local st = L.STYLE[m.Name] or (m.Name:match("^Guard") and L.STYLE.Guard) or {iris = {80 + floor(seed * 37) % 60, 66 + floor(seed * 23) % 40, 46}, browC = {86, 60, 42}}
   AF.live(d, {lidL = lid, lidR = lid, gx = clamp((gx + dx * 0.35) * 9, -11, 11), gy = clamp((-gy * 0.6 + dy * 0.35) * 7, -8, 8), lift = g("lift", 0), cock = g("cock", 2),
     furrow = g("furrow", 0), worry = g("worry", 0), j = on and clamp(math.max(j * 1.05 * (o.gain or 1), g("j", 0) * 0.5), 0, 1) or g("j", 0), r = on and r or g("r", 0),
-    w = on and w or 0, s = g("s", 0), sm = g("sm", 0), fr = g("fr", 0), press = (on and j < 0.05) and 1 or g("press", 0),
+    w = on and w or g("w", 0), s = g("s", 0), sm = g("sm", 0), fr = g("fr", 0), press = (on and j < 0.05) and 1 or g("press", 0),
     whites = true, iris = st.iris, browC = st.browC, old = st.old, sid = m.Name})
   m:SetAttribute("LiveFace", true)
 end
