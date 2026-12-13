@@ -113,25 +113,43 @@ mk(802, "ct_noon", function(lt, dur, S, t)
   local x = clamp(lt / dur, 0, 1)
   local u = 1 - (1 - x) ^ H.knob(20, 2.0)
   local cam0 = cc + V3(H.knob(1, 6.2), H.knob(2, -2.6), H.knob(3, 7.6))
-  local cam1 = cc + V3(H.knob(4, 3.0), H.knob(5, 6.4), H.knob(6, 3.6))
+  local cam1 = cc + V3(H.knob(4, 5.6), H.knob(5, 4.0), H.knob(6, 8.2))
   local aim0 = cc + V3(H.knob(11, -0.6), H.knob(12, 3.6), H.knob(13, -0.6))
-  local aim1 = cc + V3(H.knob(14, -0.2), H.knob(15, 9.2), H.knob(16, 0.6))
+  local aim1 = cc + V3(H.knob(14, -0.6), H.knob(15, 8.4), H.knob(16, 0.6))
   local cam = cam0:Lerp(cam1, u)
   -- the pigeon asleep on the minute hand (wings folded, head tucked into its back)
   local pg = S._cPig
   if pg then
-    local bp = cc + V3(H.knob(17, 0.55), H.knob(18, 5.6), 0.95)
-    local cf = CFrame.lookAt(bp, bp + V3(-1, 0, 0.35)) * ANG(rad(6), 0, 0)
+    local bp = cc + V3(H.knob(17, 0.5), H.knob(18, 5.4), 0.85)
+    local cf = CFrame.lookAt(bp, bp + V3(1, 0, 0.8))
     X.birdPose(pg, cf, 0, 1)
     local s = pg.s
-    pg.p.Neck.CFrame = cf * CF(0, 0.18 * s, -0.45 * s) * ANG(rad(-60), 0, 0)
-    pg.p.Head.CFrame = cf * CF(0.12 * s, 0.38 * s, -0.25 * s) * ANG(0, rad(150), 0)
-    pg.p.Beak.CFrame = cf * CF(0.32 * s, 0.32 * s, 0.05 * s) * ANG(0, rad(150), 0)
+    pg.p.Head.CFrame = cf * CF(0, 0.36 * s, -0.8 * s) * ANG(rad(38), 0, 0)      -- head sunk on its chest: asleep
+    pg.p.Beak.CFrame = cf * CF(0, 0.2 * s, -1.02 * s) * ANG(rad(38), 0, 0)
   end
-  local V = lerp(H.knob(7, 60), H.knob(8, 50), u)
+  local V = lerp(H.knob(7, 60), H.knob(8, 54), u)
   local roll = lerp(H.knob(9, 9), H.knob(10, -3), u)
   return look(cam, aim0:Lerp(aim1, u)) * ANG(0, 0, rad(roll)), V, 0.0012
-end, {far = 0.0, focus = 8, focusR = 50, over = {dof = false}, init = function(S) S._cPig = X.bird(X.sub("Props"), 1.05) end})
+end, {far = 0.0, focus = 8, focusR = 50, over = {dof = false}, init = function(S)
+  local f = X.sub("Props")
+  S._cPig = X.bird(f, 1.05)
+  -- a cobweb strung between the XI and XII numerals (thin pale strands just off the dial)
+  local cc = H.clockCentre()
+  local wc = cc + V3(-2.7, 9.7, 0.42)
+  local function strand(a, b)
+    local p = Instance.new("Part"); p.Name = "Cobweb"; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
+    p.Material = Enum.Material.SmoothPlastic; p.Color = Color3.fromRGB(240, 242, 248); p.Transparency = 0.3
+    p.Size = V3(0.035, 0.035, (b - a).Magnitude); p.CFrame = CFrame.lookAt((a + b) / 2, b); p.Parent = f
+  end
+  local spokes = {}
+  for k = 0, 8 do
+    local an = rad(95 + k * 21); local L = 2.6 + 0.5 * sin(k * 2.3)
+    spokes[k] = V3(cos(an), sin(an), 0); strand(wc, wc + spokes[k] * L)
+  end
+  for _, r in ipairs({0.7, 1.3, 1.9, 2.4}) do
+    for k = 0, 7 do strand(wc + spokes[k] * r * (1 + 0.06 * sin(k + r)), wc + spokes[k + 1] * r * (1 + 0.06 * sin(k + 1 + r)) + V3(0, -0.06 * r, 0)) end
+  end
+end})
 
 -- ===================== 803 I started it: the kid at the top of the tower beside the pendulum as it swings once =====================
 local pendulum = H.pendulum
@@ -140,23 +158,23 @@ local pendulum = H.pendulum
 -- the kid beyond it by the great wheel looking up, the glowing clock dial behind; a fast push past the swing to the kid.
 mk(803, "ct_tower", function(lt, dur, S, t)
   H.freezeAll(false)
-  local sw = cos(pi * sm(-0.15, dur + 0.15, lt)) * rad(H.knob(18, 18))
+  local sw = cos(pi * sm(-0.15, H.knob(21, 0.85), lt)) * rad(H.knob(18, 18))   -- crosses in front of him by ~0.35 s, then rests out of frame
   pendulum(sw)
   local kd = act(S, "Kid")
-  local KP = GR + V3(H.knob(9, 8.6), 0, H.knob(10, -3.2))
+  local KP = GR + V3(H.knob(9, 3.8), 0, H.knob(10, -2.6))
   local head = KP + V3(0, 4.3, 0)
   if kd then
-    H.place(kd, KP, KP + V3(H.knob(11, -2.5), 0, -10))
+    H.place(kd, KP, KP + V3(H.knob(11, 0), 0, -10))
     pose(kd, mix(P.lookup, P.gasp, 0.25 + 0.35 * sm(0.1, 0.8, lt), lt * 1.5, 3)); face(kd, "determined")
     kidProps(S, kd, {broom = "left"})
     head = (kd:FindFirstChild("Head") and kd.Head.Position) or head
   end
   local x = clamp(lt / dur, 0, 1)
   local u = 1 - (1 - x) ^ H.knob(19, 1.8)
-  local cam0 = GR + V3(H.knob(1, 9.6), H.knob(2, 3.6), H.knob(3, -17.5))
-  local cam1 = GR + V3(H.knob(4, 10.4), H.knob(5, 4.4), H.knob(6, -8.6))
-  local aim0 = head + V3(H.knob(12, -2.6), H.knob(13, 0.4), 0)
-  local aim1 = head + V3(H.knob(14, -0.4), H.knob(15, -0.5), 0)
+  local cam0 = GR + V3(H.knob(1, 5.5), H.knob(2, 3.6), H.knob(3, -17))
+  local cam1 = GR + V3(H.knob(4, 4.8), H.knob(5, 4.4), H.knob(6, -9.6))
+  local aim0 = head + V3(H.knob(12, 0.8), H.knob(13, 0.6), 0)
+  local aim1 = head + V3(H.knob(14, -0.2), H.knob(15, -0.4), 0)
   return look(cam0:Lerp(cam1, u), aim0:Lerp(aim1, u)), lerp(H.knob(7, 66), H.knob(8, 50), u), 0.002
 end, {far = 0.2, focus = function(lt) return lerp(14, 5.5, 1 - (1 - clamp(lt / 1.15, 0, 1)) ^ 1.8) end, focusR = 8})
 
