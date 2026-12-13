@@ -597,7 +597,7 @@ function X.pebbles(par, centre, nNear, nFar, seed)
 end
 function X.pebblesSet(h, u, tm, avoid, cam)
   for _, q in ipairs(h.list) do
-    if cam then q.p.LocalTransparencyModifier = ((q.p.Position - cam).Magnitude < 6) and 1 or 0 end
+    if cam then q.p.LocalTransparencyModifier = ((q.p.Position - cam).Magnitude < (_G.AUPEBR or 6)) and 1 or 0 end
     local k = clamp((u * 1.8 - q.st) / 1, 0, 1); k = k * k * (3 - 2 * k)
     local y = q.h * k + 0.2 * sin(tm * 1.3 + q.ph) * k
     local p = q.p0 + V3(0, y, 0)
@@ -694,6 +694,9 @@ function X.skySet(h, cover, edge, show, t)
   end
   for _, st in ipairs(h.stars) do
     local vis = (cover > 0) and clamp((st.el - (front - 4)) / 10, 0, 1) or 0
+    -- 12-13 v3: stars come out a few at a time (each its own delay after the black arrives)
+    st.dl = st.dl or (((st.ph or 0) * 7.31) % 1) * 1.3
+    vis = vis * clamp(((t or 0) - (K.T.sky + 0.25) - st.dl) / 0.3, 0, 1)
     local tw = 0.5 + 0.5 * math.sin((t or 0) * st.tw + st.ph)
     st.b.i.ImageTransparency = 1 - vis * show * (0.45 + 0.5 * tw)
     st.b.g.Enabled = vis * show > 0.01

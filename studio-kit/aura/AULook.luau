@@ -312,9 +312,13 @@ function LK.crack(par, u, glow, front)
     for i = 1, #cp.up - 1 do all[#all + 1] = {cp.up[i], cp.up[i + 1], (i - 1) / (#cp.up - 1)} end
     for i = 1, #cp.down - 1 do all[#all + 1] = {cp.down[i], cp.down[i + 1], (i - 1) / (#cp.down - 1) * 0.6} end
     for i, s in ipairs(all) do
-      local p = part(C0.F, "Crack", V3(0.06, 0.06, (s[2] - s[1]).Magnitude + 0.05), CF(0, -500, 0), C(226, 234, 255), M.Neon)
+      -- the fissure itself is dark broken stone; a faint light sits deep inside it; every 4th segment carries a light inside the stone
+      local p = part(C0.F, "Crack", V3(0.09, 0.09, (s[2] - s[1]).Magnitude + 0.05), CF(0, -500, 0), C(36, 36, 42), M.Slate)
       p.CastShadow = false
-      C0.segs[i] = {p = p, a = s[1], b = s[2], at = s[3]}
+      local g = part(C0.F, "Deep", V3(0.035, 0.035, (s[2] - s[1]).Magnitude), CF(0, -500, 0), C(200, 212, 240), M.Neon); g.CastShadow = false; g.Transparency = 1
+      local l = nil
+      if i % 4 == 0 then l = Instance.new("PointLight"); l.Range = 7; l.Color = C(206, 218, 255); l.Brightness = 0; l.Shadows = true; l.Parent = g end
+      C0.segs[i] = {p = p, g = g, l = l, a = s[1], b = s[2], at = s[3]}
     end
     local tip = part(C0.F, "Tip", V3(0.2, 0.2, 0.2), CF(0, -500, 0), C(230, 236, 255), M.Neon); tip.Transparency = 1
     local l = Instance.new("PointLight"); l.Range = 10; l.Color = C(214, 226, 255); l.Brightness = 0; l.Shadows = true; l.Parent = tip
@@ -328,11 +332,15 @@ function LK.crack(par, u, glow, front)
     local on = u > 0 and s.at <= u
     if on then
       local a, b = base * s.a, base * s.b
-      s.p.CFrame = CFrame.lookAt((a + b) / 2, b); s.p.Transparency = 1 - clamp((u - s.at) * 8, 0, 1) * (glow or 1)
-      if s.at > maxAt then maxAt = s.at; C0.tip.CFrame = CF(b) end
-    else s.p.CFrame = CF(0, -500, 0) end
+      local k = clamp((u - s.at) * 8, 0, 1)
+      s.p.CFrame = CFrame.lookAt((a + b) / 2, b); s.p.Transparency = 1 - k
+      local inside = CF(0, 0, -0.16)   -- deeper into the stone than the dark edges
+      s.g.CFrame = CFrame.lookAt((a + b) / 2, b) * inside; s.g.Transparency = 1 - 0.55 * k * (glow or 1)
+      if s.l then s.l.Brightness = 2.2 * k * (glow or 1) end
+      if s.at > maxAt then maxAt = s.at; C0.tip.CFrame = CF(b) * CF(0, 0, -0.5) end
+    else s.p.CFrame = CF(0, -500, 0); s.g.CFrame = CF(0, -500, 0); if s.l then s.l.Brightness = 0 end end
   end
-  C0.light.Brightness = (u > 0 and u < 1.2) and 5 * (glow or 1) or 0
+  C0.light.Brightness = (u > 0 and u < 1.2) and 2.5 * (glow or 1) or 0
 end
 function LK.crackHide() local C0 = LIVE.crack; if C0 and C0.F then for _, s in ipairs(C0.segs) do s.p.CFrame = CF(0, -500, 0) end; C0.light.Brightness = 0 end end
 
@@ -421,7 +429,7 @@ end
 -- (each star has its own threshold), a warm-to-silver rim of light stays at the horizon. Returns overrides for K.light.
 function LK.skyLight(u, base)
   local e = u * u * (3 - 2 * u)
-  return {clock = (base and base.clock or 12.6) + 3.4 * e, br = (base and base.br or 3.0) * (1 - 0.42 * e), ex = (base and base.ex or 0) - 0.15 * e,
-    amb = C(140, 142, 154):Lerp(C(96, 98, 120), e), out = C(166, 168, 182):Lerp(C(118, 120, 148), e), rays = 0.12 * sin(pi * e), soft = 0.12 + 0.25 * e}
+  return {clock = (base and base.clock or 12.6) + 3.4 * e, br = (base and base.br or 3.0) * (1 - 0.22 * e), ex = (base and base.ex or 0) - 0.15 * e,
+    amb = C(140, 142, 154):Lerp(C(62, 64, 84), e), out = C(166, 168, 182):Lerp(C(78, 80, 104), e), envD = 1 - 0.55 * e, rays = 0.12 * sin(pi * e), soft = 0.12 + 0.06 * e}
 end
 return LK

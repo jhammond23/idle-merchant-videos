@@ -184,6 +184,14 @@ local function eyes2(b, p)
         ellipse(b, cx + 1 + gx * 0.8, cy + 6 + gy, rx * 0.66, ry * 0.64, {214, 226, 255}, clip)
         ellipse(b, cx + 1 + gx, cy + 7 + gy, rx * 0.4, ry * 0.4, {246, 250, 255}, clip)
         ellipse(b, cx + 1 + gx, cy + 8 + gy, 8, 11, {34, 36, 72}, clip)
+      elseif p.whites then
+        -- the cast: a real eye: the white, a coloured iris with a darker rim, a pupil, a soft lid shadow on the white
+        ellipse(b, cx, cy, rx, ry, {236, 230, 224}, clip)
+        local ic = p.iris or {96, 70, 46}
+        ellipse(b, cx + gx * 1.15, cy + 5 + gy, 19, 21, {math.floor(ic[1] * 0.55), math.floor(ic[2] * 0.55), math.floor(ic[3] * 0.55)}, clip)
+        ellipse(b, cx + gx * 1.15, cy + 5 + gy, 16.5, 18.5, ic, clip)
+        ellipse(b, cx + gx * 1.2, cy + 5 + gy, 7.5, 8.5, {20, 16, 18}, clip)
+        ellipse(b, cx, cy - ry * 0.55 + lid * 2 * ry, rx * 1.05, 9, {150, 120, 110}, clip, 0.22)
       else
         ellipse(b, cx, cy, rx, ry, EYE, clip)
         ellipse(b, cx + 2 + gx, cy + 8 + gy, 20, 26, IRIS, function(x, y) return math.clamp(y - lidY(x), 0, 1) * ((((x - cx - 2 - gx) / 20) ^ 2 + ((y - cy - 8 - gy) / 26) ^ 2 > 0.38) and 1 or 0) end, 0.55)
@@ -204,16 +212,23 @@ local function eyes2(b, p)
   end
 end
 local function brows2(b, p)
-  local lift, cock, fur = p.lift or 0, p.cock or 3, p.furrow or 0
-  poly(b, {{154, 126 - lift, 0.8}, {190, 118 - lift, 1.1}, {228, 121 - lift + fur * 9, 0.9}}, 17, BROW)
-  poly(b, {{328, 119 - lift - cock + fur * 9, 0.9}, {366, 115 - lift - cock, 1.1}, {404, 121 - lift - cock, 0.8}}, 17, BROW)
+  local lift, cock, fur, wo = p.lift or 0, p.cock or 3, p.furrow or 0, p.worry or 0
+  local bc = p.browC or BROW
+  poly(b, {{154, 126 - lift, 0.8}, {190, 118 - lift - wo * 3, 1.1}, {228, 121 - lift + fur * 9 - wo * 11, 0.9}}, p.old and 20 or 17, bc)
+  poly(b, {{328, 119 - lift - cock + fur * 9 - wo * 11, 0.9}, {366, 115 - lift - cock - wo * 3, 1.1}, {404, 121 - lift - cock, 0.8}}, p.old and 20 or 17, bc)
+  if p.old then
+    -- age: faint forehead lines and crow's feet
+    for k = 0, 1 do poly(b, {{200, 84 + k * 12 - lift * 0.5, 0.6}, {270, 80 + k * 12 - lift * 0.6, 0.9}, {340, 84 + k * 12 - lift * 0.5, 0.6}}, 3, LINE, 0.22) end
+    poly(b, {{140, 188, 0.5}, {130, 196, 0.5}}, 3, LINE, 0.25); poly(b, {{418, 188, 0.5}, {428, 196, 0.5}}, 3, LINE, 0.25)
+  end
 end
 local function mouthP(b, p)
   local j, r, w, s, press = math.clamp(p.j or 0, 0, 1), math.clamp(p.r or 0, 0, 1), math.clamp(p.w or 0, 0, 1), math.clamp(p.s or 0, 0, 1), math.clamp(p.press or 0, 0, 1)
   local cx, cy = 270, 366
   local half = 40 * (1 + 0.22 * w - 0.38 * r)
-  local lx, ly = cx - half, cy - 1
-  local rx_, ry_ = cx + half + 5 * s, cy - 2 - 15 * s
+  local smv, frv = math.clamp(p.sm or 0, 0, 1), math.clamp(p.fr or 0, 0, 1)
+  local lx, ly = cx - half - 3 * smv, cy - 1 - 13 * smv + 10 * frv
+  local rx_, ry_ = cx + half + 5 * s + 3 * smv, cy - 2 - 15 * s - 13 * smv + 10 * frv
   local open = j * 36 * (1 - 0.6 * press)
   if open < 2.5 then
     poly(b, {{lx, ly, 0.6}, {cx - half * 0.45, cy + 1, 0.9}, {cx, cy + 1.5, 1}, {cx + half * 0.5, cy, 0.9}, {rx_, ry_, 0.6}}, 7 + 2.5 * press, LINE)
@@ -242,7 +257,7 @@ function F.live(decal, p)
   end
   decal.TextureContent = Content.fromObject(st.img)
   local key = table.concat({q(p.lidL, 0.03), q(p.lidR, 0.03), q(p.gx, 1), q(p.gy, 1), q(p.lift, 1), q(p.cock, 1), q(p.furrow, 0.1),
-    q(p.j, 0.04), q(p.r, 0.1), q(p.w, 0.1), q(p.s, 0.05), q(p.press, 0.2), p.silver and 1 or 0}, ",")
+    q(p.j, 0.04), q(p.r, 0.1), q(p.w, 0.1), q(p.s, 0.05), q(p.press, 0.2), p.silver and 1 or 0, q(p.sm, 0.05), q(p.fr, 0.05), q(p.worry, 0.1), p.sid or ""}, ",")
   if st.key == key then return end
   st.key = key
   buffer.fill(st.buf, 0, 0)

@@ -21,13 +21,23 @@ local function heroWalk(S, t, o)
   local h = act(S, "Hero"); if not h then return nil end
   local p, v = H.heroAt(t)
   local d = o.dir or H.heroDir(t)
+  -- 12-13 v3 Gate B: he walks at a natural stroll inside the shot (2.6 studs/s), anchored on the story path at the shot's middle
+  local moving = (v > 0.2 or o.walk) and true or false
+  local VN = o.vn or 2.6
+  local dist = 0
+  if moving and S._tmid then dist = (t - S._tmid) * VN; p = H.heroAt(S._tmid) + d * dist end
   H.place(h, p, p + d)
-  local amp = (v > 0.2 or o.walk) and (o.amp or 0.9) or 0
-  local spec = add(P.pockets, amp > 0 and H.stroll(t * 0.72, amp) or {})
-  if o.neck then spec = add(spec, {neck = o.neck}) end
-  pose(h, spec)
   CA.handsIn(h, true)
-  face(h, o.face or "unbothered")
+  if LFX then
+    local pre = ({down = {lid = 0.62, look = Vector2.new(0, 0.9)}, smirk = {smirk = 0.6, lid = 0.4}})[o.face or ""] or {}
+    local addN = o.neck or (o.tilt and {0, 0, o.tilt}) or nil
+    H.heroLive(h, t, {dist = moving and dist or nil, v = moving and VN or nil, add = addN and {neck = addN} or nil, lid = pre.lid, look = pre.look, smirk = pre.smirk})
+  else
+    local spec = add(P.pockets, moving and H.stroll(t * 0.72, o.amp or 0.9) or {})
+    if o.neck then spec = add(spec, {neck = o.neck}) end
+    if o.tilt then spec = add(spec, {neck = {0, 0, o.tilt}}) end
+    pose(h, spec); face(h, o.face or "unbothered")
+  end
   return h, p, d
 end
 
@@ -82,6 +92,7 @@ end, {far = 0.5, focus = 2.6, focusR = 1.6})
 -- light stays on the horizon above the roofs. The crowd looks up (staggered, eyes first). He keeps walking (real stroll legs).
 mk(933, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
+  _G.AUPEBR = 18                                 -- no pebble right at the wide lens (it read as a second moon)
   local u = sm(T.sky - 0.05, T.sky + 1.35, t)
   if H.LK then K.light("au_night", H.LK.skyLight(u, {clock = 12.6, br = 3.0, ex = -0.06})) end
   H.world(S, t)

@@ -22,14 +22,23 @@ local function heroWalk(S, t, o)
   local h = act(S, "Hero"); if not h then return nil end
   local p, v = H.heroAt(t)
   local d = o.dir or H.heroDir(t)
+  -- 12-13 v3 Gate B: he walks at a natural stroll inside the shot (2.6 studs/s), anchored on the story path at the shot's middle
+  local moving = (v > 0.2 or o.walk) and true or false
+  local VN = o.vn or 2.6
+  local dist = 0
+  if moving and S._tmid then dist = (t - S._tmid) * VN; p = H.heroAt(S._tmid) + d * dist end
   H.place(h, p, p + d)
-  local ph = t * 0.72
-  local amp = (v > 0.2 or o.walk) and 1 or 0
-  local spec = add(P.pockets, amp > 0 and H.stroll(ph, 0.9) or {})
-  if o.tilt then spec = add(spec, {neck = {0, 0, o.tilt}}) end
-  pose(h, spec)
   CA.handsIn(h, true)
-  face(h, o.face or "unbothered")
+  if LFX then
+    local pre = ({down = {lid = 0.62, look = Vector2.new(0, 0.9)}, smirk = {smirk = 0.6, lid = 0.4}})[o.face or ""] or {}
+    local addN = o.neck or (o.tilt and {0, 0, o.tilt}) or nil
+    H.heroLive(h, t, {dist = moving and dist or nil, v = moving and VN or nil, add = addN and {neck = addN} or nil, lid = pre.lid, look = pre.look, smirk = pre.smirk})
+  else
+    local spec = add(P.pockets, moving and H.stroll(t * 0.72, o.amp or 0.9) or {})
+    if o.neck then spec = add(spec, {neck = o.neck}) end
+    if o.tilt then spec = add(spec, {neck = {0, 0, o.tilt}}) end
+    pose(h, spec); face(h, o.face or "unbothered")
+  end
   return h, p, d
 end
 L.heroWalk = heroWalk
@@ -747,9 +756,9 @@ mk(925, "au_hush", function(lt, dur, S, t)
   local ta = (LFX and LFX.slow(t, T.crack, CRACKK)) or t
   local tau = ta - T.crack
   H.park(S, {"BakerSon", "SmithDaughter"})
-  H.world(S, ta, {splitGlow = 0.55})
+  H.world(S, ta, {splitGlow = 0.3})
   -- the split follows the crack's run (halves start parting once it has reached the top)
-  X.split(sm(0.09, 0.55, tau), 0.55)
+  X.split(sm(0.09, 0.55, tau), 0.3)
   if H.LK then
     H.LK.crack(X.sub("Props"), clamp(tau / 0.1, 0, 1.15), 1)
     H.LK.debris(X.sub("Props"), tau - 0.08)

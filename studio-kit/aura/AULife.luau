@@ -281,6 +281,64 @@ function L.fcFace(m, o)
   return j
 end
 
+-- ===== the cast's live drawn faces (12-13 v3 Gate B): king, prince, reader, kids, guards and front-row townsfolk =====
+-- the dynamic head is swapped for a head with the same live drawn face system as the hero (HeroFaceKit.prepareHead, client side), with real
+-- eyes (whites, coloured iris, pupil, lids, gaze, blinks), brows that move and a mouth with an inside (teeth line, tongue tone), never black.
+L.DFX = {
+  neutral = {lid = 0.28}, smile = {lid = 0.32, sm = 0.45}, proud = {lid = 0.22, lift = 4, sm = 0.4}, shout = {lid = 0.05, lift = 10, sm = 0.15},
+  shaken = {lid = 0.02, lift = 8, worry = 1, fr = 0.35}, bored = {lid = 0.55, lift = -2, fr = 0.15}, awe = {lid = 0.0, lift = 9, worry = 0.4, j = 0.12},
+  smug = {lid = 0.4, s = 0.6, cock = 6, lift = 1}, unsure = {lid = 0.2, worry = 0.8, fr = 0.25, press = 0.5}, stunned = {lid = 0.0, lift = 12, j = 0.45, r = 0.3},
+  laugh = {lid = 0.62, sm = 0.85, j = 0.4, lift = 3}, cheer = {lid = 0.25, sm = 0.7, j = 0.45, lift = 6}, gasp = {lid = 0.0, lift = 10, j = 0.38, r = 0.55, worry = 0.3},
+  grin = {lid = 0.35, sm = 0.9, s = 0.2}, open = {lid = 0.1, lift = 6, j = 0.3}, shock = {lid = 0.0, lift = 11, j = 0.4, r = 0.4, worry = 0.4}, whisper = {lid = 0.12, lift = 6, worry = 0.5},
+}
+L.FACEMAP = {smile = "smile", neutral = "neutral", laugh = "laugh", shock = "shock", open = "open", grin = "grin", sad = "unsure", angry = "shaken", proud = "proud", happy = "smile", surprised = "gasp", scared = "shaken"}
+L.STYLE = {
+  King = {iris = {92, 112, 142}, browC = {236, 236, 240}, old = true}, Reader = {iris = {96, 122, 92}, browC = {204, 202, 200}, old = true},
+  Prince = {iris = {70, 112, 172}, browC = {150, 110, 60}}, BakerSon = {iris = {96, 70, 46}, browC = {120, 84, 50}}, SmithDaughter = {iris = {62, 92, 70}, browC = {70, 44, 30}},
+  SmallGirl = {iris = {112, 80, 50}, browC = {140, 96, 60}}, Guard = {iris = {80, 82, 92}, browC = {60, 44, 34}},
+}
+function L.castFace(m, o)
+  if not (m and okF and AF and AF.live) then return end
+  if RunS:IsRunning() and RunS:IsServer() then return end
+  o = o or {}
+  local d = HEADC[m]
+  if not d or not d.Parent then
+    local fh = m:FindFirstChild("FaceHead")
+    if not fh then
+      local okH, HF = pcall(function() return require(RS:WaitForChild("HeroFaceKit")) end)
+      local hd = m:FindFirstChild("Head"); local lh = m:FindFirstChild("LeftHand") or m:FindFirstChild("RightHand")
+      local skin = m:GetAttribute("Skin") or (lh and lh.Color) or (hd and hd.Color)
+      if okH then pcall(HF.prepareHead, m, skin) end
+      fh = m:FindFirstChild("FaceHead")
+    end
+    d = fh and fh:FindFirstChild("face"); HEADC[m] = d
+  end
+  if not d then return end
+  local e = L.DFX[L.FACEMAP[o.expr or ""] or o.expr or "neutral"] or L.DFX.neutral
+  local e2 = L.DFX[L.FACEMAP[o.expr2 or ""] or o.expr2 or ""] or e
+  local x = o.x or 0
+  local function g(k, dflt) return lerp(e[k] or dflt, e2[k] or dflt, x) end
+  local ta = o.ta or o.t or 0
+  local seed = o.seed or ((#m.Name * 1.7 + (m:GetAttribute("Idx") or 0) * 0.61) % 9)
+  local bl = (o.blink == false) and 0 or L.blink(ta, seed)
+  local gx, gy = 0, 0
+  if o.lookAt then
+    local hd = m:FindFirstChild("Head")
+    if hd then local lp = hd.CFrame:PointToObjectSpace(o.lookAt); gx = clamp(math.atan2(lp.X, -lp.Z) / 0.6, -1, 1); gy = clamp(math.atan2(lp.Y, -lp.Z) / 0.5, -1, 1) end
+  end
+  local dx, dy = 0, 0
+  if o.dart ~= 0 then dx, dy = L.darts(ta, seed + 5, o.dart or 0.5) end
+  local j, r, w, on = 0, 0, 0, false
+  if o.talk then j, r, w, on = L.lip(o.talk, o.t or ta) end
+  local lid = lerp(g("lid", 0.28), 1, bl)
+  local st = L.STYLE[m.Name] or (m.Name:match("^Guard") and L.STYLE.Guard) or {iris = {80 + floor(seed * 37) % 60, 66 + floor(seed * 23) % 40, 46}, browC = {86, 60, 42}}
+  AF.live(d, {lidL = lid, lidR = lid, gx = clamp((gx + dx * 0.35) * 9, -11, 11), gy = clamp((-gy * 0.6 + dy * 0.35) * 7, -8, 8), lift = g("lift", 0), cock = g("cock", 2),
+    furrow = g("furrow", 0), worry = g("worry", 0), j = on and clamp(math.max(j * 1.05 * (o.gain or 1), g("j", 0) * 0.5), 0, 1) or g("j", 0), r = on and r or g("r", 0),
+    w = on and w or 0, s = g("s", 0), sm = g("sm", 0), fr = g("fr", 0), press = (on and j < 0.05) and 1 or g("press", 0),
+    whites = true, iris = st.iris, browC = st.browC, old = st.old, sid = m.Name})
+  m:SetAttribute("LiveFace", true)
+end
+
 -- ===== secondary motion (springs in action time; stateful per model, reset on a jump) =====
 local SEC = setmetatable({}, {__mode = "k"})
 local function hairOf(m)

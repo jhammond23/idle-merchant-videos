@@ -56,8 +56,12 @@ function H.pose(m, spec)
   if running() then
     local mm = motors(m)
     local seen = {}
-    for k, v in pairs(spec) do local n = JN[k] or k; local j = mm[n]; if j then j.Transform = (typeof(v) == "CFrame") and v or (CF(v[4] or 0, v[5] or 0, v[6] or 0) * ANG(v[1] or 0, v[2] or 0, v[3] or 0)); seen[n] = true end end
-    for n, j in pairs(mm) do if not seen[n] then j.Transform = CF() end end
+    -- 12-13 v3: nobody is a statue: principals breathe and shift weight on their own phase (not in the frozen hush 35.7-41.7)
+    local br = nil
+    local tt = _G.AUT
+    if H.LF and tt and (H.PRINC[m.Name] or m:GetAttribute("IsHero")) and (m:GetAttribute("IsHero") or not (tt >= T.hush and tt < T.crack)) then br = H.LF.breath(tt, #m.Name * 1.31, 0.8) end
+    for k, v in pairs(spec) do local n = JN[k] or k; local j = mm[n]; if j then j.Transform = ((typeof(v) == "CFrame") and v or (CF(v[4] or 0, v[5] or 0, v[6] or 0) * ANG(v[1] or 0, v[2] or 0, v[3] or 0))) * (br and br[n] or CF()); seen[n] = true end end
+    for n, j in pairs(mm) do if not seen[n] then j.Transform = br and br[n] or CF() end end
   else
     CA.pose(m, spec)
   end
@@ -99,8 +103,26 @@ local HEROFACE = setmetatable({}, {__mode = "k"})
 -- prewarm the hero's face images (EditableImages) before anything else uses the budget
 do local okF, AF = pcall(function() return require(RS:WaitForChild("AUFaces")) end)
   if okF and AF and not RunS:IsServer() or (okF and AF and not RunS:IsRunning()) then for _, n in ipairs({"unbothered", "down", "blink", "smirk", "smirkTalk", "talk0", "talk1", "talk2", "talkO", "silver", "silverSmirk", "silverBlink", "silverTalk0", "silverTalk1", "silverTalk2", "silverTalkO"}) do pcall(AF.image, n) end end end
+H.PRINC = {Prince = true, King = true, BakerSon = true, SmithDaughter = true, SmallGirl = true, Guard1 = true, Guard2 = true, Guard3 = true, Guard4 = true, Reader = true}
+local HEROPRE = {unbothered = {lid = 0.44}, down = {lid = 0.62, look = Vector2.new(0, 0.9)}, blink = {lid = 1, blink = false}, smirk = {lid = 0.4, smirk = 0.6},
+  smirkTalk = {lid = 0.45, smirk = 0.5, j = 0.25}, talk0 = {lid = 0.46}, talk1 = {lid = 0.46, j = 0.3}, talk2 = {lid = 0.46, j = 0.6}, talkO = {lid = 0.46, j = 0.4}}
 function H.face(m, name)
   if not m then return end
+  -- 12-13 v3: in the film (Play) every hero face and every principal's face is a live drawn face (blinks, darts, real eyes, mouth inside)
+  if H.LF and running() then
+    local tt = _G.AUT or 0
+    if m:GetAttribute("IsHero") then
+      local nm = tostring(name or "unbothered"):gsub("^silver", ""); nm = (nm == "") and "unbothered" or (nm:sub(1, 1):lower() .. nm:sub(2))
+      local pr = HEROPRE[nm] or HEROPRE.unbothered
+      HEROFACE[m] = "live"
+      H.LF.heroFace(m, {t = tt, ta = tt, silver = m:GetAttribute("Silver") == true, lid = pr.lid, look = pr.look, smirk = pr.smirk, blink = pr.blink, j = pr.j})
+      return
+    elseif H.PRINC[m.Name] then
+      local frozen = (tt >= T.hush and tt < T.crack)
+      H.LF.castFace(m, {t = tt, ta = frozen and (m:GetAttribute("HushT") or 36) or tt, expr = name, blink = not frozen, dart = frozen and 0 or nil})
+      return
+    end
+  end
   if m:GetAttribute("IsHero") and m:GetAttribute("Silver") then
     local map = {unbothered = "silver", smirk = "silverSmirk", blink = "silverBlink", down = "silver", talk0 = "silverTalk0", talk1 = "silverTalk1", talk2 = "silverTalk2", talkO = "silverTalkO", smirkTalk = "silverSmirk"}
     name = map[name] or name
@@ -110,6 +132,11 @@ function H.face(m, name)
   elseif m:GetAttribute("Fc") ~= name then m:SetAttribute("Fc", name); if SC then pcall(SC.face, m, name) end end
 end
 function H.fc(m, props)
+  if H.LF and running() and m then
+    local jd = props.JawDrop or 0; local smv = math.max(props.LeftLipCornerPuller or 0, props.RightLipCornerPuller or 0)
+    H.LF.castFace(m, {t = _G.AUT or 0, expr = (smv > 0.3) and "smile" or "neutral", expr2 = (jd > 0.25) and "gasp" or "open", x = clamp(math.max(jd / 0.7, (props.LeftUpperLidRaiser or 0) * 0.6), 0, 1)})
+    return
+  end
   local h = m and m:FindFirstChild("Head"); local fc = h and h:FindFirstChildOfClass("FaceControls"); if not fc then return end
   m:SetAttribute("Fc", nil)
   for _, k in ipairs({"JawDrop", "MouthStretch", "UpperLipRaiser", "LowerLipDepressor", "BrowLowerer", "LeftLipCornerPuller", "RightLipCornerPuller", "LeftCheekRaiser", "RightCheekRaiser", "LeftEyeClosed", "RightEyeClosed", "LeftBrowLowerer", "LeftUpperLidRaiser", "RightUpperLidRaiser", "LeftBrowRaiser", "RightBrowRaiser", "Funneler", "LeftInnerBrowRaiser", "RightInnerBrowRaiser"}) do
@@ -119,6 +146,11 @@ end
 -- talking: the hero swaps AUFaces talk shapes; house cast drive FaceControls
 function H.talk(m, t, who, base)
   local j, r, w, on = H.lipAt(who, t)
+  if H.LF and running() then
+    if m:GetAttribute("IsHero") then HEROFACE[m] = "live"; H.LF.heroFace(m, {t = t, ta = t, talk = who, silver = m:GetAttribute("Silver") == true, lid = 0.44}); return j end
+    H.LF.castFace(m, {t = t, ta = t, talk = who, expr = (who == "King") and "proud" or "awe", expr2 = (who == "King") and "shout" or "whisper", x = on and 1 or 0, gain = (who == "King") and 0.95 or 0.8})
+    return j
+  end
   if m:GetAttribute("IsHero") then
     local name = base or "unbothered"
     if on then if r > 0.45 and j > 0.2 then name = "talkO" elseif j > 0.42 then name = "talk2" elseif j > 0.12 then name = "talk1" else name = "talk0" end end
@@ -323,8 +355,29 @@ local function crowdPose(m, i, t, mode, u)
   return H.mix(P.stand, (i % 3 == 0) and P.clap or ((i % 3 == 1) and P.arms or P.point), 0.5 + 0.5 * sin(t * 1.1 + ph), t, ph), (i % 2 == 0) and "smile" or "neutral"
 end
 -- face the crowd toward a point (or their own Look), pose for mode; o.back = push-back distance away from o.from
+local CROWDEXPR = {idle = "smile", cheer = "cheer", laugh = "laugh", hush = "laugh", gasp = "gasp", back = "shaken"}
+-- front-row townsfolk (near the lens: about a fifth of the frame height or more) get live drawn faces; the far crowd stays simple
+function H.frontFaces(t, mode, o)
+  if not (H.LF and running()) then return end
+  local cam = workspace.CurrentCamera.CFrame.Position
+  local R = (o and o.faceR) or 15
+  for i, m in ipairs(crowdList()) do
+    if not m:GetAttribute("Hidden") and not m:GetAttribute("CamHidden") then
+      local hd = m:FindFirstChild("Head")
+      if hd and (hd.Position - cam).Magnitude < R then
+        local frozen = (mode == "hush")
+        H.LF.castFace(m, {t = t, ta = frozen and (m:GetAttribute("HushT") or 36) or t, expr = (mode == "idle" and i % 2 == 1) and "neutral" or CROWDEXPR[mode or "idle"], blink = not frozen, dart = frozen and 0 or 0.5, lookAt = o and o.lookAt, seed = i * 0.73})
+      end
+    end
+  end
+end
 function H.crowd(t, mode, o)
   o = o or {}
+  -- 12-13 v3: real animation for the festive crowd (idle / cheer / laugh), staggered; the posed modes breathe; front-row faces live
+  if H.LF and running() and (mode == "idle" or mode == "cheer" or mode == "laugh") and not o.noLife then
+    H.crowdLife(t, mode, {at = o.at, lookAt = o.lookAt or o.at, start = o.start or ((mode == "cheer") and T.kingLine + 1.6 or ((mode == "laugh") and 29.64 or nil)), fc = (mode == "laugh") and "laugh" or nil, faceR = o.faceR})
+    return
+  end
   for i, m in ipairs(crowdList()) do
     if not m:GetAttribute("Hidden") then
       local spec, fc = crowdPose(m, i, t, mode, o.u)
@@ -333,10 +386,11 @@ function H.crowd(t, mode, o)
       if o.back and o.from then local d = V3(base.X - o.from.X, 0, base.Z - o.from.Z); if d.Magnitude > 0.1 then pos = base + d.Unit * o.back * clamp(1 - (d.Magnitude - 10) / 50, 0.3, 1) end end
       local face = o.at or lk
       if (pos - (m:GetAttribute("Last") or V3(1e9, 0, 0))).Magnitude > 0.01 or face ~= m:GetAttribute("LastF") then CA.place(m, pos, face); m:SetAttribute("Last", pos); m:SetAttribute("LastF", face) end
-      H.pose(m, spec)
+      if H.LF and running() and mode ~= "hush" then H.LF.apply(m, H.LF.mul(H.LF.spec(spec), H.LF.breath(t, i * 0.77, 0.7))) else H.pose(m, spec) end
       H.face(m, fc)
     end
   end
+  H.frontFaces(t, mode, o)
 end
 function H.hideNear(p, r)
   for _, m in ipairs(crowdList()) do
@@ -531,7 +585,7 @@ function H.world(S, t, o)
   local a = H.aura(t)
   -- the stone
   X.vein(nil, 0)
-  X.split(a.split, o.splitGlow or 1)
+  X.split(a.split, o.splitGlow or 0.55)
   if a.split <= 0 then X.seam(a.seam, 1) end
   -- the drain
   H.drain(o.drainR or a.drainR)
@@ -596,6 +650,7 @@ function H.crowdLife(t, mode, o)
       H.face(m, (react > 0.4 and o.fc) or ((i % 2 == 0) and "smile" or "neutral"))
     end
   end
+  H.frontFaces(t, mode, o)
 end
 -- ===== shot factory =====
 local PAD = 0.15
@@ -621,6 +676,7 @@ function H.mk(L, n, light, fn, o)
       WS.dTouched = false; WS.auraTouched = false
       -- 12-13 v3: every FX emitter runs on the story clock (and a shot's slow-motion factor S._slowK); before, emitters made mid-session ran
       -- at real time, i.e. Slow-times too fast in the film
+      _G.AUT = t; S._tmid = (t0 + t1) / 2; _G.AUPEBR = nil
       local SLOWv = running() and (workspace:GetAttribute("Slow") or 3) or 1
       _G.AUTS = (S._slowK or 1) / SLOWv
       S._tsn = (S._tsn or 0) + 1
@@ -697,8 +753,8 @@ function H.horse(S, door, fdir, lt)
     hm.Parent = X.sub("Props")
     S._horse = hm
   end
-  local pp = door - fdir * (1.7 - 0.25 * math.sin((lt or 0) * 1.4))
-  local base = V3(pp.X, door.Y, pp.Z)
+  local pp = door - fdir * (2.9 - 0.25 * math.sin((lt or 0) * 1.4))
+  local base = V3(pp.X, door.Y - 0.6, pp.Z)
   hm:PivotTo(CFrame.lookAt(base, base + fdir) * ANG(rad(-6 + 4 * math.sin((lt or 0) * 1.4)), rad(H.HORSEYAW or 12), 0))
 end
 return H
