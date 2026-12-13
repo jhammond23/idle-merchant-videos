@@ -284,7 +284,7 @@ mk(910, "au_noon", function(lt, dur, S, t)
     local cfs = LFX.mul(LFX.spec(base), LFX.breath(t, 5.1, 0.8))
     cfs = LFX.mul(cfs, LFX.spec({waist = {-0.1 * drive - 0.12 * j, 0, 0}, neck = {0.12 * drive + 0.1 * j - 0.04, 0.05 * sin(t * 2.2), 0}, rs = {0.15 * j, 0, 0}, ls = {0.15 * j, 0, 0}}))
     LFX.apply(kg, cfs)
-    LFX.fcFace(kg, {t = t, ta = t, expr = "proud", expr2 = "shout", x = sm(T.kingLine - 0.3, T.kingLine + 0.1, t), talk = "King", lookAt = O + V3(0, 3, 16), seed = 5.5, dart = 0.3, gain = 0.85, jawMax = 0.48})
+    LFX.castFace(kg, {t = t, ta = t, expr = "proud", expr2 = "shout", x = sm(T.kingLine - 0.3, T.kingLine + 0.1, t), talk = "King", lookAt = O + V3(0, 3, 16), seed = 5.5, dart = 0.3, gain = 0.85, jawMax = 0.48})
   end
   local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(1.4, 2.7, 3.7), O + V3(1.4, 0, 0)); pose(pr, P.strut) end
   H.perch(S, t)
@@ -772,12 +772,12 @@ mk(925, "au_hush", function(lt, dur, S, t)
   if bk then
     H.place(bk, O + V3(-3.6 - 0.8 * jump, 2.7, 4.8 + 0.6 * jump), O + V3(0, 0, 2))
     LFX.apply(bk, LFX.mul(LFX.spec(mix(P.stand, P.gasp, jump, nil)), LFX.breath(ta, 7.7, 0.6)))
-    LFX.fcFace(bk, {t = ta, ta = ta, expr = "neutral", expr2 = "gasp", x = math.max(eyesW * 0.5, jump), lookAt = O + V3(0, 9, 0), seed = 2.2, dart = 0.1})
+    LFX.castFace(bk, {t = ta, ta = ta, expr = "neutral", expr2 = "gasp", x = math.max(eyesW * 0.5, jump), lookAt = O + V3(0, 9, 0), seed = 2.2, dart = 0.1})
   end
   if sd then
     H.place(sd, O + V3(3.4 + 0.8 * jump, 2.7, 3.6 + 0.6 * jump), O + V3(0, 0, 1))
     LFX.apply(sd, LFX.mul(LFX.spec(mix(P.stand, P.handsMouth, jump, nil)), LFX.breath(ta, 9.1, 0.6)))
-    LFX.fcFace(sd, {t = ta, ta = ta, expr = "neutral", expr2 = "stunned", x = math.max(eyesW * 0.5, jump), lookAt = O + V3(0, 9, 0), seed = 6.4, dart = 0.1})
+    LFX.castFace(sd, {t = ta, ta = ta, expr = "neutral", expr2 = "stunned", x = math.max(eyesW * 0.5, jump), lookAt = O + V3(0, 9, 0), seed = 6.4, dart = 0.1})
   end
   local snap = LFX and LFX.ease(0.0, 0.22, lt, 0, 0.08) or sm(0.0, 0.18, lt)
   local cam = (O + V3(4, 3.3, 14)):Lerp(O + V3(H.knob(1, 2.4), H.knob(2, 3.3), H.knob(3, 10.6)), snap)
