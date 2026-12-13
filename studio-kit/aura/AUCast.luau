@@ -579,12 +579,8 @@ function CA.buildHeroCloth()
   local u, l = ut.Size, lt.Size
   local top = u.Y / 2
   local fit = function(...) return CA.fit(F, P, ...) end
-  -- rounded shoulders: in the pockets pose the top of the sleeve rises and left a small V-notch of background against the torso's shoulder
-  -- (seen in the s946 test still). A smooth knit ellipsoid sunk into each shoulder corner bridges it (no cut faces; knit on knit).
-  for _, sx in ipairs({-1, 1}) do
-    local e = K.ell(F, "ShoulderRound", CA.SHS or V3(0.56, 0.42, 0.78), CF(), H.moss, FAB); e.Anchored = true; e.CanQuery = false; e.CanTouch = false; e.CanCollide = false
-    e:SetAttribute("Limb", "UpperTorso"); e:SetAttribute("Off", CF(sx * u.X * (CA.SHXF or 0.36), top - (CA.SHYD or 0.2), 0))
-  end
+  -- (12-13: three fillers for the small shoulder V-notch in the pockets pose were tried and dropped -- torso shoulder caps (boxy
+  -- epaulettes), inner sleeve heads (dark angular planes), knit ellipsoids (covered the scarf, notch stayed on one side). Open item.)
   -- knit cuffs at the wrists (the sleeves are the arm itself, dyed knit)
   for _, sd in ipairs({"Left", "Right"}) do
     local s = P[sd .. "LowerArm"].Size
