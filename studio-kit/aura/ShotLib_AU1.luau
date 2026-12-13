@@ -68,10 +68,10 @@ mk(901, "au_f0", function(lt, dur, S, t)
   local p = p0 + d * lt * 0.95
   -- the camera: front-left of him (about 33 degrees off his line), low, racing in and rising to his eye line; an ease-out (fast start)
   local x = clamp(lt / dur, 0, 1)
-  local u = 1 - (1 - x) ^ 2.2
+  local u = 1 - (1 - x) ^ 1.6
   local pEnd = p0 + d * dur * 0.95
   local cam0 = p0 + d * H.knob(1, 5.6) - right * H.knob(2, 3.2) + V3(0, H.knob(3, 1.5), 0)
-  local cam1 = pEnd + d * H.knob(14, 2.9) - right * H.knob(15, 1.25) + V3(0, H.knob(16, 3.7), 0)
+  local cam1 = pEnd + d * H.knob(14, 3.5) - right * H.knob(15, 1.7) + V3(0, H.knob(16, 3.6), 0)
   local cam = cam0:Lerp(cam1, u)
   local head = p + V3(0, 4.2, 0)
   if h then
@@ -99,10 +99,10 @@ mk(901, "au_f0", function(lt, dur, S, t)
   end
   -- aim: above his head toward the stone (he sits low-left, the split stone right of him, night only at the top); a crash zoom with the dolly
   local aim0 = head + V3(0, H.knob(4, -0.9), 0) + right * H.knob(5, 0.5) - d * H.knob(6, 1.5)
-  local aim1 = head + V3(0, H.knob(17, -0.15), 0) + right * 0.05
-  local V = lerp(H.knob(7, 74), H.knob(8, 58), u)
+  local aim1 = head + V3(0, H.knob(17, -0.35), 0) - right * 0.5 - d * 0.3
+  local V = lerp(H.knob(7, 74), H.knob(8, 60), u)
   return look(cam, aim0:Lerp(aim1, u)), V, 0.0016
-end, {far = 0.1, focus = function(lt) return lerp(6.5, 2.8, 1 - (1 - clamp(lt / 1.62, 0, 1)) ^ 2.2) end, focusR = 30, pad = 0, camClear = 3,
+end, {far = 0.1, focus = function(lt) return lerp(6.5, 3.6, 1 - (1 - clamp(lt / 1.62, 0, 1)) ^ 1.6) end, focusR = 30, pad = 0, camClear = 3,
   over = {sat = 0.08}, init = function(S)
   local hold = X.invis(X.sub("Props"), "SeamHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   local sl = {glows = {}, motes = {}}
