@@ -126,8 +126,19 @@ local function harborOpening(o)
   marks({kidHead = kid.Head.Position, sonHead = s.Head.Position, raft = R0})
   return raft, kid, s
 end
-G.SHOTS[602] = function() harborOpening() end
-G.SHOTS[603] = function() harborOpening() end
+-- OPENING FIX (12-12 night, trial re-cut): 602 and 603 stay on the grown hero and his serpent (sunny open sea) instead of the harbor wides
+local function heroAtSea(at, yaw, pose)
+  local hero = G.serpent({name = "HeroSerp", variant = "hero", scale = 1.3, at = at, yaw = yaw, pose = pose, paint = true, rider = "hero"})
+  marks({heroHead = hero.Head.Position, p0 = at})
+  return hero
+end
+-- 602: swimming low and fast toward the west, south of the harbor (the camera rides beside it at sea level, the harbor on the horizon)
+G.SHOTS[602] = function() heroAtSea(V3(64234, 0, -1490), 90, {rise = 0.22, arc = 0.02, headPitch = -4}) end
+-- 603: reared up high off the pier tip: from his shoulder, far below, the packed pier and the tiny raft
+G.SHOTS[603] = function()
+  harborOpening()
+  heroAtSea(V3(64005, 0, -1672), 0, {rise = 0.82, arc = 0.12, headPitch = -10})
+end
 G.SHOTS[604] = function() harborOpening() end
 G.SHOTS[605] = function() harborOpening() end
 

@@ -183,26 +183,7 @@ local function openingInit(S, mix, center, r, ts0, kidF)
   if son then pcall(S.face, son, "smug") end
 end
 
--- ================= 602  the weakest kid gets  (high crane over the bunting, sinking) =================
-mk(602, "ff_gold", function(lt, dur, S, t)
-  opening(S, t)
-  tick(S, S._cr, t)
-  local u = sm(-0.4, dur + 0.4, lt)
-  local pos = V3(64016, 28, -1790):Lerp(V3(64010, 16, -1808), u)
-  local tgt = V3(63992, 8, -1990):Lerp(V3(63989, 11, -1990), u)
-  return look(pos, tgt), 64, 0.0015
-end, {need = {"HeroKid", "CaptainSon"}, focus = 90, focusR = 220, far = 0.08,
-  init = function(S) openingInit(S, {{"cheer", 3}, {"wave", 2}, {"idle", 2}, {"laugh", 1}}, nil, 300, -1.5, "overlooked") end})
-
--- ================= 603  pushed out to sea on a raft.  (low over the water, pushing in at the pier tip) =================
-mk(603, "ff_gold", function(lt, dur, S, t)
-  opening(S, t)
-  tick(S, S._cr, t)
-  local u = sm(-0.4, dur + 0.4, lt)
-  local pos = V3(64003.5, 10.8, -1798):Lerp(V3(64002, 10.4, -1820), u)
-  return look(pos, V3(63999.5, 7.0, -1862)), 50, 0.002
-end, {need = {"HeroKid"}, focus = function(lt) return 44 - 22 * sm(-0.4, 2.1, lt) end, focusR = 30, far = 0.25,
-  init = function(S) openingInit(S, {{"laugh", 4}, {"point", 3}, {"idle", 1}}, nil, 300, 1.6, "overlooked") end})
+-- (602 and 603 moved below 601: OPENING FIX 12-12 night)
 
 -- ================= 604  This year, it was me.  (slow push down onto the kid on his raft) =================
 mk(604, "ff_gold", function(lt, dur, S, t)
@@ -783,22 +764,125 @@ local function yawTo(m, target)   -- headYaw (deg) that turns a serpent's head t
   return clamp(-a, -45, 45)
 end
 
--- ================= 601  In this town,  (FRAME 0: low past the snout up at the hero; the army rises from a wall of sea) =================
+-- ================= OPENING FIX (12-12 night, Instagram trial re-cut): 601-603 keep the hero and his serpent on screen to 3.75 s =================
+-- client-side spray / cascade emitters for the opening (rebuilt at each init, slowed to the filming speed)
+local function openFX(S, list)
+  local f = workspace:FindFirstChild("FFOpenFX"); if f then f:Destroy() end
+  f = Instance.new("Folder"); f.Name = "FFOpenFX"; f.Parent = workspace
+  local ts = 1 / (S.SLOW or 5)
+  local out = {}
+  for _, o in ipairs(list) do
+    local p = K.part(f, o.name, o.size or V3(6, 1, 6), CF(0, -500, 0), C(255, 255, 255), Enum.Material.SmoothPlastic); p.Transparency = 1; p.CanCollide = false; p.CanQuery = false; p.CastShadow = false
+    local e1 = K.emitter(p, "Drops", {tex = "rbxasset://fishfoodserpents/spray-bead.png", rate = o.rate or 60, col = C(240, 252, 255), s0 = o.s0 or 0.7, s1 = o.s1 or 0.2, a0 = 0, a1 = 0.4, l0 = 0.6, l1 = 1.3,
+      v0 = o.v0 or 10, v1 = o.v1 or 22, spread = o.spread or 35, acc = o.acc or V3(0, -30, 0), dir = o.dir or Enum.NormalId.Top, le = 0.25, shape = Enum.ParticleEmitterShape.Box})
+    local e2 = K.emitter(p, "Mist", {rate = (o.rate or 60) * 0.25, col = C(236, 246, 250), s0 = o.m0 or 3, s1 = o.m1 or 8, a0 = 0.3, a1 = 0.85, l0 = 0.9, l1 = 1.8, v0 = 2, v1 = 6, spread = 60, acc = V3(0, -3, 0), dir = o.dir or Enum.NormalId.Top, shape = Enum.ParticleEmitterShape.Box})
+    e1.TimeScale = ts; e2.TimeScale = ts
+    out[o.name] = p
+  end
+  return out
+end
+-- the grown hero's cloak snapping in the wind (the back accessory's attachment is swung; the rigid constraint follows in Play)
+local function cloakSnap(S, t, amt)
+  local r = act(S, "HeroSerp_Rider"); if not r then return end
+  for _, a in ipairs(r:GetChildren()) do
+    if a:IsA("Accessory") then
+      local h = a:FindFirstChild("Handle"); local at = h and h:FindFirstChildOfClass("Attachment")
+      if at and at.Name:find("Back") then
+        local o = at:GetAttribute("C0"); if typeof(o) ~= "CFrame" then o = at.CFrame; at:SetAttribute("C0", o) end
+        at.CFrame = o * ANG(rad(amt * (0.55 + 0.45 * sin(t * 17))), rad(amt * 0.3 * sin(t * 11)), rad(amt * 0.2 * sin(t * 13)))
+      end
+    end
+  end
+end
+local function heroInit(S)
+  riderInit(S)
+  local hero = act(S, "HeroSerp")
+  if hero then local p0 = hero:GetAttribute("P0"); if typeof(p0) ~= "CFrame" then p0 = hero:GetPivot(); hero:SetAttribute("P0", p0) end; S._p0 = p0 end
+end
+local function bez3(a, b, c, d, u) local v = 1 - u; return a * v * v * v + b * 3 * v * v * u + c * 3 * v * u * u + d * u * u * u end
+
+-- ================= 601  In this town,  (FRAME 0, MOVING: the sapphire serpent surges at the lens, the camera cranes up past its snout and eye to the hero) =================
 mk(601, "ff_f0", function(lt, dur, S, t)
   local hero = act(S, "HeroSerp")
-  spose(S, hero, {swim = 0.4 + t * 0.8, headPitch = -6 + 2 * sin(t * 1.3)})
+  local sg = 9.5 * (lt + 0.5) + 2.5 * sm(-0.5, 1.5, lt)
+  if hero and S._p0 then hero:PivotTo(S._p0 * CF(0, 0, -sg)) end
+  spose(S, hero, {swim = 0.4 + t * 1.6, rise = 0.82 + 0.02 * sin(t * 5), arc = 0.12, headPitch = -6 + 3 * sin(t * 3.1)})
   for _, a in ipairs(S._army) do spose(S, a[1], {swim = a[2] + t * 1.1, rise = a[3] + 0.03 * sin(t * 2 + a[2])}) end
-  riderTick(S, t)
-  local H = mark(S, "heroHead")
-  local u = sm(-0.5, dur + 0.5, lt)
-  local pos = H + V3(14 - 1.5 * u, -6 + 1.2 * u, -20 + 2.5 * u)
-  return look(pos, H + V3(-2, 5, 12)), 70, 0.0015
-end, {need = {"HeroSerp"}, focus = 40, focusR = 400, far = 0.04, probe = 8,
+  local H0 = mark(S, "heroHead")
+  local Hn = H0 + V3(0, 0, -sg)
+  -- the crane: low in front of the snout -> up past the right eye -> level with the hero (fast, an ease-out that still moves at the cut)
+  local x = clamp((lt + 0.02) / 0.96, 0, 1)
+  local u = 1 - (1 - x) ^ 1.7
+  -- mostly world-fixed at first (the head rushes at the lens), locked to the head by the cut
+  local base = H0:Lerp(Hn, 0.3 + 0.7 * u)
+  local cam = base + bez3(V3(8, -3, -34), V3(13, -1, -24), V3(8, 5, -15), V3(3.6, 7.0, -10.5), u)
+  local aim = (Hn + V3(-1, 3.5, 4)):Lerp(Hn + V3(-0.6, 6.0, 3.5), u)
+  riderTick(S, t, cam)
+  cloakSnap(S, t, 14)
+  local fx = S._fx
+  if fx and hero then
+    local hd = hero.Head
+    fx.Chin.CFrame = hd.CFrame * CF(0, -hd.Size.Y * 0.45, -hd.Size.Z * 0.3)
+    fx.Crest.CFrame = hd.CFrame * CF(0, hd.Size.Y * 0.2, hd.Size.Z * 0.2) * ANG(rad(-60), 0, 0)
+  end
+  return look(cam, aim), lerp(64, 56, u), 0.0018
+end, {need = {"HeroSerp"}, focus = function(lt) return lerp(24, 11, clamp(lt / 0.95, 0, 1)) end, focusR = 400, far = 0.04, probe = 8,
   init = function(S)
-    riderInit(S)
+    heroInit(S)
     S._army = {}
     for _, m in ipairs(serpents(S, "Army")) do S._army[#S._army + 1] = {m, m:GetAttribute("swim") or 0, m:GetAttribute("rise") or 0.8} end
     for _, d in ipairs(S.stage:GetChildren()) do if d.Name:sub(1, 9) == "WallSpray" then for _, e in ipairs(d:GetChildren()) do if e:IsA("ParticleEmitter") then e.Rate = (e.Name == "Mist") and 6 or 30 end end end end
+    -- water pouring off the chin and spray thrown back off the crest as it surges
+    S._fx = openFX(S, {{name = "Chin", size = V3(10, 2, 8), rate = 90, dir = Enum.NormalId.Bottom, v0 = 2, v1 = 8, acc = V3(0, -34, 0), spread = 40},
+      {name = "Crest", size = V3(9, 1, 6), rate = 70, dir = Enum.NormalId.Top, v0 = 10, v1 = 24, acc = V3(0, -20, 18), spread = 30, s0 = 0.6, s1 = 0.15}})
+  end})
+
+-- ================= 602  the weakest kid gets  (side-on at sea level: the serpent knifes west through bright water, the harbor small on the horizon) =================
+mk(602, "ff_gold", function(lt, dur, S, t)
+  local hero = act(S, "HeroSerp")
+  local v = 26
+  if hero and S._p0 then hero:PivotTo(S._p0 + V3(-v * (lt + 0.5), 0, 0)) end
+  spose(S, hero, {swim = 0.3 + t * 3.2, rise = 0.22 + 0.015 * sin(t * 6), arc = 0.02, headPitch = -4 + 2 * sin(t * 4)})
+  local hd = hero and hero.Head
+  local hp = hd and hd.Position or V3(64100, 22, -1480)
+  local x = clamp((lt + 0.5) / (dur + 1), 0, 1)
+  local cam = hp + V3(lerp(7, 2, x), -17.6 + 0.5 * sin(t * 7), lerp(31, 27, x))
+  riderTick(S, t, cam)
+  cloakSnap(S, t, 16)
+  local fx = S._fx
+  if fx then
+    fx.Bow.CFrame = CF(hp.X + 7, 0.6, hp.Z)
+    fx.Wake.CFrame = CF(hp.X + 26, 0.6, hp.Z + 1)
+    fx.Wake2.CFrame = CF(hp.X + 52, 0.6, hp.Z + 2)
+  end
+  return look(cam, hp + V3(-6, 3.5, -2)), 64, 0.0025
+end, {need = {"HeroSerp"}, focus = 30, focusR = 400, far = 0.04,
+  init = function(S)
+    heroInit(S)
+    S._fx = openFX(S, {{name = "Bow", size = V3(6, 1, 10), rate = 110, v0 = 12, v1 = 26, acc = V3(0, -30, 0), spread = 35},
+      {name = "Wake", size = V3(14, 1, 10), rate = 80, v0 = 6, v1 = 14, acc = V3(10, -28, 0), spread = 45},
+      {name = "Wake2", size = V3(18, 1, 12), rate = 50, v0 = 4, v1 = 10, acc = V3(10, -28, 0), spread = 50}})
+  end})
+
+-- ================= 603  pushed out to sea on a raft.  (over his shoulder from the serpent's head, high above: the packed pier far below, the tiny raft at its tip) =================
+mk(603, "ff_gold", function(lt, dur, S, t)
+  local hero = act(S, "HeroSerp")
+  spose(S, hero, {swim = 0.4 + t * 0.9, rise = 0.82 + 0.012 * sin(t * 2.2), arc = 0.12, headPitch = -10 + 1.5 * sin(t * 1.7), headYaw = 2 * sin(t * 1.1)})
+  opening(S, t)
+  tick(S, S._cr, t)
+  local R = mark(S, "raft") or V3(64000, 5.6, -1856)
+  local rd = act(S, "HeroSerp_Rider")
+  local rh = (rd and rd:FindFirstChild("Head") and rd.Head.Position) or (mark(S, "heroHead") + V3(0, 6, 0))
+  riderTick(S, t, R)
+  cloakSnap(S, t, 10)
+  local u = sm(-0.5, dur + 0.5, lt)
+  local cam = (rh + V3(3.4, 1.9, 5.6)):Lerp(rh + V3(4.6, 0.7, 1.9), u)
+  local aim = (R + V3(0, 3, 10)):Lerp(R + V3(0, 3, 2), u)
+  return look(cam, aim), lerp(60, 54, u), 0.0012
+end, {need = {"HeroSerp", "HeroKid"}, focus = 140, focusR = 300, far = 0.02,
+  init = function(S)
+    heroInit(S)
+    openingInit(S, {{"laugh", 4}, {"point", 3}, {"idle", 1}}, nil, 300, 1.6, "overlooked")
   end})
 
 -- ================= 615  Then an eye opened under the water.  (underwater, looking up: the raft a silhouette in the moon; the eye opens on "opened") =================
