@@ -54,7 +54,7 @@ function H.pose(m, spec)
   if running() then
     local mm = motors(m)
     local seen = {}
-    for k, v in pairs(spec) do local n = JN[k] or k; local j = mm[n]; if j then j.Transform = ANG(v[1] or 0, v[2] or 0, v[3] or 0); seen[n] = true end end
+    for k, v in pairs(spec) do local n = JN[k] or k; local j = mm[n]; if j then j.Transform = CF(v[4] or 0, v[5] or 0, v[6] or 0) * ANG(v[1] or 0, v[2] or 0, v[3] or 0); seen[n] = true end end
     for n, j in pairs(mm) do if not seen[n] then j.Transform = CF() end end
   else
     CA.pose(m, spec)
@@ -66,12 +66,13 @@ function H.mix(a, b, x, t, seed)
   for k in pairs(a or {}) do keys[k] = true end; for k in pairs(b or {}) do keys[k] = true end
   for k in pairs(keys) do
     local va, vb = (a and a[k]) or {0, 0, 0}, (b and b[k]) or {0, 0, 0}
-    out[k] = {lerp(va[1] or 0, vb[1] or 0, x), lerp(va[2] or 0, vb[2] or 0, x), lerp(va[3] or 0, vb[3] or 0, x)}
+    out[k] = {lerp(va[1] or 0, vb[1] or 0, x), lerp(va[2] or 0, vb[2] or 0, x), lerp(va[3] or 0, vb[3] or 0, x),
+      lerp(va[4] or 0, vb[4] or 0, x), lerp(va[5] or 0, vb[5] or 0, x), lerp(va[6] or 0, vb[6] or 0, x)}
   end
   if t then
     local br = sin(t * 2.4 + (seed or 0)) * 0.03
-    out.neck = out.neck or {0, 0, 0}; out.neck = {out.neck[1] + br, out.neck[2], out.neck[3]}
-    out.waist = out.waist or {0, 0, 0}; out.waist = {out.waist[1] - br * 0.5, out.waist[2], out.waist[3]}
+    out.neck = out.neck or {0, 0, 0}; out.neck = {out.neck[1] + br, out.neck[2], out.neck[3], out.neck[4], out.neck[5], out.neck[6]}
+    out.waist = out.waist or {0, 0, 0}; out.waist = {out.waist[1] - br * 0.5, out.waist[2], out.waist[3], out.waist[4], out.waist[5], out.waist[6]}
   end
   return out
 end
@@ -80,8 +81,8 @@ H.P = P
 -- add (sum) pose specs
 function H.add(a, b)
   local out = {}
-  for k, v in pairs(a) do out[k] = {v[1] or 0, v[2] or 0, v[3] or 0} end
-  for k, v in pairs(b or {}) do local o = out[k] or {0, 0, 0}; out[k] = {o[1] + (v[1] or 0), o[2] + (v[2] or 0), o[3] + (v[3] or 0)} end
+  for k, v in pairs(a) do out[k] = {v[1] or 0, v[2] or 0, v[3] or 0, v[4] or 0, v[5] or 0, v[6] or 0} end
+  for k, v in pairs(b or {}) do local o = out[k] or {0, 0, 0, 0, 0, 0}; out[k] = {o[1] + (v[1] or 0), o[2] + (v[2] or 0), o[3] + (v[3] or 0), (o[4] or 0) + (v[4] or 0), (o[5] or 0) + (v[5] or 0), (o[6] or 0) + (v[6] or 0)} end
   return out
 end
 -- a stroll cycle (hands in pockets): phase in cycles

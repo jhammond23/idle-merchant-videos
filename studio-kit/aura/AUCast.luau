@@ -58,7 +58,8 @@ CA.J = J
 local RunSvc = game:GetService("RunService")
 function CA.pose(m, spec)
   local rots = {}
-  for k, v in pairs(spec) do rots[J[k] or k] = ANG(v[1] or 0, v[2] or 0, v[3] or 0) end
+  -- v = {rx, ry, rz [, tx, ty, tz]}: the optional translation (studs, joint frame) lets a pose sink a shoulder (12-13 reshoot)
+  for k, v in pairs(spec) do rots[J[k] or k] = CF(v[4] or 0, v[5] or 0, v[6] or 0) * ANG(v[1] or 0, v[2] or 0, v[3] or 0) end
   if RunSvc:IsRunning() then
     for _, d in ipairs(m:GetDescendants()) do
       if (d:IsA("AnimationConstraint") or d:IsA("Motor6D")) then d.Transform = rots[d.Name] or CF() end
@@ -312,7 +313,21 @@ local PX = {
   palmOut = {neck = {0.3, 0, 0}, rs = {1.1, 0, 0.2}, re = {0.9, 0, 0}, ls = {0.1, 0, -0.1}},
   readBook = {neck = {-0.35, 0, 0}, waist = {-0.15, 0, 0}, rs = {0.9, 0, 0.2}, re = {1.2, 0, 0}, ls = {0.6, 0, -0.2}, le = {1.0, 0, 0}},
 }
+-- 12-13 reshoot: the shoulders SINK a little in the hands-in-pockets poses (inward and down, studs in the shoulder joint's torso-aligned
+-- frame), so the top of the knit sleeve tucks into the tunic's shoulder instead of standing above it with a V of background between
+-- (seen at the s946 three-quarter angle). Tunable in Edit with workspace attribute AUSHT = "dx dy".
+do
+  local a = workspace:GetAttribute("AUSHT"); local q = {}
+  if type(a) == "string" then for w in a:gmatch("[%-%d%.]+") do q[#q + 1] = tonumber(w) end end
+  local dx, dy = q[1] or CA.SHDX or 0.1, q[2] or CA.SHDY or 0.12
+  CA.SHSINK = {dx, dy}
+  local function sink(v, side) return {v[1], v[2], v[3], side * dx, -dy, 0} end
+  PX.pockets.rs = sink(PX.pockets.rs, -1); PX.pockets.ls = sink(PX.pockets.ls, 1)
+  PX.lean.rs = sink(PX.lean.rs, -1)
+end
 for k, v in pairs(PX) do CA.POSES[k] = v end
+-- the hero's touch keeps the left hand in its pocket (sunk shoulder too)
+CA.POSES.heroTouch.ls = {CA.POSES.heroTouch.ls[1], CA.POSES.heroTouch.ls[2], CA.POSES.heroTouch.ls[3], CA.SHSINK[1], -CA.SHSINK[2], 0}
 
 -- ===== the stable boy's face: HeroFaceKit + AUFaces (his own half-lidded set; EditableImages, nothing uploaded) =====
 function CA.heroFace(m, name)
