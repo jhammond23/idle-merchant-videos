@@ -846,7 +846,7 @@ mk(602, "ff_gold", function(lt, dur, S, t)
   local hd = hero and hero.Head
   local hp = hd and hd.Position or V3(64100, 22, -1480)
   local x = clamp((lt + 0.5) / (dur + 1), 0, 1)
-  local cam = V3(hp.X + lerp(6, 1, x), 2.6 + 0.35 * sin(t * 7), hp.Z + lerp(22, 19, x))      -- at sea level, riding beside it
+  local cam = V3(hp.X + lerp(4, 0, x), 3.2 + 0.35 * sin(t * 7), hp.Z + lerp(27, 24, x))      -- at sea level, riding beside it (the harbor sits right behind him)
   riderTick(S, t, cam)
   cloakSnap(S, t, 16)
   local fx = S._fx
@@ -855,7 +855,7 @@ mk(602, "ff_gold", function(lt, dur, S, t)
     fx.Wake.CFrame = CF(hp.X + 26, 0.6, hp.Z + 1)
     fx.Wake2.CFrame = CF(hp.X + 52, 0.6, hp.Z + 2)
   end
-  return look(cam, V3(hp.X + 2.5, hp.Y + 6.5, hp.Z - 4)), 62, 0.0025
+  return look(cam, V3(hp.X + 1, hp.Y + 5.5, hp.Z - 6)), 60, 0.0025
 end, {need = {"HeroSerp"}, focus = 30, focusR = 400, far = 0.04,
   init = function(S)
     heroInit(S)
