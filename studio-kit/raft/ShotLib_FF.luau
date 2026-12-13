@@ -876,7 +876,7 @@ mk(603, "ff_gold", function(lt, dur, S, t)
   riderTick(S, t, R)
   cloakSnap(S, t, 10)
   local u = sm(-0.5, dur + 0.5, lt)
-  local cam = (rh + V3(3.4, 1.9, 5.6)):Lerp(rh + V3(4.6, 0.7, 1.9), u)
+  local cam = (rh + V3(4.0, 2.8, 7.8)):Lerp(rh + V3(5.4, 1.5, 3.6), u)
   local aim = (R + V3(0, 3, 10)):Lerp(R + V3(0, 3, 2), u)
   return look(cam, aim), lerp(60, 54, u), 0.0012
 end, {need = {"HeroSerp", "HeroKid"}, focus = 140, focusR = 300, far = 0.02,
