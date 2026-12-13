@@ -91,11 +91,11 @@ end, {init = function(S)
     end
     S._cGlint = gl
     local rng = Random.new(808); local pg = {}
-    for i = 1, 9 do
-      local q = X.bird(f, rng:NextNumber(0.95, 1.2))
+    for i = 1, 5 do
+      local q = X.bird(f, rng:NextNumber(0.85, 1.0))
       local side = (i % 2 == 0) and 1 or -1
-      local an = rad(rng:NextNumber(-170, -10) + (side > 0 and 0 or 0)); local rr = rng:NextNumber(3.5, 7.5)
-      pg[i] = {q = q, off = V3(cos(an) * rr, rng:NextNumber(3.2, 8.5), sin(an) * rr * 0.8 + 0.6),
+      local an = (side > 0) and rad(rng:NextNumber(-48, -14)) or rad(rng:NextNumber(-166, -132)); local rr = rng:NextNumber(3.2, 5.6)
+      pg[i] = {q = q, off = V3(cos(an) * rr, rng:NextNumber(2.4, 5.4), sin(an) * rr * 0.8 + 0.6),
         dir = V3(rng:NextNumber(-1, 1), rng:NextNumber(0.1, 0.5), rng:NextNumber(-1, 1)).Unit, flap = rng:NextNumber(-0.5, 0.9), roll = rng:NextNumber(-20, 20)}
     end
     S._cPig = pg
