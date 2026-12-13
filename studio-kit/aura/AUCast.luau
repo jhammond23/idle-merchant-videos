@@ -460,8 +460,14 @@ function CA.specs(m)
   local h = m:FindFirstChild("Head"); if not h then return end
   local s = h.Size
   for _, sx in ipairs({-1, 1}) do
-    local rim = part(m, "SpecRim", V3(0.06, 0.34, 0.34), CF(), C(200, 160, 70), M.Metal, CYLT); CA.weld(m, "Head", rim, CF(sx * s.X * 0.17, s.Y * 0.08, -s.Z * 0.52) * ANG(0, rad(90), 0))
-    local gl = part(m, "SpecGlass", V3(0.03, 0.28, 0.28), CF(), C(220, 230, 240), M.Glass, CYLT); gl.Transparency = 0.6; gl.Reflectance = 0.3; CA.weld(m, "Head", gl, CF(sx * s.X * 0.17, s.Y * 0.08, -s.Z * 0.53) * ANG(0, rad(90), 0))
+    -- Gate B: a real wire rim (a ring of short brass segments), not a solid metal disc over the eye; clear glass so her eyes read
+    local cx, cy = sx * s.X * 0.17, s.Y * 0.08
+    for i = 0, 11 do
+      local a = i * math.pi / 6
+      local seg = part(m, "SpecRim", V3(0.088, 0.03, 0.03), CF(), C(200, 160, 70), M.Metal)
+      CA.weld(m, "Head", seg, CF(cx + 0.16 * math.cos(a), cy + 0.16 * math.sin(a), -s.Z * 0.52) * ANG(0, 0, a + math.pi / 2))
+    end
+    local gl = part(m, "SpecGlass", V3(0.02, 0.3, 0.3), CF(), C(226, 232, 240), M.SmoothPlastic, CYLT); gl.Transparency = 0.93; gl.Reflectance = 0; gl.CastShadow = false; CA.weld(m, "Head", gl, CF(cx, cy, -s.Z * 0.53) * ANG(0, rad(90), 0))
   end
   local br = part(m, "SpecBridge", V3(0.14, 0.04, 0.04), CF(), C(200, 160, 70), M.Metal); CA.weld(m, "Head", br, CF(0, s.Y * 0.1, -s.Z * 0.54))
 end
