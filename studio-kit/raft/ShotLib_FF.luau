@@ -815,7 +815,7 @@ mk(601, "ff_f0", function(lt, dur, S, t)
   local u = 1 - (1 - x) ^ 1.7
   -- mostly world-fixed at first (the head rushes at the lens), locked to the head by the cut
   local base = H0:Lerp(Hn, 0.3 + 0.7 * u)
-  local cam = base + bez3(V3(8, -3, -34), V3(13, -1, -24), V3(8, 5, -15), V3(3.6, 7.0, -10.5), u)
+  local cam = base + bez3(V3(7, -1.5, -27), V3(12.5, 0, -20), V3(8, 5, -14), V3(3.6, 7.0, -10.5), u)
   local aim = (Hn + V3(-1, 3.5, 4)):Lerp(Hn + V3(-0.6, 6.0, 3.5), u)
   riderTick(S, t, cam)
   cloakSnap(S, t, 14)
