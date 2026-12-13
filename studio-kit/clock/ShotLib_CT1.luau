@@ -119,13 +119,13 @@ local function herm(keys, t)       -- {{t, v}, ...}: cubic Hermite with Catmull-
   local t0, t1 = keys[i][1], keys[i + 1][1]; local h = t1 - t0; local u = (t - t0) / h; local u2, u3 = u * u, u * u * u
   return keys[i][2] * (2 * u3 - 3 * u2 + 1) + tg(i) * (h * (u3 - 2 * u2 + u)) + keys[i + 1][2] * (3 * u2 - 2 * u3) + tg(i + 1) * (h * (u3 - u2))
 end
-local KID802 = O + V3(-24, 0, -30)            -- the kid far below in the square, looking up at the clock
+local KID802 = O + V3(0.8, 0, -27.2)          -- the kid far below, on the XII stone of the paved clock dial in the square, looking up at the clock
 -- camera keys, relative to the hub (the dial faces +Z): {lt, cam, aim (Vector3 rel hub) or {yaw, pitch} (deg), V, roll}
 local K802 = {
   {-0.20, V3(1.95, -2.7, 2.45), V3(0.0, 2.2, 0.1), 64, 10},
   {0.00, V3(1.85, -1.5, 2.35), V3(-0.05, 3.6, 0.1), 63, 8},
   {0.40, V3(1.45, 2.7, 2.25), V3(-0.5, 7.6, 0.2), 61, 3},
-  {0.80, V3(-0.7, 6.5, 2.7), V3(-2.7, 9.6, 0.4), 60, -6},
+  {0.80, V3(-1.3, 6.3, 3.3), V3(-3.0, 9.4, 0.4), 60, -6},
   {1.10, V3(-2.6, 8.4, 2.6), V3(-0.6, 9.9, 1.3), 58, -9},
   {1.45, V3(-1.3, 9.5, 4.6), V3(0.2, 9.8, 1.4), 57, -2},
   {1.85, V3(1.5, 10.5, 3.7), V3(0.0, 11.0, 0.2), 57, 6},
@@ -322,11 +322,11 @@ end, {far = 0.0, focus = 8, focusR = 50, over = {dof = false}, init = function(S
   local fe = {}
   for i = 1, 6 do
     local p = Instance.new("Part"); p.Name = "Feather"; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
-    p.Material = Enum.Material.SmoothPlastic; p.Color = (i % 3 == 0) and C(150, 150, 168) or C(238, 238, 244); p.Size = V3(0.05, 0.32, 0.95) * rng:NextNumber(0.85, 1.15)
+    p.Material = Enum.Material.SmoothPlastic; p.Color = (i % 3 == 0) and C(150, 150, 168) or C(238, 238, 244); p.Size = V3(0.03, 0.2, 0.62) * rng:NextNumber(0.85, 1.15)
     local sm_ = Instance.new("SpecialMesh"); sm_.MeshType = Enum.MeshType.Sphere; sm_.Parent = p
     p.CFrame = CF(0, -500, 0); p.Parent = f
     fe[i] = {p = p, o = V3(rng:NextNumber(-0.6, 1.6), 9.9 + rng:NextNumber(-0.3, 0.5), 2.0 + rng:NextNumber(0, 0.8)), ph = rng:NextNumber(0, 6.28),
-      vx = rng:NextNumber(-0.6, 0.8), vz = rng:NextNumber(1.2, 2.2), dl = rng:NextNumber(0, 0.15)}
+      vx = rng:NextNumber(-0.6, 0.8), vz = rng:NextNumber(0.4, 1.0), dl = rng:NextNumber(0, 0.15)}
   end
   S._cFe = fe
 end})
