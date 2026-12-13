@@ -359,7 +359,7 @@ mk(941, "au_night", function(lt, dur, S, t)
   local drop = sm(T.bookDrop - 0.05, T.bookDrop + 0.4, t)
   if rd then
     H.place(rd, (cf0 * CF(0, 0, 2.3)).Position, (cf0 * CF(0, 0, -6)).Position)
-    pose(rd, mix(add(P.stand, {neck = {-0.12, 0, 0}, rs = {0.9, 0, 0.1}, re = {0.6, 0, 0}}), P.handsMouth, sm(T.bookDrop - 0.2, T.bookDrop + 0.2, t), lt, 1))
+    pose(rd, mix(add(P.stand, {neck = {-0.12, 0, 0}, rs = {0.9, 0, 0.1}, re = {0.6, 0, 0}}), P.handsMouthR, sm(T.bookDrop - 0.2, T.bookDrop + 0.2, t), lt, 1))
     H.fc(rd, {JawDrop = 0.35 * drop, LeftUpperLidRaiser = 0.4 + 0.6 * drop, RightUpperLidRaiser = 0.4 + 0.6 * drop, LeftBrowRaiser = 0.5 + 0.5 * drop, RightBrowRaiser = 0.5 + 0.5 * drop})
     H.key(rd, 0.7, C(226, 230, 255))
   end
@@ -394,7 +394,7 @@ mk(942, "au_night", function(lt, dur, S, t)
   local hands = 1 - sm(0.5, 0.8, lt)
   if rd then
     H.place(rd, rp, rp + toH * 10)
-    pose(rd, mix(P.stand, P.handsMouth, hands, lt, 1))
+    pose(rd, mix(P.stand, P.handsMouthR, hands, lt, 1))
     H.talk(rd, t, "Reader", {LeftUpperLidRaiser = 0.8, RightUpperLidRaiser = 0.8, LeftInnerBrowRaiser = 0.9, RightInnerBrowRaiser = 0.9})
     H.key(rd, 0.8, C(226, 230, 255))
   end

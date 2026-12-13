@@ -302,6 +302,8 @@ local PX = {
   gripRail = {neck = {-0.25, 0, 0}, waist = {-0.3, 0, 0}, rs = {1.2, 0, 0.3}, re = {0.6, 0, 0}, ls = {1.2, 0, -0.3}, le = {0.6, 0, 0}},
   -- townsfolk
   handsMouth = {neck = {0.05, 0, 0}, rs = {1.2, 0, -0.4}, re = {2.3, 0, 0}, ls = {1.2, 0, 0.4}, le = {2.3, 0, 0}},
+  -- the aura-reader's version (12-13): arms a little further forward so her forearms clear her fitted shawl
+  handsMouthR = {neck = {0.05, 0, 0}, rs = {1.45, 0, -0.3}, re = {2.2, 0, 0}, ls = {1.45, 0, 0.3}, le = {2.2, 0, 0}},
   backAway = {neck = {0.2, 0, 0}, waist = {0.2, 0, 0}, rs = {0.9, 0, 0.5}, re = {1.4, 0, 0}, ls = {0.9, 0, -0.5}, le = {1.4, 0, 0}, rh = {-0.4, 0, 0}, lh = {0.3, 0, 0}, rk = {-0.3, 0, 0}},
   shieldUp = {neck = {0.1, 0, 0}, ls = {1.6, 0, -0.5}, le = {1.4, 0, 0}, rs = {0.2, 0, 0.2}, re = {0.6, 0, 0}},
   spearHold = {rs = {0.35, 0, 0.12}, re = {1.0, 0, 0}, ls = {0.15, 0, -0.25}, le = {0.6, 0, 0}},
