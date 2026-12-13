@@ -330,3 +330,13 @@ Beats, words, cut times and the shot list unchanged. Eight shots rebuilt as the 
 - **Light and town:** presets re-graded (lower ambient, near-neutral saturation, more specular, crisp sun shadows, deeper haze; after the sky event the sun sits low at clock 16). `AULook.dress()` added chimney smoke, warm window lights, laundry lines, edge clutter with contact shadows, prop shadows, terrain hills, real materials on the far town; banners, pennants and laundry move in the wind; birds wheel.
 - **Effects:** s925 a crack of light runs up the stone (moving shadow-casting light), thick slate fragments fly on gravity, bounce and rest, a lit dust plume billows. s933 the sky event drains the sun (lower, softer, longer shadows), cools the ambient, stars come out.
 - **Slow motion:** `AULife.slow` maps story time to action time inside a fixed shot (the voice clock never moves); emitters follow (`_G.AUTS`, which also fixes particles that used to run Slow-times too fast). s901 runs at 32 % from frame 0, s925 at 30 % from "cracked".
+
+## Builder changes at Gate B (12-13, builder #2)
+- Slow motion for the rock moments is one table, `H.SLOWMO` in AUShot (the shot gets slowed story time; the camera keeps real time): 926 .42, 927 .42, 928 .6, 929 .45, 930 .5 (anchored on "lit"), 931 .6, 940 .45, 947 .5, 948 .5 (anchored on touchdown), 957 .35 ramp from "anymore". 901 (.32) and 925 (.30) keep their own. 946 is NOT slowed (its lip sync runs to 83.63).
+- s913 horse: head in profile over the half-door (yaw 50), small dark eyes, no sclera ring, no stick reins or floating saddle bits.
+- s918 laugh: smile + squeezed lids + open mouth (castFace "laugh").
+- s925 crack: no white hairline seam, split glow .12, a shadow-casting cool light inside the seam, darker dust plume.
+- s928: no pebble across the prince's face at the end.
+- Post-drain prince: grey twin tabard (fitted cloth keeps its baked colour, so white-built twins are swapped in after the drain); drained characters' live faces are drawn grey.
+- Aura-reader: wire-rim spectacles with clear lenses (the old rims were solid discs over her eyes).
+- Mix: slow-heavy-rock at 0.0, 41.676-54.9, 69.288-71.25, 83.136-86.9, 104.643-end, ducked under the voice with a 1-4 kHz dip; other beds -2 dB (-9 dB under the rock).
