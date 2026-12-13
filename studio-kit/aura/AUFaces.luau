@@ -265,7 +265,7 @@ function F.live(decal, p)
   end
   decal.TextureContent = Content.fromObject(st.img)
   local key = table.concat({q(p.lidL, 0.03), q(p.lidR, 0.03), q(p.gx, 1), q(p.gy, 1), q(p.lift, 1), q(p.cock, 1), q(p.furrow, 0.1),
-    q(p.j, 0.04), q(p.r, 0.1), q(p.w, 0.1), q(p.s, 0.05), q(p.press, 0.2), p.silver and 1 or 0, q(p.sm, 0.05), q(p.fr, 0.05), q(p.worry, 0.1), p.sid or ""}, ",")
+    q(p.j, 0.04), q(p.r, 0.1), q(p.w, 0.1), q(p.s, 0.05), q(p.press, 0.2), p.silver and 1 or 0, q(p.sm, 0.05), q(p.fr, 0.05), q(p.worry, 0.1), p.sid or "", p.grey and 1 or 0}, ",")
   if st.key == key then return end
   st.key = key
   buffer.fill(st.buf, 0, 0)
@@ -279,6 +279,16 @@ function F.live(decal, p)
   ellipse(b, 192, 246, 30, 8, {170, 120, 110}, nil, 0.10)
   ellipse(b, 366, 246, 30, 8, {170, 120, 110}, nil, 0.10)
   eyes2(st.buf, p); brows2(st.buf, p); mouthP(st.buf, p)
+  if p.grey then      -- Gate B: a drained townsperson's face is grey too (iris, lips, blush), only the hero keeps colour
+    local bf = st.buf
+    for y = 180, 470 do for x = 90, 470 do
+      local i = (y * N + x) * 4
+      if buffer.readu8(bf, i + 3) > 0 then
+        local l = math.floor(0.3 * buffer.readu8(bf, i) + 0.59 * buffer.readu8(bf, i + 1) + 0.11 * buffer.readu8(bf, i + 2))
+        buffer.writeu8(bf, i, l); buffer.writeu8(bf, i + 1, l); buffer.writeu8(bf, i + 2, math.min(255, l + 3))
+      end
+    end end
+  end
   st.img:WritePixelsBuffer(Vector2.zero, Vector2.new(N, N), st.buf)
 end
 

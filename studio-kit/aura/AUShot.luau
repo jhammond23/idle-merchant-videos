@@ -592,6 +592,7 @@ function H.world(S, t, o)
   if a.split <= 0 then X.seam(a.seam, 1) end
   -- the drain
   H.drain(o.drainR or a.drainR)
+  _G.AUDRAINR = (o.drainR or a.drainR) or 0; _G.AUSQ = O      -- Gate B: live faces inside the grey radius are drawn grey too
   -- the black sky
   local sk = H.sky()
   X.skySet(sk, o.sky or a.sky, o.skyEdge or 40, o.skyShow or sm(T.drain, T.drain1 + 0.4, t), t)
@@ -620,6 +621,7 @@ function H.world(S, t, o)
     S._greyed = true
     X.greyNow(S.stage, function(d) local h = S.stage:FindFirstChild("Hero"); return (h and d:IsDescendantOf(h)) end)
     -- Gate B: fitted cloth keeps its baked colour when recoloured -> swap in the white-built twins, tinted grey
+    for _, m in ipairs(S.stage:GetChildren()) do if m:IsA("Model") and m.Name ~= "Hero" then m:SetAttribute("Grey", true) end end
     for _, d in ipairs(S.stage:GetDescendants()) do
       if d:IsA("BasePart") and d:GetAttribute("GreyTwin") then
         local m = d.Parent; local idx = d:GetAttribute("ClothIdx")

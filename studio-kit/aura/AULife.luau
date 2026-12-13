@@ -331,11 +331,15 @@ function L.castFace(m, o)
   local j, r, w, on = 0, 0, 0, false
   if o.talk then j, r, w, on = L.lip(o.talk, o.t or ta) end
   local lid = lerp(g("lid", 0.28), 1, bl)
+  local grey = m:GetAttribute("Grey") == true
+  if not grey and (_G.AUDRAINR or 0) > 0 and _G.AUSQ and m:IsDescendantOf(workspace) and not m:GetAttribute("IsHero") then
+    local pv = m:GetPivot().Position; grey = Vector3.new(pv.X - _G.AUSQ.X, 0, pv.Z - _G.AUSQ.Z).Magnitude < _G.AUDRAINR
+  end
   local st = L.STYLE[m.Name] or (m.Name:match("^Guard") and L.STYLE.Guard) or {iris = {80 + floor(seed * 37) % 60, 66 + floor(seed * 23) % 40, 46}, browC = {86, 60, 42}}
   AF.live(d, {lidL = lid, lidR = lid, gx = clamp((gx + dx * 0.35) * 9, -11, 11), gy = clamp((-gy * 0.6 + dy * 0.35) * 7, -8, 8), lift = g("lift", 0), cock = g("cock", 2),
     furrow = g("furrow", 0), worry = g("worry", 0), j = on and clamp(math.max(j * 1.05 * (o.gain or 1), g("j", 0) * 0.5), 0, 1) or g("j", 0), r = on and r or g("r", 0),
     w = on and w or g("w", 0), s = g("s", 0), sm = g("sm", 0), fr = g("fr", 0), press = (on and j < 0.05) and 1 or g("press", 0),
-    whites = true, iris = st.iris, browC = st.browC, old = st.old, sid = m.Name})
+    whites = true, iris = st.iris, browC = st.browC, old = st.old, sid = m.Name, grey = grey})
   m:SetAttribute("LiveFace", true)
 end
 
