@@ -124,9 +124,9 @@ local KID802 = O + V3(0.8, 0, -27.2)          -- the kid far below, by the XII s
 local K802 = {
   {-0.20, V3(1.95, -2.7, 2.45), V3(0.0, 2.2, 0.1), 64, 10},
   {0.00, V3(1.85, -1.5, 2.35), V3(-0.05, 3.6, 0.1), 63, 8},
-  {0.40, V3(1.45, 2.7, 2.25), V3(-0.5, 7.6, 0.2), 61, 3},
-  {0.80, V3(-1.3, 6.3, 3.3), V3(-3.0, 9.4, 0.4), 60, -6},
-  {1.10, V3(-4.6, 9.0, 5.2), V3(-0.6, 9.9, 1.8), 58, -9},
+  {0.40, V3(1.6, 2.9, 2.7), V3(-1.4, 7.4, 0.2), 61, 3},
+  {0.80, V3(-1.8, 6.2, 3.6), V3(-3.2, 9.3, 0.4), 60, -6},
+  {1.10, V3(-4.4, 9.2, 5.4), V3(0.4, 10.1, 2.0), 58, -9},
   {1.45, V3(-1.6, 10.2, 7.4), V3(0.3, 10.0, 1.8), 57, -2},
   {1.85, V3(2.4, 11.4, 5.6), V3(0.0, 11.3, 0.2), 57, 6},
   {2.12, V3(3.2, 12.0, 3.2), V3(-0.3, 11.3, 0.1), 58, 4},
@@ -219,7 +219,7 @@ mk(802, "ct_noon", function(lt, dur, S, t)
   if pg then
     local s = pg.s
     local P0 = cc + V3(0.95, 10.2, 2.35)
-    local T0 = H.knob(4, 1.12)
+    local T0 = H.knob(4, 1.22)
     if lt < T0 then
       seen(pg, true)
       local wake = sm(T0 - 0.2, T0 - 0.05, lt)
@@ -233,10 +233,10 @@ mk(802, "ct_noon", function(lt, dur, S, t)
       local bp = hp + ld * (0.3 * s) - V3(0, 0.04 * s, 0)
       pg.p.Beak.CFrame = CFrame.lookAt(bp, bp + ld)
     else
-      local T1 = T0 + H.knob(5, 0.36)
+      local T1 = T0 + H.knob(5, 0.3)
       local ccf = cam802(cc, T1)
-      local tgt = ccf * CF(H.knob(6, 0.9), H.knob(7, -0.35), -0.4).Position
-      local C1 = P0 + V3(0.2, 0.9, 0.7)
+      local tgt = ccf * CF(H.knob(6, 0.3), H.knob(7, -0.12), -0.45).Position
+      local C1 = P0 + V3(0.1, 0.5, 1.2)
       local u = (lt - T0) / (T1 - T0)
       local p, vel
       if u <= 1 then
@@ -254,7 +254,7 @@ mk(802, "ct_noon", function(lt, dur, S, t)
     end
   end
   -- a puff of dust and a few feathers fall from the nest as the pigeon bursts off
-  local rel = H.knob(4, 1.12) + 0.03
+  local rel = H.knob(4, 1.22) + 0.03
   local du = S._cDu
   if du then
     for _, d in ipairs(du) do
@@ -262,9 +262,9 @@ mk(802, "ct_noon", function(lt, dur, S, t)
       if tt < 0 or tt > 1.1 then d.p.Transparency = 1; d.p.CFrame = CF(0, -500, 0)
       else
         local e = 1 - math.exp(-tt * 3.2)
-        d.p.Size = V3(1, 1, 1) * lerp(0.3, d.r, e)
-        d.p.CFrame = CF(cc + d.o + d.d * (1.5 * e) + V3(0, -0.9 * tt * tt, 0))
-        d.p.Transparency = lerp(0.5, 1, clamp(tt / 1.0, 0, 1) ^ 0.7)
+        d.p.Size = V3(1, 1, 1) * lerp(0.15, d.r, e)
+        d.p.CFrame = CF(cc + d.o + d.d * (1.8 * e) + V3(0, -0.7 * tt * tt, 0))
+        d.p.Transparency = lerp(0.62, 1, clamp(tt / 0.9, 0, 1) ^ 0.6)
       end
     end
   end
@@ -313,10 +313,10 @@ end, {far = 0.0, focus = 8, focusR = 50, over = {dof = false}, init = function(S
   -- the dust puff (soft balls) and the feathers, parked until the pigeon bursts off
   local rng = Random.new(802)
   local du = {}
-  for i = 1, 18 do
-    local d = V3(rng:NextNumber(-1, 1), rng:NextNumber(-0.7, 0.4), rng:NextNumber(0.1, 1)).Unit
-    local p = bare("NestDust", V3(0.3, 0.3, 0.3), C(rng:NextInteger(206, 226), rng:NextInteger(188, 204), rng:NextInteger(150, 166)), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
-    du[i] = {p = p, d = d, o = V3(rng:NextNumber(-1.2, 1.2), 9.2 + rng:NextNumber(-0.3, 0.3), 1.3 + rng:NextNumber(0.2, 1.2)), r = rng:NextNumber(0.45, 1.0), dl = rng:NextNumber(0, 0.12)}
+  for i = 1, 24 do
+    local d = V3(rng:NextNumber(-1, 1), rng:NextNumber(-0.2, 0.9), rng:NextNumber(0.1, 1)).Unit
+    local p = bare("NestDust", V3(0.3, 0.3, 0.3), C(rng:NextInteger(214, 232), rng:NextInteger(200, 214), rng:NextInteger(172, 188)), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+    du[i] = {p = p, d = d, o = V3(rng:NextNumber(-1.4, 1.6), 9.8 + rng:NextNumber(-0.2, 0.4), 1.6 + rng:NextNumber(0, 1.2)), r = rng:NextNumber(0.35, 0.8), dl = rng:NextNumber(0, 0.1)}
   end
   S._cDu = du
   local fe = {}
