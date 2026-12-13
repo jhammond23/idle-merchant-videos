@@ -566,6 +566,12 @@ function CA.buildHeroCloth()
   -- the rust neckerchief: a band round the base of the neck, a triangle on the chest (right of centre), a knot
   local nk = ut.CFrame:PointToObjectSpace(P.Head.NeckRigAttachment.WorldPosition)
   fit("UpperTorso", "Neckerchief", H.rust, FAB, V3(0.07, 0.05, 0.07), {{V3(1, CA.NECKD or 1.16, CA.NECKD or 1.16), CF(nk.X, top - 0.1, nk.Z) * ANG(0, 0, rad(90)), Enum.PartType.Cylinder}, box(V3(-3, top - 0.24, -3), V3(3, top + 0.3, 3))})
+  -- the neckerchief wrapped round the neck itself: fills the space under the rounded head (no floating head), up into the head's base
+  local hb0 = ut.CFrame:PointToObjectSpace(P.FaceHead.Position - V3(0, P.FaceHead.Size.Y / 2, 0)).Y
+  local nbH0, nbH1 = top - 0.06, math.max(top + 0.02, hb0 + (CA.NECKUP or 0.14))
+  local nbD = CA.NECKBAND or 0.72
+  local nb = part(F, "NeckBand", V3(nbH1 - nbH0, nbD, nbD), CF(), H.rust, FAB, CYLT); nb.Anchored = true; nb.CanQuery = false; nb.CanTouch = false; nb.CanCollide = false
+  nb:SetAttribute("Limb", "UpperTorso"); nb:SetAttribute("Off", CF(nk.X, (nbH0 + nbH1) / 2, nk.Z) * ANG(0, 0, rad(90)))
   local ta = rad(66)
   local apex = V3(u.X * 0.13, top - 0.62, 0)
   fit("UpperTorso", "NeckTri", H.rust, FAB, V3(0.04, 0, 0.04), {
