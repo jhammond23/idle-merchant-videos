@@ -77,7 +77,7 @@ mk(901, "au_f0", function(lt, dur, S, t)
     CA.handsIn(h, true)
     H.heroAura(S, h, ts, {storyT = ts, eyes = 1, trailLen = H.knob(18, 3.8), drift = V3(0, H.knob(19, 1.6), 0), curl = 0.7, wscale = 1.2,
       flow = V3(-d.X * 0.8, 0.55, -d.Z * 0.8), centreAt = function() return p end, poolAt = p, cam = cam, pool = 0, gold = false, rim = H.knob(20, 0.7),
-      gs = H.knob(26, 1.9), gop = H.knob(27, 2), topa = 1.7, starMult = 2.4, starR = 10})
+      gs = H.knob(26, 1.1), gop = H.knob(27, 1.05), topa = 1.2, starMult = 2.4, starR = 10})
     H.heroLive(h, la, {dist = dist, v = VN, add = {neck = {-0.05, rad(H.knob(11, 12)), 0.04}}, silver = true, lid = 0.4, smirk = 0.12, look = Vector2.new(-0.35, 0.15), wind = 0.9, seed = 9.4})
     head = (h:FindFirstChild("Head") and h.Head.Position) or head
   end
@@ -108,7 +108,7 @@ mk(901, "au_f0", function(lt, dur, S, t)
   local V = lerp(H.knob(7, 74), H.knob(8, 60), u)
   return look(cam, aim0:Lerp(aim1, u)), V, 0.0022
 end, {far = 0.1, focus = function(lt) return lerp(6.5, 3.6, 1 - (1 - clamp(lt / 1.62, 0, 1)) ^ 1.6) end, focusR = 30, pad = 0, camClear = 3,
-  over = {sat = 0.02}, init = function(S)
+  over = {sat = 0.02, bloom = 0.3, bthr = 1.6}, init = function(S)
   local hold = X.invis(X.sub("Props"), "SeamHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   local sl = {glows = {}, motes = {}}
   for k = 1, 14 do sl.glows[k] = X.bb(hold, "glow", 2, C(214, 226, 255), {br = 2.2, name = "SeamGlow"}) end

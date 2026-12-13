@@ -684,7 +684,7 @@ function H.horse(S, door, fdir, lt)
       if d:IsA("BasePart") then
         local n = d.Name:lower()
         if n:find("caparison") or n:find("breastplate") or n:find("crinet") or n:find("chanfron") or n:find("stirrup") or n:find("seat") or n:find("girth")
-          or n:find("piping") or n:find("hem") or n:find("heraldic") or n:find("brass") or n:find("rosette") or n:find("peytral") or n:find("saddle") or n:find("trim") or n:find("keeper") or n:find("lozenge") then
+          or n:find("piping") or n:find("hem") or n:find("heraldic") or n:find("brass") or n:find("rosette") or n:find("peytral") or n:find("saddle") or n:find("trim") or n:find("keeper") or n:find("lozenge") or d.Material == Enum.Material.Metal then
           d.Transparency = 1
         elseif d.Name == "EyeL" or d.Name == "EyeR" then d.Material = Enum.Material.SmoothPlastic; d.Color = Color3.fromRGB(34, 24, 20)
         elseif n:find("catchlight") then d.Material = Enum.Material.SmoothPlastic; d.Color = Color3.fromRGB(230, 230, 230); d.Size = d.Size * 0.6
