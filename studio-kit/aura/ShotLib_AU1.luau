@@ -49,8 +49,16 @@ mk(901, "au_f0", function(lt, dur, S, t)
   -- the wave: linear (a constant fast race outward), from just in front of the lens to well past the stone's far side
   local R = lerp(H.knob(21, 27), H.knob(22, 54), clamp(lt / 1.62, 0, 1.1))
   H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 40), drainR = R, splitGlow = 1.3})
-  -- a faint silver line on the cobbles at the wavefront (the boom's ring image, no dust), so the racing ring reads
-  local rg = H.boom(); X.boomSet(rg, O, math.max(0.1, R - 3), H.knob(23, 0.5)); for _, q in ipairs(rg.puffs or {}) do q.e.Rate = 0 end
+  -- the wavefront: a ring of soft silver glows skimming the cobbles at the edge of the grey (camera-facing, so it reads from a low lens)
+  local wf = S._wave
+  if wf then
+    for k, g in ipairs(wf) do
+      local a = (k - 0.5) / #wf * 2 * pi
+      local rr = R - 0.6
+      local tw = 0.5 + 0.5 * sin(lt * 9 + k * 1.7)
+      X.bbSet(g, O + V3(cos(a) * rr, H.knob(24, 0.7), sin(a) * rr), H.knob(25, 2.4) * (0.8 + 0.4 * tw), 1 - H.knob(23, 0.55) * (0.7 + 0.3 * tw))
+    end
+  end
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
   H.crowd(ts, "gasp", {at = O + V3(0, 0, 18)})
   local h = act(S, "Hero")
@@ -101,6 +109,9 @@ end, {far = 0.1, focus = function(lt) return lerp(6.5, 2.8, 1 - (1 - clamp(lt / 
   for k = 1, 14 do sl.glows[k] = X.bb(hold, "glow", 2, C(214, 226, 255), {br = 2.2, name = "SeamGlow"}) end
   for k = 1, 12 do sl.motes[k] = X.bb(hold, "star4", 0.6, C(232, 238, 255), {br = 2.6, name = "SeamMote"}) end
   S._seam = sl
+  local wf = {}
+  for k = 1, 160 do wf[k] = X.bb(hold, "glow", 2.4, C(224, 232, 255), {br = 2.0, name = "WaveGlow"}) end
+  S._wave = wf
 end})
 
 -- ===================== 902 shows every kid's aura: the small girl, rose light up the vein, a bloom of petals =====================
