@@ -839,10 +839,9 @@ end
 function CA.reader(par, pos, face)
   local m = CA.cast("Grandma", "Reader", pos, face, par, {scale = 0.98})
   local u = sz(m, "UpperTorso")
-  if not clothFrom(m, "AUCloth_Shawl") then
-    local sh = part(m, "Shawl", V3(u.X + 0.5, u.Y * 0.5, u.Z + 0.5), CF(), C(108, 70, 120), M.Fabric); CA.weld(m, "UpperTorso", sh, CF(0, u.Y * 0.28, 0))
-    local sh2 = K.wedge(m, "ShawlTip", V3(u.X * 0.9, u.Y * 0.6, 0.08), CF(), C(108, 70, 120), M.Fabric); CA.weld(m, "UpperTorso", sh2, CF(0, -u.Y * 0.1, u.Z / 2 + 0.25) * ANG(0, 0, rad(180)) * ANG(rad(90), 0, 0))
-  end
+  -- 12-13 reshoot: no shawl. The 12-12 block shawl let her forearms through; a fitted one sits inside her layered purple dress and pokes
+  -- through it in patches. Her dress is the same purple, so she reads the same without it.
+  if CA.READERSHAWL then clothFrom(m, "AUCloth_Shawl") end
   CA.specs(m)
   m:SetAttribute("IsReader", true)
   return m
