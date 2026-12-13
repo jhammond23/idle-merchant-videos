@@ -532,8 +532,13 @@ mk(919, "au_noon", function(lt, dur, S, t)
     H.place(h, p, p + V3(0, 0, 1))
     local sh = sm(0.1, 0.45, lt) * (1 - sm(0.6, 0.95, lt))
     local pk = sm(0.8, 1.3, lt)
-    pose(h, add(mix(P.stand, P.pockets, pk, lt, 0), add({neck = {-0.06, 0, 0}}, sh > 0 and {rs = {0, 0, -0.35 * sh}, ls = {0, 0, 0.35 * sh}, waist = {0, 0, 0}} or {})))
-    CA.handsIn(h, pk > 0.5)
+    -- 12-13 reshoot: the shrug lifts the arms a little out (it used to swing the hands into the hips), and the hands reach the
+    -- pockets in two steps: to just outside them in front of the hips, then in (hidden as they reach the cloth)
+    local pk1, pk2 = clamp(pk / 0.6, 0, 1), clamp((pk - 0.6) / 0.4, 0, 1)
+    local base = (pk2 > 0) and mix(P.pocketsOut, P.pockets, pk2, lt, 0) or mix(P.stand, P.pocketsOut, pk1, lt, 0)
+    local shr = {}; for k2, v2 in pairs(P.shrugAdd) do shr[k2] = {v2[1] * sh, v2[2] * sh, v2[3] * sh} end
+    pose(h, add(add(base, {neck = {-0.06, 0, 0}}), shr))
+    CA.handsIn(h, pk2 > (CA.POCKETHIDE or 0.2))
     face(h, (lt > 0.75 and lt < 1.3) and "down" or "unbothered")
   end
   local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.4, 0))

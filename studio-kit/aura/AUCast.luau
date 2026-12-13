@@ -269,6 +269,11 @@ local PX = {
     rh = {0.02, 0, 0.07}, lh = {0.04, 0, -0.02}, lk = {-0.14, 0, 0}},
   lean = {neck = {-0.08, 0.25, -0.05}, waist = {0, 0.15, -0.06}, rs = {-0.3, 0.3, -0.7}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {0.1, 0, 0.1}, le = {1.4, 0, 0}, rh = {0.1, 0, 0.12}, lh = {-0.05, 0, -0.05}, lk = {-0.2, 0, 0}},
   touch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {-0.3, -0.3, 0.7}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0}},
+  -- the hands just outside the pockets, in front of the hips (the 12-12 pockets pose): the waypoint when the hands go in
+  pocketsOut = {neck = {-0.12, 0.05, -0.05}, waist = {0.02, 0, 0.04}, rs = {-0.25, 0.3, -0.3}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {-0.25, -0.3, 0.3}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0},
+    rh = {0.02, 0, 0.07}, lh = {0.04, 0, -0.02}, lk = {-0.14, 0, 0}},
+  -- the small shrug of s919 (added to stand): arms a little out, elbows a little bent (the 12-12 version swung the hands into the hips)
+  shrugAdd = {neck = {-0.05, 0, 0}, rs = {0.1, 0, 0.16}, re = {0.38, 0, 0}, ls = {0.1, 0, -0.16}, le = {0.38, 0, 0}},
   shrug = {neck = {-0.05, 0, 0.05}, rs = {-0.1, 0.2, -0.05}, re = {0.6, 0.3, 0}, ls = {-0.1, -0.2, 0.05}, le = {0.6, -0.3, 0}, waist = {0.03, 0, 0}},
   -- the prince
   strut = {neck = {0.25, 0, 0}, waist = {0.08, 0, 0}, rs = {0.3, 0, 0.35}, re = {0.5, 0, 0}, ls = {-0.1, 0, -0.45}, le = {1.2, 0, 0}},
@@ -507,6 +512,15 @@ function CA.fit(F, probe, limbName, name, col, mat, t, cuts, o)
     for _, c in ipairs(ss) do c:Destroy() end
     if ok2 and r2 then res:Destroy(); res = r2 end
   end
+  -- a true shell: take the body part(s) themselves out of the piece (it looks the same; only the cloth layer is left)
+  if o.shell ~= false then
+    res.Parent = workspace
+    local bodies = {}
+    for _, nm in ipairs(o.shellOf or {limbName}) do local b = probe[nm]:Clone(); b:ClearAllChildren(); b.Anchored = true; b.Transparency = 0; b.Parent = workspace; bodies[#bodies + 1] = b end
+    local ok3, r3 = pcall(function() return res:SubtractAsync(bodies) end)
+    for _, b in ipairs(bodies) do b:Destroy() end
+    if ok3 and r3 then res:Destroy(); res = r3 else warn("fit shell fail " .. name .. " " .. tostring(r3)) end
+  end
   res.Name = name; pcall(function() res.UsePartColor = true end); res.Color = col; res.Material = mat
   res.Anchored = true; res.CanCollide = false; res.CanQuery = false; res.CanTouch = false; res.CastShadow = o.shadow ~= false
   pcall(function() res.RenderFidelity = Enum.RenderFidelity.Precise end)
@@ -557,7 +571,7 @@ function CA.buildHeroCloth()
   end
   -- the rope belt at the waist: wraps BOTH torso parts (so neither can show through it), welded to the lower torso
   local bY0, bY1 = CA.BELT0 or -0.17, CA.BELT1 or -0.02
-  fit("LowerTorso", "Belt", H.rope, FAB, V3(0.055, 0, 0.055), {box(V3(-3, bY0, -3), V3(3, bY1, 3))}, {union = {{"UpperTorso", V3(0.055, 0, 0.055)}}})
+  fit("LowerTorso", "Belt", H.rope, FAB, V3(0.055, 0, 0.055), {box(V3(-3, bY0, -3), V3(3, bY1, 3))}, {union = {{"UpperTorso", V3(0.055, 0, 0.055)}}, shellOf = {"LowerTorso", "UpperTorso"}})
   -- the tunic's hem trim at the bottom of the lower torso
   fit("LowerTorso", "Hem", H.moss2, FAB, V3(0.04, 0, 0.04), {box(V3(-3, -l.Y / 2 - 0.05, -3), V3(3, -l.Y / 2 + 0.1, 3))})
   -- a small leather pouch hanging from the belt on his left front hip, with a flap
