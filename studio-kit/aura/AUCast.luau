@@ -489,11 +489,15 @@ function CA.fit(F, probe, limbName, name, col, mat, t, cuts, o)
     for _, e in ipairs(extra) do e:Destroy() end
     if ok and un then un.Parent = workspace; base:Destroy(); base = un else warn("fit union fail " .. name .. " " .. tostring(un)) end
   end
-  local cs = {}
-  for _, c in ipairs(cuts) do cs[#cs + 1] = cutPart(c[1], limb.CFrame * c[2], c[3]) end
-  local ok, res = pcall(function() return base:IntersectAsync(cs) end)
-  base:Destroy(); for _, c in ipairs(cs) do c:Destroy() end
-  if not (ok and res) then warn("fit fail " .. name .. " " .. tostring(res)); return nil end
+  -- one cutter at a time (IntersectAsync with several parts keeps the part inside ANY of them, not inside all of them)
+  local res = base
+  for _, c in ipairs(cuts) do
+    local cp = cutPart(c[1], limb.CFrame * c[2], c[3])
+    local ok, r = pcall(function() return res:IntersectAsync({cp}) end)
+    cp:Destroy(); res:Destroy()
+    if not (ok and r) then warn("fit fail " .. name .. " " .. tostring(r)); return nil end
+    r.Parent = workspace; res = r
+  end
   if o.sub then
     res.Parent = workspace
     local ss = {}; for _, c in ipairs(o.sub) do ss[#ss + 1] = cutPart(c[1], limb.CFrame * c[2], c[3]) end
