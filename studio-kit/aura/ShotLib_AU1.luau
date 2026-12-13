@@ -47,7 +47,7 @@ mk(901, "au_f0", function(lt, dur, S, t)
   local ts = F0T + lt
   H.park(S, {"Hero"})
   -- the wave: linear (a constant fast race outward), from just in front of the lens to well past the stone's far side
-  local R = lerp(H.knob(21, 27), H.knob(22, 54), clamp(lt / 1.62, 0, 1.1))
+  local R = lerp(H.knob(21, 28), H.knob(22, 66), clamp(lt / 1.62, 0, 1.1))
   H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 40), drainR = R, splitGlow = 1.3})
   -- the wavefront: a ring of soft silver glows skimming the cobbles at the edge of the grey (camera-facing, so it reads from a low lens)
   local wf = S._wave
@@ -56,7 +56,7 @@ mk(901, "au_f0", function(lt, dur, S, t)
       local a = (k - 0.5) / #wf * 2 * pi
       local rr = R - 0.6
       local tw = 0.5 + 0.5 * sin(lt * 9 + k * 1.7)
-      X.bbSet(g, O + V3(cos(a) * rr, H.knob(24, 0.7), sin(a) * rr), H.knob(25, 2.4) * (0.8 + 0.4 * tw), 1 - H.knob(23, 0.55) * (0.7 + 0.3 * tw))
+      X.bbSet(g, O + V3(cos(a) * rr, H.knob(24, 1), sin(a) * rr), H.knob(25, 2.8) * (0.8 + 0.4 * tw), 1 - H.knob(23, 0.8) * (0.7 + 0.3 * tw))
     end
   end
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
@@ -70,7 +70,7 @@ mk(901, "au_f0", function(lt, dur, S, t)
   local x = clamp(lt / dur, 0, 1)
   local u = 1 - (1 - x) ^ 2.2
   local pEnd = p0 + d * dur * 0.95
-  local cam0 = p0 + d * H.knob(1, 5.3) - right * H.knob(2, 3.4) + V3(0, H.knob(3, 1.25), 0)
+  local cam0 = p0 + d * H.knob(1, 5.6) - right * H.knob(2, 3.2) + V3(0, H.knob(3, 1.5), 0)
   local cam1 = pEnd + d * H.knob(14, 2.3) - right * H.knob(15, 1.25) + V3(0, H.knob(16, 3.7), 0)
   local cam = cam0:Lerp(cam1, u)
   local head = p + V3(0, 4.2, 0)
@@ -82,7 +82,7 @@ mk(901, "au_f0", function(lt, dur, S, t)
     -- the ribbons stream back past his ears and up (away from the lens, never across his face)
     H.heroAura(S, h, ts, {storyT = ts, eyes = 1, trailLen = H.knob(18, 3.8), drift = V3(0, H.knob(19, 1.6), 0), curl = 0.7, wscale = 1.2,
       flow = V3(-d.X * 0.8, 0.55, -d.Z * 0.8), centreAt = function() return p end, poolAt = p, cam = cam, pool = 0, gold = false, rim = H.knob(20, 0.7),
-      gs = H.knob(26, 1.9), gop = H.knob(27, 2.0), topa = 1.7, starMult = 2.4, starR = 10})
+      gs = H.knob(26, 1.9), gop = H.knob(27, 2), topa = 1.7, starMult = 2.4, starR = 10})
   end
   -- the seam pours silver light (a column of soft glows along the split, motes drifting out of it)
   local sl = S._seam
@@ -98,7 +98,7 @@ mk(901, "au_f0", function(lt, dur, S, t)
     end
   end
   -- aim: above his head toward the stone (he sits low-left, the split stone right of him, night only at the top); a crash zoom with the dolly
-  local aim0 = head + V3(0, H.knob(4, 1.2), 0) + right * H.knob(5, -0.6) - d * H.knob(6, 1.5)
+  local aim0 = head + V3(0, H.knob(4, -0.9), 0) + right * H.knob(5, 0.5) - d * H.knob(6, 1.5)
   local aim1 = head + V3(0, H.knob(17, -0.15), 0) + right * 0.05
   local V = lerp(H.knob(7, 74), H.knob(8, 56), u)
   return look(cam, aim0:Lerp(aim1, u)), V, 0.0016
