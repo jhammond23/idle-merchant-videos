@@ -66,6 +66,8 @@ mk(801, "ct_f0", function(lt, dur, S, t)
     for _, b in ipairs(pg) do
       local p = cam0:Lerp(cam1, b.s) + b.off
       X.birdPose(b.q, CFrame.lookAt(p, p + b.dir) * ANG(rad(8), 0, rad(b.roll)), b.flap, 0)
+      local hide = (p - cam).Magnitude < H.knob(22, 3.2)
+      if b._h ~= hide then b._h = hide; for _, pt in pairs(b.q.p) do pt.LocalTransparencyModifier = hide and 1 or 0 end end
     end
   end
   H.birdClear(cam, 1.2)
@@ -92,7 +94,7 @@ end, {init = function(S)
     for i = 1, 9 do
       local q = X.bird(f, rng:NextNumber(0.95, 1.2))
       local side = (i % 2 == 0) and 1 or -1
-      pg[i] = {q = q, s = rng:NextNumber(0.12, 0.95), off = V3(side * rng:NextNumber(1.6, 3.6), rng:NextNumber(0.8, 4.2), rng:NextNumber(-1, 1)),
+      pg[i] = {q = q, s = rng:NextNumber(0.25, 1.15), off = V3(side * rng:NextNumber(3.4, 6.5), rng:NextNumber(2.4, 7.5), rng:NextNumber(-1.5, 1.5)),
         dir = V3(rng:NextNumber(-1, 1), rng:NextNumber(0.1, 0.5), rng:NextNumber(-1, 1)).Unit, flap = rng:NextNumber(-0.5, 0.9), roll = rng:NextNumber(-20, 20)}
     end
     S._cPig = pg
