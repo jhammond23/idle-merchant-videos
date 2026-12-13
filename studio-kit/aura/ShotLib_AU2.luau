@@ -183,7 +183,7 @@ mk(946, "au_night", function(lt, dur, S, t)
     CA.handsIn(h, true)
     local head = h:FindFirstChild("Head") and h.Head.Position or (STOP + V3(0, 4.4, 0))
     cam = head + V3(H.knob(1, 1.7), H.knob(2, -0.35), H.knob(3, 3.2))
-    H.heroAura(S, h, t, {poolAt = STOP, gs = 1.3, gop = 1.5, light = 0.55, topa = 1.3, flow = V3(-0.5, 0.6, -1), trailLen = 3.0, cam = cam})
+    H.heroAura(S, h, t, {poolAt = STOP, gs = 1.3, gop = 1.5, light = 0.32, topa = 1.3, flow = V3(-0.5, 0.6, -1), trailLen = 3.0, cam = cam})
     local j = LFX and select(1, LFX.lip("Hero", t)) or 0
     -- beats: the slow blink between the lines (82.18-82.42), a glance (eyes only) toward the prince 82.25-82.5, the smirk from "to."
     local slowBlink = LFX and LFX.env(t, 82.16, 82.46, 0.12, 0.14) or 0

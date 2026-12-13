@@ -271,7 +271,7 @@ function L.fcFace(m, o)
   if o.talk then j, r, w, on = L.lip(o.talk, o.t) end
   if on then
     local g = o.gain or 1
-    v.JawDrop = math.max(v.JawDrop * 0.4, clamp(j * 0.95 * g, 0, 1)); v.Funneler = clamp(r * 0.7, 0, 1); v.Pucker = clamp(r * 0.25, 0, 1)
+    v.JawDrop = math.min(o.jawMax or 0.5, math.max(v.JawDrop * 0.4, clamp(j * 0.95 * g, 0, 1))); v.Funneler = clamp(r * 0.8, 0, 1); v.Pucker = clamp(r * 0.35, 0, 1)
     v.LeftLipStretcher = math.max(v.LeftLipStretcher, w * 0.45); v.RightLipStretcher = math.max(v.RightLipStretcher, w * 0.45)
     v.LeftUpperLipRaiser = clamp(j * 0.4, 0, 1); v.RightUpperLipRaiser = clamp(j * 0.4, 0, 1)
     v.LeftLowerLipDepressor = clamp(j * 0.5, 0, 1); v.RightLowerLipDepressor = clamp(j * 0.5, 0, 1)

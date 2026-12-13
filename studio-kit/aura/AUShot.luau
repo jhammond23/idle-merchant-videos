@@ -660,6 +660,16 @@ function H.perch(S, t, o)
   return E
 end
 -- the horse looking out of the stable's half-door: its head pokes out over the lower door (head ~2 studs ahead of the pivot)
+function H.horseEars(S, flickL, flickR)
+  local hm, ears = S._horse, S._horseEars; if not (hm and ears) then return end
+  local piv = hm:GetPivot()
+  for _, e in ipairs(ears) do
+    local f = (e.x < 0) and flickL or flickR
+    local cf = piv * e.off
+    local hinge = cf * CF(0, -e.p.Size.Y / 2, 0)
+    e.p.CFrame = hinge * ANG(rad(-25) * f, rad(20) * f * (e.x < 0 and -1 or 1), 0) * hinge:Inverse() * cf
+  end
+end
 function H.horse(S, door, fdir, lt)
   local hm = S._horse
   if not (hm and hm.Parent) then
@@ -668,6 +678,22 @@ function H.horse(S, door, fdir, lt)
     hm = src:Clone()
     for _, d in ipairs(hm:GetDescendants()) do if d:IsA("BasePart") then d.Anchored = true; d.CanCollide = false end end
     hm:ScaleTo(hm:GetScale() * 0.8)
+    -- 12-13 v3: a working stable horse, not a parade toy: barding off, dark wet eyes (no neon), hide instead of plastic; ears can flick
+    local piv = hm:GetPivot(); local ears = {}
+    for _, d in ipairs(hm:GetDescendants()) do
+      if d:IsA("BasePart") then
+        local n = d.Name:lower()
+        if n:find("caparison") or n:find("breastplate") or n:find("crinet") or n:find("chanfron") or n:find("stirrup") or n:find("seat") or n:find("girth")
+          or n:find("piping") or n:find("hem") or n:find("heraldic") or n:find("brass") or n:find("rosette") or n:find("peytral") or n:find("saddle") or n:find("trim") or n:find("keeper") or n:find("lozenge") then
+          d.Transparency = 1
+        elseif d.Name == "EyeL" or d.Name == "EyeR" then d.Material = Enum.Material.SmoothPlastic; d.Color = Color3.fromRGB(34, 24, 20)
+        elseif n:find("catchlight") then d.Material = Enum.Material.SmoothPlastic; d.Color = Color3.fromRGB(230, 230, 230); d.Size = d.Size * 0.6
+        elseif d.Material == Enum.Material.SmoothPlastic and d.Transparency < 0.5 and not (n:find("tail") or n:find("forelock") or n:find("mane")) then d.Material = Enum.Material.Leather end
+        if n:find("ear") and not n:find("gear") then ears[#ears + 1] = {p = d, off = piv:ToObjectSpace(d.CFrame), x = piv:PointToObjectSpace(d.Position).X} end
+      end
+    end
+    hm:SetAttribute("Real", true)
+    S._horseEars = ears
     hm.Parent = X.sub("Props")
     S._horse = hm
   end

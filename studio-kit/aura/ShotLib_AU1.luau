@@ -275,7 +275,7 @@ mk(910, "au_noon", function(lt, dur, S, t)
     local cfs = LFX.mul(LFX.spec(base), LFX.breath(t, 5.1, 0.8))
     cfs = LFX.mul(cfs, LFX.spec({waist = {-0.1 * drive - 0.12 * j, 0, 0}, neck = {0.12 * drive + 0.1 * j - 0.04, 0.05 * sin(t * 2.2), 0}, rs = {0.15 * j, 0, 0}, ls = {0.15 * j, 0, 0}}))
     LFX.apply(kg, cfs)
-    LFX.fcFace(kg, {t = t, ta = t, expr = "proud", expr2 = "shout", x = sm(T.kingLine - 0.3, T.kingLine + 0.1, t), talk = "King", lookAt = O + V3(0, 3, 16), seed = 5.5, dart = 0.3, gain = 1.1})
+    LFX.fcFace(kg, {t = t, ta = t, expr = "proud", expr2 = "shout", x = sm(T.kingLine - 0.3, T.kingLine + 0.1, t), talk = "King", lookAt = O + V3(0, 3, 16), seed = 5.5, dart = 0.3, gain = 0.85, jawMax = 0.48})
   end
   local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(1.4, 2.7, 3.7), O + V3(1.4, 0, 0)); pose(pr, P.strut) end
   H.perch(S, t)
@@ -322,6 +322,8 @@ mk(913, "au_noon", function(lt, dur, S, t)
     local br = sin(lt * 2.0)
     local toss = (LFX and LFX.env(lt, 0.25, 0.7, 0.08, 0.2) or 0)
     hm:PivotTo(hm:GetPivot() * CF(0, 0.03 * br, 0) * ANG(rad(-3) * toss + rad(-2) * nudge, rad(10) * nudge, rad(3) * toss))
+    -- ear flicks: the left ear at 0.3 s, both back on the nudge, the right at 2.1 s
+    H.horseEars(S, (LFX and (LFX.env(lt, 0.3, 0.62, 0.08, 0.14) + 0.6 * nudge)) or 0, (LFX and (LFX.env(lt, 2.1, 2.42, 0.08, 0.14) + 0.6 * nudge)) or 0)
   end
   local u = sm(0.25, dur, lt)
   local eye = (h and h:FindFirstChild("Head") and h.Head.Position) or (hp + V3(0, 4.3, 0))
@@ -338,6 +340,10 @@ end, {far = 0.35, focus = 4.6, focusR = 3, init = function(S)
   e.Color = ColorSequence.new(C(255, 236, 190)); e.LightEmission = 0.3; e.LightInfluence = 0.8; e.Acceleration = V3(0.05, -0.02, 0); e.Parent = p
   e:SetAttribute("OwnTS", nil)
   for i = 1, 3 do e:Emit(25) end
+  -- warm light bounced off the sunlit cobbles into the shaded doorway (a real fill: the shade is daylight, not night)
+  local fdir = st and st:GetAttribute("Facing") or V3(0.79, 0, -0.62)
+  local fl = X.invis(X.sub("Props"), "Bounce", CF(door + fdir * 4 + V3(0, 1.2, 0)), V3(0.2, 0.2, 0.2))
+  local l = Instance.new("PointLight"); l.Color = C(255, 228, 196); l.Brightness = 1.1; l.Range = 13; l.Shadows = false; l.Parent = fl
 end})
 
 -- ===================== 918 and the prince laughed loudest (low, Dutch 12) =====================
@@ -741,9 +747,9 @@ mk(925, "au_hush", function(lt, dur, S, t)
   local ta = (LFX and LFX.slow(t, T.crack, CRACKK)) or t
   local tau = ta - T.crack
   H.park(S, {"BakerSon", "SmithDaughter"})
-  H.world(S, ta, {splitGlow = 1})
+  H.world(S, ta, {splitGlow = 0.55})
   -- the split follows the crack's run (halves start parting once it has reached the top)
-  X.split(sm(0.09, 0.55, tau), 1)
+  X.split(sm(0.09, 0.55, tau), 0.55)
   if H.LK then
     H.LK.crack(X.sub("Props"), clamp(tau / 0.1, 0, 1.15), 1)
     H.LK.debris(X.sub("Props"), tau - 0.08)
@@ -767,7 +773,7 @@ mk(925, "au_hush", function(lt, dur, S, t)
   local snap = LFX and LFX.ease(0.0, 0.22, lt, 0, 0.08) or sm(0.0, 0.18, lt)
   local cam = (O + V3(4, 3.3, 14)):Lerp(O + V3(H.knob(1, 2.4), H.knob(2, 3.3), H.knob(3, 10.6)), snap)
   return look(cam, O + V3(0, H.knob(5, 8.4), 0.8)), H.knob(7, 82), 0.0024
-end, {far = 0.2, focus = 11, focusR = 10, init = function(S)
+end, {far = 0.2, focus = 11, focusR = 10, over = {bloom = 0.3, bthr = 1.7}, init = function(S)
   if H.LK then H.LK.debrisHide(); H.LK.crackHide() end
 end})
 

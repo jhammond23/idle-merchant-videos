@@ -211,10 +211,10 @@ end
 local function mouthP(b, p)
   local j, r, w, s, press = math.clamp(p.j or 0, 0, 1), math.clamp(p.r or 0, 0, 1), math.clamp(p.w or 0, 0, 1), math.clamp(p.s or 0, 0, 1), math.clamp(p.press or 0, 0, 1)
   local cx, cy = 270, 366
-  local half = 33 * (1 + 0.22 * w - 0.38 * r)
+  local half = 40 * (1 + 0.22 * w - 0.38 * r)
   local lx, ly = cx - half, cy - 1
   local rx_, ry_ = cx + half + 5 * s, cy - 2 - 15 * s
-  local open = j * 27 * (1 - 0.6 * press)
+  local open = j * 36 * (1 - 0.6 * press)
   if open < 2.5 then
     poly(b, {{lx, ly, 0.6}, {cx - half * 0.45, cy + 1, 0.9}, {cx, cy + 1.5, 1}, {cx + half * 0.5, cy, 0.9}, {rx_, ry_, 0.6}}, 7 + 2.5 * press, LINE)
     if s > 0.2 then poly(b, {{rx_ - 3, ry_ + 6, 0.4}, {rx_ + 4, ry_ - 3, 0.3}}, 5, LINE, 0.55 * s) end
@@ -246,6 +246,15 @@ function F.live(decal, p)
   if st.key == key then return end
   st.key = key
   buffer.fill(st.buf, 0, 0)
+  -- soft modelling painted under the features: a nose shadow, warm cheeks, a hint of shadow under the lower lip and under the eyes
+  local b = st.buf
+  ellipse(b, 282, 300, 16, 9, {150, 92, 70}, nil, 0.16)
+  poly(b, {{270, 296, 0.6}, {280, 304, 1}, {292, 300, 0.6}}, 6, {150, 96, 76}, 0.35)
+  ellipse(b, 150, 300, 44, 28, {230, 120, 110}, nil, 0.10)
+  ellipse(b, 396, 300, 44, 28, {230, 120, 110}, nil, 0.10)
+  ellipse(b, 272, 398 + (p.j or 0) * 22, 26, 7, {160, 100, 84}, nil, 0.16)
+  ellipse(b, 192, 246, 30, 8, {170, 120, 110}, nil, 0.10)
+  ellipse(b, 366, 246, 30, 8, {170, 120, 110}, nil, 0.10)
   eyes2(st.buf, p); brows2(st.buf, p); mouthP(st.buf, p)
   st.img:WritePixelsBuffer(Vector2.zero, Vector2.new(N, N), st.buf)
 end

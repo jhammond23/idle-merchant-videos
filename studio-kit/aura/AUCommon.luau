@@ -117,10 +117,10 @@ K.PRE = {
   -- 12-13 v3 realism grade: natural, filmic, not candy. Lower ambient (real shading and contact darkness), near-neutral saturation, more
   -- specular (stone and skin catch light), crisp sun shadows, a deeper haze so the far town, castle and hills layer back.
   -- bright warm noon, blue sky, the most colourful square (s902, s904-s920)
-  au_noon = {clock = 12.6, br = 3.1, ex = 0.06, amb = C(98, 92, 86), out = C(136, 130, 122), envS = 0.55, soft = 0.1, atmD = 0.3, atmC = C(214, 228, 248), atmDecay = C(160, 190, 232), haze = 1.7, glare = 0.25, off = 0.12,
+  au_noon = {clock = 12.6, br = 3.1, ex = 0.06, amb = C(108, 102, 96), out = C(154, 146, 136), envS = 0.55, soft = 0.1, atmD = 0.3, atmC = C(214, 228, 248), atmDecay = C(160, 190, 232), haze = 1.7, glare = 0.25, off = 0.12,
     tint = C(255, 246, 234), sat = 0.06, con = 0.14, bloom = 0.5, bsize = 30, bthr = 1.25, rays = 0.09, cloud = {0.42, 0.62, C(255, 255, 255)}, stars = 0, lat = 40},
   -- the hush: the same light (the wind and the sound stop; shots set GlobalWind 0)
-  au_hush = {clock = 12.6, br = 3.1, ex = 0.04, amb = C(98, 92, 86), out = C(136, 130, 122), envS = 0.55, soft = 0.1, atmD = 0.3, atmC = C(214, 228, 248), atmDecay = C(160, 190, 232), haze = 1.7, glare = 0.25, off = 0.12,
+  au_hush = {clock = 12.6, br = 3.1, ex = 0.04, amb = C(108, 102, 96), out = C(154, 146, 136), envS = 0.55, soft = 0.1, atmD = 0.3, atmC = C(214, 228, 248), atmDecay = C(160, 190, 232), haze = 1.7, glare = 0.25, off = 0.12,
     tint = C(255, 248, 240), sat = 0.02, con = 0.15, bloom = 0.5, bsize = 30, bthr = 1.25, rays = 0.07, cloud = {0.42, 0.62, C(255, 255, 255)}, stars = 0, lat = 40},
   -- after the drain: the same daylight, the world grey (in-engine), a neutral pale sky, contrast +0.2
   au_drain = {envS = 0.45, soft = 0.12, clock = 12.6, br = 3.0, ex = -0.06, amb = C(122, 122, 128), out = C(156, 156, 164), atmD = 0.3, atmC = C(228, 228, 232), atmDecay = C(196, 198, 204), haze = 1.4, glare = 0.05, off = 0.1,

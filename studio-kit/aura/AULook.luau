@@ -312,7 +312,7 @@ function LK.crack(par, u, glow, front)
     for i = 1, #cp.up - 1 do all[#all + 1] = {cp.up[i], cp.up[i + 1], (i - 1) / (#cp.up - 1)} end
     for i = 1, #cp.down - 1 do all[#all + 1] = {cp.down[i], cp.down[i + 1], (i - 1) / (#cp.down - 1) * 0.6} end
     for i, s in ipairs(all) do
-      local p = part(C0.F, "Crack", V3(0.09, 0.09, (s[2] - s[1]).Magnitude + 0.05), CF(0, -500, 0), C(226, 234, 255), M.Neon)
+      local p = part(C0.F, "Crack", V3(0.06, 0.06, (s[2] - s[1]).Magnitude + 0.05), CF(0, -500, 0), C(226, 234, 255), M.Neon)
       p.CastShadow = false
       C0.segs[i] = {p = p, a = s[1], b = s[2], at = s[3]}
     end
@@ -351,10 +351,13 @@ function LK.debris(par, tau, o)
     D = {F = Instance.new("Model"), bits = {}}
     D.F.Name = "Debris"; D.F.Parent = par
     local rng = Random.new(925)
-    for k = 1, (o.n or 46) do
+    for k = 1, (o.n or 64) do
       local big = k <= 10
-      local s = big and V3(rng:NextNumber(0.45, 0.8), rng:NextNumber(0.3, 0.6), rng:NextNumber(0.35, 0.7)) or V3(rng:NextNumber(0.12, 0.34), rng:NextNumber(0.1, 0.26), rng:NextNumber(0.12, 0.3))
-      local p = part(D.F, "Chip", s, CF(0, -500, 0), C(96, 96, 102):Lerp(C(128, 126, 130), rng:NextNumber()), M.Slate)
+      local s = big and V3(rng:NextNumber(0.6, 1.2), rng:NextNumber(0.35, 0.75), rng:NextNumber(0.5, 1.0)) or V3(rng:NextNumber(0.16, 0.45), rng:NextNumber(0.12, 0.32), rng:NextNumber(0.15, 0.4))
+      local p
+      if k % 3 == 0 then p = Instance.new("Part") elseif k % 3 == 1 then p = Instance.new("WedgePart") else p = Instance.new("CornerWedgePart") end
+      p.Name = "Chip"; p.Size = s; p.CFrame = CF(0, -500, 0); p.Color = C(92, 92, 98):Lerp(C(126, 124, 128), rng:NextNumber()); p.Material = M.Slate
+      p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.Parent = D.F
       p.CastShadow = true
       local y0 = rng:NextNumber(3.2, 16)
       local side = (k % 2 == 0) and 1 or -1
