@@ -775,7 +775,7 @@ local function openFX(S, list)
     local p = K.part(f, o.name, o.size or V3(6, 1, 6), CF(0, -500, 0), C(255, 255, 255), Enum.Material.SmoothPlastic); p.Transparency = 1; p.CanCollide = false; p.CanQuery = false; p.CastShadow = false
     local e1 = K.emitter(p, "Drops", {tex = "rbxasset://fishfoodserpents/spray-bead.png", rate = o.rate or 60, col = C(240, 252, 255), s0 = o.s0 or 0.7, s1 = o.s1 or 0.2, a0 = 0, a1 = 0.4, l0 = 0.6, l1 = 1.3,
       v0 = o.v0 or 10, v1 = o.v1 or 22, spread = o.spread or 35, acc = o.acc or V3(0, -30, 0), dir = o.dir or Enum.NormalId.Top, le = 0.25, shape = Enum.ParticleEmitterShape.Box})
-    local e2 = K.emitter(p, "Mist", {rate = (o.rate or 60) * 0.25, col = C(236, 246, 250), s0 = o.m0 or 3, s1 = o.m1 or 8, a0 = 0.3, a1 = 0.85, l0 = 0.9, l1 = 1.8, v0 = 2, v1 = 6, spread = 60, acc = V3(0, -3, 0), dir = o.dir or Enum.NormalId.Top, shape = Enum.ParticleEmitterShape.Box})
+    local e2 = K.emitter(p, "Mist", {rate = (o.rate or 60) * 0.06, col = C(236, 246, 250), s0 = o.m0 or 1.6, s1 = o.m1 or 4, a0 = 0.5, a1 = 0.9, l0 = 0.9, l1 = 1.8, v0 = 2, v1 = 6, spread = 60, acc = V3(0, -3, 0), dir = o.dir or Enum.NormalId.Top, shape = Enum.ParticleEmitterShape.Box})
     e1.TimeScale = ts; e2.TimeScale = ts
     out[o.name] = p
   end
@@ -806,10 +806,10 @@ mk(601, "ff_f0", function(lt, dur, S, t)
   local hero = act(S, "HeroSerp")
   local sg = 9.5 * (lt + 0.5) + 2.5 * sm(-0.5, 1.5, lt)
   if hero and S._p0 then hero:PivotTo(S._p0 * CF(0, 0, -sg)) end
-  spose(S, hero, {swim = 0.4 + t * 1.6, rise = 0.82 + 0.02 * sin(t * 5), arc = 0.12, headPitch = -6 + 3 * sin(t * 3.1)})
+  spose(S, hero, {swim = 0.4 + t * 0.8, rise = 0.82 + 0.02 * sin(t * 5), arc = 0.12, headPitch = -6 + 3 * sin(t * 3.1)})
   for _, a in ipairs(S._army) do spose(S, a[1], {swim = a[2] + t * 1.1, rise = a[3] + 0.03 * sin(t * 2 + a[2])}) end
   local H0 = mark(S, "heroHead")
-  local Hn = H0 + V3(0, 0, -sg)
+  local Hn = (hero and hero.Head.Position) or (H0 + V3(0, 0, -sg))     -- the head itself (it sways with the swim)
   -- the crane: low in front of the snout -> up past the right eye -> level with the hero (fast, an ease-out that still moves at the cut)
   local x = clamp((lt + 0.02) / 0.96, 0, 1)
   local u = 1 - (1 - x) ^ 1.7
