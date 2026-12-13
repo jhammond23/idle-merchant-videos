@@ -37,35 +37,69 @@ L.heroWalk = heroWalk
 -- the drained daylight square, the hero in full colour striding away from the split stone, hands in pockets, hay, silver eyes with trails,
 -- stars falling and pooling at his feet, the gold star by his left boot, pebbles hanging, the grey crowd frozen behind, four spears flat;
 -- black sky in the top third. Low, 35 degrees off his front-left, 11 studs. Crash push 10 % in 0.3 s, then a slow push.
+-- OPENING FIX (12-12 night, flop review): the old frame 0 read as a near-still grey picture of him from the side. New s901 = MOTION FROM
+-- FRAME 1: a fast low push-in (crash-zoom feel) on the hero walking TOWARD the lens in three-quarter FRONT, face and both silver eyes with
+-- trails readable from frame 0 (>= 45 % of the frame height, growing). Behind him the drain wave is mid-sweep: the grey ring races outward
+-- from the split stone across the cobbles while the far half of the square (crowd, houses, banners, the gate) is still in full colour; the
+-- split stone pours silver light; indigo star sky in the top third only; stars streak past the lens, pebbles drift. No pillar, no dragon.
 local F0T = 64.8
-local F0 = O + V3(3.4, 0, 27.0)
 mk(901, "au_f0", function(lt, dur, S, t)
   local ts = F0T + lt
-  H.park(S, {"Hero", "Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"})
-  H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 51)})
+  H.park(S, {"Hero"})
+  -- the wave: linear (a constant fast race outward), from just in front of the lens to well past the stone's far side
+  local R = lerp(H.knob(21, 27), H.knob(22, 54), clamp(lt / 1.62, 0, 1.1))
+  H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 40), drainR = R, splitGlow = 1.3})
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
-  H.crowd(ts, "gasp")
-  H.hideNear(F0, 8)
-  H.guards(S, ts, {dropped = true})
+  H.crowd(ts, "gasp", {at = O + V3(0, 0, 18)})
   local h = act(S, "Hero")
-  local cam = F0 + V3(H.knob(1, 1.6), H.knob(2, 1.5), H.knob(3, 7.6))
+  local d = V3(H.knob(10, 0.12), 0, 1).Unit
+  local right = d:Cross(V3(0, 1, 0))
+  local p0 = O + V3(H.knob(12, 2.2), 0, H.knob(13, 19.6))
+  local p = p0 + d * lt * 0.95
+  -- the camera: front-left of him (about 33 degrees off his line), low, racing in and rising to his eye line; an ease-out (fast start)
+  local x = clamp(lt / dur, 0, 1)
+  local u = 1 - (1 - x) ^ 2.2
+  local pEnd = p0 + d * dur * 0.95
+  local cam0 = p0 + d * H.knob(1, 5.3) - right * H.knob(2, 3.4) + V3(0, H.knob(3, 1.25), 0)
+  local cam1 = pEnd + d * H.knob(14, 2.3) - right * H.knob(15, 1.25) + V3(0, H.knob(16, 3.7), 0)
+  local cam = cam0:Lerp(cam1, u)
+  local head = p + V3(0, 4.2, 0)
   if h then
-    -- mid-stride, walking away from the split stone toward camera-left; body half-turned, the head turned back over his right shoulder
-    -- toward the lens (face in 3/4), hands in pockets, hay, silver eyes with trails
-    local d = V3(H.knob(10, -0.86), 0, H.knob(11, 0.52)).Unit
-    local p = F0 + d * lt * 0.9
     H.place(h, p, p + d)
-    local turn = rad(H.knob(12, 62))
-    pose(h, add(add(P.pockets, H.stroll(0.22 + lt * 0.45, 1.0)), {neck = {-0.06, turn * 0.65, 0.08}, waist = {0, turn * 0.35, 0}}))
+    pose(h, add(add(P.pockets, H.stroll(0.1 + lt * 0.72, 1.0)), {neck = {-0.05, rad(H.knob(11, 12)), 0.04}}))
     CA.handsIn(h, true); face(h, "unbothered")
-    -- the ribbons stream back along his path (screen right) and up into the night, never hidden behind his head
-    H.heroAura(S, h, ts, {storyT = ts, trailLen = H.knob(18, 4.6), drift = V3(H.knob(13, 0.4), H.knob(14, 2.2), H.knob(15, -0.4)), curl = 0.8, wscale = 1.25,
-      flow = V3(-d.X, 0.45, -d.Z), centreAt = function() return F0 end, poolAt = p, cam = cam, pool = H.knob(16, 5), gs = H.knob(17, 1.7), gop = H.knob(19, 1.8), topa = H.knob(20, 1.7), rim = 0})
+    head = (h:FindFirstChild("Head") and h.Head.Position) or head
+    -- the ribbons stream back past his ears and up (away from the lens, never across his face)
+    H.heroAura(S, h, ts, {storyT = ts, eyes = 1, trailLen = H.knob(18, 3.8), drift = V3(0, H.knob(19, 1.6), 0), curl = 0.7, wscale = 1.2,
+      flow = V3(-d.X * 0.8, 0.55, -d.Z * 0.8), centreAt = function() return p end, poolAt = p, cam = cam, pool = 0, gold = false, rim = H.knob(20, 0.7),
+      gs = 1.6, gop = 1.7, topa = 1.6, starMult = 2.4, starR = 10})
   end
-  local z = sm(0, 0.3, lt)
-  local V = lerp(H.knob(7, 80), H.knob(8, 72), z) - 1.5 * sm(0.3, dur, lt)
-  return look(cam + V3(0, 0, -lt * 0.3), F0 + V3(H.knob(4, -1.6), H.knob(5, 6.8), H.knob(6, -9))), V, 0.0015
-end, {far = 0.12, focus = 8, focusR = 40, pad = 0, init = function(S) end})
+  -- the seam pours silver light (a column of soft glows along the split, motes drifting out of it)
+  local sl = S._seam
+  if sl then
+    for k, g in ipairs(sl.glows) do
+      local q = (k - 0.5) / #sl.glows
+      X.bbSet(g, O + V3(0.05 + 0.06 * sin(lt * 3 + k), 3.0 + q * 13.6, 2.0), 1.4 + 3.0 * q, 1 - (0.6 + 0.25 * sin(lt * 2.6 + k * 0.7)) * (0.7 + 0.3 * q))
+    end
+    for k, g in ipairs(sl.motes) do
+      local ph = (lt * 0.5 + k / #sl.motes) % 1
+      local side = (k % 2 == 0) and 1 or -1
+      X.bbSet(g, O + V3(side * ph * 2.6, 3.5 + (k * 1.37 % 1) * 12.5 + ph * 1.5, 2.1 + ph * 1.4), 0.5 + 0.3 * (1 - ph), 1 - 0.85 * sin(pi * ph), lt * 40 + k * 20)
+    end
+  end
+  -- aim: above his head toward the stone (he sits low-left, the split stone right of him, night only at the top); a crash zoom with the dolly
+  local aim0 = head + V3(0, H.knob(4, 1.2), 0) + right * H.knob(5, -0.6) - d * H.knob(6, 1.5)
+  local aim1 = head + V3(0, H.knob(17, -0.15), 0) + right * 0.05
+  local V = lerp(H.knob(7, 74), H.knob(8, 56), u)
+  return look(cam, aim0:Lerp(aim1, u)), V, 0.0016
+end, {far = 0.1, focus = function(lt) return lerp(6.5, 2.8, 1 - (1 - clamp(lt / 1.62, 0, 1)) ^ 2.2) end, focusR = 30, pad = 0, camClear = 3,
+  over = {sat = 0.08}, init = function(S)
+  local hold = X.invis(X.sub("Props"), "SeamHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
+  local sl = {glows = {}, motes = {}}
+  for k = 1, 14 do sl.glows[k] = X.bb(hold, "glow", 2, C(214, 226, 255), {br = 2.2, name = "SeamGlow"}) end
+  for k = 1, 12 do sl.motes[k] = X.bb(hold, "star4", 0.6, C(232, 238, 255), {br = 2.6, name = "SeamMote"}) end
+  S._seam = sl
+end})
 
 -- ===================== 902 shows every kid's aura: the small girl, rose light up the vein, a bloom of petals =====================
 mk(902, "au_noon", function(lt, dur, S, t)
