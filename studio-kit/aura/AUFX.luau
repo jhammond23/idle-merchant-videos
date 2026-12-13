@@ -356,7 +356,7 @@ function X.glowEyeSet(h, pos, fr, on, o)
   X.bbSet(h.core, pv + toCam * 0.01, 0.07 * s * math.sqrt(gs), 1 - 0.42 * on)
   X.bbSet(h.glint, pv + toCam * 0.02, 0.5 * s * gs * (0.85 + 0.3 * tw), 1 - math.min(0.95, 0.4 * on * (o.glint or 1) * (o.gop or 1)), 20 + 10 * tw)
   h.light.Brightness = (o.light or 0) * on; h.light.Range = 2.6 * s
-  h.wisp.Rate = 4 * on * (o.wisp or 1); h.wisp.TimeScale = o.ts or 1
+  h.wisp.Rate = 4 * on * (o.wisp or 1); h.wisp.TimeScale = (o.ts or 1) * (_G.AUTS or 1)
   local len = (o.len or 2.6) * s
   local life = o.life or 0.5
   -- o.flow (world vector) overrides "back from the face" (a face turned to the camera would hide its own ribbon behind the head)
@@ -485,7 +485,7 @@ function X.starfallSet(h, centreAt, tau, o)
   local c = centreAt(tau)
   h.plate.CFrame = CF(V3(c.X, Hh, c.Z)); h.plate.Size = V3(2 * R, 1, 2 * R)
   h.dust.Rate = (tau > 0) and 30 * math.min(1.6, o.mult or 1) or 0
-  h.dust.TimeScale = o.ts or 1
+  h.dust.TimeScale = (o.ts or 1) * (_G.AUTS or 1)
 end
 -- the one gold star (a scripted part): a small warm core, a gold 4-point glint and a warm glow (billboards), a warm light
 function X.goldStar(par)

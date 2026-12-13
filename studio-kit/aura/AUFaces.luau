@@ -165,4 +165,89 @@ function F.image(name)
   if not cache[name] then cache[name] = draw(name) end
   return cache[name]
 end
+-- ===== 12-13 v3: the LIVE face: one EditableImage per head, redrawn whenever its state changes =====
+-- p = {lidL, lidR (0 open .. 1 shut; L = image left = his right), gx, gy (gaze offset in px), lift, cock, furrow (brows),
+--      j (jaw open 0..1), r (round lips), w (wide), s (corner smile, his left = image right), press (m/b/p lips pressed), silver}
+local function eyes2(b, p)
+  for k, e in ipairs(EYES) do
+    local lid = math.clamp(k == 1 and (p.lidL or 0.46) or (p.lidR or 0.46), 0, 1)
+    local cx, cy = e[1], e[2]
+    local rx, ry = 30, 44
+    local top = cy - ry + lid * 2 * ry
+    local function lidY(x) local u = (x - cx) / rx; return top + 6 * u * u * (1 - lid) + (k == 1 and -1 or 1) * u * 2 end
+    local clip = function(x, y) return math.clamp(y - lidY(x), 0, 1) end
+    local gx, gy = p.gx or 0, (p.gy or 0) + 2
+    if lid < 0.97 then
+      if p.silver then
+        ellipse(b, cx, cy, rx, ry, {70, 80, 140}, clip)
+        ellipse(b, cx + 1 + gx * 0.5, cy + 4 + gy, rx * 0.86, ry * 0.84, {150, 170, 236}, clip)
+        ellipse(b, cx + 1 + gx * 0.8, cy + 6 + gy, rx * 0.66, ry * 0.64, {214, 226, 255}, clip)
+        ellipse(b, cx + 1 + gx, cy + 7 + gy, rx * 0.4, ry * 0.4, {246, 250, 255}, clip)
+        ellipse(b, cx + 1 + gx, cy + 8 + gy, 8, 11, {34, 36, 72}, clip)
+      else
+        ellipse(b, cx, cy, rx, ry, EYE, clip)
+        ellipse(b, cx + 2 + gx, cy + 8 + gy, 20, 26, IRIS, function(x, y) return math.clamp(y - lidY(x), 0, 1) * ((((x - cx - 2 - gx) / 20) ^ 2 + ((y - cy - 8 - gy) / 26) ^ 2 > 0.38) and 1 or 0) end, 0.55)
+      end
+      -- catchlights stay fixed to the light (they do not follow the gaze)
+      ellipse(b, cx + 9, cy + 4 + gy * 0.3, 6.5, 6.5, WHITE, function(x, y) return math.clamp(y - lidY(x) - 2, 0, 1) end)
+      ellipse(b, cx - 8, cy + 20 + gy * 0.3, 3.2, 3.2, WHITE, function(x, y) return math.clamp(y - lidY(x) - 2, 0, 1) end, 0.8)
+    end
+    local pts = {}
+    for i = 0, 8 do local x = cx - rx - 3 + i * (2 * rx + 6) / 8; pts[#pts + 1] = {x, lidY(x), 1} end
+    poly(b, pts, 9, LINE)
+    -- a soft crease above the lid (reads as a lid, not a line drawn on skin)
+    if lid < 0.9 then
+      local cp = {}
+      for i = 0, 6 do local x = cx - rx + 4 + i * (2 * rx - 8) / 6; local u = (x - cx) / rx; cp[#cp + 1] = {x, cy - ry - 7 + 8 * u * u + lid * 18, 0.7} end
+      poly(b, cp, 4, LINE, 0.28)
+    end
+  end
+end
+local function brows2(b, p)
+  local lift, cock, fur = p.lift or 0, p.cock or 3, p.furrow or 0
+  poly(b, {{154, 126 - lift, 0.8}, {190, 118 - lift, 1.1}, {228, 121 - lift + fur * 9, 0.9}}, 17, BROW)
+  poly(b, {{328, 119 - lift - cock + fur * 9, 0.9}, {366, 115 - lift - cock, 1.1}, {404, 121 - lift - cock, 0.8}}, 17, BROW)
+end
+local function mouthP(b, p)
+  local j, r, w, s, press = math.clamp(p.j or 0, 0, 1), math.clamp(p.r or 0, 0, 1), math.clamp(p.w or 0, 0, 1), math.clamp(p.s or 0, 0, 1), math.clamp(p.press or 0, 0, 1)
+  local cx, cy = 270, 366
+  local half = 33 * (1 + 0.22 * w - 0.38 * r)
+  local lx, ly = cx - half, cy - 1
+  local rx_, ry_ = cx + half + 5 * s, cy - 2 - 15 * s
+  local open = j * 27 * (1 - 0.6 * press)
+  if open < 2.5 then
+    poly(b, {{lx, ly, 0.6}, {cx - half * 0.45, cy + 1, 0.9}, {cx, cy + 1.5, 1}, {cx + half * 0.5, cy, 0.9}, {rx_, ry_, 0.6}}, 7 + 2.5 * press, LINE)
+    if s > 0.2 then poly(b, {{rx_ - 3, ry_ + 6, 0.4}, {rx_ + 4, ry_ - 3, 0.3}}, 5, LINE, 0.55 * s) end
+  else
+    local mrx = half * (0.8 - 0.3 * r); local mry = open * 0.62 + 2
+    local mcx, mcy = cx + 3 * s, cy + open * 0.3
+    local inside = function(x, y) return math.clamp((1 - math.sqrt(((x - mcx) / mrx) ^ 2 + ((y - mcy) / mry) ^ 2)) * math.min(mrx, mry), 0, 1) end
+    ellipse(b, mcx, mcy, mrx, mry, {62, 26, 28})
+    if r < 0.55 and j > 0.22 then ellipse(b, mcx, mcy - mry * 0.95, mrx * 0.8, mry * 0.38 + 1, {238, 232, 224}, inside, 0.95) end
+    ellipse(b, mcx, mcy + mry * 0.75, mrx * 0.62, mry * 0.42, {170, 78, 80}, inside, 0.8)
+    poly(b, {{lx, ly, 0.5}, {mcx - mrx * 0.8, mcy - mry * 0.75, 0.8}, {mcx, mcy - mry - 0.5, 0.9}, {mcx + mrx * 0.8, mcy - mry * 0.75, 0.8}, {rx_, ry_, 0.5}}, 5.5, LINE)
+    poly(b, {{mcx - mrx * 0.75, mcy + mry * 0.6, 0.5}, {mcx, mcy + mry + 0.5, 0.8}, {mcx + mrx * 0.75, mcy + mry * 0.6, 0.5}}, 4.5, LINE, 0.55)
+  end
+end
+F.eyes2, F.brows2, F.mouthP = eyes2, brows2, mouthP
+local LIVE = setmetatable({}, {__mode = "k"})
+local function q(x, st) return math.floor((x or 0) / st + 0.5) end
+function F.live(decal, p)
+  if not decal then return end
+  local st = LIVE[decal]
+  if not st then
+    local ok, img = pcall(function() return AS:CreateEditableImage({Size = Vector2.new(N, N)}) end)
+    if not ok or not img then return end
+    st = {img = img, buf = buffer.create(N * N * 4)}; LIVE[decal] = st
+  end
+  decal.TextureContent = Content.fromObject(st.img)
+  local key = table.concat({q(p.lidL, 0.03), q(p.lidR, 0.03), q(p.gx, 1), q(p.gy, 1), q(p.lift, 1), q(p.cock, 1), q(p.furrow, 0.1),
+    q(p.j, 0.04), q(p.r, 0.1), q(p.w, 0.1), q(p.s, 0.05), q(p.press, 0.2), p.silver and 1 or 0}, ",")
+  if st.key == key then return end
+  st.key = key
+  buffer.fill(st.buf, 0, 0)
+  eyes2(st.buf, p); brows2(st.buf, p); mouthP(st.buf, p)
+  st.img:WritePixelsBuffer(Vector2.zero, Vector2.new(N, N), st.buf)
+end
+
 return F

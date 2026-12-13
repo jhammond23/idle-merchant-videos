@@ -73,6 +73,7 @@ G.MARK = {
 G.GUARDX = {-2.8, -8.0, 2.8, 8.0}
 G.GUARDZ = -17.2
 function G.all()
+  CA.ensureCloth()     -- 12-13 v3: rebuild the fitted cloth once per session (solid-modelling geometry does not survive serialization)
   local st = stage()
   local m
   m = CA.hero(st, G.MARK.Hero[1], G.MARK.Hero[2], {face = "unbothered"}); m.Name = "Hero"

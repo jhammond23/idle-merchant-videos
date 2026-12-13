@@ -59,7 +59,7 @@ local RunSvc = game:GetService("RunService")
 function CA.pose(m, spec)
   local rots = {}
   -- v = {rx, ry, rz [, tx, ty, tz]}: the optional translation (studs, joint frame) lets a pose sink a shoulder (12-13 reshoot)
-  for k, v in pairs(spec) do rots[J[k] or k] = CF(v[4] or 0, v[5] or 0, v[6] or 0) * ANG(v[1] or 0, v[2] or 0, v[3] or 0) end
+  for k, v in pairs(spec) do rots[J[k] or k] = (typeof(v) == "CFrame") and v or (CF(v[4] or 0, v[5] or 0, v[6] or 0) * ANG(v[1] or 0, v[2] or 0, v[3] or 0)) end   -- 12-13 v3: CFrame values too
   if RunSvc:IsRunning() then
     for _, d in ipairs(m:GetDescendants()) do
       if (d:IsA("AnimationConstraint") or d:IsA("Motor6D")) then d.Transform = rots[d.Name] or CF() end
@@ -877,4 +877,17 @@ function CA.repose(list, poses, face, seed)
     if i % 20 == 0 then task.wait() end
   end
 end
+-- ===== 12-13 v3: the fitted cloth has to be rebuilt once per session =====
+-- Solid-modelling results on MeshParts keep their geometry only in memory: it is LOST whenever the place is serialized (save_place,
+-- the Play copy, a reopen). The saved AUCloth_* pieces then render as white slabs (found 12-13 v3: the Gate A costume never reached Play).
+-- So: build them once per session, on the Play server (they replicate to the client) or in an Edit session (stills), before dressing.
+function CA.ensureCloth(force)
+  if _G.AUClothOK and not force then return "cloth cached" end
+  local r = {}
+  local ok1, e1 = pcall(CA.buildHeroCloth); r[#r + 1] = "hero " .. tostring(ok1 and e1 or ("ERR " .. tostring(e1)))
+  local ok2, e2 = pcall(CA.buildCastCloth); r[#r + 1] = "cast " .. tostring(ok2 and e2 or ("ERR " .. tostring(e2)))
+  _G.AUClothOK = true
+  return table.concat(r, " | ")
+end
+
 return CA

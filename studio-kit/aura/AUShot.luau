@@ -10,6 +10,8 @@ local X = require(RS:WaitForChild("AUFX"):Clone())
 local W = require(RS:WaitForChild("AUWorld"):Clone())
 local okSC, SC = pcall(require, RS:WaitForChild("ShotCore")); if okSC then K.regLights(SC) end
 H.K, H.CA, H.X, H.W, H.SC = K, CA, X, W, SC
+local okLF, LF = pcall(function() return require(RS:FindFirstChild("AULife"):Clone()) end); H.LF = okLF and LF or nil   -- 12-13 v3 realism layer
+local okLK, LKm = pcall(function() return require(RS:FindFirstChild("AULook"):Clone()) end); H.LK = okLK and LKm or nil
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
 local C = Color3.fromRGB
 local rad, sin, cos, clamp, pi, abs = math.rad, math.sin, math.cos, math.clamp, math.pi, math.abs
@@ -54,7 +56,7 @@ function H.pose(m, spec)
   if running() then
     local mm = motors(m)
     local seen = {}
-    for k, v in pairs(spec) do local n = JN[k] or k; local j = mm[n]; if j then j.Transform = CF(v[4] or 0, v[5] or 0, v[6] or 0) * ANG(v[1] or 0, v[2] or 0, v[3] or 0); seen[n] = true end end
+    for k, v in pairs(spec) do local n = JN[k] or k; local j = mm[n]; if j then j.Transform = (typeof(v) == "CFrame") and v or (CF(v[4] or 0, v[5] or 0, v[6] or 0) * ANG(v[1] or 0, v[2] or 0, v[3] or 0)); seen[n] = true end end
     for n, j in pairs(mm) do if not seen[n] then j.Transform = CF() end end
   else
     CA.pose(m, spec)
@@ -564,6 +566,37 @@ function H.world(S, t, o)
   return a
 end
 
+
+-- ===== 12-13 v3 realism helpers =====
+-- the hero alive: real stroll legs (o.dist = studs walked, o.v = speed) or a standing base pose (o.base spec), breathing, o.add spec on top,
+-- the live face (lids, gaze, blinks, darts, lip sync, smirk), hair and hay lag. ta = action time (slow motion), o.t = story time (lip sync)
+function H.heroLive(h, ta, o)
+  local LF = H.LF; if not (h and LF) then return end
+  o = o or {}
+  local cfs
+  if o.dist then cfs = LF.stroll(o.dist, o.v or 3, ta, {seed = 2.3, arms = o.arms})
+  else cfs = LF.spec(o.base or P.pockets) end
+  cfs = LF.mul(cfs, LF.breath(ta, 2.3, o.breath or (o.dist and 0.45 or 1)))
+  if o.add then cfs = LF.mul(cfs, LF.spec(o.add)) end
+  LF.apply(h, cfs)
+  LF.secondary(h, ta, {wind = o.wind or 0.4})
+  HEROFACE[h] = "live"
+  LF.heroFace(h, {t = o.t or ta, ta = ta, talk = o.talk, silver = (h:GetAttribute("Silver") == true) or o.silver, lid = o.lid, lidD = o.lidD, smirk = o.smirk, look = o.look,
+    lift = o.lift, cock = o.cock, furrow = o.furrow, seed = o.seed or 3.1, dart = o.dart, blink = o.blink, j = o.j})
+end
+-- the town alive: every visible townsperson on their own idle clock, breathing, heads following o.lookAt, reactions (o.mode) staggered
+function H.crowdLife(t, mode, o)
+  local LF = H.LF; if not LF then return H.crowd(t, mode, o) end
+  o = o or {}
+  for i, m in ipairs(crowdList()) do
+    if not m:GetAttribute("Hidden") then
+      local base = m:GetAttribute("Base"); local lk = o.at or m:GetAttribute("Look")
+      if base and (base ~= m:GetAttribute("Last") or lk ~= m:GetAttribute("LastF")) then CA.place(m, base, lk); m:SetAttribute("Last", base); m:SetAttribute("LastF", lk) end
+      local react = LF.person(m, i, t, mode, {start = o.start, lookAt = o.lookAt})
+      H.face(m, (react > 0.4 and o.fc) or ((i % 2 == 0) and "smile" or "neutral"))
+    end
+  end
+end
 -- ===== shot factory =====
 local PAD = 0.15
 function H.mk(L, n, light, fn, o)
@@ -586,6 +619,12 @@ function H.mk(L, n, light, fn, o)
       if S._cover then ov = {}; for k2, v2 in pairs(o.over or {}) do ov[k2] = v2 end; for k2, v2 in pairs(S._cover) do ov[k2] = v2 end end
       K.light(light, ov)
       WS.dTouched = false; WS.auraTouched = false
+      -- 12-13 v3: every FX emitter runs on the story clock (and a shot's slow-motion factor S._slowK); before, emitters made mid-session ran
+      -- at real time, i.e. Slow-times too fast in the film
+      local SLOWv = running() and (workspace:GetAttribute("Slow") or 3) or 1
+      _G.AUTS = (S._slowK or 1) / SLOWv
+      S._tsn = (S._tsn or 0) + 1
+      if S._tsn % 12 == 1 then for _, d in ipairs(X.folder():GetDescendants()) do if d:IsA("ParticleEmitter") and not d:GetAttribute("OwnTS") then d.TimeScale = _G.AUTS end end end
       local a, b, c = fn(t - t0, t1 - t0, S, t)
       -- a shot that does not run the hero's aura leaves no eye glow, rim or silver eyes from an earlier shot (quick-staged takes)
       if not WS.auraTouched then

@@ -114,21 +114,23 @@ function K.grey(c, lift)
 end
 -- ===== lighting presets =====
 K.PRE = {
+  -- 12-13 v3 realism grade: natural, filmic, not candy. Lower ambient (real shading and contact darkness), near-neutral saturation, more
+  -- specular (stone and skin catch light), crisp sun shadows, a deeper haze so the far town, castle and hills layer back.
   -- bright warm noon, blue sky, the most colourful square (s902, s904-s920)
-  au_noon = {clock = 12.6, br = 3.5, ex = 0.18, amb = C(150, 140, 128), out = C(188, 180, 170), atmD = 0.2, atmC = C(214, 230, 252), atmDecay = C(150, 192, 240), haze = 0.5, glare = 0.2, off = 0.05,
-    tint = C(255, 248, 236), sat = 0.32, con = 0.1, bloom = 0.4, bsize = 24, bthr = 1.5, rays = 0.06, cloud = {0.38, 0.6, C(255, 255, 255)}, stars = 0, lat = 40},
+  au_noon = {clock = 12.6, br = 3.1, ex = 0.06, amb = C(98, 92, 86), out = C(136, 130, 122), envS = 0.55, soft = 0.1, atmD = 0.3, atmC = C(214, 228, 248), atmDecay = C(160, 190, 232), haze = 1.7, glare = 0.25, off = 0.12,
+    tint = C(255, 246, 234), sat = 0.06, con = 0.14, bloom = 0.5, bsize = 30, bthr = 1.25, rays = 0.09, cloud = {0.42, 0.62, C(255, 255, 255)}, stars = 0, lat = 40},
   -- the hush: the same light (the wind and the sound stop; shots set GlobalWind 0)
-  au_hush = {clock = 12.6, br = 3.5, ex = 0.16, amb = C(150, 140, 128), out = C(188, 180, 170), atmD = 0.2, atmC = C(214, 230, 252), atmDecay = C(150, 192, 240), haze = 0.5, glare = 0.2, off = 0.05,
-    tint = C(255, 250, 244), sat = 0.26, con = 0.12, bloom = 0.4, bsize = 24, bthr = 1.5, rays = 0.04, cloud = {0.38, 0.6, C(255, 255, 255)}, stars = 0, lat = 40},
+  au_hush = {clock = 12.6, br = 3.1, ex = 0.04, amb = C(98, 92, 86), out = C(136, 130, 122), envS = 0.55, soft = 0.1, atmD = 0.3, atmC = C(214, 228, 248), atmDecay = C(160, 190, 232), haze = 1.7, glare = 0.25, off = 0.12,
+    tint = C(255, 248, 240), sat = 0.02, con = 0.15, bloom = 0.5, bsize = 30, bthr = 1.25, rays = 0.07, cloud = {0.42, 0.62, C(255, 255, 255)}, stars = 0, lat = 40},
   -- after the drain: the same daylight, the world grey (in-engine), a neutral pale sky, contrast +0.2
-  au_drain = {envS = 0.15, clock = 12.6, br = 3.0, ex = -0.12, amb = C(150, 150, 154), out = C(180, 180, 186), atmD = 0.26, atmC = C(228, 228, 232), atmDecay = C(196, 198, 204), haze = 0.5, glare = 0.05, off = 0.05,
-    tint = C(246, 248, 255), sat = -0.12, con = 0.2, bloom = 0.35, bsize = 24, bthr = 1.6, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
-  -- the black noon: au_drain + the black sky dome (top third), sunlight down 30 %, silver back lights on the hero
-  au_night = {envS = 0.15, clock = 12.6, br = 2.2, ex = -0.08, amb = C(140, 142, 154), out = C(166, 168, 182), atmD = 0.24, atmC = C(222, 224, 234), atmDecay = C(190, 194, 210), haze = 0.4, glare = 0.0, off = 0.05,
-    tint = C(242, 245, 255), sat = -0.1, con = 0.2, bloom = 0.38, bsize = 24, bthr = 1.45, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
-  -- frame 0: au_night, a touch brighter (brightness check: mean >= 85, black < 35 %)
-  au_f0 = {envS = 0.15, clock = 12.6, br = 2.6, ex = 0.1, amb = C(150, 152, 164), out = C(178, 180, 194), atmD = 0.24, atmC = C(226, 228, 238), atmDecay = C(196, 200, 214), haze = 0.4, glare = 0.0, off = 0.05,
-    tint = C(244, 247, 255), sat = -0.08, con = 0.2, bloom = 0.34, bsize = 24, bthr = 1.5, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
+  au_drain = {envS = 0.45, soft = 0.12, clock = 12.6, br = 3.0, ex = -0.06, amb = C(122, 122, 128), out = C(156, 156, 164), atmD = 0.3, atmC = C(228, 228, 232), atmDecay = C(196, 198, 204), haze = 1.4, glare = 0.05, off = 0.1,
+    tint = C(246, 248, 255), sat = -0.12, con = 0.2, bloom = 0.4, bsize = 28, bthr = 1.4, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
+  -- the black noon (after the sky event, s933 on): the sun lower behind the black (long shadows), the light drained; silver back lights on the hero
+  au_night = {envS = 0.45, soft = 0.35, clock = 16.0, br = 1.8, ex = -0.12, amb = C(100, 102, 122), out = C(124, 126, 150), atmD = 0.3, atmC = C(214, 218, 236), atmDecay = C(176, 182, 214), haze = 1.2, glare = 0.0, off = 0.1,
+    tint = C(238, 242, 255), sat = -0.1, con = 0.2, bloom = 0.42, bsize = 28, bthr = 1.35, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
+  -- frame 0: au_night, brighter (brightness check: mean >= 85, black < 35 %)
+  au_f0 = {envS = 0.45, soft = 0.3, clock = 16.0, br = 2.4, ex = 0.12, amb = C(118, 120, 140), out = C(150, 152, 172), atmD = 0.3, atmC = C(220, 224, 238), atmDecay = C(186, 192, 220), haze = 1.2, glare = 0.0, off = 0.1,
+    tint = C(244, 247, 255), sat = -0.06, con = 0.18, bloom = 0.4, bsize = 28, bthr = 1.4, rays = 0.0, cloud = {0.0, 0.0, C(240, 240, 240)}, stars = 0, lat = 40},
 }
 local L = game:GetService("Lighting")
 local function eff(cls, name) local e = L:FindFirstChildOfClass(cls); if not e then e = Instance.new(cls); e.Name = name; e.Parent = L end; return e end
@@ -137,7 +139,8 @@ function K.light(name, over)
   local p = K.PRE[name]; if not p then return end
   if over then local q = {}; for k, v in pairs(p) do q[k] = v end; for k, v in pairs(over) do q[k] = v end; p = q end
   L.ClockTime = p.clock; L.Brightness = p.br; L.ExposureCompensation = p.ex; L.Ambient = p.amb; L.OutdoorAmbient = p.out
-  L.GeographicLatitude = p.lat or 30; L.EnvironmentDiffuseScale = 1; L.EnvironmentSpecularScale = p.envS or 1
+  L.GeographicLatitude = p.lat or 30; L.EnvironmentDiffuseScale = p.envD or 1; L.EnvironmentSpecularScale = p.envS or 1
+  pcall(function() L.ShadowSoftness = p.soft or 0.12 end)   -- 12-13 v3: crisper sun shadows by default
   local a = eff("Atmosphere", "AUAtm"); a.Density = p.atmD; a.Color = p.atmC; a.Decay = p.atmDecay; a.Haze = p.haze; a.Glare = p.glare; a.Offset = p.off or 0
   local cc = eff("ColorCorrectionEffect", "AUCC"); cc.TintColor = p.tint; cc.Saturation = p.sat; cc.Contrast = p.con; cc.Enabled = true
   local b = eff("BloomEffect", "AUBloom"); b.Intensity = p.bloom; b.Size = p.bsize or 24; b.Threshold = p.bthr or 1.5

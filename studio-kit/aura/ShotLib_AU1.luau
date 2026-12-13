@@ -10,6 +10,7 @@ local rad, sin, cos, clamp, pi, abs = math.rad, math.sin, math.cos, math.clamp, 
 local sm, lerp, look = H.sm, H.lerp, H.look
 local O = H.O
 local P = H.P
+local LFX = H.LF          -- 12-13 v3 realism layer (AULife)
 local T = K.T
 local mk = function(n, light, fn, o) return H.mk(L, n, light, fn, o) end
 local act, pose, mix, face, add = H.act, H.pose, H.mix, H.face, H.add
@@ -33,88 +34,81 @@ local function heroWalk(S, t, o)
 end
 L.heroWalk = heroWalk
 
--- ===================== 901 FRAME 0 =====================
--- the drained daylight square, the hero in full colour striding away from the split stone, hands in pockets, hay, silver eyes with trails,
--- stars falling and pooling at his feet, the gold star by his left boot, pebbles hanging, the grey crowd frozen behind, four spears flat;
--- black sky in the top third. Low, 35 degrees off his front-left, 11 studs. Crash push 10 % in 0.3 s, then a slow push.
--- OPENING FIX (12-12 night, flop review): the old frame 0 read as a near-still grey picture of him from the side. New s901 = MOTION FROM
--- FRAME 1: a fast low push-in (crash-zoom feel) on the hero walking TOWARD the lens in three-quarter FRONT, face and both silver eyes with
--- trails readable from frame 0 (>= 45 % of the frame height, growing). Behind him the drain wave is mid-sweep: the grey ring races outward
--- from the split stone across the cobbles while the far half of the square (crowd, houses, banners, the gate) is still in full colour; the
--- split stone pours silver light; indigo star sky in the top third only; stars streak past the lens, pebbles drift. No pillar, no dragon.
+-- 12-13 v3 REALISM + SLOW-MO ROCK MOMENT 1: the same opening (hero walking at the lens, drain wave behind, silver eyes, starfall), now in
+-- REAL slow motion inside the fixed 1.616 s: the action runs at 32 % (action time la), the camera push stays at full speed, so steps land late,
+-- hair and the hay lag, stars and pebbles hang. Real R15 stroll legs (phase = distance), approved pockets arms, breathing, live face.
 local F0T = 64.8
+local SLOW901 = 0.32
 mk(901, "au_f0", function(lt, dur, S, t)
-  local ts = F0T + lt
+  S._slowK = SLOW901
+  local la = lt * SLOW901                       -- action time inside the shot
+  local ts = F0T + la
   H.park(S, {"Hero"})
-  -- the wave: linear (a constant fast race outward), from just in front of the lens to well past the stone's far side
-  local R = lerp(H.knob(21, 28), H.knob(22, 66), clamp(lt / 1.62, 0, 1.1))
+  local R = lerp(H.knob(21, 30), H.knob(22, 47), clamp(lt / 1.62, 0, 1.1))
   H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 40), drainR = R, splitGlow = 1.3})
-  -- the wavefront: a ring of soft silver glows skimming the cobbles at the edge of the grey (camera-facing, so it reads from a low lens)
   local wf = S._wave
   if wf then
     for k, g in ipairs(wf) do
       local a = (k - 0.5) / #wf * 2 * pi
       local rr = R - 0.6
-      local tw = 0.5 + 0.5 * sin(lt * 9 + k * 1.7)
+      local tw = 0.5 + 0.5 * sin(la * 9 + k * 1.7)
       X.bbSet(g, O + V3(cos(a) * rr, H.knob(24, 1), sin(a) * rr), H.knob(25, 2.8) * (0.8 + 0.4 * tw), 1 - H.knob(23, 0.8) * (0.7 + 0.3 * tw))
     end
   end
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
-  H.crowd(ts, "gasp", {at = O + V3(0, 0, 18)})
+  H.crowdLife(ts, "gasp", {lookAt = O + V3(2.2, 4, 21)})
+  if H.LK then H.LK.wind(ts, 0.15); H.LK.birds(X.sub("Props"), ts, false) end
   local h = act(S, "Hero")
   local d = V3(H.knob(10, 0.12), 0, 1).Unit
   local right = d:Cross(V3(0, 1, 0))
   local p0 = O + V3(H.knob(12, 2.2), 0, H.knob(13, 19.6))
-  local p = p0 + d * lt * 0.95
-  -- the camera: front-left of him (about 33 degrees off his line), low, racing in and rising to his eye line; an ease-out (fast start)
+  local VN = 3.1                                -- a natural kid's stroll (studs per second of action time)
+  local dist = VN * la
+  local p = p0 + d * dist
   local x = clamp(lt / dur, 0, 1)
   local u = 1 - (1 - x) ^ 1.6
-  local pEnd = p0 + d * dur * 0.95
+  local pEnd = p0 + d * VN * dur * SLOW901
   local cam0 = p0 + d * H.knob(1, 5.6) - right * H.knob(2, 3.2) + V3(0, H.knob(3, 1.5), 0)
   local cam1 = pEnd + d * H.knob(14, 3.5) - right * H.knob(15, 1.7) + V3(0, H.knob(16, 3.6), 0)
   local cam = cam0:Lerp(cam1, u)
   local head = p + V3(0, 4.2, 0)
   if h then
     H.place(h, p, p + d)
-    pose(h, add(add(P.pockets, H.stroll(0.1 + lt * 0.72, 1.0)), {neck = {-0.05, rad(H.knob(11, 12)), 0.04}}))
-    CA.handsIn(h, true); face(h, "unbothered")
-    head = (h:FindFirstChild("Head") and h.Head.Position) or head
-    -- the ribbons stream back past his ears and up (away from the lens, never across his face)
+    CA.handsIn(h, true)
     H.heroAura(S, h, ts, {storyT = ts, eyes = 1, trailLen = H.knob(18, 3.8), drift = V3(0, H.knob(19, 1.6), 0), curl = 0.7, wscale = 1.2,
       flow = V3(-d.X * 0.8, 0.55, -d.Z * 0.8), centreAt = function() return p end, poolAt = p, cam = cam, pool = 0, gold = false, rim = H.knob(20, 0.7),
       gs = H.knob(26, 1.9), gop = H.knob(27, 2), topa = 1.7, starMult = 2.4, starR = 10})
+    H.heroLive(h, la, {dist = dist, v = VN, add = {neck = {-0.05, rad(H.knob(11, 12)), 0.04}}, silver = true, lid = 0.4, smirk = 0.12, look = Vector2.new(-0.35, 0.15), wind = 0.9, seed = 9.4})
+    head = (h:FindFirstChild("Head") and h.Head.Position) or head
   end
-  -- stars streaking past the lens: a few glints hung round the camera's path (slowly falling); the push whips past them
   local ls = S._lens
   if ls then
     local dir = (cam1 - cam0).Unit
     local ax1 = dir:Cross(V3(0, 1, 0)).Unit; local ax2 = ax1:Cross(dir).Unit
     for _, st in ipairs(ls) do
-      local pos = cam0:Lerp(cam1, st.s) + ax1 * st.x + ax2 * st.y + V3(0, -1.1 * lt, 0)
-      local tw = 0.5 + 0.5 * sin(lt * st.tw + st.ph)
-      X.bbSet(st.b, pos, st.sz * (0.8 + 0.4 * tw), 0.12 + 0.35 * (1 - tw), st.rot + 70 * lt)
+      local pos = cam0:Lerp(cam1, st.s) + ax1 * st.x + ax2 * st.y + V3(0, -1.1 * la, 0)
+      local tw = 0.5 + 0.5 * sin(la * st.tw + st.ph)
+      X.bbSet(st.b, pos, st.sz * (0.8 + 0.4 * tw), 0.12 + 0.35 * (1 - tw), st.rot + 70 * la)
     end
   end
-  -- the seam pours silver light (a column of soft glows along the split, motes drifting out of it)
   local sl = S._seam
   if sl then
     for k, g in ipairs(sl.glows) do
       local q = (k - 0.5) / #sl.glows
-      X.bbSet(g, O + V3(0.05 + 0.06 * sin(lt * 3 + k), 3.0 + q * 13.6, 2.0), 1.4 + 3.0 * q, 1 - (0.6 + 0.25 * sin(lt * 2.6 + k * 0.7)) * (0.7 + 0.3 * q))
+      X.bbSet(g, O + V3(0.05 + 0.06 * sin(la * 3 + k), 3.0 + q * 13.6, 2.0), 1.4 + 3.0 * q, 1 - (0.6 + 0.25 * sin(la * 2.6 + k * 0.7)) * (0.7 + 0.3 * q))
     end
     for k, g in ipairs(sl.motes) do
-      local ph = (lt * 0.5 + k / #sl.motes) % 1
+      local ph = (la * 0.5 + k / #sl.motes) % 1
       local side = (k % 2 == 0) and 1 or -1
-      X.bbSet(g, O + V3(side * ph * 2.6, 3.5 + (k * 1.37 % 1) * 12.5 + ph * 1.5, 2.1 + ph * 1.4), 0.5 + 0.3 * (1 - ph), 1 - 0.85 * sin(pi * ph), lt * 40 + k * 20)
+      X.bbSet(g, O + V3(side * ph * 2.6, 3.5 + (k * 1.37 % 1) * 12.5 + ph * 1.5, 2.1 + ph * 1.4), 0.5 + 0.3 * (1 - ph), 1 - 0.85 * sin(pi * ph), la * 40 + k * 20)
     end
   end
-  -- aim: above his head toward the stone (he sits low-left, the split stone right of him, night only at the top); a crash zoom with the dolly
   local aim0 = head + V3(0, H.knob(4, -0.9), 0) + right * H.knob(5, 0.5) - d * H.knob(6, 1.5)
   local aim1 = head + V3(0, H.knob(17, -0.35), 0) - right * 0.5 - d * 0.3
   local V = lerp(H.knob(7, 74), H.knob(8, 60), u)
-  return look(cam, aim0:Lerp(aim1, u)), V, 0.0016
+  return look(cam, aim0:Lerp(aim1, u)), V, 0.0022
 end, {far = 0.1, focus = function(lt) return lerp(6.5, 3.6, 1 - (1 - clamp(lt / 1.62, 0, 1)) ^ 1.6) end, focusR = 30, pad = 0, camClear = 3,
-  over = {sat = 0.08}, init = function(S)
+  over = {sat = 0.02}, init = function(S)
   local hold = X.invis(X.sub("Props"), "SeamHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   local sl = {glows = {}, motes = {}}
   for k = 1, 14 do sl.glows[k] = X.bb(hold, "glow", 2, C(214, 226, 255), {br = 2.2, name = "SeamGlow"}) end
@@ -163,25 +157,40 @@ end, {far = 0.25, focus = 3.5, focusR = 14, init = function(S)
   S._bloom = p
 end})
 
--- ===================== 904 that morning: the whole festive square (crane down from the banner line over the crowd to the dais) =====================
+-- 12-13 v3: the festive square as a lived-in place: the crowd alive (own idle clocks, breathing, heads turning, some pointing at the stone),
+-- banners and laundry in the breeze, chimney smoke, birds wheeling, clutter and carts at the edges, haze layering the castle and hills.
 mk(904, "au_noon", function(lt, dur, S, t)
   H.park(S, {"BakerSon", "King", "SmallGirl", "SmithDaughter", "Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4", "Reader", "Prince"})
   H.world(S, t)
-  H.crowd(t, "idle")
+  H.crowdLife(t, "idle", {lookAt = O + V3(0, 6, 4)})
+  if H.LK then H.LK.wind(t, 1.1); H.LK.birds(X.sub("Props"), t, true) end
   H.guards(S, t)
-  local u = sm(-0.1, dur, lt)
+  local u = LFX and LFX.ease(-0.1, dur, lt, 0, 0.02) or sm(-0.1, dur, lt)
   local bk = act(S, "BakerSon")
-  if bk then local p = (O + V3(-1.5, 0, 16.5)):Lerp(O + V3(-0.6, 2.7, 4.2), sm(0.2, 1.4, lt)); H.place(bk, p, O); pose(bk, mix(P.run, P.stand, sm(1.0, 1.5, lt), lt, 1)); face(bk, "smile") end
-  local kg = act(S, "King"); if kg then H.place(kg, G and nil or (K.O.balcony + V3(0, -1.0, 0.6)), K.O.balcony + V3(0, -1, 20)); pose(kg, P.calm); face(kg, "smile") end
-  local sg = act(S, "SmallGirl"); if sg then H.place(sg, O + V3(-0.6, 0, 19.2), O); pose(sg, P.stand); face(sg, "smile") end
-  local sd = act(S, "SmithDaughter"); if sd then H.place(sd, O + V3(0.8, 0, 21.4), O); pose(sd, P.stand); face(sd, "smile") end
-  local rd = act(S, "Reader"); if rd then H.place(rd, K.O.lectern + V3(1.6, 0, 0.4), O + V3(0, 0, 3)); pose(rd, P.readBook); face(rd, "smile") end
-  local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(3.2, 0, 23), O); pose(pr, P.strut); face(pr, "smile") end
+  if bk then
+    -- he trots up the steps: a real run cycle (phase from distance), easing into a stand with a little settle at the top
+    local a0, a1 = O + V3(-1.5, 0, 16.5), O + V3(-0.6, 2.7, 4.2)
+    local s = LFX and LFX.ease(0.2, 1.4, lt, 0.04, 0.05) or sm(0.2, 1.4, lt)
+    local p = a0:Lerp(a1, s)
+    H.place(bk, p, O)
+    if LFX then
+      local dist = (a1 - a0).Magnitude * s
+      local runW = LFX.env(lt, 0.15, 1.45, 0.2, 0.25)
+      local cfs = LFX.blend(LFX.sample("idle", t), LFX.sample("run", dist / 6.7 * LFX.len("run")), runW)
+      LFX.apply(bk, LFX.mul(cfs, LFX.breath(t, 7.7, 0.7)))
+    else pose(bk, mix(P.run, P.stand, sm(1.0, 1.5, lt), lt, 1)) end
+    face(bk, "smile")
+  end
+  local kg = act(S, "King"); if kg then H.place(kg, K.O.balcony + V3(0, -1.0, 0.6), K.O.balcony + V3(0, -1, 20)); if LFX then LFX.apply(kg, LFX.alive(P.calm, t, 5.1, 0.8)) else pose(kg, P.calm) end; face(kg, "smile") end
+  local sg = act(S, "SmallGirl"); if sg then H.place(sg, O + V3(-0.6, 0, 19.2), O); if LFX then LFX.apply(sg, LFX.mul(LFX.sample("idle2", t + 0.7), LFX.breath(t, 8.3, 0.8))) else pose(sg, P.stand) end; face(sg, "smile") end
+  local sd = act(S, "SmithDaughter"); if sd then H.place(sd, O + V3(0.8, 0, 21.4), O); if LFX then LFX.apply(sd, LFX.mul(LFX.sample("idle", t + 1.9), LFX.breath(t, 9.1, 0.8))) else pose(sd, P.stand) end; face(sd, "smile") end
+  local rd = act(S, "Reader"); if rd then H.place(rd, K.O.lectern + V3(1.6, 0, 0.4), O + V3(0, 0, 3)); if LFX then LFX.apply(rd, LFX.alive(P.readBook, t, 6.6, 0.6)) else pose(rd, P.readBook) end; face(rd, "smile") end
+  local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(3.2, 0, 23), O); if LFX then LFX.apply(pr, LFX.alive(P.strut, t, 3.9, 0.9)) else pose(pr, P.strut) end; face(pr, "smile") end
   H.perch(S, t)
   local cam = (O + V3(H.knob(1, -10), H.knob(2, 40), H.knob(3, 64))):Lerp(O + V3(-5, 11, 46), u)
   local aim = (O + V3(0, 4, -18)):Lerp(O + V3(0, 8, -22), u)
-  return look(cam, aim), lerp(H.knob(7, 74), 72, u), 0.001
-end, {far = 0.05, focus = 60, focusR = 120})
+  return look(cam, aim), lerp(H.knob(7, 74), 72, u), 0.0015
+end, {far = 0.12, focus = 60, focusR = 120})
 
 -- ===================== 907 sparks that bounced off a guard's shield (chase the arc over the stone, whip onto the shield, the grin) =====================
 mk(907, "au_noon", function(lt, dur, S, t)
@@ -247,52 +256,89 @@ mk(909, "au_noon", function(lt, dur, S, t)
   return look(cam, O + V3(H.knob(4, -3), H.knob(5, 30), H.knob(6, -30))), H.knob(7, 82), 0.001
 end, {far = 0.0, focus = 70, focusR = 200, over = {dof = false}})
 
--- ===================== 910 the king shouted (crane up from under the balcony to a frontal medium close-up) =====================
+-- 12-13 v3: the king, alive. He rises off his chair with an anticipation dip and a settle, arms opening; he breathes; on the line he leans
+-- into it (the waist and head drive forward on stressed syllables), brows up, eyes on the crowd below (with darts), blinks, real lip sync
+-- on FaceControls; proud -> shouting. The heralds and the crowd below look up at him (staggered).
 mk(910, "au_noon", function(lt, dur, S, t)
   H.park(S, {"King", "Prince"})
   H.world(S, t)
-  H.crowd(t, "cheer")
-  local kg = act(S, "King")
   local B = K.O.balcony
+  H.crowdLife(t, "idle", {lookAt = B + V3(0, 3, 0)})
+  if H.LK then H.LK.wind(t, 1); H.LK.birds(X.sub("Props"), t, true) end
+  local kg = act(S, "King")
   if kg then
-    local up = sm(0.0, 0.45, lt)
+    local up = LFX and LFX.ease(T.kingLine - 1.0, T.kingLine - 0.35, t, 0.1, 0.06) or sm(0, 0.45, lt)
     H.place(kg, B + V3(0, -1.0, 1.9), B + V3(0, -1, 20))
-    pose(kg, mix(P.calm, P.armsWide, 0.55 + 0.45 * up, lt, 2))
-    H.talk(kg, t, "King", {LeftBrowRaiser = 0.9, RightBrowRaiser = 0.9, LeftLipCornerPuller = 0.5, RightLipCornerPuller = 0.5, LeftUpperLidRaiser = 0.6, RightUpperLidRaiser = 0.6, JawDrop = (t < T.kingLine) and 0.15 or nil})
+    local j = LFX and select(1, LFX.lip("King", t)) or 0
+    local drive = (LFX and LFX.env(t, T.kingLine - 0.05, 17.9, 0.12, 0.3) or 0)
+    local base = mix(P.calm, P.armsWide, 0.45 + 0.55 * up, nil)
+    local cfs = LFX.mul(LFX.spec(base), LFX.breath(t, 5.1, 0.8))
+    cfs = LFX.mul(cfs, LFX.spec({waist = {-0.1 * drive - 0.12 * j, 0, 0}, neck = {0.12 * drive + 0.1 * j - 0.04, 0.05 * sin(t * 2.2), 0}, rs = {0.15 * j, 0, 0}, ls = {0.15 * j, 0, 0}}))
+    LFX.apply(kg, cfs)
+    LFX.fcFace(kg, {t = t, ta = t, expr = "proud", expr2 = "shout", x = sm(T.kingLine - 0.3, T.kingLine + 0.1, t), talk = "King", lookAt = O + V3(0, 3, 16), seed = 5.5, dart = 0.3, gain = 1.1})
   end
   local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(1.4, 2.7, 3.7), O + V3(1.4, 0, 0)); pose(pr, P.strut) end
   H.perch(S, t)
-  -- the king in frame from the first frame: a low angle up at him over the parapet, craning up to a frontal medium close-up
-  local u = sm(0.0, 1.1, lt)
+  local u = LFX and LFX.ease(0.0, 1.15, lt, 0.0, 0.03) or sm(0.0, 1.1, lt)
   local head = kg and kg:FindFirstChild("Head") and kg.Head.Position or (B + V3(0, 4.4, 1.9))
   local cam = (B + V3(H.knob(1, 1.6), H.knob(2, -3.5), H.knob(3, 15))):Lerp(head + V3(0.4, 0.2, 6.2), u)
   local aim = (head + V3(0, -0.6, 0)):Lerp(head + V3(0, -0.5, 0), u)
-  return look(cam, aim), lerp(H.knob(7, 58), 48, u), 0.002
+  return look(cam, aim), lerp(H.knob(7, 58), 48, u), 0.0022
 end, {far = 0.3, focus = function(lt) return lerp(14, 6.3, sm(0, 1.1, lt)) end, focusR = 4})
 
--- ===================== 913 then it was my turn: whip to the stable; push in on him leaning in the door, hay in his mouth, the horse =====================
+-- 12-13 v3: the stable boy alive at the door. Leaning, breathing, a lazy chew (the hay bobs), a slow blink, the eyes dart to the crowd and
+-- back BEFORE the head moves; the horse breathes, flicks an ear, nudges his shoulder (he rocks with it, half a smile, does not look).
+-- The crowd behind turns round looking for the last kid (staggered). Banners move in the breeze, birds over the roofs, dust in the sunbeam.
 mk(913, "au_noon", function(lt, dur, S, t)
   H.park(S, {"Hero"})
   H.world(S, t)
-  H.crowd(t, "idle", {at = K.O.stable})
   local st = workspace.AU:FindFirstChild("Stable")
   local door = st and st:GetAttribute("Door") or K.O.stable
   local fdir = st and st:GetAttribute("Facing") or V3(0.79, 0, -0.62)
-  local right = -fdir:Cross(V3(0, 1, 0)).Unit      -- the side away from the swung-open upper door leaf
+  local right = -fdir:Cross(V3(0, 1, 0)).Unit
+  H.crowdLife(t, "idle", {lookAt = door + V3(0, 4, 0)})
+  if H.LK then H.LK.wind(t, 1); H.LK.birds(X.sub("Props"), t, true) end
   local h = act(S, "Hero")
   local hp = door + right * 3.7 + fdir * 0.55
+  -- the horse's nudge: 0.9-1.5 s into the shot its nose pushes his shoulder; he rocks with it 0.1 s later and settles
+  local nudge = LFX and LFX.env(lt, 0.9, 1.6, 0.22, 0.4) or 0
+  local rock = LFX and LFX.env(lt, 1.0, 1.9, 0.18, 0.5) or 0
   if h then
     H.place(h, hp, hp + fdir - right * 0.5)
-    pose(h, add(P.lean, {neck = {-0.08, -0.12 + 0.06 * sin(lt * 1.3), 0.05}}))
-    CA.handsIn(h, false); CA.handsIn(h, true, "Right")     -- 12-13: the right hand is in its pocket
-    face(h, "unbothered")
+    CA.handsIn(h, false); CA.handsIn(h, true, "Right")
+    -- the eyes go first (1.7 s: a glance toward the crowd), the head follows a little 0.15 s later, both come back
+    local glance = LFX and LFX.env(lt, 1.7, 2.6, 0.06, 0.2) or 0
+    local headG = LFX and LFX.env(lt, 1.85, 2.65, 0.25, 0.3) or 0
+    H.heroLive(h, t, {base = P.lean, add = {neck = {-0.08 + 0.02 * rock, -0.1 + 0.18 * headG, 0.05 - 0.03 * rock}, waist = {0, 0.04 * rock, -0.05 * rock}},
+      lid = 0.5, look = Vector2.new(0.9 * glance, -0.1), smirk = 0.18 * rock + 0.08, seed = 4.7, dart = 0.6, breath = 1.1})
+    local hay = h:FindFirstChild("Hay")
+    if hay and hay.PrimaryPart == nil then end
   end
-  H.horse(S, door + fdir * 0.2, fdir, lt)
+  -- the horse: breathing, an ear flick (head toss), the nudge forward toward his shoulder
+  local hm = S._horse
+  H.horse(S, door + fdir * 0.2 + right * 0.55 * nudge, fdir, lt)
+  hm = S._horse
+  if hm then
+    local br = sin(lt * 2.0)
+    local toss = (LFX and LFX.env(lt, 0.25, 0.7, 0.08, 0.2) or 0)
+    hm:PivotTo(hm:GetPivot() * CF(0, 0.03 * br, 0) * ANG(rad(-3) * toss + rad(-2) * nudge, rad(10) * nudge, rad(3) * toss))
+  end
   local u = sm(0.25, dur, lt)
   local eye = (h and h:FindFirstChild("Head") and h.Head.Position) or (hp + V3(0, 4.3, 0))
   local cam = (eye + fdir * 14 - right * 4 + V3(0, 1, 0)):Lerp(eye + fdir * H.knob(1, 5.2) - right * H.knob(2, 1.8) + V3(0, H.knob(3, -0.3), 0), u)
-  return look(cam, eye + V3(0, -0.5, 0) - right * 1.0), lerp(66, H.knob(7, 50), u), 0.0015
-end, {far = 0.35, focus = 4.6, focusR = 3})
+  return look(cam, eye + V3(0, -0.5, 0) - right * 1.0), lerp(66, H.knob(7, 50), u), 0.0018
+end, {far = 0.35, focus = 4.6, focusR = 3, init = function(S)
+  -- hay dust drifting in the sunbeam by the door (lit, not glowing)
+  local st = workspace.AU:FindFirstChild("Stable")
+  local door = st and st:GetAttribute("Door") or K.O.stable
+  local p = X.invis(X.sub("Props"), "HayDust", CF(door + V3(0, 4, 0)), V3(6, 5, 4))
+  local e = Instance.new("ParticleEmitter"); e.Name = "Motes"; e.Texture = "rbxasset://textures/particles/forcefield_glow_main.dds"; e.Rate = 18; e.Shape = Enum.ParticleEmitterShape.Box
+  e.Lifetime = NumberRange.new(4, 7); e.Speed = NumberRange.new(0.05, 0.25); e.SpreadAngle = Vector2.new(180, 180); e.Size = NumberSequence.new(0.06, 0.04)
+  e.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.3, 0.35), NumberSequenceKeypoint.new(0.7, 0.45), NumberSequenceKeypoint.new(1, 1)})
+  e.Color = ColorSequence.new(C(255, 236, 190)); e.LightEmission = 0.3; e.LightInfluence = 0.8; e.Acceleration = V3(0.05, -0.02, 0); e.Parent = p
+  e:SetAttribute("OwnTS", nil)
+  for i = 1, 3 do e:Emit(25) end
+end})
 
 -- ===================== 918 and the prince laughed loudest (low, Dutch 12) =====================
 mk(918, "au_noon", function(lt, dur, S, t)
@@ -427,17 +473,19 @@ mk(908, "au_noon", function(lt, dur, S, t)
   return look(cam0:Lerp(cam1, up), aim0:Lerp(aim1, up)), lerp(56, H.knob(7, 84), up), 0.002 + 0.004 * up * (1 - up)
 end, {far = 0.15, focus = 8, focusR = 20, over = {bloom = 0.2, bthr = 2.0}})
 
--- 911 hundred years! (high crane sweeping over the cheering crowd toward the pillar)
+-- 12-13 v3: the square erupts, like real people: every townsperson starts late by 0.1-0.4 s (a few much later), some cheer, some wave,
+-- some point at the prince; heads turn to the pillar (eyes first); breathing under it all. The banners snap in the breeze, birds lift.
 mk(911, "au_noon", function(lt, dur, S, t)
   H.park(S, {"Prince", "King"})
   local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(1.4, 2.7, 3.7), O + V3(1.4, 0, 20)); pose(pr, P.armsWide); face(pr, "laugh") end
   local kg = act(S, "King"); if kg then H.place(kg, K.O.balcony + V3(0, -1.0, 0.6), K.O.balcony + V3(0, -1, 20)); pose(kg, P.armsWide); face(kg, "laugh") end
   H.world(S, t, {pillarMul = 0.85})
-  H.crowd(t, "cheer", {at = O + V3(1.4, 0, 3.7)})
-  local u = sm(0, dur, lt)
+  H.crowdLife(t, "cheer", {at = O + V3(1.4, 0, 3.7), start = 17.86, lookAt = O + V3(1.4, 9, 3.7), fc = "laugh"})
+  if H.LK then H.LK.wind(t, 1.3); H.LK.birds(X.sub("Props"), t, true) end
+  local u = LFX and LFX.ease(0, dur, lt, 0, 0.02) or sm(0, dur, lt)
   local cam = (O + V3(H.knob(1, -26), H.knob(2, 18), H.knob(3, 44))):Lerp(O + V3(-14, 13, 30), u)
-  return look(cam, O + V3(1.4, lerp(10, 16, u), 3.7)), H.knob(7, 76), 0.0012
-end, {far = 0.05, focus = 30, focusR = 60, over = {bloom = 0.25}})
+  return look(cam, O + V3(1.4, lerp(10, 16, u), 3.7)), H.knob(7, 76), 0.0016
+end, {far = 0.05, focus = 30, focusR = 60, over = {bloom = 0.35}})
 
 -- 912 the prince bowed to the crowd, twice (side-on wide, locked; on "twice" a snap zoom in to his peeking face)
 mk(912, "au_noon", function(lt, dur, S, t)
@@ -683,23 +731,44 @@ mk(928, "au_hush", function(lt, dur, S, t)
   return look(cam0:Lerp(cam1, u), aim0:Lerp(aim1, u)), lerp(H.knob(7, 70), 40, u), 0.0008
 end, {far = 0.05, focus = function(lt, dur) return lerp(36, 8.3, sm(1.0, dur, lt)) end, focusR = 30})
 
--- ===================== 925 cracked in two (low, side-on; snap push on "cracked", then dead still) =====================
+-- 12-13 v3 SLOW-MO ROCK MOMENT 2 lands here, on "cracked" (41.676, a hard downbeat): the picture drops to 30 % speed inside the fixed shot.
+-- Physical break: a crack of light RUNS up and down the stone's face from the handprint (a moving light with shadows), then the halves part;
+-- thick slate fragments burst from the seam, arc on gravity, bounce on the dais steps and settle; a lit dust plume billows; grit rains.
+-- The two kids react late (a person needs 0.2 s): eyes widen first, then the flinch, in slow motion; silver light rakes their faces.
+local CRACKK = 0.3
 mk(925, "au_hush", function(lt, dur, S, t)
+  S._slowK = CRACKK
+  local ta = (LFX and LFX.slow(t, T.crack, CRACKK)) or t
+  local tau = ta - T.crack
   H.park(S, {"BakerSon", "SmithDaughter"})
-  H.world(S, t)
-  H.crowd(t, "hush")
+  H.world(S, ta, {splitGlow = 1})
+  -- the split follows the crack's run (halves start parting once it has reached the top)
+  X.split(sm(0.09, 0.55, tau), 1)
+  if H.LK then
+    H.LK.crack(X.sub("Props"), clamp(tau / 0.1, 0, 1.15), 1)
+    H.LK.debris(X.sub("Props"), tau - 0.08)
+    H.LK.dust(X.sub("Props"), tau > 0.1)
+    H.LK.wind(ta, 0)
+  end
+  H.crowdLife(ta, "idle", {lookAt = O + V3(0, 8, 0)})
   local bk = act(S, "BakerSon"); local sd = act(S, "SmithDaughter")
-  local jump = sm(0.05, 0.35, lt)
-  if bk then H.place(bk, O + V3(-3.6 - 0.8 * jump, 2.7, 4.8 + 0.6 * jump), O + V3(0, 0, 2)); pose(bk, mix(P.stand, P.gasp, jump, nil)); H.fc(bk, {JawDrop = 0.8 * jump, LeftUpperLidRaiser = jump, RightUpperLidRaiser = jump, LeftBrowRaiser = jump, RightBrowRaiser = jump}) end
-  if sd then H.place(sd, O + V3(3.4 + 0.8 * jump, 2.7, 3.6 + 0.6 * jump), O + V3(0, 0, 1)); pose(sd, mix(P.stand, P.handsMouth, jump, nil)); H.fc(sd, {JawDrop = 0.7 * jump, LeftUpperLidRaiser = jump, RightUpperLidRaiser = jump, LeftBrowRaiser = jump, RightBrowRaiser = jump}) end
-  local snap = sm(0.0, 0.18, lt)
+  local jump = LFX and LFX.ease(0.2, 0.62, tau, 0.08, 0.05) or 0
+  local eyesW = sm(0.14, 0.24, tau)
+  if bk then
+    H.place(bk, O + V3(-3.6 - 0.8 * jump, 2.7, 4.8 + 0.6 * jump), O + V3(0, 0, 2))
+    LFX.apply(bk, LFX.mul(LFX.spec(mix(P.stand, P.gasp, jump, nil)), LFX.breath(ta, 7.7, 0.6)))
+    LFX.fcFace(bk, {t = ta, ta = ta, expr = "neutral", expr2 = "gasp", x = math.max(eyesW * 0.5, jump), lookAt = O + V3(0, 9, 0), seed = 2.2, dart = 0.1})
+  end
+  if sd then
+    H.place(sd, O + V3(3.4 + 0.8 * jump, 2.7, 3.6 + 0.6 * jump), O + V3(0, 0, 1))
+    LFX.apply(sd, LFX.mul(LFX.spec(mix(P.stand, P.handsMouth, jump, nil)), LFX.breath(ta, 9.1, 0.6)))
+    LFX.fcFace(sd, {t = ta, ta = ta, expr = "neutral", expr2 = "stunned", x = math.max(eyesW * 0.5, jump), lookAt = O + V3(0, 9, 0), seed = 6.4, dart = 0.1})
+  end
+  local snap = LFX and LFX.ease(0.0, 0.22, lt, 0, 0.08) or sm(0.0, 0.18, lt)
   local cam = (O + V3(4, 3.3, 14)):Lerp(O + V3(H.knob(1, 2.4), H.knob(2, 3.3), H.knob(3, 10.6)), snap)
-  return look(cam, O + V3(0, H.knob(5, 8.4), 0.8)), H.knob(7, 82), 0.002
+  return look(cam, O + V3(0, H.knob(5, 8.4), 0.8)), H.knob(7, 82), 0.0024
 end, {far = 0.2, focus = 11, focusR = 10, init = function(S)
-  local f = X.sub("Props")
-  local p = X.invis(f, "Dust", CF(O + V3(0, 3.0, 0)), V3(7, 0.5, 4))
-  X.emitter(p, "D", {tex = X.spr("smoke"), rate = 30, col = C(214, 206, 192), le = 0, li = 1, size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.8), NumberSequenceKeypoint.new(1, 2.4)}), l0 = 1.2, l1 = 2, v0 = 2, v1 = 4,
-    spread = 70, a0 = 0.5, a1 = 0.8, shape = Enum.ParticleEmitterShape.Box, acc = V3(0, -0.5, 0), drag = 1})
+  if H.LK then H.LK.debrisHide(); H.LK.crackHide() end
 end})
 
 -- ===================== 927 every pebble floated up (close on Guard 1's crossed eyes, crane up and back through the pebble field) =====================

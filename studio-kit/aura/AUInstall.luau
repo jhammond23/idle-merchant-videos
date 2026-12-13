@@ -1,7 +1,7 @@
 -- ServerStorage.AUInstall (Claude, 12-12): installs the AU kit from claude-posting-media at a commit sha.
 local HS = game:GetService("HttpService")
 local RS, SS = game.ReplicatedStorage, game.ServerStorage
-local MAP = {AUCommon = RS, AUWorld = RS, AUCast = RS, AUFX = RS, AUEmber = RS, AUShot = RS, AUStills = RS, AUStage = SS, ShotLib_AU1 = RS, ShotLib_AU2 = RS, ShotLib_AU3 = RS, AU_LipSync = RS, AUFaces = RS}
+local MAP = {AUCommon = RS, AUWorld = RS, AUCast = RS, AUFX = RS, AUEmber = RS, AUShot = RS, AUStills = RS, AUStage = SS, ShotLib_AU1 = RS, ShotLib_AU2 = RS, ShotLib_AU3 = RS, AU_LipSync = RS, AUFaces = RS, AULife = RS, AULook = RS}
 return function(sha, only)
   local out = {}
   for name, parent in pairs(MAP) do

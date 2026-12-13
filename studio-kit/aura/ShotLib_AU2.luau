@@ -10,6 +10,8 @@ local rad, sin, cos, clamp, pi, abs = math.rad, math.sin, math.cos, math.clamp, 
 local sm, lerp, look = H.sm, H.lerp, H.look
 local O = H.O
 local P = H.P
+local LFX = H.LF          -- 12-13 v3 realism layer (AULife)
+local STOP = K.O.stop
 local T = K.T
 local mk = function(n, light, fn, o) return H.mk(L, n, light, fn, o) end
 local act, pose, mix, face, add = H.act, H.pose, H.mix, H.face, H.add
@@ -75,20 +77,32 @@ mk(931, "au_drain", function(lt, dur, S, t)
   return look(cam, head + V3(0, H.knob(5, 0.25), 0) - d * H.knob(6, 0.4)), H.knob(7, 62), 0.001
 end, {far = 0.5, focus = 2.6, focusR = 1.6})
 
--- ===================== 933 the noon sky went black (worm's-eye from behind his legs, tilting up to the zenith; the dragon looks up) =====================
+-- 12-13 v3: the noon sky goes black as a SKY EVENT, not a filter: the black opens at the zenith and pours outward; the sunlight drains and
+-- slides lower (the shadows swing round and stretch long across the cobbles); the ambient cools; stars come out one by one; a pale rim of
+-- light stays on the horizon above the roofs. The crowd looks up (staggered, eyes first). He keeps walking (real stroll legs).
 mk(933, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
+  local u = sm(T.sky - 0.05, T.sky + 1.35, t)
+  if H.LK then K.light("au_night", H.LK.skyLight(u, {clock = 12.6, br = 3.0, ex = -0.06})) end
   H.world(S, t)
-  H.crowd(t, "gasp", {at = H.heroAt(t)})
-  local h, p, d = heroWalk(S, t)
-  if h then H.heroAura(S, h, t) end
+  H.crowdLife(t, "gasp", {lookAt = O + V3(0, 60, 0), start = T.sky + 0.1})
+  local h = act(S, "Hero")
+  local p0, _ = H.heroAt(56.381); local d = H.heroDir(56.381)
+  local VN = 2.4
+  local p = p0 + d * VN * lt
+  if h then
+    H.place(h, p, p + d)
+    CA.handsIn(h, true)
+    H.heroAura(S, h, t)
+    H.heroLive(h, t, {dist = VN * lt, v = VN, lid = 0.42, seed = 2.9})
+  end
   H.perch(S, t, {up = sm(0.4, 1.2, lt)})
   local back = -d
   local cam = p + back * H.knob(1, 1.6) + V3(H.knob(2, 0.5), H.knob(3, 0.45), 0)
-  local tiltUp = sm(-0.1, dur, lt)
+  local tiltUp = LFX and LFX.ease(-0.1, dur, lt, 0, 0.02) or sm(-0.1, dur, lt)
   local aim = (p + back * 30 + V3(-10, 22, 0)):Lerp(cam + V3(-3, 60, -14), tiltUp)
   aim = aim:Lerp(O + V3(-16, 60, -86), 0.5)
-  return look(cam, aim), H.knob(7, 96), 0.001
+  return look(cam, aim), H.knob(7, 96), 0.0012
 end, {far = 0.0, focus = 60, focusR = 200, over = {dof = false}})
 
 -- ===================== 935 the stars pooled at my feet like a patch of night (ground profile -> crane up and over -> straight down) =====================
@@ -154,23 +168,32 @@ mk(937, "au_night", function(lt, dur, S, t)
   return look(cam, H.PRINCE + V3(0, H.knob(5, 5.2), 0)), H.knob(7, 44), 0.0006
 end, {far = 0.2, focus = 7, focusR = 30})
 
--- ===================== 946 THE STICK-IT: "Your aura shows off. Mine doesn't have to." (close 3/4, slightly low, locked; lip sync) =====================
-local STOP = K.O.stop
+-- 12-13 v3: THE STICK-IT, alive and real. He says it quietly: true lip sync on his live face (open/close per syllable, round on o/u, lips
+-- pressed on m/b/p), the head nods a hair on the stressed words; half-lidded; between the lines a slow blink and a glance toward the prince
+-- (eyes only); on "to." the corner of his mouth lifts and holds. Breathing under it, hair and hay move with the jaw. The silver eye glow is
+-- real light on his cheeks, the hay and the neckerchief.
 mk(946, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
   H.world(S, t)
-  H.crowd(t, "gasp", {at = STOP})
+  H.crowdLife(t, "gasp", {at = STOP, lookAt = STOP + V3(0, 4, 0)})
   local h = act(S, "Hero")
   local cam
   if h then
     H.place(h, STOP, STOP + V3(0, 0, 1))
-    pose(h, add(P.pockets, {neck = {-0.05, rad(H.knob(10, 6)), 0}}))
     CA.handsIn(h, true)
-    H.talk(h, t, "Hero", "unbothered")
     local head = h:FindFirstChild("Head") and h.Head.Position or (STOP + V3(0, 4.4, 0))
     cam = head + V3(H.knob(1, 1.7), H.knob(2, -0.35), H.knob(3, 3.2))
-    H.heroAura(S, h, t, {poolAt = STOP, gs = 1.3, gop = 1.5, light = 0.3, topa = 1.3, flow = V3(-0.5, 0.6, -1), trailLen = 3.0, cam = cam})
-    return look(cam, head + V3(H.knob(4, 0.05), H.knob(5, -0.6), 0)), H.knob(7, 60), 0.0003
+    H.heroAura(S, h, t, {poolAt = STOP, gs = 1.3, gop = 1.5, light = 0.55, topa = 1.3, flow = V3(-0.5, 0.6, -1), trailLen = 3.0, cam = cam})
+    local j = LFX and select(1, LFX.lip("Hero", t)) or 0
+    -- beats: the slow blink between the lines (82.18-82.42), a glance (eyes only) toward the prince 82.25-82.5, the smirk from "to."
+    local slowBlink = LFX and LFX.env(t, 82.16, 82.46, 0.12, 0.14) or 0
+    local glance = LFX and LFX.env(t, 82.3, 82.62, 0.05, 0.08) or 0
+    local smirk = sm(T.stickTo + 0.12, T.stickTo + 0.5, t)
+    local nod = LFX and (LFX.env(t, 81.18, 81.5, 0.1, 0.2) * 0.6 + LFX.env(t, 82.46, 82.75, 0.08, 0.2) + LFX.env(t, 83.12, 83.4, 0.06, 0.25) * 0.8) or 0
+    H.heroLive(h, t, {base = P.pockets, add = {neck = {-0.05 - 0.035 * nod + 0.02 * j, rad(H.knob(10, 6)) + rad(1.5) * sin(t * 0.9), 0.01 * sin(t * 0.7)}},
+      talk = "Hero", silver = true, lid = 0.43 + 0.57 * slowBlink, blink = slowBlink < 0.01, look = Vector2.new(0.75 * glance, -0.05), smirk = 0.62 * smirk,
+      cock = 3 + 3 * smirk, lift = smirk, seed = 1.9, dart = 0.25, breath = 0.8})
+    return look(cam, head + V3(H.knob(4, 0.05), H.knob(5, -0.6), 0)), H.knob(7, 60), 0.0007
   end
   return look(STOP + V3(0, 4, 4), STOP + V3(0, 4, 0)), 50, 0
 end, {far = 0.45, focus = 3, focusR = 1.6})
