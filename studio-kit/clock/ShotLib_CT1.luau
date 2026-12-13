@@ -60,14 +60,14 @@ mk(801, "ct_f0", function(lt, dur, S, t)
     gl[2].Size = V3(0.07, sz * 0.75, 0.02); gl[2].CFrame = fr * ANG(0, 0, rad(110 + 40 * lt))
     gl[3].Size = V3(0.3, 0.3, 0.3) * (0.7 + 0.5 * tw); gl[3].CFrame = fr
   end
-  -- pigeons hanging in the air along the flight path (frozen mid-flap); the lens flies past them
+  -- pigeons hanging in the air round and behind the kid (frozen mid-flap); the lens flies in among them
   local pg = S._cPig
   if pg then
     for _, b in ipairs(pg) do
-      local p = cam0:Lerp(cam1, b.s) + b.off
+      local p = KP + b.off
       X.birdPose(b.q, CFrame.lookAt(p, p + b.dir) * ANG(rad(8), 0, rad(b.roll)), b.flap, 0)
-      local hide = (p - cam).Magnitude < H.knob(22, 6)
-      if b._h ~= hide then b._h = hide; for _, pt in pairs(b.q.p) do pt.LocalTransparencyModifier = hide and 1 or 0 end end
+      local fade = clamp((H.knob(22, 6) - (p - cam).Magnitude) / 2, 0, 1)
+      if b._h ~= fade then b._h = fade; for _, pt in pairs(b.q.p) do pt.LocalTransparencyModifier = fade end end
     end
   end
   H.birdClear(cam, 1.2)
@@ -94,7 +94,8 @@ end, {init = function(S)
     for i = 1, 9 do
       local q = X.bird(f, rng:NextNumber(0.95, 1.2))
       local side = (i % 2 == 0) and 1 or -1
-      pg[i] = {q = q, s = rng:NextNumber(0.45, 1.2), off = V3(side * rng:NextNumber(4.5, 7.5), rng:NextNumber(0.6, 3.8), rng:NextNumber(-1.5, 1.5)),
+      local an = rad(rng:NextNumber(-170, -10) + (side > 0 and 0 or 0)); local rr = rng:NextNumber(3.5, 7.5)
+      pg[i] = {q = q, off = V3(cos(an) * rr, rng:NextNumber(3.2, 8.5), sin(an) * rr * 0.8 + 0.6),
         dir = V3(rng:NextNumber(-1, 1), rng:NextNumber(0.1, 0.5), rng:NextNumber(-1, 1)).Unit, flap = rng:NextNumber(-0.5, 0.9), roll = rng:NextNumber(-20, 20)}
     end
     S._cPig = pg
