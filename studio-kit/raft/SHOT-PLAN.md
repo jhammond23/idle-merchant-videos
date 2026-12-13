@@ -90,3 +90,9 @@
 
 ## Gate 1 stills (gate1/*.jpg)
 f0 (601), harbor wide (602), balcony king (610), night top-down shadow (613), eye under the raft (615), island dawn reveal (621), lagoon serpents (623), raft fence (624), fog return (631), eruption (635), sea standing up (641), armada aerial (643), FISH FOOD on a serpent (650), colossal (655). Extras where useful: kid on the raft (604), FISH FOOD carved (607), captain (632).
+
+## Instagram trial re-cut: opening fix (12-12 night; kit ef869ab5; retakes in raft/retakes/, raft/shots untouched)
+- **s601 (0.00-0.92):** MOVING frame 0: the sapphire serpent surges toward the lens (9.5 studs/s) with water pouring off its chin; the camera cranes fast from low in front of the snout up past its eye to the grown hero on its head (cloak, FISH FOOD sash), the painted army rising behind. Frame 0 mean ~150, black ~1 %.
+- **s602 (0.92-2.04):** replaces the harbor crane wide: side-on, low over bright open water, the serpent knifing west (26 studs/s, skimming pose) with the hero standing on its head, bow spray; the festival harbor small on the horizon behind him.
+- **s603 (2.04-3.75):** replaces the pier push-in: over the hero's shoulder from the serpent's head ~95 studs up: far below, the long packed pier with the tiny raft at its tip; the serpent's gold fin in the foreground for scale; slow push.
+- None copies the fog return (from behind in fog), the dock eruption (low from the boards) or the sea standing up (from the dock): sunny open sea, high or side-on angles.
