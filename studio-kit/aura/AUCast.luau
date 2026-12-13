@@ -575,7 +575,7 @@ function CA.buildHeroCloth()
   -- the tunic's hem trim at the bottom of the lower torso
   fit("LowerTorso", "Hem", H.moss2, FAB, V3(0.04, 0, 0.04), {box(V3(-3, -l.Y / 2 - 0.05, -3), V3(3, -l.Y / 2 + 0.1, 3))})
   -- a small leather pouch hanging from the belt on his left front hip, with a flap
-  fit("LowerTorso", "Pouch", H.leather, LEA, V3(0.1, 0, 0.1), {box(V3(-0.62, -l.Y / 2 - 0.02, -3), V3(-0.3, bY1 + 0.01, -0.05))})
+  fit("LowerTorso", "Pouch", H.leather, LEA, V3(0.1, 0, 0.1), {box(V3(-0.62, -l.Y / 2 + 0.07, -3), V3(-0.3, bY1 + 0.01, -0.05))})   -- ends above the thigh's swing
   fit("LowerTorso", "PouchFlap", H.leather2, LEA, V3(0.118, 0, 0.118), {box(V3(-0.63, bY0 + 0.04, -3), V3(-0.29, bY1 + 0.02, -0.05))})
   -- the rust neckerchief: a band round the base of the neck, a triangle on the chest (right of centre), a knot
   local nk = ut.CFrame:PointToObjectSpace(P.Head.NeckRigAttachment.WorldPosition)
@@ -595,8 +595,8 @@ function CA.buildHeroCloth()
   local knot = ball(F, "NeckKnot", 0.17, V3(), H.rust, FAB); knot.Anchored = true; knot.CanQuery = false; knot.CanTouch = false; knot.CanCollide = false
   knot:SetAttribute("Limb", "UpperTorso"); knot:SetAttribute("Off", CF(u.X * 0.17, top - 0.16, kz - 0.05))
   -- two knitted patches, flush on the tunic (front lower right, back upper left)
-  fit("UpperTorso", "Patch", C(120, 140, 80), FAB, 0.028, {{V3(0.34, 0.3, 3), CF(u.X * 0.22, -u.Y * 0.18, -1.5) * ANG(0, 0, rad(8))}})
-  fit("UpperTorso", "Patch", C(84, 104, 58), FAB, 0.028, {{V3(0.26, 0.24, 3), CF(-u.X * 0.3, u.Y * 0.12, 1.5) * ANG(0, 0, rad(-6))}})
+  fit("UpperTorso", "Patch", C(120, 140, 80), FAB, 0.028, {{V3(0.32, 0.28, 3), CF(u.X * 0.13, -u.Y * 0.15, -1.5) * ANG(0, 0, rad(8))}})
+  fit("UpperTorso", "Patch", C(84, 104, 58), FAB, 0.028, {{V3(0.26, 0.24, 3), CF(-u.X * 0.16, u.Y * 0.06, 1.5) * ANG(0, 0, rad(-6))}})   -- clear of the arms
   -- boots: a leather shaft hugging the lower leg, a rolled top, a scuffed toe cap
   for _, sd in ipairs({"Left", "Right"}) do
     local s = P[sd .. "LowerLeg"].Size

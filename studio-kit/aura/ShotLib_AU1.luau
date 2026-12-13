@@ -538,7 +538,7 @@ mk(919, "au_noon", function(lt, dur, S, t)
     local base = (pk2 > 0) and mix(P.pocketsOut, P.pockets, pk2, lt, 0) or mix(P.stand, P.pocketsOut, pk1, lt, 0)
     local shr = {}; for k2, v2 in pairs(P.shrugAdd) do shr[k2] = {v2[1] * sh, v2[2] * sh, v2[3] * sh} end
     pose(h, add(add(base, {neck = {-0.06, 0, 0}}), shr))
-    CA.handsIn(h, pk2 > (CA.POCKETHIDE or 0.2))
+    CA.handsIn(h, pk2 > (CA.POCKETHIDE or 0.02))
     face(h, (lt > 0.75 and lt < 1.3) and "down" or "unbothered")
   end
   local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.4, 0))
