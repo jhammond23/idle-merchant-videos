@@ -82,7 +82,7 @@ mk(901, "au_f0", function(lt, dur, S, t)
     -- the ribbons stream back past his ears and up (away from the lens, never across his face)
     H.heroAura(S, h, ts, {storyT = ts, eyes = 1, trailLen = H.knob(18, 3.8), drift = V3(0, H.knob(19, 1.6), 0), curl = 0.7, wscale = 1.2,
       flow = V3(-d.X * 0.8, 0.55, -d.Z * 0.8), centreAt = function() return p end, poolAt = p, cam = cam, pool = 0, gold = false, rim = H.knob(20, 0.7),
-      gs = 1.6, gop = 1.7, topa = 1.6, starMult = 2.4, starR = 10})
+      gs = H.knob(26, 1.9), gop = H.knob(27, 2.0), topa = 1.7, starMult = 2.4, starR = 10})
   end
   -- the seam pours silver light (a column of soft glows along the split, motes drifting out of it)
   local sl = S._seam
@@ -110,7 +110,7 @@ end, {far = 0.1, focus = function(lt) return lerp(6.5, 2.8, 1 - (1 - clamp(lt / 
   for k = 1, 12 do sl.motes[k] = X.bb(hold, "star4", 0.6, C(232, 238, 255), {br = 2.6, name = "SeamMote"}) end
   S._seam = sl
   local wf = {}
-  for k = 1, 160 do wf[k] = X.bb(hold, "glow", 2.4, C(224, 232, 255), {br = 2.0, name = "WaveGlow"}) end
+  for k = 1, 200 do wf[k] = X.bb(hold, "glow", 2.4, (k % 3 == 0) and C(214, 224, 255) or C(132, 150, 255), {br = 2.4, name = "WaveGlow"}) end
   S._wave = wf
 end})
 
