@@ -458,8 +458,138 @@ function CA.buildCloth()
   return table.concat(res, ",")
 end
 
--- ===== the stable boy: messy chestnut hair, moss-green patched tunic (rolled sleeves), brown trousers with pockets, rust neckerchief, scuffed boots =====
-CA.HERO = {moss = C(98, 124, 66), moss2 = C(78, 100, 52), trousers = C(112, 80, 52), rust = C(170, 74, 40), boot = C(74, 50, 34), hair = C(122, 70, 40), skin = C(232, 184, 146)}
+-- ===== exact-fit costume pieces (12-13 reshoot, costume clipping) =====
+-- A garment piece is the body part's OWN mesh, inflated by t studs per axis and cut by boxes/cylinders with solid modelling, then welded to
+-- that body part. So it follows the body surface exactly: it cannot float off it, leave a gap, or let the body poke through it in any pose.
+local function cutPart(sz, cf, shape)
+  local p = Instance.new("Part"); p.Anchored = true; p.CanCollide = false; p.Size = sz; p.CFrame = cf
+  if shape then p.Shape = shape end
+  p.Parent = workspace
+  return p
+end
+local function inflate(limb, t)
+  local c = limb:Clone(); c:ClearAllChildren(); c.Anchored = true; c.CanCollide = false; c.Transparency = 0
+  local tv = typeof(t) == "Vector3" and t or V3(t, t, t)
+  c.Size = limb.Size + tv * 2; c.CFrame = limb.CFrame; c.Parent = workspace
+  return c
+end
+-- a box between two limb-local corners a and b (optionally rotated about its centre): {size, cf}
+local function box(a, b, rot) local c = (a + b) / 2; return {V3(math.abs(b.X - a.X), math.abs(b.Y - a.Y), math.abs(b.Z - a.Z)), CF(c) * (rot or CF())} end
+CA.fbox = box
+-- CA.fit(F, probe, limbName, name, col, mat, t, cuts, o): cuts = {{size, limb-local cf, shape?}, ...} (intersected with ALL of them);
+-- o.union = {{limbName, t}, ...} more inflated body parts unioned in first; o.sub = cuts subtracted afterwards
+function CA.fit(F, probe, limbName, name, col, mat, t, cuts, o)
+  o = o or {}
+  local limb = probe:FindFirstChild(limbName); if not limb then return nil end
+  local base = inflate(limb, t)
+  if o.union then
+    local extra = {}
+    for _, u in ipairs(o.union) do extra[#extra + 1] = inflate(probe[u[1]], u[2]) end
+    local ok, un = pcall(function() return base:UnionAsync(extra) end)
+    for _, e in ipairs(extra) do e:Destroy() end
+    if ok and un then un.Parent = workspace; base:Destroy(); base = un else warn("fit union fail " .. name .. " " .. tostring(un)) end
+  end
+  local cs = {}
+  for _, c in ipairs(cuts) do cs[#cs + 1] = cutPart(c[1], limb.CFrame * c[2], c[3]) end
+  local ok, res = pcall(function() return base:IntersectAsync(cs) end)
+  base:Destroy(); for _, c in ipairs(cs) do c:Destroy() end
+  if not (ok and res) then warn("fit fail " .. name .. " " .. tostring(res)); return nil end
+  if o.sub then
+    res.Parent = workspace
+    local ss = {}; for _, c in ipairs(o.sub) do ss[#ss + 1] = cutPart(c[1], limb.CFrame * c[2], c[3]) end
+    local ok2, r2 = pcall(function() return res:SubtractAsync(ss) end)
+    for _, c in ipairs(ss) do c:Destroy() end
+    if ok2 and r2 then res:Destroy(); res = r2 end
+  end
+  res.Name = name; pcall(function() res.UsePartColor = true end); res.Color = col; res.Material = mat
+  res.Anchored = true; res.CanCollide = false; res.CanQuery = false; res.CanTouch = false; res.CastShadow = o.shadow ~= false
+  pcall(function() res.RenderFidelity = Enum.RenderFidelity.Precise end)
+  res:SetAttribute("Limb", limbName); res:SetAttribute("Off", limb.CFrame:ToObjectSpace(res.CFrame))
+  res.Parent = F
+  return res
+end
+-- the body surface of a limb along a limb-local line through p: axis "y" = the top surface, "-z" = the front surface, etc.
+function CA.surf(limb, p, axis)
+  local L = 12
+  local sz = (axis == "y" or axis == "-y") and V3(0.03, L, 0.03) or ((axis == "x" or axis == "-x") and V3(L, 0.03, 0.03) or V3(0.03, 0.03, L))
+  local c = limb:Clone(); c:ClearAllChildren(); c.Anchored = true; c.Parent = workspace
+  local col = cutPart(sz, limb.CFrame * CF(p))
+  local ok, r = pcall(function() return c:IntersectAsync({col}) end)
+  c:Destroy(); col:Destroy()
+  if not (ok and r) then return nil end
+  local best
+  for _, sx in ipairs({-1, 1}) do for _, sy in ipairs({-1, 1}) do for _, sz2 in ipairs({-1, 1}) do
+    local w = r.CFrame * V3(sx * r.Size.X / 2, sy * r.Size.Y / 2, sz2 * r.Size.Z / 2)
+    local q = limb.CFrame:PointToObjectSpace(w)
+    local v = (axis == "y" and q.Y) or (axis == "-y" and -q.Y) or (axis == "x" and q.X) or (axis == "-x" and -q.X) or (axis == "z" and q.Z) or -q.Z
+    if not best or v > best then best = v end
+  end end end
+  r:Destroy()
+  return (axis:sub(1, 1) == "-") and -best or best
+end
+
+-- ===== the stable boy: messy chestnut hair, moss-green knit tunic, brown trousers, rust neckerchief, scuffed boots =====
+CA.HERO = {moss = C(98, 124, 66), moss2 = C(78, 100, 52), trousers = C(112, 80, 52), rust = C(170, 74, 40), boot = C(74, 50, 34), hair = C(122, 70, 40), skin = C(232, 184, 146),
+  rope = C(150, 120, 80), leather = C(96, 64, 40), leather2 = C(78, 50, 32), bootRoll = C(96, 66, 44), scuff = C(122, 96, 74)}
+-- the hero's costume pieces, built once in Edit into ServerStorage.AUCloth_Hero (re-run after any change, then save the place)
+function CA.buildHeroCloth()
+  local H = CA.HERO
+  local SSv = game:GetService("ServerStorage")
+  local old = SSv:FindFirstChild("AUCloth_Hero"); if old then old:Destroy() end
+  local F = Instance.new("Folder"); F.Name = "AUCloth_Hero"
+  local P = CA.cast("Hero", "Probe", V3(0, 600, 0), V3(0, 600, -10), workspace, {scale = 0.92})
+  local FAB, LEA = M.Fabric, M.Leather
+  local ut, lt = P.UpperTorso, P.LowerTorso
+  local u, l = ut.Size, lt.Size
+  local top = u.Y / 2
+  local fit = function(...) return CA.fit(F, P, ...) end
+  -- knit cuffs at the wrists (the sleeves are the arm itself, dyed knit)
+  for _, sd in ipairs({"Left", "Right"}) do
+    local s = P[sd .. "LowerArm"].Size
+    fit(sd .. "LowerArm", "Cuff", H.moss2, FAB, V3(0.045, 0, 0.045), {box(V3(-2, -s.Y / 2 - 0.02, -2), V3(2, -s.Y / 2 + 0.17, 2))})
+    fit(sd .. "LowerArm", "CuffRoll", H.moss2, FAB, V3(0.06, 0, 0.06), {box(V3(-2, -s.Y / 2 + 0.1, -2), V3(2, -s.Y / 2 + 0.17, 2))})
+  end
+  -- the rope belt at the waist: wraps BOTH torso parts (so neither can show through it), welded to the lower torso
+  local bY0, bY1 = CA.BELT0 or -0.17, CA.BELT1 or -0.02
+  fit("LowerTorso", "Belt", H.rope, FAB, V3(0.055, 0, 0.055), {box(V3(-3, bY0, -3), V3(3, bY1, 3))}, {union = {{"UpperTorso", V3(0.055, 0, 0.055)}}})
+  -- the tunic's hem trim at the bottom of the lower torso
+  fit("LowerTorso", "Hem", H.moss2, FAB, V3(0.04, 0, 0.04), {box(V3(-3, -l.Y / 2 - 0.05, -3), V3(3, -l.Y / 2 + 0.1, 3))})
+  -- a small leather pouch hanging from the belt on his left front hip, with a flap
+  fit("LowerTorso", "Pouch", H.leather, LEA, V3(0.12, 0, 0.12), {box(V3(-0.64, -l.Y / 2 - 0.02, -3), V3(-0.33, bY0 + 0.07, -0.05))})
+  fit("LowerTorso", "PouchFlap", H.leather2, LEA, V3(0.14, 0, 0.14), {box(V3(-0.65, bY0 - 0.02, -3), V3(-0.32, bY0 + 0.08, -0.05))})
+  -- the rust neckerchief: a band round the base of the neck, a triangle on the chest (right of centre), a knot
+  local nk = ut.CFrame:PointToObjectSpace(P.Head.NeckRigAttachment.WorldPosition)
+  fit("UpperTorso", "Neckerchief", H.rust, FAB, V3(0.07, 0.05, 0.07), {{V3(1, 1.24, 1.24), CF(nk.X, top - 0.1, nk.Z) * ANG(0, 0, rad(90)), Enum.PartType.Cylinder}, box(V3(-3, top - 0.24, -3), V3(3, top + 0.3, 3))})
+  local ta = rad(66)
+  local apex = V3(u.X * 0.13, top - 0.62, 0)
+  fit("UpperTorso", "NeckTri", H.rust, FAB, V3(0.04, 0, 0.04), {
+    {V3(4, 4, 4), CF(apex) * ANG(0, 0, ta) * CF(0, 2, 0)}, {V3(4, 4, 4), CF(apex) * ANG(0, 0, -ta) * CF(0, 2, 0)},
+    box(V3(-3, top - 0.7, -3), V3(3, top - 0.15, 0))})
+  local kz = CA.surf(ut, V3(u.X * 0.17, top - 0.16, 0), "-z") or -u.Z / 2
+  local knot = ball(F, "NeckKnot", 0.17, V3(), H.rust, FAB); knot.Anchored = true; knot.CanQuery = false; knot.CanTouch = false; knot.CanCollide = false
+  knot:SetAttribute("Limb", "UpperTorso"); knot:SetAttribute("Off", CF(u.X * 0.17, top - 0.16, kz - 0.05))
+  -- two knitted patches, flush on the tunic (front lower right, back upper left)
+  fit("UpperTorso", "Patch", C(120, 140, 80), FAB, 0.028, {{V3(0.34, 0.3, 3), CF(u.X * 0.22, -u.Y * 0.18, -1.5) * ANG(0, 0, rad(8))}})
+  fit("UpperTorso", "Patch", C(84, 104, 58), FAB, 0.028, {{V3(0.26, 0.24, 3), CF(-u.X * 0.3, u.Y * 0.12, 1.5) * ANG(0, 0, rad(-6))}})
+  -- boots: a leather shaft hugging the lower leg, a rolled top, a scuffed toe cap
+  for _, sd in ipairs({"Left", "Right"}) do
+    local s = P[sd .. "LowerLeg"].Size
+    fit(sd .. "LowerLeg", "Boot", H.boot, LEA, V3(0.05, 0, 0.05), {box(V3(-2, -s.Y / 2 - 0.02, -2), V3(2, -s.Y / 2 + 0.5, 2))})
+    fit(sd .. "LowerLeg", "BootRoll", H.bootRoll, LEA, V3(0.085, 0, 0.085), {box(V3(-2, -s.Y / 2 + 0.4, -2), V3(2, -s.Y / 2 + 0.54, 2))})
+    local f = P[sd .. "Foot"].Size
+    fit(sd .. "Foot", "Scuff", H.scuff, LEA, 0.012, {box(V3(-2, 0, -f.Z / 2 - 0.2), V3(2, 2, -f.Z / 2 + 0.3))})
+  end
+  -- hay bits lying on his left shoulder (on the measured surface)
+  for k = 1, 4 do
+    local x, z = -u.X * 0.34 + k * 0.05, -0.12 + k * 0.07
+    local y = CA.surf(ut, V3(x, 0, z), "y") or top
+    local hb = part(F, "HayBit", V3(0.03, 0.03, 0.28 + k * 0.04), CF(), C(236, 204, 110), M.SmoothPlastic); hb.Anchored = true; hb.CastShadow = false; hb.CanQuery = false; hb.CanTouch = false
+    hb:SetAttribute("Limb", "UpperTorso"); hb:SetAttribute("Off", CF(x, y + 0.012, z) * ANG(0, rad(k * 47), 0) * ANG(rad(-4 + k * 2), 0, 0))
+  end
+  P:Destroy()
+  F.Parent = SSv
+  return #F:GetChildren()
+end
 function CA.hero(par, pos, face, o)
   o = o or {}
   local H = CA.HERO
@@ -474,8 +604,11 @@ function CA.hero(par, pos, face, o)
   m:SetAttribute("Skin", skin)
   local bc = m:FindFirstChildOfClass("BodyColors"); if bc then bc:Destroy() end
   local function dye(n, col, mat) local p = m:FindFirstChild(n); if p then p.Color = col; p.Material = mat or M.Fabric; if p:IsA("MeshPart") then p.TextureID = "" end end end
-  dye("UpperTorso", H.moss); dye("LowerTorso", H.trousers)
-  for _, n in ipairs({"LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm", "LeftHand", "RightHand"}) do dye(n, skin, M.SmoothPlastic) end
+  -- 12-13 reshoot: the body IS the garment underneath (so no overlap can ever read as skin): torso and arms knit moss (the tunic and its
+  -- sleeves), legs trouser brown, feet boot leather. Hands, neck and face are the only skin.
+  dye("UpperTorso", H.moss); dye("LowerTorso", H.moss)
+  for _, n in ipairs({"LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm"}) do dye(n, H.moss, M.Fabric) end
+  for _, n in ipairs({"LeftHand", "RightHand"}) do dye(n, skin, M.SmoothPlastic) end
   for _, n in ipairs({"LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg"}) do dye(n, H.trousers) end
   for _, n in ipairs({"LeftFoot", "RightFoot"}) do dye(n, H.boot, M.Leather) end
   local head = m:FindFirstChild("Head"); if head then head.Color = skin end
@@ -483,41 +616,10 @@ function CA.hero(par, pos, face, o)
   for _, a in ipairs(m:GetChildren()) do
     if a:IsA("Accessory") and a.Name:lower():find("hair") then local hd = a:FindFirstChild("Handle"); if hd then hd.Color = H.hair; if hd:IsA("MeshPart") then hd.TextureID = "" ; hd.Material = M.SmoothPlastic end end end
   end
-  local u = sz(m, "UpperTorso"); local l = sz(m, "LowerTorso")
-  -- sleeves: a fitted moss-green sleeve over the upper arm, rolled to a darker cuff above the elbow (the arm mesh itself stays skin:
-  -- this rig's arm meshes are skinned, so dyeing a part would colour the hand too)
-  for _, a in ipairs({"LeftUpperArm", "RightUpperArm"}) do
-    local s = sz(m, a); local d = (CA.SLEEVED or 0.6)
-    local sl = part(m, "Sleeve", V3(s.Y * 0.5, d, d), CF(), H.moss, M.Fabric, CYLT); CA.weld(m, a, sl, CF(0, s.Y * 0.2, 0) * ANG(0, 0, rad(90)))
-    local cf2 = part(m, "Cuff", V3(0.16, d + 0.07, d + 0.07), CF(), H.moss2, M.Fabric, CYLT); CA.weld(m, a, cf2, CF(0, -s.Y * 0.06, 0) * ANG(0, 0, rad(90)))
-  end
-  -- the tunic hem over the trousers, a rope belt
-  if not clothFrom(m, "AUCloth_Tunic") then
-    local hm = part(m, "TunicHem", V3(l.X + 0.08, l.Y * 0.8, l.Z + 0.08), CF(), H.moss, M.Fabric); CA.weld(m, "LowerTorso", hm, CF(0, l.Y * 0.1, 0))
-  end
-  local belt = part(m, "Belt", V3(0.1, l.Z * 0.98, l.X * 0.98), CF(), C(150, 120, 80), M.Fabric, CYLT); CA.weld(m, "LowerTorso", belt, CF(0, l.Y * 0.42, 0) * ANG(0, 0, rad(90)))
-  -- patches on the tunic (flush, darker and lighter green, stitched)
-  local p1 = part(m, "Patch", V3(0.34, 0.3, 0.02), CF(), C(120, 140, 80), M.Fabric); CA.weld(m, "UpperTorso", p1, CF(u.X * 0.22, -u.Y * 0.18, -(u.Z / 2 + 0.012)) * ANG(0, 0, rad(8)))
-  local p2 = part(m, "Patch", V3(0.26, 0.24, 0.02), CF(), C(84, 104, 58), M.Fabric); CA.weld(m, "UpperTorso", p2, CF(-u.X * 0.3, u.Y * 0.12, (u.Z / 2 + 0.012)) * ANG(0, 0, rad(-6)))
-  -- trouser pockets (flaps at the hips, front)
-  for _, sx in ipairs({-1, 1}) do
-    local pk = part(m, "Pocket", V3(0.36, 0.3, 0.03), CF(), C(92, 64, 40), M.Fabric); CA.weld(m, "LowerTorso", pk, CF(sx * l.X * 0.32, -l.Y * 0.05, -(l.Z / 2 + 0.03)) * ANG(0, 0, rad(sx * 10)))
-  end
-  -- the rust neckerchief: a knotted band and a small triangle hanging to one side
-  local nb = part(m, "Neckerchief", V3(0.14, u.Z * 0.7, u.X * 0.46), CF(), H.rust, M.Fabric, CYLT); CA.weld(m, "UpperTorso", nb, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
-  local tri = K.wedge(m, "NeckTri", V3(0.04, 0.32, 0.36), CF(), H.rust, M.Fabric); CA.weld(m, "UpperTorso", tri, CF(u.X * 0.12, u.Y * 0.3, -(u.Z / 2 + 0.03)) * ANG(0, rad(90), 0) * ANG(rad(180), 0, 0))
-  ball(m, "NeckKnot", 0.13, V3(), H.rust, M.Fabric); CA.weld(m, "UpperTorso", m.NeckKnot, CF(u.X * 0.2, u.Y * 0.44, -(u.Z / 2 + 0.05)))
-  -- scuffed boots: a darker cuff and a pale scuff on each toe
-  for _, n in ipairs({"LeftLowerLeg", "RightLowerLeg"}) do local s = sz(m, n)
-    local bt = part(m, "Boot", V3(s.X + 0.06, s.Y * 0.5, s.Z + 0.06), CF(), H.boot, M.Leather); CA.weld(m, n, bt, CF(0, -s.Y * 0.25, 0))
-    local bc2 = part(m, "BootCuff", V3(s.X + 0.12, 0.12, s.Z + 0.12), CF(), C(96, 66, 44), M.Leather); CA.weld(m, n, bc2, CF(0, 0.0, 0)) end
-  for _, n in ipairs({"LeftFoot", "RightFoot"}) do local s = sz(m, n)
-    local sc = part(m, "Scuff", V3(s.X * 0.5, 0.02, s.Z * 0.25), CF(), C(130, 104, 82), M.Leather); CA.weld(m, n, sc, CF(0, s.Y * 0.5, -s.Z * 0.3)) end
-  -- hay bits on his left shoulder
-  for k = 1, 4 do
-    local hb = part(m, "HayBit", V3(0.03, 0.03, 0.28 + k * 0.04), CF(), C(236, 204, 110), M.SmoothPlastic); hb.CastShadow = false
-    CA.weld(m, "UpperTorso", hb, CF(-u.X * 0.36 + k * 0.05, u.Y * 0.5 + 0.02, -0.05 + k * 0.06) * ANG(rad(k * 14), rad(k * 47), rad(80)))
-  end
+  -- the costume: exact-fit pieces from ServerStorage.AUCloth_Hero (cuffs, rope belt, hem, pouch, neckerchief, patches, boots, hay bits)
+  local SSv = game:GetService("ServerStorage")
+  if not SSv:FindFirstChild("AUCloth_Hero") then pcall(CA.buildHeroCloth) end
+  if not clothFrom(m, "AUCloth_Hero") then warn("AUCast.hero: AUCloth_Hero missing") end
   m:SetAttribute("IsHero", true)
   CA.heroFace(m, o.face or "unbothered")
   -- the hay stalk at the right corner of his mouth (FaceHead-local), angled down and out
