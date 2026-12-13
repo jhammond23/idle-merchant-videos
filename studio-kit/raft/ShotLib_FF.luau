@@ -846,7 +846,7 @@ mk(602, "ff_gold", function(lt, dur, S, t)
   local hd = hero and hero.Head
   local hp = hd and hd.Position or V3(64100, 22, -1480)
   local x = clamp((lt + 0.5) / (dur + 1), 0, 1)
-  local cam = V3(hp.X + lerp(4, 0, x), 3.2 + 0.35 * sin(t * 7), hp.Z + lerp(27, 24, x))      -- at sea level, riding beside it (the harbor sits right behind him)
+  local cam = V3(hp.X + lerp(-3, 10, x), 6.8 + 0.4 * sin(t * 7), hp.Z + lerp(27, 25, x))      -- low over the water beside it; it pulls ahead of the lens (the harbor sits right behind him)
   riderTick(S, t, cam)
   cloakSnap(S, t, 16)
   local fx = S._fx
@@ -855,11 +855,11 @@ mk(602, "ff_gold", function(lt, dur, S, t)
     fx.Wake.CFrame = CF(hp.X + 26, 0.6, hp.Z + 1)
     fx.Wake2.CFrame = CF(hp.X + 52, 0.6, hp.Z + 2)
   end
-  return look(cam, V3(hp.X + 1, hp.Y + 5.5, hp.Z - 6)), 60, 0.0025
+  return look(cam, V3(hp.X + 0.5, hp.Y + 7.5, hp.Z - 6)), 58, 0.003
 end, {need = {"HeroSerp"}, focus = 30, focusR = 400, far = 0.04,
   init = function(S)
     heroInit(S)
-    S._fx = openFX(S, {{name = "Bow", size = V3(6, 1, 10), rate = 110, v0 = 12, v1 = 26, acc = V3(0, -30, 0), spread = 35},
+    S._fx = openFX(S, {{name = "Bow", size = V3(6, 1, 12), rate = 240, v0 = 14, v1 = 30, acc = V3(0, -30, 0), spread = 35, s0 = 1.1, s1 = 0.3},
       {name = "Wake", size = V3(14, 1, 10), rate = 80, v0 = 6, v1 = 14, acc = V3(10, -28, 0), spread = 45},
       {name = "Wake2", size = V3(18, 1, 12), rate = 50, v0 = 4, v1 = 10, acc = V3(10, -28, 0), spread = 50}})
   end})
@@ -876,8 +876,8 @@ mk(603, "ff_gold", function(lt, dur, S, t)
   riderTick(S, t, R)
   cloakSnap(S, t, 10)
   local u = sm(-0.5, dur + 0.5, lt)
-  local cam = (rh + V3(4.0, 2.8, 7.8)):Lerp(rh + V3(5.4, 1.5, 3.6), u)
-  local aim = (R + V3(0, 3, 10)):Lerp(R + V3(0, 3, 2), u)
+  local cam = (rh + V3(4.0, 2.8, 7.8)):Lerp(rh + V3(3.0, 2.1, 5.4), u)      -- pushes in over his shoulder; his head stays at the frame edge
+  local aim = (R + V3(-3, 3, 10)):Lerp(R + V3(-2, 3, 2), u)
   return look(cam, aim), lerp(60, 54, u), 0.0012
 end, {need = {"HeroSerp", "HeroKid"}, focus = 140, focusR = 300, far = 0.02,
   init = function(S)
