@@ -32,7 +32,7 @@ mk(801, "ct_f0", function(lt, dur, S, t)
   H.hide(workspace.CT:FindFirstChild("Bunting"), true)
   local x = clamp(lt / dur, 0, 1)
   local u = 1 - (1 - x) ^ H.knob(20, 1.7)                       -- fast from frame 1, still travelling at the cut
-  local cam0 = KP + V3(H.knob(1, 5.0), H.knob(2, 1.3), H.knob(3, 14.5))
+  local cam0 = KP + V3(H.knob(1, 4.0), H.knob(2, 1.3), H.knob(3, 11.0))
   local cam1 = KP + V3(H.knob(11, 1.6), H.knob(12, 2.2), H.knob(13, 4.4))
   local cam = cam0:Lerp(cam1, u) + V3(0, H.knob(19, 0.6) * sin(pi * u), 0)
   local head = KP + V3(0, 4.3, 0)
@@ -66,7 +66,7 @@ mk(801, "ct_f0", function(lt, dur, S, t)
     for _, b in ipairs(pg) do
       local p = cam0:Lerp(cam1, b.s) + b.off
       X.birdPose(b.q, CFrame.lookAt(p, p + b.dir) * ANG(rad(8), 0, rad(b.roll)), b.flap, 0)
-      local hide = (p - cam).Magnitude < H.knob(22, 3.2)
+      local hide = (p - cam).Magnitude < H.knob(22, 4.5)
       if b._h ~= hide then b._h = hide; for _, pt in pairs(b.q.p) do pt.LocalTransparencyModifier = hide and 1 or 0 end end
     end
   end
@@ -94,14 +94,14 @@ end, {init = function(S)
     for i = 1, 9 do
       local q = X.bird(f, rng:NextNumber(0.95, 1.2))
       local side = (i % 2 == 0) and 1 or -1
-      pg[i] = {q = q, s = rng:NextNumber(0.25, 1.15), off = V3(side * rng:NextNumber(3.4, 6.5), rng:NextNumber(2.4, 7.5), rng:NextNumber(-1.5, 1.5)),
+      pg[i] = {q = q, s = rng:NextNumber(0.45, 1.2), off = V3(side * rng:NextNumber(3.4, 6.5), rng:NextNumber(2.4, 7.5), rng:NextNumber(-1.5, 1.5)),
         dir = V3(rng:NextNumber(-1, 1), rng:NextNumber(0.1, 0.5), rng:NextNumber(-1, 1)).Unit, flap = rng:NextNumber(-0.5, 0.9), roll = rng:NextNumber(-20, 20)}
     end
     S._cPig = pg
   end, far = 0.12, focus = function(lt) return lerp(15, 5, 1 - (1 - clamp(lt / 1.41, 0, 1)) ^ 1.7) end, focusR = 200, settle = 3,
   -- frame 0 (the thumbnail) has its own placement of the frozen dragon: diving at the camera from the upper left, close;
-  -- its ribbon arches from the jaws over the square and comes down south-east of the kid, so the lens flies in UNDER it
-  dragon = {pos = V3(-25, 42, -60), yaw = 83.4, pitch = -14, roll = -24, clock = 2.37}, foot = {V3(30, 0, 72), 0.1, 0.1}})
+  -- its ribbon pouring from the jaws down behind the kid to the cobbles on the right (an arch over the lens read as a blur band: rejected)
+  dragon = {pos = V3(-25, 42, -60), yaw = 83.4, pitch = -14, roll = -24, clock = 2.37}, foot = {V3(24, 0, 30), 0.1, 0.34}})
 
 -- ===================== 802 the giant clock face, stuck at XII (worm's-eye tilt up the tower, snap zoom on the hands) =====================
 -- OPENING FIX (12-12 night): the old take spent ~2 s on the tower's stone wall. Now it starts ON the clock face: a raking move from beside
