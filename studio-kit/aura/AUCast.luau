@@ -579,13 +579,13 @@ function CA.buildHeroCloth()
   local u, l = ut.Size, lt.Size
   local top = u.Y / 2
   local fit = function(...) return CA.fit(F, P, ...) end
-  -- fuller tunic shoulders: in the pockets pose the sleeve head rises and left a small V-notch of background against the torso's shoulder
-  -- (seen in the s946 test still). These caps carry the shoulder out and up to meet it (knit on knit, so any overlap with the arm is unseen).
-  local shx = CA.SHX or 0.58
-  for _, sx in ipairs({-1, 1}) do
-    local a0 = (sx > 0) and V3(shx, top - 0.5, -3) or V3(-3, top - 0.5, -3)
-    local a1 = (sx > 0) and V3(3, top + 0.3, 3) or V3(-shx, top + 0.3, 3)
-    fit("UpperTorso", "Shoulder", H.moss, FAB, V3(CA.SHT or 0.14, CA.SHTY or 0.1, CA.SHTZ or 0.06), {box(a0, a1)})
+  -- sleeve heads: in the pockets pose the top of the sleeve rises and left a small V-notch of background against the torso's shoulder
+  -- (seen in the s946 test still). A fitted piece on the INNER top of each sleeve (the side against the torso) rises to close it; its edge
+  -- sits between arm and torso, out of sight. Knit on knit, so its overlap with the torso is unseen.
+  for _, sd in ipairs({"Left", "Right"}) do
+    local s = P[sd .. "UpperArm"].Size
+    local inner = (sd == "Right") and {V3(-3, s.Y / 2 - (CA.SHH or 0.42), -3), V3(CA.SHX or 0.05, s.Y / 2 + 0.3, 3)} or {V3(-(CA.SHX or 0.05), s.Y / 2 - (CA.SHH or 0.42), -3), V3(3, s.Y / 2 + 0.3, 3)}
+    fit(sd .. "UpperArm", "SleeveHead", H.moss, FAB, V3(CA.SHT or 0.07, CA.SHTY or 0.09, CA.SHT or 0.07), {box(inner[1], inner[2])})
   end
   -- knit cuffs at the wrists (the sleeves are the arm itself, dyed knit)
   for _, sd in ipairs({"Left", "Right"}) do
