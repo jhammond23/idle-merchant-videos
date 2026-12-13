@@ -619,6 +619,19 @@ function H.world(S, t, o)
   if S and (o.drainR or a.drainR) >= 20 and not S._greyed then
     S._greyed = true
     X.greyNow(S.stage, function(d) local h = S.stage:FindFirstChild("Hero"); return (h and d:IsDescendantOf(h)) end)
+    -- Gate B: fitted cloth keeps its baked colour when recoloured -> swap in the white-built twins, tinted grey
+    for _, d in ipairs(S.stage:GetDescendants()) do
+      if d:IsA("BasePart") and d:GetAttribute("GreyTwin") then
+        local m = d.Parent; local idx = d:GetAttribute("ClothIdx")
+        for _, o2 in ipairs(m:GetChildren()) do
+          if o2:IsA("BasePart") and o2 ~= d and not o2:GetAttribute("GreyTwin") and o2:GetAttribute("ClothIdx") == idx then
+            local c = o2:GetAttribute("AUC0") or o2.Color
+            local l = 0.3 * c.R + 0.59 * c.G + 0.11 * c.B
+            d.Color = Color3.new(l, l, l * 1.03); d.Transparency = 0; o2.Transparency = 1
+          end
+        end
+      end
+    end
   end
   return a
 end

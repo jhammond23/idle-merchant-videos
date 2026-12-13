@@ -213,11 +213,15 @@ local function shellMaker(F)
   end
 end
 -- weld stored cloth pieces (a ServerStorage folder) onto a character; returns true if used
-local function clothFrom(m, folder)
+local function clothFrom(m, folder, twin)
   local ok, SSv = pcall(function() return game:GetService("ServerStorage") end)
   local F = ok and SSv and SSv:FindFirstChild(folder); if not F then return false end
-  for _, pc in ipairs(F:GetChildren()) do
+  for i, pc in ipairs(F:GetChildren()) do
     local c = pc:Clone()
+    c:SetAttribute("ClothIdx", i)
+    -- Gate B: a white-built twin of each fitted piece rides along hidden; after the drain the client shows it grey (the colour of a
+    -- solid-modelling result is baked from its operands, so recolouring the original never reaches grey)
+    if twin then c.Name = c.Name .. "_W"; c.Transparency = 1; c:SetAttribute("GreyTwin", true) end
     if not weld(m, pc:GetAttribute("Limb"), c, pc:GetAttribute("Off")) then return false end
   end
   return true
@@ -522,10 +526,11 @@ CA.fbox = box
 function CA.fit(F, probe, limbName, name, col, mat, t, cuts, o)
   o = o or {}
   local limb = probe:FindFirstChild(limbName); if not limb then return nil end
-  local base = inflate(limb, t)
+  local WH = o.white and function(p) p.Color = Color3.new(1, 1, 1); if p:IsA("MeshPart") then pcall(function() p.TextureID = "" end) end; return p end or function(p) return p end
+  local base = WH(inflate(limb, t))
   if o.union then
     local extra = {}
-    for _, u in ipairs(o.union) do extra[#extra + 1] = inflate(probe[u[1]], u[2]) end
+    for _, u in ipairs(o.union) do extra[#extra + 1] = WH(inflate(probe[u[1]], u[2])) end
     local ok, un = pcall(function() return base:UnionAsync(extra) end)
     for _, e in ipairs(extra) do e:Destroy() end
     if ok and un then un.Parent = (CA.WORK or workspace); base:Destroy(); base = un else warn("fit union fail " .. name .. " " .. tostring(un)) end
@@ -533,7 +538,7 @@ function CA.fit(F, probe, limbName, name, col, mat, t, cuts, o)
   -- one cutter at a time (IntersectAsync with several parts keeps the part inside ANY of them, not inside all of them)
   local res = base
   for _, c in ipairs(cuts) do
-    local cp = cutPart(c[1], limb.CFrame * c[2], c[3])
+    local cp = WH(cutPart(c[1], limb.CFrame * c[2], c[3]))
     local ok, r = pcall(function() return res:IntersectAsync({cp}) end)
     cp:Destroy(); res:Destroy()
     if not (ok and r) then warn("fit fail " .. name .. " " .. tostring(r)); return nil end
@@ -541,7 +546,7 @@ function CA.fit(F, probe, limbName, name, col, mat, t, cuts, o)
   end
   if o.sub then
     res.Parent = (CA.WORK or workspace)
-    local ss = {}; for _, c in ipairs(o.sub) do ss[#ss + 1] = cutPart(c[1], limb.CFrame * c[2], c[3]) end
+    local ss = {}; for _, c in ipairs(o.sub) do ss[#ss + 1] = WH(cutPart(c[1], limb.CFrame * c[2], c[3])) end
     local ok2, r2 = pcall(function() return res:SubtractAsync(ss) end)
     for _, c in ipairs(ss) do c:Destroy() end
     if ok2 and r2 then res:Destroy(); res = r2 end
@@ -550,7 +555,7 @@ function CA.fit(F, probe, limbName, name, col, mat, t, cuts, o)
   if o.shell ~= false then
     res.Parent = (CA.WORK or workspace)
     local bodies = {}
-    for _, nm in ipairs(o.shellOf or {limbName}) do local b = probe[nm]:Clone(); b:ClearAllChildren(); b.Anchored = true; b.Transparency = 0; b.Parent = (CA.WORK or workspace); bodies[#bodies + 1] = b end
+    for _, nm in ipairs(o.shellOf or {limbName}) do local b = probe[nm]:Clone(); b:ClearAllChildren(); b.Anchored = true; b.Transparency = 0; WH(b); b.Parent = (CA.WORK or workspace); bodies[#bodies + 1] = b end
     local ok3, r3 = pcall(function() return res:SubtractAsync(bodies) end)
     for _, b in ipairs(bodies) do b:Destroy() end
     if ok3 and r3 then res:Destroy(); res = r3 else warn("fit shell fail " .. name .. " " .. tostring(r3)) end
@@ -723,10 +728,14 @@ end
 -- the prince's gold tabard, fitted (12-13 reshoot): front and back panels on his chest and hips that end at the hip joint (the 12-12 tabard
 -- hung 0.5 studs onto his thighs, so his legs went through it whenever he bent or stepped), a darker gold hem, a belt over the waist seam,
 -- and the royal crest on his chest. Built for the kid-height prince (CA.prince height 4.81).
-function CA.buildTabard()
+function CA.buildTabard(white)
   local SSv = game:GetService("ServerStorage")
-  local old = SSv:FindFirstChild("AUCloth_Tabard"); if old then old:Destroy() end
-  local F = Instance.new("Folder"); F.Name = "AUCloth_Tabard"
+  local FN = white and "AUCloth_TabardW" or "AUCloth_Tabard"
+  local old = SSv:FindFirstChild(FN); if old then old:Destroy() end
+  local F = Instance.new("Folder"); F.Name = FN
+  local fit0 = CA.fit
+  local fit = white and function(F2, P2, ln, nm, col, mat, t, cuts, o) o = o or {}; o.white = true; return fit0(F2, P2, ln, nm, col, mat, t, cuts, o) end or fit0
+  local CA = setmetatable({fit = fit}, {__index = CA})
   local P = CA.cast("Prince", "Probe", V3(0, 600, 0), V3(0, 600, -10), (CA.WORK or workspace), {height = CA.PRINCEH or 4.81})
   local u, l = P.UpperTorso.Size, P.LowerTorso.Size
   local gold, gold2, belt = C(232, 186, 66), C(196, 148, 40), C(120, 70, 40)
@@ -777,7 +786,7 @@ function CA.buildCastCloth()
       box(V3(-3, -u.Y, 0.02), V3(3, top - u.Y * 0.3, 3))})
     P:Destroy(); F.Parent = SSv; res[#res + 1] = "shawl " .. #F:GetChildren()
   end
-  if CA.buildTabard then res[#res + 1] = CA.buildTabard() end
+  if CA.buildTabard then res[#res + 1] = CA.buildTabard(); res[#res + 1] = "W " .. CA.buildTabard(true) end
   return table.concat(res, ", ")
 end
 
@@ -796,7 +805,9 @@ end
 function CA.prince(par, pos, face, kidHeight)
   local m = CA.cast("Prince", "Prince", pos, face, par, {height = kidHeight or 5.05})
   local u = sz(m, "UpperTorso")
-  if not (clothFrom(m, "AUCloth_Tabard") or clothFrom(m, "CTTabard")) then
+  local tabOK = clothFrom(m, "AUCloth_Tabard")
+  if tabOK then clothFrom(m, "AUCloth_TabardW", true) end
+  if not (tabOK or clothFrom(m, "CTTabard")) then
     for _, f in ipairs({-1, 1}) do
       local t = part(m, "Tabard", V3(u.X * 0.84, u.Y * 1.3, 0.06), CF(), C(232, 186, 66), M.Fabric)
       CA.weld(m, "UpperTorso", t, CF(0, -u.Y * 0.36, f * (u.Z / 2 + 0.04)))

@@ -724,6 +724,7 @@ end, {far = 0.1, focus = 8, focusR = 20, camClear = 3})
 
 -- ===================== 928 all the colour drained out of the square (the grey wave from the stone; ends on the prince's grey sleeves) =====================
 mk(928, "au_hush", function(lt, dur, S, t)
+  _G.AUPEBR = 7.5                                -- Gate B: no pebble hanging across his face at the end (slow-mo moved them)
   H.park(S, keep(GUARDKIT, {"Hero", "Prince"}))
   local pr = act(S, "Prince")
   local look2 = sm(T.drain + 0.6, T.drain1 + 0.3, t)
