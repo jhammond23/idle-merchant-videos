@@ -412,8 +412,8 @@ function LK.dust(par, on, k)
     local p = part(par, "DustSrc", V3(1.2, 12, 2.4), CF(K.O.stone + V3(0, 9, 0.8)), C(0, 0, 0)); p.Transparency = 1
     local e = Instance.new("ParticleEmitter"); e.Name = "Plume"; e.Texture = SMOKE; e.Rate = 0; e.Shape = Enum.ParticleEmitterShape.Box
     e.Lifetime = NumberRange.new(2.5, 4.5); e.Speed = NumberRange.new(1.5, 5); e.SpreadAngle = Vector2.new(70, 70)
-    e.Size = NS({NK(0, 1.2), NK(0.3, 3.2), NK(1, 6.5)}); e.Transparency = NS({NK(0, 0.45), NK(0.35, 0.6), NK(1, 1)})
-    e.Color = CS(C(200, 194, 184), C(176, 172, 166)); e.LightInfluence = 1; e.LightEmission = 0; e.Acceleration = V3(0, 0.6, 0); e.Drag = 1.6
+    e.Size = NS({NK(0, 1.2), NK(0.3, 3.2), NK(1, 6.5)}); e.Transparency = NS({NK(0, 0.62), NK(0.35, 0.74), NK(1, 1)})
+    e.Color = CS(C(146, 140, 130), C(122, 118, 112)); e.LightInfluence = 1; e.LightEmission = 0; e.Acceleration = V3(0, 0.6, 0); e.Drag = 1.6
     e.RotSpeed = NumberRange.new(-20, 20); e.Rotation = NumberRange.new(0, 360); e.Parent = p
     local g = Instance.new("ParticleEmitter"); g.Name = "Grit"; g.Texture = GLOW; g.Rate = 0; g.Shape = Enum.ParticleEmitterShape.Box
     g.Lifetime = NumberRange.new(1.2, 2.2); g.Speed = NumberRange.new(2, 7); g.SpreadAngle = Vector2.new(80, 80)

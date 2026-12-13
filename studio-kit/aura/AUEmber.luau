@@ -79,7 +79,7 @@ local function flatFacing(d)
 end
 -- Original tileable hide, keratin, patagium and iris maps. One set is shared by every animal.
 local AssetService=game:GetService("AssetService")
-local materials,templates={},{}
+local materials,templates=(_G.AUEmberMat or {}),{}; _G.AUEmberMat=materials -- Gate B: one texture set per Play session (no leak per re-require)
 local function scoped(obj)
     local content=Content.fromObject(obj)
     if RunService:IsRunning() then

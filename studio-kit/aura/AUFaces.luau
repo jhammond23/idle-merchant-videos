@@ -160,7 +160,7 @@ local function draw(name)
   img:WritePixelsBuffer(Vector2.zero, Vector2.new(N, N), b)
   return img
 end
-local cache = {}
+local cache = _G.AUFIMG or {}; _G.AUFIMG = cache
 function F.image(name)
   if not cache[name] then cache[name] = draw(name) end
   return cache[name]
@@ -245,12 +245,20 @@ local function mouthP(b, p)
   end
 end
 F.eyes2, F.brows2, F.mouthP = eyes2, brows2, mouthP
-local LIVE = setmetatable({}, {__mode = "k"})
+-- Gate B: one registry for the whole Play session (the libs are re-required on every stage): a new live face first frees the images of
+-- face decals that have left the place, so the client's EditableImage budget does not run out mid-session
+local LIVE = _G.AUFLIVE or {}; _G.AUFLIVE = LIVE
+local function sweepLive()
+  for dk, st in pairs(LIVE) do
+    if typeof(dk) ~= "Instance" or not dk:IsDescendantOf(game) then pcall(function() st.img:Destroy() end); LIVE[dk] = nil end
+  end
+end
 local function q(x, st) return math.floor((x or 0) / st + 0.5) end
 function F.live(decal, p)
   if not decal then return end
   local st = LIVE[decal]
   if not st then
+    sweepLive()
     local ok, img = pcall(function() return AS:CreateEditableImage({Size = Vector2.new(N, N)}) end)
     if not ok or not img then return end
     st = {img = img, buf = buffer.create(N * N * 4)}; LIVE[decal] = st

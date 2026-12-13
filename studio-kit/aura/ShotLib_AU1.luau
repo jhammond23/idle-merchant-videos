@@ -756,9 +756,16 @@ mk(925, "au_hush", function(lt, dur, S, t)
   local ta = (LFX and LFX.slow(t, T.crack, CRACKK)) or t
   local tau = ta - T.crack
   H.park(S, {"BakerSon", "SmithDaughter"})
-  H.world(S, ta, {splitGlow = 0.3})
+  H.world(S, ta, {splitGlow = 0.12})
   -- the split follows the crack's run (halves start parting once it has reached the top)
-  X.split(sm(0.09, 0.55, tau), 0.3)
+  -- Gate B: no neon. The old white hairline seam goes off (the dark fissure of LK.crack replaces it), the inner sheets barely glow
+  -- (no white bloom at the top of the split); the light comes from INSIDE: a shadow-casting cool light in the seam that lights dust and faces
+  X.split(sm(0.09, 0.55, tau), 0.12)
+  X.seam(0)
+  do
+    local st = X.stone(); local cl = st and st:FindFirstChild("CrackLight"); local l = cl and cl:FindFirstChildOfClass("PointLight")
+    if l then l.Brightness = 2.6 * sm(0.0, 0.35, tau); l.Range = 17; l.Shadows = true; l.Color = C(212, 222, 255) end
+  end
   if H.LK then
     H.LK.crack(X.sub("Props"), clamp(tau / 0.1, 0, 1.15), 1)
     H.LK.debris(X.sub("Props"), tau - 0.08)
@@ -782,7 +789,7 @@ mk(925, "au_hush", function(lt, dur, S, t)
   local snap = LFX and LFX.ease(0.0, 0.22, lt, 0, 0.08) or sm(0.0, 0.18, lt)
   local cam = (O + V3(4, 3.3, 14)):Lerp(O + V3(H.knob(1, 2.4), H.knob(2, 3.3), H.knob(3, 10.6)), snap)
   return look(cam, O + V3(0, H.knob(5, 8.4), 0.8)), H.knob(7, 82), 0.0024
-end, {far = 0.2, focus = 11, focusR = 10, over = {bloom = 0.3, bthr = 1.7}, init = function(S)
+end, {far = 0.2, focus = 11, focusR = 10, over = {bloom = 0.16, bthr = 2.5}, init = function(S)
   if H.LK then H.LK.debrisHide(); H.LK.crackHide() end
 end})
 
