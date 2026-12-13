@@ -104,52 +104,231 @@ end, {init = function(S)
   -- its ribbon pouring from the jaws down behind the kid to the cobbles on the right (an arch over the lens read as a blur band: rejected)
   dragon = {pos = V3(-25, 42, -60), yaw = 83.4, pitch = -14, roll = -24, clock = 2.37}, foot = {V3(24, 0, 30), 0.1, 0.34}})
 
--- ===================== 802 the giant clock face, stuck at XII (worm's-eye tilt up the tower, snap zoom on the hands) =====================
--- OPENING FIX (12-12 night): the old take spent ~2 s on the tower's stone wall. Now it starts ON the clock face: a raking move from beside
--- the hub up along the two stuck hands to the bird's nest at XII (cobwebs over the numerals, a pigeon asleep on the minute hand), the lens
--- a few studs off the dial at a grazing angle (not the low frontal close-up of s822). Fast first, still drifting at the cut.
+-- ===================== 802 the giant clock face, stuck at XII =====================
+-- S802 RETAKE (12-13): the 12-12 take settled on the nest and read as a still for ~2 s. Now ONE continuous fast camera move, never settling:
+-- a whip up the stuck minute hand from the hub (a glint races up the gold ahead of the lens), across past the cobweb on XI (it sways),
+-- round the front of the nest (the pigeon wakes as the lens arrives and flaps off at it; feathers and a puff of dust fall from the nest),
+-- up past the tip of the hand, then a whip tilt down past the tip: the live square and the tiny kid far below for the last ~0.4 s.
+local function herm(keys, t)       -- {{t, v}, ...}: cubic Hermite with Catmull-Rom tangents (time-scaled), linear past the ends; v = number or Vector3
+  local n = #keys
+  if t <= keys[1][1] then local a, b = keys[1], keys[2]; return a[2] + (b[2] - a[2]) * ((t - a[1]) / (b[1] - a[1])) end
+  if t >= keys[n][1] then local a, b = keys[n - 1], keys[n]; return b[2] + (b[2] - a[2]) * ((t - b[1]) / (b[1] - a[1])) end
+  local i = 1
+  while keys[i + 1][1] < t do i += 1 end
+  local function tg(j) local a, b = keys[math.max(1, j - 1)], keys[math.min(n, j + 1)]; return (b[2] - a[2]) / (b[1] - a[1]) end
+  local t0, t1 = keys[i][1], keys[i + 1][1]; local h = t1 - t0; local u = (t - t0) / h; local u2, u3 = u * u, u * u * u
+  return keys[i][2] * (2 * u3 - 3 * u2 + 1) + tg(i) * (h * (u3 - 2 * u2 + u)) + keys[i + 1][2] * (3 * u2 - 2 * u3) + tg(i + 1) * (h * (u3 - u2))
+end
+local KID802 = O + V3(-24, 0, -30)            -- the kid far below in the square, looking up at the clock
+-- camera keys, relative to the hub (the dial faces +Z): {lt, cam, aim (Vector3 rel hub) or {yaw, pitch} (deg), V, roll}
+local K802 = {
+  {-0.20, V3(1.95, -2.7, 2.45), V3(0.0, 2.2, 0.1), 64, 10},
+  {0.00, V3(1.85, -1.5, 2.35), V3(-0.05, 3.6, 0.1), 63, 8},
+  {0.40, V3(1.45, 2.7, 2.25), V3(-0.5, 7.6, 0.2), 61, 3},
+  {0.80, V3(-0.7, 6.5, 2.7), V3(-2.7, 9.6, 0.4), 60, -6},
+  {1.10, V3(-2.6, 8.4, 2.6), V3(-0.6, 9.9, 1.3), 58, -9},
+  {1.45, V3(-1.3, 9.5, 4.6), V3(0.2, 9.8, 1.4), 57, -2},
+  {1.85, V3(1.5, 10.5, 3.7), V3(0.0, 11.0, 0.2), 57, 6},
+  {2.12, V3(2.7, 11.6, 2.3), V3(-0.3, 11.25, 0.1), 58, 4},
+  {2.30, V3(3.0, 12.3, 2.9), {-80, -38}, 58, 1},
+  {2.45, V3(3.15, 12.7, 3.4), "kid", 57, -1},
+  {2.62, V3(3.3, 13.0, 3.9), "kid", 56, -3},
+  {2.80, V3(3.4, 13.25, 4.3), "kid", 56, -4},
+}
+local K802c
+local function cam802(cc, lt)
+  if not K802c or K802c.cc ~= cc then
+    local kidRel = KID802 + V3(H.knob(1, 0), 0, H.knob(2, -10)) - cc
+    local P, Y, Pi, Vv, R = {}, {}, {}, {}, {}
+    local lastYaw
+    for i, k in ipairs(K802) do
+      local yaw, pitch
+      if typeof(k[3]) == "Vector3" or k[3] == "kid" then
+        local a = (k[3] == "kid") and kidRel or k[3]
+        local d = a - k[2]
+        yaw = math.deg(math.atan2(d.X, d.Z)); pitch = math.deg(math.atan2(d.Y, math.sqrt(d.X * d.X + d.Z * d.Z)))
+      else yaw, pitch = k[3][1], k[3][2] end
+      if lastYaw then while yaw - lastYaw > 180 do yaw -= 360 end; while yaw - lastYaw < -180 do yaw += 360 end end
+      lastYaw = yaw
+      P[i] = {k[1], k[2]}; Y[i] = {k[1], yaw}; Pi[i] = {k[1], pitch}; Vv[i] = {k[1], k[4]}; R[i] = {k[1], k[5]}
+    end
+    K802c = {cc = cc, P = P, Y = Y, Pi = Pi, V = Vv, R = R}
+  end
+  local c = K802c
+  local pos = cc + herm(c.P, lt)
+  local yaw, pitch = rad(herm(c.Y, lt)), rad(herm(c.Pi, lt))
+  local dir = V3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch))
+  return CFrame.lookAt(pos, pos + dir) * ANG(0, 0, rad(herm(c.R, lt))), herm(c.V, lt)
+end
+local function seen(q, on)                                     -- show / hide every part of a little rig (only when it changes)
+  if q._on == on then return end
+  q._on = on
+  for _, pt in pairs(q.p or q) do if typeof(pt) == "Instance" then pt.LocalTransparencyModifier = on and 0 or 1 end end
+end
 mk(802, "ct_noon", function(lt, dur, S, t)
   liveSquare(t, {droot = CFrame.lookAt(K.O.tower + V3(-160 + 120 * lt, 190, -90), K.O.tower + V3(100, 190, -40)) * ANG(0, 0, rad(-10))})
   local cc = H.clockCentre()                      -- the hub, just in front of the dial (the dial faces +Z, south)
-  local x = clamp(lt / dur, 0, 1)
-  local u = 1 - (1 - x) ^ H.knob(20, 1.25)                    -- keeps travelling to the cut (2.0 went near-still for the last second)
-  local cam0 = cc + V3(H.knob(1, 6.2), H.knob(2, -2.6), H.knob(3, 7.6))
-  local cam1 = cc + V3(H.knob(4, 5.6), H.knob(5, 4.0), H.knob(6, 8.2))
-  local aim0 = cc + V3(H.knob(11, -0.6), H.knob(12, 3.6), H.knob(13, -0.6))
-  local aim1 = cc + V3(H.knob(14, -0.6), H.knob(15, 8.4), H.knob(16, 0.6))
-  local cam = cam0:Lerp(cam1, u)
-  -- the pigeon asleep on the minute hand (wings folded, head tucked into its back)
+  K802c = nil
+  local camCF, V = cam802(cc, lt)
+  local cam = camCF.Position
+  -- the kid far below in the square, looking up at the clock (tiny: the scale)
+  local kd = act(S, "Kid")
+  if kd then
+    local KP = KID802
+    H.place(kd, KP, KP + V3(0.6, 0, -10))
+    local spec = mix(P.lookup, P.lookup, 0, lt * 1.3, 4)
+    spec.neck = {0.6, 0.05 * sin(lt * 2), 0}
+    pose(kd, spec); face(kd, "determined")
+    kidProps(S, kd, {broom = "left"})
+    H.hideNear(KP, 7)
+  end
+  -- the glint: a bright streak racing up the gold minute hand from the hub to the tip, then a star twinkling on the tip
+  local gl = S._cGl
+  if gl then
+    local u = clamp((lt + 0.12) / 1.12, 0, 1)
+    local gy = lerp(0.9, 11.3, 1 - (1 - u) ^ 1.4)
+    local on = (u > 0 and u < 1) and 1 or 0
+    local gp = cc + V3(0, gy, 0.215)
+    gl[1].Size = V3(0.42, 1.9, 0.03); gl[1].CFrame = CF(gp); gl[1].Transparency = on > 0 and 0.08 or 1
+    local tw = 0.5 + 0.5 * sin(lt * 23)
+    local tip = sm(1.75, 1.95, lt) * (1 - sm(2.25, 2.45, lt))
+    local sp = (tip > 0.01) and (cc + V3(0, 11.45, 0.3)) or gp
+    local amp = (tip > 0.01) and tip * (0.75 + 0.5 * tw) or on * (0.8 + 0.4 * tw)
+    local fr = CFrame.lookAt(sp, cam) * CF(0, 0, -0.1)
+    local sz = H.knob(3, 2.4) * amp + 0.001
+    gl[2].Size = V3(0.08, sz, 0.02); gl[2].CFrame = fr * ANG(0, 0, rad(25 + 90 * lt))
+    gl[3].Size = V3(0.08, sz * 0.7, 0.02); gl[3].CFrame = fr * ANG(0, 0, rad(115 + 90 * lt))
+    gl[4].Size = V3(0.34, 0.34, 0.34) * (amp + 0.001); gl[4].CFrame = fr
+    for i = 2, 4 do gl[i].Transparency = (amp > 0.02) and ((i == 4) and 0.2 or 0.05) or 1 end
+  end
+  -- the cobweb over XI sways in the breeze (harder as the lens sweeps past)
+  local web = S._cWeb
+  if web then
+    local gust = 0.55 + 1.1 * sm(0.55, 0.95, lt) * (1 - sm(1.3, 1.9, lt))
+    local function disp(v)
+      local w = (1 - 0.8 * clamp(v.Magnitude / 3.2, 0, 1)) * gust
+      return V3(0.12 * sin(6.1 * lt + v.Y * 0.9), 0.06 * sin(4.7 * lt + v.X), 0.34 * sin(7.4 * lt + 0.6 * v.Magnitude)) * w
+    end
+    for _, s in ipairs(web.segs) do
+      local a = web.c + s.a + disp(s.a); local b = web.c + s.b + disp(s.b)
+      s.p.Size = V3(0.04, 0.04, (b - a).Magnitude); s.p.CFrame = CFrame.lookAt((a + b) / 2, b)
+    end
+  end
+  -- the pigeon asleep on the nest's rim: wakes as the lens arrives, flaps off straight at the lens
   local pg = S._cPig
   if pg then
-    local bp = cc + V3(H.knob(17, 0.5), H.knob(18, 5.4), 0.85)
-    local cf = CFrame.lookAt(bp, bp + V3(1, 0, 0.8))
-    X.birdPose(pg, cf, 0, 1)
     local s = pg.s
-    pg.p.Head.CFrame = cf * CF(0, 0.36 * s, -0.8 * s) * ANG(rad(38), 0, 0)      -- head sunk on its chest: asleep
-    pg.p.Beak.CFrame = cf * CF(0, 0.2 * s, -1.02 * s) * ANG(rad(38), 0, 0)
+    local P0 = cc + V3(0.95, 10.2, 2.35)
+    local T0 = H.knob(4, 1.12)
+    if lt < T0 then
+      seen(pg, true)
+      local wake = sm(T0 - 0.2, T0 - 0.05, lt)
+      local cf = CFrame.lookAt(P0, P0 + V3(-0.5, 0, 1)) * CF(0, -0.05 * wake, 0) * ANG(rad(-8 * wake), 0, 0)
+      X.birdPose(pg, cf, rad(35) * wake, wake > 0.5 and 0 or 1)
+      -- asleep: head sunk on its chest, beak tucked down; waking: the head pops up and turns to the lens
+      local hp = cf * V3(0, lerp(0.36, 0.62, wake) * s, lerp(-0.8, -0.98, wake) * s)
+      local l0 = (cf * ANG(rad(-45), 0, 0)).LookVector
+      local ld = l0 * (1 - wake) + (cam - hp).Unit * wake; ld = (ld.Magnitude > 0.05) and ld.Unit or l0
+      pg.p.Head.CFrame = CFrame.lookAt(hp, hp + ld)
+      local bp = hp + ld * (0.3 * s) - V3(0, 0.04 * s, 0)
+      pg.p.Beak.CFrame = CFrame.lookAt(bp, bp + ld)
+    else
+      local T1 = T0 + H.knob(5, 0.36)
+      local ccf = cam802(cc, T1)
+      local tgt = ccf * CF(H.knob(6, 0.9), H.knob(7, -0.35), -0.4).Position
+      local C1 = P0 + V3(0.2, 0.9, 0.7)
+      local u = (lt - T0) / (T1 - T0)
+      local p, vel
+      if u <= 1 then
+        local v = 1 - u
+        p = P0 * v * v + C1 * 2 * v * u + tgt * u * u
+        vel = (C1 - P0) * 2 * v + (tgt - C1) * 2 * u
+      else
+        vel = (tgt - C1) * 2; p = tgt + vel * ((lt - T1) / (T1 - T0)) * 0.5
+      end
+      local flap = sin((lt - T0) * 44) * 1.05 + 0.2
+      local cf = CFrame.lookAt(p, p + vel.Unit) * ANG(rad(12), 0, 0)
+      X.birdPose(pg, cf, flap, 0)
+      local ahead = (p - cam):Dot(camCF.LookVector)
+      seen(pg, ahead > 0.25 and lt < T1 + 0.4)
+    end
   end
-  local V = lerp(H.knob(7, 60), H.knob(8, 54), u)
-  local roll = lerp(H.knob(9, 9), H.knob(10, -3), u)
-  return look(cam, aim0:Lerp(aim1, u)) * ANG(0, 0, rad(roll)), V, 0.0012
+  -- a puff of dust and a few feathers fall from the nest as the pigeon bursts off
+  local rel = H.knob(4, 1.12) + 0.03
+  local du = S._cDu
+  if du then
+    for _, d in ipairs(du) do
+      local tt = lt - rel - d.dl
+      if tt < 0 or tt > 1.1 then d.p.Transparency = 1; d.p.CFrame = CF(0, -500, 0)
+      else
+        local e = 1 - math.exp(-tt * 3.2)
+        d.p.Size = V3(1, 1, 1) * lerp(0.3, d.r, e)
+        d.p.CFrame = CF(cc + d.o + d.d * (1.5 * e) + V3(0, -0.9 * tt * tt, 0))
+        d.p.Transparency = lerp(0.35, 1, clamp(tt / 1.1, 0, 1) ^ 0.8)
+      end
+    end
+  end
+  local fe = S._cFe
+  if fe then
+    for _, f in ipairs(fe) do
+      local tt = lt - rel - f.dl
+      if tt < 0 then f.p.CFrame = CF(0, -500, 0)
+      else
+        local y = 0.9 * tt - 2.4 * (tt - (1 - math.exp(-2.2 * tt)) / 2.2)
+        local p = cc + f.o + V3(0.5 * sin(4.2 * tt + f.ph) + f.vx * tt, y, f.vz * tt + 0.25 * sin(3.6 * tt + f.ph * 2))
+        f.p.CFrame = CF(p) * ANG(f.ph + tt * 2.1, sin(tt * 5 + f.ph) * 0.9, 0.6 * sin(tt * 4.4 + f.ph))
+      end
+    end
+  end
+  return camCF, V, 0.0012
 end, {far = 0.0, focus = 8, focusR = 50, over = {dof = false}, init = function(S)
   local f = X.sub("Props")
-  S._cPig = X.bird(f, 1.05)
-  -- a cobweb strung between the XI and XII numerals (thin pale strands just off the dial)
   local cc = H.clockCentre()
+  S._cPig = X.bird(f, 1.05)
+  local function bare(name, size, col, mat, shape)
+    local p = Instance.new("Part"); p.Name = name; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
+    p.Material = mat or Enum.Material.SmoothPlastic; p.Color = col; p.Size = size; p.CFrame = CF(0, -500, 0)
+    if shape then p.Shape = shape end
+    p.Parent = f; return p
+  end
+  -- the glint (a streak on the hand + a 4-point star)
+  S._cGl = {bare("HandGlint", V3(0.4, 1.8, 0.03), C(255, 246, 214), Enum.Material.Neon), bare("HandStar", V3(0.08, 1, 0.02), C(255, 250, 226), Enum.Material.Neon),
+    bare("HandStar", V3(0.08, 1, 0.02), C(255, 250, 226), Enum.Material.Neon), bare("HandCore", V3(0.3, 0.3, 0.3), C(255, 236, 170), Enum.Material.Neon, Enum.PartType.Ball)}
+  -- a cobweb strung across XI toward XII (thin pale strands just off the dial); every strand is re-laid each frame so it can sway
   local wc = cc + V3(-2.7, 9.7, 0.42)
+  local web = {c = wc, segs = {}}
   local function strand(a, b)
-    local p = Instance.new("Part"); p.Name = "Cobweb"; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
-    p.Material = Enum.Material.SmoothPlastic; p.Color = Color3.fromRGB(240, 242, 248); p.Transparency = 0.3
-    p.Size = V3(0.035, 0.035, (b - a).Magnitude); p.CFrame = CFrame.lookAt((a + b) / 2, b); p.Parent = f
+    local p = bare("Cobweb", V3(0.04, 0.04, 1), C(240, 242, 248)); p.Transparency = 0.25
+    web.segs[#web.segs + 1] = {p = p, a = a, b = b}
   end
   local spokes = {}
   for k = 0, 8 do
-    local an = rad(95 + k * 21); local L = 2.6 + 0.5 * sin(k * 2.3)
-    spokes[k] = V3(cos(an), sin(an), 0); strand(wc, wc + spokes[k] * L)
+    local an = rad(95 + k * 21); local L = 2.7 + 0.5 * sin(k * 2.3)
+    spokes[k] = V3(cos(an), sin(an), 0); strand(V3(0, 0, 0), spokes[k] * L)
   end
-  for _, r in ipairs({0.7, 1.3, 1.9, 2.4}) do
-    for k = 0, 7 do strand(wc + spokes[k] * r * (1 + 0.06 * sin(k + r)), wc + spokes[k + 1] * r * (1 + 0.06 * sin(k + 1 + r)) + V3(0, -0.06 * r, 0)) end
+  for _, r in ipairs({0.7, 1.3, 1.9, 2.45}) do
+    for k = 0, 7 do strand(spokes[k] * r * (1 + 0.06 * sin(k + r)), spokes[k + 1] * r * (1 + 0.06 * sin(k + 1 + r)) + V3(0, -0.06 * r, 0)) end
   end
+  S._cWeb = web
+  -- the dust puff (soft balls) and the feathers, parked until the pigeon bursts off
+  local rng = Random.new(802)
+  local du = {}
+  for i = 1, 14 do
+    local d = V3(rng:NextNumber(-1, 1), rng:NextNumber(-0.7, 0.4), rng:NextNumber(0.1, 1)).Unit
+    local p = bare("NestDust", V3(0.3, 0.3, 0.3), C(rng:NextInteger(206, 226), rng:NextInteger(188, 204), rng:NextInteger(150, 166)), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+    du[i] = {p = p, d = d, o = V3(rng:NextNumber(-1.2, 1.2), 9.2 + rng:NextNumber(-0.3, 0.3), 1.3 + rng:NextNumber(0.2, 1.2)), r = rng:NextNumber(0.7, 1.4), dl = rng:NextNumber(0, 0.12)}
+  end
+  S._cDu = du
+  local fe = {}
+  for i = 1, 6 do
+    local p = Instance.new("Part"); p.Name = "Feather"; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
+    p.Material = Enum.Material.SmoothPlastic; p.Color = (i % 3 == 0) and C(150, 150, 168) or C(238, 238, 244); p.Size = V3(0.05, 0.32, 0.95) * rng:NextNumber(0.85, 1.15)
+    local sm_ = Instance.new("SpecialMesh"); sm_.MeshType = Enum.MeshType.Sphere; sm_.Parent = p
+    p.CFrame = CF(0, -500, 0); p.Parent = f
+    fe[i] = {p = p, o = V3(rng:NextNumber(-0.6, 1.6), 9.9 + rng:NextNumber(-0.3, 0.5), 2.0 + rng:NextNumber(0, 0.8)), ph = rng:NextNumber(0, 6.28),
+      vx = rng:NextNumber(-0.6, 0.8), vz = rng:NextNumber(1.2, 2.2), dl = rng:NextNumber(0, 0.15)}
+  end
+  S._cFe = fe
 end})
 
 -- ===================== 803 I started it: the kid at the top of the tower beside the pendulum as it swings once =====================

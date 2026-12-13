@@ -126,7 +126,7 @@ end
 G.frozenSquare = frozenSquare
 local S = G.SHOTS
 S[801] = function() frozenSquare({key = true, prince = true, king = true}) end
-S[802] = function() end
+S[802] = function() G.kid(O + V3(-24, 0, -30), O + V3(-23.4, 0, -40), {}) end   -- S802 retake: the tiny kid far below in the square
 S[803] = function() G.kid(nil, nil, {}) end
 S[804] = function() end
 S[805] = function() G.king(); G.tableSet({bag = false}); local b = CA.goldBag(stage(), CF(O), 1.0); b.Name = "HeldBag" end
