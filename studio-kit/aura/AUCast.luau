@@ -231,7 +231,7 @@ function CA.dropRigidCloaks(m)
   for _, a in ipairs(m:GetChildren()) do
     if a:IsA("Accessory") then
       local nm = a.Name:lower(); local hd = a:FindFirstChild("Handle")
-      if (nm:find("cloak") or nm:find("cape") or nm:find("robe")) and not (hd and hd:FindFirstChildOfClass("WrapLayer")) then a:Destroy(); n += 1 end
+      if (nm:find("cloak") or nm:find("cape")) and not (hd and hd:FindFirstChildOfClass("WrapLayer")) then a:Destroy(); n += 1 end
     end
   end
   return n
