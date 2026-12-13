@@ -846,8 +846,9 @@ mk(602, "ff_gold", function(lt, dur, S, t)
   local hd = hero and hero.Head
   local hp = hd and hd.Position or V3(64100, 22, -1480)
   local x = clamp((lt + 0.5) / (dur + 1), 0, 1)
-  local cam = V3(hp.X + lerp(-3, 10, x), 6.8 + 0.4 * sin(t * 7), hp.Z + lerp(27, 25, x))      -- low over the water beside it; it pulls ahead of the lens (the harbor sits right behind him)
+  local cam = V3(hp.X + lerp(-9, 1, x), 7.4 + 0.4 * sin(t * 7), hp.Z + lerp(17, 15.5, x))      -- low over the water beside it, a little ahead; it pulls past the lens (the harbor right behind him)
   riderTick(S, t, cam)
+  local rdr = act(S, "HeroSerp_Rider"); if rdr then M.lookAt(rdr, cam, 0.95) end      -- he turns his face to the lens
   cloakSnap(S, t, 16)
   local fx = S._fx
   if fx then
@@ -855,7 +856,7 @@ mk(602, "ff_gold", function(lt, dur, S, t)
     fx.Wake.CFrame = CF(hp.X + 26, 0.6, hp.Z + 1)
     fx.Wake2.CFrame = CF(hp.X + 52, 0.6, hp.Z + 2)
   end
-  return look(cam, V3(hp.X + 0.5, hp.Y + 7.5, hp.Z - 6)), 58, 0.003
+  return look(cam, V3(hp.X + 1.5, hp.Y + 7.2, hp.Z - 5)), 60, 0.003
 end, {need = {"HeroSerp"}, focus = 30, focusR = 400, far = 0.04,
   init = function(S)
     heroInit(S)
