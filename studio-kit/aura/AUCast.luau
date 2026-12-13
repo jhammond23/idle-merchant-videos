@@ -263,10 +263,12 @@ end
 -- ===== extra poses for this story =====
 local PX = {
   -- the stable boy: hands in his trouser pockets, weight on one leg, shoulders low, chin down
-  pockets = {neck = {-0.12, 0.05, -0.05}, waist = {0.02, 0, 0.04}, rs = {-0.25, 0.3, -0.3}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {-0.25, -0.3, 0.3}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0},
+  -- 12-13 reshoot: the upper arms come in 0.4 rad more (z -0.3 -> -0.7) so each wrist ends 0.3 studs INSIDE the hip, above the belt
+  -- (the forearm visibly goes into a side pocket; before, the wrist stopped 0.1 short of the body and the hidden hand left a stump)
+  pockets = {neck = {-0.12, 0.05, -0.05}, waist = {0.02, 0, 0.04}, rs = {-0.3, 0.3, -0.7}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {-0.3, -0.3, 0.7}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0},
     rh = {0.02, 0, 0.07}, lh = {0.04, 0, -0.02}, lk = {-0.14, 0, 0}},
-  lean = {neck = {-0.08, 0.25, -0.05}, waist = {0, 0.15, -0.06}, rs = {-0.25, 0.3, -0.3}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {0.1, 0, 0.1}, le = {1.4, 0, 0}, rh = {0.1, 0, 0.12}, lh = {-0.05, 0, -0.05}, lk = {-0.2, 0, 0}},
-  touch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {-0.25, -0.3, 0.3}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0}},
+  lean = {neck = {-0.08, 0.25, -0.05}, waist = {0, 0.15, -0.06}, rs = {-0.3, 0.3, -0.7}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {0.1, 0, 0.1}, le = {1.4, 0, 0}, rh = {0.1, 0, 0.12}, lh = {-0.05, 0, -0.05}, lk = {-0.2, 0, 0}},
+  touch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {-0.3, -0.3, 0.7}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0}},
   shrug = {neck = {-0.05, 0, 0.05}, rs = {-0.1, 0.2, -0.05}, re = {0.6, 0.3, 0}, ls = {-0.1, -0.2, 0.05}, le = {0.6, -0.3, 0}, waist = {0.03, 0, 0}},
   -- the prince
   strut = {neck = {0.25, 0, 0}, waist = {0.08, 0, 0}, rs = {0.3, 0, 0.35}, re = {0.5, 0, 0}, ls = {-0.1, 0, -0.45}, le = {1.2, 0, 0}},
@@ -534,7 +536,7 @@ end
 
 -- ===== the stable boy: messy chestnut hair, moss-green knit tunic, brown trousers, rust neckerchief, scuffed boots =====
 CA.HERO = {moss = C(98, 124, 66), moss2 = C(78, 100, 52), trousers = C(112, 80, 52), rust = C(170, 74, 40), boot = C(74, 50, 34), hair = C(122, 70, 40), skin = C(232, 184, 146),
-  rope = C(150, 120, 80), leather = C(96, 64, 40), leather2 = C(78, 50, 32), bootRoll = C(96, 66, 44), scuff = C(122, 96, 74)}
+  rope = C(150, 120, 80), leather = C(150, 104, 62), leather2 = C(120, 80, 46), bootRoll = C(96, 66, 44), scuff = C(122, 96, 74)}
 -- the hero's costume pieces, built once in Edit into ServerStorage.AUCloth_Hero (re-run after any change, then save the place)
 function CA.buildHeroCloth()
   local H = CA.HERO
@@ -559,11 +561,11 @@ function CA.buildHeroCloth()
   -- the tunic's hem trim at the bottom of the lower torso
   fit("LowerTorso", "Hem", H.moss2, FAB, V3(0.04, 0, 0.04), {box(V3(-3, -l.Y / 2 - 0.05, -3), V3(3, -l.Y / 2 + 0.1, 3))})
   -- a small leather pouch hanging from the belt on his left front hip, with a flap
-  fit("LowerTorso", "Pouch", H.leather, LEA, V3(0.12, 0, 0.12), {box(V3(-0.64, -l.Y / 2 - 0.02, -3), V3(-0.33, bY0 + 0.07, -0.05))})
-  fit("LowerTorso", "PouchFlap", H.leather2, LEA, V3(0.14, 0, 0.14), {box(V3(-0.65, bY0 - 0.02, -3), V3(-0.32, bY0 + 0.08, -0.05))})
+  fit("LowerTorso", "Pouch", H.leather, LEA, V3(0.1, 0, 0.1), {box(V3(-0.62, -l.Y / 2 - 0.02, -3), V3(-0.3, bY1 + 0.01, -0.05))})
+  fit("LowerTorso", "PouchFlap", H.leather2, LEA, V3(0.118, 0, 0.118), {box(V3(-0.63, bY0 + 0.04, -3), V3(-0.29, bY1 + 0.02, -0.05))})
   -- the rust neckerchief: a band round the base of the neck, a triangle on the chest (right of centre), a knot
   local nk = ut.CFrame:PointToObjectSpace(P.Head.NeckRigAttachment.WorldPosition)
-  fit("UpperTorso", "Neckerchief", H.rust, FAB, V3(0.07, 0.05, 0.07), {{V3(1, 1.24, 1.24), CF(nk.X, top - 0.1, nk.Z) * ANG(0, 0, rad(90)), Enum.PartType.Cylinder}, box(V3(-3, top - 0.24, -3), V3(3, top + 0.3, 3))})
+  fit("UpperTorso", "Neckerchief", H.rust, FAB, V3(0.07, 0.05, 0.07), {{V3(1, CA.NECKD or 1.16, CA.NECKD or 1.16), CF(nk.X, top - 0.1, nk.Z) * ANG(0, 0, rad(90)), Enum.PartType.Cylinder}, box(V3(-3, top - 0.24, -3), V3(3, top + 0.3, 3))})
   local ta = rad(66)
   local apex = V3(u.X * 0.13, top - 0.62, 0)
   fit("UpperTorso", "NeckTri", H.rust, FAB, V3(0.04, 0, 0.04), {
