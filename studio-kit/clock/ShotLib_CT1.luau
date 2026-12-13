@@ -119,7 +119,7 @@ local function herm(keys, t)       -- {{t, v}, ...}: cubic Hermite with Catmull-
   local t0, t1 = keys[i][1], keys[i + 1][1]; local h = t1 - t0; local u = (t - t0) / h; local u2, u3 = u * u, u * u * u
   return keys[i][2] * (2 * u3 - 3 * u2 + 1) + tg(i) * (h * (u3 - 2 * u2 + u)) + keys[i + 1][2] * (3 * u2 - 2 * u3) + tg(i + 1) * (h * (u3 - u2))
 end
-local KID802 = O + V3(0.8, 0, -27.2)          -- the kid far below, on the XII stone of the paved clock dial in the square, looking up at the clock
+local KID802 = O + V3(0.6, 0, -21.5)          -- the kid far below, just inside the XII stone of the paved clock dial in the square, looking up at the clock
 -- camera keys, relative to the hub (the dial faces +Z): {lt, cam, aim (Vector3 rel hub) or {yaw, pitch} (deg), V, roll}
 local K802 = {
   {-0.20, V3(1.95, -2.7, 2.45), V3(0.0, 2.2, 0.1), 64, 10},
@@ -130,7 +130,7 @@ local K802 = {
   {1.45, V3(-1.6, 10.2, 7.4), V3(0.3, 10.0, 1.8), 57, -2},
   {1.85, V3(2.4, 11.4, 5.6), V3(0.0, 11.3, 0.2), 57, 6},
   {2.12, V3(3.2, 12.0, 3.2), V3(-0.3, 11.3, 0.1), 58, 4},
-  {2.30, V3(3.4, 12.6, 3.6), {-80, -38}, 58, 1},
+  {2.30, V3(3.4, 12.6, 3.6), {-50, -55}, 58, 1},
   {2.45, V3(3.5, 13.0, 4.0), "kid", 57, -1},
   {2.62, V3(3.6, 13.3, 4.4), "kid", 56, -3},
   {2.80, V3(3.7, 13.5, 4.8), "kid", 56, -4},
@@ -138,7 +138,7 @@ local K802 = {
 local K802c
 local function cam802(cc, lt)
   if not K802c or K802c.cc ~= cc then
-    local kidRel = KID802 + V3(H.knob(1, 0), 0, H.knob(2, -10)) - cc
+    local kidRel = KID802 + V3(H.knob(1, 0), 0, H.knob(2, 8)) - cc
     local P, Y, Pi, Vv, R = {}, {}, {}, {}, {}
     local lastYaw
     for i, k in ipairs(K802) do
@@ -195,7 +195,7 @@ mk(802, "ct_noon", function(lt, dur, S, t)
     local sp = (tip > 0.01) and (cc + V3(0, 11.45, 0.3)) or gp
     local amp = (tip > 0.01) and tip * (0.75 + 0.5 * tw) or on * (0.8 + 0.4 * tw)
     local fr = CFrame.lookAt(sp, cam) * CF(0, 0, -0.1)
-    local sz = H.knob(3, 2.4) * amp + 0.001
+    local sz = ((tip > 0.01) and H.knob(8, 1.3) or H.knob(3, 2.0)) * amp + 0.001
     gl[2].Size = V3(0.08, sz, 0.02); gl[2].CFrame = fr * ANG(0, 0, rad(25 + 90 * lt))
     gl[3].Size = V3(0.08, sz * 0.7, 0.02); gl[3].CFrame = fr * ANG(0, 0, rad(115 + 90 * lt))
     gl[4].Size = V3(0.34, 0.34, 0.34) * (amp + 0.001); gl[4].CFrame = fr
@@ -211,7 +211,7 @@ mk(802, "ct_noon", function(lt, dur, S, t)
     end
     for _, s in ipairs(web.segs) do
       local a = web.c + s.a + disp(s.a); local b = web.c + s.b + disp(s.b)
-      s.p.Size = V3(0.04, 0.04, (b - a).Magnitude); s.p.CFrame = CFrame.lookAt((a + b) / 2, b)
+      s.p.Size = V3(0.03, 0.03, (b - a).Magnitude); s.p.CFrame = CFrame.lookAt((a + b) / 2, b)
     end
   end
   -- the pigeon asleep on the nest's rim: wakes as the lens arrives, flaps off straight at the lens
@@ -264,7 +264,7 @@ mk(802, "ct_noon", function(lt, dur, S, t)
         local e = 1 - math.exp(-tt * 3.2)
         d.p.Size = V3(1, 1, 1) * lerp(0.3, d.r, e)
         d.p.CFrame = CF(cc + d.o + d.d * (1.5 * e) + V3(0, -0.9 * tt * tt, 0))
-        d.p.Transparency = lerp(0.35, 1, clamp(tt / 1.1, 0, 1) ^ 0.8)
+        d.p.Transparency = lerp(0.5, 1, clamp(tt / 1.0, 0, 1) ^ 0.7)
       end
     end
   end
@@ -298,7 +298,7 @@ end, {far = 0.0, focus = 8, focusR = 50, over = {dof = false}, init = function(S
   local wc = cc + V3(-2.7, 9.7, 0.42)
   local web = {c = wc, segs = {}}
   local function strand(a, b)
-    local p = bare("Cobweb", V3(0.04, 0.04, 1), C(240, 242, 248)); p.Transparency = 0.25
+    local p = bare("Cobweb", V3(0.03, 0.03, 1), C(240, 242, 248)); p.Transparency = 0.3
     web.segs[#web.segs + 1] = {p = p, a = a, b = b}
   end
   local spokes = {}
@@ -313,10 +313,10 @@ end, {far = 0.0, focus = 8, focusR = 50, over = {dof = false}, init = function(S
   -- the dust puff (soft balls) and the feathers, parked until the pigeon bursts off
   local rng = Random.new(802)
   local du = {}
-  for i = 1, 14 do
+  for i = 1, 18 do
     local d = V3(rng:NextNumber(-1, 1), rng:NextNumber(-0.7, 0.4), rng:NextNumber(0.1, 1)).Unit
     local p = bare("NestDust", V3(0.3, 0.3, 0.3), C(rng:NextInteger(206, 226), rng:NextInteger(188, 204), rng:NextInteger(150, 166)), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
-    du[i] = {p = p, d = d, o = V3(rng:NextNumber(-1.2, 1.2), 9.2 + rng:NextNumber(-0.3, 0.3), 1.3 + rng:NextNumber(0.2, 1.2)), r = rng:NextNumber(0.7, 1.4), dl = rng:NextNumber(0, 0.12)}
+    du[i] = {p = p, d = d, o = V3(rng:NextNumber(-1.2, 1.2), 9.2 + rng:NextNumber(-0.3, 0.3), 1.3 + rng:NextNumber(0.2, 1.2)), r = rng:NextNumber(0.45, 1.0), dl = rng:NextNumber(0, 0.12)}
   end
   S._cDu = du
   local fe = {}
