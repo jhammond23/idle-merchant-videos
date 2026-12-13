@@ -124,8 +124,8 @@ local KID802 = O + V3(0.8, 0, -27.2)          -- the kid far below, by the XII s
 local K802 = {
   {-0.20, V3(1.95, -2.7, 2.45), V3(0.0, 2.2, 0.1), 64, 10},
   {0.00, V3(1.85, -1.5, 2.35), V3(-0.05, 3.6, 0.1), 63, 8},
-  {0.40, V3(1.6, 2.9, 2.7), V3(-1.4, 7.4, 0.2), 61, 3},
-  {0.80, V3(-1.8, 6.2, 3.6), V3(-3.2, 9.3, 0.4), 60, -6},
+  {0.40, V3(1.3, 3.0, 3.2), V3(-2.0, 7.4, 0.2), 61, 3},
+  {0.80, V3(-2.0, 6.4, 3.9), V3(-3.3, 9.3, 0.4), 60, -6},
   {1.10, V3(-4.4, 9.2, 5.4), V3(0.4, 10.1, 2.0), 58, -9},
   {1.45, V3(-1.6, 10.2, 7.4), V3(0.3, 10.0, 1.8), 57, -2},
   {1.85, V3(2.4, 11.4, 5.6), V3(0.0, 11.3, 0.2), 57, 6},
@@ -204,10 +204,10 @@ mk(802, "ct_noon", function(lt, dur, S, t)
   -- the cobweb over XI sways in the breeze (harder as the lens sweeps past)
   local web = S._cWeb
   if web then
-    local gust = 0.55 + 1.1 * sm(0.55, 0.95, lt) * (1 - sm(1.3, 1.9, lt))
+    local gust = 0.7 + 1.0 * sm(0.45, 0.85, lt) * (1 - sm(1.3, 1.9, lt))
     local function disp(v)
       local w = (1 - 0.8 * clamp(v.Magnitude / 3.2, 0, 1)) * gust
-      return V3(0.12 * sin(6.1 * lt + v.Y * 0.9), 0.06 * sin(4.7 * lt + v.X), 0.34 * sin(7.4 * lt + 0.6 * v.Magnitude)) * w
+      return V3(0.32 * sin(9.1 * lt + v.Y * 0.7), 0.2 * sin(7.3 * lt + v.X * 0.8 + 1.1), 0.45 * sin(10.4 * lt + 0.6 * v.Magnitude)) * w
     end
     for _, s in ipairs(web.segs) do
       local a = web.c + s.a + disp(s.a); local b = web.c + s.b + disp(s.b)
