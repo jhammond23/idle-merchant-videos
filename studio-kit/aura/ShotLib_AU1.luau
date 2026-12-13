@@ -84,6 +84,17 @@ mk(901, "au_f0", function(lt, dur, S, t)
       flow = V3(-d.X * 0.8, 0.55, -d.Z * 0.8), centreAt = function() return p end, poolAt = p, cam = cam, pool = 0, gold = false, rim = H.knob(20, 0.7),
       gs = H.knob(26, 1.9), gop = H.knob(27, 2), topa = 1.7, starMult = 2.4, starR = 10})
   end
+  -- stars streaking past the lens: a few glints hung round the camera's path (slowly falling); the push whips past them
+  local ls = S._lens
+  if ls then
+    local dir = (cam1 - cam0).Unit
+    local ax1 = dir:Cross(V3(0, 1, 0)).Unit; local ax2 = ax1:Cross(dir).Unit
+    for _, st in ipairs(ls) do
+      local pos = cam0:Lerp(cam1, st.s) + ax1 * st.x + ax2 * st.y + V3(0, -1.1 * lt, 0)
+      local tw = 0.5 + 0.5 * sin(lt * st.tw + st.ph)
+      X.bbSet(st.b, pos, st.sz * (0.8 + 0.4 * tw), 0.12 + 0.35 * (1 - tw), st.rot + 70 * lt)
+    end
+  end
   -- the seam pours silver light (a column of soft glows along the split, motes drifting out of it)
   local sl = S._seam
   if sl then
@@ -112,6 +123,13 @@ end, {far = 0.1, focus = function(lt) return lerp(6.5, 3.6, 1 - (1 - clamp(lt / 
   local wf = {}
   for k = 1, 200 do wf[k] = X.bb(hold, "glow", 2.4, (k % 3 == 0) and C(214, 224, 255) or C(132, 150, 255), {br = 2.4, name = "WaveGlow"}) end
   S._wave = wf
+  local rng = Random.new(77); local ls = {}
+  for k = 1, 18 do
+    local a = rng:NextNumber(0, 2 * pi); local r = rng:NextNumber(0.9, 2.1)
+    ls[k] = {s = rng:NextNumber(0.12, 1.3), x = cos(a) * r, y = sin(a) * r + 0.4, sz = rng:NextNumber(0.2, 0.42), tw = rng:NextNumber(3, 7), ph = rng:NextNumber(0, 6.28), rot = rng:NextNumber(0, 90),
+      b = X.bb(hold, "star4", 0.3, X.SILVER:Lerp(C(160, 180, 255), rng:NextNumber(0, 0.6)), {br = 2.8, name = "LensStar"})}
+  end
+  S._lens = ls
 end})
 
 -- ===================== 902 shows every kid's aura: the small girl, rose light up the vein, a bloom of petals =====================
