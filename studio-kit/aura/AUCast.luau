@@ -585,12 +585,29 @@ function CA.buildHeroCloth()
     local f = P[sd .. "Foot"].Size
     fit(sd .. "Foot", "Scuff", H.scuff, LEA, 0.012, {box(V3(-2, 0, -f.Z / 2 - 0.2), V3(2, 2, -f.Z / 2 + 0.3))})
   end
-  -- hay bits lying on his left shoulder (on the measured surface)
+  -- hay bits lying on his left shoulder: each one laid between two points on the OUTERMOST surface there (tunic or neckerchief),
+  -- lifted if the curve of the shoulder rises above its middle (so no bit sinks into the scarf or floats)
+  local nkp = F:FindFirstChild("Neckerchief")
+  local function topY(x, z)
+    local y1 = CA.surf(ut, V3(x, 0, z), "y") or top
+    if nkp then
+      local wp = ut.CFrame * V3(x, 0, z); local lp = nkp.CFrame:PointToObjectSpace(wp)
+      local y2 = CA.surf(nkp, lp, "y")
+      if y2 then y1 = math.max(y1, ut.CFrame:PointToObjectSpace(nkp.CFrame * V3(lp.X, y2, lp.Z)).Y) end
+    end
+    return y1
+  end
   for k = 1, 4 do
-    local x, z = -u.X * 0.34 + k * 0.05, -0.12 + k * 0.07
-    local y = CA.surf(ut, V3(x, 0, z), "y") or top
-    local hb = part(F, "HayBit", V3(0.03, 0.03, 0.28 + k * 0.04), CF(), C(236, 204, 110), M.SmoothPlastic); hb.Anchored = true; hb.CastShadow = false; hb.CanQuery = false; hb.CanTouch = false
-    hb:SetAttribute("Limb", "UpperTorso"); hb:SetAttribute("Off", CF(x, y + 0.012, z) * ANG(0, rad(k * 47), 0) * ANG(rad(-4 + k * 2), 0, 0))
+    local cx, cz = -u.X * 0.3 + k * 0.035, -0.1 + k * 0.06
+    local yaw = rad(20 + k * 40); local L = 0.24 + k * 0.03
+    local dx, dz = math.cos(yaw) * L / 2, math.sin(yaw) * L / 2
+    local e1 = V3(cx - dx, 0, cz - dz); local e2 = V3(cx + dx, 0, cz + dz)
+    e1 = V3(e1.X, topY(e1.X, e1.Z) + 0.018, e1.Z); e2 = V3(e2.X, topY(e2.X, e2.Z) + 0.018, e2.Z)
+    local mid = (e1 + e2) / 2
+    local need = topY(mid.X, mid.Z) + 0.018 - mid.Y
+    if need > 0 then e1 = e1 + V3(0, need, 0); e2 = e2 + V3(0, need, 0); mid = mid + V3(0, need, 0) end
+    local hb = part(F, "HayBit", V3(0.03, 0.03, (e2 - e1).Magnitude), CF(), C(236, 204, 110), M.SmoothPlastic); hb.Anchored = true; hb.CastShadow = false; hb.CanQuery = false; hb.CanTouch = false
+    hb:SetAttribute("Limb", "UpperTorso"); hb:SetAttribute("Off", CFrame.lookAt(mid, e2))
   end
   P:Destroy()
   F.Parent = SSv
