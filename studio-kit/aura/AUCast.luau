@@ -279,11 +279,14 @@ local PX = {
   -- the stable boy: hands in his trouser pockets, weight on one leg, shoulders low, chin down
   -- 12-13 reshoot: the upper arms come in 0.4 rad more (z -0.3 -> -0.7) so each wrist ends 0.3 studs INSIDE the hip, above the belt
   -- (the forearm visibly goes into a side pocket; before, the wrist stopped 0.1 short of the body and the hidden hand left a stump)
-  pockets = {neck = {-0.12, 0.05, -0.05}, waist = {0.02, 0, 0.04}, rs = {-0.3, 0.3, -0.7}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {-0.3, -0.3, 0.7}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0},
+  -- (later, 12-13) v2: NO ROLL. Rolling the upper arm inward (z -0.7; 42 deg) tilted the sleeve top and opened a V of background at the
+  -- shoulder. Now the upper arm stays upright (elbow a little back) and TWISTS about its own axis (y 1.2) so the bent forearm swings into a
+  -- front pocket; the sleeve top keeps its rest silhouette (continuous shoulder line, like standing). FK search: wrist 0.05 inside the hip.
+  pockets = {neck = {-0.12, 0.05, -0.05}, waist = {0.02, 0, 0.04}, rs = {-0.5, 1.2, 0}, re = {1.1, 0.6, 0}, rw = {0.2, 0, 0}, ls = {-0.5, -1.2, 0}, le = {1.1, -0.6, 0}, lw = {0.2, 0, 0},
     rh = {0.02, 0, 0.07}, lh = {0.04, 0, -0.02}, lk = {-0.14, 0, 0}},
-  lean = {neck = {-0.08, 0.25, -0.05}, waist = {0, 0.15, -0.06}, rs = {-0.3, 0.3, -0.7}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {0.1, 0, 0.1}, le = {1.4, 0, 0}, rh = {0.1, 0, 0.12}, lh = {-0.05, 0, -0.05}, lk = {-0.2, 0, 0}},
+  lean = {neck = {-0.08, 0.25, -0.05}, waist = {0, 0.15, -0.06}, rs = {-0.5, 1.2, 0}, re = {1.1, 0.6, 0}, rw = {0.2, 0, 0}, ls = {0.1, 0, 0.1}, le = {1.4, 0, 0}, rh = {0.1, 0, 0.12}, lh = {-0.05, 0, -0.05}, lk = {-0.2, 0, 0}},
   touch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {0.05, 0, -0.1}},   -- the kids: the free arm hangs (12-13: the old pocket arm put the baker son's hand through his apron)
-  heroTouch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {-0.3, -0.3, 0.7}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0}},   -- the hero: left hand in its pocket
+  heroTouch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {-0.5, -1.2, 0}, le = {1.1, -0.6, 0}, lw = {0.2, 0, 0}},   -- the hero: left hand in its pocket
   -- the hands just outside the pockets, in front of the hips (the 12-12 pockets pose): the waypoint when the hands go in
   pocketsOut = {neck = {-0.12, 0.05, -0.05}, waist = {0.02, 0, 0.04}, rs = {-0.25, 0.3, -0.3}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {-0.25, -0.3, 0.3}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0},
     rh = {0.02, 0, 0.07}, lh = {0.04, 0, -0.02}, lk = {-0.14, 0, 0}},
@@ -594,15 +597,7 @@ function CA.buildHeroCloth()
   local u, l = ut.Size, lt.Size
   local top = u.Y / 2
   local fit = function(...) return CA.fit(F, P, ...) end
-  -- shoulder caps: with a hand in its pocket the upper arm turns inward, its rounded top tilts and its inner corner swings out ~0.16,
-  -- leaving a small V of background between sleeve and tunic at the shoulder. A cap cut from the arm's OWN rest-pose top and welded to
-  -- the torso keeps the rest-pose shoulder line (continuous); the turned arm comes out beneath it. Shown only while that hand is in its
-  -- pocket (CA.handsIn); at rest it coincides with the arm.
-  for _, sd in ipairs({"Left", "Right"}) do
-    local ua = P[sd .. "UpperArm"]; local s = ua.Size
-    local cap = fit(sd .. "UpperArm", "ShoulderCap" .. sd, H.moss, FAB, CA.CAPT or 0.012, {box(V3(-2, s.Y / 2 - (CA.CAPH or 0.34), -2), V3(2, s.Y / 2 + 0.3, 2))})
-    if cap then cap:SetAttribute("Limb", "UpperTorso"); cap:SetAttribute("Off", ut.CFrame:ToObjectSpace(cap.CFrame)) end
-  end
+  -- (12-13: fillers for the shoulder V -- torso caps, inner sleeve heads, ellipsoids, rest-pose caps -- all rejected; fixed in the pose.)
   -- knit cuffs at the wrists (the sleeves are the arm itself, dyed knit)
   for _, sd in ipairs({"Left", "Right"}) do
     local s = P[sd .. "LowerArm"].Size
@@ -712,7 +707,6 @@ function CA.hero(par, pos, face, o)
   local SSv = game:GetService("ServerStorage")
   if not SSv:FindFirstChild("AUCloth_Hero") then pcall(CA.buildHeroCloth) end
   if not clothFrom(m, "AUCloth_Hero") then warn("AUCast.hero: AUCloth_Hero missing") end
-  for _, sd in ipairs({"Left", "Right"}) do local cap = m:FindFirstChild("ShoulderCap" .. sd); if cap then cap.Transparency = 1 end end
   m:SetAttribute("IsHero", true)
   CA.heroFace(m, o.face or "unbothered")
   -- the hay stalk at the right corner of his mouth (FaceHead-local), angled down and out
@@ -796,7 +790,6 @@ function CA.handsIn(m, on, side)
       if h then h.Transparency = 1 end
       sk.LocalTransparencyModifier = on and 1 or 0; sk.Transparency = on and 1 or 0
     elseif h then h.LocalTransparencyModifier = on and 1 or 0; h.Transparency = on and 1 or 0 end
-    local cap = m:FindFirstChild("ShoulderCap" .. sd); if cap then cap.Transparency = on and 0 or 1; cap.LocalTransparencyModifier = on and 0 or 1 end
   end
 end
 -- ===== the prince: house Prince scaled to the hero's height, gold tabard (cloth), his short cape kept, a gold circlet =====
