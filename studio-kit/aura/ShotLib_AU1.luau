@@ -284,7 +284,7 @@ mk(913, "au_noon", function(lt, dur, S, t)
   if h then
     H.place(h, hp, hp + fdir - right * 0.5)
     pose(h, add(P.lean, {neck = {-0.08, -0.12 + 0.06 * sin(lt * 1.3), 0.05}}))
-    CA.handsIn(h, false)
+    CA.handsIn(h, false); CA.handsIn(h, true, "Right")     -- 12-13: the right hand is in its pocket
     face(h, "unbothered")
   end
   H.horse(S, door + fdir * 0.2, fdir, lt)
@@ -481,7 +481,7 @@ mk(915, "au_noon", function(lt, dur, S, t)
   H.crowd(t, "idle", {at = O + V3(0, 0, 3)})
   local h, p, d = heroWalk(S, t)
   local hand = sm(T.touch - 0.3, T.touch, t)
-  if h then pose(h, mix(add(P.pockets, (t < 27.4) and H.stroll(t * 0.72, 0.9) or {}), P.touch, hand, t, 0)); CA.handsIn(h, hand < 0.5) end
+  if h then pose(h, mix(add(P.pockets, (t < 27.4) and H.stroll(t * 0.72, 0.9) or {}), P.touch, hand, t, 0)); CA.handsIn(h, hand < 0.5); CA.handsIn(h, true, "Left") end
   local u = sm(0.2, dur, lt)
   local hp = H.heroAt(t)
   local cam = hp + V3(H.knob(1, 1.4), H.knob(2, 5.0), H.knob(3, 4.4) - 0.8 * u)
@@ -495,7 +495,7 @@ mk(916, "au_noon", function(lt, dur, S, t)
   H.world(S, t)
   H.crowd(t, "idle", {at = O + V3(0, 0, 3)})
   local h, p, d = heroWalk(S, t)
-  if h then pose(h, P.touch); CA.handsIn(h, false); face(h, "unbothered") end
+  if h then pose(h, P.touch); CA.handsIn(h, false); CA.handsIn(h, true, "Left"); face(h, "unbothered") end
   local q = S._dove
   if q then
     local land = sm(0.15, 0.75, lt)

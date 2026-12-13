@@ -640,8 +640,9 @@ function CA.hero(par, pos, face, o)
 end
 
 -- hide / show his hands (in the pockets)
-function CA.handsIn(m, on)
-  for _, n in ipairs({"LeftHand", "RightHand"}) do local h = m:FindFirstChild(n); if h then h.LocalTransparencyModifier = on and 1 or 0; h.Transparency = on and 1 or 0 end end
+-- side = "Left" / "Right": only that hand (12-13: the hand that stays in its pocket is hidden in the lean and touch poses)
+function CA.handsIn(m, on, side)
+  for _, n in ipairs(side and {side .. "Hand"} or {"LeftHand", "RightHand"}) do local h = m:FindFirstChild(n); if h then h.LocalTransparencyModifier = on and 1 or 0; h.Transparency = on and 1 or 0 end end
 end
 -- ===== the prince: house Prince scaled to the hero's height, gold tabard (cloth), his short cape kept, a gold circlet =====
 function CA.prince(par, pos, face, kidHeight)
