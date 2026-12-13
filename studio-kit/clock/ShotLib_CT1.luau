@@ -119,7 +119,7 @@ local function herm(keys, t)       -- {{t, v}, ...}: cubic Hermite with Catmull-
   local t0, t1 = keys[i][1], keys[i + 1][1]; local h = t1 - t0; local u = (t - t0) / h; local u2, u3 = u * u, u * u * u
   return keys[i][2] * (2 * u3 - 3 * u2 + 1) + tg(i) * (h * (u3 - 2 * u2 + u)) + keys[i + 1][2] * (3 * u2 - 2 * u3) + tg(i + 1) * (h * (u3 - u2))
 end
-local KID802 = O + V3(0.6, 0, -21.5)          -- the kid far below, just inside the XII stone of the paved clock dial in the square, looking up at the clock
+local KID802 = O + V3(0.8, 0, -27.2)          -- the kid far below, by the XII stone of the paved clock dial in the square, looking up at the clock
 -- camera keys, relative to the hub (the dial faces +Z): {lt, cam, aim (Vector3 rel hub) or {yaw, pitch} (deg), V, roll}
 local K802 = {
   {-0.20, V3(1.95, -2.7, 2.45), V3(0.0, 2.2, 0.1), 64, 10},
@@ -138,7 +138,7 @@ local K802 = {
 local K802c
 local function cam802(cc, lt)
   if not K802c or K802c.cc ~= cc then
-    local kidRel = KID802 + V3(H.knob(1, 0), 0, H.knob(2, 8)) - cc
+    local kidRel = KID802 + V3(H.knob(1, 0), 0, H.knob(2, -10)) - cc
     local P, Y, Pi, Vv, R = {}, {}, {}, {}, {}
     local lastYaw
     for i, k in ipairs(K802) do
