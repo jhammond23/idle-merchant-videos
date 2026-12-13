@@ -152,3 +152,8 @@
 - Reaction shots: the queue laughing, the blacksmith's face, the prince's frozen face, the king's smile, the kid's shock. ✔
 - One emotional beat (s816, paid off at s839); stick-it at s836; share moment at s827; cliff at s849. ✔
 - Kid-safe: the prince is a kid and only gets (almost) wet; the king is sly, not scary; the fire is cold and solid; the gold was promised. House cast only; no other company's characters. ✔
+
+## Opening fix (12-12 night, flop review; kit 9d0bd05a)
+- **s801 (0.00-1.41):** the camera now travels: starts low and wider (14.5 studs back, 1.3 up) and flies in fast (ease-out, still moving at the cut) to the kid holding the golden key up, ending big and low. The dragon frozen mid-flight stays in the top of frame with its glass ribbon pouring behind the kid; five pigeons hang in the air flanking him; the key glints (a twinkling 4-point star); the kid pumps the key, his head and torso sway. Frame 0 mean 130, black 4 % (PASS). (An arch of the ribbon over the lens was tried and rejected: it read as a blur band.)
+- **s802 (1.41-3.99):** starts ON the clock face (no tower wall): a raking move from beside the hub up along the stuck hands to the bird's nest at XII; a pigeon asleep on the minute hand (head sunk), a cobweb strung over XI. Grazing angle, a few studs off the dial; different from s822's low frontal close-up.
+- **s803 (3.99-5.14):** looking south across the gear room: the kid with his broom by the great wheel from frame 0, the glowing dial window behind; the pendulum bob swings through the foreground (crosses in front of him by ~0.4 s), fast push to his determined face. No brick-only frames.
