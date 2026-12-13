@@ -49,6 +49,8 @@ mk(901, "au_f0", function(lt, dur, S, t)
   -- the wave: linear (a constant fast race outward), from just in front of the lens to well past the stone's far side
   local R = lerp(H.knob(21, 27), H.knob(22, 54), clamp(lt / 1.62, 0, 1.1))
   H.world(S, ts, {pillar = {bright = 0}, skyEdge = H.knob(9, 40), drainR = R, splitGlow = 1.3})
+  -- a faint silver line on the cobbles at the wavefront (the boom's ring image, no dust), so the racing ring reads
+  local rg = H.boom(); X.boomSet(rg, O, math.max(0.1, R - 3), H.knob(23, 0.5)); for _, q in ipairs(rg.puffs or {}) do q.e.Rate = 0 end
   H.dragonPose({root = CF(O + V3(0, -300, 0)), clock = 1})
   H.crowd(ts, "gasp", {at = O + V3(0, 0, 18)})
   local h = act(S, "Hero")
