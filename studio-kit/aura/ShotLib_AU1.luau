@@ -481,7 +481,7 @@ mk(915, "au_noon", function(lt, dur, S, t)
   H.crowd(t, "idle", {at = O + V3(0, 0, 3)})
   local h, p, d = heroWalk(S, t)
   local hand = sm(T.touch - 0.3, T.touch, t)
-  if h then pose(h, mix(add(P.pockets, (t < 27.4) and H.stroll(t * 0.72, 0.9) or {}), P.touch, hand, t, 0)); CA.handsIn(h, hand < 0.5); CA.handsIn(h, true, "Left") end
+  if h then pose(h, mix(add(P.pockets, (t < 27.4) and H.stroll(t * 0.72, 0.9) or {}), P.heroTouch, hand, t, 0)); CA.handsIn(h, hand < 0.5); CA.handsIn(h, true, "Left") end
   local u = sm(0.2, dur, lt)
   local hp = H.heroAt(t)
   local cam = hp + V3(H.knob(1, 1.4), H.knob(2, 5.0), H.knob(3, 4.4) - 0.8 * u)
@@ -495,7 +495,7 @@ mk(916, "au_noon", function(lt, dur, S, t)
   H.world(S, t)
   H.crowd(t, "idle", {at = O + V3(0, 0, 3)})
   local h, p, d = heroWalk(S, t)
-  if h then pose(h, P.touch); CA.handsIn(h, false); CA.handsIn(h, true, "Left"); face(h, "unbothered") end
+  if h then pose(h, P.heroTouch); CA.handsIn(h, false); CA.handsIn(h, true, "Left"); face(h, "unbothered") end
   local q = S._dove
   if q then
     local land = sm(0.15, 0.75, lt)

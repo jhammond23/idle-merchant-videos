@@ -224,7 +224,20 @@ end
 -- ===== townsfolk =====
 CA.TOWN = {"Farmer", "Grandma", "Bard", "Baker", "Merchant", "TownKidNell", "TownKidBea", "TownKidPip", "Mira", "Farmer", "Merchant", "Grandma", "Herald", "Brick", "OldSage", "Baker", "TownKidNell", "TownKidPip", "TownKidFinn", "Princess", "Queen", "Wizard", "FriendlyWitch"}
 local CAPS = {C(176, 40, 44), C(32, 52, 96), C(214, 160, 40), C(60, 110, 70), C(120, 70, 50), C(200, 200, 196), C(70, 130, 190)}
+-- 12-13 reshoot: rigid (non-layered) full cloaks/capes on townsfolk let their arms and legs through in the crowd poses (OldSage's druid
+-- cloak, audit 12-13): dropped. Layered clothing (WrapLayer) deforms with the body and stays.
+function CA.dropRigidCloaks(m)
+  local n = 0
+  for _, a in ipairs(m:GetChildren()) do
+    if a:IsA("Accessory") then
+      local nm = a.Name:lower(); local hd = a:FindFirstChild("Handle")
+      if (nm:find("cloak") or nm:find("cape") or nm:find("robe")) and not (hd and hd:FindFirstChildOfClass("WrapLayer")) then a:Destroy(); n += 1 end
+    end
+  end
+  return n
+end
 function CA.dress(m, rng)
+  CA.dropRigidCloaks(m)
   local h = m:FindFirstChild("Head"); if not h then return end
   local hasHat = false
   for _, c in ipairs(m:GetChildren()) do if c:IsA("Accessory") then local ok, t = pcall(function() return c.AccessoryType end); if ok and t == Enum.AccessoryType.Hat then hasHat = true end end end
@@ -268,7 +281,8 @@ local PX = {
   pockets = {neck = {-0.12, 0.05, -0.05}, waist = {0.02, 0, 0.04}, rs = {-0.3, 0.3, -0.7}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {-0.3, -0.3, 0.7}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0},
     rh = {0.02, 0, 0.07}, lh = {0.04, 0, -0.02}, lk = {-0.14, 0, 0}},
   lean = {neck = {-0.08, 0.25, -0.05}, waist = {0, 0.15, -0.06}, rs = {-0.3, 0.3, -0.7}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {0.1, 0, 0.1}, le = {1.4, 0, 0}, rh = {0.1, 0, 0.12}, lh = {-0.05, 0, -0.05}, lk = {-0.2, 0, 0}},
-  touch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {-0.3, -0.3, 0.7}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0}},
+  touch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {-0.25, -0.3, 0.3}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0}},   -- the kids (hands visible)
+  heroTouch = {neck = {0.05, 0, 0}, rs = {1.45, 0, 0.05}, re = {0.15, 0, 0}, ls = {-0.3, -0.3, 0.7}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0}},   -- the hero: left hand in its pocket
   -- the hands just outside the pockets, in front of the hips (the 12-12 pockets pose): the waypoint when the hands go in
   pocketsOut = {neck = {-0.12, 0.05, -0.05}, waist = {0.02, 0, 0.04}, rs = {-0.25, 0.3, -0.3}, re = {0.9, 0.4, 0}, rw = {0.2, 0, 0}, ls = {-0.25, -0.3, 0.3}, le = {0.9, -0.4, 0}, lw = {0.2, 0, 0},
     rh = {0.02, 0, 0.07}, lh = {0.04, 0, -0.02}, lk = {-0.14, 0, 0}},
@@ -685,6 +699,64 @@ function CA.hero(par, pos, face, o)
   return m
 end
 
+-- the prince's gold tabard, fitted (12-13 reshoot): front and back panels on his chest and hips that end at the hip joint (the 12-12 tabard
+-- hung 0.5 studs onto his thighs, so his legs went through it whenever he bent or stepped), a darker gold hem, a belt over the waist seam,
+-- and the royal crest on his chest. Built for the kid-height prince (CA.prince height 4.81).
+function CA.buildTabard()
+  local SSv = game:GetService("ServerStorage")
+  local old = SSv:FindFirstChild("AUCloth_Tabard"); if old then old:Destroy() end
+  local F = Instance.new("Folder"); F.Name = "AUCloth_Tabard"
+  local P = CA.cast("Prince", "Probe", V3(0, 600, 0), V3(0, 600, -10), workspace, {height = CA.PRINCEH or 4.81})
+  local u, l = P.UpperTorso.Size, P.LowerTorso.Size
+  local gold, gold2, belt = C(232, 186, 66), C(196, 148, 40), C(120, 70, 40)
+  local w = CA.TABW or 0.36
+  for _, side in ipairs({-1, 1}) do                                   -- -1 = front (-Z), 1 = back
+    local z0, z1 = (side < 0) and -3 or 0, (side < 0) and 0 or 3
+    CA.fit(F, P, "UpperTorso", "Tabard", gold, M.Fabric, V3(0.05, 0, 0.05), {box(V3(-u.X * w, -u.Y / 2 - 0.1, z0), V3(u.X * w, u.Y / 2 - 0.22, z1))})
+    CA.fit(F, P, "LowerTorso", "TabardLow", gold, M.Fabric, V3(0.05, 0, 0.05), {box(V3(-u.X * w, -l.Y / 2 - 0.1, z0), V3(u.X * w, l.Y / 2 + 0.1, z1))})
+    CA.fit(F, P, "LowerTorso", "TabardHem", gold2, M.Fabric, V3(0.065, 0, 0.065), {box(V3(-u.X * w - 0.02, -l.Y / 2 - 0.1, z0), V3(u.X * w + 0.02, -l.Y / 2 + 0.09, z1))})
+  end
+  local bY0, bY1 = CA.PBELT0 or -0.1, CA.PBELT1 or 0.06
+  CA.fit(F, P, "LowerTorso", "Belt", belt, M.Leather, V3(0.08, 0, 0.08), {box(V3(-3, bY0, -3), V3(3, bY1, 3))}, {union = {{"UpperTorso", V3(0.08, 0, 0.08)}}, shellOf = {"LowerTorso", "UpperTorso"}})
+  CA.fit(F, P, "UpperTorso", "TabardCrest", C(150, 30, 40), M.Fabric, V3(0.065, 0, 0.065), {box(V3(-0.17, -u.Y * 0.05 - 0.2, -3), V3(0.17, -u.Y * 0.05 + 0.2, 0))})
+  CA.fit(F, P, "UpperTorso", "TabardCrestGold", C(255, 210, 90), M.Foil, V3(0.075, 0, 0.075), {box(V3(-0.06, -u.Y * 0.05 - 0.11, -3), V3(0.06, -u.Y * 0.05 + 0.11, 0))})
+  P:Destroy()
+  F.Parent = SSv
+  return "tabard " .. #F:GetChildren()
+end
+
+-- ===== the rest of the cast: exact-fit pieces (12-13 reshoot; built once in Edit, re-run after any change, then save) =====
+function CA.buildCastCloth()
+  local SSv = game:GetService("ServerStorage")
+  local res = {}
+  local function folder(name) local old = SSv:FindFirstChild(name); if old then old:Destroy() end; local F = Instance.new("Folder"); F.Name = name; return F end
+  -- the blacksmith's daughter: leather glove cuffs fitted round her forearms (the 12-12 cylinders cut into her chest, hands to mouth)
+  do
+    local F = folder("AUCloth_SmithGloves")
+    local P = CA.cast("TownKidBea", "Probe", V3(0, 600, 0), V3(0, 600, -10), workspace, {scale = 0.92})
+    for _, sd in ipairs({"Left", "Right"}) do
+      local sy = P[sd .. "LowerArm"].Size.Y
+      CA.fit(F, P, sd .. "LowerArm", "GloveCuff", C(110, 72, 44), M.Leather, V3(0.045, 0, 0.045), {box(V3(-2, -sy / 2 - 0.02, -2), V3(2, -sy / 2 + 0.28, 2))})
+    end
+    P:Destroy(); F.Parent = SSv; res[#res + 1] = "gloves " .. #F:GetChildren()
+  end
+  -- the aura-reader: a shawl fitted over her shoulders, chest and back, with its point down her back (the 12-12 block let her forearms through)
+  do
+    local F = folder("AUCloth_Shawl")
+    local P = CA.cast("Grandma", "Probe", V3(0, 600, 0), V3(0, 600, -10), workspace, {scale = 0.98})
+    local u = P.UpperTorso.Size; local top = u.Y / 2
+    local col = C(108, 70, 120)
+    CA.fit(F, P, "UpperTorso", "Shawl", col, M.Fabric, V3(0.07, 0.05, 0.07), {box(V3(-3, top - u.Y * (CA.SHAWLY or 0.4), -3), V3(3, top + 0.3, 3))})
+    local apex = V3(0, -u.Y * 0.3, 0)
+    CA.fit(F, P, "UpperTorso", "ShawlTip", col, M.Fabric, V3(0.075, 0, 0.075), {
+      {V3(4, 4, 4), CF(apex) * ANG(0, 0, rad(58)) * CF(0, 2, 0)}, {V3(4, 4, 4), CF(apex) * ANG(0, 0, rad(-58)) * CF(0, 2, 0)},
+      box(V3(-3, -u.Y, 0.02), V3(3, top - u.Y * 0.3, 3))})
+    P:Destroy(); F.Parent = SSv; res[#res + 1] = "shawl " .. #F:GetChildren()
+  end
+  if CA.buildTabard then res[#res + 1] = CA.buildTabard() end
+  return table.concat(res, ", ")
+end
+
 -- hide / show his hands (in the pockets)
 -- side = "Left" / "Right": only that hand (12-13: the hand that stays in its pocket is hidden in the lean and touch poses)
 function CA.handsIn(m, on, side)
@@ -700,7 +772,7 @@ end
 function CA.prince(par, pos, face, kidHeight)
   local m = CA.cast("Prince", "Prince", pos, face, par, {height = kidHeight or 5.05})
   local u = sz(m, "UpperTorso")
-  if not clothFrom(m, "CTTabard") then
+  if not (clothFrom(m, "AUCloth_Tabard") or clothFrom(m, "CTTabard")) then
     for _, f in ipairs({-1, 1}) do
       local t = part(m, "Tabard", V3(u.X * 0.84, u.Y * 1.3, 0.06), CF(), C(232, 186, 66), M.Fabric)
       CA.weld(m, "UpperTorso", t, CF(0, -u.Y * 0.36, f * (u.Z / 2 + 0.04)))
@@ -739,7 +811,9 @@ function CA.smithDaughter(par, pos, face)
   clothFrom(m, "AUCloth_LeatherApron")
   -- leather gloves (the hands themselves dyed leather) with a short cuff, a soot smudge on her cheek
   for _, n in ipairs({"LeftHand", "RightHand"}) do local h = m:FindFirstChild(n); if h then h.Color = C(124, 84, 52); h.Material = M.Leather; if h:IsA("MeshPart") then h.TextureID = "" end end end
-  for _, n in ipairs({"LeftLowerArm", "RightLowerArm"}) do local s = sz(m, n); local d = math.min(s.X, s.Z) * 0.95 + 0.06; local g = part(m, "GloveCuff", V3(0.3, d, d), CF(), C(110, 72, 44), M.Leather, CYLT); CA.weld(m, n, g, CF(0, -s.Y * 0.36, 0) * ANG(0, 0, rad(90))) end
+  if not clothFrom(m, "AUCloth_SmithGloves") then
+    for _, n in ipairs({"LeftLowerArm", "RightLowerArm"}) do local s = sz(m, n); local d = math.min(s.X, s.Z) * 0.95 + 0.06; local g = part(m, "GloveCuff", V3(0.3, d, d), CF(), C(110, 72, 44), M.Leather, CYLT); CA.weld(m, n, g, CF(0, -s.Y * 0.36, 0) * ANG(0, 0, rad(90))) end
+  end
   local hh = m:FindFirstChild("Head"); if hh then local so = K.ell(m, "Soot", V3(0.26, 0.16, 0.08), CF(), C(60, 56, 56), M.SmoothPlastic); so.Transparency = 0.35; CA.weld(m, "Head", so, CF(-hh.Size.X * 0.26, -hh.Size.Y * 0.12, -hh.Size.Z * 0.48)) end
   m:SetAttribute("Kid", "smith")
   return m
@@ -760,8 +834,10 @@ end
 function CA.reader(par, pos, face)
   local m = CA.cast("Grandma", "Reader", pos, face, par, {scale = 0.98})
   local u = sz(m, "UpperTorso")
-  local sh = part(m, "Shawl", V3(u.X + 0.5, u.Y * 0.5, u.Z + 0.5), CF(), C(108, 70, 120), M.Fabric); CA.weld(m, "UpperTorso", sh, CF(0, u.Y * 0.28, 0))
-  local sh2 = K.wedge(m, "ShawlTip", V3(u.X * 0.9, u.Y * 0.6, 0.08), CF(), C(108, 70, 120), M.Fabric); CA.weld(m, "UpperTorso", sh2, CF(0, -u.Y * 0.1, u.Z / 2 + 0.25) * ANG(0, 0, rad(180)) * ANG(rad(90), 0, 0))
+  if not clothFrom(m, "AUCloth_Shawl") then
+    local sh = part(m, "Shawl", V3(u.X + 0.5, u.Y * 0.5, u.Z + 0.5), CF(), C(108, 70, 120), M.Fabric); CA.weld(m, "UpperTorso", sh, CF(0, u.Y * 0.28, 0))
+    local sh2 = K.wedge(m, "ShawlTip", V3(u.X * 0.9, u.Y * 0.6, 0.08), CF(), C(108, 70, 120), M.Fabric); CA.weld(m, "UpperTorso", sh2, CF(0, -u.Y * 0.1, u.Z / 2 + 0.25) * ANG(0, 0, rad(180)) * ANG(rad(90), 0, 0))
+  end
   CA.specs(m)
   m:SetAttribute("IsReader", true)
   return m
