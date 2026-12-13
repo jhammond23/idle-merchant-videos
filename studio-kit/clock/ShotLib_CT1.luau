@@ -131,20 +131,20 @@ local K802 = {
   {1.85, V3(2.4, 11.4, 5.6), V3(0.0, 11.3, 0.2), 57, 6},
   {2.12, V3(3.2, 12.0, 3.2), V3(-0.3, 11.3, 0.1), 58, 4},
   {2.30, V3(3.4, 12.6, 3.6), {-50, -55}, 58, 1},
-  {2.45, V3(3.5, 13.0, 4.0), "kid", 57, -1},
-  {2.62, V3(3.6, 13.3, 4.4), "kid", 56, -3},
-  {2.80, V3(3.7, 13.5, 4.8), "kid", 56, -4},
+  {2.42, V3(3.5, 12.95, 3.95), {kid = -12}, 56, -1},
+  {2.58, V3(3.6, 13.3, 4.4), {kid = -6}, 47, -3},
+  {2.75, V3(3.7, 13.55, 4.8), {kid = -3}, 43, -4},
 }
 local K802c
 local function cam802(cc, lt)
   if not K802c or K802c.cc ~= cc then
-    local kidRel = KID802 + V3(H.knob(1, 0), 0, H.knob(2, -10)) - cc
+    local kidRel = KID802 + V3(H.knob(1, 0), 0, H.knob(2, 0)) - cc
     local P, Y, Pi, Vv, R = {}, {}, {}, {}, {}
     local lastYaw
     for i, k in ipairs(K802) do
       local yaw, pitch
-      if typeof(k[3]) == "Vector3" or k[3] == "kid" then
-        local a = (k[3] == "kid") and kidRel or k[3]
+      if typeof(k[3]) == "Vector3" or k[3].kid then
+        local a = (typeof(k[3]) == "Vector3") and k[3] or (kidRel + V3(0, 0, k[3].kid))
         local d = a - k[2]
         yaw = math.deg(math.atan2(d.X, d.Z)); pitch = math.deg(math.atan2(d.Y, math.sqrt(d.X * d.X + d.Z * d.Z)))
       else yaw, pitch = k[3][1], k[3][2] end
