@@ -21,58 +21,142 @@ local liveSquare, frozenSquare, kidProps = H.liveSquare, H.frozenSquare, H.kidPr
 -- ===================== 801 FRAME 0 =====================
 -- the frozen square at noon: the kid large in front holding the golden key up; behind him the dragon frozen mid-flight, its fire an
 -- amber glass ribbon down to the square, pigeons hanging, the fountain frozen like glass, the clock tower behind. Crash zoom in 10 %.
-local KF0 = O + V3(4.5, 0, 25.5)
+-- OPENING FIX (12-12 night, flop review): the old frame 0 read as a still picture for 1.4 s. Now the CAMERA travels: it starts low and wider
+-- and flies in fast under the arch of frozen fire, past pigeons hanging in the air, to the kid holding the golden key up (ending big, low,
+-- the key toward the dragon). Only the kid moves (key pumped up, head lifts, breathing, so his hair and apron move); the key glints.
+-- The red dragon frozen mid-flight stays in the top of the frame the whole time.
 mk(801, "ct_f0", function(lt, dur, S, t)
   frozenSquare(t)
   local kd = act(S, "Kid")
-  local KF0 = O + V3(H.knob(9, 12), 0, H.knob(10, 47.5))
+  local KP = O + V3(H.knob(9, 12), 0, H.knob(10, 47.5))
   H.hide(workspace.CT:FindFirstChild("Bunting"), true)
+  local x = clamp(lt / dur, 0, 1)
+  local u = 1 - (1 - x) ^ H.knob(20, 1.7)                       -- fast from frame 1, still travelling at the cut
+  local cam0 = KP + V3(H.knob(1, 5.0), H.knob(2, 1.3), H.knob(3, 14.5))
+  local cam1 = KP + V3(H.knob(11, 1.6), H.knob(12, 2.2), H.knob(13, 4.4))
+  local cam = cam0:Lerp(cam1, u) + V3(0, H.knob(19, 0.6) * sin(pi * u), 0)
+  local head = KP + V3(0, 4.3, 0)
   if kd then
-    H.place(kd, KF0, KF0 + V3(H.knob(11, -2), 0, 10))
-    pose(kd, mix(P.keyUp, P.keyUp, 0, lt + 3, 2)); face(kd, "grin1")
+    H.place(kd, KP, KP + V3(H.knob(14, 1.2), 0, 10))
+    local pump = sm(0.0, 0.7, lt)
+    local spec = mix(P.keyUp, P.keyUp, 0, lt * 1.6 + 3, 2)
+    spec.rs = {2.95 + 0.25 * pump, 0, 0.18 - 0.1 * pump}; spec.re = {0.15 - 0.1 * pump, 0, 0}
+    spec.neck = {(spec.neck and spec.neck[1] or 0.18) + 0.12 * pump + 0.03 * sin(lt * 5), 0.1 * sin(lt * 2.2), 0.04 * sin(lt * 3)}
+    spec.waist = {0.05 * sin(lt * 3.4), 0.12 * sin(lt * 1.8 + 0.5), 0.03 * sin(lt * 2.7)}
+    spec.ls = {0.25 + 0.15 * sin(lt * 3), 0, -0.35 - 0.1 * pump}
+    pose(kd, spec); face(kd, "grin1")
     kidProps(S, kd, {key = "up", broom = "hide"})
+    head = (kd:FindFirstChild("Head") and kd.Head.Position) or head
   end
+  -- the key glints: a 4-point star of light on the key's crown, turned to the lens, twinkling
+  local key = act(S, "Key1"); local gl = S._cGlint
+  if key and gl then
+    local cb = key:FindFirstChild("CrownBand", true)
+    local kp = cb and cb.Position or (head + V3(0, 3, 0))
+    local tw = 0.5 + 0.5 * sin(lt * 9)
+    local sz = H.knob(21, 2.2) * (0.6 + 0.6 * tw)
+    local fr = CFrame.lookAt(kp, cam) * CF(0, 0, -0.35)
+    gl[1].Size = V3(0.07, sz, 0.02); gl[1].CFrame = fr * ANG(0, 0, rad(20 + 40 * lt))
+    gl[2].Size = V3(0.07, sz * 0.75, 0.02); gl[2].CFrame = fr * ANG(0, 0, rad(110 + 40 * lt))
+    gl[3].Size = V3(0.3, 0.3, 0.3) * (0.7 + 0.5 * tw); gl[3].CFrame = fr
+  end
+  -- pigeons hanging in the air along the flight path (frozen mid-flap); the lens flies past them
+  local pg = S._cPig
+  if pg then
+    for _, b in ipairs(pg) do
+      local p = cam0:Lerp(cam1, b.s) + b.off
+      X.birdPose(b.q, CFrame.lookAt(p, p + b.dir) * ANG(rad(8), 0, rad(b.roll)), b.flap, 0)
+    end
+  end
+  H.birdClear(cam, 1.2)
   local pr = act(S, "Prince"); if pr then H.princeFrozen(S, pr) end
   local kg = act(S, "King"); if kg then H.kingFrozen(S, kg) end
-  local z = sm(0, 0.3, lt)
-  local V = lerp(H.knob(7, 77), H.knob(8, 70), z) - 1.5 * sm(0.3, dur, lt)
-  H.hideNear(KF0, 8)
-  local cam = O + V3(H.knob(1, 14), H.knob(2, 2.6), H.knob(3, 56))
-  return look(cam, O + V3(H.knob(4, -16), H.knob(5, 50), H.knob(6, -40))), V, 0.0015
-end, {init = function(S) H.motes(O + V3(0, 14, 10), V3(70, 30, 70)) end, far = 0.12, focus = 12, focusR = 200, settle = 3,
-  -- frame 0 (the thumbnail) has its own placement of the frozen dragon: diving at the camera from the upper left, close,
-  -- its ribbon pouring from the jaws down behind the kid to the cobbles on the right
-  dragon = {pos = V3(-25, 42, -60), yaw = 83.4, pitch = -14, roll = -24, clock = 2.37}, foot = {V3(24, 0, 30), 0.1, 0.34}})
+  H.hideNear(KP, 8)
+  -- aim: low, tilted up so the dragon stays in the top of the frame while the kid grows in the lower half
+  local aim0 = KP + V3(H.knob(4, -6), H.knob(5, 14), H.knob(6, -22))
+  local aim1 = head + V3(H.knob(15, -3.2), H.knob(16, 6.5), H.knob(17, -10))
+  local V = lerp(H.knob(7, 74), H.knob(8, 66), u)
+  return look(cam, aim0:Lerp(aim1, u)), V, 0.0016
+end, {init = function(S)
+    H.motes(O + V3(0, 14, 10), V3(70, 30, 70))
+    local f = X.sub("Props")
+    local gl = {}
+    for i = 1, 3 do
+      local p = Instance.new("Part"); p.Name = "KeyGlint"; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
+      p.Material = Enum.Material.Neon; p.Color = (i == 3) and C(255, 236, 170) or C(255, 248, 220); p.Size = V3(0.1, 0.1, 0.1); p.CFrame = CF(0, -500, 0)
+      if i == 3 then p.Shape = Enum.PartType.Ball; p.Transparency = 0.25 end
+      p.Parent = f; gl[i] = p
+    end
+    S._cGlint = gl
+    local rng = Random.new(808); local pg = {}
+    for i = 1, 9 do
+      local q = X.bird(f, rng:NextNumber(0.95, 1.2))
+      local side = (i % 2 == 0) and 1 or -1
+      pg[i] = {q = q, s = rng:NextNumber(0.12, 0.95), off = V3(side * rng:NextNumber(1.6, 3.6), rng:NextNumber(0.8, 4.2), rng:NextNumber(-1, 1)),
+        dir = V3(rng:NextNumber(-1, 1), rng:NextNumber(0.1, 0.5), rng:NextNumber(-1, 1)).Unit, flap = rng:NextNumber(-0.5, 0.9), roll = rng:NextNumber(-20, 20)}
+    end
+    S._cPig = pg
+  end, far = 0.12, focus = function(lt) return lerp(15, 5, 1 - (1 - clamp(lt / 1.41, 0, 1)) ^ 1.7) end, focusR = 200, settle = 3,
+  -- frame 0 (the thumbnail) has its own placement of the frozen dragon: diving at the camera from the upper left, close;
+  -- its ribbon arches from the jaws over the square and comes down south-east of the kid, so the lens flies in UNDER it
+  dragon = {pos = V3(-25, 42, -60), yaw = 83.4, pitch = -14, roll = -24, clock = 2.37}, foot = {V3(30, 0, 72), 0.1, 0.1}})
 
 -- ===================== 802 the giant clock face, stuck at XII (worm's-eye tilt up the tower, snap zoom on the hands) =====================
+-- OPENING FIX (12-12 night): the old take spent ~2 s on the tower's stone wall. Now it starts ON the clock face: a raking move from beside
+-- the hub up along the two stuck hands to the bird's nest at XII (cobwebs over the numerals, a pigeon asleep on the minute hand), the lens
+-- a few studs off the dial at a grazing angle (not the low frontal close-up of s822). Fast first, still drifting at the cut.
 mk(802, "ct_noon", function(lt, dur, S, t)
   liveSquare(t, {droot = CFrame.lookAt(K.O.tower + V3(-160 + 120 * lt, 190, -90), K.O.tower + V3(100, 190, -40)) * ANG(0, 0, rad(-10))})
-  local cc = H.clockCentre()
-  local tilt = sm(-0.1, 1.1, lt)
-  local aim = (K.O.tower + V3(0, 24, 16)):Lerp(cc + V3(0, 1.0, 0), tilt)
-  -- the "snap zoom": a very fast push from the cobbles up to the face (long lenses smear distant detail in this engine)
-  local z = sm(1.42, 1.72, lt)
-  local cam = (O + V3(H.knob(1, 9), H.knob(2, 1.6), H.knob(3, -38))):Lerp(cc + V3(H.knob(4, 5), H.knob(5, -9), H.knob(6, 27)), z)
-  local V = lerp(lerp(80, 72, tilt), H.knob(7, 46), z)
-  return look(cam, aim:Lerp(cc + V3(0, 2.5, 0), z)), V, 0.002 + 0.016 * (sm(1.42, 1.55, lt) - sm(1.6, 1.9, lt))
-end, {far = 0.0, focus = 30, focusR = 50, over = {dof = false}})
+  local cc = H.clockCentre()                      -- the hub, just in front of the dial (the dial faces +Z, south)
+  local x = clamp(lt / dur, 0, 1)
+  local u = 1 - (1 - x) ^ H.knob(20, 2.0)
+  local cam0 = cc + V3(H.knob(1, 6.2), H.knob(2, -2.6), H.knob(3, 7.6))
+  local cam1 = cc + V3(H.knob(4, 3.0), H.knob(5, 6.4), H.knob(6, 3.6))
+  local aim0 = cc + V3(H.knob(11, -0.6), H.knob(12, 3.6), H.knob(13, -0.6))
+  local aim1 = cc + V3(H.knob(14, -0.2), H.knob(15, 9.2), H.knob(16, 0.6))
+  local cam = cam0:Lerp(cam1, u)
+  -- the pigeon asleep on the minute hand (wings folded, head tucked into its back)
+  local pg = S._cPig
+  if pg then
+    local bp = cc + V3(H.knob(17, 0.55), H.knob(18, 5.6), 0.95)
+    local cf = CFrame.lookAt(bp, bp + V3(-1, 0, 0.35)) * ANG(rad(6), 0, 0)
+    X.birdPose(pg, cf, 0, 1)
+    local s = pg.s
+    pg.p.Neck.CFrame = cf * CF(0, 0.18 * s, -0.45 * s) * ANG(rad(-60), 0, 0)
+    pg.p.Head.CFrame = cf * CF(0.12 * s, 0.38 * s, -0.25 * s) * ANG(0, rad(150), 0)
+    pg.p.Beak.CFrame = cf * CF(0.32 * s, 0.32 * s, 0.05 * s) * ANG(0, rad(150), 0)
+  end
+  local V = lerp(H.knob(7, 60), H.knob(8, 50), u)
+  local roll = lerp(H.knob(9, 9), H.knob(10, -3), u)
+  return look(cam, aim0:Lerp(aim1, u)) * ANG(0, 0, rad(roll)), V, 0.0012
+end, {far = 0.0, focus = 8, focusR = 50, over = {dof = false}, init = function(S) S._cPig = X.bird(X.sub("Props"), 1.05) end})
 
 -- ===================== 803 I started it: the kid at the top of the tower beside the pendulum as it swings once =====================
 local pendulum = H.pendulum
+-- OPENING FIX (12-12 night): the old take opened on a close-up of a brick wall (the camera started behind the north wall). Now the kid and
+-- the giant pendulum are in frame from the first frame: looking south across the gear room, the brass bob swings through the foreground,
+-- the kid beyond it by the great wheel looking up, the glowing clock dial behind; a fast push past the swing to the kid.
 mk(803, "ct_tower", function(lt, dur, S, t)
   H.freezeAll(false)
-  local sw = cos(pi * sm(-0.15, dur + 0.15, lt)) * rad(16)
+  local sw = cos(pi * sm(-0.15, dur + 0.15, lt)) * rad(H.knob(18, 18))
   pendulum(sw)
   local kd = act(S, "Kid")
+  local KP = GR + V3(H.knob(9, 8.6), 0, H.knob(10, -3.2))
+  local head = KP + V3(0, 4.3, 0)
   if kd then
-    H.place(kd, GR + V3(11.5, 0, -11), GR + V3(4.4, 0, -6.2))
-    pose(kd, mix(P.lookup, P.gasp, sm(0.2, 0.9, lt) * 0.6, lt, 3)); face(kd, "determined")
+    H.place(kd, KP, KP + V3(H.knob(11, -2.5), 0, -10))
+    pose(kd, mix(P.lookup, P.gasp, 0.25 + 0.35 * sm(0.1, 0.8, lt), lt * 1.5, 3)); face(kd, "determined")
     kidProps(S, kd, {broom = "left"})
+    head = (kd:FindFirstChild("Head") and kd.Head.Position) or head
   end
-  local u = sm(-0.15, dur, lt)
-  local cam = (GR + V3(-2, 5.5, -24)):Lerp(GR + V3(7.5, 4.6, -16.5), u)
-  return look(cam, GR + V3(lerp(5, 10.6, u), lerp(5, 4.2, u), lerp(-6, -11, u))), lerp(64, 52, u), 0.002
-end, {far = 0.2, focus = 10, focusR = 14})
+  local x = clamp(lt / dur, 0, 1)
+  local u = 1 - (1 - x) ^ H.knob(19, 1.8)
+  local cam0 = GR + V3(H.knob(1, 9.6), H.knob(2, 3.6), H.knob(3, -17.5))
+  local cam1 = GR + V3(H.knob(4, 10.4), H.knob(5, 4.4), H.knob(6, -8.6))
+  local aim0 = head + V3(H.knob(12, -2.6), H.knob(13, 0.4), 0)
+  local aim1 = head + V3(H.knob(14, -0.4), H.knob(15, -0.5), 0)
+  return look(cam0:Lerp(cam1, u), aim0:Lerp(aim1, u)), lerp(H.knob(7, 66), H.knob(8, 50), u), 0.002
+end, {far = 0.2, focus = function(lt) return lerp(14, 5.5, 1 - (1 - clamp(lt / 1.15, 0, 1)) ^ 1.8) end, focusR = 8})
 
 -- ===================== 804 the whole town stopped (flash-forward): bird's-eye whip pan onto the busy square, everything snaps still =====================
 local SNAP = 5.88
