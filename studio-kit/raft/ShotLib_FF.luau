@@ -842,11 +842,11 @@ mk(602, "ff_gold", function(lt, dur, S, t)
   local hero = act(S, "HeroSerp")
   local v = 26
   if hero and S._p0 then hero:PivotTo(S._p0 + V3(-v * (lt + 0.5), 0, 140)) end     -- 140 further out to sea: the harbor sits small on the horizon
-  spose(S, hero, {swim = 0.3 + t * 3.2, rise = 0.14 + 0.01 * sin(t * 6), arc = 0.04, headPitch = -4 + 2 * sin(t * 4)})
+  spose(S, hero, {swim = 0.3 + t * 3.2, rise = 0.125 + 0.006 * sin(t * 6), arc = 0.1, headPitch = -3 + 2 * sin(t * 4)})
   local hd = hero and hero.Head
   local hp = hd and hd.Position or V3(64100, 22, -1480)
   local x = clamp((lt + 0.5) / (dur + 1), 0, 1)
-  local cam = V3(hp.X + lerp(5, -1, x), 3.0 + 0.35 * sin(t * 7), hp.Z + lerp(34, 30, x))      -- at sea level, riding beside it
+  local cam = V3(hp.X + lerp(6, 1, x), 2.6 + 0.35 * sin(t * 7), hp.Z + lerp(22, 19, x))      -- at sea level, riding beside it
   riderTick(S, t, cam)
   cloakSnap(S, t, 16)
   local fx = S._fx
@@ -855,7 +855,7 @@ mk(602, "ff_gold", function(lt, dur, S, t)
     fx.Wake.CFrame = CF(hp.X + 26, 0.6, hp.Z + 1)
     fx.Wake2.CFrame = CF(hp.X + 52, 0.6, hp.Z + 2)
   end
-  return look(cam, V3(hp.X + 7, hp.Y * 0.6 + 1.5, hp.Z - 6)), 64, 0.0025
+  return look(cam, V3(hp.X + 2.5, hp.Y + 6.5, hp.Z - 4)), 62, 0.0025
 end, {need = {"HeroSerp"}, focus = 30, focusR = 400, far = 0.04,
   init = function(S)
     heroInit(S)
