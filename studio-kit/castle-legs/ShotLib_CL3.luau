@@ -164,8 +164,8 @@ mk(1134, "cl_noon", function(lt, dur, S, tt)
   wcfx(m, fn, tt, {t0 = T.step - 1})
   local ff = H.wc() and H.wc().footfalls(m, d - 20, d + 20) or {}
   local fp = (ff[1] and ff[1].cf.Position) or (O + V3(48, 0, 230))
-  local cam = fp + V3(34 - 3 * lt, 4.5, 44 - 4 * lt)      -- b4: wider + lower: the whole chalk foot stamps into the field, dust ring (was a grey leg close-up twice)
-  return look(cam, fp + V3(0, 9, 0)), 58, 0.006
+  local cam = fp + V3(14, 2.2, 18)
+  return look(cam, fp + V3(0, 6, 0)), 70, 0.006
 end, {focus = 20, far = 0.05})
 
 -- ===== 1135: "as big as a pond." -- straight down from high above: footprints filling with water across the fields =====
