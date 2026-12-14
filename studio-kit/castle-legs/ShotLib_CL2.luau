@@ -65,9 +65,9 @@ mk(1104, "cl_noon", function(lt, dur, S, tt)
   local hp = f1 + V3(-3.5, 0, 4.5)
   if h then H.place(h, hp, f1 + V3(0, 0, 0)); pose(h, add(P.chalkUp, {neck = {0.6, 0, 0}, rs = {-1.4, 0, 0}})); H.heroFace(h, "grin", {look = Vector2.new(0, 0.6)}) end
   local u = sm(0, 1, lt / dur)
-  local cam = hp + V3(lerp(-30, -14, u), lerp(78, 12, u), lerp(70, 34, u))
-  local aim = lerp(K.O.plat + V3(10, 50, 0), hp + V3(0, 2, 0), u)
-  return look(cam, aim), 54
+  local cam = hp + V3(lerp(-46, -16, u), lerp(96, 10, u), lerp(150, 40, u))
+  local aim = lerp(K.O.plat + V3(10, 40, 0), hp + V3(0, 2.5, 0), u)
+  return look(cam, aim), 58
 end, {focus = 40})
 
 -- ===== 1105: "All it took was four white" -- ground level along the wall base: he draws two short lines =====
