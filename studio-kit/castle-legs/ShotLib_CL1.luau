@@ -43,7 +43,7 @@ mk(1102, "cl_noon", function(lt, dur, S, tt)
   X.setDrawing(D, {t = tt, reveal = rev, peel = peel, lift = 0.4, flap = sm(0.3, 0.5, lt), move = move})
   local kid = act(S, "Kid5")
   if kid then
-    local kp = F.Position + R * 3.4 + N * 1.6
+    local kp = F.Position + R * 1.9 + N * 1.5
     H.place(kid, kp, kp - N * 5 - R * 2.5)
     local reach = {neck = {0.25, 0.3, 0}, rs = {1.85, 0, -0.35}, re = {0.3, 0, 0}, ls = {0.15, 0, -0.15}, le = {0.4, 0, 0}}
     local after = {neck = {0.4, -0.35, 0}, rs = {2.4, 0, 0.6}, re = {0.3, 0, 0}, ls = {1.4, 0, -0.7}, le = {0.5, 0, 0}, waist = {0.1, -0.3, 0}}
