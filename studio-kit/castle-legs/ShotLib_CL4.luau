@@ -150,27 +150,30 @@ mk(1122, "cl_noon", function(lt, dur, S, tt)
   -- put the lion on the side of the wagon that faces the square centre
   if (SQ - wcf.Position):Dot(shortA) < 0 then shortA = -shortA end
   local wg = V3(wcf.X, SQ.Y, wcf.Z)
-  local lp = wg + shortA * (shortS / 2 + 5.8) - longA * 4
+  local lp = wg + shortA * (shortS / 2 + 5.8) + longA * 2
   local ch = lerp(0.5, 5.5, clamp((lt + 0.15) / (dur + 0.3), 0, 1))
   local m = lion(S)
   poseLion(m, CFrame.lookAt(lp, lp + longA), {t = tt, draw = 1, charge = ch, lookUp = 0, cower = 0, roar = 0.55 + 0.25 * sin(tt * 3)})
   local pr = act(S, "Prince")
   if pr then local p = lp + shortA * 6.5 + longA * 9; H.place(pr, p, p + shortA * 5); pose(pr, P.armsCrossed); H.castFace(pr, "proud") end
   H.crowd("Square", tt, "gasp", {lookAt = lp + V3(0, 6, 0), start = 35.2})
-  local mid = (wg + lp) / 2
-  local cam = mid + shortA * knob(1, 46) + longA * lerp(-3, 3, lt / dur) + UP * knob(2, 5)
+  local mid = lp + shortA * -1
+  if m then local bc = m:GetBoundingBox(); mid = V3(bc.X, SQ.Y, bc.Z) end
+  S._mid = S._mid or mid
+  mid = S._mid
+  local cam = mid + shortA * knob(1, 60) + longA * lerp(-2, 2, lt / dur) + UP * knob(2, 5)
   if not S._clr then
     S._clr = true
-    local lc = lp + longA * 3
-    local tg = {lc + UP * 2, lc + UP * 6, lc + UP * 10, lc + longA * 7 + UP * 9, lc - longA * 7 + UP * 4, lc + longA * 6 + UP * 1, lc - longA * 6 + UP * 1, wg + UP * 4, wg + longA * 8 + UP * 4, wg - longA * 8 + UP * 4}
-    local c0 = mid + shortA * knob(1, 46) + UP * knob(2, 5)
+    local tg = {wg + UP * 4, wg + longA * 8 + UP * 4, wg - longA * 8 + UP * 4}
+    if m then local bc, bs = m:GetBoundingBox(); for ix = -1, 1, 0.5 do for iy = -0.45, 0.45, 0.3 do for iz = -1, 1, 1 do tg[#tg + 1] = bc * V3(bs.X / 2 * ix, bs.Y * iy, bs.Z / 2 * iz) end end end end
+    local c0 = mid + shortA * knob(1, 60) + UP * knob(2, 5)
     local all = {}
     for _, cc in ipairs({c0 - longA * 3, c0 + longA * 3}) do clearView(cc, tg, {m, wag, H.castle()}); for _, x in ipairs(_G.B4HID) do all[#all + 1] = x end end
     for _, x in ipairs(all) do x.LocalTransparencyModifier = 1 end
     _G.B4HID = all
   end
-  return look(cam, mid + UP * 5.5), knob(3, 40)
-end, {focus = 46, far = 0.03, focusR = 60, init = function() L.unhide() end})
+  return look(cam, mid + UP * 6.5), knob(3, 46)
+end, {focus = 60, far = 0.03, focusR = 60, init = function() L.unhide() end})
 
 -- ===== 1123: "The gold lion charged at me, then it" -- over the hero's shoulder: the lion thunders over the causeway at the lens =====
 mk(1123, "cl_noon", function(lt, dur, S, tt)
