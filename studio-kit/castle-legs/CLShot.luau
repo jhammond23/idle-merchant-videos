@@ -79,14 +79,14 @@ function H.runAt(m, dist, name, extra, D)
 end
 
 -- ===== faces =====
-local HEROPRE = {grin = {lid = 0.12, smirk = 0.95}, grinTalk = {lid = 0.14, smirk = 0.7}, calm = {lid = 0.2, smirk = 0.55}, shock = {lid = 0, smirk = 0, j = 0.45, lift = 1},
-  scared = {lid = 0.02, smirk = 0, j = 0.25, lift = 0.8, furrow = 0.4}, joy = {lid = 0.18, smirk = 1, j = 0.35}, focus = {lid = 0.3, smirk = 0.2, furrow = 0.5}, whistle = {lid = 0.2, smirk = 0, j = 0.15}}
+local HEROPRE = {grin = {lid = 0.1, smirk = 1, j = 0.26}, grinTalk = {lid = 0.14, smirk = 0.7}, calm = {lid = 0.2, smirk = 0.55}, shock = {lid = 0, smirk = 0, j = 0.45, lift = 1},
+  scared = {lid = 0.02, smirk = 0, j = 0.25, lift = 0.8, furrow = 0.4}, joy = {lid = 0.12, smirk = 1, j = 0.42}, focus = {lid = 0.3, smirk = 0.2, furrow = 0.5}, whistle = {lid = 0.2, smirk = 0, j = 0.15}}
 -- the hero's live face (o.talk = "Hero" for the stick-it lip sync)
 function H.heroFace(m, name, o)
   if not (m and LF) then return end
   o = o or {}
   local pr = HEROPRE[name or "grin"] or HEROPRE.grin
-  LF.heroFace(m, {t = _G.CLT or 0, ta = _G.CLT or 0, talk = o.talk, lid = o.lid or pr.lid, smirk = o.smirk or pr.smirk, j = o.j or pr.j, lift = pr.lift, furrow = pr.furrow, look = o.look, seed = 3.1, gain = 1.1, mk = 1.5})
+  LF.heroFace(m, {t = _G.CLT or 0, ta = _G.CLT or 0, talk = o.talk, lid = o.lid or pr.lid, smirk = o.smirk or pr.smirk, j = o.j or pr.j, lift = pr.lift, furrow = pr.furrow, look = o.look, seed = 3.1, gain = 1.1, mk = o.mk or 1.7})
 end
 -- everyone else: drawn live faces with expression presets (smile, neutral, laugh, shock, open, grin, sad, angry, proud, happy, surprised, scared)
 function H.castFace(m, expr, o)
@@ -139,7 +139,7 @@ function H.crowd(group, t, mode, o)
   for i, m in ipairs(F:GetChildren()) do
     if m:IsA("Model") then
       local base = m:GetAttribute("Base"); local lk = o.at or m:GetAttribute("Look")
-      if base then CA.place(m, base, lk) end
+      if base then local j = o.jit or 0; CA.place(m, base + ((j > 0) and V3(sin(t * 37 + i * 1.3) * j, 0, cos(t * 29 + i * 0.7) * j) or V3()), lk) end
       if LF and running() then
         local react = LF.person(m, i, t, mode or "idle", {start = o.start, lookAt = o.lookAt})
         if o.faces ~= false then H.castFace(m, (react > 0.4 and o.fc) or ((i % 2 == 0) and "smile" or "neutral")) end
@@ -200,6 +200,7 @@ function H.mk(L, n, light, fn, o)
     init = function(S)
       pcall(function() workspace.Terrain.Decoration = false end)
       X.clear("Shot")
+      pcall(function() local cm = H.castle(); local wc = H.wc(); local fx = cm and cm:FindFirstChild("FX"); if fx then fx:ClearAllChildren() end; if wc and wc.getRig and cm then local r = wc.getRig(cm); if r then r.fxObjs = {} end end end)
       for _, g in ipairs({"Square", "Moat", "Main", "Ours"}) do H.crowdHide(g, false) end
       local OF = K.root():FindFirstChild("Crowd_Ours")           -- 1154 borrows our street's townsfolk: send them home
       if OF and n ~= 1154 then for _, m in ipairs(OF:GetChildren()) do local b = m:IsA("Model") and m:GetAttribute("Base"); if b then CA.place(m, b, m:GetAttribute("Look")) end end end

@@ -30,76 +30,127 @@ local function kingAtWindow(S, m, o)
   local p = wcf.Position - out * (o.back or 0.4) + UP * 0.05          -- feet on the balcony (the attachment is its top)
   H.place(k, p, p + out * 10)
   pose(k, o.pose or P.leanOut)
-  if o.talk then H.talk(k, "King", o.face or "angry") else H.castFace(k, o.face or "angry", {x = o.x or 1}) end
+  if o.talk then H.talk(k, "King", o.face or "angry", {expr2 = "rage", gain = 1.15}) else H.castFace(k, o.face or "angry", {x = o.x or 1}) end
   return k
 end
 L.kingAtWindow = kingAtWindow
 
--- ===== 1101 FRAME 0: low beside the kid, chalk raised; the castle mid-step over the town, a leg lifting, the king tiny in his window =====
+-- ===== 1101 FRAME 0 (b3 v3): low beside the grinning kid; the castle's front-left leg plants in the street ~30 studs behind him
+-- (dust ring, flakes, camera thump at lt ~0.6), the body high above, the king shaking his fist in the window =====
 mk(1101, "cl_f0", function(lt, dur, S, tt)
   H.park(S, {"Hero", "King"})
-  local root = CF(SQ + V3(knob(1, 0), 0, knob(2, -50))) * ANG(0, pi, 0)
-  local d0 = knob(3, 15)
-  local m = H.castlePose(root, {draw = 1, stand = 1, sit = 0, walk = d0 + lt * knob(4, 9), t = tt, eyes = 1, wag = 0.7, dust = 1, mood = "happy"})
-  kingAtWindow(S, m, {face = "angry", pose = P.shoutFist})
+  local wc = H.wc()
+  local hp = SQ + V3(knob(5, 2), 0, knob(6, 150))
+  local camP = hp + V3(knob(7, 2.4), knob(8, 1.5), knob(9, 5.6))
+  local fwd = V3(knob(1, 0.12), 0, -1).Unit
+  local rgt = fwd:Cross(UP)
+  local footT = camP + fwd * knob(2, 30) + rgt * knob(3, 5)
+  footT = V3(footT.X, SQ.Y, footT.Z)
+  if not S._f0 and wc then
+    local r0 = CF(footT) * ANG(0, rad(knob(4, 126.8)), 0)
+    local m0 = H.castlePose(r0, {draw = 1, stand = 1, sit = 0, walk = 0, t = tt})
+    local ok, ff = pcall(wc.footfalls, m0, 0, 140)
+    local pick
+    if ok and ff then for _, f in ipairs(ff) do if f.leg == 1 and f.d > 20 then pick = f; break end end end
+    local off = pick and ((footT - pick.cf.Position) * V3(1, 0, 1)) or V3()
+    S._f0 = {root = r0 + off, dT = pick and pick.d or 30}
+  end
+  local f0 = S._f0 or {root = CF(footT), dT = 30}
+  local tP, spd = knob(10, 0.6), knob(11, 12)
+  local fn = function(t) return math.max(0, f0.dT + spd * (t - tP)) end
+  local m = H.castlePose(f0.root, {draw = 1, stand = 1, sit = 0, walk = fn(tt), t = tt, eyes = 1, wag = 0.8, dust = 1, mood = "happy"})
+  if wc and m then pcall(wc.fx, m, fn, tt, {t0 = -1.5}) end
+  kingAtWindow(S, m, {face = "angry", pose = add(P.shoutFist, {rs = {0.35 * sin(tt * 13), 0, 0.3 * sin(tt * 13 + 0.7)}, re = {0.5 * sin(tt * 13 + 1.4), 0, 0}})})
   local L3 = RS:FindFirstChild("ShotLib_CL3") and require(RS.ShotLib_CL3:Clone())
   if L3 then L3.townRest() end
-  H.crowd("Main", tt, "gasp", {lookAt = SQ + V3(0, 150, -10)})
+  H.crowd("Main", tt, "gasp", {lookAt = footT + V3(0, 60, 0)})
   local h = act(S, "Hero")
-  local hp = SQ + V3(knob(5, 2), 0, knob(6, 150))
-  local camP = hp + V3(knob(7, 1.0), knob(8, 1.35), knob(9, 7.2))
   if h then
     local toCam = V3(camP.X - hp.X, 0, camP.Z - hp.Z).Unit
-    local faceDir = (CFrame.fromAxisAngle(V3(0, 1, 0), rad(knob(10, 35))) * toCam)
+    local faceDir = (CFrame.fromAxisAngle(UP, rad(knob(14, 40))) * toCam)
     H.place(h, hp, hp + faceDir * 10)
-    pose(h, add(P.chalkUp, {neck = {0.08, rad(knob(11, -12)), 0}}))
-    H.heroFace(h, "grin", {look = Vector2.new(-0.5, 0.05)})
+    pose(h, add(P.chalkUp, {neck = {0.12, rad(knob(15, -10)), 0}}))
+    H.heroFace(h, "joy", {look = Vector2.new(-0.45, 0.1)})
   end
-  local aim = hp + V3(knob(13, 3), knob(14, 52), knob(15, -120))
-  local push = 1 - 0.06 * (lt / dur)
-  local cam = aim + (camP - aim) * (1 + (push - 1) * 0.3)
+  local pitch = rad(knob(12, 40))
+  local cam = camP + fwd * (lt * 1.1)
+  local aim = cam + (fwd * math.cos(pitch) + UP * math.sin(pitch)) * 100 + rgt * knob(16, 6)
+  local th = lt - tP
+  if th > 0 then local a = 0.32 * math.exp(-th * 7); cam = cam + V3(sin(tt * 53) * a, sin(tt * 71) * a, 0) end
   local fl = H.ensure("F0Flecks", function(fo) local a = X.flecks(fo, "Flecks", CF(), V3(14, 1, 14), 40); return a end)
   fl.CFrame = CF(cam + V3(0, 9, -6))
-  return look(cam, aim), knob(16, 80) * push
+  return look(cam, aim), knob(13, 88)
 end, {focus = 7, far = 0.04, focusR = 600})
 
 -- ===== 1104: "I drew legs on the king's castle." -- crane down the castle's front to the kid at the wall's foot =====
+-- b3: where leg i's chalk line is drawn on its corner tower (world point on the tower face, outward normal, tangent)
+local function lineSpot(m, i)
+  local sx = (i == 2 or i == 4) and 1 or -1
+  local sz = (i <= 2) and -1 or 1
+  local c = V3(sx * 44, 0, sz * 32); local n = V3(sx, 0, sz).Unit
+  local pv = m and m:GetPivot() or HOME
+  local p = pv * (c + n * 13.0)
+  local nw = pv:VectorToWorldSpace(n)
+  return p, nw, nw:Cross(UP)
+end
+L.lineSpot = lineSpot
+-- the kid crouched at line i drawing (stroke on), head turned toward the camera side; returns the camera framing it close
+local function atLine(S, m, i, lt, o)
+  o = o or {}
+  local p, nw, tw = lineSpot(m, i)
+  local h = act(S, "Hero")
+  local hp = p + nw * 1.7 + tw * 1.3
+  if h then
+    H.place(h, hp, p - tw * 0.6)
+    pose(h, add(o.pose or P.drawLow, {rs = {0.35 * sin(lt * 11), 0, 0}, neck = {0.05, rad(o.turn or 35), 0}}))
+    H.heroFace(h, o.face or "focus", {look = Vector2.new(-0.6, 0.1)})
+  end
+  local cam = p + nw * (o.out or 4.6) - tw * (o.side or 3.2) + UP * (o.up or 1.5)
+  return look(cam, p + UP * (o.aimY or 1.6) + tw * 0.9), hp
+end
+
+-- ===== 1104: "I drew legs on the king's castle." -- crane down the castle's front to the kid drawing at the tower's foot =====
 mk(1104, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
-  local m = H.castlePose(HOME, {draw = 0, stand = 0, sit = 0, walk = 0, t = tt, eyes = 0, wag = 0.2, dust = 0, bridge = 0, tip = 0, wobble = 0, awake = 0})
-  local f1 = wcAtt(m, "Foot1") or (K.O.plat + V3(55, 0, 41))
-  local h = act(S, "Hero")
-  local hp = f1 + V3(-3.5, 0, 4.5)
-  if h then H.place(h, hp, f1 + V3(0, 0, 0)); pose(h, add(P.chalkUp, {neck = {0.6, 0, 0}, rs = {-1.4, 0, 0}})); H.heroFace(h, "grin", {look = Vector2.new(0, 0.6)}) end
+  local m = H.castlePose(HOME, {draw = 0.06 * sm(0.6, 1, lt / dur), stand = 0, sit = 0, walk = 0, t = tt, eyes = 0, wag = 0.2, dust = 0, bridge = 0, tip = 0, wobble = 0, awake = 0})
+  local p, nw, tw = lineSpot(m, 1)
+  local endCF, hp = atLine(S, m, 1, lt, {face = "grin", turn = 55, out = 7, side = 4.5, up = 2.4, aimY = 2.4})
   local u = sm(0, 1, lt / dur)
-  local cam = hp + V3(lerp(-60, -12, u), lerp(120, 6, u), lerp(260, 22, u))
-  local aim = lerp(K.O.plat + V3(10, 45, 0), hp + V3(0, 2.5, 0), u)
-  return look(cam, aim), 60
-end, {focus = 40})
+  local cam = endCF.Position + V3(lerp(-60, 0, u), lerp(120, 0, u), lerp(260, 0, u))
+  local aim = lerp(K.O.plat + V3(10, 45, 0), p + UP * 2.4 + tw * 0.9, u)
+  return look(cam, aim), lerp(60, 56, u)
+end, {focus = function(lt, dur) return lerp(200, 8, sm(0, 1, lt / dur)) end})
 
--- ===== 1105: "All it took was four white" -- ground level along the wall base: he draws two short lines =====
+-- ===== 1105: "All it took was four white" -- close beside the chalk: line one grows under his hand, his face in frame =====
 mk(1105, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
-  local m = H.castlePose(HOME, {draw = lerp(0.02, 0.22, lt / dur), stand = 0, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0, bridge = 0, tip = 0, wobble = 0})
-  local f1 = wcAtt(m, "Foot1") or (K.O.plat + V3(55, 0, 41))
-  local h = act(S, "Hero")
-  local hp = f1 + V3(-2.2, 0, 2.6)
-  if h then H.place(h, hp, f1 + V3(0.5, 0, 0)); pose(h, add(P.drawLow, {rs = {0.2 * sin(lt * 9), 0, 0}})); H.heroFace(h, "focus", {look = Vector2.new(0.3, -0.5)}) end
-  local cam = f1 + V3(-12 + 1.5 * lt, 1.0, 9)
-  return look(cam, f1 + V3(0, 4.5, 0)), 72
-end, {focus = 9})
+  local m = H.castlePose(HOME, {draw = lerp(0.04, 0.25, sm(0, 0.85, lt / dur)), stand = 0, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0, bridge = 0, tip = 0, wobble = 0})
+  local cf = atLine(S, m, 1, lt, {face = "focus", turn = 25, out = 3.8 - 0.5 * lt / dur, side = 2.6, up = 1.2})
+  return cf, 62
+end, {focus = 4})
 
--- ===== 1106: "lines at the bottom of the wall." -- straight down from the battlement: tiny kid, four glowing ticks that wriggle =====
+-- ===== 1106: "lines at the bottom of the wall." -- three snap cuts: lines two, three, four; the fourth swells and wriggles =====
 mk(1106, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
-  local m = H.castlePose(HOME, {draw = lerp(0.25, 0.5, lt / dur), stand = 0, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0.3, bridge = 0, tip = 0, wobble = 0})
-  local f1 = wcAtt(m, "Foot1") or (K.O.plat + V3(55, 0, 41))
-  local h = act(S, "Hero")
-  local hp = f1 + V3(-4.5, 0, 6)
-  if h then H.place(h, hp, f1); pose(h, add(P.chalkUp, {neck = {0.9, 0, 0}})); H.heroFace(h, "grin", {look = Vector2.new(0, 0.8)}) end
-  local cam = f1 + V3(-14, lerp(80, 68, lt / dur), 18)
-  return look(cam, f1 + V3(-12, 0, 4)), 46
-end, {focus = 70})
+  local seg = (lt < 0.42) and 1 or ((lt < 0.84) and 2 or 3)
+  local d = (seg == 1) and lerp(0.27, 0.5, lt / 0.42) or ((seg == 2) and lerp(0.52, 0.75, (lt - 0.42) / 0.42) or lerp(0.77, 1, sm(0.84, 1.15, lt)))
+  local wr = (seg == 3) and sm(1.0, 1.4, lt) or 0
+  local m = H.castlePose(HOME, {draw = d, stand = wr * (0.02 + 0.014 * sin(tt * 15)), walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0.3 * wr, bridge = 0, tip = 0, wobble = 0})
+  local li = ({2, 3, 4})[seg]
+  local cf
+  if seg < 3 then
+    cf = atLine(S, m, li, lt, {face = "focus", turn = 30, out = 4.2, side = (seg == 1) and 3.0 or -3.0, up = 1.3})
+  else
+    local u = sm(1.05, 1.5, lt)
+    local p, nw, tw = lineSpot(m, li)
+    local h = act(S, "Hero")
+    local hp = p + nw * lerp(1.7, 4.5, u) + tw * 1.3
+    if h then H.place(h, hp, lerp(p, hp + nw * 10, u)); pose(h, mix(add(P.drawLow, {rs = {0.35 * sin(lt * 11), 0, 0}}), P.chalkUp, u)); H.heroFace(h, (u > 0.5) and "joy" or "focus", {look = Vector2.new(0, 0.2)}) end
+    local cam = p + nw * 9.5 - tw * 2.5 + UP * 2.2
+    cf = look(cam, p + nw * 2.5 + UP * 3.2)
+  end
+  return cf, (seg == 3) and 66 or 60
+end, {focus = 5})
 
 -- ===== 1108: "and the whole castle stood up," -- extreme low from behind the kid on the moat bank: the castle rises past the frame =====
 H.SLOWMO[1108] = {k = 0.75, at = 11.4}
@@ -244,8 +295,8 @@ mk(1129, "cl_noon", function(lt, dur, S, tt)
   local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = sit, t = tt, eyes = 1, wag = 0.5, dust = 1, bridge = 0, tip = 0, wobble = 0})
   local h = act(S, "Hero")
   if h then H.place(h, SITHP, SITHP + V3(-30, 0, -40)); pose(h, add(P.handsBack, {neck = {0.5, 0, 0}})); H.heroFace(h, "grin", {look = Vector2.new(0, 0.7)}) end
-  local cam = K.O.plat + V3(knob(1, 330), knob(2, 24), knob(3, 60))
-  return look(cam, K.O.plat + V3(knob(4, 0), knob(5, 62), knob(6, -15))), knob(7, 56)
+  local cam = K.O.plat + V3(knob(1, -150), knob(2, 6), knob(3, 260)) * (1 - 0.05 * lt / dur)
+  return look(cam, K.O.plat + V3(knob(4, 0), knob(5, 68), knob(6, 0))), knob(7, 54)
 end, {focus = 300, far = 0})
 mk(1130, "cl_noon", function(lt, dur, S, tt)
   H.crowdHide("Moat", true)

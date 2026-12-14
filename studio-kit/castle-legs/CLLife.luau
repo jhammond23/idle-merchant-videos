@@ -290,9 +290,10 @@ L.DFX = {
   shaken = {lid = 0.02, lift = 8, worry = 1, fr = 0.35}, bored = {lid = 0.55, lift = -2, fr = 0.15}, awe = {lid = 0.0, lift = 9, worry = 0.4, j = 0.12},
   smug = {lid = 0.4, s = 0.6, cock = 6, lift = 1}, unsure = {lid = 0.2, worry = 0.8, fr = 0.25, press = 0.5}, stunned = {lid = 0.0, lift = 12, j = 0.45, r = 0.3},
   laugh = {lid = 0.74, sm = 1, j = 0.8, w = 1, lift = 5}, bigLaugh = {lid = 1, sq = 1, sm = 1, j = 0.95, w = 1, lift = 8, mk = 1.95}, cheer = {lid = 0.25, sm = 0.7, j = 0.45, lift = 6}, gasp = {lid = 0.0, lift = 10, j = 0.38, r = 0.55, worry = 0.3},
+  sure = {lid = 0.0, lift = 6, sm = 0.75, s = 0.35, cock = 4, j = 0.06}, rage = {lid = 0.06, lift = -3, furrow = 1, fr = 0.7, j = 0.38, w = 0.6, r = 0.1},
   grin = {lid = 0.35, sm = 0.9, s = 0.2}, open = {lid = 0.1, lift = 6, j = 0.3}, shock = {lid = 0.0, lift = 11, j = 0.4, r = 0.4, worry = 0.4}, whisper = {lid = 0.12, lift = 6, worry = 0.5},
 }
-L.FACEMAP = {smile = "smile", neutral = "neutral", laugh = "laugh", shock = "shock", open = "open", grin = "grin", sad = "unsure", angry = "shaken", proud = "proud", happy = "smile", surprised = "gasp", scared = "shaken"}
+L.FACEMAP = {smile = "smile", neutral = "neutral", laugh = "laugh", shock = "shock", open = "open", grin = "grin", sad = "unsure", angry = "rage", proud = "proud", happy = "smile", surprised = "gasp", scared = "shaken"}
 L.STYLE = {
   King = {iris = {92, 112, 142}, browC = {236, 236, 240}, old = true}, Reader = {iris = {96, 122, 92}, browC = {204, 202, 200}, old = true},
   Prince = {iris = {70, 112, 172}, browC = {150, 110, 60}}, BakerSon = {iris = {96, 70, 46}, browC = {120, 84, 50}}, SmithDaughter = {iris = {62, 92, 70}, browC = {70, 44, 30}},

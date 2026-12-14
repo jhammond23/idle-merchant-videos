@@ -964,14 +964,44 @@ function CA.sister(par, pos, face, o)
   CA.skinHands(m, skin)
   local l = sz(m, "LowerTorso"); local u = sz(m, "UpperTorso")
   local legL = sz(m, "LeftUpperLeg").Y + sz(m, "LeftLowerLeg").Y
-  CA.panelSkirt(m, "LowerTorso", l.Y * 0.5, math.max(l.X, l.Z) * 0.56, l.Y * 0.6 + legL * 0.74, 17, 22, Y, {inner = Y2})
-  local wb = part(m, "Waistband", V3(l.Y * 0.28, math.max(l.X, l.Z) * 1.16, math.max(l.X, l.Z) * 1.16), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "LowerTorso", wb, CF(0, l.Y * 0.42, 0) * ANG(0, 0, rad(90)))
+  local ul = sz(m, "LeftUpperLeg")
+  CA.aDress(m, u, l, ul, Y, {trim = C(252, 250, 242), inner = Y2})
   local col = part(m, "Collar", V3(0.1, math.max(u.X, u.Z) * 0.6, math.max(u.X, u.Z) * 0.6), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "UpperTorso", col, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
   for _, d in ipairs(m:GetDescendants()) do if d:IsA("Clothing") or d:IsA("ShirtGraphic") or d:IsA("SurfaceAppearance") or d:IsA("Decal") and d.Name ~= "face" then d:Destroy() end end
   for _, ac in ipairs(m:GetChildren()) do if ac:IsA("Accessory") then local h = ac:FindFirstChild("Handle"); if h then h.Color = C(150, 92, 46); if h:IsA("MeshPart") then pcall(function() h.TextureID = "" end) end; h.Material = M.SmoothPlastic end end end
   if o.chalk ~= false then CA.giveChalk(m, "RightHandSkin", 1.0, false, 0.21) end
   m:SetAttribute("Kid", "sister")
   return m
+end
+
+-- b3: an A-line dress hung from the chest of the UpperTorso (just under the shoulder joints) flaring to the knee: n flat panels on an
+-- elliptical ring (fits the boxy torso at the top), a white hem band, an inner ring of darker panels so nothing shows between them
+function CA.aDress(m, u, l, ul, col, o)
+  o = o or {}
+  local n = o.n or 26
+  local yTop = u.Y * 0.30
+  local len = yTop + u.Y * 0.5 + l.Y + ul.Y * 0.92
+  local rx, rz = u.X * 0.52, u.Z * 0.56
+  local hemR = math.max(l.X, u.X) * 0.5 * (o.flare or 1.55)
+  local dr = hemR - rx
+  local at = math.atan(dr / len)
+  for layer = 1, 2 do
+    local sh = (layer == 2) and 0.94 or 1
+    for i = 0, n - 1 do
+      local th = (i + (layer == 2 and 0.5 or 0)) * 2 * pi / n
+      local sn, cs = math.sin(th), math.cos(th)
+      local r = 1 / math.sqrt((sn / rx) ^ 2 + (cs / rz) ^ 2) * sh
+      local w = 2 * pi * (r + dr) / n * 1.18
+      local L = len / math.cos(at)
+      local pnl = part(m, layer == 1 and "Dress" or "DressIn", V3(w, L, 0.08), CF(), layer == 1 and col or (o.inner or col), M.Fabric)
+      local off = CF(0, yTop, 0) * ANG(0, th, 0) * CF(0, 0, -r) * ANG(-at, 0, 0) * CF(0, -L / 2, 0)
+      CA.weld(m, "UpperTorso", pnl, off)
+      if layer == 1 and o.trim then
+        local tb = part(m, "DressTrim", V3(w * 1.02, L * 0.07, 0.1), CF(), o.trim, M.Fabric)
+        CA.weld(m, "UpperTorso", tb, off * CF(0, -L * 0.43, -0.02))
+      end
+    end
+  end
 end
 
 -- a skirt / gown of n thin panels round a limb (yTop = limb-local top of the skirt), flared by `tilt`, with a petticoat inside that hides
@@ -1085,6 +1115,17 @@ function CA.clKid(par, i, pos, face, o)
   local nm = CA.KIDS[(i - 1) % #CA.KIDS + 1]
   local m = CA.cast(nm, "Kid" .. i, pos, face, par, {height = o.height or (4.2 + (i % 3) * 0.25)})
   CA.noCape(m)
+  -- b3: some kid rigs carry Roblox's default yellow skin: recolour it to a real skin tone (the live face reads the Skin attribute)
+  local SK = {C(238, 190, 156), C(198, 140, 104), C(150, 100, 70), C(244, 204, 172)}
+  local skin = SK[(i - 1) % #SK + 1]
+  local yel = false
+  for _, d in ipairs(m:GetDescendants()) do
+    if d:IsA("BasePart") and d.Parent == m and (d.Name == "Head" or d.Name:match("Hand$") or d.Name:match("Arm$")) then
+      local c = d.Color
+      if c.R > 0.85 and c.G > 0.68 and c.B < 0.35 and c.G < 0.9 then d.Color = skin; d.Material = M.SmoothPlastic; pcall(function() d.TextureID = "" end); yel = true end
+    end
+  end
+  if yel or not m:GetAttribute("Skin") then m:SetAttribute("Skin", skin) end
   if o.chalk ~= false then CA.giveChalk(m, "RightHand", 0.6) end
   m:SetAttribute("Kid", nm)
   return m

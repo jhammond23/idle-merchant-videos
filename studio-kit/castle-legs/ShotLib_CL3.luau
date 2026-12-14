@@ -66,16 +66,43 @@ L.WALK0 = WALK0
 mk(1107, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Guard1", "Guard2", "Kid3"})
   local shake = (tt < T.beat0) and (1 - sm(T.beat0 - 0.15, T.beat0, tt)) or 0
-  H.castlePose(HOME, {draw = 0.55 + 0.1 * shake, stand = 0, walk = 0, sit = 0, t = tt, eyes = 0, dust = 0.3})
+  H.castlePose(HOME, {draw = 1, stand = 0.011 * shake, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, dust = 0.3})
   townRest()
-  H.crowd("Square", tt, (tt < T.beat0) and "gasp" or "hush", {lookAt = K.O.plat + V3(0, 40, 0)})
-  for i, nm in ipairs({"Guard1", "Guard2"}) do
-    local g = act(S, nm); if g then local p = SQ + V3(-8 + i * 6, 0, 14); H.place(g, p + V3(sin(tt * 40 + i) * 0.15 * shake, 0, 0), K.O.plat); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end
+  H.crowd("Square", tt, (tt < T.beat0) and "gasp" or "hush", {lookAt = K.O.plat + V3(0, 40, 0), jit = 0.18 * shake, fc = "shock"})
+  -- b3: the market props in the foreground hop and rattle; apples bounce off a crate; dust sifts down
+  local base = SQ + V3(-5, 0, 41)
+  if not S._p then
+    local F = X.sub("Shot"); local list = {}
+    local spots = {{"Barrel", V3(-3.2, 0, 0), 1}, {"Barrel", V3(-1.0, 0, 1.8), 0.85}, {"Crate", V3(2.0, 0, 0.4), 1}, {"Crate", V3(2.1, 2.2, 0.5), 0.75}, {"Barrel", V3(5.5, 0, -2.5), 1.1}}
+    for i, sp in ipairs(spots) do
+      local isB = sp[1] == "Barrel"
+      local size = isB and V3(2.6, 2.0, 2.0) * sp[3] or V3(2.2, 2.2, 2.2) * sp[3]
+      local pt = K.part(F, sp[1], size, CF(), isB and C(140, 94, 54) or C(176, 132, 84), Enum.Material.Wood, isB and Enum.PartType.Cylinder or nil)
+      list[#list + 1] = {pt, base + sp[2] + V3(0, (isB and 1.3 or 1.1) * sp[3], 0), isB}
+    end
+    for i = 1, 9 do
+      local ap = K.part(F, "Apple", V3(0.5, 0.5, 0.5), CF(), (i % 3 == 0) and C(120, 180, 60) or C(200, 40, 40), Enum.Material.SmoothPlastic, Enum.PartType.Ball)
+      list[#list + 1] = {ap, base + V3(2.0 + ((i % 3) - 1) * 0.55, 2.45, 0.4 + (math.floor((i - 1) / 3) - 1) * 0.55), "apple"}
+    end
+    local fl = X.flecks(F, "ShakeDust", CF(), V3(30, 1, 12), 60)
+    S._p = {list = list, fl = fl}
   end
-  local k = act(S, "Kid3"); if k then local p = SQ + V3(2, 0, 22); H.place(k, p, K.O.plat); pose(k, add(P.gasp, {neck = {0.6, 0, 0}})); H.castFace(k, "scared", {x = 1}) end
-  local cam = SQ + V3(10, 2.0, 48) + V3(sin(tt * 37) * 0.4, sin(tt * 51) * 0.3, 0) * shake
-  return look(cam, SQ + V3(-2, 16, -40)), 66, 0.02 * shake
-end, {focus = 30})
+  for i, it in ipairs(S._p.list) do
+    local ph = tt * 21 + i * 1.7
+    local hop = (it[3] == "apple") and (shake * math.abs(sin(tt * 15 + i * 2.3)) * 1.3) or (shake * math.abs(sin(ph)) * 0.45)
+    local tl = shake * 0.14 * sin(tt * 29 + i)
+    local cf = CF(it[2] + V3(0, hop, 0)) * ANG(tl, i, tl * 0.7)
+    if it[3] == true then cf = cf * ANG(0, 0, rad(90)) end
+    it[1].CFrame = cf
+  end
+  S._p.fl.CFrame = CF(base + V3(4, 22, -10))
+  for i, nm in ipairs({"Guard1", "Guard2"}) do
+    local g = act(S, nm); if g then local p = SQ + V3(-6 + i * 5, 0, 20); H.place(g, p + V3(sin(tt * 40 + i) * 0.25 * shake, 0, 0), K.O.plat); pose(g, add(P.gasp, {waist = {0.15 * sin(tt * 23 + i) * shake, 0, 0.2 * sin(tt * 19 + i) * shake}})); H.castFace(g, "shock", {x = 1}) end
+  end
+  local k = act(S, "Kid3"); if k then local p = SQ + V3(1, 0, 27); H.place(k, p + V3(sin(tt * 33) * 0.2 * shake, 0, 0), K.O.plat); pose(k, add(P.gasp, {neck = {0.6, 0, 0}})); H.castFace(k, "shock", {x = 1}) end
+  local cam = SQ + V3(1.5, 2.0, 52) + V3(sin(tt * 37) * 0.5, sin(tt * 51) * 0.4, 0) * shake
+  return look(cam, SQ + V3(-4, 18, -40)), 70, 0.02 * shake
+end, {focus = 12})
 
 -- ===== 1131: "It only listens to the kid who drew its legs." -- he rubs the chalk foot, its toes curl; high above, the king fumes =====
 mk(1131, "cl_noon", function(lt, dur, S, tt)
@@ -181,14 +208,15 @@ mk(1137, "cl_noon", function(lt, dur, S, tt)
 end, {focus = 25})
 
 -- ===== the wet leg (1138-1139, 1145-1146): leg 3 (back-left) is hit =====
-local WETLEG = 3
+local WETLEG = 1          -- b3: Foot1 lands on open paving at the bucket spot (Foot3 was behind Square7)
+local function WV(x) local t = WV(0); t[WETLEG] = x; return t end
 -- 12-14 v2: cameras round the wet leg sit UNDER the castle (toward its root: open paving), never inside a house or a wall
 local function openCam(f, dist, h, side) local cm = H.castle(); local cc = cm and cm:GetPivot().Position or K.O.sq; local d = ((cc - f) * V3(1, 0, 1)).Unit; local r = d:Cross(V3(0, 1, 0)); return f + d * dist + r * side + V3(0, h, 0), d, r end
 -- 1138: "The first bucket hit," -- SLOW MOTION: a water slug smacks into the leg, spray explodes
 H.SLOWMO[1138] = {k = 0.4, at = 60.0}
 mk(1138, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Guard1", "Guard2"})
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, 0.15 * sm(T.hit, T.hit + 0.6, tt), 0}, mood = "surprised"})
+  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(0.15 * sm(T.hit, T.hit + 0.6, tt)), mood = "surprised"})
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
   local g = act(S, "Guard1")
   local gp = f + V3(-14, 0, 6)
@@ -207,7 +235,7 @@ end, {focus = 22})
 mk(1139, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Guard1", "Guard2", "Guard3"})
   local wet = 0.2 + 0.8 * sm(T.drip - 0.8, T.drip + 1.0, tt)
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, wet, 0}, mood = "worried", wobble = 0.3 * wet})
+  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(wet), mood = "worried", wobble = 0.3 * wet})
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
   local pd = H.ensure("Puddle", function(fo) return X.puddle(fo, "Puddle", CF(f + V3(0, 0.1, 0)), 9) end)
   X.setPuddle(pd, wet)
@@ -227,14 +255,14 @@ local function towerHero(S, m, spec, face, o)
 end
 mk(1140, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero", "King"})
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, 1, 0}, wobble = 1, mood = "worried"})
+  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), wobble = 1, mood = "worried"})
   local hp = towerHero(S, m, P.cling, "scared") or (O + V3(0, 230, 0))
   local cam = hp + V3(9, 4, 9)
   return look(cam, hp + V3(0, 2, 0)) * ANG(0, 0, rad(18 * sin(tt * 3))), 66
 end, {focus = 12, far = 0.05})
 mk(1141, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, 1, 0}, wobble = 0.6, mood = "worried"})
+  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), wobble = 0.6, mood = "worried"})
   local hp = towerHero(S, m, P.cling, "scared", {look = Vector2.new(0, -0.8)}) or (O + V3(0, 230, 0))
   local u = sm(0, 1, lt / dur)
   local d = lerp(10, 5, u)
@@ -244,7 +272,7 @@ mk(1141, "cl_noon", function(lt, dur, S, tt)
 end, {focus = 7, far = 0.3})
 mk(1142, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, 1, 0}, wobble = 0.3, mood = "worried"})
+  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), wobble = 0.3, mood = "worried"})
   local hp = towerHero(S, m, P.pocketsOutCL, "scared", {look = Vector2.new(0, -0.6)}) or (O + V3(0, 230, 0))
   local pf = H.ensure("Pocket", function(fo) local a = X.puffEmitter(fo, "Puff", nil, 0.5); return a end)
   pf.Position = hp + V3(0.8, 2.6, -0.6)
@@ -257,10 +285,10 @@ end, {focus = 18, far = 0.05})
 local SIS = O + V3(-6, 0, 38)
 mk(1143, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Sister"})
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, 1, 0}, wobble = 0.2, mood = "worried"})
+  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), wobble = 0.2, mood = "worried"})
   local s = act(S, "Sister")
   local u = sm(T.pick - 0.3, T.pick + 0.9, tt)
-  if s then H.place(s, SIS, SIS + V3(6, 0, -8)); pose(s, mix(P.pickUp, add(P.swordUp, {rs = {-1.0, 0, 0}}), u)); H.castFace(s, (u > 0.6) and "angry" or "neutral", {x = 1}) end
+  if s then H.place(s, SIS, SIS + V3(6, 0, -8)); pose(s, mix(P.pickUp, add(P.swordUp, {rs = {-1.0, 0, 0}}), u)); H.castFace(s, (u > 0.6) and "sure" or "unsure", {x = 1}) end
   local ch = H.ensure("SisChalk", function(fo) return CA.chalk(fo, CF(), 1.0, false, 0.21) end)
   local hand = s and (s:FindFirstChild("RightHandSkin") or s:FindFirstChild("RightHand"))
   if hand then
@@ -272,9 +300,9 @@ end, {focus = 6, far = 0.1})
 -- 1144: "She said, 'My turn.'" -- alone in frame, chalk up like a sword, braids in the wind; lip sync
 mk(1144, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Sister"})
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, 1, 0}, wobble = 0.2, mood = "worried"})
+  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), wobble = 0.2, mood = "worried"})
   local s = act(S, "Sister")
-  if s then H.place(s, SIS, SIS + V3(-3, 0, 10)); pose(s, P.swordUp); H.talk(s, "Sister", "angry", {expr2 = "shout", gain = 1.2}) end
+  if s then H.place(s, SIS, SIS + V3(-3, 0, 10)); pose(s, P.swordUp); H.talk(s, "Sister", "sure", {expr2 = "sure", gain = 1.2}) end
   local push = 0.06 * lt / dur
   local cam = SIS + V3(-1.6, 1.0, 6.2) * (1 - push)
   return look(cam, SIS + V3(0, 3.0, 0)), 52
@@ -283,19 +311,19 @@ end, {focus = 6, far = 0.25})
 mk(1145, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Sister", "Guard1", "Guard2"})
   local rd = sm(T.redraw - 0.1, T.redraw + 1.8, tt)
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, 1, 0}, redraw = {0, 0, rd, 0}, wobble = 0.2 * (1 - rd), mood = "surprised"})
+  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(rd), wobble = 0.2 * (1 - rd), mood = "surprised"})
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
   local s = act(S, "Sister")
   local _, dC, rC = openCam(f, 0, 0, 0)
   local sp = f + dC * 3.2 + rC * -2.0
-  if s then H.place(s, sp, f); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.5, lt / dur))); H.castFace(s, "angry", {x = 1}) end
+  if s then H.place(s, sp, f); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.5, lt / dur))); H.castFace(s, "sure", {x = 1}) end
   for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + dC * (10 + i * 2) + rC * (-12 - i * 4); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
   local cam = openCam(f, 19, 4, -7 + 2 * lt)
   return look(cam, f + V3(0, 10 + 20 * rd, 0)), 64
 end, {focus = 20})
 mk(1146, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, 1, 0}, redraw = {0, 0, 1, 0}, mood = "happy", wag = 1})
+  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(1), mood = "happy", wag = 1})
   local hp = towerHero(S, m, P.cheer, "joy")
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
   local cam = openCam(f, 8, 1.5, -4)
@@ -304,7 +332,7 @@ end, {focus = 40, far = 0})
 
 -- 12-14 v2: the castle's place during the ripple (1147-1155): standing on main street by the square, the redrawn leg thick
 local function castleTown(tt)
-  return H.castlePose(CF(O + V3(0, 0, -30)) * ANG(0, pi, 0), {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = {0, 0, 1, 0}, wet = {0, 0, 1, 0}, mood = "happy", wag = 1, look = false, bridge = 0, tip = 0, wobble = 0})
+  return H.castlePose(CF(O + V3(0, 0, -30)) * ANG(0, pi, 0), {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = WV(1), wet = WV(1), mood = "happy", wag = 1, look = false, bridge = 0, tip = 0, wobble = 0})
 end
 L.castleTown = castleTown
 -- ===== 1147-1151: the ripple =====
@@ -316,7 +344,7 @@ mk(1147, "cl_noon", function(lt, dur, S, tt)
   local hc = home(bld("OurHouse"))
   local s = act(S, "Sister")
   local front = hc * CF(-5, 0, 9)
-  if s then H.place(s, front.Position, (hc * CF(-5, 0, 6)).Position); pose(s, add(P.drawLow, {rs = {0.3 * sin(tt * 10), 0, 0}})); H.castFace(s, "angry") end
+  if s then H.place(s, front.Position, (hc * CF(-5, 0, 6)).Position); pose(s, add(P.drawLow, {rs = {0.3 * sin(tt * 10), 0, 0}})); H.castFace(s, "sure", {x = 1}) end
   local cam = (hc * CF(10, 26, 26)).Position
   return look(cam, (hc * CF(-3, 0, 8)).Position), 52
 end, {focus = 30})
@@ -368,22 +396,73 @@ mk(1152, "cl_noon", function(lt, dur, S, tt)
   local c = base + V3(0, 0, (tt - 81) * 16)
   return look(c + V3(14, 2.5, 22), c + V3(0, 3, 4)), 62
 end, {focus = 20})
+-- b3: 1153 = three ground-level snap cuts: a kid at a house corner, twins at another, a toddler whose doghouse stands up
+local function cornerOf(b, toward)
+  local hc = home(b); local _, size = b:GetBoundingBox()
+  local best, bd
+  for _, sx in ipairs({-1, 1}) do for _, sz in ipairs({-1, 1}) do
+    local c = (hc * CF(sx * size.X / 2, 0, sz * size.Z / 2)).Position
+    local dd = (c - toward).Magnitude; if not bd or dd < bd then best, bd = {c, sx, sz}, dd end
+  end end
+  local c = best[1]
+  local out = ((c - hc.Position) * V3(1, 0, 1)).Unit
+  local fn = hc:VectorToWorldSpace(V3(0, 0, best[3]))       -- the wall face normal on that corner's z side
+  return c, out, fn, hc
+end
 mk(1153, "cl_noon", function(lt, dur, S, tt)
   castleTown(tt)
-  H.park(S, {"Kid1", "Kid2", "Kid3", "Kid4", "Kid5", "Kid6", "Kid7", "Kid8"})
+  H.park(S, {"Kid1", "Kid2", "Kid3", "Kid4"})
   local bs = allBuildings()
-  for i, b in ipairs(bs) do
-    local nm = b.Name
-    if nm == "OurHouse" or nm == "Bakery" or nm == "Windmill" or nm == "BellTower" then house(b, {draw = 1, stand = 1, walk = 0, t = tt})
-    else house(b, {draw = sm(84.2 + (i % 5) * 0.15, 85.9, tt), stand = 0, walk = 0, t = tt}) end
+  local ref = O + V3(6, 0, 78)
+  if not S._b then
+    local list = {}
+    for _, bb in ipairs(bs) do local nm = bb.Name; if not (nm == "OurHouse" or nm == "Bakery" or nm == "Windmill" or nm == "BellTower") then list[#list + 1] = bb end end
+    table.sort(list, function(x, y) return (home(x).Position - ref).Magnitude < (home(y).Position - ref).Magnitude end)
+    S._b = list
   end
-  for i = 1, 8 do
-    local b = bs[(i * 3) % #bs + 1]; local k = act(S, "Kid" .. i)
-    if b and k then local hc = home(b); local p = (hc * CF(-2, 0, (b:GetAttribute("D") or 12) / 2 + 2.5)).Position; H.place(k, p, (hc * CF(-2, 0, 0)).Position); pose(k, P.drawLow) end
+  for i, bb in ipairs(bs) do
+    local nm = bb.Name
+    if nm == "OurHouse" or nm == "Bakery" or nm == "Windmill" or nm == "BellTower" then house(bb, {draw = 1, stand = 1, walk = 0, t = tt})
+    else house(bb, {draw = sm(84.1 + (i % 5) * 0.2, 86.2, tt), stand = 0, walk = 0, t = tt}) end
   end
-  local cam = O + V3(34, 105, 175)
-  return look(cam, O + V3(6, 0, 78)), 56
-end, {focus = 260, far = 0})
+  local seg = (lt < 0.72) and 1 or ((lt < 1.44) and 2 or 3)
+  local function kidAt(k, c, fn, out, side, u)
+    if not k then return end
+    local p = c + fn * 1.5 + (out - fn * out:Dot(fn)).Unit * side
+    H.place(k, p, p - fn * 5); pose(k, add(P.drawLow, {rs = {0.4 * sin(tt * 12 + side), 0, 0}, neck = {0, rad(40 * side), 0}})); H.castFace(k, "grin", {x = 1})
+  end
+  if seg < 3 then
+    local bb = S._b[seg] or bs[1]
+    local c, out, fn = cornerOf(bb, ref)
+    local along = (out - fn * out:Dot(fn)).Unit
+    if seg == 1 then kidAt(act(S, "Kid1"), c, fn, out, -1.4)
+    else kidAt(act(S, "Kid2"), c, fn, out, -1.2); kidAt(act(S, "Kid3"), c, fn, out, -3.0) end
+    local cam = c + fn * 5.2 + along * 3.2 + UP * (seg == 1 and 1.3 or 2.4)
+    return look(cam, c + fn * 1.0 - along * 1.6 + UP * 1.8), 64
+  end
+  -- seg 3: the toddler and the doghouse in the next garden
+  local bb = S._b[3] or bs[2]
+  local c, out, fn = cornerOf(bb, ref)
+  local dp = c + out * 7 + fn * 2
+  if not S._dog then
+    local F = X.sub("Shot"); local m = Instance.new("Model"); m.Name = "Doghouse"
+    local wood, roof = C(196, 120, 70), C(180, 52, 44)
+    local bx = K.part(m, "Box", V3(3.4, 2.6, 3.8), CF(dp + V3(0, 1.3, 0)), wood, Enum.Material.WoodPlanks)
+    K.part(m, "Door", V3(1.3, 1.7, 0.1), CF(dp + V3(0, 0.95, -1.92)), C(60, 36, 24), Enum.Material.SmoothPlastic)
+    for _, sx in ipairs({-1, 1}) do local r = K.part(m, "Roof", V3(2.3, 0.25, 4.3), CF(dp + V3(sx * 0.85, 3.25, 0)) * ANG(0, 0, rad(-38 * sx)), roof, Enum.Material.Wood) end
+    local nm = K.part(m, "Name", V3(1.4, 0.4, 0.08), CF(dp + V3(0, 2.25, -1.93)), C(250, 240, 200), Enum.Material.SmoothPlastic)
+    m.PrimaryPart = bx; m:PivotTo(CF(dp + V3(0, 1.3, 0)) * ANG(0, math.atan2(-out.X, -out.Z) + pi, 0)); m.Parent = F
+    local rig
+    local cl = legs(); if cl then local ok, r = pcall(cl.attach, m, {legLength = 3.4, strands = 2, flicks = 1, dust = 4, glow = false}); if ok then rig = r end end
+    S._dog = {m = m, rig = rig}
+  end
+  local u = sm(1.44, 1.85, lt); local st = sm(1.85, 2.25, lt)
+  if S._dog.rig then pcall(function() S._dog.rig:pose({draw = u, stand = st, t = tt}) end) end
+  local k = act(S, "Kid4")
+  if k then local p = dp + out * 2.6 + fn * 1.2; H.place(k, p, dp); pose(k, (st > 0.3) and P.cheer or add(P.drawLow, {rs = {0.4 * sin(tt * 12), 0, 0}})); H.castFace(k, (st > 0.3) and "laugh" or "grin", {x = 1}) end
+  local cam = dp + out * 6.5 - fn * 3.5 + UP * 1.4
+  return look(cam, dp + UP * (1.6 + 1.6 * st)), 66
+end, {focus = 8, far = 0.05})
 
 -- ===== 1154: THE WHOLE TOWN STOOD UP (longest hold) -- every roof lifts on white legs behind the castle =====
 H.SLOWMO[1154] = {k = 0.7, at = 86.6}
@@ -396,7 +475,7 @@ mk(1154, "cl_noon", function(lt, dur, S, tt)
     local cue = 86.4 + ((i * 7) % 11) * 0.09
     house(b, {draw = 1, stand = special and 1 or sm(cue, cue + 0.9, tt), walk = 0, t = tt + i})
   end
-  local m = H.castlePose(CF(O + V3(knob(1, 0), 0, knob(2, -30))) * ANG(0, pi, 0), {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = {0, 0, 1, 0}, wet = {0, 0, 1, 0}, mood = "happy", wag = 1})
+  local m = H.castlePose(CF(O + V3(knob(1, 0), 0, knob(2, -30))) * ANG(0, pi, 0), {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = WV(1), wet = WV(1), mood = "happy", wag = 1})
   local top = attCF(m, "TowerTop"); local h = act(S, "Hero"); if h and top then H.place(h, top.Position, top.Position + V3(0, 0, 10)); pose(h, P.cheer); H.heroFace(h, "joy") end
   H.crowd("Main", tt, "cheer", {lookAt = O + V3(0, 30, 120)})
   local base = O + V3(10, 0, 232)
@@ -458,7 +537,7 @@ end, {focus = 60, far = 0})
 local HAY = K.O.plat + V3(4, 0, 50)
 mk(1156, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King"})
-  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = {0, 0, 1, 0}, wet = {0, 0, 1, 0}, bridge = sm(T.bridge - 0.6, T.bridge + 1.2, tt), tip = sm(T.bridge, T.bridge + 1.5, tt), mood = "proud"})
+  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = WV(1), wet = WV(1), bridge = sm(T.bridge - 0.6, T.bridge + 1.2, tt), tip = sm(T.bridge, T.bridge + 1.5, tt), mood = "proud"})
   local KL = require(RS:WaitForChild("ShotLib_CL2"):Clone())
   KL.kingAtWindow(S, m, {face = "scared", pose = P.leanOut})
   local bf = att(m, "BridgeFoot") or (K.O.plat + V3(0, 20, 40))
@@ -467,7 +546,7 @@ mk(1156, "cl_noon", function(lt, dur, S, tt)
 end, {focus = 120, far = 0})
 mk(1157, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King"})
-  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = {0, 0, 1, 0}, wet = {0, 0, 1, 0}, bridge = 1, tip = 1, mood = "proud"})
+  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = WV(1), wet = WV(1), bridge = 1, tip = 1, mood = "proud"})
   local bt, bf = att(m, "BridgeTop"), att(m, "BridgeFoot")
   local hay = H.ensure("Hay", function(fo) return CA.haystack(fo, CF(HAY), 1.4) end)
   local k = act(S, "King")
@@ -498,7 +577,7 @@ local function townLine(tt, tStart, speed)
     house(b, {draw = 1, stand = 1, walk = d, t = tt + i}, {at = CF(p) * ANG(0, -pi / 2, 0)})
   end
   local p = crest(-20)
-  local m = H.castlePose(CF(p) * ANG(0, -pi / 2, 0), {draw = 1, stand = 1, walk = d, sit = 0, t = tt, eyes = 1, dust = 1, redraw = {0, 0, 1, 0}, wet = {0, 0, 1, 0}, mood = "happy", wag = 1, bridge = 0, tip = 0})
+  local m = H.castlePose(CF(p) * ANG(0, -pi / 2, 0), {draw = 1, stand = 1, walk = d, sit = 0, t = tt, eyes = 1, dust = 1, redraw = WV(1), wet = WV(1), mood = "happy", wag = 1, bridge = 0, tip = 0})
   return m, d
 end
 L.townLine = townLine
