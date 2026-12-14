@@ -142,7 +142,7 @@ mk(1111, "cl_noon", function(lt, dur, S, tt)
   local out = m and m:GetPivot().LookVector or V3(0, 0, 1)
   local right = out:Cross(UP)
   local cam = wa + out * 17 + right * 5 - UP * 3
-  return look(cam, wa + out * 0.8 + UP * 3.4), lerp(50, 44, lt / dur)
+  return look(cam, wa + out * 0.8 + UP * 4.6), lerp(34, 30, lt / dur)
 end, {focus = 10})
 
 -- ===== 1116: "So I called up to him," -- worm's-eye between the legs up to the king's window =====
@@ -199,7 +199,7 @@ mk(1119, "cl_noon", function(lt, dur, S, tt)
   local sp = K.O.plat + V3(-22, 0, 104)
   local s = act(S, "Sister")
   if s then
-    H.place(s, sp, sp + V3(6, 0, -10))
+    H.place(s, sp, sp + V3(10, 0, -2))
     pose(s, add(P.gasp, {neck = {0.75, 0, 0}, rs = {0.25, 0, 0.2}, re = {0.2, 0, 0}}))
     H.castFace(s, "surprised", {x = 1})
     local ch = s:FindFirstChild("HeldChalk")
@@ -216,8 +216,8 @@ mk(1119, "cl_noon", function(lt, dur, S, tt)
     end
   end
   for i, nm in ipairs({"Kid1", "Kid4"}) do local k = act(S, nm); if k then local p = sp + V3(i == 1 and -4.5 or 5.5, 0, -2.5 - i); H.place(k, p, p + V3(0, 0, -10)); pose(k, add(P.gasp, {neck = {0.8, 0, 0}})); H.castFace(k, "surprised", {x = 1}) end end
-  local cam = sp + V3(3.0, 1.3, 6.2)
-  return look(cam + V3(-0.4 * lt, 0, -0.3 * lt), sp + V3(0.3, 5.5, -7)), 64
+  local cam = sp + V3(5.6, 1.2, 4.6)
+  return look(cam + V3(-0.4 * lt, 0, -0.3 * lt), sp + V3(-1.5, 5.5, -8)), 70
 end, {focus = 8, far = 0.05})
 
 -- ===== 1128-1130: the whistle and the sit (hero on the moat bank beside the castle's front-right foot) =====
