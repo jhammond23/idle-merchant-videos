@@ -231,10 +231,15 @@ mk(1120, "cl_noon", function(lt, dur, S, tt)
     local a = lerp(0.2, 2.8, lt / dur)
     local tip = (base * CF(cos(a * 1.6) * 8.5 * 1.45, sin(a * 1.6) * 3.8 * 1.45, 0)).Position
     H.place(pr, tip + V3(1.2, 0, 1.2), tip + V3(4, 0, -2))
-    pose(pr, add(P.drawLow, {neck = {0.2, 0, 0}}))
-    H.castFace(pr, "proud")
+    pose(pr, add(P.drawLow, {neck = {-0.1, 0, 0}, rs = {0.45 * sin(tt * 6), 0, 0.2}}))
+    H.castFace(pr, "smug", {x = 1})
+    H.crowdHide("Square", true)
+    -- b3: ground level beside him: the smug prince sweeping the big gold line, the square keeping back
+    local pp = tip + V3(1.2, 0, 1.2)
+    local cam = pp + V3(8 - 1.2 * lt / dur, 2.8, -1.5 - 1.0 * lt / dur)
+    return look(cam, pp + V3(-1.5, 1.8, 1.5)), 64
   end
   local cam = c + V3(4 + 3 * (lt / dur), 46, 14)
   return look(cam, c + V3(0, 0, 0)), 62
-end, {focus = 40})
+end, {focus = 10, far = 0.05})
 return L
