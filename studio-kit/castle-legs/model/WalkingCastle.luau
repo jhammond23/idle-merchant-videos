@@ -407,8 +407,8 @@ function WC.build(scale)
 	part(ctx, "Block", V3(K.keepW + 8, 0.8, K.keepD + 8), CFrame.new(0, -0.35, 0), C.grass, M.Grass, "TurfGrass")
 	local blobs = {
 		{0, -4, 2, 22, C.earth, M.Ground}, {-22, -3, 10, 16, C.rock, M.Rock}, {21, -3, -6, 17, C.earth, M.Ground},
-		{-9, -2, -20, 14, C.rock, M.Slate}, {14, -2, 20, 15, C.earthDark, M.Ground}, {-31, -1, -14, 11, C.earth, M.Ground},
-		{31, -1, 18, 11, C.rock, M.Rock}, {2, -7, 14, 15, C.earthDark, M.Ground}, {-14, -6, -4, 13, C.earth, M.Mud},
+		{-9, -1, -20, 11, C.earth, M.Ground}, {14, -2, 20, 15, C.earthDark, M.Ground}, {-31, -1, -14, 11, C.earth, M.Ground},
+		{31, -1, 18, 11, C.earthDark, M.Ground}, {2, -7, 14, 15, C.earthDark, M.Ground}, {-14, -6, -4, 13, C.earth, M.Mud},
 		{36, -1, -22, 9, C.earth, M.Ground}, {-38, -1, 24, 9, C.earthDark, M.Ground},
 	}
 	for _, bd in ipairs(blobs) do
@@ -422,6 +422,13 @@ function WC.build(scale)
 		end
 	end
 	local rng = Random.new(1213)
+	-- angular foundation rocks breaking through the earth
+	for k = 1, 14 do
+		local x, z = rng:NextNumber(-36, 36), rng:NextNumber(-28, 28)
+		local depth = max(3, 20 - 0.32 * (abs(x) + abs(z)))
+		local s1 = rng:NextNumber(5, 11)
+		part(ctx, "Block", V3(s1, s1 * rng:NextNumber(0.5, 0.9), s1 * rng:NextNumber(0.6, 1.1)), CFrame.new(x, -depth + s1 * 0.25, z) * CFrame.Angles(rng:NextNumber(-0.7, 0.7), rng:NextNumber(0, 6.3), rng:NextNumber(-0.7, 0.7)), C.rock, k % 3 == 0 and M.Slate or M.Rock, "FoundationRock")
+	end
 	for k = 1, 9 do
 		local x, z = rng:NextNumber(-34, 34), rng:NextNumber(-26, 26)
 		local depth = 18 - 0.15 * (abs(x) + abs(z))

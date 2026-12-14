@@ -24,9 +24,9 @@ ChalkLegs.VARIANTS = {
 	CL_Stone = {BaseMaterial = Enum.Material.Brick, MaterialPattern = Enum.MaterialPattern.Regular, StudsPerTile = 26,
 		ColorMap = "rbxassetid://131870488506314", NormalMap = "rbxassetid://109727550066654",
 		RoughnessMap = "rbxassetid://126260652745161", MetalnessMap = "rbxassetid://75420647319361"},
-	CL_ChalkV = {BaseMaterial = Enum.Material.Plaster, MaterialPattern = Enum.MaterialPattern.Organic, StudsPerTile = 10,
-		ColorMap = "rbxassetid://82999210955866", NormalMap = "rbxassetid://80957441408713",
-		RoughnessMap = "rbxassetid://116392038898965", MetalnessMap = "rbxassetid://139312174781106"},
+	CL_ChalkV = {BaseMaterial = Enum.Material.Salt, MaterialPattern = Enum.MaterialPattern.Organic, StudsPerTile = 6,
+		ColorMap = "rbxassetid://81841023236482", NormalMap = "rbxassetid://100233018829649",
+		RoughnessMap = "rbxassetid://83577655459634", MetalnessMap = "rbxassetid://133069338633179"},
 }
 
 function ChalkLegs.ensureVariants()
@@ -263,8 +263,8 @@ local function dustEmitter(parent, rate, scale)
 	e.Color = ColorSequence.new(Color3.fromRGB(255, 255, 250))
 	e.LightEmission = 0.4
 	e.LightInfluence = 0.5
-	e.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.25 * scale), NumberSequenceKeypoint.new(0.4, 0.55 * scale), NumberSequenceKeypoint.new(1, 1.1 * scale)})
-	e.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.75), NumberSequenceKeypoint.new(0.15, 0.35), NumberSequenceKeypoint.new(0.7, 0.6), NumberSequenceKeypoint.new(1, 1)})
+	e.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.8 * scale), NumberSequenceKeypoint.new(0.4, 1.8 * scale), NumberSequenceKeypoint.new(1, 3.2 * scale)})
+	e.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(0.15, 0.25), NumberSequenceKeypoint.new(0.7, 0.55), NumberSequenceKeypoint.new(1, 1)})
 	e.Lifetime = NumberRange.new(2.4, 4.0)
 	e.Speed = NumberRange.new(0.3 * scale, 1.4 * scale)
 	e.SpreadAngle = Vector2.new(180, 180)
@@ -379,7 +379,7 @@ end
 
 local function profile(seed, s)
 	-- hand-drawn width: slow swell + a little fast wobble, a touch heavier where the stroke started and ended
-	local w = 1 + 0.26 * noise(seed, s * 2.6, 0.31) + 0.12 * noise(seed + 17.7, s * 8.3, 0.77) + 0.05 * noise(seed + 3.3, s * 23, 0.5)
+	local w = 1 + 0.2 * noise(seed, s * 2.6, 0.31) + 0.1 * noise(seed + 17.7, s * 8.3, 0.77) + 0.05 * noise(seed + 3.3, s * 23, 0.5)
 	w += 0.10 * math.exp(-s * 18) + 0.08 * math.exp(-(1 - s) * 14)
 	return w
 end
@@ -465,10 +465,10 @@ function Leg:solve(a, P, C)
 			for j = 0, n do
 				local u = j / n
 				local ph = sd + 2.3 * u + 1.7 * noise(sd, u * 1.9, 0.4)
-				local amp = rads[j + 1] * (0.62 + 0.3 * noise(sd + 9, u * 4.1, 0.2))
+				local amp = rads[j + 1] * (0.86 + 0.3 * noise(sd + 9, u * 4.1, 0.2))
 				sp[j + 1] = pts[j + 1] + (rv * cos(ph) + lv * sin(ph)) * amp
 				local taper = smooth(u / 0.1) * smooth((1 - u) / 0.08)
-				sr[j + 1] = r * (0.06 + 0.4 * taper * (0.8 + 0.3 * noise(sd + 2, u * 6, 0.9)))
+				sr[j + 1] = r * (0.05 + 0.36 * taper * (0.8 + 0.35 * noise(sd + 2, u * 6, 0.9)))
 			end
 			ln:setLook(self.main.color, self.main.baseT)
 			ln:set(sp, sr, upto, P, C)
