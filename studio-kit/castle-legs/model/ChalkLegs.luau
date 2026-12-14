@@ -20,10 +20,17 @@ ChalkLegs.WET = Color3.fromRGB(214, 222, 228)
 ChalkLegs.GOLD = Color3.fromRGB(255, 193, 58)
 
 -- Generated MaterialVariants (filled after generation; recreated in any place that lacks them)
-ChalkLegs.VARIANTS = {}
+ChalkLegs.VARIANTS = {
+	CL_Stone = {BaseMaterial = Enum.Material.Brick, MaterialPattern = Enum.MaterialPattern.Regular, StudsPerTile = 26,
+		ColorMap = "rbxassetid://127358708565372", NormalMap = "rbxassetid://138007865534459",
+		RoughnessMap = "rbxassetid://78068873470343", MetalnessMap = "rbxassetid://99072858211140"},
+	CL_ChalkV = {BaseMaterial = Enum.Material.Plaster, MaterialPattern = Enum.MaterialPattern.Organic, StudsPerTile = 10,
+		ColorMap = "rbxassetid://82999210955866", NormalMap = "rbxassetid://80957441408713",
+		RoughnessMap = "rbxassetid://116392038898965", MetalnessMap = "rbxassetid://139312174781106"},
+}
 
 function ChalkLegs.ensureVariants()
-	if MS:FindFirstChild("CL_Chalk", true) or ChalkLegs.VARIANTS.CL_Chalk then ChalkLegs.CHALK_VARIANT = "CL_Chalk" end
+	ChalkLegs.CHALK_VARIANT = "CL_ChalkV"
 	for name, v in pairs(ChalkLegs.VARIANTS) do
 		if not MS:FindFirstChild(name, true) then
 			local mv = Instance.new("MaterialVariant")

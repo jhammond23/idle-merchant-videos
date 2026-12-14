@@ -21,7 +21,7 @@ local UP = Vector3.yAxis
 
 -- colours / materials
 local C = {
-	stone = Color3.fromRGB(228, 214, 186), trim = Color3.fromRGB(243, 235, 214), base = Color3.fromRGB(198, 183, 158),
+	stone = Color3.fromRGB(255, 234, 198), trim = Color3.fromRGB(243, 235, 214), base = Color3.fromRGB(198, 183, 158),
 	frame = Color3.fromRGB(206, 190, 162), roof = Color3.fromRGB(38, 74, 196), gold = Color3.fromRGB(236, 184, 58),
 	wood = Color3.fromRGB(128, 84, 48), woodDark = Color3.fromRGB(88, 56, 34), dark = Color3.fromRGB(40, 30, 26),
 	red = Color3.fromRGB(204, 30, 40), carpet = Color3.fromRGB(184, 32, 46), glow = Color3.fromRGB(255, 204, 92),
@@ -29,7 +29,7 @@ local C = {
 }
 WC.COLORS = C
 local M = Enum.Material
-WC.STONE_VARIANT = "CL_CastleStone"
+WC.STONE_VARIANT = "CL_Stone"
 
 -- layout at scale 1 (studs). Body frame: origin at the keep's base centre (= hip height), facing -Z.
 local K = {
@@ -134,6 +134,21 @@ local function ringOf(ctx, center, r, y, n, size, color, mat, name, skip)
 	end
 end
 
+-- polygonal stone tower (keeps the stone courses level, unlike a cylinder part); faces centred on angle 2*pi*k/n
+local function prism(ctx, center, R, y0, h, n, color, mat, name, coreColor)
+	local ap = R * cos(pi / n)
+	local w = 2 * R * sin(pi / n) + 0.05
+	local th = 2.4
+	for k = 0, n - 1 do
+		local a = 2 * pi * k / n
+		local nrm = V3(cos(a), 0, sin(a))
+		local pos = center + nrm * (ap - th / 2) + V3(0, y0 + h / 2, 0)
+		part(ctx, "Block", V3(w, h, th), CFrame.lookAt(pos, pos + nrm), color, mat, name)
+	end
+	vcyl(ctx, ap - th + 0.3, h, center + V3(0, y0 + h / 2, 0), coreColor or C.base, M.Slate, name .. "Core")
+	return ap
+end
+
 ------------------------------------------------------------------ build
 function WC.build(scale)
 	local sc = scale or 1
@@ -226,7 +241,7 @@ function WC.build(scale)
 	for _, sz in ipairs({-1, 1}) do
 		for _, sx in ipairs({-1, 1}) do
 			local c = V3(sx * K.towerX, 0, sz * K.towerZ)
-			vcyl(ctx, K.towerR, K.towerH, c + V3(0, K.towerH / 2, 0), S, stoneM, "Tower")
+			prism(ctx, c, K.towerR, 0, K.towerH, 16, S, stoneM, "Tower")
 			vcyl(ctx, K.towerR + 1, 3, c + V3(0, 1.5, 0), B, stoneM, "TowerPlinth")
 			vcyl(ctx, K.towerR + 1.5, 4, c + V3(0, K.towerH - 2, 0), T, trimM, "Corbel")
 			vcyl(ctx, K.towerR + 0.7, 1.4, c + V3(0, K.towerH - 6.5, 0), T, trimM, "Band")
@@ -235,9 +250,10 @@ function WC.build(scale)
 			-- windows on the outward faces
 			local a = atan2(sz, sx)
 			for _, wy in ipairs({24, 48}) do
-				for _, da in ipairs({-0.55, 0.55}) do
+				for _, da in ipairs({-pi / 4, pi / 4}) do
 					local aa = a + da
-					local pos = c + V3(cos(aa) * (K.towerR + 0.1), wy, sin(aa) * (K.towerR + 0.1))
+					local ap = K.towerR * cos(pi / 16)
+					local pos = c + V3(cos(aa) * (ap + 0.1), wy, sin(aa) * (ap + 0.1))
 					part(ctx, "Block", V3(2.6, 7.5, 0.6), CFrame.new(pos) * CFrame.Angles(0, -aa + pi / 2, 0), C.dark, M.Slate, "Slit")
 					part(ctx, "Block", V3(4.2, 1.1, 1.4), CFrame.new(pos - V3(0, 4.2, 0)) * CFrame.Angles(0, -aa + pi / 2, 0), T, trimM, "Sill")
 				end
@@ -247,14 +263,15 @@ function WC.build(scale)
 
 	-- the tallest tower (back centre): crenellated top where the kid rides, flag pole (the tail)
 	local tc = V3(0, 0, K.tallZ)
-	vcyl(ctx, K.tallR, K.tallH - H + 2, tc + V3(0, (H - 2 + K.tallH) / 2, 0), S, stoneM, "TallTower")
+	prism(ctx, tc, K.tallR, H - 2, K.tallH - H + 2, 16, S, stoneM, "TallTower")
 	vcyl(ctx, K.tallR + 1.2, 2.2, tc + V3(0, H + 1.1, 0), T, trimM, "TallPlinth")
 	vcyl(ctx, K.tallR + 1.4, 3, tc + V3(0, K.tallH - 1.5, 0), T, trimM, "TallCorbel")
 	local floorP = vcyl(ctx, K.tallR + 0.6, 0.5, tc + V3(0, K.tallH + 0.25, 0), C.floor, M.Slate, "TallFloor")
 	ringOf(ctx, tc, K.tallR + 0.5, K.tallH + 2.6, 10, V3(3.6, 5.2, 2.2), S, stoneM, "TallMerlon")
 	for _, wy in ipairs({73}) do
-		for _, ang in ipairs({-pi / 2 - 0.5, -pi / 2 + 0.5, 0, pi}) do
-			local pos = tc + V3(cos(ang) * (K.tallR + 0.1), wy, sin(ang) * (K.tallR + 0.1))
+		for _, ang in ipairs({-pi / 2 - pi / 4, -pi / 2 + pi / 4, 0, pi}) do
+			local ap = K.tallR * cos(pi / 16)
+			local pos = tc + V3(cos(ang) * (ap + 0.1), wy, sin(ang) * (ap + 0.1))
 			part(ctx, "Block", V3(2.8, 7, 0.6), CFrame.new(pos) * CFrame.Angles(0, -ang + pi / 2, 0), C.dark, M.Slate, "Slit")
 		end
 	end
@@ -398,7 +415,7 @@ function WC.build(scale)
 			idx += 1
 			local c = V3(sx * K.towerX, 0, sz * K.towerZ)
 			local nrm = V3(sx, 0, sz).Unit
-			local hip = (c + nrm * (K.towerR + K.legR * 0.35)) * sc
+			local hip = (c + nrm * (K.towerR * cos(pi / 16) + K.legR * 0.35)) * sc
 			hips[idx] = hip
 			homes[idx] = V3(hip.X * 1.04, 0, hip.Z)
 			CL.newLeg(legF, {
