@@ -32,14 +32,17 @@ ChalkLegs.VARIANTS = {
 function ChalkLegs.ensureVariants()
 	ChalkLegs.CHALK_VARIANT = "CL_ChalkV"
 	for name, v in pairs(ChalkLegs.VARIANTS) do
-		if not MS:FindFirstChild(name, true) then
-			local mv = Instance.new("MaterialVariant")
+		local mv = MS:FindFirstChild(name)
+		if not mv then
+			mv = Instance.new("MaterialVariant")
 			mv.Name = name
-			for k, val in pairs(v) do
-				pcall(function() mv[k] = val end)
-			end
-			mv.Parent = MS
 		end
+		for k, val in pairs(v) do
+			pcall(function()
+				if mv[k] ~= val then mv[k] = val end
+			end)
+		end
+		mv.Parent = MS
 	end
 end
 
