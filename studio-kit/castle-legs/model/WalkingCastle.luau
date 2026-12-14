@@ -435,7 +435,7 @@ function WC.build(scale)
 	local cfg = {
 		l1 = L / 2, l2 = L / 2, r = r, standH = 0.94 * L, S = 0.5 * L, w = 0.24, lift = 0.17 * L,
 		depth = abs(hips[3].Z - hips[1].Z), width = abs(hips[2].X - hips[1].X), sag = 0.03 * L, thump = 0.02 * L,
-		breathe = 0.004 * L, shakeAmt = 1, sitBackH = 0.36, sitTilt = 38, sitReach = 0.95, tipFrontH = 0.17, tipBackH = 0.5, tipReach = 0.88,
+		breathe = 0.004 * L, shakeAmt = 1, sitBackH = 0.42, sitTilt = 22, sitReach = 0.88, tipFrontH = 0.17, tipBackH = 0.5, tipReach = 0.88,
 	}
 	for k, v in pairs(cfg) do m:SetAttribute("cfg_" .. k, v) end
 	for i = 1, 4 do

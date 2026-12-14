@@ -902,7 +902,7 @@ function ChalkLegs.attach(building, opts)
 	local cfg = {
 		l1 = L / 2, l2 = L / 2, r = r, standH = 0.93 * L, S = opts.stride or 0.46 * L, w = 0.24, lift = 0.16 * L,
 		depth = abs(hipL[3].Z - hipL[1].Z), width = abs(hipL[2].X - hipL[1].X), sag = 0.03 * L, thump = 0.022 * L,
-		breathe = 0.004 * L, shakeAmt = 1, sitBackH = 0.36, sitTilt = 30, sitReach = 0.95, tipFrontH = 0.2, tipBackH = 0.5, tipReach = 0.9,
+		breathe = 0.004 * L, shakeAmt = 1, sitBackH = 0.42, sitTilt = 20, sitReach = 0.88, tipFrontH = 0.2, tipBackH = 0.5, tipReach = 0.9,
 	}
 	for k, v in pairs(cfg) do holder:SetAttribute("cfg_" .. k, v) end
 	for i = 1, 4 do
