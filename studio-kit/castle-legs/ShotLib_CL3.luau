@@ -416,16 +416,11 @@ mk(1152, "cl_noon", function(lt, dur, S, tt)
 end, {focus = 20})
 -- b3: 1153 = three ground-level snap cuts: a kid at a house corner, twins at another, a toddler whose doghouse stands up
 local function cornerOf(b, toward)
-  local hc = home(b); local _, size = b:GetBoundingBox()
-  local best, bd
-  for _, sx in ipairs({-1, 1}) do for _, sz in ipairs({-1, 1}) do
-    local c = (hc * CF(sx * size.X / 2, 0, sz * size.Z / 2)).Position
-    local dd = (c - toward).Magnitude; if not bd or dd < bd then best, bd = {c, sx, sz}, dd end
-  end end
-  local c = best[1]
-  local out = ((c - hc.Position) * V3(1, 0, 1)).Unit
-  local fn = hc:VectorToWorldSpace(V3(0, 0, best[3]))       -- the wall face normal on that corner's z side
-  return c, out, fn, hc
+  -- b3 v2: the front face of the building (its D attribute, as the old overhead used): c = front-left corner at ground, out = front normal
+  local hc = home(b); local D = b:GetAttribute("D") or 12; local Wd = b:GetAttribute("W") or 12
+  local c = (hc * CF(-Wd / 2 + 1.5, 0, D / 2)).Position
+  local fn = hc:VectorToWorldSpace(V3(0, 0, 1))
+  return c, fn, fn, hc
 end
 mk(1153, "cl_noon", function(lt, dur, S, tt)
   castleTown(tt)
@@ -446,13 +441,13 @@ mk(1153, "cl_noon", function(lt, dur, S, tt)
   local seg = (lt < 0.72) and 1 or ((lt < 1.44) and 2 or 3)
   local function kidAt(k, c, fn, out, side, u)
     if not k then return end
-    local p = c + fn * 1.5 + (out - fn * out:Dot(fn)).Unit * side
+    local p = c + fn * 1.5 - fn:Cross(UP) * side
     H.place(k, p, p - fn * 5); pose(k, add(P.drawLow, {rs = {0.4 * sin(tt * 12 + side), 0, 0}, neck = {0, rad(40 * side), 0}})); H.castFace(k, "grin", {x = 1})
   end
   if seg < 3 then
     local bb = S._b[seg] or bs[1]
     local c, out, fn = cornerOf(bb, ref)
-    local along = (out - fn * out:Dot(fn)).Unit
+    local along = -fn:Cross(UP)
     if seg == 1 then kidAt(act(S, "Kid1"), c, fn, out, -1.4)
     else kidAt(act(S, "Kid2"), c, fn, out, -1.2); kidAt(act(S, "Kid3"), c, fn, out, -3.0) end
     local cam = c + fn * 5.2 + along * 3.2 + UP * (seg == 1 and 1.3 or 2.4)
@@ -461,7 +456,7 @@ mk(1153, "cl_noon", function(lt, dur, S, tt)
   -- seg 3: the toddler and the doghouse in the next garden
   local bb = S._b[3] or bs[2]
   local c, out, fn = cornerOf(bb, ref)
-  local dp = c + out * 7 + fn * 2
+  local dp = c + fn * 6 - fn:Cross(UP) * 3
   if not S._dog then
     local F = X.sub("Shot"); local m = Instance.new("Model"); m.Name = "Doghouse"
     local wood, roof = C(196, 120, 70), C(180, 52, 44)
@@ -477,8 +472,8 @@ mk(1153, "cl_noon", function(lt, dur, S, tt)
   local u = sm(1.44, 1.85, lt); local st = sm(1.85, 2.25, lt)
   if S._dog.rig then pcall(function() S._dog.rig:pose({draw = u, stand = st, t = tt}) end) end
   local k = act(S, "Kid4")
-  if k then local p = dp + out * 2.6 + fn * 1.2; H.place(k, p, dp); pose(k, (st > 0.3) and P.cheer or add(P.drawLow, {rs = {0.4 * sin(tt * 12), 0, 0}})); H.castFace(k, (st > 0.3) and "laugh" or "grin", {x = 1}) end
-  local cam = dp + out * 6.5 - fn * 3.5 + UP * 1.4
+  if k then local p = dp + fn * 2.2 + fn:Cross(UP) * 2.4; H.place(k, p, dp); pose(k, (st > 0.3) and P.cheer or add(P.drawLow, {rs = {0.4 * sin(tt * 12), 0, 0}})); H.castFace(k, (st > 0.3) and "laugh" or "grin", {x = 1}) end
+  local cam = dp + fn * 7 + fn:Cross(UP) * 2.5 + UP * 1.8
   return look(cam, dp + UP * (1.6 + 1.6 * st)), 66
 end, {focus = 8, far = 0.05})
 
