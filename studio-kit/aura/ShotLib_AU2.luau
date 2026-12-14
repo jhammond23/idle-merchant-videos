@@ -259,10 +259,12 @@ mk(938, "au_night", function(lt, dur, S, t)
   local h = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
   local u = sm(0, dur, lt)
-  local cam = H.PRINCE + side * H.knob(1, 11) - dir * H.knob(2, 4) + V3(0, H.knob(3, 4.6), 0) + dir * 0.8 * u
-  local aim = H.PRINCE:Lerp(hb, H.knob(8, 0.42)) + V3(0, H.knob(5, 9), 0)
+  local cam = H.PRINCE + side * H.knob(1, 11) - dir * H.knob(2, 4) + V3(0, H.knob(3, 4.6), 0) + dir * 0.6 * u
+  -- aim on the bisector of the two boys (prince near at one edge, the boy far at the other), tilted up for the arc
+  local uP = (H.PRINCE + V3(0, 3, 0) - cam).Unit; local uB = (H.heroAt(t) + V3(0, 2.5, 0) - cam).Unit
+  local aim = cam + (uP + uB).Unit * 10 + V3(0, H.knob(5, 2.2), 0)
   clearLine({{cam, H.heroAt(t)}, {cam, H.PRINCE}}, 3.5)
-  return look(cam, aim), H.knob(7, 88), 0.0006
+  return look(cam, aim), H.knob(7, 92), 0.0006
 end, {far = 0.05, focus = 24, focusR = 60, camClear = 7, over = {dof = false, bloom = 0.25, bthr = 1.9}})
 mk(939, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero", "Prince"})
@@ -279,10 +281,12 @@ mk(939, "au_night", function(lt, dur, S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local h = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
-  local cam = hb + dir * H.knob(1, 6.5) - side * H.knob(2, 3.2) + V3(0, H.knob(3, 1.5), 0)
-  local aim = hb:Lerp(H.PRINCE, H.knob(8, 0.3)) + V3(0, H.knob(5, 4.5), 0)
+  local cam = hb + dir * H.knob(1, 4) - side * H.knob(2, 7) + V3(0, H.knob(3, 1.8), 0)
+  -- the boy near at one edge, the prince far at the other (not behind him): aim on the bisector, tilted up for the falling crown
+  local uP = (H.PRINCE + V3(0, 3, 0) - cam).Unit; local uB = (hb + V3(0, 2.5, 0) - cam).Unit
+  local aim = cam + (uP + uB).Unit * 10 + V3(0, H.knob(5, 2.6), 0)
   clearLine({{cam, H.PRINCE}, {cam, hb}}, 3.5)
-  return look(cam, aim), H.knob(7, 74), 0.0004
+  return look(cam, aim), H.knob(7, 86), 0.0004
 end, {far = 0.0, focus = 8, focusR = 60, camClear = 4, over = {dof = false, bloom = 0.25, bthr = 1.9}})
 
 local LECT = K.O.lectern
@@ -327,12 +331,12 @@ mk(943, "au_night", function(lt, dur, S, t)
   local bb = act(S, "BlankBook"); if bb then bb:PivotTo(CF(0, -400, 0)) end
   -- the camera: low over the book from the lectern side, her shoes at the edge; from 1.35 s a slow tilt up toward the boy far off
   local side = V3(toH.Z, 0, -toH.X)
-  local cam = BP - toH * H.knob(1, 2.3) + side * H.knob(2, 0.5) + V3(0, H.knob(3, 1.9), 0)
+  local cam = BP - toH * lerp(H.knob(1, 2.3), 1.9, sm(0, dur, lt)) + side * H.knob(2, 0.5) + V3(0, lerp(H.knob(3, 1.9), 1.6, sm(0, dur, lt)), 0)
   local up = sm(H.knob(12, 1.35), dur, lt)
-  local aim = (BP + toH * 0.4):Lerp(hp + V3(0, 3.2, 0), up * H.knob(13, 0.55))
+  local aim = (BP + toH * 0.4):Lerp(hp + V3(0, 3.2, 0), up * H.knob(13, 0))   -- V4 filmed: no tilt (it ended on grey backs); a slow push on the page
   local sf = H.starfall(); X.starfallSet(sf, BP, 4 + lt, {mult = 1.3, radius = 7, t = t})
   return look(cam, aim), H.knob(7, 52), 0.0004
-end, {far = 0.45, focus = function(lt, dur) return lerp(2.4, 18, sm(1.35, dur, lt)) end, focusR = 1.6, camClear = 4})
+end, {far = 0.45, focus = function(lt, dur) return lerp(2.6, 2.3, sm(0, dur, lt)) end, focusR = 1.6, camClear = 4})
 
 local STOP0 = K.O.stop
 -- ===================== Gate 3: 934 936 940 941 942 944 945 =====================
