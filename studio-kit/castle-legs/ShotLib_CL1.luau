@@ -124,7 +124,7 @@ end, {focus = 7, init = function(S) end})
 -- ===== the horse wall (1114, 1115) =====
 local function horse(S, tt, rear, wash)
   local F = wallFace("HorseWall")
-  local D = H.drawing("horse", "horse", F * CF(0, 6.2, 0), 1.55, {w = 0.34, seed = 11})
+  local D = H.drawing("horse", "horse", F * CF(0, 7.2, 0), 1.45, {w = 0.36, seed = 11})
   X.setDrawing(D, {t = tt, rear = rear, wash = wash})
   return F
 end
@@ -149,7 +149,9 @@ local function swing(g, e)
   pose(g, mix(SWB, SWF, e))
 end
 L.swing, L.bucketCF = swing, bucketCF
-local LAWK = {"Guard1", "Guard2", "Kid2", "Kid6"}
+local LAWK = {"Guard1", "Guard2", "Kid2"}
+-- frontal on the wall so the horse reads; the guards stand either side in profile and swing their buckets across the frame;
+-- the kid stands small in front with her chalk hidden behind her back
 mk(1114, "cl_noon", function(lt, dur, S, tt)
   castleHome(tt, true)
   H.park(S, LAWK)
@@ -157,33 +159,28 @@ mk(1114, "cl_noon", function(lt, dur, S, tt)
   local wash = 0.5 * sm(hit[1], dur + 0.3, lt)
   local F = horse(S, tt, (1 - sm(hit[1], hit[1] + 0.45, lt)) * (0.65 + 0.35 * sin(tt * 2.5)), wash)
   local R, N = F.RightVector, F.LookVector
-  local camP = F.Position + R * knob(1, -7.5) + N * knob(2, 21) + UP * knob(3, 2.6)
-  local aimP = F.Position + R * knob(4, -0.3) + N * 2.5 + UP * knob(5, 5.4)
-  local fwd = ((aimP - camP) * V3(1, 0, 1)).Unit; local rt = fwd:Cross(UP)
-  local function spot(f, r) local q = camP + fwd * f + rt * r; return V3(q.X, F.Position.Y, q.Z) end
-  local gs = {spot(knob(6, 13.5), knob(7, 0.4)), spot(knob(8, 15.0), knob(9, 4.2))}
   for i, nm in ipairs({"Guard1", "Guard2"}) do
     local g = act(S, nm)
     if g then
-      local tgt = F.Position + R * (i == 1 and -1.0 or 2.2) + UP * (i == 1 and 6.2 or 8.0) + N * 0.25
-      H.place(g, gs[i], V3(tgt.X, gs[i].Y, tgt.Z))
+      local sd = (i == 1) and -1 or 1
+      local gp = F.Position + R * sd * knob(1, 5.8) + N * knob(2, 3.8)
+      local tgt = F.Position + R * sd * 1.2 + UP * (i == 1 and 6.6 or 8.2) + N * 0.25
+      H.place(g, gp, V3(tgt.X, gp.Y, tgt.Z))
       local rel = hit[i] - 0.4
       swing(g, sm(rel - 0.5, rel + 0.08, lt))
       H.castFace(g, "angry")
       local st = H.ensure("Stream" .. i, function(f) return X.stream(f, "Stream") end)
       local from = (bucketCF(g:GetPivot(), 0.62) * CF(0, 1.0, 0)).Position
-      X.setStream(st, from, tgt, (lt - rel) / 0.4, 1.8, 2.4, 0.6)
+      X.setStream(st, from, tgt, (lt - rel) / 0.4, 1.8, 2.6, 0.6)
       local sp = H.ensure("Splash" .. i, function(f) return X.splashEmitter(f, "Splash") end)
       if lt >= rel + 0.4 and not S["_hit" .. i] then S["_hit" .. i] = true; sp.Position = tgt; X.emit(sp, 80) end
     end
   end
-  -- the kid who still has chalk: in the near foreground, back to us, her chalk hidden behind her back
   local k = act(S, "Kid2")
-  if k then local q = spot(knob(10, 8.0), knob(11, -2.5)); H.place(k, q, F.Position + R * -1.5 + N * 1.5); pose(k, add(P.handsBack, {neck = {0.3, 0.15, 0}})); H.castFace(k, "scared", {x = 1}) end
-  local k6 = act(S, "Kid6")
-  if k6 then local q = spot(11, -4.6); H.place(k6, q, F.Position); pose(k6, P.gasp); H.castFace(k6, "scared", {x = 1}) end
-  return look(camP + rt * 0.6 * (lt / dur), aimP), knob(12, 68)
-end, {focus = 15, far = 0.06, init = function(S) H.clearDrawings() end})
+  if k then local q = F.Position + R * knob(3, 1.5) + N * knob(4, 9.5); H.place(k, q, F.Position + R * 1.0); pose(k, add(P.handsBack, {neck = {0.3, 0.1, 0}})); H.castFace(k, "scared", {x = 1}) end
+  local cam = F.Position + N * knob(5, 20) + R * (knob(6, 0.6) + 0.5 * lt / dur) + UP * knob(7, 4)
+  return look(cam, F.Position + N * 1 + R * 0.6 + UP * knob(8, 7)), knob(9, 70)
+end, {focus = 16, far = 0.06, init = function(S) H.clearDrawings() end})
 H.SLOWMO[1114] = {k = 0.8}
 mk(1115, "cl_noon", function(lt, dur, S, tt)
   castleHome(tt, true)
@@ -211,8 +208,8 @@ mk(1115, "cl_noon", function(lt, dur, S, tt)
   local k = act(S, "Kid2")
   local kp = F.Position + R * knob(1, -1.6) + N * knob(2, 5.2)
   if k then H.place(k, kp, F.Position + R * -1.0); pose(k, add(P.handsBack, {neck = {0.35, 0, 0}})); H.castFace(k, "sad", {x = 1}) end
-  local cam = kp + R * knob(3, 1.5) + N * knob(4, 2.3) + UP * knob(5, 1.3)
-  return look(cam, F.Position + R * knob(6, 0.8) + UP * lerp(knob(7, 6.0), knob(8, 4.0), lt / dur)), knob(9, 70)
+  local cam = kp + R * knob(3, 0.7) + N * knob(4, 2.6) + UP * knob(5, 1.2)
+  return look(cam, F.Position + R * knob(6, -0.5) + UP * lerp(knob(7, 6.0), knob(8, 4.0), lt / dur)), knob(9, 70)
 end, {focus = 3, far = 0.12})
 
 -- ===== 1120: "Only the prince is allowed to draw big," -- gold strokes across the paving, seen from high overhead =====

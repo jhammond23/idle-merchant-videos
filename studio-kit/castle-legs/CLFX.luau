@@ -93,7 +93,6 @@ local MSv = game:GetService("MaterialService")
 local function mkP(m, shape, col, mat)
   local p = Instance.new("Part"); p.Shape = shape; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
   p.Material = mat or M.Salt; p.Color = col; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
-  if (mat == nil or mat == M.Salt) and MSv:FindFirstChild("CL_ChalkV") then pcall(function() p.MaterialVariant = "CL_ChalkV" end) end
   p.Size = V3(0.3, 0.3, 0.3); p.CFrame = CF(0, -500, 0); p.Parent = m
   return p
 end
@@ -326,9 +325,9 @@ function X.stream(par, name, n)
   local segs = {}
   for i = 1, n do
     local w = Instance.new("Part"); w.Shape = Enum.PartType.Cylinder; w.Name = "Jet"; w.Anchored = true; w.CanCollide = false; w.CanQuery = false; w.CanTouch = false; w.CastShadow = false
-    w.Material = M.Glass; w.Color = C(140, 200, 238); w.Transparency = 0.38; w.Size = V3(1, 1, 1); w.CFrame = CF(0, -500, 0); w.Parent = F
+    w.Material = M.SmoothPlastic; w.Color = C(150, 205, 242); w.Transparency = 0.5; w.Size = V3(1, 1, 1); w.CFrame = CF(0, -500, 0); w.Parent = F
     local f = Instance.new("Part"); f.Shape = Enum.PartType.Cylinder; f.Name = "Foam"; f.Anchored = true; f.CanCollide = false; f.CanQuery = false; f.CanTouch = false; f.CastShadow = false
-    f.Material = M.SmoothPlastic; f.Color = C(240, 248, 255); f.Transparency = 0.45; f.Size = V3(1, 1, 1); f.CFrame = CF(0, -500, 0); f.Parent = F
+    f.Material = M.SmoothPlastic; f.Color = C(242, 250, 255); f.Transparency = 0.3; f.Size = V3(1, 1, 1); f.CFrame = CF(0, -500, 0); f.Parent = F
     segs[i] = {w, f}
   end
   local head = Instance.new("Part"); head.Name = "Head"; head.Anchored = true; head.CanCollide = false; head.CanQuery = false; head.CanTouch = false; head.Transparency = 1; head.Size = V3(0.4, 0.4, 0.4); head.Parent = F
@@ -350,7 +349,7 @@ function X.setStream(S, a, b, u, w, arc, len)
     local L = (p1 - p0).Magnitude
     if vis and L > 0.02 then
       local ww = w * (0.45 + 0.75 * (x0 + x1) / 2) * (1 - 0.35 * (1 - (i / n)) * (u > 1 and 1 or 0))
-      sg[1].Size = V3(L * 1.25, ww, ww * 0.75); sg[2].Size = V3(L * 1.3, ww * 0.42, ww * 0.32)
+      sg[1].Size = V3(L * 1.02, ww, ww * 0.75); sg[2].Size = V3(L * 1.02, ww * 0.38, ww * 0.3)
       local cf = CFrame.lookAt((p0 + p1) / 2, p1) * ANG(0, rad(90), 0)
       Pl[#Pl + 1] = sg[1]; Cl[#Cl + 1] = cf; Pl[#Pl + 1] = sg[2]; Cl[#Cl + 1] = cf * CF(0, ww * 0.12, 0)
     else
