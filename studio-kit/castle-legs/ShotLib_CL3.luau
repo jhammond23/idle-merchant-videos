@@ -150,8 +150,8 @@ mk(1133, "cl_noon", function(lt, dur, S, tt)
   local h = act(S, "Hero")
   local top = attCF(m, "TowerTop"); if h and top then H.place(h, top.Position, top.Position + V3(0, 0, 10)); pose(h, P.cheer); H.heroFace(h, "joy") end
   local c = O + V3(0, 0, -75 + d)
-  local cam = c + V3(165, 150, 70 + 14 * lt)      -- b4: level with the body (was below it: dark underside), the castle strides over the roofs
-  return look(cam, c + V3(0, 105, 12)), 54
+  local cam = c + V3(290, 150, 150 + 16 * lt)      -- b4: wide, level with the body's bottom (was below it: dark underside): the whole castle strides over the roofs
+  return look(cam, c + V3(0, 95, 20)), 50
 end, {focus = 150, far = 0})
 
 -- ===== 1134: "Every step left a footprint" -- the chalk foot slams down into a field =====
