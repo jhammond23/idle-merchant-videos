@@ -38,7 +38,7 @@ L.kingAtWindow = kingAtWindow
 -- ===== 1101 FRAME 0: low beside the kid, chalk raised; the castle mid-step over the town, a leg lifting, the king tiny in his window =====
 mk(1101, "cl_f0", function(lt, dur, S, tt)
   H.park(S, {"Hero", "King"})
-  local root = CF(SQ + V3(knob(1, 0), 0, knob(2, -10))) * ANG(0, pi, 0)
+  local root = CF(SQ + V3(knob(1, 0), 0, knob(2, -50))) * ANG(0, pi, 0)
   local d0 = knob(3, 15)
   local m = H.castlePose(root, {draw = 1, stand = 1, sit = 0, walk = d0 + lt * knob(4, 9), t = tt, eyes = 1, wag = 0.7, dust = 1, mood = "happy"})
   kingAtWindow(S, m, {face = "angry", pose = P.shoutFist})
@@ -47,15 +47,15 @@ mk(1101, "cl_f0", function(lt, dur, S, tt)
   H.crowd("Main", tt, "gasp", {lookAt = SQ + V3(0, 150, -10)})
   local h = act(S, "Hero")
   local hp = SQ + V3(knob(5, 2), 0, knob(6, 150))
-  local camP = hp + V3(knob(7, 4.6), knob(8, 1.0), knob(9, 5.4))
+  local camP = hp + V3(knob(7, 2.0), knob(8, 1.6), knob(9, 6.6))
   if h then
     local toCam = V3(camP.X - hp.X, 0, camP.Z - hp.Z).Unit
-    local faceDir = (CFrame.fromAxisAngle(V3(0, 1, 0), rad(knob(10, 38))) * toCam)
+    local faceDir = (CFrame.fromAxisAngle(V3(0, 1, 0), rad(knob(10, 35))) * toCam)
     H.place(h, hp, hp + faceDir * 10)
     pose(h, add(P.chalkUp, {neck = {0.08, rad(knob(11, -12)), 0}}))
     H.heroFace(h, "grin", {look = Vector2.new(-0.5, 0.05)})
   end
-  local aim = hp + V3(knob(13, -4), knob(14, 46), knob(15, -120))
+  local aim = hp + V3(knob(13, 3), knob(14, 52), knob(15, -120))
   local push = 1 - 0.06 * (lt / dur)
   local cam = aim + (camP - aim) * (1 + (push - 1) * 0.3)
   local fl = H.ensure("F0Flecks", function(fo) local a = X.flecks(fo, "Flecks", CF(), V3(14, 1, 14), 40); return a end)
