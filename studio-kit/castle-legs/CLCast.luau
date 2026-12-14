@@ -964,7 +964,7 @@ function CA.sister(par, pos, face, o)
   CA.skinHands(m, skin)
   local l = sz(m, "LowerTorso"); local u = sz(m, "UpperTorso")
   local legL = sz(m, "LeftUpperLeg").Y + sz(m, "LeftLowerLeg").Y
-  CA.panelSkirt(m, "LowerTorso", l.Y * 0.5, math.max(l.X, l.Z) * 0.56, l.Y * 0.6 + legL * 0.55, 11, 20, Y, {inner = Y2})
+  CA.panelSkirt(m, "LowerTorso", l.Y * 0.5, math.max(l.X, l.Z) * 0.56, l.Y * 0.6 + legL * 0.78, 12, 22, Y, {inner = Y2})
   local wb = part(m, "Waistband", V3(l.Y * 0.28, math.max(l.X, l.Z) * 1.16, math.max(l.X, l.Z) * 1.16), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "LowerTorso", wb, CF(0, l.Y * 0.42, 0) * ANG(0, 0, rad(90)))
   local col = part(m, "Collar", V3(0.1, math.max(u.X, u.Z) * 0.6, math.max(u.X, u.Z) * 0.6), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "UpperTorso", col, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
   for _, d in ipairs(m:GetDescendants()) do if d:IsA("Clothing") or d:IsA("ShirtGraphic") or d:IsA("SurfaceAppearance") or d:IsA("Decal") and d.Name ~= "face" then d:Destroy() end end
@@ -990,9 +990,9 @@ function CA.panelSkirt(m, limbName, yTop, r0, len, tilt, n, col, o)
       CA.weld(m, limbName, tb, off * CF(0, -len * 0.36, -0.02))
     end
   end
-  local pr = r0 + len * math.sin(a) * 0.45
-  local pt = part(m, "Petticoat", V3(len * 0.8, pr * 2, pr * 2), CF(), o.inner or col, M.Fabric, CYLT)
-  CA.weld(m, limbName, pt, CF(0, yTop - len * 0.42, 0) * ANG(0, 0, rad(90)))
+  local pr = r0 * 0.97
+  local pt = part(m, "Petticoat", V3(len * 0.55, pr * 2, pr * 2), CF(), o.inner or col, M.Fabric, CYLT)
+  CA.weld(m, limbName, pt, CF(0, yTop - len * 0.28, 0) * ANG(0, 0, rad(90)))
 end
 -- the rig renders each hand in its upper arm's colour: hide the real hands and weld plain skin copies over them
 function CA.skinHands(m, skin)
