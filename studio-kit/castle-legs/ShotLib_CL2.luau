@@ -41,10 +41,10 @@ mk(1101, "cl_f0", function(lt, dur, S, tt)
   H.park(S, {"Hero", "King"})
   local wc = H.wc()
   local hp = SQ + V3(knob(5, 2), 0, knob(6, 150))
-  local camP = hp + V3(knob(7, 0.7), knob(8, 1.5), knob(9, 6.2))
+  local camP = hp + V3(knob(7, 0.7), knob(8, 1.5), knob(9, 9.5))
   local fwd = V3(knob(1, 0.05), 0, -1).Unit
   local rgt = fwd:Cross(UP)
-  local footT = camP + fwd * knob(2, 52) + rgt * knob(3, 14)
+  local footT = camP + fwd * knob(2, 52) + rgt * knob(3, 20)
   footT = V3(footT.X, SQ.Y, footT.Z)
   if not S._f0 and wc then
     local r0 = CF(footT) * ANG(0, rad(knob(4, 180)), 0)
@@ -72,9 +72,9 @@ mk(1101, "cl_f0", function(lt, dur, S, tt)
     pose(h, add(P.chalkUp, {neck = {0.12, rad(knob(15, -10)), 0}}))
     H.heroFace(h, "joy", {look = Vector2.new(-0.45, 0.1)})
   end
-  local pitch = rad(knob(12, 38))
+  local pitch = rad(knob(12, 33))
   local cam = camP + fwd * (lt * 1.1)
-  local aim = cam + (fwd * math.cos(pitch) + UP * math.sin(pitch)) * 100 + rgt * knob(16, 6)
+  local aim = cam + (fwd * math.cos(pitch) + UP * math.sin(pitch)) * 100 + rgt * knob(16, 10)
   local th = lt - tP
   if th > 0 then local a = 0.32 * math.exp(-th * 7); cam = cam + V3(sin(tt * 53) * a, sin(tt * 71) * a, 0) end
   local fl = H.ensure("F0Flecks", function(fo) local a = X.flecks(fo, "Flecks", CF(), V3(14, 1, 14), 40); return a end)
@@ -125,7 +125,7 @@ end, {focus = function(lt, dur) return lerp(200, 8, sm(0, 1, lt / dur)) end})
 mk(1105, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
   local m = H.castlePose(HOME, {draw = lerp(0.04, 0.25, sm(0, 0.85, lt / dur)), stand = 0, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0, bridge = 0, tip = 0, wobble = 0})
-  local cf = atLine(S, m, 1, lt, {face = "focus", out = 1.0, side = 6.5 - 1.2 * lt / dur, up = 2.6})
+  local cf = atLine(S, m, 1, lt, {face = "focus", out = 1.0, side = 6.5 - 1.2 * lt / dur, up = 3.4, aimY = 1.5})
   return cf, 50
 end, {focus = 7})
 
