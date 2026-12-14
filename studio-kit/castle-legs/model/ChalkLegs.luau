@@ -380,7 +380,7 @@ end
 local CL_smoother = smoother
 local function profile(seed, s)
 	-- hand-drawn width: slow swell + a little fast wobble, a touch heavier where the stroke started and ended
-	local w = 1 + 0.2 * noise(seed, s * 2.6, 0.31) + 0.1 * noise(seed + 17.7, s * 8.3, 0.77) + 0.05 * noise(seed + 3.3, s * 23, 0.5)
+	local w = 1 + 0.22 * noise(seed, s * 2.6, 0.31) + 0.1 * noise(seed + 17.7, s * 6.1, 0.77)
 	w += 0.10 * math.exp(-s * 18) + 0.08 * math.exp(-(1 - s) * 14)
 	return w
 end
