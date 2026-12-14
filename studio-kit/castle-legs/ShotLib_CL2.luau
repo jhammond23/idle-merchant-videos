@@ -127,7 +127,7 @@ end
 -- ===== b4 THE FOUR LINES (1104-1106): four fat white chalk strokes on the cream plinth at the foot of the front wall (between the
 -- gate and the front-left tower, sunny south face). The kid crouches on the tower side facing along the wall; his chalk tip is kept
 -- on the growing stroke end by feedback (body slides along the wall, arm pitch). Stroke 1 is nearest the camera, stroke 4 nearest him.
-local FL = {dx = 0.95, w = 0.44, n = 9}
+local FL = {dx = 0.95, w = 0.34, n = 8}
 local function flGeo()
   local pl = K.O.plat
   local face = pl.Z + 33.8 + 0.06
@@ -140,13 +140,16 @@ local function fourLines(S, st, tt)
   local F = S._flF
   if not (F and F.Parent) then
     F = K.folder("B4Lines", X.sub("Shot")); S._flF = F; S._flP = {}
+    local wh = Color3.fromRGB(255, 255, 255)
     for i = 1, 4 do
       S._flP[i] = {}
       for j = 1, FL.n do
-        local c = K.part(F, "L" .. i .. "_" .. j, V3(FL.w, 0.4, 0.14), CF(), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic); c.CastShadow = true
-        local g = K.part(F, "G" .. i .. "_" .. j, V3(FL.w * 0.55, 0.4, 0.1), CF(), Color3.fromRGB(240, 240, 236), Enum.Material.Salt); g.Transparency = 0.25; g.CastShadow = false
-        S._flP[i][j] = {c, g}
+        local c = K.part(F, "L" .. i .. "_" .. j, V3(FL.w, 0.4, 0.06), CF(), wh, Enum.Material.SmoothPlastic); c.CastShadow = false
+        local d = K.part(F, "J" .. i .. "_" .. j, V3(0.06, FL.w, FL.w), CF(), wh, Enum.Material.SmoothPlastic, Enum.PartType.Cylinder); d.CastShadow = false
+        S._flP[i][j] = {c, d}
       end
+      local d0 = K.part(F, "J" .. i .. "_0", V3(0.06, FL.w, FL.w), CF(), wh, Enum.Material.SmoothPlastic, Enum.PartType.Cylinder); d0.CastShadow = false
+      S._flP[i][0] = {nil, d0}
     end
   end
   local Lh = yT - yB
@@ -158,22 +161,24 @@ local function fourLines(S, st, tt)
     local function at(y)
       local k = (yT - y) / Lh
       local wx = wr * 0.42 * sin(k * 7.5 - tt * 11 + i) * (0.35 + 0.65 * k)
-      local wz = sw * 0.55 * sin(math.pi * clamp(k, 0, 1))
-      return V3(x0 + wx + 0.05 * sin(k * 9 + i * 2.1), y, zf + 0.07 + wz)
+      local wz = sw * 0.5 * sin(math.pi * clamp(k, 0, 1))
+      return V3(x0 + wx, y, zf + 0.04 + wz)
     end
+    local w = FL.w * (1 + 1.2 * sw)
+    local d0 = S._flP[i][0][2]
+    if u <= 0.001 then d0.Transparency = 1 else d0.Transparency = 0; d0.Size = V3(0.06 + 0.2 * sw, w * 1.08, w * 1.08); d0.CFrame = CF(at(yT)) * ANG(0, -pi / 2, 0) end
     for j = 1, FL.n do
-      local c, g = S._flP[i][j][1], S._flP[i][j][2]
+      local c, d = S._flP[i][j][1], S._flP[i][j][2]
       local ya = yT - (j - 1) * Lh / FL.n
       local yb = yT - j * Lh / FL.n
-      if u <= 0.001 or ya <= yEnd + 0.01 then c.Transparency = 1; g.Transparency = 1
+      if u <= 0.001 or ya <= yEnd + 0.01 then c.Transparency = 1; d.Transparency = 1
       else
         yb = math.max(yb, yEnd)
-        local pa, pb = at(ya + 0.04), at(yb - 0.04)
+        local pa, pb = at(ya), at(yb)
         local mid = (pa + pb) / 2; local len = (pa - pb).Magnitude
-        local w = FL.w * (1 + 1.3 * sw) * (1 + 0.08 * sin(j * 1.7 + i))
         local cf = CFrame.lookAt(mid, mid + V3(0, 0, 1), (pa - pb).Unit)
-        c.Size = V3(w, len, 0.14 + 0.25 * sw); c.CFrame = cf; c.Transparency = 0
-        g.Size = V3(w * 0.5, len * 0.9, 0.1); g.CFrame = cf * CF(w * 0.28 * ((j % 2 == 0) and 1 or -1), 0, 0.06 + 0.12 * sw); g.Transparency = 0.3
+        c.Size = V3(w, len, 0.06 + 0.2 * sw); c.CFrame = cf; c.Transparency = 0
+        d.Size = V3(0.06 + 0.2 * sw, w, w); d.CFrame = CF(pb) * ANG(0, -pi / 2, 0); d.Transparency = 0
       end
     end
   end
@@ -218,10 +223,10 @@ mk(1104, "cl_noon", function(lt, dur, S, tt)
   local tgt = V3(xs(1), yT - u1 * (yT - yB) + ((u1 <= 0) and 0.1 or 0), zf + 0.14)
   flKid(S, tgt, lt, {i = 1, bi = 0.6 + 0.4 * u1, face = "grin", yaw = 0.25})
   local sc = V3(xs(1) - 0.9, yB + 1.05, zf)
-  local camE = sc + V3(-3.6, 1.1, 5.4)
+  local camE = sc + V3(-3.9, 0.9, 5.9)
   local u = sm(-0.45, 1.05, lt)
   local cam = camE + V3(-6, 38, 70) * (1 - u) ^ 1.6
-  local aim = lerp(K.O.plat + V3(14, 30, 30), sc + V3(0.6, 0.35, 0), u)
+  local aim = lerp(K.O.plat + V3(14, 30, 30), sc + V3(0.9, -0.2, 0), u)
   return look(cam, aim), lerp(62, 46, u)
 end, {focus = function(lt, dur) return lerp(70, 6, sm(-0.45, 1.05, lt)) end})
 
@@ -239,8 +244,8 @@ mk(1105, "cl_noon", function(lt, dur, S, tt)
   flKid(S, (not done) and tgt or nil, lt, {i = i, bi = done and 4 or (i - 1 + u), face = done and "grin" or "focus", yaw = done and 0.45 or 0.2, lift = done and 0.1 or -0.1,
     pose = done and add(P.drawLow, {rs = {2.2, 0, 0.3}, re = {0.3, 0, 0}}) or nil})
   local sc = V3(xs(2.5), yB + 1.05, zf)
-  local cam = sc + V3(-3.9 - 0.5 * lt, 1.25, 5.6)
-  return look(cam, sc + V3(0.55, 0.45, 0)), 50
+  local cam = sc + V3(-4.4 - 0.5 * lt, 1.0, 6.4)
+  return look(cam, sc + V3(0.8, -0.2, 0)), 50
 end, {focus = 6})
 
 -- ===== 1106: "lines at the bottom of the wall." -- b4: four white strokes side by side, the kid grinning at us; the fourth stroke
@@ -255,8 +260,8 @@ mk(1106, "cl_noon", function(lt, dur, S, tt)
     pose = add(P.drawLow, {rs = {2.3 + 0.15 * sin(tt * 9), 0, 0.3}, re = {0.3, 0, 0}})})
   local sc = V3(xs(2.5), yB + 1.1, zf)
   local pu = sm(0.3, 1.7, lt)
-  local cam = sc + V3(lerp(-2.6, -2.2, pu), lerp(1.4, 1.0, pu), lerp(6.6, 4.6, pu))
-  return look(cam, lerp(sc + V3(0.3, 0.5, 0), V3(xs(4), yB + 1.2, zf), pu)), 52
+  local cam = sc + V3(lerp(-2.8, -2.0, pu), lerp(1.2, 0.9, pu), lerp(7.2, 5.4, pu))
+  return look(cam, lerp(sc + V3(0.6, -0.25, 0), V3(xs(4) + 0.2, yB + 0.9, zf), pu)), 52
 end, {focus = 6})
 
 -- ===== 1108: "and the whole castle stood up," -- extreme low from behind the kid on the moat bank: the castle rises past the frame =====
