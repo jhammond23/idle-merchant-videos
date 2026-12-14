@@ -48,7 +48,7 @@ function S.update(m, t)
 	local stand = seg(t, 1.8, 5.0)
 	WC.pose(m, {
 		t = t, draw = seg(t, 0.15, 1.75), stand = stand, walk = walkFn(t), stop = seg(t, 9.2, 9.8), sit = seg(t, 9.8, 11.3),
-		eyes = eyes, blink = (t > 3) and WC.autoBlink(t, 0.4) or 0, look = camPos, mood = mood,
+		awake = seg(t, 1.9, 2.7), eyes = eyes, blink = (t > 3) and WC.autoBlink(t, 0.4) or 0, look = camPos, mood = mood,
 		bridge = WC.flop(seg(t, 10.3, 11.4)), wag = smooth(seg(t, 10.6, 11.2)), flagYaw = 60, dust = 1,
 	})
 	WC.fx(m, walkFn, t, {t0 = 5.2})
