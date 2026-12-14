@@ -22,8 +22,8 @@ ChalkLegs.GOLD = Color3.fromRGB(255, 193, 58)
 -- Generated MaterialVariants (filled after generation; recreated in any place that lacks them)
 ChalkLegs.VARIANTS = {
 	CL_Stone = {BaseMaterial = Enum.Material.Brick, MaterialPattern = Enum.MaterialPattern.Regular, StudsPerTile = 26,
-		ColorMap = "rbxassetid://127358708565372", NormalMap = "rbxassetid://138007865534459",
-		RoughnessMap = "rbxassetid://78068873470343", MetalnessMap = "rbxassetid://99072858211140"},
+		ColorMap = "rbxassetid://131870488506314", NormalMap = "rbxassetid://109727550066654",
+		RoughnessMap = "rbxassetid://126260652745161", MetalnessMap = "rbxassetid://75420647319361"},
 	CL_ChalkV = {BaseMaterial = Enum.Material.Plaster, MaterialPattern = Enum.MaterialPattern.Organic, StudsPerTile = 10,
 		ColorMap = "rbxassetid://82999210955866", NormalMap = "rbxassetid://80957441408713",
 		RoughnessMap = "rbxassetid://116392038898965", MetalnessMap = "rbxassetid://139312174781106"},
@@ -278,6 +278,20 @@ local function dustEmitter(parent, rate, scale)
 end
 ChalkLegs.dustEmitter = dustEmitter
 
+-- soft white chalk glow: one Highlight over a whole leg set (Roblox shows at most 31 Highlights at once)
+function ChalkLegs.glow(adornee, parent, fill, outline, color)
+	local h = Instance.new("Highlight")
+	h.Name = "ChalkGlow"
+	h.Adornee = adornee
+	h.FillColor = color or Color3.new(1, 1, 1)
+	h.FillTransparency = fill or 0.55
+	h.OutlineColor = color or Color3.new(1, 1, 1)
+	h.OutlineTransparency = outline or 0.4
+	h.DepthMode = Enum.HighlightDepthMode.Occluded
+	h.Parent = parent or adornee
+	return h
+end
+
 ------------------------------------------------------------------ Leg
 -- spec fields: i, hipL, topL (body-local Vector3), l1, l2, r, seed, n (segments), lite, dust (rate), footW, footL
 local FOOT = {{0, 0}, {-0.45, -0.10}, {0.45, -0.27}, {-0.50, -0.45}, {0.50, -0.62}, {-0.40, -0.78}, {0.28, -0.90}}
@@ -390,7 +404,7 @@ function Leg:solve(a, P, C)
 		end
 	end
 	local raw = {top, hip, knee, ankle}
-	local fil = {nil, min(r * 2.2, 0.35 * (top - hip).Magnitude + r), 0.2 * min(s.l1, s.l2) * g + r * 0.5}
+	local fil = {nil, min(r * 2.2, 0.35 * (top - hip).Magnitude + r), 0.09 * min(s.l1, s.l2) * g + r * 0.6}
 	local pts = roundResample(raw, fil, s.n, self.pts)
 	local n = s.n
 	local wet = a.wet or 0
@@ -407,7 +421,7 @@ function Leg:solve(a, P, C)
 		for k = 1, n - 1 do
 			local u = k / n
 			local env = sin(pi * u) * smooth(u / 0.25) * g
-			pts[k + 1] = pts[k + 1] + (rv * noise(s.seed + 31.1, u * 2.6, 0.5) + lv * 0.6 * noise(s.seed + 47.3, u * 2.1, 0.2)) * (r * 0.9 * env)
+			pts[k + 1] = pts[k + 1] + (rv * noise(s.seed + 31.1, u * 2.6, 0.5) + lv * 0.6 * noise(s.seed + 47.3, u * 2.1, 0.2)) * (r * 0.55 * env)
 		end
 	end
 	local upto = (g <= 0.0005) and (a.draw or 1) or 1
@@ -897,6 +911,7 @@ function ChalkLegs.attach(building, opts)
 		p.Anchored = true
 		p:SetAttribute("CLoff", base:ToObjectSpace(p.CFrame))
 	end
+	if opts.glow ~= false then ChalkLegs.glow(holder, holder) end
 	holder:SetAttribute("Building", building.Name)
 	holder.Parent = opts.parent or building
 	local ov = Instance.new("ObjectValue")

@@ -21,7 +21,7 @@ local UP = Vector3.yAxis
 
 -- colours / materials
 local C = {
-	stone = Color3.fromRGB(255, 234, 198), trim = Color3.fromRGB(243, 235, 214), base = Color3.fromRGB(198, 183, 158),
+	stone = Color3.fromRGB(255, 244, 224), trim = Color3.fromRGB(243, 235, 214), base = Color3.fromRGB(198, 183, 158),
 	frame = Color3.fromRGB(206, 190, 162), roof = Color3.fromRGB(38, 74, 196), gold = Color3.fromRGB(236, 184, 58),
 	wood = Color3.fromRGB(128, 84, 48), woodDark = Color3.fromRGB(88, 56, 34), dark = Color3.fromRGB(40, 30, 26),
 	red = Color3.fromRGB(204, 30, 40), carpet = Color3.fromRGB(184, 32, 46), glow = Color3.fromRGB(255, 204, 92),
@@ -399,7 +399,7 @@ function WC.build(scale)
 	local flagF = Instance.new("Model")
 	flagF.Name = "Flag"
 	flagF.Parent = m
-	for k = 1, 12 do
+	for k = 1, 20 do
 		local f = Instance.new("Part")
 		f.Name = string.format("F%02d", k)
 		f.Anchored, f.CanCollide, f.CanQuery, f.CanTouch = true, false, false, false
@@ -442,6 +442,7 @@ function WC.build(scale)
 		m:SetAttribute("hip" .. i, hips[i])
 		m:SetAttribute("home" .. i, homes[i])
 	end
+	CL.glow(legF, m)
 	local fx = Instance.new("Folder")
 	fx.Name = "FX"
 	fx.Parent = m
@@ -474,7 +475,7 @@ local function getRig(m)
 	rig.browL = {m.Brows.BrowL:GetAttribute("L"), m.Brows.BrowR:GetAttribute("L")}
 	rig.eyes = m.Eyes
 	rig.flag = {}
-	for k = 1, 12 do rig.flag[k] = m.Flag[string.format("F%02d", k)] end
+	for k = 1, 20 do rig.flag[k] = m.Flag[string.format("F%02d", k)] end
 	for i = 1, 4 do rig.legs[i] = CL.wrapLeg(m.Legs["Leg" .. i]) end
 	rig.mouthLight = m.Body.MouthBack:FindFirstChild("MouthLight")
 	rig.state = {}
@@ -655,14 +656,14 @@ function WC.pose(m, p)
 	local heading = 0
 	for k = 1, n do
 		local u = (k - 0.5) / n
-		local ripple = rad(13) * sin(2 * pi * 1.25 * t - k * 0.62) * u ^ 0.7
+		local ripple = rad(13) * sin(2 * pi * 1.25 * t - u * 7.4) * u ^ 0.7
 		local lag = wag * rad(14) * sin(2 * pi * 2.1 * t - 1.3 * u) * u
 		heading = wagYaw * (1 - 0.35 * u) + ripple + lag
 		local dir = V3(sin(heading), -0.05 - 0.12 * u, cos(heading)).Unit
 		local h = (K_.flagH - (K_.flagH - 3) * u) * sc
 		local center = pos + dir * segL * 0.5 - V3(0, h * 0.5, 0)
 		local f = rig.flag[k]
-		local fs = V3(segL * 1.14, h, 0.35 * sc)
+		local fs = V3(segL * 1.25, h, 0.35 * sc)
 		if (f.Size - fs).Magnitude > 0.01 then f.Size = fs end
 		local dirW = body:VectorToWorldSpace(dir)
 		P[#P + 1] = f
