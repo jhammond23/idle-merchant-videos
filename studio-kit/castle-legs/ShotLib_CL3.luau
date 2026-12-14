@@ -330,12 +330,15 @@ mk(1145, "cl_noon", function(lt, dur, S, tt)
   local s = act(S, "Sister")
   local dC, free = clearDir(S, "_cd", f, 4, 30, V3(0, 0, 1))              -- b3 v2: the open, sunlit side of the foot
   local rC = dC:Cross(UP)
-  local dist = math.min(17, free - 2)
-  local sp = f + dC * 6.5 + rC * 1.5
-  if s then H.place(s, sp, f + rC * 0.5); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.5, lt / dur))); H.castFace(s, "sure", {x = 1}) end
-  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + dC * (8 + i * 2) + rC * (-9 - i * 3); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
-  local cam = f + dC * dist + rC * (2.5 - 1.0 * lt) + UP * 2.2
-  return look(cam, f + dC * 5 + UP * (4 + 8 * rd)), 74
+  if not S._fill then S._fill = (function(fo) local pt = K.part(fo, "Fill", V3(0.2, 0.2, 0.2), CF(), C(255, 255, 255), Enum.Material.SmoothPlastic); pt.Transparency = 1
+    local l = Instance.new("PointLight"); l.Range = 55; l.Brightness = 5; l.Shadows = false; l.Color = C(255, 246, 230); l.Parent = pt; return pt end)(X.sub("Shot")) end
+  local fill = S._fill
+  fill.CFrame = CF(f + dC * 9 + UP * 10)
+  local sp = f + dC * 2.4 + rC * 0.6                                     -- b3 v4: bright, simple, side-on: she reaches up the leg
+  if s then H.place(s, sp, f + rC * 0.6); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.45, lt / dur))); H.castFace(s, "sure", {x = 1}) end
+  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + dC * (9 + i * 2) + rC * (-7 - i * 3); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
+  local cam = f + dC * 4.5 + rC * (13 - 1.5 * lt) + UP * 3.2
+  return look(cam, f + dC * 1.8 + UP * (4 + 9 * rd)), 66
 end, {focus = 20})
 mk(1146, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
@@ -343,9 +346,13 @@ mk(1146, "cl_noon", function(lt, dur, S, tt)
   local hp = towerHero(S, m, P.cheer, "joy")
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
   local dC, free = clearDir(S, "_cd", f, 6, 60, V3(0, 0, 1))
-  local dist = math.min(36, free - 3)
-  local cam = f + dC * (dist - 3 * lt) + dC:Cross(UP) * 5 + UP * 6       -- b3 v2: the open side: the thick white leg in daylight
-  return look(cam, f + UP * 38), 68
+  if not S._fill then S._fill = (function(fo) local pt = K.part(fo, "Fill", V3(0.2, 0.2, 0.2), CF(), C(255, 255, 255), Enum.Material.SmoothPlastic); pt.Transparency = 1
+    local l = Instance.new("PointLight"); l.Range = 60; l.Brightness = 5; l.Shadows = false; l.Color = C(255, 246, 230); l.Parent = pt; return pt end)(X.sub("Shot")) end
+  local fill = S._fill
+  fill.CFrame = CF(f + dC * 10 + UP * 18)
+  local rC = dC:Cross(UP)
+  local cam = f + dC * 6 + rC * (24 - 3 * lt) + UP * 4                   -- b3 v3: side-on, lit: the fat new leg, the castle steadying above
+  return look(cam, f + dC * 2 + UP * 30), 72
 end, {focus = 40, far = 0})
 
 -- 12-14 v2: the castle's place during the ripple (1147-1155): standing on main street by the square, the redrawn leg thick
