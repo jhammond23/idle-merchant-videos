@@ -393,6 +393,10 @@ function Leg:solve(a, P, C)
 	local body = a.body
 	local hip = body * s.hipL
 	local top = body * s.topL
+	if s.edgeL then
+		-- the drawn line on the wall slides down into the leg as it grows, so a standing leg starts at the bottom edge
+		top = body * (s.edgeL + (s.topL - s.edgeL) * lerp(1, 0.1, smooth((a.grow or 1) / 0.3)))
+	end
 	local g = a.grow or 1
 	local thin = lerp(0.3, 1, smooth((a.grow or 1) / 0.2))
 	local r = s.r * (a.thick or 1) * thin
