@@ -404,8 +404,8 @@ mk(1154, "cl_noon", function(lt, dur, S, tt)
     end
   end
   local u = sm(0, 1, lt / dur)
-  local cam = base + V3(lerp(-4, -2, u), lerp(knob(3, 5), knob(4, 14), u), knob(5, 16))
-  return look(cam, O + V3(0, lerp(knob(6, 46), knob(7, 62), u), knob(8, 40))), knob(9, 62)
+  local cam = base + V3(lerp(-4, -2, u), lerp(knob(3, 3), knob(4, 8), u), knob(5, 22))
+  return look(cam, O + V3(0, lerp(knob(6, 30), knob(7, 46), u), knob(8, 40))), knob(9, 66)
 end, {focus = 200, far = 0, focusR = 600})
 
 -- ===== 1155: "and ran." -- guards run flat out; a walking house steps over them =====
@@ -497,6 +497,6 @@ mk(1160, "cl_noon", function(lt, dur, S, tt)
   local top = attCF(m, "TowerTop"); local h = act(S, "Hero"); if h and top then H.place(h, top.Position, top.Position + V3(0, 0, -10)); pose(h, {rs = {2.6, 0, 0.6}, re = {0.3, 0, 0}, neck = {0.1, 0, 0}}); H.heroFace(h, "joy") end
   local cam = HAY + V3(knob(1, -7), knob(2, 4), knob(3, -14)) + V3(0, 0, 0.4 * lt)
   hayKing(S, tt, cam)
-  return look(cam, crest(-200) + V3(knob(4, 0), knob(5, 40), 0)), knob(6, 46)
+  return look(cam, crest(-200) + V3(knob(4, 0), knob(5, 40), 0)), knob(6, 30)
 end, {focus = 20, far = 0.05, focusR = 2000})
 return L
