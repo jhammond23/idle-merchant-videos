@@ -244,7 +244,9 @@ function H.pillarAt(t, heroPos)
   for _, f in ipairs({T.flick1, T.flick2}) do local x = (t - f) / 0.27; if x > 0 and x < 1 then o.bright = o.bright * (1 - 0.65 * sin(x * pi)) end end
   if t >= T.flick1 then o.fanBright = lerp(1, 0.55, sm(T.flick1, T.flick2 + 0.3, t)) end
   -- the bend and bow
-  o.bend = sm(T.bend0, T.bow, t)
+  -- V4 (Astra item 8): it leans quickly, then the tip SLOWS as it dips below his eyes and settles at his boots on "bowed" (ease-out)
+  local xb = clamp((t - T.bend0) / (T.bow - T.bend0), 0, 1)
+  o.bend = (1 - (1 - xb) ^ 2.6) * sm(0, 0.12, xb) + (1 - sm(0, 0.12, xb)) * xb * xb
   o.fan = o.fan * (1 - sm(T.bend0, T.bend0 + 1.2, t))
   if t >= T.bow then o.bright = o.bright * lerp(1, 0.3, sm(T.bow, T.bow + 0.4, t)) end
   o.target = heroPos
@@ -401,6 +403,14 @@ function H.hideNear(p, r)
   for _, m in ipairs(crowdList()) do
     local b = m:GetAttribute("Base")
     local on = b and (V3(b.X, 0, b.Z) - V3(p.X, 0, p.Z)).Magnitude < r
+    if on ~= (m:GetAttribute("Hidden") or false) then m:SetAttribute("Hidden", on or nil); H.hide(m, on) end
+  end
+end
+-- V4: hide every townsperson within r of ANY of the points (keeps sightlines clear); the rest are shown
+function H.hideNearAny(pts, r)
+  for _, m in ipairs(crowdList()) do
+    local b = m:GetAttribute("Base"); local on = false
+    if b then for _, p in ipairs(pts) do if (V3(b.X, 0, b.Z) - V3(p.X, 0, p.Z)).Magnitude < r then on = true; break end end end
     if on ~= (m:GetAttribute("Hidden") or false) then m:SetAttribute("Hidden", on or nil); H.hide(m, on) end
   end
 end
@@ -601,9 +611,9 @@ function H.world(S, t, o)
   -- the prince's pillar (he stands at H.PRINCE unless the shot moves him)
   local pl = H.pillar()
   local pr = S and H.act(S, "Prince")
-  local hp = H.heroAt(t)
+  local hp = H.heroAt(math.min(t, T.bow))
   local toP = V3(H.PRINCE.X - hp.X, 0, H.PRINCE.Z - hp.Z).Unit
-  H.BOWAT = hp + toP * 6.6                          -- the crown bows to the pool's edge, between the prince and the hero
+  H.BOWAT = hp + toP * 1.1                          -- V4: the crown bows to HIS BOOTS (where he is on "bowed"; it stays there as he walks on)
   local po = H.pillarAt(t, H.BOWAT)
   if o.pillar then for k2, v2 in pairs(o.pillar) do po[k2] = v2 end end
   if o.pillarMul then po.bright = po.bright * o.pillarMul; po.fanBright = (po.fanBright or 1) * o.pillarMul end

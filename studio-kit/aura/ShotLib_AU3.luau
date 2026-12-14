@@ -122,23 +122,32 @@ end, {far = 0.05, focus = 15, focusR = 40, camClear = 5, over = {dof = false}})
 -- low frontal medium, the dragon standing tall behind him, head up and looking down at him; a wing's shadow crosses his face
 -- (an out-of-frame wing-shaped card between the sun and his head, swept across while the wings lift). He blinks; he never turns.
 local function wingShadow(h, u)
-  local f = X.sub("WingShadow")
-  local w = f:FindFirstChild("Card")
+  -- (under Props: every shot's init clears it, so the key light never leaks into another shot)
+  local P_ = X.sub("Props"); local f = P_:FindFirstChild("WingShadow")
+  if not f then f = Instance.new("Folder"); f.Name = "WingShadow"; f.Parent = P_ end
+  local w, key = f:FindFirstChild("Card"), f:FindFirstChild("Key")
   if not w then
     w = Instance.new("Model"); w.Name = "Card"
     local function pc(nm, sz, cf)
       local q = Instance.new("Part"); q.Name = nm; q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CanTouch = false
       q.Size = sz; q.Color = C(18, 18, 22); q.Material = Enum.Material.SmoothPlastic; q.CastShadow = true; q.CFrame = cf; q.Parent = w; return q
     end
-    local base = pc("Membrane", V3(5, 9, 0.3), CF(0, 0, 0))
-    for k = 1, 3 do pc("Finger" .. k, V3(0.5, 6, 0.3), CF(2.8, -0.5 + 3 * (k - 2), 0) * ANG(0, 0, rad(-30 + 15 * (k - 2)))) end
+    local base = pc("Membrane", V3(2.4, 5, 0.2), CF(0, 0, 0))
+    for k = 1, 3 do pc("Finger" .. k, V3(0.3, 3.4, 0.2), CF(1.4, -0.3 + 1.6 * (k - 2), 0) * ANG(0, 0, rad(-30 + 15 * (k - 2)))) end
     w.PrimaryPart = base; w.Parent = f
+    key = Instance.new("Part"); key.Name = "Key"; key.Anchored = true; key.CanCollide = false; key.CanQuery = false; key.CanTouch = false
+    key.Transparency = 1; key.CastShadow = false; key.Size = V3(0.2, 0.2, 0.2)
+    local sl = Instance.new("SpotLight"); sl.Brightness = H.knob(15, 4); sl.Range = 45; sl.Angle = 24; sl.Shadows = true; sl.Color = C(205, 214, 255); sl.Face = Enum.NormalId.Front; sl.Parent = key
+    key.Parent = f
   end
-  if not h or u <= 0 or u >= 1 then w:PivotTo(CF(0, -500, 0)); return end
+  if not h then return end
   local head = h:FindFirstChild("Head"); local hp = head and head.Position or (STOP + V3(0, 4.3, 0))
   local sd = game:GetService("Lighting"):GetSunDirection()
-  -- far along the sun ray (out of the narrow portrait frame, off to his left) and swept along X: its shadow crosses his face 1:1
-  local c = hp + sd * H.knob(12, 25) + V3(lerp(-7, 7, u), 0, 0)
+  -- a cool moon key from the sun's side, 30 studs out (out of the narrow portrait frame, off to his left); the wing card 18 studs out,
+  -- swept along X: its shadow (x2.5) crosses his face
+  key.CFrame = CFrame.lookAt(hp + sd * 30, hp)
+  if u <= 0 or u >= 1 then w:PivotTo(CF(0, -500, 0)); return end
+  local c = hp + sd * 18 + V3(lerp(-3.5, 3.5, u), 0, 0)
   w:PivotTo(CFrame.lookAt(c, c - sd))
 end
 mk(951, "au_night", function(lt, dur, S, t)
@@ -206,21 +215,24 @@ mk(954, "au_night", function(lt, dur, S, t)
   return look(cam, aim), H.knob(7, 56), 0.0002
 end, {far = 0.15, focus = 10, focusR = 8})
 
--- ===================== 956 the same silver as mine (his profile in front of the dragon's silver eye; rack from its eye to his) =====================
+-- ===================== 956 the same silver as mine =====================
+-- V4 (Astra item 4): a FRESH close two-shot in which both are clearly silver-eyed: the boy frontal (his silver eyes to the lens) and
+-- the dragon's lowered head right beside him, turned to the lens so its silver eye reads; red kept down, the silver up. He smiles.
 mk(956, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
   H.world(S, t)
   H.crowd(t, "back", {u = 1, from = LAND, back = 12})
   local smile = sm(0.6, 1.1, lt)
   local h = heroStill(S, t, {face = (smile > 0.5) and "smirk" or "unbothered"})
-  local headAt = STOP + V3(H.knob(8, 6.5), H.knob(9, 3.4), H.knob(10, -2.5))
-  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 0.6, awake = 1, lower = 1, lowerAt = L.lowerFor(headAt), headYaw = rad(H.knob(11, -24))})
+  local headAt = STOP + V3(H.knob(8, 4.4), H.knob(9, 3.7), H.knob(10, -2.6))
+  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 0.6, awake = 1, lower = 1, lowerAt = L.lowerFor(headAt), headYaw = rad(H.knob(11, -42))})
   H.dragonPaint("silver")
-  local cam = STOP + V3(H.knob(1, -6.5), H.knob(2, 4.7), H.knob(3, 1.3))
+  local u = sm(0, dur, lt)
+  local cam = STOP + V3(H.knob(1, 2.0), H.knob(2, 4.4), H.knob(3, 10.5) - 0.6 * u)
   if h then H.heroAura(S, h, t, {poolAt = STOP, cam = cam, gs = 1.4, gop = 1.6, flow = V3(0, 0.8, -1)}) end
   H.dragonSilver(1, {t = t, gs = 1.8, gop = 1.8, topa = 1.3, len = 2.4, flow = V3(0, 0.8, -1), cam = cam})
-  return look(cam, STOP + V3(H.knob(4, 6), H.knob(5, 4.6), H.knob(6, 0.4))), H.knob(7, 30), 0.0002
-end, {far = 0.6, focusR = 1.5, focus = function(lt, dur) return lerp(11, 6.5, sm(0.4, 1.0, lt)) end})
+  return look(cam, STOP + V3(H.knob(4, 2.2), H.knob(5, 4.0), H.knob(6, -1.0))), H.knob(7, 58), 0.0002
+end, {far = 0.5, focusR = 3.5, focus = function(lt, dur) return 10.8 end})
 
 -- ===================== 957 the king's dragon was not the king's anymore (low, dead centre, symmetrical; wings open; silver rain; the collar falls) =====================
 -- the gold crest collar (a prop of its own once it unclasps): a gold band, rivets, and the royal sun crest
