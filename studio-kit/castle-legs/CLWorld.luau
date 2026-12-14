@@ -481,6 +481,39 @@ function W.doodles()
   return "doodles " .. #F:GetChildren()
 end
 
+-- every town building on ChalkLegs (re-run after a new model kit): attach, then lift building + rig so the rig Root (its ground) sits on the
+-- town ground (M2 attach puts the Root standH below the building), and remember the Root as HomeRoot. Buildings must be at home first.
+function W.legs()
+  local CLg = require(RS:WaitForChild("ChalkLegs"))
+  local n = 0
+  for i, b in ipairs(K.root().Town:GetChildren()) do
+    if b:IsA("Model") then
+      local old = b:FindFirstChild("ChalkLegs")
+      if old then
+        local ok, rig = pcall(CLg.get, b)
+        if ok and rig then pcall(function() rig:pose({draw = 0, stand = 0, walk = 0, t = 0}) end) end
+        local hr = b:GetAttribute("HomeRoot"); local r = old:FindFirstChild("Root")
+        if hr and r then b:PivotTo(hr * r.CFrame:Inverse() * b:GetPivot()) end
+        pcall(function() rig:detach() end); old = b:FindFirstChild("ChalkLegs"); if old then old:Destroy() end
+      end
+      local ground = b:GetAttribute("HomeCF") or b:GetPivot()
+      local ok, rig = pcall(CLg.attach, b, {seed = i * 7})
+      if ok and rig then
+        rig:pose({draw = 0, stand = 0, walk = 0, t = 0})
+        local root = b.ChalkLegs.Root
+        local gy = b.PrimaryPart and (b.PrimaryPart.Position.Y - b.PrimaryPart.Size.Y / 2) or ground.Position.Y
+        if b.PrimaryPart and b.PrimaryPart.Name == "Pivot" then gy = b.PrimaryPart.Position.Y - 0.5 end
+        b:PivotTo(b:GetPivot() + V3(0, gy - root.Position.Y, 0))
+        rig:pose({draw = 0, stand = 0, walk = 0, t = 0})
+        b:SetAttribute("HomeRoot", root.CFrame)
+        n += 1
+      end
+      task.wait()
+    end
+  end
+  return "legs " .. n
+end
+
 local STEPS = {"terrain", "plateau", "square", "town", "roads", "fields", "far", "doodles"}
 W.STEPS = STEPS
 function W.build(step) return W[step]() end
