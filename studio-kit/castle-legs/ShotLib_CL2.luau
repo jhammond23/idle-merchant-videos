@@ -125,7 +125,7 @@ end, {focus = function(lt, dur) return lerp(200, 8, sm(0, 1, lt / dur)) end})
 mk(1105, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
   local m = H.castlePose(HOME, {draw = lerp(0.04, 0.25, sm(0, 0.85, lt / dur)), stand = 0, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0, bridge = 0, tip = 0, wobble = 0})
-  local cf = atLine(S, m, 1, lt, {face = "focus", out = 1.0, side = 6.5 - 1.2 * lt / dur, up = 3.4, aimY = 1.5})
+  local cf = atLine(S, m, 1, lt, {face = "focus", out = 1.0, side = 9 - 1.2 * lt / dur, up = 3.0, aimY = 2.4})
   return cf, 50
 end, {focus = 7})
 

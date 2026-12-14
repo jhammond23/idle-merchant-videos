@@ -177,10 +177,10 @@ mk(1126, "cl_noon", function(lt, dur, S, tt)
   local d = chargeD(tt)
   local lp = lionAt(d)
   local m = lion(S)
-  local cam = lp + LDIR * 13 + LRT * 3.5 + UP * 1.6
+  local cam = lp + LDIR * 13 + LRT * 3.5 + UP * 5.5
   local lu = Lion() and Lion().steps(lookU(tt)) or 0
   poseLion(m, CFrame.lookAt(lp, lp + LDIR), {t = tt, draw = 1, charge = d, lookUp = lu, cower = 0, roar = 0, face = cam})
-  return look(cam - LDIR * 0.6 * lt, lp + LDIR * 7 + UP * (11 + 4 * lu)), 50
+  return look(cam - LDIR * 0.6 * lt, lp + LDIR * 7 + UP * (10 + 2 * lu)), 50
 end, {focus = 8, far = 0.04, focusR = 40})
 
 -- ===== 1127: "The lion hid behind the prince like a scared kitten." -- it backs off and cowers behind the (much smaller) prince =====
@@ -198,9 +198,9 @@ mk(1127, "cl_noon", function(lt, dur, S, tt)
   poseLion(m, cf, {t = tt, draw = 1, charge = d, lookUp = 0.55 * (1 - sm(0, 0.4, lt)), cower = cow, roar = 0})
   local pp = lionAt(pd)
   local pr = act(S, "Prince")
-  if pr then H.place(pr, pp, pp + LDIR * 10); pose(pr, P.armsCrossed); H.castFace(pr, lt > 0.9 and "angry" or "proud", {x = sm(0.8, 1.3, lt)}) end
+  if pr then H.place(pr, pp + UP * 2.8, pp + LDIR * 10); pose(pr, P.armsCrossed); H.castFace(pr, lt > 0.9 and "angry" or "proud", {x = sm(0.8, 1.3, lt)}) end
   local u = sm(0.6, dur, lt)
-  local cam = pp + LDIR * lerp(knob(1, 19), knob(2, 9.5), u) + LRT * lerp(knob(3, 6), knob(4, 3.2), u) + UP * lerp(4.2, 5.2, u)
+  local cam = pp + LDIR * lerp(knob(1, 19), knob(2, 9.5), u) + LRT * lerp(knob(3, -6), knob(4, -3.2), u) + UP * lerp(4.2, 5.2, u)
   return look(cam, pp + UP * lerp(5.5, 5.8, u) - LDIR * lerp(3, 2.2, u) + LRT * lerp(0.5, 1.2, u)), lerp(knob(5, 55), knob(6, 38), u)
 end, {focus = function(lt) return lerp(19, 10, sm(0.6, 2.85, lt)) end, far = 0.06, focusR = 40})
 
