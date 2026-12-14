@@ -964,7 +964,7 @@ function CA.sister(par, pos, face, o)
   CA.skinHands(m, skin)
   local l = sz(m, "LowerTorso"); local u = sz(m, "UpperTorso")
   local legL = sz(m, "LeftUpperLeg").Y + sz(m, "LeftLowerLeg").Y
-  CA.panelSkirt(m, "LowerTorso", l.Y * 0.5, math.max(l.X, l.Z) * 0.56, l.Y * 0.6 + legL * 0.78, 12, 22, Y, {inner = Y2})
+  CA.panelSkirt(m, "LowerTorso", l.Y * 0.5, math.max(l.X, l.Z) * 0.56, l.Y * 0.6 + legL * 0.74, 17, 22, Y, {inner = Y2})
   local wb = part(m, "Waistband", V3(l.Y * 0.28, math.max(l.X, l.Z) * 1.16, math.max(l.X, l.Z) * 1.16), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "LowerTorso", wb, CF(0, l.Y * 0.42, 0) * ANG(0, 0, rad(90)))
   local col = part(m, "Collar", V3(0.1, math.max(u.X, u.Z) * 0.6, math.max(u.X, u.Z) * 0.6), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "UpperTorso", col, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
   for _, d in ipairs(m:GetDescendants()) do if d:IsA("Clothing") or d:IsA("ShirtGraphic") or d:IsA("SurfaceAppearance") or d:IsA("Decal") and d.Name ~= "face" then d:Destroy() end end

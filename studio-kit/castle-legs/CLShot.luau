@@ -164,6 +164,8 @@ function H.castle() return K.root():FindFirstChild("Castle") end
 function H.castlePose(at, p)
   local m = H.castle(); local wc = H.wc(); if not (m and wc) then return nil end
   if at then m:PivotTo(at) end
+  if p and p.awake == nil then p.awake = ((p.stand or 0) > 0 or (p.draw or 0) >= 0.6) and 1 or 0 end
+  if p and p.awake == 0 and p.eyes == nil then p.eyes = 0 end
   pcall(wc.pose, m, p)
   return m
 end
