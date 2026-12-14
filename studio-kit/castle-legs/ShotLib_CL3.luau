@@ -131,10 +131,10 @@ mk(1132, "cl_noon", function(lt, dur, S, tt)
   -- b4: high over the tower top from the castle's back: the kid scrambles up to the middle and throws his arms up at us; past him and
   -- the merlons the whole town lies tiny far below (looking south and down, the sun behind the lens)
   local u = sm(-0.15, 0.9, lt)
-  local p0 = hp + V3(0, 0, lerp(5.5, 1.5, u))
-  if h then H.place(h, p0, p0 + V3(0.3, 0, -10)); pose(h, H.mix(add(P.cling, {rs = {0.4 * sin(tt * 14), 0, 0}, ls = {-0.4 * sin(tt * 14), 0, 0}}), add(P.cheer, {rs = {0.2 * sin(tt * 7), 0, 0}}), u)); H.heroFace(h, (u > 0.6) and "joy" or "grin", {look = Vector2.new(0, 0.5)}) end
-  local cam = hp + V3(lerp(2.5, 1.5, lt / dur), lerp(10.5, 12, lt / dur), lerp(-8.5, -9.5, lt / dur))
-  return look(cam, hp + V3(0, -1.5, 11)), 62
+  local p0 = hp + V3(0, 0, lerp(6.8, 4.6, u))
+  if h then H.place(h, p0, p0 + V3(8, 0, -7)); pose(h, H.mix(add(P.cling, {rs = {0.4 * sin(tt * 14), 0, 0}, ls = {-0.4 * sin(tt * 14), 0, 0}}), add(P.cheer, {rs = {0.2 * sin(tt * 7), 0, 0}}), u)); H.heroFace(h, (u > 0.6) and "joy" or "grin", {look = Vector2.new(0, 0.5)}) end
+  local cam = hp + V3(lerp(8.5, 9.3, lt / dur), lerp(10.2, 11.2, lt / dur), lerp(-2.6, -3.2, lt / dur))     -- off the flagpole's line
+  return look(cam, hp + V3(-3, -2, 12)), 62
 end, {focus = 12, far = 0.03, focusR = 30})
 
 -- ===== 1133: "and we went for a walk." -- the castle strides down main street over the roofs, townsfolk agape =====
