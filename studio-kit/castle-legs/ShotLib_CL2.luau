@@ -98,6 +98,34 @@ L.lineSpot = lineSpot
 local function atLine(S, m, i, lt, o)
   o = o or {}
   local p, nw, tw = lineSpot(m, i)
+  local sg = ((o.side or 2.5) >= 0) and 1 or -1
+  local h = act(S, "Hero")
+  local hp = p + nw * 2.0 + tw * 1.4 * sg
+  if h then
+    H.place(h, hp, p + nw * 0.6 - tw * 0.5 * sg)
+    pose(h, add(o.pose or P.drawLow, {rs = {0.35 * sin(lt * 11), 0, 0}, neck = {o.lift or 0.5, rad((o.turn or 35) * -sg), 0}}))
+    H.heroFace(h, o.face or "focus", {look = Vector2.new(-0.6 * sg, 0.1)})
+  end
+  local cam = p + nw * (o.out or 9) - tw * math.abs(o.side or 2.5) * sg + UP * (o.up or 2.4)
+  return look(cam, p + nw * 1.8 + UP * (o.aimY or 2.2) + tw * 0.6 * sg), hp
+end
+
+-- ===== 1104: "I drew legs on the king's castle." -- crane down the castle's front to the kid at the wall's foot =====
+-- b3: where leg i's chalk line is drawn on its corner tower (world point on the tower face, outward normal, tangent)
+local function lineSpot(m, i)
+  local sx = (i == 2 or i == 4) and 1 or -1
+  local sz = (i <= 2) and -1 or 1
+  local c = V3(sx * 44, 0, sz * 32); local n = V3(sx, 0, sz).Unit
+  local pv = m and m:GetPivot() or HOME
+  local p = pv * (c + n * 13.0)
+  local nw = pv:VectorToWorldSpace(n)
+  return p, nw, nw:Cross(UP)
+end
+L.lineSpot = lineSpot
+-- the kid crouched at line i drawing (stroke on), head turned toward the camera side; returns the camera framing it close
+local function atLine(S, m, i, lt, o)
+  o = o or {}
+  local p, nw, tw = lineSpot(m, i)
   local h = act(S, "Hero")
   local hp = p + nw * 1.7 + tw * 1.3
   if h then
@@ -114,7 +142,7 @@ mk(1104, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
   local m = H.castlePose(HOME, {draw = 0.06 * sm(0.6, 1, lt / dur), stand = 0, sit = 0, walk = 0, t = tt, eyes = 0, wag = 0.2, dust = 0, bridge = 0, tip = 0, wobble = 0, awake = 0})
   local p, nw, tw = lineSpot(m, 1)
-  local endCF, hp = atLine(S, m, 1, lt, {face = "grin", turn = 55, out = 7, side = 4.5, up = 2.4, aimY = 2.4})
+  local endCF, hp = atLine(S, m, 1, lt, {face = "grin", turn = 45, out = 10, side = 3, up = 2.6, aimY = 2.4})
   local u = sm(0, 1, lt / dur)
   local cam = endCF.Position + V3(lerp(-60, 0, u), lerp(120, 0, u), lerp(260, 0, u))
   local aim = lerp(K.O.plat + V3(10, 45, 0), p + UP * 2.4 + tw * 0.9, u)
@@ -125,7 +153,7 @@ end, {focus = function(lt, dur) return lerp(200, 8, sm(0, 1, lt / dur)) end})
 mk(1105, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
   local m = H.castlePose(HOME, {draw = lerp(0.04, 0.25, sm(0, 0.85, lt / dur)), stand = 0, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0, bridge = 0, tip = 0, wobble = 0})
-  local cf = atLine(S, m, 1, lt, {face = "focus", turn = 30, out = 7 - 1.2 * lt / dur, side = 5, up = 2.0})
+  local cf = atLine(S, m, 1, lt, {face = "focus", turn = 35, out = 9 - 1.4 * lt / dur, side = 2.5, up = 2.2})
   return cf, 58
 end, {focus = 7})
 
@@ -139,7 +167,7 @@ mk(1106, "cl_noon", function(lt, dur, S, tt)
   local li = ({2, 3, 4})[seg]
   local cf
   if seg < 3 then
-    cf = atLine(S, m, li, lt, {face = "focus", turn = 30, out = 6.5, side = (seg == 1) and 4.6 or -4.6, up = 2.0})
+    cf = atLine(S, m, li, lt, {face = "focus", turn = 35, out = 8.5, side = (seg == 1) and 2.5 or -2.5, up = 2.2})
   else
     local u = sm(1.05, 1.5, lt)
     local p, nw, tw = lineSpot(m, li)
