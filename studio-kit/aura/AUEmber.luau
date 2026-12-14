@@ -821,7 +821,7 @@ local function construct(parent,cframe)
     end
     local wingBeat=nil
     local now,zero,paused=0,0,false
-    local mix={};local action={name="idle",time=0};local gaze=nil;local lower=nil;local flight=nil;local headYawAdd,headRollAdd=0,0
+    local mix={};local action={name="idle",time=0};local gaze=nil;local lower=nil;local flight=nil;local headYawAdd,headRollAdd=0,0;local landLoad=0
     local lastHead=C();local disposed=false;local chainGlance=nil
     local lastRender=nil
     local attention,lastObjective,neckYaw,neckPitch=nil,nil,0,0
@@ -934,7 +934,7 @@ local function construct(parent,cframe)
             local u=math.clamp((now-flight.time)/flight.duration,0,1);local k=ease(u)
             root=flight.from:Lerp(flight.to,k)*C(0,sin(pi*u)^2*flight.arc,0)
         end
-        local loadLegs=action.name=="takeoff" and sin(pi*math.clamp((now-action.time)/.48,0,1))^2 or 0
+        local loadLegs=(action.name=="takeoff" and sin(pi*math.clamp((now-action.time)/.48,0,1))^2 or 0)+landLoad   -- AU v4: + the landing load (freezeAt o.load)
         local wave=sin(now*3.1)*air
         body.cf=C(0,21.6-1.85*loadLegs-8.0*co+.41*breath+air*.84*sin(now*3.1),1.2+1.4*co)*A(rad(-2.2*air+.7*breath-2.9*loadLegs),rad(-10.5*co),rad(2.6*co+wave*1.0))
         local base=body.cf*V(0,4.55,-12)
@@ -1166,7 +1166,7 @@ local function construct(parent,cframe)
         for _,k in {"air","wings","awake","squint","glow","coil","lower"} do
             if o[k]~=nil then mix[k]={from=o[k],to=o[k],time=t-10,d=1e-3} end
         end
-        gaze=o.gaze;lower=o.lowerAt;headYawAdd=o.headYaw or 0;headRollAdd=o.headRoll or 0;flight=nil;attention=nil;lastRender=nil;chainGlance=nil
+        gaze=o.gaze;lower=o.lowerAt;headYawAdd=o.headYaw or 0;headRollAdd=o.headRoll or 0;landLoad=o.load or 0;flight=nil;attention=nil;lastRender=nil;chainGlance=nil
         action={name=o.action or "idle",time=t-(o.actionT or 0)}
         wingBeat=nil
         now=t;render()

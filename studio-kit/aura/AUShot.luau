@@ -383,10 +383,12 @@ function H.crowd(t, mode, o)
   end
   for i, m in ipairs(crowdList()) do
     if not m:GetAttribute("Hidden") then
-      local spec, fc = crowdPose(m, i, t, mode, o.u)
+      local uu = o.u
+      if o.uFn and o.from then local b0 = m:GetAttribute("Base"); if b0 then uu = o.uFn(V3(b0.X - o.from.X, 0, b0.Z - o.from.Z).Magnitude) end end   -- V4: per-person pose progress
+      local spec, fc = crowdPose(m, i, t, mode, uu)
       local base = m:GetAttribute("Base"); local lk = m:GetAttribute("Look")
       local pos = base
-      if o.back and o.from then local d = V3(base.X - o.from.X, 0, base.Z - o.from.Z); if d.Magnitude > 0.1 then pos = base + d.Unit * o.back * clamp(1 - (d.Magnitude - 10) / 50, 0.3, 1) end end
+      if o.back and o.from then local d = V3(base.X - o.from.X, 0, base.Z - o.from.Z); if d.Magnitude > 0.1 then pos = base + d.Unit * (o.backFn and o.backFn(d.Magnitude) or o.back) * clamp(1 - (d.Magnitude - 10) / 50, 0.3, 1) end end   -- V4: o.backFn(dist) = per-person amount (nearest first)
       local face = o.at or lk
       if (pos - (m:GetAttribute("Last") or V3(1e9, 0, 0))).Magnitude > 0.01 or face ~= m:GetAttribute("LastF") then CA.place(m, pos, face); m:SetAttribute("Last", pos); m:SetAttribute("LastF", face) end
       if H.LF and running() and mode ~= "hush" then H.LF.apply(m, H.LF.mul(H.LF.spec(spec), H.LF.breath(t, i * 0.77, 0.7))) else H.pose(m, spec) end
@@ -472,10 +474,10 @@ end
 function H.dragonPose(o)
   WS.dTouched = true
   local E = H.dragon(); if not E then return nil end
-  local key = string.format("%s|%.2f|%.2f|%.2f|%.2f|%.2f|%s|%.2f|%s|%.3f|%.3f", tostring(o.root), o.clock or 1, o.awake or 1, o.wings or 0, o.air or 0, o.lower or 0, tostring(o.lowerAt), o.coil or 0, tostring(o.gaze), o.headYaw or 0, o.headRoll or 0)
+  local key = string.format("%s|%.2f|%.2f|%.2f|%.2f|%.2f|%s|%.2f|%s|%.3f|%.3f|%.3f", tostring(o.root), o.clock or 1, o.awake or 1, o.wings or 0, o.air or 0, o.lower or 0, tostring(o.lowerAt), o.coil or 0, tostring(o.gaze), o.headYaw or 0, o.headRoll or 0, o.load or 0)
   if WS.dKey ~= key then
     WS.dKey = key
-    E:freezeAt({root = o.root, clock = o.clock or 1, air = o.air or 0, wings = o.wings or 0, awake = o.awake or 1, squint = o.squint or 0, glow = 0, coil = o.coil or 0, lower = o.lower or 0, lowerAt = o.lowerAt, action = "idle", actionT = 0, gaze = o.gaze, headYaw = o.headYaw, headRoll = o.headRoll})
+    E:freezeAt({root = o.root, clock = o.clock or 1, air = o.air or 0, wings = o.wings or 0, awake = o.awake or 1, squint = o.squint or 0, glow = 0, coil = o.coil or 0, lower = o.lower or 0, lowerAt = o.lowerAt, action = "idle", actionT = 0, gaze = o.gaze, headYaw = o.headYaw, headRoll = o.headRoll, load = o.load})
     H.dragonSeams()
   end
   return E

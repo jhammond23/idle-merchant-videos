@@ -35,17 +35,35 @@ local function dragonAt(S, t, o)
 end
 
 -- ===================== 948 dragon landed right behind me (extreme wide off his front-right, low; touchdown 84.976) =====================
+-- V4 (Astra item 2): the landing has weight. The last bit of the descent is on screen (about 15 studs in the first 7 frames, wings high,
+-- legs reaching), touchdown on 84.976, the legs take the load (body drops, knees bend, peak 0.12 s after), a dust ring rolls out and
+-- passes the boy, the nearest townsfolk back away first (staggered by distance), a short camera shake on touchdown. Story clock t (x0.5).
 mk(948, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
   H.world(S, t)
-  H.crowd(t, "gasp", {at = LAND})
+  local TD = T.land
+  local function stag(d) return sm(TD - 0.04 + (d - 12) * 0.011, TD + 0.42 + (d - 12) * 0.011, t) end
+  H.crowd(t, "back", {from = LAND, at = LAND, uFn = stag, backFn = function(d) return 7 * stag(d) end})
   local h = heroStill(S, t)
   if h then H.heroAura(S, h, t, {poolAt = STOP}) end
-  local u = sm(-0.15, T.land - (K.LS[48] - 0.15) + 0.0, lt)
-  local E = dragonAt(S, t, {u = 0.7 + 0.3 * u, wings = 1, air = 0.4 * (1 - u)})
+  local fall = clamp((TD - t) / H.knob(8, 0.14), 0, 1)
+  local hgt = H.knob(9, 18) * fall ^ 1.25
+  local x = math.max(0, t - TD)
+  local load = (t > TD) and H.knob(10, 2.2) * (x / 0.12) * math.exp(1 - x / 0.12) or 0
+  local p = LAND + V3(0, hgt, -hgt * 0.3)
+  local E = H.dragonPose({root = CFrame.lookAt(p, p + V3(0, 0, 1)), clock = 1, wings = 1 - 0.12 * sm(TD, TD + 0.6, t),
+    air = 0.55 * (1 - sm(TD - 0.1, TD, t)), awake = 1, load = load})
   H.dragonPaint("grey")
+  -- the dust ring from its feet (the boom rig, ring image kept faint): passes him (18.6 studs) about 0.3 s story after touchdown
+  local dh = H.boom()
+  if t > TD then
+    local a = 1 - sm(TD + 0.35, TD + 0.75, t)
+    X.boomSet(dh, LAND + V3(0, 0, 2), 5 + 27 * sm(TD, TD + 0.6, t), a)
+    dh.il.ImageTransparency = 1 - 0.22 * a
+  else X.boomSet(dh, LAND, 0, 0) end
+  local shake = 0.001 + H.knob(11, 0.006) * ((t > TD) and math.exp(-x / 0.12) or 0)
   local cam = STOP + V3(H.knob(1, -12), H.knob(2, 1.6), H.knob(3, 17))
-  return look(cam, STOP + V3(H.knob(4, 1), H.knob(5, 12), H.knob(6, -12))), H.knob(7, 82), 0.001
+  return look(cam, STOP + V3(H.knob(4, 1), H.knob(5, 12), H.knob(6, -12))), H.knob(7, 82), shake
 end, {far = 0.0, focus = 30, focusR = 80, over = {dof = false}})
 
 -- ===================== 955 its eyes opened, silver (head-on, symmetrical; the colour floods back from the eyes) =====================
@@ -93,20 +111,44 @@ mk(950, "au_night", function(lt, dur, S, t)
   return look(cam, STOP + V3(H.knob(4, -3), H.knob(5, 6.5), H.knob(6, -10))), H.knob(7, 84), 0.0005
 end, {far = 0.05, focus = 15, focusR = 40, camClear = 5, over = {dof = false}})
 
--- ===================== 951 I still didn't turn around (frontal medium, eye level, locked; the snout right behind his shoulder) =====================
+-- ===================== 951 I still didn't turn around =====================
+-- V4 (Astra item 2): the dragon bows ONCE. Its head stays HIGH here (v3 had the snout beside him, then upright again at 91.47):
+-- low frontal medium, the dragon standing tall behind him, head up and looking down at him; a wing's shadow crosses his face
+-- (an out-of-frame wing-shaped card between the sun and his head, swept across while the wings lift). He blinks; he never turns.
+local function wingShadow(h, u)
+  local f = X.sub("WingShadow")
+  local w = f:FindFirstChild("Card")
+  if not w then
+    w = Instance.new("Model"); w.Name = "Card"
+    local function pc(nm, sz, cf)
+      local q = Instance.new("Part"); q.Name = nm; q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CanTouch = false
+      q.Size = sz; q.Color = C(18, 18, 22); q.Material = Enum.Material.SmoothPlastic; q.CastShadow = true; q.CFrame = cf; q.Parent = w; return q
+    end
+    local base = pc("Membrane", V3(9, 12, 0.3), CF(0, 0, 0))
+    for k = 1, 3 do pc("Finger" .. k, V3(0.6, 9, 0.3), CF(5.2, -1 + 4 * (k - 2), 0) * ANG(0, 0, rad(-28 + 14 * (k - 2)))) end
+    w.PrimaryPart = base; w.Parent = f
+  end
+  if not h or u <= 0 or u >= 1 then w:PivotTo(CF(0, -500, 0)); return end
+  local head = h:FindFirstChild("Head"); local hp = head and head.Position or (STOP + V3(0, 4.3, 0))
+  local sd = game:GetService("Lighting"):GetSunDirection()
+  local c = hp + sd * H.knob(12, 9)
+  local side = sd:Cross(V3(0, 1, 0)).Unit
+  local off = lerp(-11, 11, u)
+  w:PivotTo(CFrame.lookAt(c + side * off, c + side * off - sd))
+end
 mk(951, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
   H.world(S, t)
   H.crowd(t, "back", {u = 1, from = LAND, back = 12})
   local blink = sm(0.55, 0.7, lt) * (1 - sm(0.85, 1.0, lt))
   local h = heroStill(S, t, {face = (blink > 0.5) and "blink" or "unbothered"})
-  local cam = STOP + V3(H.knob(1, 0.3), H.knob(2, 4.3), H.knob(3, 6.8))
+  local cam = STOP + V3(H.knob(1, 0.5), H.knob(2, 2.6), H.knob(3, 8.2))
   if h then H.heroAura(S, h, t, {poolAt = STOP, cam = cam, gs = 1.3, gop = 1.5, flow = V3(0.4, 0.7, -1), eyes = 1 - blink}) end
-  local headAt = STOP + V3(H.knob(8, 2.6), H.knob(9, 3.6), H.knob(10, -7.5))
-  local E = H.dragonPose({root = CFrame.lookAt(LAND, LAND + V3(0, 0, 1)), clock = 1, wings = 0.6, awake = 1, lower = 1, lowerAt = L.lowerFor(headAt), headYaw = rad(H.knob(11, -20))})
+  local E = dragonAt(S, t, {wings = lerp(0.6, 1, sm(0.15, 1.2, lt)), gaze = STOP + V3(0, 3, 0)})
   H.dragonPaint("grey")
-  return look(cam, STOP + V3(H.knob(4, 0.9), H.knob(5, 3.9), H.knob(6, -2))), H.knob(7, 50), 0.0002
-end, {far = 0.25, focus = 7, focusR = 4})
+  wingShadow(h, sm(H.knob(13, 0.25), H.knob(14, 1.05), lt))
+  return look(cam, STOP + V3(H.knob(4, 0.6), H.knob(5, 7.5), H.knob(6, -4))), H.knob(7, 64), 0.0002
+end, {far = 0.25, focus = 8, focusR = 6})
 
 -- ===================== 952 That dragon had never bowed, not even to the king (it rears; extreme low; the king waves at 93.15) =====================
 mk(952, "au_night", function(lt, dur, S, t)
