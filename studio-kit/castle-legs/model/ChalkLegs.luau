@@ -282,7 +282,7 @@ ChalkLegs.dustEmitter = dustEmitter
 -- spec fields: i, hipL, topL (body-local Vector3), l1, l2, r, seed, n (segments), lite, dust (rate), footW, footL
 local FOOT = {{0, 0}, {-0.45, -0.10}, {0.45, -0.27}, {-0.50, -0.45}, {0.50, -0.62}, {-0.40, -0.78}, {0.28, -0.90}}
 local FOOT_LITE = {{0, 0}, {-0.45, -0.30}, {0.45, -0.60}, {-0.10, -0.90}}
-local TOES = {{-0.62, -1.13}, {0, -0.84}, {0.02, -1.22}, {0, -0.84}, {0.62, -1.13}}
+local TOES = {{{-0.58, -0.80}, {-0.70, -1.07}}, {{0, -0.84}, {0, -1.13}}, {{0.58, -0.80}, {0.70, -1.07}}}
 
 local Leg = {}
 Leg.__index = Leg
@@ -310,7 +310,7 @@ function ChalkLegs.newLeg(parent, spec, style)
 		dr.Parent = m
 	end
 	ChalkLegs.newLine(m, "Foot", spec.lite and 3 or 6, style)
-	ChalkLegs.newLine(m, "Toes", 4, style)
+	for k = 1, 3 do ChalkLegs.newLine(m, "Toe" .. k, 1, style) end
 	local root = mk(Enum.PartType.Block, {shadow = false}, "FootRoot")
 	root.Size = V3(1, 0.2, 1)
 	local a = Instance.new("Attachment")
@@ -335,7 +335,7 @@ function ChalkLegs.wrapLeg(m)
 	self.main = ChalkLegs.wrapLine(m.Main)
 	self.over = m:FindFirstChild("Over") and ChalkLegs.wrapLine(m.Over)
 	self.foot = ChalkLegs.wrapLine(m.Foot)
-	self.toes = ChalkLegs.wrapLine(m.Toes)
+	self.toes = {ChalkLegs.wrapLine(m.Toe1), ChalkLegs.wrapLine(m.Toe2), ChalkLegs.wrapLine(m.Toe3)}
 	self.root = m.FootRoot
 	self.drips = m:FindFirstChild("Drips")
 	self.emitters = {}
@@ -402,6 +402,14 @@ function Leg:solve(a, P, C)
 		if wet > 0 then w *= 1 - 0.58 * wet * smooth((u - 0.42) / 0.38) end
 		rads[k + 1] = r * w
 	end
+	if g > 0.0005 then
+		local rv, lv = body.RightVector, body.LookVector
+		for k = 1, n - 1 do
+			local u = k / n
+			local env = sin(pi * u) * smooth(u / 0.25) * g
+			pts[k + 1] = pts[k + 1] + (rv * noise(s.seed + 31.1, u * 2.6, 0.5) + lv * 0.6 * noise(s.seed + 47.3, u * 2.1, 0.2)) * (r * 0.9 * env)
+		end
+	end
 	local upto = (g <= 0.0005) and (a.draw or 1) or 1
 	self.main:setLook(wet > 0.02 and ChalkLegs.WET:Lerp(ChalkLegs.WHITE, 1 - wet) or ChalkLegs.WHITE, wet > 0.02 and 0.08 * wet or 0)
 	self.main:set(pts, rads, upto, P, C)
@@ -419,7 +427,7 @@ function Leg:solve(a, P, C)
 	local fs = clamp(g / 0.22, 0, 1)
 	if g <= 0.0005 or fs <= 0.01 then
 		self.foot:hide()
-		self.toes:hide()
+		for _, tl in ipairs(self.toes) do tl:hide() end
 	else
 		local thickF = (redraw > 0.5) and 1.5 or 1
 		local W = (s.footW or 2.4 * s.r) * fs * thickF
@@ -432,12 +440,10 @@ function Leg:solve(a, P, C)
 			fr[k] = rs * (1 + 0.12 * noise(s.seed + k * 3.1, 0.5))
 		end
 		self.foot:set(fp, fr, 1, P, C)
-		local tp, tr = {}, {}
-		for k, xy in ipairs(TOES) do
-			tp[k] = footCF * V3(xy[1] * W * 0.5, rs * 0.8, xy[2] * Lf)
-			tr[k] = rs * 0.72
+		for k, toe in ipairs(TOES) do
+			local a0, a1 = toe[1], toe[2]
+			self.toes[k]:set({footCF * V3(a0[1] * W * 0.5, rs * 0.85, a0[2] * Lf), footCF * V3(a1[1] * W * 0.5, rs * 0.75, a1[2] * Lf)}, {rs * 0.8, rs * 0.7}, 1, P, C)
 		end
-		self.toes:set(tp, tr, 1, P, C)
 	end
 	P[#P + 1] = self.root
 	C[#C + 1] = footCF
@@ -877,7 +883,7 @@ function ChalkLegs.attach(building, opts)
 		}, style)
 	end
 	local cfg = {
-		l1 = L / 2, l2 = L / 2, r = r, standH = 0.9 * L, S = opts.stride or 0.46 * L, w = 0.24, lift = 0.16 * L,
+		l1 = L / 2, l2 = L / 2, r = r, standH = 0.93 * L, S = opts.stride or 0.46 * L, w = 0.24, lift = 0.16 * L,
 		depth = abs(hipL[3].Z - hipL[1].Z), width = abs(hipL[2].X - hipL[1].X), sag = 0.03 * L, thump = 0.022 * L,
 		breathe = 0.004 * L, shakeAmt = 1, sitBackH = 0.36, sitTilt = 30, sitReach = 0.95, tipFrontH = 0.2, tipBackH = 0.5, tipReach = 0.9,
 	}

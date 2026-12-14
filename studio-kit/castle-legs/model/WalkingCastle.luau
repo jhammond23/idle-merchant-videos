@@ -38,7 +38,7 @@ local K = {
 	tallZ = 17, tallR = 10, tallH = 86,
 	gateW = 18, gateRect = 17, bridgeL = 26,
 	eyeX = 14.5, eyeY = 35, eyeR = 6.8,
-	winY = 46, poleH = 18, flagL = 38, flagH = 11,
+	winY = 46, poleH = 22, flagL = 46, flagH = 14,
 	L = 120, legR = 3.5,
 }
 WC.LAYOUT = K
@@ -356,9 +356,8 @@ function WC.build(scale)
 		p.Name = "Pupil" .. side
 		p:ClearAllChildren()
 		Instance.new("SpecialMesh", p).MeshType = Enum.MeshType.Sphere
-		p.Material = M.Glass
+		p.Material = M.Marble
 		p.Color = C.pupil
-		p.Reflectance = 0.05
 		p.Parent = eyeF
 		local h = p:Clone()
 		h.Name = "Shine" .. side
@@ -373,19 +372,27 @@ function WC.build(scale)
 	brF.Parent = m
 	local rctx = newCtx(sc, brF)
 	local bl = K.bridgeL
-	local plank = part(rctx, "Block", V3(K.gateW + 0.6, bl, 1.8), CFrame.new(0, bl / 2, -1.2), C.wood, M.WoodPlanks, "Plank")
-	part(rctx, "Block", V3(9, bl - 2.5, 0.25), CFrame.new(0, bl / 2 + 0.6, -0.2), C.carpet, M.Fabric, "Carpet")
-	part(rctx, "Block", V3(10.2, bl - 2.2, 0.15), CFrame.new(0, bl / 2 + 0.6, -0.26), C.gold, M.Foil, "CarpetEdge")
-	for _, y in ipairs({3.5, bl / 2, bl - 3.5}) do
-		part(rctx, "Block", V3(K.gateW + 1.2, 1.6, 0.9), CFrame.new(0, y, -2.4), C.woodDark, M.Wood, "Batten")
+	local bw = (K.gateW + 0.6) / 2
+	local rectH = bl - bw
+	local plank = part(rctx, "Block", V3(2 * bw, rectH, 1.8), CFrame.new(0, rectH / 2, -1.2), C.wood, M.WoodPlanks, "Plank")
+	for k = 0, 7 do
+		local a0, a1 = pi * k / 8, pi * (k + 1) / 8
+		tri(rctx, V3(0, rectH, -1.2), V3(cos(a0) * bw, rectH + sin(a0) * bw, -1.2), V3(cos(a1) * bw, rectH + sin(a1) * bw, -1.2), 1.8, C.wood, M.WoodPlanks, "PlankTop")
+	end
+	part(rctx, "Block", V3(9, rectH + 4, 0.25), CFrame.new(0, (rectH + 4) / 2 + 1, -0.2), C.carpet, M.Fabric, "Carpet")
+	zdisc(rctx, 4.5, 0.25, V3(0, rectH + 5, -0.2), C.carpet, M.Fabric, "CarpetTip")
+	part(rctx, "Block", V3(10.2, rectH + 4.4, 0.15), CFrame.new(0, (rectH + 4.4) / 2 + 0.8, -0.26), C.gold, M.Foil, "CarpetEdge")
+	zdisc(rctx, 5.1, 0.15, V3(0, rectH + 5, -0.26), C.gold, M.Foil, "CarpetEdgeTip")
+	for _, y in ipairs({3.5, rectH * 0.55, rectH + 1.5}) do
+		part(rctx, "Block", V3(2 * bw + 0.6 - (y > rectH and 3 or 0), 1.6, 0.9), CFrame.new(0, y, -2.4), C.woodDark, M.Wood, "Batten")
 	end
 	local bt = Instance.new("Attachment")
 	bt.Name = "BridgeTop"
-	bt.CFrame = CFrame.new(0, -bl / 2 * sc + 0.5 * sc, 0.9 * sc)
+	bt.CFrame = CFrame.new(0, (-rectH / 2 + 0.5) * sc, 0.9 * sc)
 	bt.Parent = plank
 	local bfo = Instance.new("Attachment")
 	bfo.Name = "BridgeFoot"
-	bfo.CFrame = CFrame.new(0, bl / 2 * sc - 0.5 * sc, 0.9 * sc)
+	bfo.CFrame = CFrame.new(0, (rectH / 2 + bw - 1) * sc, 0.9 * sc)
 	bfo.Parent = plank
 
 	-- the flag (tail): strips posed every frame
@@ -426,7 +433,7 @@ function WC.build(scale)
 	end
 	local L = K.L * sc
 	local cfg = {
-		l1 = L / 2, l2 = L / 2, r = r, standH = 0.9 * L, S = 0.5 * L, w = 0.24, lift = 0.17 * L,
+		l1 = L / 2, l2 = L / 2, r = r, standH = 0.94 * L, S = 0.5 * L, w = 0.24, lift = 0.17 * L,
 		depth = abs(hips[3].Z - hips[1].Z), width = abs(hips[2].X - hips[1].X), sag = 0.03 * L, thump = 0.02 * L,
 		breathe = 0.004 * L, shakeAmt = 1, sitBackH = 0.36, sitTilt = 38, sitReach = 0.95, tipFrontH = 0.17, tipBackH = 0.5, tipReach = 0.88,
 	}
