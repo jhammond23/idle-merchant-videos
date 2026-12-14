@@ -57,9 +57,15 @@ mk(948, "au_night", function(lt, dur, S, t)
   -- the dust ring from its feet (the boom rig, ring image kept faint): passes him (18.6 studs) about 0.3 s story after touchdown
   local dh = H.boom()
   if t > TD then
-    local a = 1 - sm(TD + 0.35, TD + 0.75, t)
-    X.boomSet(dh, LAND + V3(0, 0, 2), 5 + 27 * sm(TD, TD + 0.6, t), a)
+    local a = 1 - sm(TD + 0.3, TD + 0.62, t)
+    X.boomSet(dh, LAND + V3(0, 0, 2), 5 + 30 * sm(TD, TD + 0.45, t), a)
     dh.il.ImageTransparency = 1 - 0.22 * a
+    -- denser, brighter dust than the boom (it must read at night, rolling past him)
+    for _, q in ipairs(dh.puffs or {}) do
+      q.e.Rate = 34 * a; q.e.LightEmission = 0.35
+      q.e.Size = NumberSequence.new({NumberSequenceKeypoint.new(0, 1.6), NumberSequenceKeypoint.new(0.5, 3.8), NumberSequenceKeypoint.new(1, 5.2)})
+      q.e.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(0.6, 0.62), NumberSequenceKeypoint.new(1, 1)})
+    end
   else X.boomSet(dh, LAND, 0, 0) end
   local shake = 0.001 + H.knob(11, 0.006) * ((t > TD) and math.exp(-x / 0.12) or 0)
   local cam = STOP + V3(H.knob(1, -12), H.knob(2, 1.6), H.knob(3, 17))
