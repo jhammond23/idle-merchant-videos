@@ -73,22 +73,19 @@ end
 function W.plateau()
   local P = K.O.plat
   local base = V3(P.X, 0, P.Z)
-  -- the plateau: a flat top (r 118, y 20) on a sloping skirt
-  fillCyl(CF(base + V3(0, 10, 0)), 20, 118, M.Grass)
-  fillCyl(CF(base + V3(0, 7, 0)), 14, 136, M.Grass)
-  fillCyl(CF(base + V3(0, 4, 0)), 8, 152, M.Grass)
-  fillCyl(CF(base + V3(0, 1.5, 0)), 3, 166, M.Grass)
+  -- the plateau: a smooth dome (R 440) cut flat at y 20 (top radius about 118, foot radius about 175)
+  fillCyl(CF(base + V3(0, 22, 0)), 44, 200, M.Air)
   task.wait()
-  -- the moat ring: carve, fill with water, restore the island
-  fillCyl(CF(P + V3(0, -3, 0)), 8, K.O.moatR1, M.Air)
-  fillCyl(CF(P + V3(0, -4.5, 0)), 5, K.O.moatR1, M.Water)
-  fillCyl(CF(P + V3(0, -3, 0)), 8.2, K.O.moatR0, M.Grass)
+  fillBall(base + V3(0, -403.9, 0), 440, M.Grass)
+  task.wait()
+  -- flatten the top exactly at y 20 (terrain voxels are 4 studs), then the moat ring: carve to y 12, water to y 16, restore the island
+  fillCyl(CF(P + V3(0, 14, 0)), 28, 140, M.Air)
+  fillCyl(CF(P + V3(0, -4, 0)), 8, K.O.moatR1, M.Air)
+  fillCyl(CF(P + V3(0, -6, 0)), 4, K.O.moatR1, M.Water)
+  fillCyl(CF(P + V3(0, -4, 0)), 8, K.O.moatR0, M.Grass)
   -- the castle yard (bare earth under the castle, seen once it has walked away)
-  fillBlock(CF(P + V3(0, -1, 0)), V3(104, 2, 104), M.Ground)
+  fillBlock(CF(P + V3(0, -2, 0)), V3(104, 4, 104), M.Ground)
   task.wait()
-  -- the ramp up from the square (south), a dirt road on a terrain wedge
-  local r0 = O + V3(0, 0, -92); local r1 = P + V3(0, 0, 166 - 0)
-  T:FillWedge(CF(O + V3(0, 10, -125)) * ANG(0, pi, 0), V3(30, 20, 66), M.Grass)
   local F = K.folder("Plateau", K.root())
   -- the causeway over the moat (cream stone) and its low walls
   local cz = K.O.cause
@@ -97,15 +94,23 @@ function W.plateau()
     part(F, "CausewayWall", V3(1.4, 2.2, 18), CF(cz + V3(sx * 10.6, 1.1, 0)), COL.stone2, M.Brick)
     for k = -1, 1 do part(F, "Lamp", V3(0.6, 4, 0.6), CF(cz + V3(sx * 10.6, 4.2, k * 8)), C(60, 56, 52), M.Metal) end
   end
-  -- the road from the ramp to the causeway, on the plateau top
-  local rd = part(F, "PlateauRoad", V3(18, 0.3, 20), CF(P + V3(0, 0.12, 109)), COL.path, M.Ground)
-  local rp = part(F, "RampRoad", V3(18, 0.3, 70), CF(O + V3(0, 10.2, -125)) * ANG(rad(17), 0, 0), COL.path, M.Ground)
+  -- the road from the square up the slope to the causeway, laid on the terrain surface
+  local rp = RaycastParams.new(); rp.FilterType = Enum.RaycastFilterType.Include; rp.FilterDescendantsInstances = {T}
+  local function surf(x, z) local r = workspace:Raycast(V3(x, 300, z), V3(0, -400, 0), rp); return r and r.Position.Y or 0 end
+  local prev
+  for z = -84, -160, -4 do
+    local p = V3(O.X, 0, O.Z + z); p = V3(p.X, surf(p.X, p.Z) + 0.1, p.Z)
+    if prev then local d = p - prev; part(F, "Road", V3(16, 0.4, d.Magnitude + 0.6), CFrame.lookAt((p + prev) / 2, p), COL.path, M.Ground) end
+    prev = p
+  end
   -- reeds and wildflowers round the moat
   local rng = Random.new(5)
   for i = 1, 90 do
     local a = rng:NextNumber(0, 2 * pi); local r = (i % 2 == 0) and K.O.moatR0 + rng:NextNumber(-1, 0.5) or K.O.moatR1 + rng:NextNumber(-0.5, 1)
     local p = P + V3(cos(a) * r, 0, sin(a) * r)
-    if math.abs(p.X - P.X) > 14 or p.Z < P.Z then
+    local hit = workspace:Raycast(V3(p.X, 300, p.Z), V3(0, -400, 0), rp)
+    if hit and hit.Material ~= M.Water then p = V3(p.X, hit.Position.Y + 1.0, p.Z) else p = nil end
+    if p and (math.abs(p.X - P.X) > 14 or p.Z < P.Z) then
       local h = rng:NextNumber(2, 4)
       local rd2 = part(F, "Reed", V3(0.2, h, 0.2), CF(p + V3(0, h / 2 - 1.2, 0)) * ANG(rng:NextNumber(-0.2, 0.2), 0, rng:NextNumber(-0.2, 0.2)), C(96, 140, 60), M.Grass)
       if i % 3 == 0 then K.ball(F, "ReedHead", 0.5, p + V3(0, h - 1.2, 0), C(120, 84, 50), M.Fabric) end
@@ -114,7 +119,7 @@ function W.plateau()
   for i = 1, 140 do
     local a = rng:NextNumber(0, 2 * pi); local r = rng:NextNumber(60, 82)
     if not (a > rad(80) and a < rad(100)) then
-      local p = P + V3(cos(a) * r, 0.25, sin(a) * r)
+      local p = P + V3(cos(a) * r, 0, sin(a) * r); p = V3(p.X, surf(p.X, p.Z) + 0.2, p.Z)
       K.ball(F, "Flower", rng:NextNumber(0.4, 0.7), p, COL.flower[rng:NextInteger(1, #COL.flower)], M.Fabric)
     end
     if i % 40 == 0 then task.wait() end

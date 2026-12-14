@@ -21,7 +21,7 @@ K.O = {
   town = O,
   sq = O + V3(0, 0, -40),                  -- centre of the town square (paving 130 x 100)
   plat = O + V3(0, 20, -260),              -- centre of the castle plateau top (y 20): the castle's home (its south face = the face, drawbridge)
-  moatR0 = 84, moatR1 = 98,                -- the moat ring on the plateau (water surface about y 18.8)
+  moatR0 = 84, moatR1 = 98,                -- the moat ring on the plateau (water surface y 16)
   ledge = O + V3(0, 20, -191),             -- the grass ledge in front of the castle's south wall, where the kid draws the four lines
   cause = O + V3(0, 20, -169),             -- the causeway over the moat (south)
   main = O + V3(0, 0, 100),                -- main street (road x -12..12, z 10..200)
