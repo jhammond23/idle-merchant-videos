@@ -117,8 +117,8 @@ mk(1131, "cl_noon", function(lt, dur, S, tt)
   if h then H.place(h, hp, hp + V3(1, 0, -10)); pose(h, add(P.handsBack, {neck = {0.45, 0, 0}})); H.heroFace(h, "grin", {look = Vector2.new(0, 0.6)}) end
   local eL, eR = att(m, "EyeL"), att(m, "EyeR")
   local face = (eL and eR) and (eL + eR) / 2 or (K.O.plat + V3(0, 60, 60))
-  local cam = hp + V3(6 - 1.5 * lt, 2.4, 14 - 2.5 * lt)
-  return look(cam, lerp(hp + V3(0, 4, 0), face, 0.62)), 64
+  local cam = hp + V3(2.6 - 0.8 * lt, 2.4, 14 - 2.5 * lt)       -- b4: more behind the kid so he stays in frame under the bowing face (was cut at the edge)
+  return look(cam, lerp(hp + V3(0, 4, 0), face, 0.56)), 66
 end, {focus = 14, far = 0.03})
 
 -- ===== 1132: "I climbed onto the tallest tower," -- orbit round the tower top, the town tiny below =====
