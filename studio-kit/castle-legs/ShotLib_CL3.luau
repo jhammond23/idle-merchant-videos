@@ -633,7 +633,7 @@ mk(1159, "cl_noon", function(lt, dur, S, tt)
   townLine(tt, 90, 12)
   local u = sm(-0.15, 2.3, lt)
   local dir = V3(-0.62, 0, -0.78).Unit
-  local cam = HAY + dir * lerp(8.5, 15, u) + UP * lerp(4.4, 6.6, u)
+  local cam = HAY + dir * lerp(10, 17, u) + UP * lerp(8.2, 11, u)
   local hay = H.ensure("Hay", function(fo) return CA.haystack(fo, CF(HAY), 1.4) end)
   local k = act(S, "King")
   if k then
@@ -656,8 +656,8 @@ mk(1159, "cl_noon", function(lt, dur, S, tt)
       sc[2].CFrame = cf; sc[3].CFrame = cf; sc[4].CFrame = cf * CF(0, 0, -0.3) * ANG(0, rad(90), 0)
     end
   end
-  return look(cam, HAY + V3(0, lerp(4.6, 4.0, u), 0)), 50
-end, {focus = function(lt, dur) return lerp(9, 15, lt / dur) end, far = 0.12, focusR = 4})
+  return look(cam, HAY + V3(0, lerp(6.3, 5.6, u), 0)), 50
+end, {focus = function(lt, dur) return lerp(11, 18, lt / dur) end, far = 0.1, focusR = 5})
 mk(1160, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King", "Hero"})
   local m = townLine(tt, 90, 12)
