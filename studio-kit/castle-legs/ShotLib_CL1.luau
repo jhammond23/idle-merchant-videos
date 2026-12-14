@@ -131,7 +131,7 @@ local function throwWater(S, F, g, i, u0, lt)
   if u >= 1 and not S[key] then S[key] = true; sp.Position = to; X.emit(sp, 60) end
 end
 mk(1114, "cl_noon", function(lt, dur, S, tt)
-  H.park(S, {"Guard1", "Guard2", "Kid2", "Kid6"})
+  H.park(S, {"Guard1", "Guard2", "Kid7", "Kid6"})
   local F = horse(S, tt, 0.6 + 0.4 * sin(tt * 2.5), sm(0.75, 1.7, lt) * 0.3)
   local R, N = F.RightVector, F.LookVector
   for i, nm in ipairs({"Guard1", "Guard2"}) do
@@ -145,12 +145,12 @@ mk(1114, "cl_noon", function(lt, dur, S, tt)
       throwWater(S, F, g, i, u0, lt)
     end
   end
-  for i, nm in ipairs({"Kid2", "Kid6"}) do
+  for i, nm in ipairs({"Kid7", "Kid6"}) do
     local k = act(S, nm)
-    if k then local p = F.Position + R * (i == 1 and -9 or -6.5) + N * (13 + i); H.place(k, p, F.Position); pose(k, P.gasp); H.castFace(k, "scared", {x = 1}) end
+    if k then local p = F.Position + R * (i == 1 and -11.5 or -9.5) + N * (7 + i * 1.5); H.place(k, p, F.Position); pose(k, P.gasp); H.castFace(k, "scared", {x = 1}) end
   end
-  local cam = F.Position + R * -13 + N * 18 + UP * 4.5
-  return look(cam + R * 1.5 * (lt / dur), F.Position + N * 3 + UP * 4.2), 56
+  local cam = F.Position + R * -6 + N * 24 + UP * 5
+  return look(cam + R * 1.5 * (lt / dur), F.Position + N * 3 + R * -1 + UP * 5), 60
 end, {focus = 15, init = function(S) H.clearDrawings() end})
 H.SLOWMO[1114] = {k = 0.8}
 mk(1115, "cl_noon", function(lt, dur, S, tt)
