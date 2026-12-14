@@ -425,7 +425,7 @@ mk(1155, "cl_noon", function(lt, dur, S, tt)
 end, {focus = 60, far = 0})
 
 -- ===== 1156-1157: the drawbridge tongue and the slide into the hay (the castle back home on its plateau) =====
-local HAY = K.O.plat + V3(0, -3.6, 52)
+local HAY = K.O.plat + V3(4, 0, 50)
 mk(1156, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King"})
   local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = {0, 0, 1, 0}, wet = {0, 0, 1, 0}, bridge = sm(T.bridge - 0.6, T.bridge + 1.2, tt), tip = sm(T.bridge, T.bridge + 1.5, tt), mood = "proud"})
@@ -487,16 +487,16 @@ end
 mk(1159, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King"})
   townLine(tt, 90, 12)
-  local cam = HAY + V3(6, 26 - 2 * lt, 18)
+  local cam = HAY + V3(10, 30 - 2 * lt, 22)
   hayKing(S, tt, cam)
-  return look(cam, HAY + V3(0, 2, 0)), 50
-end, {focus = 30, far = 0, init = function(S) end})
+  return look(cam, HAY + V3(-4, 1, -12)), 52
+end, {focus = 40, far = 0})
 mk(1160, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King", "Hero"})
   local m = townLine(tt, 90, 12)
   local top = attCF(m, "TowerTop"); local h = act(S, "Hero"); if h and top then H.place(h, top.Position, top.Position + V3(0, 0, -10)); pose(h, {rs = {2.6, 0, 0.6}, re = {0.3, 0, 0}, neck = {0.1, 0, 0}}); H.heroFace(h, "joy") end
-  local cam = HAY + V3(knob(1, -7), knob(2, 4), knob(3, -14)) + V3(0, 0, 0.4 * lt)
+  local cam = K.O.plat + V3(knob(1, -14), knob(2, 34), knob(3, -66)) + V3(0, 0, 0.6 * lt)
   hayKing(S, tt, cam)
-  return look(cam, crest(-200) + V3(knob(4, 0), knob(5, 40), 0)), knob(6, 30)
-end, {focus = 20, far = 0.05, focusR = 2000})
+  return look(cam, crest(-160) + V3(knob(4, 0), knob(5, -40), 0)), knob(6, 50)
+end, {focus = 600, far = 0, focusR = 3000})
 return L
