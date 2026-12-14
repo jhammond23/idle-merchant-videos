@@ -10,6 +10,7 @@ local rad, sin, cos, pi = math.rad, math.sin, math.cos, math.pi
 local M = Enum.Material
 local part, wedge = K.part, K.wedge
 local O = K.O.town
+local OT = O - V3(0, 2, 0)     -- terrain fills: a full voxel row ending at y 0 renders its surface at y 2 (= O.Y)
 local T = workspace.Terrain
 
 W.COL = {
@@ -28,22 +29,22 @@ local function fillCyl(cf, h, r, mat) T:FillCylinder(cf, h, r, mat) end
 -- height of the ground at world x,z (analytic: matches what W.terrain builds)
 local HILLS = {}
 function W.groundY(x, z)
-  local y = 0
+  local y = OT.Y
   for _, h in ipairs(HILLS) do
     local d2 = (x - h[1]) ^ 2 + (z - h[3]) ^ 2
     if d2 < h[4] * h[4] then y = math.max(y, math.sqrt(h[4] * h[4] - d2) + h[2]) end
   end
-  return y
+  return y + 2
 end
 local function hill(p, r) HILLS[#HILLS + 1] = {p.X, p.Y, p.Z, r} end
 -- the southern ridge (the hill road's crest) and the round hill west of the castle; the far ridges north and east
 local function defineHills()
   HILLS = {}
-  for x = -900, 900, 150 do hill(O + V3(x, -420, 660 + math.abs(x) * 0.08), 490) end          -- southern ridge, top about y 70 at z 660
-  hill(K.O.roundHill + V3(0, -125, 0), 305)                                                 -- the round hill (top y 180)
-  for x = -1400, 1400, 250 do hill(O + V3(x, -560, -1150 + math.abs(x) * 0.15), 720) end      -- far ridge north (top y 160)
-  for z = -900, 700, 230 do hill(O + V3(1050, -480, z), 600) end                               -- east hills
-  for z = -900, 700, 230 do hill(O + V3(-1100, -480, z), 610) end                              -- west hills
+  for x = -900, 900, 150 do hill(OT + V3(x, -420, 660 + math.abs(x) * 0.08), 490) end          -- southern ridge, top about y 70 at z 660
+  hill(K.O.roundHill - V3(0, 2, 0) + V3(0, -125, 0), 305)                                                 -- the round hill (top y 180)
+  for x = -1400, 1400, 250 do hill(OT + V3(x, -560, -1150 + math.abs(x) * 0.15), 720) end      -- far ridge north (top y 160)
+  for z = -900, 700, 230 do hill(OT + V3(1050, -480, z), 600) end                               -- east hills
+  for z = -900, 700, 230 do hill(OT + V3(-1100, -480, z), 610) end                              -- west hills
 end
 defineHills()
 
@@ -51,7 +52,7 @@ function W.terrain()
   -- grass ground 3200 x 3200 (in 400-stud chunks)
   for x = -1600, 1200, 400 do
     for z = -1600, 1200, 400 do
-      fillBlock(CF(O + V3(x + 200, -6, z + 200)), V3(400, 12, 400), M.Grass)
+      fillBlock(CF(OT + V3(x + 200, -6, z + 200)), V3(400, 12, 400), M.Grass)
     end
     task.wait()
   end
@@ -72,20 +73,21 @@ end
 -- ===== the castle plateau with its moat =====
 function W.plateau()
   local P = K.O.plat
-  local base = V3(P.X, 0, P.Z)
+  local PT = P - V3(0, 2, 0)
+  local base = V3(P.X, OT.Y, P.Z)
   -- the plateau: a smooth dome (R 440) cut flat at y 20 (top radius about 118, foot radius about 175)
   fillCyl(CF(base + V3(0, 22, 0)), 44, 180, M.Air)
   task.wait()
   fillBall(base + V3(0, -403.9, 0), 440, M.Grass)
-  fillBall(K.O.roundHill + V3(0, -125, 0), 305, M.Grass)     -- the round hill again (the clearing cut into its east foot)
+  fillBall(K.O.roundHill - V3(0, 2, 0) + V3(0, -125, 0), 305, M.Grass)     -- the round hill again (the clearing cut into its east foot)
   task.wait()
   -- flatten the top exactly at y 20 (terrain voxels are 4 studs), then the moat ring: carve to y 12, water to y 16, restore the island
-  fillCyl(CF(P + V3(0, 14, 0)), 28, 140, M.Air)
-  fillCyl(CF(P + V3(0, -4, 0)), 8, K.O.moatR1, M.Air)
-  fillCyl(CF(P + V3(0, -6, 0)), 4, K.O.moatR1, M.Water)
-  fillCyl(CF(P + V3(0, -4, 0)), 8, K.O.moatR0, M.Grass)
+  fillCyl(CF(PT + V3(0, 14, 0)), 28, 140, M.Air)
+  fillCyl(CF(PT + V3(0, -4, 0)), 8, K.O.moatR1, M.Air)
+  fillCyl(CF(PT + V3(0, -6, 0)), 4, K.O.moatR1, M.Water)
+  fillCyl(CF(PT + V3(0, -4, 0)), 8, K.O.moatR0, M.Grass)
   -- the castle yard (bare earth under the castle, seen once it has walked away)
-  fillBlock(CF(P + V3(0, -2, 0)), V3(104, 4, 104), M.Ground)
+  fillBlock(CF(PT + V3(0, -2, 0)), V3(104, 4, 104), M.Ground)
   task.wait()
   local F = K.folder("Plateau", K.root())
   -- the causeway over the moat (cream stone) and its low walls
@@ -453,7 +455,7 @@ end
 -- far mountains (rock, hazy) north and south-east, so every horizon has a feature
 function W.far()
   for _, p in ipairs({V3(-700, -200, -2200), V3(0, -260, -2400), V3(800, -220, -2100), V3(1800, -300, -900), V3(-1900, -300, -600), V3(1600, -320, 1400), V3(-1500, -320, 1500)}) do
-    fillBall(O + p, 700, M.Rock)
+    fillBall(OT + p, 700, M.Rock)
     task.wait()
   end
   return "far ok"

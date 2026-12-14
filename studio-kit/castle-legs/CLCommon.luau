@@ -1,5 +1,5 @@
 -- ReplicatedStorage.CLCommon (Claude, 12-14): shared helpers for "I DREW LEGS ON THE CASTLE". Keys 1101-1160 = shots.
--- World: everything persistent lives in workspace.CL (built by CLWorld in Edit). Town origin O = (34000, 0, 0), ground y = 0.
+-- World: everything persistent lives in workspace.CL (built by CLWorld in Edit). Town origin O = (34000, 2, 0): the ground surface is y 2.
 -- -Z = north (the castle plateau with its moat), +Z = south (main street, the fields, the hill road over the southern ridge).
 local K = {}
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
@@ -16,7 +16,7 @@ K.T = {shook = 9.62, beat0 = 9.96, rise = 10.62, kingOut = 13.72, putDown = 15.8
   pick = 68.38, myTurn = 70.87, redraw = 71.91, thick = 73.66, house = 77.62, bakery = 78.92, windmill = 80.14, bell = 81.12, every = 84.29,
   stood = 87.36, dropped = 88.72, ran = 89.71, bridge = 91.05, slid = 92.95, hay = 93.93, away = 96.11, law2 = 98.44, last = 100.30}
 
-local O = V3(34000, 0, 0)
+local O = V3(34000, 2, 0)          -- y 2: the rendered terrain surface (terrain voxel fills are made 2 studs lower, at OT)
 K.O = {
   town = O,
   sq = O + V3(0, 0, -40),                  -- centre of the town square (paving 130 x 100)
