@@ -929,7 +929,15 @@ function CA.clHero(par, pos, face, o)
   o = o or {}
   local m = CA.hero(par, pos, face, {hay = false, face = o.face})
   -- chalky hands: the skin copies of the hands, tinted toward chalk white
-  for _, n in ipairs({"LeftHandSkin", "RightHandSkin"}) do local h = m:FindFirstChild(n); if h then h.Color = C(240, 222, 206); h.Material = M.Sand end end
+  for _, n in ipairs({"LeftHandSkin", "RightHandSkin"}) do
+    local h = m:FindFirstChild(n)
+    if h then
+      h.Color = CA.HERO.skin; h.Material = M.SmoothPlastic
+      local hs = h.Size
+      smudge(m, n, CF(hs.X * 0.05, hs.Y * 0.1, hs.Z * 0.42), V3(hs.X * 0.6, hs.Y * 0.4, 0.05), 0.35)
+      smudge(m, n, CF(-hs.X * 0.15, -hs.Y * 0.2, -hs.Z * 0.42), V3(hs.X * 0.45, hs.Y * 0.3, 0.05), 0.45)
+    end
+  end
   -- one chalky cheek (his left cheek, on the face head's front surface)
   local fh = m:FindFirstChild("FaceHead") or m:FindFirstChild("Head")
   if fh then local hs = fh.Size; smudge(m, fh.Name, CF(-hs.X * 0.27, -hs.Y * 0.14, -hs.Z * 0.46) * ANG(0, rad(-28), 0), V3(0.3, 0.17, 0.05), 0.55) end
@@ -955,21 +963,36 @@ function CA.sister(par, pos, face, o)
   m:SetAttribute("Skin", skin)
   CA.skinHands(m, skin)
   local l = sz(m, "LowerTorso"); local u = sz(m, "UpperTorso")
-  local n = 12; local r0 = math.max(l.X, l.Z) * 0.56; local a = rad(17); local Lp = l.Y * 2.1
-  for i = 0, n - 1 do
-    local th = i * 2 * pi / n
-    local w = 2 * pi * (r0 + Lp * math.sin(a) * 0.5) / n * 1.18
-    local pnl = part(m, "Skirt", V3(w, Lp, 0.09), CF(), (i % 2 == 0) and Y or Y2, M.Fabric)
-    CA.weld(m, "LowerTorso", pnl, CF(0, l.Y * 0.35, 0) * ANG(0, th, 0) * CF(0, 0, -r0) * ANG(-a, 0, 0) * CF(0, -Lp / 2, 0))
-  end
+  local legL = sz(m, "LeftUpperLeg").Y + sz(m, "LeftLowerLeg").Y
+  CA.panelSkirt(m, "LowerTorso", l.Y * 0.5, math.max(l.X, l.Z) * 0.56, l.Y * 0.6 + legL * 0.55, 11, 20, Y, {inner = Y2})
+  local wb = part(m, "Waistband", V3(l.Y * 0.28, math.max(l.X, l.Z) * 1.16, math.max(l.X, l.Z) * 1.16), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "LowerTorso", wb, CF(0, l.Y * 0.42, 0) * ANG(0, 0, rad(90)))
   local col = part(m, "Collar", V3(0.1, math.max(u.X, u.Z) * 0.6, math.max(u.X, u.Z) * 0.6), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "UpperTorso", col, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
-  -- a petticoat inside the panels (hides the gaps between them and anything printed on the body under the skirt)
-  local pt = part(m, "Petticoat", V3(Lp * 0.75, r0 * 2.15, r0 * 2.15), CF(), Y2, M.Fabric, CYLT); CA.weld(m, "LowerTorso", pt, CF(0, l.Y * 0.35 - Lp * 0.4, 0) * ANG(0, 0, rad(90)))
   for _, d in ipairs(m:GetDescendants()) do if d:IsA("Clothing") or d:IsA("ShirtGraphic") or d:IsA("SurfaceAppearance") or d:IsA("Decal") and d.Name ~= "face" then d:Destroy() end end
   for _, ac in ipairs(m:GetChildren()) do if ac:IsA("Accessory") then local h = ac:FindFirstChild("Handle"); if h then h.Color = C(150, 92, 46); if h:IsA("MeshPart") then pcall(function() h.TextureID = "" end) end; h.Material = M.SmoothPlastic end end end
   if o.chalk ~= false then CA.giveChalk(m, "RightHandSkin", 1.0, false, 0.21) end
   m:SetAttribute("Kid", "sister")
   return m
+end
+
+-- a skirt / gown of n thin panels round a limb (yTop = limb-local top of the skirt), flared by `tilt`, with a petticoat inside that hides
+-- the gaps and anything under it; o.trim = a band colour near the hem
+function CA.panelSkirt(m, limbName, yTop, r0, len, tilt, n, col, o)
+  o = o or {}
+  local a = rad(tilt)
+  for i = 0, n - 1 do
+    local th = i * 2 * pi / n
+    local w = 2 * pi * (r0 + len * math.sin(a)) / n * 1.12
+    local pnl = part(m, o.name or "Skirt", V3(w, len, 0.1), CF(), col, M.Fabric)
+    local off = CF(0, yTop, 0) * ANG(0, th, 0) * CF(0, 0, -r0) * ANG(-a, 0, 0) * CF(0, -len / 2, 0)
+    CA.weld(m, limbName, pnl, off)
+    if o.trim then
+      local tb = part(m, "Trim", V3(w * 1.02, len * 0.08, 0.12), CF(), o.trim, M.Fabric)
+      CA.weld(m, limbName, tb, off * CF(0, -len * 0.36, -0.02))
+    end
+  end
+  local pr = r0 + len * math.sin(a) * 0.45
+  local pt = part(m, "Petticoat", V3(len * 0.8, pr * 2, pr * 2), CF(), o.inner or col, M.Fabric, CYLT)
+  CA.weld(m, limbName, pt, CF(0, yTop - len * 0.42, 0) * ANG(0, 0, rad(90)))
 end
 -- the rig renders each hand in its upper arm's colour: hide the real hands and weld plain skin copies over them
 function CA.skinHands(m, skin)
@@ -996,6 +1019,17 @@ function CA.clKing(par, pos, face, o)
   -- the round belly (a white ellipsoid on the front of both torso parts)
   local u = sz(m, "UpperTorso"); local l = sz(m, "LowerTorso")
   local b = K.ell(m, "Belly", V3(u.X * 1.08, u.Y * 1.05, u.Z * 1.35), CF(), W, M.Fabric); CA.weld(m, "UpperTorso", b, CF(0, -u.Y * 0.32, -u.Z * 0.12))
+  -- the nightgown: a long gown to the ankles with a blue hem stripe, a collar with blue trim, four buttons, blue cuffs on the sleeves
+  local legL = sz(m, "LeftUpperLeg").Y + sz(m, "LeftLowerLeg").Y
+  local BL = C(70, 100, 190)
+  CA.panelSkirt(m, "LowerTorso", l.Y * 0.45, math.max(l.X, l.Z) * 0.66, l.Y * 0.5 + legL * 0.93, 5, 24, W, {trim = BL, name = "Gown", inner = W2})
+  local cr = part(m, "Collar", V3(0.22, math.max(u.X, u.Z) * 0.66, math.max(u.X, u.Z) * 0.66), CF(), W, M.Fabric, CYLT); CA.weld(m, "UpperTorso", cr, CF(0, u.Y * 0.48, 0) * ANG(0, 0, rad(90)))
+  local ct = part(m, "CollarTrim", V3(0.1, math.max(u.X, u.Z) * 0.7, math.max(u.X, u.Z) * 0.7), CF(), BL, M.Fabric, CYLT); CA.weld(m, "UpperTorso", ct, CF(0, u.Y * 0.58, 0) * ANG(0, 0, rad(90)))
+  for k = 0, 3 do local bt = K.ball(m, "Button", 0.26, V3(), C(236, 196, 80), M.Foil); bt.Anchored = false; CA.weld(m, "UpperTorso", bt, CF(0, u.Y * (0.3 - k * 0.32), -u.Z * 0.5 - u.Z * 0.35 * (k >= 2 and 1.2 or 0.6))) end
+  for _, sd in ipairs({"Left", "Right"}) do
+    local la = sz(m, sd .. "LowerArm"); local d = math.max(la.X, la.Z) * 1.18
+    local cuff = part(m, "Cuff", V3(0.35, d, d), CF(), BL, M.Fabric, CYLT); CA.weld(m, sd .. "LowerArm", cuff, CF(0, -la.Y * 0.38, 0) * ANG(0, 0, rad(90)))
+  end
   -- the crown, crooked
   for _, a in ipairs(m:GetChildren()) do
     if a:IsA("Accessory") and a.Name:lower():find("crown") then

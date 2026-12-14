@@ -92,7 +92,7 @@ end
 local MSv = game:GetService("MaterialService")
 local function mkP(m, shape, col, mat)
   local p = Instance.new("Part"); p.Shape = shape; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
-  p.Material = mat or M.Plaster; p.Color = col; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
+  p.Material = mat or M.Salt; p.Color = col; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
   p.Size = V3(0.3, 0.3, 0.3); p.CFrame = CF(0, -500, 0); p.Parent = m
   return p
 end
@@ -101,7 +101,7 @@ function X.drawing(par, kind, cf, scale, o)
   local def = DEF[kind]; assert(def, "no drawing " .. tostring(kind))
   local m = Instance.new("Model"); m.Name = "Drawing_" .. kind
   local rng = Random.new(o.seed or 3)
-  local D = {m = m, def = def, cf = cf, s = scale or 1, strokes = {}, kind = kind, len = 0, col = o.col or X.CHALK, r = (o.w or 0.26) / 2}
+  local D = {m = m, def = def, cf = cf, s = scale or 1, strokes = {}, kind = kind, len = 0, col = o.col or X.CHALK, r = (o.w or 0.26) / 2, th = o.thick or 0.07}
   for si, st in ipairs(def.strokes) do
     local raw = {}
     for _, q in ipairs(st[2]) do raw[#raw + 1] = {q[1] + rng:NextNumber(-0.025, 0.025), q[2] + rng:NextNumber(-0.025, 0.025)} end
@@ -110,8 +110,8 @@ function X.drawing(par, kind, cf, scale, o)
     local Ls = 0
     for i = 1, #pts - 1 do Ls += math.sqrt((pts[i + 1][1] - pts[i][1]) ^ 2 + (pts[i + 1][2] - pts[i][2]) ^ 2) end
     S2.L = Ls; D.len += Ls
-    for i = 1, #pts - 1 do S2.cyl[i] = mkP(m, Enum.PartType.Cylinder, D.col, o.mat) end
-    for i = 1, #pts do S2.ball[i] = mkP(m, Enum.PartType.Ball, D.col, o.mat) end
+    for i = 1, #pts - 1 do S2.cyl[i] = mkP(m, Enum.PartType.Block, D.col, o.mat) end
+    for i = 1, #pts do S2.ball[i] = mkP(m, Enum.PartType.Cylinder, D.col, o.mat) end
     D.strokes[#D.strokes + 1] = S2
   end
   m.Parent = par
@@ -186,14 +186,22 @@ function X.setDrawing(D, o)
       rr = rr * (1 - 0.6 * wv); tr = clamp(wv * 1.1 - 0.15, 0, 1)
     end
     local wp = {}
+    local th = D.th * math.max(0.6, s)
     for i, q in ipairs(st.pts) do
       local a = apply2(q, piv, du, dv, r, sx, sy)
       local dd = drop * (1 + 0.15 * sin(st.seed + i * 0.7))
-      wp[i] = base * V3(a[1] * s, (a[2] - dd) * s, -(lift + rr))
+      wp[i] = base * V3(a[1] * s, (a[2] - dd) * s, -(lift + th * 0.5 + 0.01))
     end
+    local nrm = base:VectorToWorldSpace(V3(0, 0, -1))
     local acc = st.at
     local tailIdx = -1
     local show = not o.hide and acc < reveal
+    local lastX = base:VectorToWorldSpace(V3(1, 0, 0))
+    local function disc(b0, p, xdir)
+      local y2 = nrm:Cross(xdir); if y2.Magnitude < 1e-4 then y2 = base:VectorToWorldSpace(V3(0, 1, 0)) end
+      if abs(b0.Size.Y - 2 * rr) > 0.005 or abs(b0.Size.X - th) > 0.005 then b0.Size = V3(th, 2 * rr, 2 * rr) end
+      Pl[#Pl + 1] = b0; Cl[#Cl + 1] = CFrame.fromMatrix(p, nrm, y2.Unit)
+    end
     for i = 1, #wp - 1 do
       local c = st.cyl[i]; local b0 = st.ball[i]
       local a1, a2 = wp[i], wp[i + 1]
@@ -202,17 +210,15 @@ function X.setDrawing(D, o)
       local vis = show and acc < reveal
       if vis and acc + seg > reveal then a2 = a1:Lerp(a2, clamp((reveal - acc) / math.max(seg, 1e-4), 0, 1)); L = (a2 - a1).Magnitude end
       acc += seg
-      if vis then
+      if vis and L > 1e-4 then
         c.Transparency = tr; b0.Transparency = tr
-        if abs(c.Size.X - L) > 0.01 or abs(c.Size.Y - 2 * rr) > 0.005 then c.Size = V3(math.max(L, 0.01), 2 * rr, 2 * rr) end
-        if abs(b0.Size.X - 2 * rr) > 0.005 then b0.Size = V3(2 * rr, 2 * rr, 2 * rr) end
-        Pl[#Pl + 1] = c; Cl[#Cl + 1] = frameX((a1 + a2) / 2, a2 - a1)
-        Pl[#Pl + 1] = b0; Cl[#Cl + 1] = CF(a1)
+        local xA = (a2 - a1) / L; lastX = xA
+        local yA = nrm:Cross(xA)
+        if abs(c.Size.X - L) > 0.01 or abs(c.Size.Y - 2 * rr) > 0.005 or abs(c.Size.Z - th) > 0.005 then c.Size = V3(math.max(L, 0.01), 2 * rr, th) end
+        Pl[#Pl + 1] = c; Cl[#Cl + 1] = CFrame.fromMatrix((a1 + a2) / 2, xA, yA.Unit)
+        disc(b0, a1, xA)
         local nb = st.ball[i + 1]
-        if (i == #wp - 1) or acc >= reveal then
-          nb.Transparency = tr; if abs(nb.Size.X - 2 * rr) > 0.005 then nb.Size = V3(2 * rr, 2 * rr, 2 * rr) end
-          Pl[#Pl + 1] = nb; Cl[#Cl + 1] = CF(a2); tailIdx = i + 1
-        end
+        if (i == #wp - 1) or acc >= reveal then nb.Transparency = tr; disc(nb, a2, xA); tailIdx = i + 1 end
       else
         c.Transparency = 1; Pl[#Pl + 1] = c; Cl[#Cl + 1] = FARCF
         if i ~= tailIdx then b0.Transparency = 1; Pl[#Pl + 1] = b0; Cl[#Cl + 1] = FARCF end
