@@ -963,6 +963,9 @@ function CA.sister(par, pos, face, o)
     CA.weld(m, "LowerTorso", pnl, CF(0, l.Y * 0.35, 0) * ANG(0, th, 0) * CF(0, 0, -r0) * ANG(-a, 0, 0) * CF(0, -Lp / 2, 0))
   end
   local col = part(m, "Collar", V3(0.1, math.max(u.X, u.Z) * 0.6, math.max(u.X, u.Z) * 0.6), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "UpperTorso", col, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
+  -- a petticoat inside the panels (hides the gaps between them and anything printed on the body under the skirt)
+  local pt = part(m, "Petticoat", V3(Lp * 0.75, r0 * 2.15, r0 * 2.15), CF(), Y2, M.Fabric, CYLT); CA.weld(m, "LowerTorso", pt, CF(0, l.Y * 0.35 - Lp * 0.4, 0) * ANG(0, 0, rad(90)))
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("Clothing") or d:IsA("ShirtGraphic") or d:IsA("SurfaceAppearance") or d:IsA("Decal") and d.Name ~= "face" then d:Destroy() end end
   for _, ac in ipairs(m:GetChildren()) do if ac:IsA("Accessory") then local h = ac:FindFirstChild("Handle"); if h then h.Color = C(150, 92, 46); if h:IsA("MeshPart") then pcall(function() h.TextureID = "" end) end; h.Material = M.SmoothPlastic end end end
   if o.chalk ~= false then CA.giveChalk(m, "RightHandSkin", 1.0, false, 0.21) end
   m:SetAttribute("Kid", "sister")
