@@ -296,12 +296,12 @@ function Lion.pose(m, p)
 	-- the drawn face: dot eyes that widen, triangle nose, W mouth, brows
 	local widen = clamp(0.55 * look + 1.0 * cow, 0, 1.3)
 	for k, sx in ipairs({-1, 1}) do
-		local ec = head * CFrame.new(sx * 0.95 * HS, 0.55 * HS, -0.25 * HS)
+		local ec = head * CFrame.new(sx * 1.05 * HS, 0.5 * HS, -0.25 * HS)
 		local hgt = (0.25 + 0.6 * widen) * HS
 		put(k == 1 and "EyeL" or "EyeR", {ec * V3(0, hgt, 0), ec * V3(0, 0, -0.05 * HS), ec * V3(0, -hgt, 0)}, 0.5 + 0.2 * widen)
 		local bu = 0.25 * look + 0.45 * cow
-		put(k == 1 and "BrowL" or "BrowR", {ec * V3(-sx * 0.55 * HS, (0.95 + 0.5 * widen + bu * (cow > 0.3 and 0.6 or 0)) * HS, -0.05 * HS),
-			ec * V3(0, (1.15 + 0.5 * widen + bu) * HS, -0.05 * HS), ec * V3(sx * 0.6 * HS, (0.9 + 0.5 * widen + bu * (cow > 0.3 and 1.4 or 0.2)) * HS, -0.05 * HS)})
+		put(k == 1 and "BrowL" or "BrowR", {ec * V3(-sx * 0.5 * HS, (1.25 + 0.55 * widen + bu * (cow > 0.3 and 0.6 or 0)) * HS, -0.05 * HS),
+			ec * V3(0, (1.45 + 0.55 * widen + bu) * HS, -0.05 * HS), ec * V3(sx * 0.55 * HS, (1.2 + 0.55 * widen + bu * (cow > 0.3 and 1.4 or 0.2)) * HS, -0.05 * HS)})
 	end
 	local nz = -0.3 * HS
 	put("Nose", {head * V3(-0.5 * HS, -0.25 * HS, nz), head * V3(0.5 * HS, -0.25 * HS, nz), head * V3(0, -0.95 * HS, nz), head * V3(-0.5 * HS, -0.25 * HS, nz)})
