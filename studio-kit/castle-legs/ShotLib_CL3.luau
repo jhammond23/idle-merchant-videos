@@ -593,7 +593,7 @@ local function townLine(tt, tStart, speed)
   local d = math.max(0, (tt - tStart) * speed)
   local bs = allBuildings()
   for i, b in ipairs(bs) do
-    local x0 = -60 - i * 34
+    local x0 = -52 - i * 19
     local p = crest(x0)
     house(b, {draw = 1, stand = 1, walk = d, t = tt + i}, {at = CF(p) * ANG(0, -pi / 2, 0)})
   end
@@ -606,9 +606,9 @@ mk(1158, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
   local m, d = townLine(tt, 90, 12)
   local top = attCF(m, "TowerTop"); local h = act(S, "Hero"); if h and top then H.place(h, top.Position, top.Position + V3(10, 0, 0)); pose(h, P.armsOut); H.heroFace(h, "joy") end
-  local c = crest(-150 + d)
-  local cam = c + V3(-60 - 8 * lt, 120, -260)
-  return look(cam, c + V3(40, 30, 0)), 50
+  local cp = crest(-20 + d)                                                 -- b3: ahead of the castle, looking back along the whole line
+  local cam = cp + V3(150 - 8 * lt, 95, -200)
+  return look(cam, crest(-100 + d) + V3(0, 75, 0)), 58
 end, {focus = 300, far = 0})
 local function hayKing(S, tt, cam)
   local hay = H.ensure("Hay", function(fo) return CA.haystack(fo, CF(HAY), 1.4) end)
