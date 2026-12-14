@@ -247,17 +247,18 @@ mk(1138, "cl_noon", function(lt, dur, S, tt)
 end, {focus = 22})
 -- 1139: "and one leg began to drip like wet paint." -- crane up the dripping leg to the leaning castle
 mk(1139, "cl_noon", function(lt, dur, S, tt)
+  -- b3 v2: at the plateau like the redraw (sun side): the leg drips like wet paint, the castle wobbles, guards smug
   H.park(S, {"Guard1", "Guard2", "Guard3"})
   local wet = 0.2 + 0.8 * sm(T.drip - 0.8, T.drip + 1.0, tt)
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(wet), mood = "worried", wobble = 0.3 * wet})
-  local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
-  local pd = H.ensure("Puddle", function(fo) return X.puddle(fo, "Puddle", CF(f + V3(0, 0.1, 0)), 9) end)
-  X.setPuddle(pd, wet)
-  for i = 1, 3 do local g = act(S, "Guard" .. i); if g then local p = f + V3(-10 - i * 3, 0, 8 - i * 4); H.place(g, p, f); pose(g, P.smug); H.castFace(g, "proud") end end
+  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(wet), mood = "worried", wobble = 0.35 * wet})
+  local f = att(m, "Foot" .. WETLEG) or (K.O.plat + V3(48, 0, 36))
+  if not S._pd then S._pd = X.puddle(X.sub("Shot"), "Puddle", CF(f + V3(0, 0.1, 0)), 9) end
+  X.setPuddle(S._pd, wet)
+  for i = 1, 3 do local g = act(S, "Guard" .. i); if g then local p = f + V3(12 + i * 3, 0, 9 + i * 3); H.place(g, p, f); pose(g, P.smug); H.castFace(g, "proud") end end
   local u = sm(0, 1, lt / dur)
-  local cam = openCam(f, 36, lerp(3, 60, u), -14)
-  return look(cam, f + V3(0, lerp(4, 110, u), 0)), 56
-end, {focus = 35})
+  local cam = f + V3(17, lerp(3, 12, u), 25)
+  return look(cam, f + V3(-3, lerp(6, 42, u), 0)), 66
+end, {focus = 30})
 
 -- ===== 1140-1142: on the tallest tower =====
 local function towerHero(S, m, spec, face, o)
@@ -291,8 +292,11 @@ mk(1142, "cl_noon", function(lt, dur, S, tt)
   local pf = H.ensure("Pocket", function(fo) local a = X.puffEmitter(fo, "Puff", nil, 0.5); return a end)
   pf.Position = hp + V3(0.8, 2.6, -0.6)
   if not S._puff and lt > 0.5 then S._puff = true; X.emit(pf, 25) end
-  local cam = hp + V3(2, 18 - 2 * lt, 6)
-  return look(cam, hp + V3(0, 2, 0)), 56
+  local h = act(S, "Hero"); local lv = h and h:GetPivot().LookVector or V3(0, 0, 1)        -- b3: front 3/4, arcing in: empty pockets, chalk dust
+  lv = V3(lv.X, 0, lv.Z).Unit
+  local u = sm(0, 1, lt / dur)
+  local cam = hp + UP * 4.2 + lv * lerp(10, 6.5, u) + lv:Cross(UP) * lerp(-4, 2, u)
+  return look(cam, hp + V3(0, 2.6, 0)), 60
 end, {focus = 18, far = 0.05})
 
 -- ===== 1143-1146: the sister =====
