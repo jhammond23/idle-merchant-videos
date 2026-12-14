@@ -953,6 +953,7 @@ function CA.sister(par, pos, face, o)
   -- twelve thin panels round the hips (the legs swing inside it), cream stockings, brown shoes, skin hand copies, a white collar
   local m = CA.cast("TownKidBea", "Sister", pos, face, par, {height = 3.95})
   noClothes(m)
+  for _, d in ipairs(m:GetDescendants()) do if d:IsA("BasePart") and d.Name:find(" ") then d:Destroy() end end   -- b3: drop the TownKidBea apron shell
   local Y, Y2 = C(250, 204, 58), C(230, 176, 36)
   local skin = C(238, 190, 156)
   for _, n in ipairs({"UpperTorso", "LowerTorso", "LeftUpperArm", "RightUpperArm"}) do dyeP(m, n, Y) end
@@ -979,10 +980,10 @@ end
 function CA.aDress(m, u, l, ul, col, o)
   o = o or {}
   local n = o.n or 26
-  local yTop = u.Y * 0.30
-  local len = yTop + u.Y * 0.5 + l.Y + ul.Y * 0.92
+  local yTop = u.Y * 0.22
+  local len = yTop + u.Y * 0.5 + l.Y + ul.Y * 1.02
   local rx, rz = u.X * 0.52, u.Z * 0.56
-  local hemR = math.max(l.X, u.X) * 0.5 * (o.flare or 1.55)
+  local hemR = math.max(l.X, u.X) * 0.5 * (o.flare or 2.3)
   local dr = hemR - rx
   local at = math.atan(dr / len)
   for layer = 1, 2 do
