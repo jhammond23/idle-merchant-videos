@@ -121,7 +121,7 @@ local function clearView(cam, targets, skip)
       if ok then
         for _, t in ipairs(targets) do
           if segHitsBox(d.CFrame, d.Size, cam, t) then
-            local top = d; while top.Parent and top.Parent ~= root and not (top.Parent:IsA("Folder") and top:IsA("Model")) do top = top.Parent end
+            local top = d; while top.Parent and top.Parent ~= root and not top.Parent:IsA("Folder") do top = top.Parent end
             if not seen[top] then seen[top] = true; hid[#hid + 1] = top end
             break
           end
