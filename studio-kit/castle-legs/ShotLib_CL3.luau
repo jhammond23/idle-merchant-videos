@@ -26,15 +26,20 @@ local CLg
 local function legs() if CLg then return CLg end; local m = RS:FindFirstChild("ChalkLegs"); if m then local ok, r = pcall(require, m); if ok then CLg = r end end; return CLg end
 local function town() return K.root():FindFirstChild("Town") end
 local function bld(name) local t = town(); return t and t:FindFirstChild(name) end
--- home CFrame of a building (stored once as an attribute, so walking shots can move it and later shots put it back)
-local function home(b) local h = b:GetAttribute("HomeCF"); if not h then h = b:GetPivot(); b:SetAttribute("HomeCF", h) end; return h end
--- pose a building's legs; o.at = CFrame for its pivot (default home)
+-- home of a building = the CFrame of its leg rig's Root (the ground under it) when at home; stored in Edit as attribute HomeRoot.
+-- (The M2 ChalkLegs.attach puts the Root standH below the building, so every building was lifted once in Edit to sit its Root on the ground.)
+local function home(b) local h = b:GetAttribute("HomeRoot"); return h or b:GetPivot() end
+local function rootOf(b) local h = b:FindFirstChild("ChalkLegs"); return h and h:FindFirstChild("Root") end
+-- move a building so its rig Root sits at `at` (keeps the body's pose relative to the Root)
+local function moveRoot(b, at)
+  local r = rootOf(b); if not r then return end
+  if (r.CFrame.Position - at.Position).Magnitude > 0.01 or not r.CFrame:FuzzyEq(at, 1e-3) then b:PivotTo(at * r.CFrame:Inverse() * b:GetPivot()) end
+end
+-- pose a building's legs; o.at = CFrame for its Root (default home)
 local function house(name, p, o)
   local b = typeof(name) == "Instance" and name or bld(name); if not b then return end
   local cl = legs(); if not cl then return end
-  local hcf = home(b)
-  local at = (o and o.at) or hcf
-  if (b:GetPivot().Position - at.Position).Magnitude > 0.01 or (o and o.at) then b:PivotTo(at) end
+  moveRoot(b, (o and o.at) or home(b))
   local rig = cl.get(b); if rig then pcall(function() rig:pose(p) end) end
   return b, rig
 end
