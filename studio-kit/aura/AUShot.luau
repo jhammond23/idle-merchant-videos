@@ -151,7 +151,7 @@ function H.talk(m, t, who, base)
   local j, r, w, on = H.lipAt(who, t)
   if H.LF and running() then
     if m:GetAttribute("IsHero") then HEROFACE[m] = "live"; H.LF.heroFace(m, {t = t, ta = t, talk = who, silver = m:GetAttribute("Silver") == true, lid = 0.44}); return j end
-    H.LF.castFace(m, {t = t, ta = t, talk = who, expr = (who == "King") and "proud" or "awe", expr2 = (who == "King") and "shout" or "whisper", x = on and 1 or 0, gain = (who == "King") and 0.95 or 0.8})
+    H.LF.castFace(m, {t = t, ta = t, talk = who, expr = (who == "King") and "proud" or "awe", expr2 = (who == "King") and "shout" or "whisper", x = on and 1 or 0, gain = (who == "King") and 0.95 or 1.0, mk = 1.45})   -- v4b: bigger lip shapes (were gain 0.8, mk 1)
     return j
   end
   if m:GetAttribute("IsHero") then
@@ -665,8 +665,10 @@ function H.heroLive(h, ta, o)
   LF.apply(h, cfs)
   LF.secondary(h, ta, {wind = o.wind or 0.4})
   HEROFACE[h] = "live"
-  LF.heroFace(h, {t = o.t or ta, ta = ta, talk = o.talk, silver = (h:GetAttribute("Silver") == true) or o.silver, lid = o.lid, lidD = o.lidD, smirk = o.smirk, look = o.look,
-    lift = o.lift, cock = o.cock, furrow = o.furrow, seed = o.seed or 3.1, dart = o.dart, blink = o.blink, j = o.j})
+  local jd = LF.heroFace(h, {t = o.t or ta, ta = ta, talk = o.talk, silver = (h:GetAttribute("Silver") == true) or o.silver, lid = o.lid, lidD = o.lidD, smirk = o.smirk, look = o.look,
+    lift = o.lift, cock = o.cock, furrow = o.furrow, seed = o.seed or 3.1, dart = o.dart, blink = o.blink, j = o.j, mk = o.mk, gain = o.gain, press = o.press})
+  -- v4b: the hay stalk rides his jaw (o.hayJaw = how much; nil = the old welded stalk)
+  if o.hayJaw and LF.hayJaw then LF.hayJaw(h, jd or 0, o.hayJaw) end
 end
 -- the town alive: every visible townsperson on their own idle clock, breathing, heads following o.lookAt, reactions (o.mode) staggered
 function H.crowdLife(t, mode, o)

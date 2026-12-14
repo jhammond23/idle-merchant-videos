@@ -31,7 +31,9 @@ local function heroWalk(S, t, o)
   if LFX then
     local pre = ({down = {lid = 0.62, look = Vector2.new(0, 0.9)}, smirk = {smirk = 0.6, lid = 0.4}})[o.face or ""] or {}
     local addN = o.neck or (o.tilt and {0, 0, o.tilt}) or nil
-    H.heroLive(h, t, {dist = moving and dist or nil, v = moving and VN or nil, add = addN and {neck = addN} or nil, lid = pre.lid, look = pre.look, smirk = pre.smirk})
+    local lo = {dist = moving and dist or nil, v = moving and VN or nil, add = addN and {neck = addN} or nil, lid = pre.lid, look = pre.look, smirk = pre.smirk}
+    if o.live then for k2, v2 in pairs(o.live) do lo[k2] = v2 end end      -- v4b: jaw / press / mouth size / hay on top
+    H.heroLive(h, t, lo)
   else
     local spec = add(P.pockets, moving and H.stroll(t * 0.72, o.amp or 0.9) or {})
     if o.neck then spec = add(spec, {neck = o.neck}) end
@@ -203,7 +205,7 @@ mk(946, "au_night", function(lt, dur, S, t)
     local nod = LFX and (LFX.env(t, 81.18, 81.5, 0.1, 0.2) * 0.6 + LFX.env(t, 82.46, 82.75, 0.08, 0.2) + LFX.env(t, 83.12, 83.4, 0.06, 0.25) * 0.8) or 0
     H.heroLive(h, t, {base = P.pockets, add = {neck = {-0.05 - 0.035 * nod + 0.02 * j, rad(H.knob(10, 6)) + rad(1.5) * sin(t * 0.9), 0.01 * sin(t * 0.7)}},
       talk = "Hero", silver = true, lid = 0.43 + 0.57 * slowBlink, blink = slowBlink < 0.01, look = Vector2.new(0.75 * glance, -0.05), smirk = 0.62 * smirk,
-      cock = 3 + 3 * smirk, lift = smirk, seed = 1.9, dart = 0.25, breath = 0.8})
+      cock = 3 + 3 * smirk, lift = smirk, seed = 1.9, dart = 0.25, breath = 0.8, mk = H.knob(11, 1.5), gain = 1.15, hayJaw = 0.8})   -- v4b: lip shapes x1.5, the stalk rides the jaw
     return look(cam, head + V3(H.knob(4, 0.05), H.knob(5, -0.6), 0)), H.knob(7, 60), 0.0007
   end
   return look(STOP + V3(0, 4, 4), STOP + V3(0, 4, 0)), 50, 0
@@ -263,7 +265,10 @@ mk(938, "au_night", function(lt, dur, S, t)
   -- aim on the bisector of the two boys (prince near at one edge, the boy far at the other), tilted up for the arc
   local uP = (H.PRINCE + V3(0, 3, 0) - cam).Unit; local uB = (H.heroAt(t) + V3(0, 2.5, 0) - cam).Unit
   local aim = cam + (uP + uB).Unit * 10 + V3(0, H.knob(5, 2.2), 0)
-  clearLine({{cam, H.heroAt(t)}, {cam, H.PRINCE}}, 3.5)
+  -- v4b (brief item 4): also clear the middle of the foreground wedge between the two boys (a grey townsperson stood there in v4), so the
+  -- eye runs from the prince's beam straight to the boy
+  local hb2 = H.heroAt(t)
+  clearLine({{cam, hb2}, {cam, H.PRINCE}, {cam, H.PRINCE:Lerp(hb2, 0.25)}, {cam, H.PRINCE:Lerp(hb2, 0.5)}, {cam, H.PRINCE:Lerp(hb2, 0.75)}}, 3.5)
   return look(cam, aim), H.knob(7, 92), 0.0006
 end, {far = 0.05, focus = 24, focusR = 60, camClear = 7, over = {dof = false, bloom = 0.25, bthr = 1.9}})
 mk(939, "au_night", function(lt, dur, S, t)
@@ -446,47 +451,65 @@ mk(942, "au_night", function(lt, dur, S, t)
   return look(cam, head + V3(0, H.knob(5, -0.15), 0)), H.knob(7, 46), 0.0004
 end, {far = 0.55, focus = 3.2, focusR = 1.2, camClear = 5})
 
--- 944 I kept chewing my straw (locked tight right profile; a falling star bounces off the wheat ear)
+-- v4b (Astra item 9): the chew with his mouth in view. Closed-lip chewing, 1.7 bites a second, the stalk riding the jaw; the last bite closes
+-- exactly at 80.30 and from there the jaw and the stalk are dead still through the silence (80.33-81.05).
+local CHEWEND = 80.30
+local function chewAt(t)
+  if t >= CHEWEND then return 0 end
+  return 0.34 * math.max(0, math.sin(2 * math.pi * 1.7 * (t - CHEWEND))) ^ 0.7
+end
+-- 944 I kept chewing my straw: a locked three-quarter front close-up from his right-front (the hay side); he strolls and the camera travels
+-- with him, so the frame never moves on him. A falling star bounces off the wheat ear.
 mk(944, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
   H.world(S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
-  local h, p, d = heroWalk(S, t, {face = (math.floor(lt * 5) % 2 == 0) and "talk0" or "unbothered"})
+  local cj = chewAt(t)
+  local h, p, d = heroWalk(S, t, {live = {j = cj, press = (cj < 0.05) and 1 or 0, mk = H.knob(11, 1.5), hayJaw = 1, lid = 0.48}})
   local right = V3(-d.Z, 0, d.X)
-  local head = h and h:FindFirstChild("Head") and h.Head.Position or (p + V3(0, 4.4, 0))
-  local cam = head + right * H.knob(1, 3.0) + d * H.knob(2, 0.5) + V3(0, H.knob(3, -0.3), 0)
+  local head = p + V3(0, H.knob(6, 4.3), 0)
+  local cam = head + d * H.knob(1, 2.5) + right * H.knob(2, 1.5) + V3(0, H.knob(3, -0.1), 0)
   if h then H.heroAura(S, h, t, {cam = cam, flow = V3(0, 0.5, 0) - d}) end
   local tip = h and h:FindFirstChild("Hay") and h.Hay:FindFirstChild("Tip")
   local st = S._star
   if st and tip then
     local tp = tip.Position
     local q = sm(0.1, 0.6, lt)
-    local pos = (lt < 0.6) and (tp + V3(0, 5, 0)):Lerp(tp + V3(0, 0.15, 0), q) or (tp + V3(0, 0.15, 0) + (d * 0.8 + V3(0, 1.6, 0)) * (lt - 0.6) - V3(0, 4.9, 0) * (lt - 0.6) ^ 2)
+    local pos = (lt < 0.6) and (tp + V3(0, 5, 0)):Lerp(tp + V3(0, 0.15, 0), q) or (tp + V3(0, 0.15, 0) + (right * 0.8 + V3(0, 1.6, 0)) * (lt - 0.6) - V3(0, 4.9, 0) * (lt - 0.6) ^ 2)
     X.bbSet(st, pos, 0.7, 0.05, lt * 40)
   end
-  return look(cam, head + d * 0.15 + V3(0, H.knob(5, -0.45), 0)), H.knob(7, 44), 0.0002
-end, {far = 0.5, focus = 3, focusR = 1.5, init = function(S)
+  return look(cam, head + V3(0, H.knob(5, -0.3), 0)), H.knob(7, 42), 0.0002
+end, {far = 0.5, focus = 2.9, focusR = 1.2, init = function(S)
   local f = X.sub("Props"); local hold = X.invis(f, "StarHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   S._star = X.bb(hold, "star4", 0.7, C(230, 236, 255), {br = 2.6, name = "BounceStar"})
 end})
 
--- 945 I said one thing to the prince (orbit 90 degrees from behind him to his front; dead stop at 80.3; he turns his head a few degrees)
+-- 945 I said one thing to the prince: a still camera in front of him, a little to his right; he strolls in from a medium shot and stops at
+-- 80.3 in a chest-up medium close (the walk slows into the stop), the prince soft over his shoulder far behind. Chewing until the stop, then
+-- the jaw and the stalk are dead still; his head turns a few degrees toward his shoulder (the eyes never reach the prince).
 mk(945, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero", "Prince"})
   local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE + (STOP0 - H.PRINCE).Unit * 1.6, STOP0); pose(pr, P.grab); H.key(pr, 0.8) end
   H.world(S, t, {pillarMul = 0.7})
-  H.crowd(t, "gasp", {at = H.heroAt(t)})
-  local stopAt = 80.3 - K.LS[45]
-  local turn = sm(stopAt - 0.1, stopAt + 0.35, lt)
-  local h, p, d = heroWalk(S, t, {neck = {-0.03, rad(-14) * turn, 0}})
-  d = V3(0, 0, 1)
-  local o = sm(0, stopAt, lt)
-  local a = rad(lerp(H.knob(4, 150), H.knob(6, 45), o))
+  H.crowd(t, "gasp", {at = STOP0})
+  local d = V3(0, 0, 1)
   local right = V3(-d.Z, 0, d.X)
-  local dir = d * math.cos(a) + right * math.sin(a)
-  local cam = p + dir * H.knob(1, 8.5) + V3(0, H.knob(2, 3.4), 0)
+  local tau = math.max(0, CHEWEND - t)
+  local x = (tau <= 0.4) and (2 * tau * tau) or (0.32 + 1.6 * (tau - 0.4))
+  local v = (tau <= 0.4) and (1.6 * tau / 0.4) or 1.6
+  local p = STOP0 - d * x
+  local turn = sm(CHEWEND - 0.1, CHEWEND + 0.35, t)
+  local h = act(S, "Hero")
+  local cj = chewAt(t)
+  if h then
+    H.place(h, p, p + d); CA.handsIn(h, true)
+    H.heroLive(h, t, {dist = (v > 0.01) and -x or nil, v = (v > 0.01) and v or nil, add = {neck = {-0.03, rad(-14) * turn, 0}}, j = cj, press = (cj < 0.05) and 1 or 0,
+      mk = H.knob(11, 1.5), hayJaw = 1, lid = 0.48, blink = (t < CHEWEND) and nil or false, dart = (t < CHEWEND) and nil or 0})
+  end
+  local focusP = STOP0 + V3(0, H.knob(6, 3.75), 0)
+  local cam = focusP + d * H.knob(1, 3.7) + right * H.knob(2, 0.75) + V3(0, H.knob(3, 0.1), 0)
   if h then H.heroAura(S, h, t, {cam = cam}) end
-  return look(cam, p + V3(0, H.knob(5, 3.2), 0)), H.knob(7, 60), 0.0004
-end, {far = 0.25, focus = 8.5, focusR = 6})
+  return look(cam, focusP + V3(0, H.knob(5, -0.15), 0)), H.knob(7, 48), 0.0002
+end, {far = 0.3, focus = 4.2, focusR = 2.4})
 
 return L

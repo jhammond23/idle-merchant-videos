@@ -222,10 +222,11 @@ function L.heroFace(m, o)
   local base = o.lid or 0.44
   local lid = lerp(base, 1, bl)
   local p = {lidL = lid + (o.lidD or 0), lidR = lid - (o.lidD or 0) * 0.5, gx = clamp((lk.X + dx * 0.35) * 9, -11, 11), gy = clamp((lk.Y + dy * 0.35) * 7, -8, 8),
-    lift = o.lift or 0, cock = o.cock or 3, furrow = o.furrow or 0, j = on and clamp(j * 1.05, 0, 1) or (o.j or 0), r = on and r or 0, w = on and w or 0,
-    s = o.smirk or 0, press = (on and j < 0.05) and 1 or 0, silver = o.silver}
+    lift = o.lift or 0, cock = o.cock or 3, furrow = o.furrow or 0, j = on and clamp(j * 1.05 * (o.gain or 1), 0, 1) or (o.j or 0), r = on and r or 0, w = on and w or 0,
+    s = o.smirk or 0, press = (on and j < 0.05) and 1 or (o.press or 0), silver = o.silver, mk = o.mk}
   AF.live(d, p)
   m:SetAttribute("LiveFace", true)
+  return p.j
 end
 -- FaceControls cast (king, reader, prince): expression presets, blinks, eye direction toward a world point, lip sync
 L.EXPR = {
@@ -288,7 +289,7 @@ L.DFX = {
   neutral = {lid = 0.28}, smile = {lid = 0.32, sm = 0.45}, proud = {lid = 0.22, lift = 4, sm = 0.4}, shout = {lid = 0.05, lift = 10, sm = 0.15},
   shaken = {lid = 0.02, lift = 8, worry = 1, fr = 0.35}, bored = {lid = 0.55, lift = -2, fr = 0.15}, awe = {lid = 0.0, lift = 9, worry = 0.4, j = 0.12},
   smug = {lid = 0.4, s = 0.6, cock = 6, lift = 1}, unsure = {lid = 0.2, worry = 0.8, fr = 0.25, press = 0.5}, stunned = {lid = 0.0, lift = 12, j = 0.45, r = 0.3},
-  laugh = {lid = 0.74, sm = 1, j = 0.8, w = 1, lift = 5}, cheer = {lid = 0.25, sm = 0.7, j = 0.45, lift = 6}, gasp = {lid = 0.0, lift = 10, j = 0.38, r = 0.55, worry = 0.3},
+  laugh = {lid = 0.74, sm = 1, j = 0.8, w = 1, lift = 5}, bigLaugh = {lid = 1, sq = 1, sm = 1, j = 0.95, w = 1, lift = 8, mk = 1.55}, cheer = {lid = 0.25, sm = 0.7, j = 0.45, lift = 6}, gasp = {lid = 0.0, lift = 10, j = 0.38, r = 0.55, worry = 0.3},
   grin = {lid = 0.35, sm = 0.9, s = 0.2}, open = {lid = 0.1, lift = 6, j = 0.3}, shock = {lid = 0.0, lift = 11, j = 0.4, r = 0.4, worry = 0.4}, whisper = {lid = 0.12, lift = 6, worry = 0.5},
 }
 L.FACEMAP = {smile = "smile", neutral = "neutral", laugh = "laugh", shock = "shock", open = "open", grin = "grin", sad = "unsure", angry = "shaken", proud = "proud", happy = "smile", surprised = "gasp", scared = "shaken"}
@@ -337,9 +338,9 @@ function L.castFace(m, o)
   end
   local st = L.STYLE[m.Name] or (m.Name:match("^Guard") and L.STYLE.Guard) or {iris = {80 + floor(seed * 37) % 60, 66 + floor(seed * 23) % 40, 46}, browC = {86, 60, 42}}
   AF.live(d, {lidL = lid, lidR = lid, gx = clamp((gx + dx * 0.35) * 9, -11, 11), gy = clamp((-gy * 0.6 + dy * 0.35) * 7, -8, 8), lift = g("lift", 0), cock = g("cock", 2),
-    furrow = g("furrow", 0), worry = g("worry", 0), j = on and clamp(math.max(j * 1.05 * (o.gain or 1), g("j", 0) * 0.5), 0, 1) or g("j", 0), r = on and r or g("r", 0),
+    furrow = g("furrow", 0), worry = g("worry", 0), j = on and clamp(math.max(j * 1.05 * (o.gain or 1), g("j", 0) * 0.5), 0, 1) or (o.j or g("j", 0)), r = on and r or g("r", 0),
     w = on and w or g("w", 0), s = g("s", 0), sm = g("sm", 0), fr = g("fr", 0), press = (on and j < 0.05) and 1 or g("press", 0),
-    whites = true, iris = st.iris, browC = st.browC, old = st.old, sid = m.Name, grey = grey})
+    whites = true, iris = st.iris, browC = st.browC, old = st.old, sid = m.Name, grey = grey, mk = o.mk or g("mk", 1), sq = o.sq or g("sq", 0)})
   m:SetAttribute("LiveFace", true)
 end
 
@@ -386,6 +387,17 @@ function L.secondary(m, ta, o)
     local chew = o.chew or 0
     hay:PivotTo(o.hayBase * ANG(rad(3) * sin(ta * 7.5) * chew + s.ox * 0.6 + rad(1.5) * (o.step or 0), s.oz * 0.6, 0))
   end
+end
+
+-- v4b: the hay stalk rides the jaw. j = the jaw value drawn this frame (0 = shut). The stalk's rest offset from the FaceHead is read once per
+-- build (attribute HayLocal) and the stalk is re-pinned every frame: tip up and the mouth end down a hair as the jaw opens.
+function L.hayJaw(m, j, k)
+  local hay = m and m:FindFirstChild("Hay"); local fh = m and m:FindFirstChild("FaceHead")
+  if not (hay and fh) then return end
+  local loc = hay:GetAttribute("HayLocal")
+  if typeof(loc) ~= "CFrame" then loc = fh.CFrame:ToObjectSpace(hay:GetPivot()); hay:SetAttribute("HayLocal", loc) end
+  j = clamp(j or 0, 0, 1); k = k or 1
+  hay:PivotTo(fh.CFrame * loc * CF(0, -0.05 * j * k, 0) * ANG(rad(16) * j * k, rad(-4) * j * k, 0))
 end
 
 -- ===== slow motion =====

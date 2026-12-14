@@ -172,6 +172,18 @@ local function eyes2(b, p)
   for k, e in ipairs(EYES) do
     local lid = math.clamp(k == 1 and (p.lidL or 0.46) or (p.lidR or 0.46), 0, 1)
     local cx, cy = e[1], e[2]
+    -- v4b: p.sq = a squeezed laugh: the eyes shut tight as thick upward arcs, the cheeks pushing a crescent up under them, crow's feet
+    if (p.sq or 0) > 0.5 then
+      local pts = {}
+      for i = 0, 10 do local u = -1 + i / 5; pts[#pts + 1] = {cx + u * 36, cy + 12 - 22 * (1 - u * u), 1} end
+      poly(b, pts, 12, LINE)
+      local cr = {}
+      for i = 0, 6 do local u = -1 + i / 3; cr[#cr + 1] = {cx + u * 26, cy + 34 - 7 * (1 - u * u), 0.8} end
+      poly(b, cr, 5, LINE, 0.45)
+      local ox = (k == 1) and -1 or 1
+      for m2 = -1, 1 do poly(b, {{cx + ox * 42, cy + 6 + m2 * 9, 0.7}, {cx + ox * 56, cy + 2 + m2 * 15, 0.4}}, 4, LINE, 0.5) end
+      continue
+    end
     local rx, ry = 30, 44
     local top = cy - ry + lid * 2 * ry
     local function lidY(x) local u = (x - cx) / rx; return top + 6 * u * u * (1 - lid) + (k == 1 and -1 or 1) * u * 2 end
@@ -225,13 +237,15 @@ end
 local function mouthP(b, p)
   local j, r, w, s, press = math.clamp(p.j or 0, 0, 1), math.clamp(p.r or 0, 0, 1), math.clamp(p.w or 0, 0, 1), math.clamp(p.s or 0, 0, 1), math.clamp(p.press or 0, 0, 1)
   local cx, cy = 270, 366
-  local half = 40 * (1 + 0.22 * w - 0.38 * r)
+  -- v4b: p.mk = mouth scale (1 = as before): bigger lip shapes that read at phone size (width, opening and line weight)
+  local mk = math.clamp(p.mk or 1, 0.6, 2)
+  local half = 40 * mk * (1 + 0.22 * w - 0.38 * r)
   local smv, frv = math.clamp(p.sm or 0, 0, 1), math.clamp(p.fr or 0, 0, 1)
-  local lx, ly = cx - half - 3 * smv, cy - 1 - 13 * smv + 10 * frv
-  local rx_, ry_ = cx + half + 5 * s + 3 * smv, cy - 2 - 15 * s - 13 * smv + 10 * frv
-  local open = j * 36 * (1 - 0.6 * press)
+  local lx, ly = cx - half - 3 * smv, cy - 1 - 13 * smv * mk + 10 * frv
+  local rx_, ry_ = cx + half + 5 * s + 3 * smv, cy - 2 - 15 * s - 13 * smv * mk + 10 * frv
+  local open = j * 36 * mk * (1 - 0.6 * press)
   if open < 2.5 then
-    poly(b, {{lx, ly, 0.6}, {cx - half * 0.45, cy + 1, 0.9}, {cx, cy + 1.5, 1}, {cx + half * 0.5, cy, 0.9}, {rx_, ry_, 0.6}}, 7 + 2.5 * press, LINE)
+    poly(b, {{lx, ly, 0.6}, {cx - half * 0.45, cy + 1, 0.9}, {cx, cy + 1.5, 1}, {cx + half * 0.5, cy, 0.9}, {rx_, ry_, 0.6}}, (7 + 2.5 * press) * (0.7 + 0.3 * mk), LINE)
     if s > 0.2 then poly(b, {{rx_ - 3, ry_ + 6, 0.4}, {rx_ + 4, ry_ - 3, 0.3}}, 5, LINE, 0.55 * s) end
   else
     local mrx = half * (0.8 - 0.3 * r); local mry = open * 0.62 + 2
@@ -265,7 +279,7 @@ function F.live(decal, p)
   end
   decal.TextureContent = Content.fromObject(st.img)
   local key = table.concat({q(p.lidL, 0.03), q(p.lidR, 0.03), q(p.gx, 1), q(p.gy, 1), q(p.lift, 1), q(p.cock, 1), q(p.furrow, 0.1),
-    q(p.j, 0.04), q(p.r, 0.1), q(p.w, 0.1), q(p.s, 0.05), q(p.press, 0.2), p.silver and 1 or 0, q(p.sm, 0.05), q(p.fr, 0.05), q(p.worry, 0.1), p.sid or "", p.grey and 1 or 0}, ",")
+    q(p.j, 0.04), q(p.r, 0.1), q(p.w, 0.1), q(p.s, 0.05), q(p.press, 0.2), p.silver and 1 or 0, q(p.sm, 0.05), q(p.fr, 0.05), q(p.worry, 0.1), p.sid or "", p.grey and 1 or 0, q(p.mk, 0.05), q(p.sq, 0.5)}, ",")
   if st.key == key then return end
   st.key = key
   buffer.fill(st.buf, 0, 0)
@@ -275,7 +289,7 @@ function F.live(decal, p)
   poly(b, {{270, 296, 0.6}, {280, 304, 1}, {292, 300, 0.6}}, 6, {150, 96, 76}, 0.35)
   ellipse(b, 150, 300, 44, 28, {230, 120, 110}, nil, 0.10)
   ellipse(b, 396, 300, 44, 28, {230, 120, 110}, nil, 0.10)
-  ellipse(b, 272, 398 + (p.j or 0) * 22, 26, 7, {160, 100, 84}, nil, 0.16)
+  ellipse(b, 272, 398 + (p.j or 0) * 22 * (p.mk or 1) + ((p.mk or 1) - 1) * 10, 26 * (p.mk or 1), 7, {160, 100, 84}, nil, 0.16)
   ellipse(b, 192, 246, 30, 8, {170, 120, 110}, nil, 0.10)
   ellipse(b, 366, 246, 30, 8, {170, 120, 110}, nil, 0.10)
   eyes2(st.buf, p); brows2(st.buf, p); mouthP(st.buf, p)

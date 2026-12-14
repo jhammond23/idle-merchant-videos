@@ -284,7 +284,7 @@ mk(910, "au_noon", function(lt, dur, S, t)
     local cfs = LFX.mul(LFX.spec(base), LFX.breath(t, 5.1, 0.8))
     cfs = LFX.mul(cfs, LFX.spec({waist = {-0.1 * drive - 0.12 * j, 0, 0}, neck = {0.12 * drive + 0.1 * j - 0.04, 0.05 * sin(t * 2.2), 0}, rs = {0.15 * j, 0, 0}, ls = {0.15 * j, 0, 0}}))
     LFX.apply(kg, cfs)
-    LFX.castFace(kg, {t = t, ta = t, expr = "proud", expr2 = "shout", x = sm(T.kingLine - 0.3, T.kingLine + 0.1, t), talk = "King", lookAt = O + V3(0, 3, 16), seed = 5.5, dart = 0.3, gain = 0.85, jawMax = 0.48})
+    LFX.castFace(kg, {t = t, ta = t, expr = "proud", expr2 = "shout", x = sm(T.kingLine - 0.3, T.kingLine + 0.1, t), talk = "King", lookAt = O + V3(0, 3, 16), seed = 5.5, dart = 0.3, gain = 1.05, mk = 1.45, jawMax = 0.48})   -- v4b: bigger lip shapes (were gain 0.85, mk 1)
   end
   local pr = act(S, "Prince"); if pr then H.place(pr, O + V3(1.4, 2.7, 3.7), O + V3(1.4, 0, 0)); pose(pr, P.strut) end
   H.perch(S, t)
@@ -355,22 +355,32 @@ end, {far = 0.35, focus = 4.6, focusR = 3, init = function(S)
   local l = Instance.new("PointLight"); l.Color = C(255, 228, 196); l.Brightness = 1.1; l.Range = 13; l.Shadows = false; l.Parent = fl
 end})
 
--- ===================== 918 and the prince laughed loudest (low, Dutch 12) =====================
+-- ===================== 918 and the prince laughed loudest =====================
+-- v4b (Astra item 9): the LOUDEST laugh in the square, readable at phone size: closer and low, chest-up, his face big. Shoulders bounce on
+-- every "ha" (4.6 a second, the whole upper body hops), eyes squeezed shut (drawn crescents), mouth wide open (big laugh shapes), the head
+-- thrown back on "laughed loudest", one hand slapping his chest, the other pointing at the boy.
 mk(918, "au_noon", function(lt, dur, S, t)
   H.park(S, {"Prince"})
   local pr = act(S, "Prince")
-  if pr then
-    H.place(pr, H.PRINCE, O + V3(-0.2, 0, 3.4))
-    pose(pr, mix(P.laughBend, P.laughBend, 0, nil)); pose(pr, add(P.laughBend, {waist = {-0.45 + 0.08 * sin(lt * 14), 0, 0}, neck = {0.5, 0, 0}, rs = {0.2, 0, 0}, re = {1.9, 0, 0}, ls = {0.9, 0, -0.2}, le = {0.2, 0, 0}}))
-    H.fc(pr, {JawDrop = 0.75 + 0.15 * sin(lt * 14), LeftEyeClosed = 0.85, RightEyeClosed = 0.85, LeftLipCornerPuller = 1, RightLipCornerPuller = 1, LeftCheekRaiser = 1, RightCheekRaiser = 1})
-  end
-  H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.35})
-  H.crowd(t, "laugh", {at = O + V3(-0.2, 0, 3.4)})
-  local toH = (O + V3(-0.2, 0, 3.4) - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
+  local at = O + V3(-0.2, 0, 3.4)
+  local toH = (at - H.PRINCE); toH = V3(toH.X, 0, toH.Z).Unit
   local sideV = V3(toH.Z, 0, -toH.X)
-  local cam = H.PRINCE + toH * H.knob(1, 4.2) + sideV * H.knob(2, 1.2) + V3(0, H.knob(3, 1.3), 0)
-  return roll(look(cam, H.PRINCE + V3(0, H.knob(5, 4.0), 0) + toH * 0.4), H.knob(8, 12)), H.knob(7, 64), 0.002
-end, {far = 0.25, focus = 5, focusR = 6})
+  local head = H.PRINCE + V3(0, 4.2, 0)
+  if pr then
+    local ha = abs(sin(lt * pi * 4.6))
+    local back = LFX and LFX.env(t, 31.5, 32.3, 0.18, 0.35) or 0
+    H.place(pr, H.PRINCE + V3(0, 0.07 * ha, 0), at)
+    pose(pr, add(P.laughBend, {waist = {-0.22 + 0.30 * back - 0.12 * ha, 0, 0.05 * sin(lt * 3.1)}, neck = {0.18 - 0.5 * back + 0.1 * ha, 0.08 * sin(lt * 2.3), 0},
+      rs = {1.25 + 0.15 * ha, 0, 0.1}, re = {0.25, 0, 0}, ls = {0.55 + 0.25 * ha, 0, -0.35}, le = {1.75, 0, 0}}))
+    if LFX then LFX.castFace(pr, {t = t, ta = t, expr = "bigLaugh", blink = false, dart = 0, j = 0.7 + 0.3 * ha}) end
+    local hd = pr:FindFirstChild("Head"); if hd then head = hd.Position end
+  end
+  H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.3})
+  H.crowd(t, "laugh", {at = at})
+  local u = sm(0, dur, lt)
+  local cam = H.PRINCE + toH * lerp(H.knob(1, 4.0), 3.6, u) + sideV * H.knob(2, 0.7) + V3(0, H.knob(3, 2.9), 0)
+  return roll(look(cam, H.PRINCE + V3(0, H.knob(5, 3.7), 0)), H.knob(8, 8)), H.knob(7, 56), 0.0016
+end, {far = 0.3, focus = 3.8, focusR = 2.5})
 
 -- ===================== Gate 3: the rest of the ladder (903 905 906 908 911 912) =====================
 local GK = {"Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"}
@@ -569,20 +579,36 @@ mk(916, "au_noon", function(lt, dur, S, t)
   return look(cam, O + V3(0, H.knob(5, 9.2), 2.2)), H.knob(7, 64), 0.0002
 end, {far = 0.05, focus = 17, focusR = 20, init = function(S) S._dove = X.bird(X.sub("Props"), 0.9) end})
 
--- 917 the whole square laughed (a fast 180-degree pan along the ring of faces from where he stands, at his eye height)
+-- 917 the whole square laughed. v4b (Astra item 9): no pan across the paving. Two witnesses in the front row, side by side, laughing at him
+-- (the camera stands where he stands, a little lower than his eyes): the baker's son doubled over holding his belly, the blacksmith's
+-- daughter pointing straight at the lens; shoulders bouncing out of step, eyes squeezed, mouths wide; the laughing crowd soft behind.
 mk(917, "au_noon", function(lt, dur, S, t)
-  H.park(S, kp({"Prince", "BakerSon", "SmithDaughter"}))
-  local pr = act(S, "Prince"); if pr then H.place(pr, H.PRINCE, O + V3(-0.2, 0, 3.4)); pose(pr, add(P.laughBend, {waist = {-0.3 + 0.06 * sin(lt * 14), 0, 0}})); face(pr, "laugh") end
-  local bk = act(S, "BakerSon"); if bk then H.place(bk, O + V3(-9, 0, 15), O + V3(-0.2, 0, 3.4)); pose(bk, P.laugh); face(bk, "laugh") end
-  local sd = act(S, "SmithDaughter"); if sd then H.place(sd, O + V3(9.5, 0, 15.5), O + V3(-0.2, 0, 3.4)); pose(sd, P.point); face(sd, "laugh") end
+  H.park(S, {"BakerSon", "SmithDaughter"})
+  local at = O + V3(-0.2, 2.7, 3.45)
+  local pB, pS = O + V3(H.knob(10, -1.3), 0, 17.0), O + V3(H.knob(11, 1.1), 0, 17.4)
+  H.hideNearAny({pB, pS}, 1.9)
+  local mid = (pB + pS) / 2
+  local toD = V3(at.X - mid.X, 0, at.Z - mid.Z).Unit
+  local bk = act(S, "BakerSon")
+  if bk then
+    local ha = abs(sin(lt * pi * 4.2 + 0.6))
+    H.place(bk, pB + V3(0, 0.05 * ha, 0), at)
+    pose(bk, add(P.laughBend, {waist = {-0.18 - 0.14 * ha, 0, 0.06}, neck = {0.1 + 0.1 * ha, -0.15, 0}, rs = {0.55, 0, 0.35}, re = {1.5, 0, 0}, ls = {0.55, 0, -0.35}, le = {1.5, 0, 0}}))
+    if LFX then LFX.castFace(bk, {t = t, ta = t, expr = "bigLaugh", blink = false, dart = 0, j = 0.65 + 0.35 * ha}) end
+  end
+  local sd = act(S, "SmithDaughter")
+  if sd then
+    local ha = abs(sin(lt * pi * 5.0 + 1.9))
+    H.place(sd, pS + V3(0, 0.05 * ha, 0), at)
+    pose(sd, add(P.point, {waist = {0.08 - 0.08 * ha, 0.1, 0}, neck = {-0.12 + 0.12 * ha, 0.1, 0}, ls = {0.5 + 0.15 * ha, 0, -0.25}, le = {1.6, 0, 0}}))
+    if LFX then LFX.castFace(sd, {t = t, ta = t, expr = "bigLaugh", blink = false, dart = 0, j = 0.6 + 0.4 * ha}) end
+  end
   H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.3})
   H.crowd(t, "laugh", {at = O + V3(-0.2, 0, 3.4)})
-  H.guards(S, t, {face = "laugh"})
-  local eye = O + V3(-0.2, 7.0, 3.45)
-  local a = rad(lerp(-80, 35, sm(0, dur, lt)))
-  local dir = V3(math.sin(a), -0.18, math.cos(a))
-  return look(eye + V3(0, 0, 0.6), eye + dir * 10), H.knob(7, 58), 0.002
-end, {far = 0.2, focus = 14, focusR = 10, camClear = 2})
+  local u = sm(0, dur, lt)
+  local cam = mid + toD * lerp(H.knob(1, 5.6), 5.1, u) + V3(0, H.knob(2, 3.7), 0)
+  return look(cam, mid + V3(0, H.knob(5, 3.55), 0)), H.knob(7, 54), 0.0015
+end, {far = 0.35, focus = 5.3, focusR = 2.2, camClear = 2})
 
 -- 919 I shrugged, put my hands in my pockets (close-up, eye level, slow push; half a second of being overlooked)
 mk(919, "au_noon", function(lt, dur, S, t)
