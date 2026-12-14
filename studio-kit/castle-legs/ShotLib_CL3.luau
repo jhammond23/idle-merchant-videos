@@ -442,7 +442,7 @@ mk(1153, "cl_noon", function(lt, dur, S, tt)
   local function kidAt(k, c, fn, out, side, u)
     if not k then return end
     local p = c + fn * 1.5 - fn:Cross(UP) * side
-    H.place(k, p, p - fn * 5); pose(k, add(P.drawLow, {rs = {0.4 * sin(tt * 12 + side), 0, 0}, neck = {0, rad(40 * side), 0}})); H.castFace(k, "grin", {x = 1})
+    H.place(k, p - UP * 0.9, p - fn * 5); pose(k, add(P.drawLow, {rs = {0.4 * sin(tt * 12 + side), 0, 0}, neck = {0, rad(40 * side), 0}})); H.castFace(k, "grin", {x = 1})
   end
   if seg < 3 then
     local bb = S._b[seg] or bs[1]
