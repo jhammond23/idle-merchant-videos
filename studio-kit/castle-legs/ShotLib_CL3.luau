@@ -66,7 +66,7 @@ L.WALK0 = WALK0
 mk(1107, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Guard1", "Guard2", "Kid3"})
   local shake = (tt < T.beat0) and (1 - sm(T.beat0 - 0.15, T.beat0, tt)) or 0
-  H.castlePose(HOME, {draw = 1, stand = 0.011 * shake, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, dust = 0.3})
+  H.castlePose(HOME, {draw = 1, stand = 0.011 * shake, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, dust = 0.3, wag = 0.6})
   townRest()
   H.crowd("Square", tt, (tt < T.beat0) and "gasp" or "hush", {lookAt = K.O.plat + V3(0, 40, 0), jit = 0.18 * shake, fc = "shock"})
   -- b3: the market props in the foreground hop and rattle; apples bounce off a crate; dust sifts down
@@ -100,7 +100,7 @@ mk(1107, "cl_noon", function(lt, dur, S, tt)
     local g = act(S, nm); if g then local p = SQ + V3(-6 + i * 5, 0, 20); H.place(g, p + V3(sin(tt * 40 + i) * 0.25 * shake, 0, 0), K.O.plat); pose(g, add(P.gasp, {waist = {0.15 * sin(tt * 23 + i) * shake, 0, 0.2 * sin(tt * 19 + i) * shake}})); H.castFace(g, "shock", {x = 1}) end
   end
   local k = act(S, "Kid3"); if k then local p = SQ + V3(1, 0, 27); H.place(k, p + V3(sin(tt * 33) * 0.2 * shake, 0, 0), K.O.plat); pose(k, add(P.gasp, {neck = {0.6, 0, 0}})); H.castFace(k, "shock", {x = 1}) end
-  local cam = SQ + V3(1.5, 2.0, 52) + V3(sin(tt * 37) * 0.5, sin(tt * 51) * 0.4, 0) * shake
+  local cam = SQ + V3(1.5, 2.0, 52 - 2.2 * lt / dur) + V3(sin(tt * 37) * 0.5, sin(tt * 51) * 0.4, 0) * shake
   return look(cam, SQ + V3(-4, 18, -40)), 70, 0.02 * shake
 end, {focus = 12})
 
@@ -114,9 +114,9 @@ mk(1131, "cl_noon", function(lt, dur, S, tt)
   local h = act(S, "Hero")
   local hp = f + V3(3.5, 0, 4)
   if h then H.place(h, hp, f); pose(h, add(P.pat, {rs = {0.25 * sin(tt * 6), 0, 0}})); H.heroFace(h, "joy") end
-  local cam = hp + V3(5, 1.3, 9)
+  local cam = hp + V3(9, 1.6, 22 - 3 * lt / dur)
   local wa = att(m, "KingWindow") or (K.O.plat + V3(0, 140, 35))
-  return look(cam, lerp(hp + V3(-2, 3, -2), wa, sm(0.2, 1, lt / dur) * 0.75)), 72
+  return look(cam, lerp(hp + V3(-2, 4, -2), wa, sm(0.1, 1, lt / dur) * 0.3)), 70
 end, {focus = 10, far = 0.05})
 
 -- ===== 1132: "I climbed onto the tallest tower," -- orbit round the tower top, the town tiny below =====
@@ -126,10 +126,9 @@ mk(1132, "cl_noon", function(lt, dur, S, tt)
   local top = attCF(m, "TowerTop") or CF(K.O.plat + V3(0, 230, 0))
   local h = act(S, "Hero")
   local hp = top.Position
-  if h then H.place(h, hp, hp + V3(0, 0, 10)); pose(h, P.armsOut); H.heroFace(h, "joy", {look = Vector2.new(0, -0.2)}) end
-  local a = lerp(150, 200, lt / dur)
-  local cam = H.orbit(hp, 13, 3, a)
-  return look(cam, hp + V3(0, 3.5, 0)), 64
+  if h then H.place(h, hp, hp + V3(2, 0, 10)); pose(h, add(P.cheer, {rs = {0.2 * sin(tt * 7), 0, 0}})); H.heroFace(h, "joy", {look = Vector2.new(0, -0.2)}) end
+  local cam = hp + V3(lerp(-7, -4, lt / dur), 6.5, lerp(-11, -8, lt / dur))       -- b3: over his shoulder, the town tiny below
+  return look(cam, hp + V3(5, -45, 70)), 66
 end, {focus = 13, far = 0.05})
 
 -- ===== 1133: "and we went for a walk." -- the castle strides down main street over the roofs, townsfolk agape =====
@@ -169,9 +168,8 @@ mk(1135, "cl_noon", function(lt, dur, S, tt)
   local d = fn(tt)
   local m = H.castlePose(root, {draw = 1, stand = 1, sit = 0, walk = d, t = tt, eyes = 1, wag = 0.6, dust = 1})
   wcfx(m, fn, tt, {t0 = T.walk, fillDur = 1.2, fillDelay = 0.1})
-  local c = O + V3(0, 0, d - 40)
-  local cam = c + V3(8, 300, 30 + 4 * lt)
-  return look(cam, c + V3(0, 0, 25)), 46
+  local cam = O + V3(14, 300, d - 125 + 4 * lt)                -- b3: above the trail behind it (was over the castle's own roof)
+  return look(cam, O + V3(0, 0, d - 35)), 48
 end, {focus = 300, far = 0})
 
 -- ===== 1136: "Then the king shouted, 'Guards!'" -- Dutch tilt from below the balcony =====
@@ -183,8 +181,8 @@ mk(1136, "cl_noon", function(lt, dur, S, tt)
   local wa = att(m, "KingWindow") or (O + V3(0, 180, 0))
   local out = m and m:GetPivot().LookVector or V3(0, 0, 1)
   local right = out:Cross(UP)
-  local cam = wa + out * 16 + right * 4 - UP * 6
-  return look(cam, wa + UP * 4) * ANG(0, 0, rad(12)), 34
+  local cam = wa + out * 14 + right * 4 + UP * 2.5 + out * (-1.5 * lt / dur)      -- b3: at his eye level (the rail hid him from below)
+  return look(cam, wa + UP * 4.6) * ANG(0, 0, rad(12)), 38
 end, {focus = 16})
 
 -- ===== 1137: "Wash those legs off!" -- six guards charge with buckets at the lens =====
@@ -196,20 +194,20 @@ mk(1137, "cl_noon", function(lt, dur, S, tt)
   for i = 1, 6 do
     local g = act(S, "Guard" .. i)
     if g then
-      local dist = 3.2 * (tt - T.guards + 2) * 6
-      local p = base + V3(-7.5 + ((i - 1) % 3) * 7.5, 0, -(dist % 1000) + ((i > 3) and 6 or 0) - 10)
+      local dist = 7 * (lt + 0.2)                                            -- b3: they charge AT the lens (they ran past it before)
+      local p = base + V3(-4.6 + ((i - 1) % 3) * 4.6 + ((i > 3) and 2.3 or 0), 0, 26 - dist + ((i > 3) and 5 or 0))
       H.place(g, p, p + V3(0, 0, -10))
       H.runAt(g, dist + i * 1.3, "run", {rs = {0.1, 0, 0.25}})
       H.castFace(g, "angry", {x = 1})
     end
   end
-  local cam = base + V3(0, 2.5, -40 - lt * 8)
-  return look(cam, base + V3(0, 3, 0) + V3(0, 0, -lt * 8)), 60
+  local cam = base + V3(0.5, 2.2, 4 - lt * 2.5)
+  return look(cam, base + V3(0, 3.2, 22)), 62
 end, {focus = 25})
 
 -- ===== the wet leg (1138-1139, 1145-1146): leg 3 (back-left) is hit =====
 local WETLEG = 1          -- b3: Foot1 lands on open paving at the bucket spot (Foot3 was behind Square7)
-local function WV(x) local t = WV(0); t[WETLEG] = x; return t end
+local function WV(x) local t = {0, 0, 0, 0}; t[WETLEG] = x; return t end
 -- 12-14 v2: cameras round the wet leg sit UNDER the castle (toward its root: open paving), never inside a house or a wall
 local function openCam(f, dist, h, side) local cm = H.castle(); local cc = cm and cm:GetPivot().Position or K.O.sq; local d = ((cc - f) * V3(1, 0, 1)).Unit; local r = d:Cross(V3(0, 1, 0)); return f + d * dist + r * side + V3(0, h, 0), d, r end
 -- 1138: "The first bucket hit," -- SLOW MOTION: a water slug smacks into the leg, spray explodes
@@ -294,7 +292,7 @@ mk(1143, "cl_noon", function(lt, dur, S, tt)
   if hand then
     if u < 0.35 then ch.CFrame = CF(SIS + V3(1.2, 0.12, -1.2)) * ANG(0, 0.5, 0) else ch.CFrame = hand.CFrame * CF(0, -0.45, -0.05) * ANG(0, 0, rad(90)) end
   end
-  local cam = SIS + V3(3, 0.8, 5.5)
+  local cam = SIS + V3(3 - 0.5 * (lt + 0.2), 0.8 + 0.15 * lt, 5.5 - 0.6 * (lt + 0.2))
   return look(cam, SIS + V3(0, lerp(1.2, 3.4, u), 0)), 58
 end, {focus = 6, far = 0.1})
 -- 1144: "She said, 'My turn.'" -- alone in frame, chalk up like a sword, braids in the wind; lip sync
@@ -303,7 +301,7 @@ mk(1144, "cl_noon", function(lt, dur, S, tt)
   local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), wobble = 0.2, mood = "worried"})
   local s = act(S, "Sister")
   if s then H.place(s, SIS, SIS + V3(-3, 0, 10)); pose(s, P.swordUp); H.talk(s, "Sister", "sure", {expr2 = "sure", gain = 1.2}) end
-  local push = 0.06 * lt / dur
+  local push = 0.12 * (lt + 0.2) / dur
   local cam = SIS + V3(-1.6, 1.0, 6.2) * (1 - push)
   return look(cam, SIS + V3(0, 3.0, 0)), 52
 end, {focus = 6, far = 0.25})
@@ -315,19 +313,20 @@ mk(1145, "cl_noon", function(lt, dur, S, tt)
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
   local s = act(S, "Sister")
   local _, dC, rC = openCam(f, 0, 0, 0)
-  local sp = f + dC * 3.2 + rC * -2.0
+  local sp = f - dC * 3.0 + rC * 1.6                                      -- b3: the sunny outer side of the foot
   if s then H.place(s, sp, f); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.5, lt / dur))); H.castFace(s, "sure", {x = 1}) end
-  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + dC * (10 + i * 2) + rC * (-12 - i * 4); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
-  local cam = openCam(f, 19, 4, -7 + 2 * lt)
-  return look(cam, f + V3(0, 10 + 20 * rd, 0)), 64
+  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f - dC * (11 + i * 2) + rC * (-9 - i * 4); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
+  local cam = f - dC * 13 + rC * (-6 + 2 * lt) + UP * 3.5
+  return look(cam, f - dC * 1.5 + UP * (5 + 16 * rd)), 62
 end, {focus = 20})
 mk(1146, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
   local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(1), mood = "happy", wag = 1})
   local hp = towerHero(S, m, P.cheer, "joy")
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
-  local cam = openCam(f, 8, 1.5, -4)
-  return look(cam, f + V3(0, 60, -4)), 80
+  local _, dC, rC = openCam(f, 0, 0, 0)
+  local cam = f - dC * (34 - 3 * lt) + rC * 8 + UP * 6                     -- b3: from outside in daylight: the thick white leg, not the underside
+  return look(cam, f + UP * 40), 66
 end, {focus = 40, far = 0})
 
 -- 12-14 v2: the castle's place during the ripple (1147-1155): standing on main street by the square, the redrawn leg thick
@@ -345,7 +344,7 @@ mk(1147, "cl_noon", function(lt, dur, S, tt)
   local s = act(S, "Sister")
   local front = hc * CF(-5, 0, 9)
   if s then H.place(s, front.Position, (hc * CF(-5, 0, 6)).Position); pose(s, add(P.drawLow, {rs = {0.3 * sin(tt * 10), 0, 0}})); H.castFace(s, "sure", {x = 1}) end
-  local cam = (hc * CF(10, 26, 26)).Position
+  local cam = (hc * CF(10 - 2 * (lt + 0.2), 26 - 3 * (lt + 0.2), 26)).Position
   return look(cam, (hc * CF(-3, 0, 8)).Position), 52
 end, {focus = 30})
 mk(1148, "cl_noon", function(lt, dur, S, tt)
@@ -374,7 +373,7 @@ local function riseShot(n, name, cue, camFn, V)
 end
 riseShot(1149, "Bakery", T.bakery, function(hc, lt, dur) return (hc * CF(-26 + 6 * lt, 4, 34)).Position, (hc * CF(0, 14, 0)).Position end, 62)
 riseShot(1150, "Windmill", T.windmill, function(hc, lt, dur) return (hc * CF(10, 2, 120)).Position, (hc * CF(0, 30, 0)).Position end, 46)
-riseShot(1151, "BellTower", T.bell, function(hc, lt, dur) return (hc * CF(2, 1, 16)).Position, (hc * CF(0, 70, -2)).Position end, 84)
+riseShot(1151, "BellTower", T.bell, function(hc, lt, dur) return (hc * CF(16 - 2 * lt, 2, 62 - 4 * lt)).Position, (hc * CF(0, 32, 0)).Position end, 62)   -- b3: sun out of frame
 
 -- ===== 1152-1153: every kid has chalk =====
 mk(1152, "cl_noon", function(lt, dur, S, tt)
