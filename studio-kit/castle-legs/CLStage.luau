@@ -75,7 +75,7 @@ end
 -- ===== the shots' stages =====
 local S = G.SHOTS
 local CASTS = {
-  [1101] = {"Hero"}, [1102] = {"Kid5"}, [1103] = {"Kid1", "Kid4"}, [1104] = {"Hero"}, [1105] = {"Hero"}, [1106] = {"Hero"},
+  [1101] = {"Hero", "King"}, [1102] = {"Kid5"}, [1103] = {"Kid1", "Kid4"}, [1104] = {"Hero"}, [1105] = {"Hero"}, [1106] = {"Hero"},
   [1107] = {"Guard1", "Guard2", "Kid3"}, [1108] = {"Hero"}, [1109] = {"Hero"}, [1110] = {"King"}, [1111] = {"King"},
   [1112] = {"Kid1", "Kid3", "Kid5"}, [1113] = {"Kid3", "Guard1"}, [1114] = {"Guard1", "Guard2", "Kid2", "Kid6"}, [1115] = {"Guard1", "Guard2", "Kid6"},
   [1116] = {"Hero", "King"}, [1117] = {"Hero"}, [1118] = {"King"}, [1119] = {"Sister", "Kid1", "Kid4"}, [1120] = {"Prince"}, [1121] = {"Prince"},
