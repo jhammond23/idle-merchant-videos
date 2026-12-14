@@ -995,7 +995,7 @@ function CA.aDress(m, u, l, ul, col, o)
       local w = 2 * pi * (r + dr) / n * 1.18
       local L = len / math.cos(at)
       local pnl = part(m, layer == 1 and "Dress" or "DressIn", V3(w, L, 0.08), CF(), layer == 1 and col or (o.inner or col), M.Fabric)
-      local off = CF(0, yTop, 0) * ANG(0, th, 0) * CF(0, 0, -r) * ANG(-at, 0, 0) * CF(0, -L / 2, 0)
+      local off = CF(0, yTop, 0) * ANG(0, th, 0) * CF(0, 0, -r) * ANG(at, 0, 0) * CF(0, -L / 2, 0)
       CA.weld(m, "UpperTorso", pnl, off)
       if layer == 1 and o.trim then
         local tb = part(m, "DressTrim", V3(w * 1.02, L * 0.07, 0.1), CF(), o.trim, M.Fabric)
