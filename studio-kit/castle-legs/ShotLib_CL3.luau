@@ -355,7 +355,7 @@ mk(1145, "cl_noon", function(lt, dur, S, tt)
   if s then H.place(s, sp, f + V3(1.5, 0, 3)); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.45, lt / dur))); H.castFace(s, "sure", {x = 1}) end
   for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + V3(10 + i * 3, 0, 12 + i * 2); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
   local cam = f + V3(15 - 0.8 * lt, 2.6, 9 - 0.6 * lt)
-  return look(cam, f + V3(3, 3.5 + 6 * rd, 3.5)), 68
+  return look(cam, f + V3(3.5, 3.4 + 2.6 * rd, 4.2)), 70     -- b4: aim rises less: the sister stays in frame as the fat leg grows up
 end, {focus = 10, far = 0.04})
 mk(1146, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
