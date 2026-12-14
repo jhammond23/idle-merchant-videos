@@ -102,7 +102,7 @@ Lion.pose(m, {t = t, draw = 1, charge = d, lookUp = Lion.steps(u), cower = c, ro
 | --- | --- |
 | `draw` 0..1 | The prince draws it: outline, legs, paws, face, mane, tail in order. |
 | `charge` studs | Gallop along local -Z driven by distance (stride 9). |
-| `lookUp` 0..1 | Head tips back up to 72 deg, body rears a little, eyes widen. `Lion.steps(u)` maps one 0..1 ramp to "up, and up, and up" (three eased steps with holds). |
+| `lookUp` 0..1 | Rears up on its haunches, head tips back about 40 deg (the face stays readable from the front), pupils roll up, eye-whites widen. `Lion.steps(u)` maps one 0..1 ramp to "up, and up, and up" (three eased steps with holds). |
 | `cower` 0..1 | Crouch low, head down and turned, ears flat, tail tucked, trembling, 14 % smaller (the scared kitten). |
 | `roar` 0..1 | Mouth opens, mane puffs. |
 | `t` | Breathing, mane shimmer, tail sway, trembling. |

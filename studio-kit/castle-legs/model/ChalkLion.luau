@@ -10,7 +10,7 @@
 --   t        story time (breathing, mane shimmer, tail sway, trembling)
 --   draw     0..1 the prince draws it: lines peel up from the ground in order (body, legs, face, mane, tail)
 --   charge   studs run along local -Z (gallop driven by distance; feet never slide)
---   lookUp   0..1 head tips back (eyes widen); Lion.steps(u) gives "up, and up, and up" in three eased steps
+--   lookUp   0..1 rears up, head tips back ~40 deg, pupils roll up, eyes widen; Lion.steps(u) = "up, and up, and up" in three eased steps
 --   cower    0..1 pressed flat, head down, ears flat, tail tucked, eyes huge, trembling (a scared kitten)
 --   roar     0..1 mouth opens, mane loops puff
 --   face     world Vector3 (or false): the drawn face turns toward it (up to 70 deg), e.g. the camera
@@ -184,7 +184,7 @@ function Lion.pose(m, p)
 	local tremble = cow * (sin(t * 2 * pi * 9) * 0.6 + noise(t * 13, 1.1) * 0.6)
 	local S = sc
 	local bodyH = 5.4 - 3.0 * cow + bounce + 0.06 * breathe
-	local pitch = rad(-7) * running * sin(2 * pi * ph) + rad(10) * look - rad(6) * cow
+	local pitch = rad(-7) * running * sin(2 * pi * ph) + rad(20) * look - rad(6) * cow
 	local body = base * CFrame.new(0, bodyH * sc, -chargeD * sc) * CFrame.Angles(pitch, 0, rad(2.5) * tremble) * CFrame.new(tremble * 0.1 * sc, 0, 0)
 	local bs = 1 + 0.03 * breathe
 	local lines = r.lines
@@ -266,7 +266,9 @@ function Lion.pose(m, p)
 		yaw = clamp(atan2(-d.X, -d.Z), -rad(70), rad(70))
 		tp = clamp(atan2(d.Y, sqrt(d.X * d.X + d.Z * d.Z)), -rad(25), rad(25)) * (1 - look)
 	end
-	local headPitch = rad(72) * look - rad(30) * cow + tp + rad(3) * sin(2 * pi * t / 2.6)
+	-- looking up: the head tips back only ~40 deg (the drawn face must stay readable from the front); the body
+	-- rears up on its haunches and the pupils roll up to the top of the eye-whites
+	local headPitch = rad(40) * look - rad(30) * cow + tp + rad(3) * sin(2 * pi * t / 2.6)
 	local headYaw = yaw + rad(16) * cow * (1 + 0.2 * sin(t * 1.3))
 	local head = headBase * CFrame.Angles(0, headYaw, 0) * CFrame.Angles(headPitch, 0, 0) * CFrame.new(0, 0, -1.0 * S)
 	local HS = S
@@ -302,7 +304,8 @@ function Lion.pose(m, p)
 		local hgt = (0.18 + 0.55 * widen) * HS
 		put(k == 1 and "EyeL" or "EyeR", {ec * V3(0, hgt, 0), ec * V3(0, 0, -0.03 * HS), ec * V3(0, -hgt, 0)}, 0.55 + 0.3 * widen)
 		local pd = (k == 1) and 0.08 or -0.08
-		put(k == 1 and "PupilL" or "PupilR", {ec * V3(pd * HS, -0.05 * HS, -0.4 * HS), ec * V3(pd * HS, -0.2 * HS, -0.42 * HS)}, 0.3 + 0.04 * widen)
+		local up = hgt * 0.8 * look
+		put(k == 1 and "PupilL" or "PupilR", {ec * V3(pd * HS, -0.05 * HS + up, -0.4 * HS), ec * V3(pd * HS, -0.2 * HS + up, -0.42 * HS)}, 0.3 + 0.04 * widen)
 		local bu = 0.25 * look + 0.45 * cow
 		local by = 1.05 + 0.55 * widen
 		put(k == 1 and "BrowL" or "BrowR", {ec * V3(-sx * 0.55 * HS, (by + bu * (cow > 0.3 and 0.6 or 0)) * HS, -0.05 * HS),
