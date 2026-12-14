@@ -932,7 +932,7 @@ function CA.clHero(par, pos, face, o)
   for _, n in ipairs({"LeftHandSkin", "RightHandSkin"}) do local h = m:FindFirstChild(n); if h then h.Color = C(240, 222, 206); h.Material = M.Sand end end
   -- one chalky cheek (his left cheek, on the face head's front surface)
   local fh = m:FindFirstChild("FaceHead") or m:FindFirstChild("Head")
-  if fh then local hs = fh.Size; smudge(m, fh.Name, CF(-hs.X * 0.27, -hs.Y * 0.12, -hs.Z * 0.47) * ANG(0, rad(-28), 0), V3(0.36, 0.22, 0.06), 0.32) end
+  if fh then local hs = fh.Size; smudge(m, fh.Name, CF(-hs.X * 0.27, -hs.Y * 0.14, -hs.Z * 0.46) * ANG(0, rad(-28), 0), V3(0.3, 0.17, 0.05), 0.55) end
   if o.chalk ~= false then CA.giveChalk(m, "RightHandSkin", 0.55) end
   m:SetAttribute("IsHero", true)
   return m

@@ -167,7 +167,7 @@ mk(1117, "cl_noon", function(lt, dur, S, tt)
   local f1 = wcAtt(m, "Foot1") or (K.O.plat + V3(55, 0, 41))
   local h = act(S, "Hero")
   local hp = f1 + V3(-7, 0, 9)
-  local camD = V3(-1.0, 0, 5.2)
+  local camD = V3(-1.6, 0, 7.6)
   if h then
     H.place(h, hp, hp + camD + V3(0, 0, 0))
     pose(h, add(P.fourUp, {neck = {0.12, 0, 0}}))
@@ -175,7 +175,7 @@ mk(1117, "cl_noon", function(lt, dur, S, tt)
   end
   local push = 0.05 * lt / dur
   local cam = hp + camD * (1 - push) + V3(0, 2.2, 0)
-  return look(cam, hp + V3(0.3, 4.3, 0) + V3(0, 0, -1)), 50
+  return look(cam, hp + V3(0.3, 4.0, 0) + V3(0, 0, -1)), 54
 end, {focus = 5.5})
 
 -- ===== 1118: "Smaller than a cat." -- the king's face goes beet red, the crown slides over one eye =====
