@@ -102,11 +102,11 @@ local function atLine(S, m, i, lt, o)
   local hp = p + nw * 1.7 + tw * 1.3
   if h then
     H.place(h, hp, p - tw * 0.6)
-    pose(h, add(o.pose or P.drawLow, {rs = {0.35 * sin(lt * 11), 0, 0}, neck = {0.05, rad(o.turn or 35), 0}}))
+    pose(h, add(o.pose or P.drawLow, {rs = {0.35 * sin(lt * 11), 0, 0}, neck = {o.lift or 0.5, rad(o.turn or 35), 0}}))
     H.heroFace(h, o.face or "focus", {look = Vector2.new(-0.6, 0.1)})
   end
-  local cam = p + nw * (o.out or 4.6) - tw * (o.side or 3.2) + UP * (o.up or 1.5)
-  return look(cam, p + UP * (o.aimY or 1.6) + tw * 0.9), hp
+  local cam = p + nw * (o.out or 7) - tw * (o.side or 5) + UP * (o.up or 2.2)
+  return look(cam, p + nw * 1.2 + UP * (o.aimY or 2.0) + tw * 0.9), hp
 end
 
 -- ===== 1104: "I drew legs on the king's castle." -- crane down the castle's front to the kid drawing at the tower's foot =====
@@ -125,9 +125,9 @@ end, {focus = function(lt, dur) return lerp(200, 8, sm(0, 1, lt / dur)) end})
 mk(1105, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
   local m = H.castlePose(HOME, {draw = lerp(0.04, 0.25, sm(0, 0.85, lt / dur)), stand = 0, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0, bridge = 0, tip = 0, wobble = 0})
-  local cf = atLine(S, m, 1, lt, {face = "focus", turn = 25, out = 3.8 - 0.5 * lt / dur, side = 2.6, up = 1.2})
-  return cf, 62
-end, {focus = 4})
+  local cf = atLine(S, m, 1, lt, {face = "focus", turn = 30, out = 7 - 1.2 * lt / dur, side = 5, up = 2.0})
+  return cf, 58
+end, {focus = 7})
 
 -- ===== 1106: "lines at the bottom of the wall." -- three snap cuts: lines two, three, four; the fourth swells and wriggles =====
 mk(1106, "cl_noon", function(lt, dur, S, tt)
@@ -139,7 +139,7 @@ mk(1106, "cl_noon", function(lt, dur, S, tt)
   local li = ({2, 3, 4})[seg]
   local cf
   if seg < 3 then
-    cf = atLine(S, m, li, lt, {face = "focus", turn = 30, out = 4.2, side = (seg == 1) and 3.0 or -3.0, up = 1.3})
+    cf = atLine(S, m, li, lt, {face = "focus", turn = 30, out = 6.5, side = (seg == 1) and 4.6 or -4.6, up = 2.0})
   else
     local u = sm(1.05, 1.5, lt)
     local p, nw, tw = lineSpot(m, li)
