@@ -297,15 +297,26 @@ end
 
 ------------------------------------------------------------------ Leg
 -- spec fields: i, hipL, topL (body-local Vector3), l1, l2, r, seed, n (segments), lite, dust (rate), footW, footL
-local FOOT = {{0, 0}, {-0.45, -0.10}, {0.45, -0.27}, {-0.50, -0.45}, {0.50, -0.62}, {-0.40, -0.78}, {0.28, -0.90}}
-local FOOT_LITE = {{0, 0}, {-0.45, -0.30}, {0.45, -0.60}, {-0.10, -0.90}}
-local TOES = {{{-0.58, -0.80}, {-0.70, -1.07}}, {{0, -0.84}, {0, -1.13}}, {{0.58, -0.80}, {0.70, -1.07}}}
+-- foot = a flat scribbled oval (a loop and a quarter, drawn from the heel), toes = three short lines on its front
+local function ovalScribble(n, turns)
+	local t = {}
+	for k = 0, n do
+		local u = k / n
+		local th = -pi / 2 - u * turns * 2 * pi
+		local shrink = 1 - 0.16 * u
+		t[k + 1] = {cos(th) * 0.95 * shrink, -0.47 + 0.47 * sin(th) * shrink}
+	end
+	return t
+end
+local FOOT = ovalScribble(9, 1.25)
+local FOOT_LITE = ovalScribble(5, 1.1)
+local TOES = {{{-0.44, -0.62}, {-0.50, -0.98}}, {{0, -0.64}, {0, -1.02}}, {{0.44, -0.62}, {0.50, -0.98}}}
 
 local Leg = {}
 Leg.__index = Leg
 ChalkLegs.Leg = Leg
 
-local SPEC_KEYS = {"i", "hipL", "topL", "l1", "l2", "r", "seed", "n", "lite", "dust", "footW", "footL"}
+local SPEC_KEYS = {"i", "hipL", "topL", "edgeL", "l1", "l2", "r", "seed", "n", "lite", "dust", "footW", "footL", "strands"}
 
 function ChalkLegs.newLeg(parent, spec, style)
 	local m = Instance.new("Model")
@@ -326,7 +337,8 @@ function ChalkLegs.newLeg(parent, spec, style)
 		pud.Parent = dr
 		dr.Parent = m
 	end
-	ChalkLegs.newLine(m, "Foot", spec.lite and 3 or 6, style)
+	for k = 1, (spec.strands or 0) do ChalkLegs.newLine(m, "S" .. k, spec.n, style) end
+	ChalkLegs.newLine(m, "Foot", spec.lite and #FOOT_LITE - 1 or #FOOT - 1, style)
 	for k = 1, 3 do ChalkLegs.newLine(m, "Toe" .. k, 1, style) end
 	local root = mk(Enum.PartType.Block, {shadow = false}, "FootRoot")
 	root.Size = V3(1, 0.2, 1)
@@ -352,6 +364,8 @@ function ChalkLegs.wrapLeg(m)
 	self.main = ChalkLegs.wrapLine(m.Main)
 	self.over = m:FindFirstChild("Over") and ChalkLegs.wrapLine(m.Over)
 	self.foot = ChalkLegs.wrapLine(m.Foot)
+	self.strands = {}
+	for k = 1, (spec.strands or 0) do self.strands[k] = ChalkLegs.wrapLine(m["S" .. k]) end
 	self.toes = {ChalkLegs.wrapLine(m.Toe1), ChalkLegs.wrapLine(m.Toe2), ChalkLegs.wrapLine(m.Toe3)}
 	self.root = m.FootRoot
 	self.drips = m:FindFirstChild("Drips")
@@ -365,8 +379,8 @@ end
 
 local function profile(seed, s)
 	-- hand-drawn width: slow swell + a little fast wobble, a touch heavier where the stroke started and ended
-	local w = 1 + 0.16 * noise(seed, s * 2.2, 0.31) + 0.07 * noise(seed + 17.7, s * 7.3, 0.77)
-	w += 0.07 * math.exp(-s * 18) + 0.05 * math.exp(-(1 - s) * 14)
+	local w = 1 + 0.26 * noise(seed, s * 2.6, 0.31) + 0.12 * noise(seed + 17.7, s * 8.3, 0.77) + 0.05 * noise(seed + 3.3, s * 23, 0.5)
+	w += 0.10 * math.exp(-s * 18) + 0.08 * math.exp(-(1 - s) * 14)
 	return w
 end
 ChalkLegs.profile = profile
@@ -406,8 +420,19 @@ function Leg:solve(a, P, C)
 			knee = hip + dir * aa + b.Unit * h
 		end
 	end
-	local raw = {top, hip, knee, ankle}
-	local fil = {nil, min(r * 2.2, 0.35 * (top - hip).Magnitude + r), 0.09 * min(s.l1, s.l2) * g + r * 0.6}
+	if a.kneeW and a.kneeW > 0 and g > 0.0005 then
+		local target = a.kneeStraight and (hip:Lerp(ankle, 0.5) + body.LookVector * (0.02 * (s.l1 + s.l2) * g)) or a.kneePos
+		if target then knee = knee:Lerp(target, a.kneeW) end
+	end
+	local raw, fil
+	if s.edgeL then
+		local edge = body * s.edgeL
+		raw = {top, edge, hip, knee, ankle}
+		fil = {nil, r * 1.2, r * 1.4, 0.09 * min(s.l1, s.l2) * g + r * 0.6}
+	else
+		raw = {top, hip, knee, ankle}
+		fil = {nil, min(r * 2.2, 0.35 * (top - hip).Magnitude + r), 0.09 * min(s.l1, s.l2) * g + r * 0.6}
+	end
 	local pts = roundResample(raw, fil, s.n, self.pts)
 	local n = s.n
 	local wet = a.wet or 0
@@ -430,6 +455,25 @@ function Leg:solve(a, P, C)
 	local upto = (g <= 0.0005) and (a.draw or 1) or 1
 	self.main:setLook(wet > 0.02 and ChalkLegs.WET:Lerp(ChalkLegs.WHITE, 1 - wet) or ChalkLegs.WHITE, wet > 0.02 and 0.08 * wet or 0)
 	self.main:set(pts, rads, upto, P, C)
+	-- sketch strands: thinner chalk strokes that wander in and out of the main line (the "drawn twice" look)
+	if #self.strands > 0 then
+		local rv, lv = body.RightVector, body.LookVector
+		for k, ln in ipairs(self.strands) do
+			local sp, sr = ln._p or {}, ln._r or {}
+			ln._p, ln._r = sp, sr
+			local sd = s.seed + 71.3 * k
+			for j = 0, n do
+				local u = j / n
+				local ph = sd + 2.3 * u + 1.7 * noise(sd, u * 1.9, 0.4)
+				local amp = rads[j + 1] * (0.62 + 0.3 * noise(sd + 9, u * 4.1, 0.2))
+				sp[j + 1] = pts[j + 1] + (rv * cos(ph) + lv * sin(ph)) * amp
+				local taper = smooth(u / 0.1) * smooth((1 - u) / 0.08)
+				sr[j + 1] = r * (0.06 + 0.4 * taper * (0.8 + 0.3 * noise(sd + 2, u * 6, 0.9)))
+			end
+			ln:setLook(self.main.color, self.main.baseT)
+			ln:set(sp, sr, upto, P, C)
+		end
+	end
 	-- redrawn stroke: twice as thick, drawn from the top down
 	if self.over then
 		if redraw > 0.0005 and g > 0.0005 then
@@ -447,9 +491,9 @@ function Leg:solve(a, P, C)
 		for _, tl in ipairs(self.toes) do tl:hide() end
 	else
 		local thickF = (redraw > 0.5) and 1.5 or 1
-		local W = (s.footW or 2.4 * s.r) * fs * thickF
-		local Lf = (s.footL or 5.2 * s.r) * fs * thickF
-		local rs = 0.42 * s.r * max(fs, 0.4) * thickF
+		local W = (s.footW or 3.0 * s.r) * fs * thickF
+		local Lf = (s.footL or 5.0 * s.r) * fs * thickF
+		local rs = 0.36 * s.r * max(fs, 0.4) * thickF
 		local list = s.lite and FOOT_LITE or FOOT
 		local fp, fr = {}, {}
 		for k, xy in ipairs(list) do
@@ -459,7 +503,7 @@ function Leg:solve(a, P, C)
 		self.foot:set(fp, fr, 1, P, C)
 		for k, toe in ipairs(TOES) do
 			local a0, a1 = toe[1], toe[2]
-			self.toes[k]:set({footCF * V3(a0[1] * W * 0.5, rs * 0.85, a0[2] * Lf), footCF * V3(a1[1] * W * 0.5, rs * 0.75, a1[2] * Lf)}, {rs * 0.8, rs * 0.7}, 1, P, C)
+			self.toes[k]:set({footCF * V3(a0[1] * W * 0.5, rs * 0.9, a0[2] * Lf), footCF * V3(a1[1] * W * 0.5, rs * 0.85, a1[2] * Lf)}, {rs * 0.85, rs * 0.75}, 1, P, C)
 		end
 	end
 	P[#P + 1] = self.root
@@ -649,34 +693,45 @@ function Walker.solve(cfg, p)
 		local side = (i % 2 == 1) and -1 or 1
 		bend[i] = V3(side * 0.18, 0.05, -1)
 	end
-	-- SIT: back legs fold, front legs straight; front feet step forward first
+	-- SIT (dog sit): rear end down on its underside, nose up ~22 deg, back legs folded flat alongside the body
+	-- like haunches, front legs straight and close together under the front edge. Leg lengths cheat here.
+	local knees = {}
 	local sit = p.sit or 0
 	if sit > 0 then
-		local zb = (feet[3].Z + feet[4].Z) / 2
 		local tilt = rad(cfg.sitTilt)
-		local pb = V3(0, cfg.sitBackH * L, zb + 0.05 * L)
-		local hb = (cfg.hipL[3] + cfg.hipL[4]) / 2
-		local sitBody = CFrame.new(pb) * CFrame.Angles(tilt, 0, 0) * CFrame.new(-hb)
-		for _, i in ipairs({1, 2}) do
-			local hipP = (sitBody * cfg.hipL[i])
-			local reach = sqrt(max(0, (cfg.sitReach * L) ^ 2 - (hipP.Y - cfg.r) ^ 2))
-			local target = V3(cfg.homeL[i].X, 0, hipP.Z - reach)
-			local a0 = (i == 1) and 0.0 or 0.14
-			local us = seg01(sit, a0, a0 + 0.32)
+		local R = CFrame.Angles(tilt, 0, 0)
+		local minY = 0
+		for _, c in ipairs(cfg.contacts or {}) do
+			local y = (R * c).Y
+			if y < minY then minY = y end
+		end
+		local zc = (feet[3].Z + feet[4].Z + feet[1].Z + feet[2].Z) / 4 + cfg.sitBack * L
+		local sitBody = CFrame.new(0, cfg.sitGround * L - minY, zc) * R
+		local uk = smoother(seg01(sit, 0.25, 0.85))
+		for i = 1, 4 do
+			local hipP = sitBody * cfg.hipL[i]
+			local side = (i % 2 == 1) and -1 or 1
+			local target, a0
+			if i <= 2 then
+				target = V3(hipP.X * cfg.sitFrontIn, 0, hipP.Z - 0.015 * L)
+				a0 = (i == 1) and 0.0 or 0.12
+				knees[i] = {w = uk, straight = true}
+			else
+				target = V3(hipP.X + side * 0.05 * L, 0, hipP.Z - cfg.sitFootF * L)
+				a0 = (i == 3) and 0.3 or 0.4
+				knees[i] = {w = uk, pos = V3(hipP.X + side * 0.09 * L, max(cfg.r * 1.7, hipP.Y * 0.55), hipP.Z - cfg.sitKneeF * L)}
+			end
+			local us = seg01(sit, a0, a0 + 0.3)
 			if us > 0 then
 				feet[i] = feet[i]:Lerp(target, smoother(us))
-				lift[i] = max(lift[i], 0.7 * sin(pi * us))
+				lift[i] = max(lift[i], 0.55 * sin(pi * us))
 			end
 		end
-		local ub = smoother(seg01(sit, 0.2, 0.86))
+		local ub = smoother(seg01(sit, 0.2, 0.84))
 		local plop = 0
 		local pp = seg01(sit, 0.8, 1)
-		if pp > 0 then plop = -sin(pp * pi) * (1 - pp * 0.5) * 0.025 * L end
+		if pp > 0 then plop = -sin(pp * pi) * (1 - pp * 0.5) * 0.02 * L end
 		body = body:Lerp(sitBody, ub) * CFrame.new(0, plop, 0)
-		for _, i in ipairs({3, 4}) do
-			local side = (i % 2 == 1) and -1 or 1
-			bend[i] = bend[i]:Lerp(V3(side * 0.45, 0.25, -1), ub)
-		end
 	end
 	-- TIP: play-bow for the king's slide (front low, back high, front feet stretched forward)
 	local tip = p.tip or 0
@@ -722,7 +777,7 @@ function Walker.solve(cfg, p)
 		local f = feet[i]
 		feetCF[i] = CFrame.new(f.X, lf * cfg.lift, f.Z) * CFrame.Angles(-rad(14) * lf, 0, 0)
 	end
-	return body, feetCF, grow, bend, {shake = shake, bounce = bounce, swing = swingU, lift = lift}
+	return body, feetCF, grow, bend, {shake = shake, bounce = bounce, swing = swingU, lift = lift, knees = knees}
 end
 
 ------------------------------------------------------------------ dust ring (footfall), scrubbable
@@ -867,7 +922,7 @@ function ChalkLegs.attach(building, opts)
 	local rp = RaycastParams.new()
 	rp.FilterType = Enum.RaycastFilterType.Include
 	rp.FilterDescendantsInstances = {building}
-	local hipL, topL, homeL = {}, {}, {}
+	local hipL, topL, homeL, edgeL = {}, {}, {}, {}
 	local idx = 0
 	for _, sz in ipairs({-1, 1}) do
 		for _, sx in ipairs({-1, 1}) do
@@ -879,9 +934,10 @@ function ChalkLegs.attach(building, opts)
 			local hit = workspace:Raycast(from, to - from, rp)
 			local zf = sz * D / 2
 			if hit then zf = base:PointToObjectSpace(hit.Position).Z end
-			hipL[idx] = V3(x, 0, zf + sz * r * 0.35)
-			topL[idx] = hipL[idx] + V3(0, min(0.28 * Hb, 0.2 * L), 0)
-			homeL[idx] = V3(x * 1.05, 0, hipL[idx].Z)
+			edgeL[idx] = V3(x, 0, zf + sz * r * 0.35)
+			hipL[idx] = V3(x, 0, zf - sz * r * 1.6)
+			topL[idx] = edgeL[idx] + V3(0, min(0.22 * Hb, 0.12 * L), 0)
+			homeL[idx] = V3(x, 0, hipL[idx].Z)
 		end
 	end
 	local holder = Instance.new("Model")
@@ -895,19 +951,26 @@ function ChalkLegs.attach(building, opts)
 	local style = {color = ChalkLegs.WHITE, material = Enum.Material.Plaster, variant = ChalkLegs.CHALK_VARIANT}
 	for i = 1, 4 do
 		ChalkLegs.newLeg(holder, {
-			i = i, hipL = hipL[i], topL = topL[i], l1 = L / 2, l2 = L / 2, r = r, seed = seed + i * 13.7,
-			n = lite and 8 or 14, lite = lite, dust = opts.dust or 6,
+			i = i, hipL = hipL[i], topL = topL[i], edgeL = edgeL[i], l1 = L / 2, l2 = L / 2, r = r, seed = seed + i * 13.7,
+			n = lite and 8 or 14, lite = lite, dust = opts.dust or 6, strands = opts.strands or (lite and 1 or 2),
 		}, style)
 	end
 	local cfg = {
 		l1 = L / 2, l2 = L / 2, r = r, standH = 0.93 * L, S = opts.stride or 0.46 * L, w = 0.24, lift = 0.16 * L,
 		depth = abs(hipL[3].Z - hipL[1].Z), width = abs(hipL[2].X - hipL[1].X), sag = 0.03 * L, thump = 0.022 * L,
-		breathe = 0.004 * L, shakeAmt = 1, sitBackH = 0.42, sitTilt = 20, sitReach = 0.88, tipFrontH = 0.2, tipBackH = 0.5, tipReach = 0.9,
+		breathe = 0.004 * L, shakeAmt = 1, sitTilt = 20, sitGround = 0.0, sitBack = 0.12, sitFrontIn = 0.7, sitFootF = 0.22, sitKneeF = 0.42, tipFrontH = 0.2, tipBackH = 0.5, tipReach = 0.9,
 	}
 	for k, v in pairs(cfg) do holder:SetAttribute("cfg_" .. k, v) end
 	for i = 1, 4 do
 		holder:SetAttribute("hip" .. i, hipL[i])
 		holder:SetAttribute("home" .. i, homeL[i])
+	end
+	local cn = 0
+	for _, x in ipairs({-0.5, 0.5}) do
+		for _, z in ipairs({-0.5, 0.5}) do
+			cn += 1
+			holder:SetAttribute("contact" .. cn, V3(x * W, 0, z * D + (mn.Z + mx.Z) / 2 - (mn.Z + mx.Z) / 2))
+		end
 	end
 	-- remember each building part's offset from the body frame (the base at stand 0)
 	for _, p in ipairs(parts) do
@@ -932,6 +995,12 @@ local function readCfg(holder)
 	for i = 1, 4 do
 		cfg.hipL[i] = holder:GetAttribute("hip" .. i)
 		cfg.homeL[i] = holder:GetAttribute("home" .. i)
+	end
+	cfg.contacts = {}
+	local k = 1
+	while holder:GetAttribute("contact" .. k) do
+		cfg.contacts[k] = holder:GetAttribute("contact" .. k)
+		k += 1
 	end
 	return cfg
 end
@@ -970,7 +1039,7 @@ function Rig:pose(p)
 	local st = self.state
 	local base = self.root.CFrame
 	if st.heading then base = base * CFrame.Angles(0, rad(st.heading), 0) end
-	local bodyL, feetL, grow, bendL = Walker.solve(self.cfg, st)
+	local bodyL, feetL, grow, bendL, info = Walker.solve(self.cfg, st)
 	local body = base * bodyL
 	local P, C = self.P, self.C
 	table.clear(P)
@@ -980,6 +1049,8 @@ function Rig:pose(p)
 		self.legs[i]:solve({
 			body = body, foot = base * feetL[i], bend = rot * bendL[i], grow = grow[i], draw = seg01(st.draw or 1, (i - 1) * 0.25, i * 0.25),
 			wet = st.wet and st.wet[i] or 0, redraw = st.redraw and st.redraw[i] or 0, t = st.t, dust = st.dust,
+			kneeW = info.knees[i] and info.knees[i].w, kneeStraight = info.knees[i] and info.knees[i].straight,
+			kneePos = info.knees[i] and info.knees[i].pos and (base * info.knees[i].pos),
 		}, P, C)
 	end
 	for k, part in ipairs(self.parts) do
