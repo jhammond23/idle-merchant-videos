@@ -316,7 +316,7 @@ local Leg = {}
 Leg.__index = Leg
 ChalkLegs.Leg = Leg
 
-local SPEC_KEYS = {"i", "hipL", "topL", "edgeL", "l1", "l2", "r", "seed", "n", "lite", "dust", "footW", "footL", "strands"}
+local SPEC_KEYS = {"i", "hipL", "topL", "edgeL", "l1", "l2", "r", "seed", "n", "lite", "dust", "footW", "footL", "strands", "flicks"}
 
 function ChalkLegs.newLeg(parent, spec, style)
 	local m = Instance.new("Model")
@@ -337,7 +337,9 @@ function ChalkLegs.newLeg(parent, spec, style)
 		pud.Parent = dr
 		dr.Parent = m
 	end
-	for k = 1, (spec.strands or 0) do ChalkLegs.newLine(m, "S" .. k, spec.n, style) end
+	local sn = max(6, floor(spec.n * 0.55))
+	for k = 1, (spec.strands or 0) do ChalkLegs.newLine(m, "S" .. k, sn, style) end
+	for k = 1, (spec.flicks or 0) do ChalkLegs.newLine(m, "K" .. k, 2, style) end
 	ChalkLegs.newLine(m, "Foot", spec.lite and #FOOT_LITE - 1 or #FOOT - 1, style)
 	for k = 1, 3 do ChalkLegs.newLine(m, "Toe" .. k, 1, style) end
 	local root = mk(Enum.PartType.Block, {shadow = false}, "FootRoot")
@@ -364,8 +366,11 @@ function ChalkLegs.wrapLeg(m)
 	self.main = ChalkLegs.wrapLine(m.Main)
 	self.over = m:FindFirstChild("Over") and ChalkLegs.wrapLine(m.Over)
 	self.foot = ChalkLegs.wrapLine(m.Foot)
-	self.strands = {}
+	self.strands, self.flicks, self.rstrokes = {}, {}, {}
 	for k = 1, (spec.strands or 0) do self.strands[k] = ChalkLegs.wrapLine(m["S" .. k]) end
+	for k = 1, (spec.flicks or 0) do self.flicks[k] = ChalkLegs.wrapLine(m["K" .. k]) end
+	local k = 1
+	while m:FindFirstChild("R" .. k) do self.rstrokes[k] = ChalkLegs.wrapLine(m["R" .. k]) k += 1 end
 	self.toes = {ChalkLegs.wrapLine(m.Toe1), ChalkLegs.wrapLine(m.Toe2), ChalkLegs.wrapLine(m.Toe3)}
 	self.root = m.FootRoot
 	self.drips = m:FindFirstChild("Drips")
@@ -378,6 +383,65 @@ function ChalkLegs.wrapLeg(m)
 end
 
 local CL_smoother = smoother
+local function hash(a, b, c)
+	local x = sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453
+	return x - floor(x)
+end
+-- position + tangent at u (0..1, may overshoot) along evenly spaced nodes
+local function sampleAt(pts, n, u)
+	local x = u * n
+	local p
+	if x <= 0 then
+		p = pts[1] + (pts[2] - pts[1]) * x
+	elseif x >= n then
+		p = pts[n + 1] + (pts[n + 1] - pts[n]) * (x - n)
+	else
+		local i = floor(x)
+		p = pts[i + 1]:Lerp(pts[i + 2], x - i)
+	end
+	return p
+end
+local function frameAt(pts, n, u, ref)
+	local p = sampleAt(pts, n, u)
+	local tng = sampleAt(pts, n, u + 0.03) - sampleAt(pts, n, u - 0.03)
+	tng = (tng.Magnitude > 1e-5) and tng.Unit or V3(0, -1, 0)
+	local n1 = ref - tng * ref:Dot(tng)
+	if n1.Magnitude < 1e-3 then n1 = V3(0, 0, 1) - tng * tng.Z end
+	n1 = n1.Unit
+	return p, tng, n1, tng:Cross(n1)
+end
+-- a bundle of scribbled chalk strokes along a centre line (the kid going back and forth to thicken the line)
+-- bp: {rho0, rho1, r0, r1, turns, a0, a1, b0, b1, seed}
+local function strokeBundle(list, pts, n, r, bp, upto, ref, wet, P, C)
+	for k, ln in ipairs(list) do
+		local sd = bp.seed + k * 7.31
+		local a = bp.a0 + (bp.a1 - bp.a0) * hash(sd, 1, 2)
+		local b = bp.b0 + (bp.b1 - bp.b0) * hash(sd, 3, 4)
+		local ph0 = 2 * pi * hash(sd, 5, 6)
+		local om = (hash(sd, 7, 8) - 0.5) * 2 * bp.turns
+		local R = r * (bp.rho0 + (bp.rho1 - bp.rho0) * hash(sd, 9, 1))
+		local rk = r * (bp.r0 + (bp.r1 - bp.r0) * hash(sd, 2, 9))
+		local m = ln.n
+		local sp, sr = ln._p or {}, ln._r or {}
+		ln._p, ln._r = sp, sr
+		for j = 0, m do
+			local f = j / m
+			local u = a + (b - a) * f
+			local p, _, n1, n2 = frameAt(pts, n, u, ref)
+			local ph = ph0 + 2 * pi * om * u + 0.7 * noise(sd, u * 3.1, 0.4)
+			local wsh = 1 - 0.45 * wet * smooth((u - 0.4) / 0.4)
+			local rho = R * (0.72 + 0.4 * noise(sd + 3, u * 4.3, 0.6)) * wsh
+			sp[j + 1] = p + (n1 * cos(ph) + n2 * sin(ph)) * rho
+			local taper = 0.22 + 0.78 * smooth(min(f, 1 - f) / 0.14)
+			sr[j + 1] = rk * (0.8 + 0.35 * noise(sd + 5, u * 5.7, 0.2)) * taper * wsh
+		end
+		local vis = clamp((upto - max(a, 0)) / max(0.05, b - max(a, 0)), 0, 1)
+		if upto >= 0.999 then vis = 1 end
+		ln:set(sp, sr, vis, P, C)
+	end
+end
+ChalkLegs.strokeBundle = strokeBundle
+ChalkLegs.hash = hash
 local function profile(seed, s)
 	-- hand-drawn width: slow swell + a little fast wobble, a touch heavier where the stroke started and ended
 	local w = 1 + 0.22 * noise(seed, s * 2.6, 0.31) + 0.1 * noise(seed + 17.7, s * 6.1, 0.77)
@@ -444,11 +508,12 @@ function Leg:solve(a, P, C)
 	local wet = a.wet or 0
 	local redraw = a.redraw or 0
 	local rads = self.rads
+	local core = (#self.strands > 0) and lerp(1, 0.44, smooth(g / 0.1)) or 1
 	for k = 0, n do
 		local u = k / n
 		local w = profile(s.seed, u)
 		if wet > 0 then w *= 1 - 0.5 * wet * CL_smoother((u - 0.36) / 0.5) end
-		rads[k + 1] = r * w
+		rads[k + 1] = r * w * core
 	end
 	if g > 0.0005 then
 		local rv, lv = body.RightVector, body.LookVector
@@ -461,35 +526,45 @@ function Leg:solve(a, P, C)
 	local upto = (g <= 0.0005) and (a.draw or 1) or 1
 	self.main:setLook(wet > 0.02 and ChalkLegs.WET:Lerp(ChalkLegs.WHITE, 1 - wet) or ChalkLegs.WHITE, wet > 0.02 and 0.08 * wet or 0)
 	self.main:set(pts, rads, upto, P, C)
-	-- sketch strands: thinner chalk strokes that wander in and out of the main line (the "drawn twice" look)
-	if #self.strands > 0 and g < 0.04 then
-		for _, ln in ipairs(self.strands) do ln:hide() end
-	elseif #self.strands > 0 then
-		local rv, lv = body.RightVector, body.LookVector
-		for k, ln in ipairs(self.strands) do
-			local sp, sr = ln._p or {}, ln._r or {}
-			ln._p, ln._r = sp, sr
-			local sd = s.seed + 71.3 * k
-			for j = 0, n do
-				local u = j / n
-				local ph = sd + 2.3 * u + 1.7 * noise(sd, u * 1.9, 0.4)
-				local amp = rads[j + 1] * (0.86 + 0.3 * noise(sd + 9, u * 4.1, 0.2))
-				sp[j + 1] = pts[j + 1] + (rv * cos(ph) + lv * sin(ph)) * amp
-				local taper = smooth(u / 0.1) * smooth((1 - u) / 0.08)
-				sr[j + 1] = r * (0.05 + 0.36 * taper * (0.8 + 0.35 * noise(sd + 2, u * 6, 0.9)))
+	-- the leg is a bundle of scribbled strokes around a thin core line (sky shows between them)
+	local ref = body.RightVector
+	if #self.strands > 0 then
+		if g < 0.04 then
+			for _, ln in ipairs(self.strands) do ln:hide() end
+			for _, ln in ipairs(self.flicks) do ln:hide() end
+		else
+			for _, ln in ipairs(self.strands) do ln:setLook(self.main.color, self.main.baseT) end
+			strokeBundle(self.strands, pts, n, r, {rho0 = 0.5, rho1 = 1.0, r0 = 0.26, r1 = 0.46, turns = 1.3, a0 = -0.05, a1 = 0.06, b0 = 0.93, b1 = 1.05, seed = s.seed}, upto, ref, wet, P, C)
+			-- stray short strokes flicking off the line
+			for k, ln in ipairs(self.flicks) do
+				local sd = s.seed + 91 * k
+				local u = (k == 1) and (0.45 + 0.15 * hash(sd, 1, 1)) or (0.8 + 0.12 * hash(sd, 2, 2))
+				local p, tng, n1, n2 = frameAt(pts, n, u, ref)
+				local ph = 2 * pi * hash(sd, 3, 3)
+				local out = n1 * cos(ph) + n2 * sin(ph)
+				local p0 = p + out * r * 0.75
+				local p1 = p0 + (tng * 0.8 + out * 0.6) * r
+				local p2 = p1 + (tng * 0.5 + out * 0.9) * r
+				ln:setLook(self.main.color, self.main.baseT)
+				ln:set({p0, p1, p2}, {r * 0.24, r * 0.18, r * 0.08}, (upto >= 0.999) and 1 or 0, P, C)
 			end
-			ln:setLook(self.main.color, self.main.baseT)
-			ln:set(sp, sr, upto, P, C)
 		end
 	end
 	-- redrawn stroke: twice as thick, drawn from the top down
 	if self.over then
 		if redraw > 0.0005 and g > 0.0005 then
 			local orad = self.orad
-			for k = 0, n do orad[k + 1] = r * 2 * profile(s.seed + 50, k / n) end
+			for k = 0, n do orad[k + 1] = r * 0.95 * profile(s.seed + 50, k / n) end
 			self.over:set(pts, orad, redraw, P, C)
+			if #self.rstrokes == 0 and #self.strands > 0 then
+				local st = {color = self.main.color or ChalkLegs.WHITE, material = self.main.cyl[1].Material, variant = self.main.cyl[1].MaterialVariant}
+				for k = 1, 8 do self.rstrokes[k] = ChalkLegs.newLine(self.model, "R" .. k, max(6, floor(n * 0.5)), st) end
+			end
+			-- the little sister's line: twice as many strokes, bolder and messier
+			strokeBundle(self.rstrokes, pts, n, r, {rho0 = 0.9, rho1 = 1.75, r0 = 0.36, r1 = 0.66, turns = 2.2, a0 = -0.08, a1 = 0.1, b0 = 0.9, b1 = 1.08, seed = s.seed + 333}, redraw, ref, 0, P, C)
 		else
 			self.over:hide()
+			for _, ln in ipairs(self.rstrokes) do ln:hide() end
 		end
 	end
 	-- foot scribble + three toe lines
@@ -964,7 +1039,7 @@ function ChalkLegs.attach(building, opts)
 	for i = 1, 4 do
 		ChalkLegs.newLeg(holder, {
 			i = i, hipL = hipL[i], topL = topL[i], edgeL = edgeL[i], l1 = L / 2, l2 = L / 2, r = r, seed = seed + i * 13.7,
-			n = lite and 8 or 14, lite = lite, dust = opts.dust or 6, strands = opts.strands or (lite and 1 or 2),
+			n = lite and 8 or 14, lite = lite, dust = opts.dust or 6, strands = opts.strands or (lite and 3 or 5), flicks = opts.flicks or (lite and 1 or 2),
 		}, style)
 	end
 	local cfg = {

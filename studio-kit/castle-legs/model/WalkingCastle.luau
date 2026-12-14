@@ -42,7 +42,7 @@ local K = {
 	tallZ = 10, tallR = 10, tallH = 120,
 	gateW = 18, gateRect = 17, bridgeL = 26,
 	eyeX = 14.5, eyeY = 35, eyeR = 6.8,
-	winY = 46, poleH = 22, flagL = 54, flagH = 15,
+	winY = 46, poleH = 26, flagL = 82, flagH = 19,
 	L = 120, legR = 3.5,
 }
 WC.LAYOUT = K
@@ -406,15 +406,38 @@ function WC.build(scale)
 	end
 	part(ctx, "Block", V3(K.keepW + 8, 0.8, K.keepD + 8), CFrame.new(0, -0.35, 0), C.grass, M.Grass, "TurfGrass")
 	local blobs = {
-		{0, -4, 2, 22, C.earth, M.Ground}, {-22, -3, 10, 16, C.rock, M.Rock}, {21, -3, -6, 17, C.earth, M.Ground},
-		{-9, -1, -20, 11, C.earth, M.Ground}, {14, -2, 20, 15, C.earthDark, M.Ground}, {-31, -1, -14, 11, C.earth, M.Ground},
-		{31, -1, 18, 11, C.earthDark, M.Ground}, {2, -7, 14, 15, C.earthDark, M.Ground}, {-14, -6, -4, 13, C.earth, M.Mud},
-		{36, -1, -22, 9, C.earth, M.Ground}, {-38, -1, 24, 9, C.earthDark, M.Ground},
+		{0, -3, 2, 16, C.earth, M.Ground}, {-20, -2, 10, 12, C.rock, M.Rock}, {19, -2, -8, 12, C.earth, M.Ground},
+		{12, -2, 18, 11, C.earthDark, M.Ground}, {-10, -4, -10, 12, C.earth, M.Mud}, {4, -5, 14, 11, C.earthDark, M.Ground},
 	}
 	for _, bd in ipairs(blobs) do
 		local pos = V3(bd[1], bd[2], bd[3])
 		part(ctx, "Ball", V3(2, 2, 2) * bd[4], CFrame.new(pos), bd[5], bd[6], "Earth")
 		contacts[#contacts + 1] = (pos - V3(0, bd[4], 0)) * sc
+	end
+	-- flat torn slabs of ground, tilted every which way
+	local srng = Random.new(77)
+	for k = 1, 16 do
+		local x, z = srng:NextNumber(-34, 34), srng:NextNumber(-26, 26)
+		local depth = max(2, 15 - 0.22 * (abs(x) + abs(z)))
+		local w, d = srng:NextNumber(9, 17), srng:NextNumber(6, 12)
+		local cf = CFrame.new(x, -depth, z) * CFrame.Angles(srng:NextNumber(-0.6, 0.6), srng:NextNumber(0, 6.3), srng:NextNumber(-0.6, 0.6))
+		part(ctx, "Block", V3(w, srng:NextNumber(2, 3.6), d), cf, (k % 2 == 0) and C.earth or C.earthDark, (k % 4 == 0) and M.Mud or M.Ground, "TornSlab")
+		contacts[#contacts + 1] = (cf.Position - V3(0, 3, 0)) * sc
+	end
+	-- hanging turf edges: grass-topped flaps of earth hanging off the torn rim
+	local function flap(pos, outward, w, h, tilt)
+		local f = CFrame.lookAt(pos, pos + outward) * CFrame.Angles(-tilt, 0, 0)
+		part(ctx, "Block", V3(w, h, 1.4), f * CFrame.new(0, -h / 2, 0), C.earthDark, M.Ground, "TurfFlap")
+		part(ctx, "Block", V3(w + 0.4, h * 0.3, 0.7), f * CFrame.new(0, -h * 0.15, -0.9), C.grass, M.Grass, "TurfFlapGrass")
+		staticLine(ctx, {f * V3(w * 0.2, -h * 0.9, 0), f * V3(w * 0.25, -h * 1.3, -0.6), f * V3(w * 0.18, -h * 1.7, -0.3)}, 0.3, C.root, M.Wood, "Root")
+	end
+	for _, x in ipairs({-30, -12, 8, 26}) do
+		flap(V3(x, -1.5, -K.keepD / 2 - 2.5), V3(0, 0, -1), srng:NextNumber(8, 12), srng:NextNumber(6, 9), srng:NextNumber(0.2, 0.6))
+		flap(V3(x + 4, -1.5, K.keepD / 2 + 2.5), V3(0, 0, 1), srng:NextNumber(8, 12), srng:NextNumber(6, 9), srng:NextNumber(0.2, 0.6))
+	end
+	for _, z in ipairs({-14, 4, 20}) do
+		flap(V3(-K.keepW / 2 - 2.5, -1.5, z), V3(-1, 0, 0), srng:NextNumber(8, 12), srng:NextNumber(6, 9), srng:NextNumber(0.2, 0.6))
+		flap(V3(K.keepW / 2 + 2.5, -1.5, z + 3), V3(1, 0, 0), srng:NextNumber(8, 12), srng:NextNumber(6, 9), srng:NextNumber(0.2, 0.6))
 	end
 	for _, sz in ipairs({-1, 1}) do
 		for _, sx in ipairs({-1, 1}) do
@@ -434,8 +457,8 @@ function WC.build(scale)
 		local depth = 18 - 0.15 * (abs(x) + abs(z))
 		part(ctx, "Wedge", V3(rng:NextNumber(3, 6), rng:NextNumber(6, 11), rng:NextNumber(3, 6)), CFrame.new(x, -max(4, depth) - 2, z) * CFrame.Angles(pi, rng:NextNumber(0, 2 * pi), 0), C.rock, M.Slate, "Shard")
 	end
-	for k = 1, 12 do
-		local a = 2 * pi * k / 12 + rng:NextNumber(-0.2, 0.2)
+	for k = 1, 26 do
+		local a = 2 * pi * k / 26 + rng:NextNumber(-0.2, 0.2)
 		local rr = rng:NextNumber(14, 34)
 		local p = V3(cos(a) * rr, -rng:NextNumber(6, 16), sin(a) * rr * 0.8)
 		local pts = {p}
@@ -445,7 +468,7 @@ function WC.build(scale)
 			pts[#pts + 1] = p
 		end
 		staticLine(ctx, pts, rng:NextNumber(0.35, 0.7), C.root, M.Wood, "Root")
-		if k % 3 == 0 then part(ctx, "Ball", V3(2.6, 2.6, 2.6), CFrame.new(p), C.earth, M.Ground, "Clod") end
+		if k % 4 == 0 then part(ctx, "Ball", V3(2.6, 2.6, 2.6), CFrame.new(p), C.earth, M.Ground, "Clod") end
 	end
 	for _ = 1, 5 do
 		local pos = V3(rng:NextNumber(-30, 30), -rng:NextNumber(14, 22), rng:NextNumber(-22, 22))
@@ -589,7 +612,7 @@ function WC.build(scale)
 	local flagF = Instance.new("Model")
 	flagF.Name = "Flag"
 	flagF.Parent = m
-	for k = 1, 22 do
+	for k = 1, 30 do
 		local f = Instance.new("Part")
 		f.Name = string.format("F%02d", k)
 		f.Anchored, f.CanCollide, f.CanQuery, f.CanTouch = true, false, false, false
@@ -619,7 +642,7 @@ function WC.build(scale)
 			homes[idx] = V3(hip.X, 0, hip.Z)
 			CL.newLeg(legF, {
 				i = idx, hipL = hip, edgeL = face * sc, topL = (face + V3(0, 11, 0)) * sc, l1 = K.L / 2 * sc, l2 = K.L / 2 * sc, r = r,
-				seed = 3.7 + idx * 11.3, n = 22, lite = false, dust = 16, footW = 3.0 * r, footL = 5.0 * r, strands = 2,
+				seed = 3.7 + idx * 11.3, n = 22, lite = false, dust = 16, footW = 3.0 * r, footL = 5.0 * r, strands = 6, flicks = 2,
 			}, style)
 		end
 	end
@@ -647,7 +670,7 @@ end
 ------------------------------------------------------------------ rig cache (rebuilt from instances: clones + client copies work)
 local rigs = setmetatable({}, {__mode = "k"})
 local STATE_KEYS = {"draw", "stand", "walk", "stop", "sit", "tip", "wobble", "t", "eyes", "blink", "lookX", "lookY", "bridge", "bridgeAngle", "grin",
-	"wag", "brow", "browTilt", "dust", "heading", "look", "flagYaw", "water"}
+	"wag", "brow", "browTilt", "dust", "heading", "look", "flagYaw", "water", "awake"}
 
 local function listL(folder)
 	local parts, ls = {}, {}
@@ -676,7 +699,7 @@ local function getRig(m)
 	rig.mouth = m.Mouth
 	rig.eyes = m.Eyes
 	rig.flag = {}
-	for k = 1, 22 do rig.flag[k] = m.Flag[string.format("F%02d", k)] end
+	for k = 1, 30 do rig.flag[k] = m.Flag[string.format("F%02d", k)] end
 	rig.water = {}
 	for k = 1, 4 do rig.water[k] = m.Water["W" .. k] end
 	for i = 1, 4 do rig.legs[i] = CL.wrapLeg(m.Legs["Leg" .. i]) end
@@ -729,6 +752,8 @@ local WSPOTS = {V3(-12, -20, 6), V3(16, -16, -10), V3(4, -24, 18), V3(-26, -12, 
 --  t             story time in seconds (flag, breathing, wobble, drips, water)
 --  dust 0..1     chalk-dust fall strength (ParticleEmitters; set their TimeScale for slow capture)
 --  heading deg   turn the walk line about the Root
+--  awake 0..1    0 = an ordinary castle (plain dark round windows, no pupils, brows tucked into the wall, gate shut);
+--                1 = the face (default). Eyes, brows, grin and bridge all scale with it.
 function WC.pose(m, p)
 	local rig = getRig(m)
 	local st = rig.state
@@ -762,6 +787,7 @@ function WC.pose(m, p)
 	local rot = base - base.Position
 	local t = st.t or 0
 	local gmax = max(grow[1], grow[3])
+	local awake = clamp((st.awake == nil) and 1 or st.awake, 0, 1)
 	-- legs
 	for i = 1, 4 do
 		local kn = info.knees[i]
@@ -825,7 +851,7 @@ function WC.pose(m, p)
 			end
 			aHang = lo
 		end
-		local b = st.bridge or 0
+		local b = (st.bridge or 0) * awake
 		local flap = 0
 		if b > 0 then
 			flap = rad(7) * (info.bounce * 8 + (st.walk and st.walk > 0 and sin(2 * pi * (st.walk / rig.cfg.S) * 4) * 0.35 or 0))
@@ -838,12 +864,12 @@ function WC.pose(m, p)
 		Cf[#Cf + 1] = bf * rig.bridgeL[k]
 	end
 	if rig.mouthLight then
-		local want = clamp(st.bridge or 0, 0, 1) * 1.6
+		local want = clamp(st.bridge or 0, 0, 1) * 1.6 * awake
 		if abs(rig.mouthLight.Brightness - want) > 0.01 then rig.mouthLight.Brightness = want end
 	end
 	-- mouth: the gate arch widens into a grin as the bridge opens
 	do
-		local g = (st.grin ~= nil) and st.grin or clamp(st.bridge or 0, 0, 1)
+		local g = ((st.grin ~= nil) and st.grin or clamp(st.bridge or 0, 0, 1)) * awake
 		local gw, gr = K.gateW / 2, K.gateRect
 		local rx, ry = gw * (1 + 0.24 * g), gw * (1 + 0.04 * g)
 		local zf = -K.keepD / 2
@@ -887,12 +913,14 @@ function WC.pose(m, p)
 	local brow, tilt = st.brow or 0.55, st.browTilt or 0.15
 	for k, bp in ipairs(rig.browParts) do
 		local sx = rig.browSide[k]
-		local pivot = CFrame.new(sx * K.eyeX * sc, (K.eyeY + K.eyeR + 3.6 + brow * 1.3) * sc, (-K.keepD / 2 - 1.2) * sc)
+		-- asleep: the lintels are tucked flush into the wall (hidden); waking pushes them out
+		local tuck = 3.2 * (1 - smooth(seg01(awake, 0.15, 0.7)))
+		local pivot = CFrame.new(sx * K.eyeX * sc, (K.eyeY + K.eyeR + 3.6 + brow * 1.3 * awake) * sc, (-K.keepD / 2 - 1.2 + tuck) * sc)
 		P[#P + 1] = bp
-		Cf[#Cf + 1] = body * pivot * CFrame.Angles(0, 0, -sx * rad(14) * tilt) * rig.browLs[k]
+		Cf[#Cf + 1] = body * pivot * CFrame.Angles(0, 0, -sx * rad(14) * tilt * awake) * rig.browLs[k]
 	end
 	-- eyes
-	local glow = clamp(st.eyes or 1, 0, 1)
+	local glow = clamp(st.eyes or 1, 0, 1) * smooth(seg01(awake, 0.25, 0.9))
 	local open = 1 - clamp(st.blink or 0, 0, 1)
 	local er = K.eyeR * sc
 	for k, side in ipairs({"L", "R"}) do
@@ -938,14 +966,14 @@ function WC.pose(m, p)
 	local poleTop = V3(0, (K.tallH + K.poleH) * sc, (K.tallZ + K.tallR - 2.2) * sc)
 	local n = #rig.flag
 	local segL = K.flagL * sc / n
-	local wagYaw = rad(st.flagYaw or 32) * (1 - wag) + wag * rad(42) * sin(2 * pi * 2.1 * t)
+	local wagYaw = rad(st.flagYaw or 40) * (1 - wag) + wag * rad(42) * sin(2 * pi * 2.1 * t)
 	local pos = poleTop + V3(0, 0, 0.5 * sc)
 	for k = 1, n do
 		local u = (k - 0.5) / n
-		local ripple = rad(13) * sin(2 * pi * 1.25 * t - u * 7.4) * u ^ 0.7
+		local ripple = rad(19) * sin(2 * pi * 1.1 * t - u * 8.2) * u ^ 0.6
 		local lag = wag * rad(14) * sin(2 * pi * 2.1 * t - 1.3 * u) * u
 		local heading = wagYaw * (1 - 0.35 * u) + ripple + lag
-		local dir = V3(sin(heading), -0.05 - 0.12 * u, cos(heading)).Unit
+		local dir = V3(sin(heading), -0.04 - 0.1 * u + 0.08 * sin(2 * pi * 0.9 * t - u * 5), cos(heading)).Unit
 		local h = (K.flagH - (K.flagH - 3) * u) * sc
 		local center = pos + dir * segL * 0.5 - V3(0, h * 0.5, 0)
 		local f = rig.flag[k]
