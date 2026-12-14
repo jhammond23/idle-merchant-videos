@@ -329,11 +329,11 @@ mk(1145, "cl_noon", function(lt, dur, S, tt)
   local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(rd), wobble = 0.25 * (1 - rd), mood = "surprised"})
   local f = att(m, "Foot" .. WETLEG) or (K.O.plat + V3(48, 0, 36))
   local s = act(S, "Sister")
-  local sp = f + V3(2.2, 0, 2.6)
-  if s then H.place(s, sp, f + V3(0, 0, 0.5)); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.45, lt / dur))); H.castFace(s, "sure", {x = 1}) end
+  local sp = f + V3(5.5, 0, 6.5)
+  if s then H.place(s, sp, f + V3(1.5, 0, 3)); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.45, lt / dur))); H.castFace(s, "sure", {x = 1}) end
   for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + V3(10 + i * 3, 0, 12 + i * 2); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
-  local cam = f + V3(8 - 0.8 * lt, 2.4, 8.5 - 0.6 * lt)
-  return look(cam, f + V3(1.2, 3 + 9 * rd, 1.2)), 70
+  local cam = f + V3(15 - 0.8 * lt, 2.6, 9 - 0.6 * lt)
+  return look(cam, f + V3(3, 3.5 + 6 * rd, 3.5)), 68
 end, {focus = 10, far = 0.04})
 mk(1146, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
