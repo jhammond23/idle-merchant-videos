@@ -24,8 +24,8 @@ local C = {
 	stone = Color3.fromRGB(255, 244, 224), trim = Color3.fromRGB(243, 235, 214), base = Color3.fromRGB(198, 183, 158),
 	frame = Color3.fromRGB(206, 190, 162), roof = Color3.fromRGB(38, 74, 196), gold = Color3.fromRGB(236, 184, 58),
 	wood = Color3.fromRGB(128, 84, 48), woodDark = Color3.fromRGB(88, 56, 34), dark = Color3.fromRGB(40, 30, 26),
-	red = Color3.fromRGB(204, 30, 40), carpet = Color3.fromRGB(184, 32, 46), glow = Color3.fromRGB(255, 204, 92),
-	winOff = Color3.fromRGB(70, 58, 48), pupil = Color3.fromRGB(52, 32, 20), floor = Color3.fromRGB(176, 160, 136),
+	red = Color3.fromRGB(204, 30, 40), carpet = Color3.fromRGB(184, 32, 46), glow = Color3.fromRGB(255, 194, 72),
+	winOff = Color3.fromRGB(70, 58, 48), pupil = Color3.fromRGB(26, 15, 8), floor = Color3.fromRGB(176, 160, 136),
 }
 WC.COLORS = C
 local M = Enum.Material
@@ -356,8 +356,9 @@ function WC.build(scale)
 		p.Name = "Pupil" .. side
 		p:ClearAllChildren()
 		Instance.new("SpecialMesh", p).MeshType = Enum.MeshType.Sphere
-		p.Material = M.Marble
+		p.Material = M.Neon -- dark neon: stays dark under the eye light
 		p.Color = C.pupil
+		p.CastShadow = false
 		p.Parent = eyeF
 		local h = p:Clone()
 		h.Name = "Shine" .. side
@@ -452,7 +453,7 @@ end
 
 ------------------------------------------------------------------ rig cache (rebuilt from instances: clones + client copies work)
 local rigs = setmetatable({}, {__mode = "k"})
-local STATE_KEYS = {"draw", "stand", "walk", "stop", "sit", "tip", "wobble", "t", "eyes", "blink", "lookX", "lookY", "bridge", "bridgeAngle", "wag", "brow", "dust", "heading", "look"}
+local STATE_KEYS = {"draw", "stand", "walk", "stop", "sit", "tip", "wobble", "t", "eyes", "blink", "lookX", "lookY", "bridge", "bridgeAngle", "wag", "brow", "dust", "heading", "look", "flagYaw"}
 
 local function getRig(m)
 	local rig = rigs[m]
@@ -651,7 +652,7 @@ function WC.pose(m, p)
 	local poleTop = V3(0, (K_.tallH + K_.poleH) * sc, (K_.tallZ + K_.tallR - 2.2) * sc)
 	local n = #rig.flag
 	local segL = K_.flagL * sc / n
-	local wagYaw = wag * rad(40) * sin(2 * pi * 2.1 * t)
+	local wagYaw = rad(st.flagYaw or 32) * (1 - wag) + wag * rad(42) * sin(2 * pi * 2.1 * t)
 	local pos = poleTop + V3(0, 0, 0.5 * sc)
 	local heading = 0
 	for k = 1, n do
