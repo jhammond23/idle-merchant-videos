@@ -14,7 +14,14 @@ local SQ = K.O.sq
 local PL = K.O.plat
 local P = H.P
 local act, pose, add, knob = H.act, H.pose, H.add, H.knob
-local mk = function(n, light, fn, o) return H.mk(L, n, light, fn, o) end
+-- every lion shot: after the shot fn picks its camera, the lion's drawn face turns toward the lens (ChalkLion v2 `face`), unless S._noFace
+local mk = function(n, light, fn, o)
+  return H.mk(L, n, light, function(lt, dur, S, tt)
+    local a, b, c = fn(lt, dur, S, tt)
+    if S._lion and S._lion.Parent and typeof(a) == "CFrame" and not S._noFace then local LM = require(RS:WaitForChild("ChalkLion")); pcall(LM.pose, S._lion, {face = a.Position}) end
+    return a, b, c
+  end, o)
+end
 local UP = V3(0, 1, 0)
 local HOME = H.HOME
 local okL2, L2 = pcall(function() return require(RS:WaitForChild("ShotLib_CL2"):Clone()) end)
