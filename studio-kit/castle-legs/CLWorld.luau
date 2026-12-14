@@ -178,7 +178,6 @@ function W.house(par, cf, o)
   local base = part(m, "Base", V3(w + 0.8, 1.2, d + 0.8), cf * CF(0, 0.6, 0), COL.stone2, M.Cobblestone)
   m.PrimaryPart = base
   local wall = part(m, "Walls", V3(w, h, d), cf * CF(0, 1.2 + h / 2, 0), o.wall or COL.cream, M.Plaster)
-  K.tex(wall, "plaster", 10, C(255, 252, 244))
   -- timber frame: floor beams all round, corner posts, braces on the front
   if o.timber ~= false then
     for f = 1, fl do
@@ -244,7 +243,6 @@ function W.bellTower(par, cf)
   local s = 12; local h = 40
   local base = part(m, "Base", V3(s + 1.6, 1.6, s + 1.6), cf * CF(0, 0.8, 0), COL.stone2, M.Cobblestone); m.PrimaryPart = base
   local t = part(m, "Tower", V3(s, h, s), cf * CF(0, 1.6 + h / 2, 0), COL.stone, M.Limestone)
-  K.tex(t, "plaster", 12, C(255, 250, 236))
   part(m, "Band", V3(s + 0.8, 1, s + 0.8), cf * CF(0, 1.6 + h, 0), COL.stone2, M.Limestone)
   part(m, "Door", V3(3.6, 6.5, 0.4), cf * CF(0, 1.6 + 3.25, -s / 2 - 0.1), COL.door2, M.WoodPlanks)
   for _, y in ipairs({14, 26}) do window(m, cf, 0, y, -s / 2, 0.8, false) end
@@ -329,7 +327,6 @@ function W.square()
   W.WALLS = {}
   local function wallAt(name, cf, w, h)
     local p = part(F, name, V3(w, h, 2), cf * CF(0, h / 2, 0), C(246, 242, 232), M.Plaster)
-    K.tex(p, "plaster", 10, C(255, 255, 250))
     part(F, name .. "Cap", V3(w + 0.6, 0.8, 2.6), cf * CF(0, h + 0.4, 0), COL.stone2, M.Limestone)
     W.WALLS[name] = cf * CF(0, 0, -1.05)          -- the face (local -Z) at ground level
     return p
