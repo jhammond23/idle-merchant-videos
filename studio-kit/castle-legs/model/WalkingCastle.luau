@@ -34,11 +34,11 @@ WC.STONE_VARIANT = "CL_Stone"
 -- layout at scale 1 (studs). Body frame: origin at the keep's base centre (= hip height), facing -Z.
 local K = {
 	keepW = 80, keepD = 64, keepH = 62, slab = 8,
-	towerX = 44, towerZ = 32, towerR = 12, towerH = 70, coneH = 26, coneR = 15.5,
-	tallZ = 17, tallR = 10, tallH = 86,
+	towerX = 44, towerZ = 32, towerR = 12, towerH = 66, coneH = 22, coneR = 15,
+	tallZ = 16, tallR = 11, tallH = 100,
 	gateW = 18, gateRect = 17, bridgeL = 26,
 	eyeX = 14.5, eyeY = 35, eyeR = 6.8,
-	winY = 46, poleH = 22, flagL = 46, flagH = 14,
+	winY = 46, poleH = 20, flagL = 46, flagH = 14,
 	L = 120, legR = 3.5,
 }
 WC.LAYOUT = K
@@ -268,7 +268,7 @@ function WC.build(scale)
 	vcyl(ctx, K.tallR + 1.4, 3, tc + V3(0, K.tallH - 1.5, 0), T, trimM, "TallCorbel")
 	local floorP = vcyl(ctx, K.tallR + 0.6, 0.5, tc + V3(0, K.tallH + 0.25, 0), C.floor, M.Slate, "TallFloor")
 	ringOf(ctx, tc, K.tallR + 0.5, K.tallH + 2.6, 10, V3(3.6, 5.2, 2.2), S, stoneM, "TallMerlon")
-	for _, wy in ipairs({73}) do
+	for _, wy in ipairs({78, 90}) do
 		for _, ang in ipairs({-pi / 2 - pi / 4, -pi / 2 + pi / 4, 0, pi}) do
 			local ap = K.tallR * cos(pi / 16)
 			local pos = tc + V3(cos(ang) * (ap + 0.1), wy, sin(ang) * (ap + 0.1))
@@ -633,7 +633,7 @@ function WC.pose(m, p)
 		end
 		P[#P + 1] = g
 		Cf[#Cf + 1] = eyeCF
-		local pr = er * 0.5
+		local pr = er * 0.6
 		local ps = V3(2 * pr * 0.94, 2 * pr * oh, 0.5 * sc)
 		if (pu.Size - ps).Magnitude > 0.01 then pu.Size = ps end
 		local pt = (open > 0.12 and glow > 0.1) and 0 or 1
