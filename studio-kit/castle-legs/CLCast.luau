@@ -941,28 +941,28 @@ end
 -- a stick of white chalk as long as her forearm in her right hand.
 function CA.sister(par, pos, face, o)
   o = o or {}
-  local m = CA.cast("TownKidBea", "Sister", pos, face, par, {scale = 0.84})
-  noClothes(m)
-  local Y, Y2 = C(250, 204, 58), C(226, 170, 34)
-  for _, n in ipairs({"UpperTorso", "LowerTorso", "LeftUpperArm", "RightUpperArm"}) do dyeP(m, n, Y) end
-  for _, n in ipairs({"LeftLowerArm", "RightLowerArm"}) do dyeP(m, n, C(238, 190, 156), M.SmoothPlastic) end   -- short sleeves: forearms are skin
-  for _, n in ipairs({"LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg"}) do dyeP(m, n, C(246, 240, 226)) end
-  for _, n in ipairs({"LeftFoot", "RightFoot"}) do dyeP(m, n, C(120, 72, 44), M.Leather) end
-  for _, n in ipairs({"LeftHand", "RightHand"}) do local h = m:FindFirstChild(n); if h then h.Color = C(238, 190, 156) end end
-  local hd = m:FindFirstChild("Head"); if hd then hd.Color = C(238, 190, 156) end
-  -- the skirt: two flared drums on the lower torso (wide enough that the legs swing inside)
-  local l = sz(m, "LowerTorso")
-  local w = math.max(l.X, l.Z)
-  local sk1 = part(m, "Skirt", V3(l.Y * 0.9, w * 1.2, w * 1.2), CF(), Y, M.Fabric, CYLT); CA.weld(m, "LowerTorso", sk1, CF(0, -l.Y * 0.35, 0) * ANG(0, 0, rad(90)))
-  local sk2 = part(m, "SkirtHem", V3(l.Y * 0.7, w * 1.42, w * 1.42), CF(), Y2, M.Fabric, CYLT); CA.weld(m, "LowerTorso", sk2, CF(0, -l.Y * 0.95, 0) * ANG(0, 0, rad(90)))
-  -- a white collar
-  local u = sz(m, "UpperTorso")
-  local col = part(m, "Collar", V3(0.12, math.max(u.X, u.Z) * 0.62, math.max(u.X, u.Z) * 0.62), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "UpperTorso", col, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
-  -- braids dyed warm brown
-  for _, a in ipairs(m:GetChildren()) do if a:IsA("Accessory") then local h = a:FindFirstChild("Handle"); if h then h.Color = C(150, 92, 46); if h:IsA("MeshPart") then pcall(function() h.TextureID = "" end) end; h.Material = M.SmoothPlastic end end end
-  if o.chalk ~= false then CA.giveChalk(m, "RightHand", 1.1, false, 0.22) end
+  -- house Mira (two brown braids, a layered peasant dress that deforms with the body), kid-sized, the dress dyed yellow
+  local m = CA.cast("Mira", "Sister", pos, face, par, {height = 3.95})
+  for _, a in ipairs(m:GetChildren()) do
+    if a:IsA("Accessory") and a.Name:lower():find("dress") then
+      for _, h in ipairs(a:GetDescendants()) do if h:IsA("MeshPart") then pcall(function() h.TextureID = "" end); h.Color = C(250, 204, 58); h.Material = M.Fabric end end
+    end
+  end
+  local sh = m:FindFirstChildOfClass("Shirt"); if sh then sh.Color3 = C(250, 214, 90) end
+  if o.chalk ~= false then CA.giveChalk(m, "RightHand", 1.0, false, 0.21) end
   m:SetAttribute("Kid", "sister")
   return m
+end
+-- the rig renders each hand in its upper arm's colour: hide the real hands and weld plain skin copies over them
+function CA.skinHands(m, skin)
+  for _, n in ipairs({"LeftHand", "RightHand"}) do
+    local hd = m:FindFirstChild(n)
+    if hd and not m:FindFirstChild(n .. "Skin") then
+      local c = hd:Clone(); c:ClearAllChildren(); c.Name = n .. "Skin"; c.Color = skin; c.Material = M.SmoothPlastic; c.Transparency = 0
+      pcall(function() c.TextureID = "" end)
+      CA.weld(m, n, c, CF()); hd.Transparency = 1
+    end
+  end
 end
 -- the king: round, red-faced, white nightshirt to the ankles, crown crooked (the house "Golden Crown" re-seated, tipped 18 degrees)
 function CA.clKing(par, pos, face, o)
@@ -973,7 +973,8 @@ function CA.clKing(par, pos, face, o)
   for _, n in ipairs({"UpperTorso", "LowerTorso", "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg"}) do dyeP(m, n, W) end
   for _, n in ipairs({"LeftFoot", "RightFoot"}) do dyeP(m, n, C(170, 40, 50), M.Fabric) end          -- red slippers
   local red = C(236, 140, 118)
-  for _, n in ipairs({"Head", "LeftHand", "RightHand"}) do local p = m:FindFirstChild(n); if p then p.Color = red end end
+  local hdk = m:FindFirstChild("Head"); if hdk then hdk.Color = red end
+  CA.skinHands(m, C(240, 176, 150))
   -- the round belly (a white ellipsoid on the front of both torso parts)
   local u = sz(m, "UpperTorso"); local l = sz(m, "LowerTorso")
   local b = K.ell(m, "Belly", V3(u.X * 1.08, u.Y * 1.05, u.Z * 1.35), CF(), W, M.Fabric); CA.weld(m, "UpperTorso", b, CF(0, -u.Y * 0.32, -u.Z * 0.12))
@@ -994,7 +995,8 @@ function CA.clPrince(par, pos, face, o)
   local m = CA.prince(par, pos, face, o.height or 4.81)
   local sh = m:FindFirstChildOfClass("Shirt"); if sh then sh:Destroy() end
   for _, n in ipairs({"UpperTorso", "LowerTorso", "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm"}) do dyeP(m, n, C(248, 246, 240)) end
-  if o.chalk ~= false then CA.giveChalk(m, "RightHand", 0.8, true, 0.22) end
+  CA.skinHands(m, C(236, 192, 160))
+  if o.chalk ~= false then CA.giveChalk(m, "RightHandSkin", 0.8, true, 0.22) end
   return m
 end
 -- a wooden bucket of water (origin = bottom centre)
@@ -1025,7 +1027,7 @@ function CA.clGuard(par, i, pos, face, o)
   return m
 end
 -- town kids with chalk (bright clothes stay; a stick of chalk each)
-CA.KIDS = {"TownKidFinn", "TownKidNell", "TownKidPip", "Mira", "RacerRam", "RacerStag", "RacerLizard", "Brick"}
+CA.KIDS = {"TownKidFinn", "TownKidNell", "TownKidPip", "TownKidBea", "RacerRam", "RacerStag", "RacerLizard", "Brick"}
 function CA.clKid(par, i, pos, face, o)
   o = o or {}
   local nm = CA.KIDS[(i - 1) % #CA.KIDS + 1]
