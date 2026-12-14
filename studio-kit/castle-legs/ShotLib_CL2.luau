@@ -99,6 +99,36 @@ local function atLine(S, m, i, lt, o)
   o = o or {}
   local p, nw, tw = lineSpot(m, i)
   local sg = ((o.side or 7) >= 0) and 1 or -1
+  local cam = p + nw * (o.out or 5.5) - tw * math.abs(o.side or 7) * sg + UP * (o.up or 2.4)
+  local h = act(S, "Hero")
+  local hp = p + nw * 1.6 + tw * 1.5 * sg
+  if h then
+    local toCam = ((cam - hp) * V3(1, 0, 1)).Unit; local toLine = ((p - hp) * V3(1, 0, 1)).Unit
+    local fd = (toCam * (o.mixC or 0.55) + toLine * (1 - (o.mixC or 0.55))).Unit
+    H.place(h, hp, hp + fd * 10)
+    pose(h, add(o.pose or P.drawLow, {rs = {0.35 * sin(lt * 11), 0, 0}, neck = {o.lift or 0.5, 0, 0}}))
+    H.heroFace(h, o.face or "focus", {look = Vector2.new(0, 0.1)})
+  end
+  return look(cam, p + nw * 1.3 + UP * (o.aimY or 2.0) + tw * 0.5 * sg), hp
+end
+
+-- ===== 1104: "I drew legs on the king's castle." -- crane down the castle's front to the kid at the wall's foot =====
+-- b3: where leg i's chalk line is drawn on its corner tower (world point on the tower face, outward normal, tangent)
+local function lineSpot(m, i)
+  local sx = (i == 2 or i == 4) and 1 or -1
+  local sz = (i <= 2) and -1 or 1
+  local c = V3(sx * 44, 0, sz * 32); local n = V3(sx, 0, sz).Unit
+  local pv = m and m:GetPivot() or HOME
+  local p = pv * (c + n * 13.0)
+  local nw = pv:VectorToWorldSpace(n)
+  return p, nw, nw:Cross(UP)
+end
+L.lineSpot = lineSpot
+-- the kid crouched at line i drawing (stroke on), head turned toward the camera side; returns the camera framing it close
+local function atLine(S, m, i, lt, o)
+  o = o or {}
+  local p, nw, tw = lineSpot(m, i)
+  local sg = ((o.side or 7) >= 0) and 1 or -1
   local h = act(S, "Hero")
   local hp = p + nw * 1.6 + tw * 1.5 * sg
   if h then
