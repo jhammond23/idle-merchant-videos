@@ -236,8 +236,8 @@ mk(1129, "cl_noon", function(lt, dur, S, tt)
   local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = sit, t = tt, eyes = 1, wag = 0.5, dust = 1, bridge = 0, tip = 0, wobble = 0})
   local h = act(S, "Hero")
   if h then H.place(h, SITHP, SITHP + V3(-30, 0, -40)); pose(h, add(P.handsBack, {neck = {0.5, 0, 0}})); H.heroFace(h, "grin", {look = Vector2.new(0, 0.7)}) end
-  local cam = K.O.plat + V3(260, 30, 170)
-  return look(cam, K.O.plat + V3(-20, 80, 40)), 46
+  local cam = K.O.plat + V3(knob(1, 330), knob(2, 24), knob(3, 60))
+  return look(cam, K.O.plat + V3(knob(4, 0), knob(5, 78), knob(6, 10))), knob(7, 50)
 end, {focus = 300, far = 0})
 mk(1130, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
