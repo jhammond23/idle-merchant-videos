@@ -74,9 +74,10 @@ function W.plateau()
   local P = K.O.plat
   local base = V3(P.X, 0, P.Z)
   -- the plateau: a smooth dome (R 440) cut flat at y 20 (top radius about 118, foot radius about 175)
-  fillCyl(CF(base + V3(0, 22, 0)), 44, 200, M.Air)
+  fillCyl(CF(base + V3(0, 22, 0)), 44, 180, M.Air)
   task.wait()
   fillBall(base + V3(0, -403.9, 0), 440, M.Grass)
+  fillBall(K.O.roundHill + V3(0, -125, 0), 305, M.Grass)     -- the round hill again (the clearing cut into its east foot)
   task.wait()
   -- flatten the top exactly at y 20 (terrain voxels are 4 studs), then the moat ring: carve to y 12, water to y 16, restore the island
   fillCyl(CF(P + V3(0, 14, 0)), 28, 140, M.Air)
