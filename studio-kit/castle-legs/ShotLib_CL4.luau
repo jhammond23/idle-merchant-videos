@@ -114,8 +114,10 @@ function L.unhide() for _, p in ipairs(_G.B4HID or {}) do if p.Parent then p.Loc
 local function clearView(cam, targets, skip)
   L.unhide()
   local root = K.root(); local hid, seen = {}, {}
+  local cc = targets[1]; for i = 2, #targets do cc = cc + targets[i] end; cc = cc / #targets
+  local midp, rad0 = (cam + cc) / 2, (cam - cc).Magnitude / 2 + 16
   for _, d in ipairs(root:GetDescendants()) do
-    if d:IsA("BasePart") and d.Transparency < 1 and d.Position.Y > SQ.Y + 0.6 and d.Size.X * d.Size.Z < 900 then
+    if d:IsA("BasePart") and d.Transparency < 1 and d.Position.Y > SQ.Y + 0.6 and d.Size.X * d.Size.Z < 900 and (d.Position - midp).Magnitude < rad0 + d.Size.Magnitude / 2 then
       local ok = true
       for _, sk in ipairs(skip) do if sk and d:IsDescendantOf(sk) then ok = false; break end end
       if ok then
@@ -165,7 +167,7 @@ mk(1122, "cl_noon", function(lt, dur, S, tt)
   if not S._clr then
     S._clr = true
     local tg = {wg + UP * 4, wg + longA * 8 + UP * 4, wg - longA * 8 + UP * 4}
-    if m then local bc, bs = m:GetBoundingBox(); for ix = -1, 1, 0.5 do for iy = -0.45, 0.45, 0.3 do for iz = -1, 1, 1 do tg[#tg + 1] = bc * V3(bs.X / 2 * ix, bs.Y * iy, bs.Z / 2 * iz) end end end end
+    if m then local bc, bs = m:GetBoundingBox(); for ix = -1, 1, 0.5 do for iy = -0.3, 0.3, 0.3 do for iz = -1, 1, 2 do tg[#tg + 1] = bc * V3(bs.X / 2 * ix, bs.Y * iy, bs.Z / 2 * iz) end end end end
     local c0 = mid + shortA * knob(1, 60) + UP * knob(2, 5)
     local all = {}
     for _, cc in ipairs({c0 - longA * 3, c0 + longA * 3}) do clearView(cc, tg, {m, wag, H.castle()}); for _, x in ipairs(_G.B4HID) do all[#all + 1] = x end end
