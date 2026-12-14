@@ -245,10 +245,10 @@ mk(1126, "cl_noon", function(lt, dur, S, tt)
   local d = chargeD(tt)
   local lp = lionAt(d)
   local m = lion(S)
-  local cam = lp + LDIR * 13 + LRT * 3.5 + UP * 5.5
+  local cam = lp + LDIR * 13 + LRT * 3.5 + UP * 8.8     -- b4: higher, flatter look: the sun stays out of frame
   local lu = Lion() and Lion().steps(lookU(tt)) or 0
   poseLion(m, CFrame.lookAt(lp, lp + LDIR), {t = tt, draw = 1, charge = d, lookUp = lu, cower = 0, roar = 0, face = cam})
-  return look(cam - LDIR * 0.6 * lt, lp + LDIR * 7 + UP * (10 + 2 * lu)), 50
+  return look(cam - LDIR * 0.6 * lt, lp + LDIR * 7 + UP * (9.6 + 1.2 * lu)), 50
 end, {focus = 8, far = 0.04, focusR = 40})
 
 -- ===== 1127: "The lion hid behind the prince like a scared kitten." -- it backs off and cowers behind the (much smaller) prince =====

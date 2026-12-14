@@ -424,7 +424,7 @@ mk(1152, "cl_noon", function(lt, dur, S, tt)
     end
   end
   local c = base + V3(0, 0, (tt - 81) * 16)
-  return look(c + V3(14, 2.5, 22), c + V3(0, 3, 4)), 62
+  return look(c + V3(9.5, 3.2, 24), c + V3(-0.5, 3, 4)), 62   -- b4: off the house fronts
 end, {focus = 20})
 -- b3: 1153 = three ground-level snap cuts: a kid at a house corner, twins at another, a toddler whose doghouse stands up
 local function cornerOf(b, toward)
@@ -590,8 +590,9 @@ mk(1157, "cl_noon", function(lt, dur, S, tt)
   local kp = (bt and bf) and bt:Lerp(bf, u) or K.O.plat
   if tt > T.hay then kp = HAY + V3(0, 3, 0) end
   local sd = (bt and bf) and (bf - bt).Unit:Cross(UP) or V3(1, 0, 0)
-  local cam = kp + sd * 16 + V3(0, 3, 0) + ((bt and bf) and (bf - bt).Unit * -4 or V3())
+  local cam = kp + sd * 16 + V3(0, 3 + 4 * (1 - u), 0) + ((bt and bf) and (bf - bt).Unit * -4 or V3())
   if tt > T.hay then cam = HAY + sd * 15 + V3(0, 5, 10) end
+  do local W = H.W; local ok, gy = pcall(function() return W and W.groundY(cam.X, cam.Z) end); if ok and gy and cam.Y < gy + 4.5 then cam = V3(cam.X, gy + 4.5, cam.Z) end end   -- b4: never in the grass
   S._cam = S._cam and S._cam:Lerp(cam, 0.35) or cam
   return look(S._cam, kp + V3(0, 1.5, 0)), 58
 end, {focus = 90, far = 0})
