@@ -945,7 +945,10 @@ function CA.sister(par, pos, face, o)
   local m = CA.cast("Mira", "Sister", pos, face, par, {height = 3.95})
   for _, a in ipairs(m:GetChildren()) do
     if a:IsA("Accessory") and a.Name:lower():find("dress") then
-      for _, h in ipairs(a:GetDescendants()) do if h:IsA("MeshPart") then pcall(function() h.TextureID = "" end); h.Color = C(250, 204, 58); h.Material = M.Fabric end end
+      for _, h in ipairs(a:GetDescendants()) do
+        if h:IsA("SurfaceAppearance") then h:Destroy()
+        elseif h:IsA("MeshPart") then pcall(function() h.TextureID = "" end); h.Color = C(250, 204, 58); h.Material = M.Fabric end
+      end
     end
   end
   local sh = m:FindFirstChildOfClass("Shirt"); if sh then sh.Color3 = C(250, 214, 90) end

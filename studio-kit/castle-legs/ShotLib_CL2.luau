@@ -216,8 +216,8 @@ mk(1119, "cl_noon", function(lt, dur, S, tt)
     end
   end
   for i, nm in ipairs({"Kid1", "Kid4"}) do local k = act(S, nm); if k then local p = sp + V3(i == 1 and -4.5 or 5.5, 0, -2.5 - i); H.place(k, p, p + V3(0, 0, -10)); pose(k, add(P.gasp, {neck = {0.8, 0, 0}})); H.castFace(k, "surprised", {x = 1}) end end
-  local cam = sp + V3(4.5, 1.6, 7.5)
-  return look(cam + V3(-0.5 * lt, 0, -0.4 * lt), sp + V3(0, 6, -10)), 66
+  local cam = sp + V3(3.0, 1.3, 6.2)
+  return look(cam + V3(-0.4 * lt, 0, -0.3 * lt), sp + V3(0.3, 5.5, -7)), 64
 end, {focus = 8, far = 0.05})
 
 -- ===== 1128-1130: the whistle and the sit (hero on the moat bank beside the castle's front-right foot) =====
