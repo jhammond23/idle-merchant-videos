@@ -131,7 +131,9 @@ mk(1132, "cl_noon", function(lt, dur, S, tt)
   -- b4: high over the tower top from the castle's back: the kid scrambles up to the middle and throws his arms up at us; past him and
   -- the merlons the whole town lies tiny far below (looking south and down, the sun behind the lens)
   local u = sm(-0.15, 0.9, lt)
-  local p0 = hp                                   -- on the floor centre like towerHero (off-centre spots float: the top tilts)
+  local n = top.UpVector; for _, v in ipairs({top.RightVector, top.LookVector}) do if math.abs(v.Y) > math.abs(n.Y) then n = v end end; if n.Y < 0 then n = -n end
+  local pw = hp + V3(0, 0, lerp(6.4, 4.4, u))
+  local p0 = V3(pw.X, hp.Y - ((pw - hp) * V3(1, 0, 1)):Dot(n) / math.max(n.Y, 0.3), pw.Z)   -- feet on the tilted floor plane (the castle leans ~30 deg here)
   if h then H.place(h, p0, p0 + V3(8, 0, -7)); pose(h, H.mix(add(P.cling, {rs = {0.4 * sin(tt * 14), 0, 0}, ls = {-0.4 * sin(tt * 14), 0, 0}}), add(P.cheer, {rs = {0.2 * sin(tt * 7), 0, 0}}), u)); H.heroFace(h, (u > 0.6) and "joy" or "grin", {look = Vector2.new(0, 0.5)}) end
   local cam = hp + V3(lerp(8.5, 9.3, lt / dur), lerp(10.2, 11.2, lt / dur), lerp(-2.6, -3.2, lt / dur))     -- off the flagpole's line
   return look(cam, hp + V3(-3, -2, 12)), 62
