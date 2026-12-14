@@ -27,26 +27,26 @@ mk(1102, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Kid5"})
   local F = wallFace("BirdWall")
   local R, N = F.RightVector, F.LookVector
-  local birdAt = F * CF(1.0, 4.4, 0)
-  local D = H.drawing("bird", "bird", birdAt, 0.95, {w = 0.24, seed = 4})
+  local birdAt = F * CF(-0.5, 4.6, 0)
+  local D = H.drawing("bird", "bird", birdAt, 1.25, {w = 0.26, seed = 4})
   local rev = lerp(0.82, 1, sm(0, 0.3, lt))
   local peel = sm(0.28, 0.55, lt)
   local fly = sm(0.5, 1.5, lt)
-  local move = CF(-7.5 * fly, 2.2 * fly + 0.6 * sin(fly * 6), -6.5 * fly) * ANG(0, -0.5 * fly, 0.25 * sin(fly * 3))
-  X.setDrawing(D, {t = tt, reveal = rev, peel = peel, lift = 0.5, flap = sm(0.3, 0.5, lt), move = move})
+  local move = CF(-6.5 * fly, 2.0 * fly + 0.6 * sin(fly * 6), -5.5 * fly) * ANG(0, -0.4 * fly, 0.25 * sin(fly * 3))
+  X.setDrawing(D, {t = tt, reveal = rev, peel = peel, lift = 0.4, flap = sm(0.3, 0.5, lt), move = move})
   local kid = act(S, "Kid5")
   if kid then
-    local kp = F.Position + R * -2.2 + N * 1.8
-    H.place(kid, kp, kp - N * 5 + R * 1.5)
-    local reach = {neck = {0.25, 0.25, 0}, rs = {1.75, 0, 0.15}, re = {0.35, 0, 0}, ls = {0.2, 0, -0.15}, le = {0.4, 0, 0}}
-    local after = {neck = {0.35, -0.5, 0}, rs = {2.2, 0, 0.5}, re = {0.3, 0, 0}, ls = {1.1, 0, -0.6}, le = {0.5, 0, 0}}
+    local kp = F.Position + R * 3.4 + N * 1.6
+    H.place(kid, kp, kp - N * 5 - R * 2.5)
+    local reach = {neck = {0.25, 0.3, 0}, rs = {1.85, 0, -0.35}, re = {0.3, 0, 0}, ls = {0.15, 0, -0.15}, le = {0.4, 0, 0}}
+    local after = {neck = {0.4, -0.35, 0}, rs = {2.4, 0, 0.6}, re = {0.3, 0, 0}, ls = {1.4, 0, -0.7}, le = {0.5, 0, 0}, waist = {0.1, -0.3, 0}}
     pose(kid, mix(reach, after, sm(0.35, 0.8, lt)))
     H.castFace(kid, "laugh", {x = sm(0.4, 0.8, lt)})
   end
-  local c0 = F.Position + R * -8.5 + N * 7.5 + UP * 3.6
-  local cam = c0 + R * 2.6 * (lt / dur)
-  local aim = (birdAt * CF(-2.5 * fly, 0.3, -2.5 * fly)).Position + UP * 0.4
-  return look(cam, aim), 62
+  local c0 = F.Position + R * -7.5 + N * 7.0 + UP * 3.4
+  local cam = c0 + R * 2.4 * (lt / dur)
+  local aim = (birdAt * CF(-2.2 * fly, 0.2 + 1.2 * fly, -2.2 * fly)).Position + R * 1.6
+  return look(cam, aim), 64
 end, {focus = 9})
 
 -- ===== 1103: "comes alive." -- a chalk cat on the paving stretches, then trots between two laughing kids =====

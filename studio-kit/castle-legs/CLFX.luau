@@ -93,7 +93,6 @@ local MSv = game:GetService("MaterialService")
 local function mkP(m, shape, col, mat)
   local p = Instance.new("Part"); p.Shape = shape; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
   p.Material = mat or M.Plaster; p.Color = col; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
-  if not mat and MSv:FindFirstChild("CL_ChalkV") then p.MaterialVariant = "CL_ChalkV" end
   p.Size = V3(0.3, 0.3, 0.3); p.CFrame = CF(0, -500, 0); p.Parent = m
   return p
 end
