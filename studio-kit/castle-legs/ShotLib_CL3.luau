@@ -182,8 +182,8 @@ end, {focus = 25})
 
 -- ===== the wet leg (1138-1139, 1145-1146): leg 3 (back-left) is hit =====
 local WETLEG = 3
--- 12-14 v2: cameras round the wet leg sit on the open side (toward the square centre), never inside a house
-local function openCam(f, dist, h, side) local d = ((K.O.sq - f) * V3(1, 0, 1)).Unit; local r = d:Cross(V3(0, 1, 0)); return f + d * dist + r * side + V3(0, h, 0), d, r end
+-- 12-14 v2: cameras round the wet leg sit UNDER the castle (toward its root: open paving), never inside a house or a wall
+local function openCam(f, dist, h, side) local cm = H.castle(); local cc = cm and cm:GetPivot().Position or K.O.sq; local d = ((cc - f) * V3(1, 0, 1)).Unit; local r = d:Cross(V3(0, 1, 0)); return f + d * dist + r * side + V3(0, h, 0), d, r end
 -- 1138: "The first bucket hit," -- SLOW MOTION: a water slug smacks into the leg, spray explodes
 H.SLOWMO[1138] = {k = 0.4, at = 60.0}
 mk(1138, "cl_noon", function(lt, dur, S, tt)
