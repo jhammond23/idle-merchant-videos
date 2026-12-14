@@ -98,6 +98,46 @@ mk(1121, "cl_noon", function(lt, dur, S, tt)
 end, {focus = 20, far = 0.06})
 
 -- ===== 1122: "the size of a wagon." -- side wide: the lion beside the hay wagon, the same size; townsfolk scatter =====
+-- b4: props between the lens and the lion/wagon (market stalls, people) are hidden client-side for this shot (_G.B4HID; restored by
+-- L.unhide() at the next shot's init), and the lion strides forward along the wagon, roaring.
+local function segHitsBox(cf, size, a, b)
+  local pa, pb = cf:PointToObjectSpace(a), cf:PointToObjectSpace(b)
+  local d = pb - pa; local t0, t1 = 0, 1; local hs = size / 2
+  for _, ax in ipairs({"X", "Y", "Z"}) do
+    local p0, dd, hh = pa[ax], d[ax], hs[ax]
+    if abs(dd) < 1e-6 then if abs(p0) > hh then return false end
+    else local u1, u2 = (-hh - p0) / dd, (hh - p0) / dd; if u1 > u2 then u1, u2 = u2, u1 end; t0 = math.max(t0, u1); t1 = math.min(t1, u2); if t0 > t1 then return false end end
+  end
+  return true
+end
+function L.unhide() for _, p in ipairs(_G.B4HID or {}) do if p.Parent then p.LocalTransparencyModifier = 0 end end; _G.B4HID = {} end
+local function clearView(cam, targets, skip)
+  L.unhide()
+  local root = K.root(); local hid, seen = {}, {}
+  for _, d in ipairs(root:GetDescendants()) do
+    if d:IsA("BasePart") and d.Transparency < 1 and d.Position.Y > SQ.Y + 0.6 and d.Size.X * d.Size.Z < 900 then
+      local ok = true
+      for _, sk in ipairs(skip) do if sk and d:IsDescendantOf(sk) then ok = false; break end end
+      if ok then
+        for _, t in ipairs(targets) do
+          if segHitsBox(d.CFrame, d.Size, cam, t) then
+            local top = d; while top.Parent and top.Parent ~= root and not (top.Parent:IsA("Folder") and top:IsA("Model")) do top = top.Parent end
+            if not seen[top] then seen[top] = true; hid[#hid + 1] = top end
+            break
+          end
+        end
+      end
+    end
+  end
+  local list = {}
+  for _, top in ipairs(hid) do
+    if top:IsA("BasePart") then list[#list + 1] = top end
+    for _, x in ipairs(top:GetDescendants()) do if x:IsA("BasePart") then list[#list + 1] = x end end
+  end
+  for _, x in ipairs(list) do x.LocalTransparencyModifier = 1 end
+  _G.B4HID = list
+  return #hid
+end
 mk(1122, "cl_noon", function(lt, dur, S, tt)
   standCastle(tt)
   H.park(S, {"Prince"})
@@ -110,16 +150,27 @@ mk(1122, "cl_noon", function(lt, dur, S, tt)
   -- put the lion on the side of the wagon that faces the square centre
   if (SQ - wcf.Position):Dot(shortA) < 0 then shortA = -shortA end
   local wg = V3(wcf.X, SQ.Y, wcf.Z)
-  local lp = wg + shortA * (shortS / 2 + 5.8)
+  local lp = wg + shortA * (shortS / 2 + 5.8) - longA * 4
+  local ch = lerp(0.5, 5.5, clamp((lt + 0.15) / (dur + 0.3), 0, 1))
   local m = lion(S)
-  poseLion(m, CFrame.lookAt(lp, lp + longA), {t = tt, draw = 1, charge = 0, lookUp = 0, cower = 0, roar = 0.35 + 0.25 * sin(tt * 3)})
+  poseLion(m, CFrame.lookAt(lp, lp + longA), {t = tt, draw = 1, charge = ch, lookUp = 0, cower = 0, roar = 0.55 + 0.25 * sin(tt * 3)})
   local pr = act(S, "Prince")
-  if pr then local p = lp + shortA * 6.5 + longA * 7; H.place(pr, p, p + shortA * 5); pose(pr, P.armsCrossed); H.castFace(pr, "proud") end
+  if pr then local p = lp + shortA * 6.5 + longA * 9; H.place(pr, p, p + shortA * 5); pose(pr, P.armsCrossed); H.castFace(pr, "proud") end
   H.crowd("Square", tt, "gasp", {lookAt = lp + V3(0, 6, 0), start = 35.2})
   local mid = (wg + lp) / 2
   local cam = mid + shortA * knob(1, 46) + longA * lerp(-3, 3, lt / dur) + UP * knob(2, 5)
+  if not S._clr then
+    S._clr = true
+    local lc = lp + longA * 3
+    local tg = {lc + UP * 2, lc + UP * 6, lc + UP * 10, lc + longA * 7 + UP * 9, lc - longA * 7 + UP * 4, lc + longA * 6 + UP * 1, lc - longA * 6 + UP * 1, wg + UP * 4, wg + longA * 8 + UP * 4, wg - longA * 8 + UP * 4}
+    local c0 = mid + shortA * knob(1, 46) + UP * knob(2, 5)
+    local all = {}
+    for _, cc in ipairs({c0 - longA * 3, c0 + longA * 3}) do clearView(cc, tg, {m, wag, H.castle()}); for _, x in ipairs(_G.B4HID) do all[#all + 1] = x end end
+    for _, x in ipairs(all) do x.LocalTransparencyModifier = 1 end
+    _G.B4HID = all
+  end
   return look(cam, mid + UP * 5.5), knob(3, 40)
-end, {focus = 46, far = 0.03, focusR = 60})
+end, {focus = 46, far = 0.03, focusR = 60, init = function() L.unhide() end})
 
 -- ===== 1123: "The gold lion charged at me, then it" -- over the hero's shoulder: the lion thunders over the causeway at the lens =====
 mk(1123, "cl_noon", function(lt, dur, S, tt)

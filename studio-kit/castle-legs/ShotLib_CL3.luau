@@ -286,18 +286,30 @@ mk(1141, "cl_noon", function(lt, dur, S, tt)
   return look(face + V3(-0.6, 1.8, d), face + V3(0, -0.5, 0)), clamp(V, 30, 95)
 end, {focus = 7, far = 0.3})
 mk(1142, "cl_noon", function(lt, dur, S, tt)
+  -- b4: "My chalk was all used up." -- high front 3/4 over the parapet: on the swaying tower the kid holds up his empty chalky hand
+  -- (the last crumb crumbles to dust), worried; the wobbling castle and the drop below him
   H.park(S, {"Hero"})
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), wobble = 0.3, mood = "worried"})
-  local hp = towerHero(S, m, P.pocketsOutCL, "scared", {look = Vector2.new(0, -0.6)}) or (O + V3(0, 230, 0))
+  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), wobble = 0.75, mood = "worried"})
+  local spec = {neck = {-0.3, 0.15, 0}, waist = {0.06 * sin(tt * 5), 0, 0.05 * sin(tt * 3)}, rs = {2.05, 0, 0.15}, re = {1.15, 0, 0}, ls = {0.5, 0, -0.55}, le = {0.4, 0, 0}, rk = {-0.3, 0, 0}, lk = {-0.2, 0, 0}}
+  local hp = towerHero(S, m, spec, "scared", {look = Vector2.new(0.3, 0.5)}) or (O + V3(0, 230, 0))
+  local h = act(S, "Hero")
+  local rh = h and (h:FindFirstChild("RightHandSkin", true) or h:FindFirstChild("RightHand", true))
+  local hand = rh and rh.Position or (hp + V3(0, 4, 0))
+  local cr = S._crumb
+  if not (cr and cr.Parent) then cr = K.part(X.sub("Shot"), "Crumb", V3(0.22, 0.16, 0.18), CF(), C(252, 252, 246), Enum.Material.Salt); S._crumb = cr end
+  local gone = sm(0.75, 1.0, lt)
+  cr.Size = V3(0.22, 0.16, 0.18) * (1 - 0.8 * gone); cr.Transparency = (gone > 0.95) and 1 or 0
+  cr.CFrame = CF(hand + V3(0, 0.22, 0) + V3(0, -1.2, 0) * gone * gone)
   local pf = H.ensure("Pocket", function(fo) local a = X.puffEmitter(fo, "Puff", nil, 0.5); return a end)
-  pf.Position = hp + V3(0.8, 2.6, -0.6)
-  if not S._puff and lt > 0.5 then S._puff = true; X.emit(pf, 25) end
-  local h = act(S, "Hero"); local lv = h and h:GetPivot().LookVector or V3(0, 0, 1)        -- b3: front 3/4, arcing in: empty pockets, chalk dust
+  pf.Position = hand + V3(0, 0.2, 0)
+  if not S._puff and lt > 0.8 then S._puff = true; X.emit(pf, 30) end
+  local lv = h and h:GetPivot().LookVector or V3(0, 0, 1)
   lv = V3(lv.X, 0, lv.Z).Unit
-  local u = sm(0, 1, lt / dur)
-  local cam = hp + UP * 4.2 + lv * lerp(10, 6.5, u) + lv:Cross(UP) * lerp(-4, 2, u)
-  return look(cam, hp + V3(0, 2.6, 0)), 60
-end, {focus = 18, far = 0.05})
+  local sd = lv:Cross(UP)
+  local u = sm(-0.2, 1.8, lt)
+  local cam = hp + UP * lerp(7.2, 6.4, u) + lv * lerp(7.8, 6.6, u) + sd * lerp(-3.2, -2.2, u)
+  return look(cam, hp + V3(0, 2.9, 0)) * ANG(0, 0, rad(5 * sin(tt * 3.2))), 62
+end, {focus = 9, far = 0.05})
 
 -- ===== 1143-1146: the sister =====
 local SIS = O + V3(-6, 0, 38)
@@ -615,12 +627,37 @@ local function hayKing(S, tt, cam)
   if k then local p = HAY + V3(0, 3.2, 0); H.place(k, p, cam and V3(cam.X, p.Y, cam.Z) or p + V3(0, 0, 10)); pose(k, P.haySit); H.castFace(k, "sad", {x = 1}) end
 end
 mk(1159, "cl_noon", function(lt, dur, S, tt)
+  -- b4: "The king still has his law." -- low front 3/4 on the king alone in the hay in the wide empty yard: nightcap, his rolled-up law
+  -- scroll clutched to his chest, the other fist shaking at the sky; slow pull-back (leads into 1160's wide)
   H.park(S, {"King"})
   townLine(tt, 90, 12)
-  local cam = HAY + V3(10, 30 - 2 * lt, 22)
-  hayKing(S, tt, cam)
-  return look(cam, HAY + V3(-4, 1, -12)), 52
-end, {focus = 40, far = 0})
+  local u = sm(-0.15, 2.3, lt)
+  local dir = V3(-0.62, 0, -0.78).Unit
+  local cam = HAY + dir * lerp(8.5, 15, u) + UP * lerp(4.4, 6.6, u)
+  local hay = H.ensure("Hay", function(fo) return CA.haystack(fo, CF(HAY), 1.4) end)
+  local k = act(S, "King")
+  if k then
+    local p = HAY + V3(0, 3.2, 0)
+    H.place(k, p, p + V3(-0.2, 0, -1) * 10)
+    local sh = sin(tt * 14)
+    pose(k, add(P.haySit, {rs = {2.15 + 0.25 * sh, 0, 0.35}, re = {0.2 + 0.35 * sh, 0, 0}, ls = {0.55, 0, -0.65}, le = {0.45, 0, 0}, neck = {0.45, 0.1, 0}}))
+    H.castFace(k, "angry", {x = 1})
+    local lh = k:FindFirstChild("LeftHand", true)
+    local sc = S._scroll
+    if not (sc and sc.Parent) then
+      local F = K.folder("Scroll", X.sub("Shot"))
+      local r = K.part(F, "Roll", V3(1.9, 0.5, 0.5), CF(), C(242, 230, 196), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder)
+      local b1 = K.part(F, "Band", V3(0.22, 0.54, 0.54), CF(), C(200, 40, 40), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder)
+      local s1 = K.part(F, "Seal", V3(0.12, 0.3, 0.3), CF(), C(176, 28, 28), Enum.Material.SmoothPlastic, Enum.PartType.Cylinder)
+      sc = {F, r, b1, s1}; S._scroll = sc
+    end
+    if lh then
+      local cf = lh.CFrame * CF(0, -0.15, 0) * ANG(0, rad(70), 0)
+      sc[2].CFrame = cf; sc[3].CFrame = cf; sc[4].CFrame = cf * CF(0, 0, -0.3) * ANG(0, rad(90), 0)
+    end
+  end
+  return look(cam, HAY + V3(0, lerp(4.6, 4.0, u), 0)), 50
+end, {focus = function(lt, dur) return lerp(9, 15, lt / dur) end, far = 0.12, focusR = 4})
 mk(1160, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King", "Hero"})
   local m = townLine(tt, 90, 12)

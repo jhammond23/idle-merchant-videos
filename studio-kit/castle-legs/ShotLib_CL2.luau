@@ -315,20 +315,26 @@ mk(1111, "cl_noon", function(lt, dur, S, tt)
   return look(cam, wa + out * 0.8 + UP * 4.6), lerp(34, 30, lt / dur)
 end, {focus = 10})
 
--- ===== 1116: "So I called up to him," -- worm's-eye between the legs up to the king's window =====
+-- ===== 1116: "So I called up to him," -- b4: wide from the square behind the kid (small, hands cupped, calling up); the standing castle
+-- towers over him and the king is a tiny figure at his window far above: the scale between them. Slow push. =====
 mk(1116, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero", "King"})
-  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, wag = 0.3, dust = 1, bridge = 0, tip = 0, wobble = 0, lookY = -0.8})
-  kingAtWindow(S, m, {face = "angry", pose = P.point})
-  local f1, f2 = wcAtt(m, "Foot1"), wcAtt(m, "Foot2")
-  local mid = (f1 and f2) and (f1 + f2) / 2 or (K.O.plat + V3(0, 0, 41))
-  local h = act(S, "Hero")
-  local hp = K.O.plat + V3(knob(1, -8), 0, knob(2, 112))       -- b3: out on the bank, so we see the castle's face, not its underside or the sun
+  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, wag = 0.3, dust = 1, bridge = 0, tip = 0, wobble = 0, lookY = -0.6})
+  kingAtWindow(S, m, {face = "angry", pose = add(P.shoutFist, {rs = {0.35 * sin(tt * 12), 0, 0}})})
   local wa = wcAtt(m, "KingWindow") or (K.O.plat + V3(0, 160, 35))
-  if h then H.place(h, hp, V3(wa.X, hp.Y, wa.Z)); pose(h, add(P.cupHands, {neck = {0.7, 0, 0}})); H.heroFace(h, "grin", {look = Vector2.new(0, 1)}) end
-  local cam = hp + V3(knob(3, -2.6), knob(4, 1.0), knob(5, 5.5)) * (1 - 0.08 * lt / dur)
-  return look(cam, lerp(hp + V3(0, 30, -20), wa, knob(6, 0.72))), knob(7, 62)
-end, {focus = 6, far = 0.05})
+  local h = act(S, "Hero")
+  local hp = SQ + V3(knob(1, -4), 0, knob(2, 4))
+  local toC = ((wa - hp) * V3(1, 0, 1)).Unit
+  local rt = toC:Cross(UP)
+  if h then H.place(h, hp, hp + toC * 10); pose(h, add(P.cupHands, {neck = {0.75, 0, 0}, waist = {0.12 * sin(tt * 9), 0, 0}})); H.heroFace(h, "grinTalk", {talk = "Hero"}) end
+  H.crowd("Square", tt, "gasp", {lookAt = wa})
+  local cam = hp - toC * knob(3, 17) + rt * knob(4, 7) + UP * knob(5, 1.6) + toC * (1.6 * lt)
+  local dK = ((hp + UP * 2.2) - cam).Unit
+  local dW = ((wa + UP * 2.5) - cam).Unit
+  local ang = math.deg(math.acos(clamp(dK:Dot(dW), -1, 1)))
+  local aim = cam + (dK * 0.5 + dW * 0.5).Unit * 50
+  return look(cam, aim), clamp(ang / 0.74, 40, 80)
+end, {focus = 18, far = 0.02, focusR = 400})
 
 -- ===== 1117: THE STICK-IT "Four lines, Your Majesty." -- low medium-close: four fingers raised, grin, a chalk foot beside him =====
 mk(1117, "cl_noon", function(lt, dur, S, tt)
