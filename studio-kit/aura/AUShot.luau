@@ -151,7 +151,7 @@ function H.talk(m, t, who, base)
   local j, r, w, on = H.lipAt(who, t)
   if H.LF and running() then
     if m:GetAttribute("IsHero") then HEROFACE[m] = "live"; H.LF.heroFace(m, {t = t, ta = t, talk = who, silver = m:GetAttribute("Silver") == true, lid = 0.44}); return j end
-    H.LF.castFace(m, {t = t, ta = t, talk = who, expr = (who == "King") and "proud" or "awe", expr2 = (who == "King") and "shout" or "whisper", x = on and 1 or 0, gain = (who == "King") and 0.95 or 1.0, mk = 1.45})   -- v4b: bigger lip shapes (were gain 0.8, mk 1)
+    H.LF.castFace(m, {t = t, ta = t, talk = who, expr = (who == "King") and "proud" or "awe", expr2 = (who == "King") and "shout" or "whisper", x = on and 1 or 0, gain = (who == "King") and 0.95 or 1.0, mk = 1.6})   -- v4b: bigger lip shapes (were gain 0.8, mk 1)
     return j
   end
   if m:GetAttribute("IsHero") then

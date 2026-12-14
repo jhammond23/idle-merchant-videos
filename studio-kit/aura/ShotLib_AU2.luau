@@ -195,7 +195,7 @@ mk(946, "au_night", function(lt, dur, S, t)
     H.place(h, STOP, STOP + V3(0, 0, 1))
     CA.handsIn(h, true)
     local head = h:FindFirstChild("Head") and h.Head.Position or (STOP + V3(0, 4.4, 0))
-    cam = head + V3(H.knob(1, 1.7), H.knob(2, -0.35), H.knob(3, 3.2))
+    cam = head + V3(H.knob(1, 1.2), H.knob(2, -0.3), H.knob(3, 2.4))      -- v4b: closer (was 1.7, -0.35, 3.2)
     H.heroAura(S, h, t, {poolAt = STOP, gs = 0.8, gop = 0.9, light = 0.32, topa = 1.0, flow = V3(-0.5, 0.6, -1), trailLen = 3.0, cam = cam})
     local j = LFX and select(1, LFX.lip("Hero", t)) or 0
     -- beats: the slow blink between the lines (82.18-82.42), a glance (eyes only) toward the prince 82.25-82.5, the smirk from "to."
@@ -205,8 +205,8 @@ mk(946, "au_night", function(lt, dur, S, t)
     local nod = LFX and (LFX.env(t, 81.18, 81.5, 0.1, 0.2) * 0.6 + LFX.env(t, 82.46, 82.75, 0.08, 0.2) + LFX.env(t, 83.12, 83.4, 0.06, 0.25) * 0.8) or 0
     H.heroLive(h, t, {base = P.pockets, add = {neck = {-0.05 - 0.035 * nod + 0.02 * j, rad(H.knob(10, 6)) + rad(1.5) * sin(t * 0.9), 0.01 * sin(t * 0.7)}},
       talk = "Hero", silver = true, lid = 0.43 + 0.57 * slowBlink, blink = slowBlink < 0.01, look = Vector2.new(0.75 * glance, -0.05), smirk = 0.62 * smirk,
-      cock = 3 + 3 * smirk, lift = smirk, seed = 1.9, dart = 0.25, breath = 0.8, mk = H.knob(11, 1.5), gain = 1.15, hayJaw = 0.8})   -- v4b: lip shapes x1.5, the stalk rides the jaw
-    return look(cam, head + V3(H.knob(4, 0.05), H.knob(5, -0.6), 0)), H.knob(7, 60), 0.0007
+      cock = 3 + 3 * smirk, lift = smirk, seed = 1.9, dart = 0.25, breath = 0.8, mk = H.knob(11, 1.85), gain = 1.15, hayJaw = 0.8})   -- v4b: lip shapes x1.5, the stalk rides the jaw
+    return look(cam, head + V3(H.knob(4, 0.05), H.knob(5, -0.7), 0)), H.knob(7, 60), 0.0007
   end
   return look(STOP + V3(0, 4, 4), STOP + V3(0, 4, 0)), 50, 0
 end, {far = 0.45, focus = 3, focusR = 1.6})
@@ -268,7 +268,8 @@ mk(938, "au_night", function(lt, dur, S, t)
   -- v4b (brief item 4): also clear the middle of the foreground wedge between the two boys (a grey townsperson stood there in v4), so the
   -- eye runs from the prince's beam straight to the boy
   local hb2 = H.heroAt(t)
-  clearLine({{cam, hb2}, {cam, H.PRINCE}, {cam, H.PRINCE:Lerp(hb2, 0.25)}, {cam, H.PRINCE:Lerp(hb2, 0.5)}, {cam, H.PRINCE:Lerp(hb2, 0.75)}}, 3.5)
+  local function past(q, f) return cam + (q - cam) * f end
+  clearLine({{cam, hb2}, {cam, H.PRINCE}, {cam, past(H.PRINCE:Lerp(hb2, 0.25), 1.6)}, {cam, past(H.PRINCE:Lerp(hb2, 0.5), 1.6)}, {cam, past(H.PRINCE:Lerp(hb2, 0.75), 1.6)}}, 3.5)
   return look(cam, aim), H.knob(7, 92), 0.0006
 end, {far = 0.05, focus = 24, focusR = 60, camClear = 7, over = {dof = false, bloom = 0.25, bthr = 1.9}})
 mk(939, "au_night", function(lt, dur, S, t)
@@ -280,19 +281,27 @@ mk(939, "au_night", function(lt, dur, S, t)
   if pr then
     H.place(pr, H.PRINCE + dir * 2.0, H.PRINCE + dir * 10)
     pose(pr, P.grab); H.fc(pr, {JawDrop = 0.6, LeftBrowRaiser = 1, RightBrowRaiser = 1, LeftUpperLidRaiser = 1, RightUpperLidRaiser = 1})
-    H.key(pr, 1)
+    H.key(pr, 3.5, C(255, 214, 150))
+    -- v4b (brief item 4): the prince readable far away: a warm gold light on his whole body from the camera side (his own fading aura)
+    local lp = S._prLight
+    if lp then local hp = pr:FindFirstChild("HumanoidRootPart"); local c0 = hp and hp.Position or (H.PRINCE + V3(0, 2.5, 0)); lp.CFrame = CF(c0 + dir * 3.2 + V3(0, 1.2, 0)) end
   end
   H.world(S, t, {pillarMul = H.knob(9, 0.8)})
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local h = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
-  local cam = hb + dir * H.knob(1, 4) - side * H.knob(2, 7) + V3(0, H.knob(3, 1.8), 0)
+  local cam = hb + dir * H.knob(1, 5.5) - side * H.knob(2, 4.5) + V3(0, H.knob(3, 2.0), 0)      -- v4b: nearer the line (was 4, 7, 1.8; FOV 86)
   -- the boy near at one edge, the prince far at the other (not behind him): aim on the bisector, tilted up for the falling crown
   local uP = (H.PRINCE + V3(0, 3, 0) - cam).Unit; local uB = (hb + V3(0, 2.5, 0) - cam).Unit
   local aim = cam + (uP + uB).Unit * 10 + V3(0, H.knob(5, 2.6), 0)
-  clearLine({{cam, H.PRINCE}, {cam, hb}}, 3.5)
-  return look(cam, aim), H.knob(7, 86), 0.0004
-end, {far = 0.0, focus = 8, focusR = 60, camClear = 4, over = {dof = false, bloom = 0.25, bthr = 1.9}})
+  -- v4b: and nobody stands beside or behind the prince (he reads against the empty paving)
+  clearLine({{cam, H.PRINCE}, {cam, hb}, {H.PRINCE + side * 5, H.PRINCE - side * 5}, {H.PRINCE, H.PRINCE - dir * 6}}, 3.5)
+  return look(cam, aim), H.knob(7, 74), 0.0004
+end, {far = 0.0, focus = 8, focusR = 60, camClear = 4, over = {dof = false, bloom = 0.25, bthr = 1.9}, init = function(S)
+  local p = X.invis(X.sub("Props"), "PrinceGold", CF(0, -500, 0), V3(0.2, 0.2, 0.2))
+  local l = Instance.new("PointLight"); l.Color = C(255, 206, 120); l.Brightness = H.knob(12, 2.6); l.Range = 9; l.Shadows = false; l.Parent = p
+  S._prLight = p
+end})
 
 local LECT = K.O.lectern
 local function lectCF() return CFrame.lookAt(LECT, V3(O.X, 0, O.Z + 3)) end
@@ -465,10 +474,11 @@ mk(944, "au_night", function(lt, dur, S, t)
   H.world(S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local cj = chewAt(t)
-  local h, p, d = heroWalk(S, t, {live = {j = cj, press = (cj < 0.05) and 1 or 0, mk = H.knob(11, 1.5), hayJaw = 1, lid = 0.48}})
+  local h, p, d = heroWalk(S, t, {live = {j = cj, press = (cj < 0.05) and 1 or 0, mk = H.knob(11, 1.85), hayJaw = 1, lid = 0.48}})
   local right = V3(-d.Z, 0, d.X)
-  local head = p + V3(0, H.knob(6, 4.3), 0)
-  local cam = head + d * H.knob(1, 2.5) + right * H.knob(2, 1.5) + V3(0, H.knob(3, -0.1), 0)
+  local hd = h and h:FindFirstChild("Head")
+  local head = (hd and hd.Position or (p + V3(0, 4.3, 0))) + d * 0.45
+  local cam = head + d * H.knob(1, 3.1) + right * H.knob(2, 1.75) + V3(0, H.knob(3, -0.15), 0)
   if h then H.heroAura(S, h, t, {cam = cam, flow = V3(0, 0.5, 0) - d}) end
   local tip = h and h:FindFirstChild("Hay") and h.Hay:FindFirstChild("Tip")
   local st = S._star
@@ -478,8 +488,8 @@ mk(944, "au_night", function(lt, dur, S, t)
     local pos = (lt < 0.6) and (tp + V3(0, 5, 0)):Lerp(tp + V3(0, 0.15, 0), q) or (tp + V3(0, 0.15, 0) + (right * 0.8 + V3(0, 1.6, 0)) * (lt - 0.6) - V3(0, 4.9, 0) * (lt - 0.6) ^ 2)
     X.bbSet(st, pos, 0.7, 0.05, lt * 40)
   end
-  return look(cam, head + V3(0, H.knob(5, -0.3), 0)), H.knob(7, 42), 0.0002
-end, {far = 0.5, focus = 2.9, focusR = 1.2, init = function(S)
+  return look(cam, head + V3(0, H.knob(5, -0.55), 0)), H.knob(7, 44), 0.0002
+end, {far = 0.5, focus = 3.5, focusR = 1.2, init = function(S)
   local f = X.sub("Props"); local hold = X.invis(f, "StarHold", CF(0, -500, 0), V3(0.1, 0.1, 0.1))
   S._star = X.bb(hold, "star4", 0.7, C(230, 236, 255), {br = 2.6, name = "BounceStar"})
 end})
@@ -504,7 +514,7 @@ mk(945, "au_night", function(lt, dur, S, t)
   if h then
     H.place(h, p, p + d); CA.handsIn(h, true)
     H.heroLive(h, t, {dist = (v > 0.01) and -x or nil, v = (v > 0.01) and v or nil, add = {neck = {-0.03, rad(-14) * turn, 0}}, j = cj, press = (cj < 0.05) and 1 or 0,
-      mk = H.knob(11, 1.5), hayJaw = 1, lid = 0.48, blink = (t < CHEWEND) and nil or false, dart = (t < CHEWEND) and nil or 0})
+      mk = H.knob(11, 1.85), hayJaw = 1, lid = 0.48, blink = (t < CHEWEND) and nil or false, dart = (t < CHEWEND) and nil or 0})
   end
   local focusP = STOP0 + V3(0, H.knob(6, 3.75), 0)
   local cam = focusP + d * H.knob(1, 3.7) + right * H.knob(2, 0.75) + V3(0, H.knob(3, 0.1), 0)

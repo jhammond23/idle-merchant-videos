@@ -239,7 +239,7 @@ local function mouthP(b, p)
   local cx, cy = 270, 366
   -- v4b: p.mk = mouth scale (1 = as before): bigger lip shapes that read at phone size (width, opening and line weight)
   local mk = math.clamp(p.mk or 1, 0.6, 2)
-  local half = 40 * mk * (1 + 0.22 * w - 0.38 * r)
+  local half = 40 * mk * (1 + 0.22 * w - 0.26 * r)      -- v4b: rounding narrows less (an O must still read at phone size)
   local smv, frv = math.clamp(p.sm or 0, 0, 1), math.clamp(p.fr or 0, 0, 1)
   local lx, ly = cx - half - 3 * smv, cy - 1 - 13 * smv * mk + 10 * frv
   local rx_, ry_ = cx + half + 5 * s + 3 * smv, cy - 2 - 15 * s - 13 * smv * mk + 10 * frv
@@ -248,7 +248,7 @@ local function mouthP(b, p)
     poly(b, {{lx, ly, 0.6}, {cx - half * 0.45, cy + 1, 0.9}, {cx, cy + 1.5, 1}, {cx + half * 0.5, cy, 0.9}, {rx_, ry_, 0.6}}, (7 + 2.5 * press) * (0.7 + 0.3 * mk), LINE)
     if s > 0.2 then poly(b, {{rx_ - 3, ry_ + 6, 0.4}, {rx_ + 4, ry_ - 3, 0.3}}, 5, LINE, 0.55 * s) end
   else
-    local mrx = half * (0.8 - 0.3 * r); local mry = open * 0.62 + 2
+    local mrx = half * (0.82 - 0.18 * r); local mry = open * 0.62 + 2
     local mcx, mcy = cx + 3 * s, cy + open * 0.3
     local inside = function(x, y) return math.clamp((1 - math.sqrt(((x - mcx) / mrx) ^ 2 + ((y - mcy) / mry) ^ 2)) * math.min(mrx, mry), 0, 1) end
     ellipse(b, mcx, mcy, mrx, mry, {62, 26, 28})
