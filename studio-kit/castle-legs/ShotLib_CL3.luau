@@ -590,7 +590,7 @@ mk(1157, "cl_noon", function(lt, dur, S, tt)
   local kp = (bt and bf) and bt:Lerp(bf, u) or K.O.plat
   if tt > T.hay then kp = HAY + V3(0, 3, 0) end
   local sd = (bt and bf) and (bf - bt).Unit:Cross(UP) or V3(1, 0, 0)
-  local cam = kp + sd * 16 + V3(0, 3 + 4 * (1 - u), 0) + ((bt and bf) and (bf - bt).Unit * -4 or V3())
+  local cam = kp + sd * 17 + V3(0, 2 + 3 * (1 - u), 0) + ((bt and bf) and (bf - bt).Unit * 6 or V3())   -- b4: ahead of the castle front (its turf filled the first second)
   if tt > T.hay then cam = HAY + sd * 15 + V3(0, 5, 10) end
   do local W = H.W; local ok, gy = pcall(function() return W and W.groundY(cam.X, cam.Z) end); if ok and gy and cam.Y < gy + 4.5 then cam = V3(cam.X, gy + 4.5, cam.Z) end end   -- b4: never in the grass
   S._cam = S._cam and S._cam:Lerp(cam, 0.35) or cam
