@@ -70,27 +70,50 @@ DEF.lionOutline = {bones = {body = {0, 0}}, strokes = (function()
 X.DEF = DEF
 
 -- ===== a drawing instance =====
--- o = {w = stroke width (studs, scale 1), col, depth, mat, seed}
+-- Strokes are capsule chains (a cylinder per segment + a ball per node, the same build as the castle's chalk legs), smoothed with
+-- Catmull-Rom so curves read as one hand-drawn line; chalk material (the model builder's CL_ChalkV variant when it exists).
+-- o = {w = line width (studs, scale 1), col, mat, seed}
+local function catmull(pts, step)
+  local out = {}
+  local n = #pts
+  for i = 1, n - 1 do
+    local p0 = pts[math.max(1, i - 1)]; local p1 = pts[i]; local p2 = pts[i + 1]; local p3 = pts[math.min(n, i + 2)]
+    local L = math.sqrt((p2[1] - p1[1]) ^ 2 + (p2[2] - p1[2]) ^ 2)
+    local k = math.max(1, math.floor(L / step + 0.5))
+    for j = 0, k - 1 do
+      local t = j / k; local t2, t3 = t * t, t * t * t
+      local function cr(a, b2, c2, d) return 0.5 * ((2 * b2) + (-a + c2) * t + (2 * a - 5 * b2 + 4 * c2 - d) * t2 + (-a + 3 * b2 - 3 * c2 + d) * t3) end
+      out[#out + 1] = {cr(p0[1], p1[1], p2[1], p3[1]), cr(p0[2], p1[2], p2[2], p3[2])}
+    end
+  end
+  out[#out + 1] = pts[n]
+  return out
+end
+local MSv = game:GetService("MaterialService")
+local function mkP(m, shape, col, mat)
+  local p = Instance.new("Part"); p.Shape = shape; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
+  p.Material = mat or M.Plaster; p.Color = col; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
+  if not mat and MSv:FindFirstChild("CL_ChalkV") then p.MaterialVariant = "CL_ChalkV" end
+  p.Size = V3(0.3, 0.3, 0.3); p.CFrame = CF(0, -500, 0); p.Parent = m
+  return p
+end
 function X.drawing(par, kind, cf, scale, o)
   o = o or {}
   local def = DEF[kind]; assert(def, "no drawing " .. tostring(kind))
   local m = Instance.new("Model"); m.Name = "Drawing_" .. kind
   local rng = Random.new(o.seed or 3)
-  local D = {m = m, def = def, cf = cf, s = scale or 1, segs = {}, kind = kind, len = 0, col = o.col or X.CHALK}
-  local w = (o.w or 0.26)
+  local D = {m = m, def = def, cf = cf, s = scale or 1, strokes = {}, kind = kind, len = 0, col = o.col or X.CHALK, r = (o.w or 0.26) / 2}
   for si, st in ipairs(def.strokes) do
-    local pts = st[2]
-    for i = 1, #pts - 1 do
-      local p = Instance.new("Part"); p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
-      p.Material = o.mat or M.Sand; p.Color = D.col; p.Name = "Stroke"; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
-      local j1 = {pts[i][1] + rng:NextNumber(-0.03, 0.03), pts[i][2] + rng:NextNumber(-0.03, 0.03)}
-      local j2 = {pts[i + 1][1] + rng:NextNumber(-0.03, 0.03), pts[i + 1][2] + rng:NextNumber(-0.03, 0.03)}
-      local L = math.sqrt((j2[1] - j1[1]) ^ 2 + (j2[2] - j1[2]) ^ 2)
-      local sg = {p = p, bone = st[1], a = j1, b = j2, w = w * (st[3] or 1) * rng:NextNumber(0.85, 1.15), L = L, at = D.len, drip = rng:NextNumber(0.4, 1.0), seed = rng:NextNumber(0, 10)}
-      D.len += L
-      p.Parent = m
-      D.segs[#D.segs + 1] = sg
-    end
+    local raw = {}
+    for _, q in ipairs(st[2]) do raw[#raw + 1] = {q[1] + rng:NextNumber(-0.025, 0.025), q[2] + rng:NextNumber(-0.025, 0.025)} end
+    local pts = catmull(raw, 0.28 / math.max(0.4, D.s))
+    local S2 = {bone = st[1], pts = pts, cyl = {}, ball = {}, at = D.len, r = D.r * (st[3] or 1) * rng:NextNumber(0.9, 1.1), drip = rng:NextNumber(0.4, 1.0), seed = rng:NextNumber(0, 10)}
+    local Ls = 0
+    for i = 1, #pts - 1 do Ls += math.sqrt((pts[i + 1][1] - pts[i][1]) ^ 2 + (pts[i + 1][2] - pts[i][2]) ^ 2) end
+    S2.L = Ls; D.len += Ls
+    for i = 1, #pts - 1 do S2.cyl[i] = mkP(m, Enum.PartType.Cylinder, D.col, o.mat) end
+    for i = 1, #pts do S2.ball[i] = mkP(m, Enum.PartType.Ball, D.col, o.mat) end
+    D.strokes[#D.strokes + 1] = S2
   end
   m.Parent = par
   X.setDrawing(D, {})
@@ -137,41 +160,68 @@ local function apply2(pt, piv, du, dv, r, sx, sy)
 end
 -- o = {t, mode, flap, trot, stretch, wag, rear, reveal (0..1 of the drawn length), wash (0..1), peel (0..1 lift off the plane, studs = o.lift),
 --      move (CFrame offset in drawing space applied after peel), hide, alpha}
+local FARCF = CF(0, -500, 0)
+local function frameX(pos, dir)
+  local m = dir.Magnitude; if m < 1e-6 then return CF(pos) end
+  local x = dir / m; local ref = (abs(x.Y) < 0.95) and Vector3.yAxis or Vector3.xAxis
+  local z = x:Cross(ref).Unit; local y = z:Cross(x)
+  return CFrame.fromMatrix(pos, x, y, z)
+end
 function X.setDrawing(D, o)
   o = o or {}
   local s = D.s
   local base = D.cf * (o.move or CF())
-  -- rearing: the whole drawing rotates about the hind feet
   if D.kind == "horse" and (o.rear or 0) > 0 then base = base * CF(-2.3 * s, -3.4 * s, 0) * ANG(0, 0, (o.rear or 0) * 0.55) * CF(2.3 * s, 3.4 * s, 0) end
   local lift = (o.peel or 0) * (o.lift or 0.6)
   local reveal = o.reveal and (o.reveal * D.len) or math.huge
   local wash = o.wash or 0
-  for _, sg in ipairs(D.segs) do
-    local p = sg.p
-    if o.hide or sg.at >= reveal then p.Transparency = 1; p.CFrame = CF(0, -500, 0)
-    else
-      local piv, du, dv, r, sx, sy = boneXf(D, sg.bone, o)
-      local a = apply2(sg.a, piv, du, dv, r, sx, sy); local b = apply2(sg.b, piv, du, dv, r, sx, sy)
-      local part = clamp((reveal - sg.at) / math.max(sg.L, 1e-3), 0, 1)
-      if part < 1 then b = {a[1] + (b[1] - a[1]) * part, a[2] + (b[2] - a[2]) * part} end
-      local w = sg.w * s
-      if wash > 0 then
-        local wv = clamp(wash * 1.25 - sg.drip * 0.25, 0, 1)
-        local drop = wv * wv * (6 + sg.drip * 6)
-        a = {a[1], a[2] - drop}; b = {b[1], b[2] - drop * (0.9 + 0.2 * sin(sg.seed))}
-        w = w * (1 - 0.6 * wv)
-        p.Transparency = clamp(wv * 1.1 - 0.15, 0, 1)
-      else p.Transparency = o.alpha or 0 end
-      local pa = base * V3(a[1] * s, a[2] * s, -lift); local pb = base * V3(b[1] * s, b[2] * s, -lift)
-      local d = pb - pa; local L = d.Magnitude
-      local nrm = base:VectorToWorldSpace(V3(0, 0, -1))
-      if L < 1e-4 then p.CFrame = CF(0, -500, 0) else
-        local xA = d / L; local zA = nrm; local yA = zA:Cross(xA)
-        p.Size = V3(L + w * 0.9, w, math.max(0.06, w * 0.45))
-        p.CFrame = CFrame.fromMatrix((pa + pb) / 2, xA, yA, -zA)
+  local Pl, Cl = {}, {}
+  for _, st in ipairs(D.strokes) do
+    local piv, du, dv, r, sx, sy = boneXf(D, st.bone, o)
+    local rr = st.r * s
+    local tr = o.alpha or 0
+    local drop = 0
+    if wash > 0 then
+      local wv = clamp(wash * 1.25 - st.drip * 0.25, 0, 1)
+      drop = wv * wv * (6 + st.drip * 6)
+      rr = rr * (1 - 0.6 * wv); tr = clamp(wv * 1.1 - 0.15, 0, 1)
+    end
+    local wp = {}
+    for i, q in ipairs(st.pts) do
+      local a = apply2(q, piv, du, dv, r, sx, sy)
+      local dd = drop * (1 + 0.15 * sin(st.seed + i * 0.7))
+      wp[i] = base * V3(a[1] * s, (a[2] - dd) * s, -(lift + rr))
+    end
+    local acc = st.at
+    local tailIdx = -1
+    local show = not o.hide and acc < reveal
+    for i = 1, #wp - 1 do
+      local c = st.cyl[i]; local b0 = st.ball[i]
+      local a1, a2 = wp[i], wp[i + 1]
+      local L = (a2 - a1).Magnitude
+      local seg = L / math.max(s, 1e-3)
+      local vis = show and acc < reveal
+      if vis and acc + seg > reveal then a2 = a1:Lerp(a2, clamp((reveal - acc) / math.max(seg, 1e-4), 0, 1)); L = (a2 - a1).Magnitude end
+      acc += seg
+      if vis then
+        c.Transparency = tr; b0.Transparency = tr
+        if abs(c.Size.X - L) > 0.01 or abs(c.Size.Y - 2 * rr) > 0.005 then c.Size = V3(math.max(L, 0.01), 2 * rr, 2 * rr) end
+        if abs(b0.Size.X - 2 * rr) > 0.005 then b0.Size = V3(2 * rr, 2 * rr, 2 * rr) end
+        Pl[#Pl + 1] = c; Cl[#Cl + 1] = frameX((a1 + a2) / 2, a2 - a1)
+        Pl[#Pl + 1] = b0; Cl[#Cl + 1] = CF(a1)
+        local nb = st.ball[i + 1]
+        if (i == #wp - 1) or acc >= reveal then
+          nb.Transparency = tr; if abs(nb.Size.X - 2 * rr) > 0.005 then nb.Size = V3(2 * rr, 2 * rr, 2 * rr) end
+          Pl[#Pl + 1] = nb; Cl[#Cl + 1] = CF(a2); tailIdx = i + 1
+        end
+      else
+        c.Transparency = 1; Pl[#Pl + 1] = c; Cl[#Cl + 1] = FARCF
+        if i ~= tailIdx then b0.Transparency = 1; Pl[#Pl + 1] = b0; Cl[#Cl + 1] = FARCF end
       end
     end
+    if not show then local nb = st.ball[#st.ball]; nb.Transparency = 1; Pl[#Pl + 1] = nb; Cl[#Cl + 1] = FARCF end
   end
+  workspace:BulkMoveTo(Pl, Cl, Enum.BulkMoveMode.FireCFrameChanged)
 end
 function X.destroy(D) if D and D.m then D.m:Destroy() end end
 

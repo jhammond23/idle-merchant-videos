@@ -24,7 +24,7 @@ L.wallFace = wallFace
 
 -- ===== 1102: "a kid draws with chalk" -- a kid finishes a chalk bird on the wall; it peels off and flies across the lens =====
 mk(1102, "cl_noon", function(lt, dur, S, tt)
-  H.park(S, {"Kid2"})
+  H.park(S, {"Kid5"})
   local F = wallFace("BirdWall")
   local R, N = F.RightVector, F.LookVector
   local birdAt = F * CF(1.0, 4.4, 0)
@@ -34,7 +34,7 @@ mk(1102, "cl_noon", function(lt, dur, S, tt)
   local fly = sm(0.5, 1.5, lt)
   local move = CF(-7.5 * fly, 2.2 * fly + 0.6 * sin(fly * 6), -6.5 * fly) * ANG(0, -0.5 * fly, 0.25 * sin(fly * 3))
   X.setDrawing(D, {t = tt, reveal = rev, peel = peel, lift = 0.5, flap = sm(0.3, 0.5, lt), move = move})
-  local kid = act(S, "Kid2")
+  local kid = act(S, "Kid5")
   if kid then
     local kp = F.Position + R * -2.2 + N * 1.8
     H.place(kid, kp, kp - N * 5 + R * 1.5)
