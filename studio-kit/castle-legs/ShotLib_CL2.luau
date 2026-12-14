@@ -244,7 +244,7 @@ mk(1129, "cl_noon", function(lt, dur, S, tt)
   local h = act(S, "Hero")
   if h then H.place(h, SITHP, SITHP + V3(-30, 0, -40)); pose(h, add(P.handsBack, {neck = {0.5, 0, 0}})); H.heroFace(h, "grin", {look = Vector2.new(0, 0.7)}) end
   local cam = K.O.plat + V3(knob(1, 330), knob(2, 24), knob(3, 60))
-  return look(cam, K.O.plat + V3(knob(4, 0), knob(5, 78), knob(6, 10))), knob(7, 50)
+  return look(cam, K.O.plat + V3(knob(4, 0), knob(5, 62), knob(6, -15))), knob(7, 56)
 end, {focus = 300, far = 0})
 mk(1130, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
@@ -252,6 +252,8 @@ mk(1130, "cl_noon", function(lt, dur, S, tt)
   local h = act(S, "Hero")
   if h then H.place(h, SITHP, SITHP + V3(-25, 0, -40)); pose(h, add(P.cheer, {neck = {0.5, 0, 0}})); H.heroFace(h, "joy", {look = Vector2.new(0, 0.8)}) end
   local cam = SITHP + V3(4, 2.5, 7)
-  return look(cam, SITHP + V3(-14, 60, -70)), 78
+  local eL, eR = wcAtt(m, "EyeL"), wcAtt(m, "EyeR")
+  local face = (eL and eR) and ((eL + eR) / 2 + V3(0, -14, 0)) or (SITHP + V3(-14, 60, -70))
+  return look(cam, face), 74
 end, {focus = 8, far = 0.05})
 return L

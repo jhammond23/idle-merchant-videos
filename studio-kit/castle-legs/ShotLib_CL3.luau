@@ -58,7 +58,7 @@ local function allBuildings()
 end
 
 -- the castle on the walk down main street: walking south from in front of the plateau (root moves with the gait; walk = distance)
-local WALK0 = CF(O + V3(0, 0, -110)) * ANG(0, pi, 0)          -- faces south (+Z)
+local WALK0 = CF(O + V3(0, 0, -75)) * ANG(0, pi, 0)          -- faces south (+Z)
 local function walkD(t) return math.max(0, (t - T.walk) * 14) end
 L.WALK0 = WALK0
 
@@ -115,7 +115,7 @@ mk(1133, "cl_noon", function(lt, dur, S, tt)
   H.crowd("Main", tt, "gasp", {lookAt = O + V3(0, 120, 0)})
   local h = act(S, "Hero")
   local top = attCF(m, "TowerTop"); if h and top then H.place(h, top.Position, top.Position + V3(0, 0, 10)); pose(h, P.cheer); H.heroFace(h, "joy") end
-  local c = O + V3(0, 0, -110 + d)
+  local c = O + V3(0, 0, -75 + d)
   local cam = c + V3(150, 60, 40 + 10 * lt)
   return look(cam, c + V3(0, 90, 10)), 52
 end, {focus = 150, far = 0})
