@@ -163,8 +163,8 @@ mk(1114, "cl_noon", function(lt, dur, S, tt)
     local g = act(S, nm)
     if g then
       local sd = (i == 1) and -1 or 1
-      local gp = F.Position + R * sd * knob(1, 5.8) + N * knob(2, 3.8)
-      local tgt = F.Position + R * sd * (i == 1 and 1.0 or -3.6) + UP * (i == 1 and 5.4 or 8.2) + N * 0.25
+      local gp = F.Position + R * sd * knob(1, 7.4) + N * knob(2, 3.6)
+      local tgt = F.Position + R * (i == 1 and -3.4 or 2.0) + UP * (i == 1 and 8.0 or 5.6) + N * 0.25
       H.place(g, gp, V3(tgt.X, gp.Y, tgt.Z))
       local rel = hit[i] - 0.4
       swing(g, sm(rel - 0.5, rel + 0.08, lt))
@@ -177,9 +177,9 @@ mk(1114, "cl_noon", function(lt, dur, S, tt)
     end
   end
   local k = act(S, "Kid2")
-  if k then local q = F.Position + R * knob(3, 1.5) + N * knob(4, 9.5); H.place(k, q, F.Position + R * 1.0); pose(k, add(P.handsBack, {neck = {0.3, 0.1, 0}})); H.castFace(k, "scared", {x = 1}) end
-  local cam = F.Position + N * knob(5, 20) + R * (knob(6, 0.6) + 0.5 * lt / dur) + UP * knob(7, 4)
-  return look(cam, F.Position + N * 1 + R * 0.6 + UP * knob(8, 7)), knob(9, 70)
+  if k then local q = F.Position + R * knob(3, 0.8) + N * knob(4, 9.0); H.place(k, q, F.Position + R * 1.0); pose(k, add(P.handsBack, {neck = {0.3, 0.1, 0}})); H.castFace(k, "scared", {x = 1}) end
+  local cam = F.Position + N * knob(5, 24) + R * (knob(6, 0.4) + 0.5 * lt / dur) + UP * knob(7, 8)
+  return look(cam, F.Position + N * 1 + R * 0.4 + UP * knob(8, 5.8)), knob(9, 70)
 end, {focus = 16, far = 0.06, init = function(S) H.clearDrawings() end})
 H.SLOWMO[1114] = {k = 0.8}
 mk(1115, "cl_noon", function(lt, dur, S, tt)
