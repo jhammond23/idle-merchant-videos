@@ -459,6 +459,7 @@ end, {focus = 90, far = 0})
 -- the line: castle first, then every building, walking east along the crest (y about 70)
 local function crest(x) local W = H.W; local z = O.Z + 662 + abs(x) * 0.08; local y = W and W.groundY(O.X + x, z) or 70; return V3(O.X + x, y, z) end
 local function townLine(tt, tStart, speed)
+  for _, g in ipairs({"Square", "Moat", "Main", "Ours"}) do H.crowdHide(g, true) end     -- the townsfolk left with their houses
   local d = math.max(0, (tt - tStart) * speed)
   local bs = allBuildings()
   for i, b in ipairs(bs) do
@@ -495,8 +496,8 @@ mk(1160, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King", "Hero"})
   local m = townLine(tt, 90, 12)
   local top = attCF(m, "TowerTop"); local h = act(S, "Hero"); if h and top then H.place(h, top.Position, top.Position + V3(0, 0, -10)); pose(h, {rs = {2.6, 0, 0.6}, re = {0.3, 0, 0}, neck = {0.1, 0, 0}}); H.heroFace(h, "joy") end
-  local cam = K.O.plat + V3(knob(1, -14), knob(2, 34), knob(3, -66)) + V3(0, 0, 0.6 * lt)
+  local cam = K.O.plat + V3(knob(1, -2), knob(2, 22), knob(3, -14)) + V3(0, 0, 0.6 * lt)
   hayKing(S, tt, cam)
-  return look(cam, crest(-160) + V3(knob(4, 0), knob(5, -40), 0)), knob(6, 50)
+  return look(cam, crest(-160) + V3(knob(4, 160), knob(5, -50), 0)), knob(6, 44)
 end, {focus = 600, far = 0, focusR = 3000})
 return L
