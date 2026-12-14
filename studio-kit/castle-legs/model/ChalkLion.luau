@@ -26,7 +26,8 @@ local rad, noise, atan2 = math.rad, math.noise, math.atan2
 local smooth, smoother, seg01, lerp = CL.smooth, CL.smoother, CL.seg01, CL.lerp
 
 Lion.GOLD = Color3.fromRGB(255, 194, 52)
-Lion.INK = Color3.fromRGB(122, 64, 14) -- the face marks: darker gold-brown chalk
+Lion.INK = Color3.fromRGB(96, 50, 12) -- the face marks: dark gold-brown chalk
+Lion.EYE = Color3.fromRGB(255, 250, 236) -- pale chalk eye-whites
 
 -- name, segments, radius, draw slot, extra strokes, ink
 local STROKES = {
@@ -34,8 +35,8 @@ local STROKES = {
 	{"Leg1", 6, 0.62, 0.20, 1}, {"Leg2", 6, 0.62, 0.23, 1}, {"Leg3", 6, 0.62, 0.26, 1}, {"Leg4", 6, 0.62, 0.29, 1},
 	{"Paw1", 5, 0.45, 0.32}, {"Paw2", 5, 0.45, 0.33}, {"Paw3", 5, 0.45, 0.34}, {"Paw4", 5, 0.45, 0.35},
 	{"Face", 20, 0.58, 0.40, 1}, {"EarL", 6, 0.45, 0.47}, {"EarR", 6, 0.45, 0.48},
-	{"EyeL", 2, 0.5, 0.52, 0, true}, {"EyeR", 2, 0.5, 0.53, 0, true}, {"Nose", 3, 0.34, 0.55, 0, true},
-	{"Mouth", 6, 0.3, 0.57, 0, true}, {"BrowL", 2, 0.28, 0.59, 0, true}, {"BrowR", 2, 0.28, 0.60, 0, true},
+	{"EyeL", 2, 0.55, 0.52, 0, "white"}, {"EyeR", 2, 0.55, 0.53, 0, "white"}, {"PupilL", 1, 0.3, 0.54, 0, "ink"}, {"PupilR", 1, 0.3, 0.54, 0, "ink"},
+	{"Nose", 3, 0.24, 0.55, 0, "ink"}, {"Mouth", 6, 0.21, 0.57, 0, "ink"}, {"BrowL", 2, 0.2, 0.59, 0, "ink"}, {"BrowR", 2, 0.2, 0.60, 0, "ink"},
 	{"Mane", 72, 0.5, 0.64}, {"Tail", 10, 0.46, 0.84, 1}, {"Tuft", 14, 0.42, 0.92},
 }
 Lion.STROKES = STROKES
@@ -59,7 +60,7 @@ function Lion.build(scale)
 	lines.Name = "Lines"
 	lines.Parent = m
 	for _, s in ipairs(STROKES) do
-		local style = {color = s[6] and Lion.INK or Lion.GOLD, material = Enum.Material.Salt, variant = CL.CHALK_VARIANT}
+		local style = {color = (s[6] == "ink" and Lion.INK) or (s[6] == "white" and Lion.EYE) or Lion.GOLD, material = Enum.Material.Salt, variant = CL.CHALK_VARIANT}
 		CL.newLine(lines, s[1], s[2], style)
 		for k = 1, (s[5] or 0) do CL.newLine(lines, s[1] .. "_s" .. k, max(4, floor(s[2] * 0.8)), style) end
 	end
@@ -294,19 +295,23 @@ function Lion.pose(m, p)
 		put(k == 1 and "EarL" or "EarR", ep)
 	end
 	-- the drawn face: dot eyes that widen, triangle nose, W mouth, brows
-	local widen = clamp(0.55 * look + 1.0 * cow, 0, 1.3)
+	local widen = clamp(0.6 * look + 1.0 * cow, 0, 1.3)
 	for k, sx in ipairs({-1, 1}) do
-		local ec = head * CFrame.new(sx * 1.05 * HS, 0.5 * HS, -0.25 * HS)
-		local hgt = (0.25 + 0.6 * widen) * HS
-		put(k == 1 and "EyeL" or "EyeR", {ec * V3(0, hgt, 0), ec * V3(0, 0, -0.05 * HS), ec * V3(0, -hgt, 0)}, 0.5 + 0.2 * widen)
+		-- pale eye-white (grows tall and round when scared or amazed) with a small dark dot
+		local ec = head * CFrame.new(sx * 1.2 * HS, 0.45 * HS, -0.25 * HS)
+		local hgt = (0.18 + 0.55 * widen) * HS
+		put(k == 1 and "EyeL" or "EyeR", {ec * V3(0, hgt, 0), ec * V3(0, 0, -0.03 * HS), ec * V3(0, -hgt, 0)}, 0.55 + 0.3 * widen)
+		local pd = (k == 1) and 0.08 or -0.08
+		put(k == 1 and "PupilL" or "PupilR", {ec * V3(pd * HS, -0.05 * HS, -0.4 * HS), ec * V3(pd * HS, -0.2 * HS, -0.42 * HS)}, 0.3 + 0.04 * widen)
 		local bu = 0.25 * look + 0.45 * cow
-		put(k == 1 and "BrowL" or "BrowR", {ec * V3(-sx * 0.5 * HS, (1.25 + 0.55 * widen + bu * (cow > 0.3 and 0.6 or 0)) * HS, -0.05 * HS),
-			ec * V3(0, (1.45 + 0.55 * widen + bu) * HS, -0.05 * HS), ec * V3(sx * 0.55 * HS, (1.2 + 0.55 * widen + bu * (cow > 0.3 and 1.4 or 0.2)) * HS, -0.05 * HS)})
+		local by = 1.05 + 0.55 * widen
+		put(k == 1 and "BrowL" or "BrowR", {ec * V3(-sx * 0.55 * HS, (by + bu * (cow > 0.3 and 0.6 or 0)) * HS, -0.05 * HS),
+			ec * V3(0, (by + 0.22 + bu) * HS, -0.05 * HS), ec * V3(sx * 0.6 * HS, (by - 0.05 + bu * (cow > 0.3 and 1.4 or 0.2)) * HS, -0.05 * HS)})
 	end
 	local nz = -0.3 * HS
-	put("Nose", {head * V3(-0.5 * HS, -0.25 * HS, nz), head * V3(0.5 * HS, -0.25 * HS, nz), head * V3(0, -0.95 * HS, nz), head * V3(-0.5 * HS, -0.25 * HS, nz)})
+	put("Nose", {head * V3(-0.42 * HS, -0.35 * HS, nz), head * V3(0.42 * HS, -0.35 * HS, nz), head * V3(0, -0.95 * HS, nz), head * V3(-0.42 * HS, -0.35 * HS, nz)})
 	local mo = 0.2 + 1.1 * roar
-	put("Mouth", curve(head, {V3(-1.0, -1.15, -0.28), V3(-0.5, -1.55 - 0.4 * mo, -0.3), V3(0, -1.1, -0.32), V3(0.5, -1.55 - 0.4 * mo, -0.3), V3(1.0, -1.15, -0.28)}, 6, HS))
+	put("Mouth", curve(head, {V3(-0.95, -1.3, -0.28), V3(-0.48, -1.7 - 0.4 * mo, -0.3), V3(0, -1.28, -0.32), V3(0.48, -1.7 - 0.4 * mo, -0.3), V3(0.95, -1.3, -0.28)}, 6, HS))
 	-- tail: S-curve that sways; down and tucked when cowering; scribble tuft at the end
 	local sway = sin(2 * pi * t / 1.9) * (1 - cow) + running * sin(2 * pi * ph * 2) * 0.6
 	local tailPts = {

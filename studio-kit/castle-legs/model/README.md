@@ -87,7 +87,9 @@ local rig = CL.attach(buildingModel, {legLength = 40})  -- opts below; returns t
 rig:pose({draw = 1, stand = u, walk = d, t = t})       -- same controls as the castle legs: draw, stand, walk, stop, sit, tip, wobble, wet, redraw, dust, heading, t
 rig:footfalls(d0, d1)  ;  rig:detach()
 ```
-Faces the building's pivot -Z unless `opts.facing` (a CFrame) is given. Hips sit just under the walls near each corner (found by raycast); the drawn line starts on the wall face. opts: `legLength` (default 1.3 x building height), `thickness`, `stride`, `seed`, `lite` (default true: 8 segments, 4 strokes, 1 flick), `strands` (stroke count; 0 = single line, cheapest), `flicks`, `dust` (rate per emitter, 0 = none), `glow` (false = no Highlight; Roblox shows at most 31 Highlights), `parent`. Every part of the building is anchored and moved with the body. Cost: GOLDEN LOAF timber house (130 parts) + legs = 371 parts. For a 30-building wide shot use `{strands = 0, dust = 0, glow = false}` on the far ones.
+Faces the building's pivot -Z unless `opts.facing` (a CFrame) is given. Hips sit just under the walls near each corner (found by raycast); the drawn line starts on the wall face. opts: `legLength` (default 1.3 x building height), `thickness`, `stride`, `seed`, `lite` (default true: 8 segments, 4 strokes, 1 flick), `strands` (stroke count; 0 = single line, cheapest), `flicks`, `dust` (rate per emitter, 0 = none), `glow` (false = no Highlight; Roblox shows at most 31 Highlights), `parent`. Every part of the building is anchored and moved with the body. Cost: GOLDEN LOAF timber house (130 parts) + default lite legs = about 510 parts, posing about 1.6 ms per building per frame.
+
+**Whole-town wide shot (measured in Play, 30 GOLDEN LOAF copies standing + walking):** all default = 15.9k parts, 49 ms of posing per frame, about 8 fps real; 12 near ones default + 18 far ones in cheap mode `{strands = 0, flicks = 0, dust = 0, glow = false}` = 11.8k parts, 31 ms, about 10 fps. **Film it at Slow 6 with the far half in cheap mode** (10 fps x 6 = 60 story fps, every 30 fps frame unique). Keep Highlights under 31 in total (castle 1, lion 1, one per default `attach`).
 
 ## ChalkLion
 
@@ -104,9 +106,10 @@ Lion.pose(m, {t = t, draw = 1, charge = d, lookUp = Lion.steps(u), cower = c, ro
 | `cower` 0..1 | Crouch low, head down and turned, ears flat, tail tucked, trembling, 14 % smaller (the scared kitten). |
 | `roar` 0..1 | Mouth opens, mane puffs. |
 | `t` | Breathing, mane shimmer, tail sway, trembling. |
-| `fill` 0..1 | Optional faint gold body fill (default 0), `glow` 0..1 Highlight strength, `rings` true = contour rings, `heading`. |
+| `face` | World Vector3 (or `false`): the drawn face turns toward it, up to 70 deg (aim it at the camera). |
+| `fill` 0..1 | Optional faint gold body fill (default 0), `glow` 0..1 Highlight strength, `heading`. |
 
-Attachments on `m.Anchors`: `Head`, `Mouth`, `Back`, `Paw1`..`Paw4`, `TailTip`. Size: 25 long with tail, 7 wide, head top about 15, shoulder about 9.6 (a wagon). About 1100 parts, pose about 3 ms.
+Look (v2, "a child's bold drawing"): one back line, one belly line, chest and rump curves, four stick legs with paw scribbles, a tail with a scribble tuft, a round face ring with a ring of 9 big mane loops around it, and the face drawn inside: pale chalk eye-whites with a dark dot (they stretch tall and round for the look-ups and the cower), brows, triangle nose, W mouth, all in dark gold-brown chalk. Attachments on `m.Anchors`: `Head`, `Mouth`, `Back`, `Paw1`..`Paw4`, `TailTip`. Size: about 19 long plus tail, shoulder 8.5, top of the mane about 16 (a wagon). About 620 parts, pose about 2 ms. Motion test shot: `CLLionShot.luau` (load its source into `ReplicatedStorage.CLTestShot` and film with the test director).
 
 ## Generated assets (Studio generators, saved to Jake's account)
 
