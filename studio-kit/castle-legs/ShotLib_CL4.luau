@@ -165,14 +165,26 @@ mk(1122, "cl_noon", function(lt, dur, S, tt)
   mid = S._mid
   local cam = mid + shortA * knob(1, 60) + longA * lerp(-2, 2, lt / dur) + UP * knob(2, 5)
   if not S._clr then
+    -- b4 v2: hide the square's stall + well (loose parts in CL.Square) and the townsfolk standing in the lens-to-lion corridor
     S._clr = true
-    local tg = {wg + UP * 4, wg + longA * 8 + UP * 4, wg - longA * 8 + UP * 4}
-    if m then local bc, bs = m:GetBoundingBox(); for ix = -1, 1, 0.5 do for iy = -0.3, 0.3, 0.3 do for iz = -1, 1, 2 do tg[#tg + 1] = bc * V3(bs.X / 2 * ix, bs.Y * iy, bs.Z / 2 * iz) end end end end
+    L.unhide()
+    local list = {}
+    local sqF = K.root():FindFirstChild("Square")
+    if sqF then for _, d in ipairs(sqF:GetDescendants()) do if d:IsA("BasePart") and (d.Name:match("^Stall") or d.Name:match("^Produce") or d.Name:match("^Well")) then list[#list + 1] = d end end end
+    local cq = K.root():FindFirstChild("Crowd_Square")
     local c0 = mid + shortA * knob(1, 60) + UP * knob(2, 5)
-    local all = {}
-    for _, cc in ipairs({c0 - longA * 3, c0 + longA * 3}) do clearView(cc, tg, {m, wag, H.castle()}); for _, x in ipairs(_G.B4HID) do all[#all + 1] = x end end
-    for _, x in ipairs(all) do x.LocalTransparencyModifier = 1 end
-    _G.B4HID = all
+    if cq then
+      local a, b = c0 * V3(1, 0, 1), mid * V3(1, 0, 1); local ab = b - a
+      for _, pm in ipairs(cq:GetChildren()) do
+        if pm:IsA("Model") then
+          local p = pm:GetPivot().Position * V3(1, 0, 1)
+          local t = clamp((p - a):Dot(ab) / ab:Dot(ab), 0, 1)
+          if t > 0.02 and t < 0.97 and ((a + ab * t) - p).Magnitude < 14 * t + 3 then for _, x in ipairs(pm:GetDescendants()) do if x:IsA("BasePart") then list[#list + 1] = x end end end
+        end
+      end
+    end
+    for _, x in ipairs(list) do x.LocalTransparencyModifier = 1 end
+    _G.B4HID = list
   end
   return look(cam, mid + UP * 6.5), knob(3, 46)
 end, {focus = 60, far = 0.03, focusR = 60, init = function() L.unhide() end})
