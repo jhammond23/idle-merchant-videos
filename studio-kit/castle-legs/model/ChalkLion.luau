@@ -286,7 +286,8 @@ function Lion.pose(m, p)
 		if look > 0 and lg[3] < 0 then footLocal += V3(0, 0, -0.9 * look * sc) end
 		local foot = base * (footLocal + V3(0, (0.35 + 2.2 * liftAmt) * sc, 0))
 		local knee = ik(hip, foot, 3.4 * S, 3.4 * S, base:VectorToWorldSpace(V3(0, 0, lg[3] < 0 and -1 or 1)))
-		put("Leg" .. i, CL.roundResample({hip, knee, foot}, {nil, 0.6 * S}, 8))
+		local legPts = CL.roundResample({hip, knee, foot}, {nil, 0.6 * S}, 8)
+		put("Leg" .. i, legPts)
 		-- paw: a little scribbled oval
 		local pf = CFrame.new(foot - V3(0, 0.3 * sc, 0)) * (base - base.Position) * CFrame.Angles(-rad(20) * liftAmt, 0, 0)
 		local pp = {}
