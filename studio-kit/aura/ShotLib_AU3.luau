@@ -130,17 +130,16 @@ local function wingShadow(h, u)
       local q = Instance.new("Part"); q.Name = nm; q.Anchored = true; q.CanCollide = false; q.CanQuery = false; q.CanTouch = false
       q.Size = sz; q.Color = C(18, 18, 22); q.Material = Enum.Material.SmoothPlastic; q.CastShadow = true; q.CFrame = cf; q.Parent = w; return q
     end
-    local base = pc("Membrane", V3(9, 12, 0.3), CF(0, 0, 0))
-    for k = 1, 3 do pc("Finger" .. k, V3(0.6, 9, 0.3), CF(5.2, -1 + 4 * (k - 2), 0) * ANG(0, 0, rad(-28 + 14 * (k - 2)))) end
+    local base = pc("Membrane", V3(5, 9, 0.3), CF(0, 0, 0))
+    for k = 1, 3 do pc("Finger" .. k, V3(0.5, 6, 0.3), CF(2.8, -0.5 + 3 * (k - 2), 0) * ANG(0, 0, rad(-30 + 15 * (k - 2)))) end
     w.PrimaryPart = base; w.Parent = f
   end
   if not h or u <= 0 or u >= 1 then w:PivotTo(CF(0, -500, 0)); return end
   local head = h:FindFirstChild("Head"); local hp = head and head.Position or (STOP + V3(0, 4.3, 0))
   local sd = game:GetService("Lighting"):GetSunDirection()
-  local c = hp + sd * H.knob(12, 9)
-  local side = sd:Cross(V3(0, 1, 0)).Unit
-  local off = lerp(-11, 11, u)
-  w:PivotTo(CFrame.lookAt(c + side * off, c + side * off - sd))
+  -- far along the sun ray (out of the narrow portrait frame, off to his left) and swept along X: its shadow crosses his face 1:1
+  local c = hp + sd * H.knob(12, 25) + V3(lerp(-7, 7, u), 0, 0)
+  w:PivotTo(CFrame.lookAt(c, c - sd))
 end
 mk(951, "au_night", function(lt, dur, S, t)
   H.park(S, {"Hero"})
