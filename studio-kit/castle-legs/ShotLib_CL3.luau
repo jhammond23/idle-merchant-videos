@@ -384,7 +384,7 @@ mk(1154, "cl_noon", function(lt, dur, S, tt)
     local cue = 86.4 + ((i * 7) % 11) * 0.09
     house(b, {draw = 1, stand = special and 1 or sm(cue, cue + 0.9, tt), walk = 0, t = tt + i})
   end
-  local m = H.castlePose(CF(O + V3(0, 0, 175)) * ANG(0, pi, 0), {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = {0, 0, 1, 0}, wet = {0, 0, 1, 0}, mood = "happy", wag = 1})
+  local m = H.castlePose(CF(O + V3(knob(1, 0), 0, knob(2, -30))) * ANG(0, pi, 0), {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = {0, 0, 1, 0}, wet = {0, 0, 1, 0}, mood = "happy", wag = 1})
   local top = attCF(m, "TowerTop"); local h = act(S, "Hero"); if h and top then H.place(h, top.Position, top.Position + V3(0, 0, 10)); pose(h, P.cheer); H.heroFace(h, "joy") end
   H.crowd("Main", tt, "cheer", {lookAt = O + V3(0, 30, 120)})
   local base = O + V3(10, 0, 232)
@@ -404,8 +404,8 @@ mk(1154, "cl_noon", function(lt, dur, S, tt)
     end
   end
   local u = sm(0, 1, lt / dur)
-  local cam = base + V3(lerp(-4, -2, u), lerp(4, 12, u), 14)
-  return look(cam, O + V3(0, lerp(40, 60, u), 60)), 60
+  local cam = base + V3(lerp(-4, -2, u), lerp(knob(3, 5), knob(4, 14), u), knob(5, 16))
+  return look(cam, O + V3(0, lerp(knob(6, 46), knob(7, 62), u), knob(8, 40))), knob(9, 62)
 end, {focus = 200, far = 0, focusR = 600})
 
 -- ===== 1155: "and ran." -- guards run flat out; a walking house steps over them =====
