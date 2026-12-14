@@ -981,9 +981,9 @@ function CA.aDress(m, u, l, ul, col, o)
   o = o or {}
   local n = o.n or 26
   local yTop = u.Y * 0.22
-  local len = yTop + u.Y * 0.5 + l.Y + ul.Y * 1.02
+  local len = yTop + u.Y * 0.5 + l.Y + ul.Y * 0.78
   local rx, rz = u.X * 0.52, u.Z * 0.56
-  local hemR = math.max(l.X, u.X) * 0.5 * (o.flare or 2.3)
+  local hemR = math.max(l.X, u.X) * 0.5 * (o.flare or 1.95)
   local dr = hemR - rx
   local at = math.atan(dr / len)
   for layer = 1, 2 do
