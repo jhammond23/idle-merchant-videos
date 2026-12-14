@@ -393,7 +393,8 @@ function Leg:solve(a, P, C)
 	local hip = body * s.hipL
 	local top = body * s.topL
 	local g = a.grow or 1
-	local r = s.r * (a.thick or 1)
+	local thin = lerp(0.3, 1, smooth((a.grow or 1) / 0.2))
+	local r = s.r * (a.thick or 1) * thin
 	local footCF = a.foot
 	local ankle = footCF * V3(0, r * 0.92, 0)
 	local knee
@@ -456,7 +457,9 @@ function Leg:solve(a, P, C)
 	self.main:setLook(wet > 0.02 and ChalkLegs.WET:Lerp(ChalkLegs.WHITE, 1 - wet) or ChalkLegs.WHITE, wet > 0.02 and 0.08 * wet or 0)
 	self.main:set(pts, rads, upto, P, C)
 	-- sketch strands: thinner chalk strokes that wander in and out of the main line (the "drawn twice" look)
-	if #self.strands > 0 then
+	if #self.strands > 0 and g < 0.04 then
+		for _, ln in ipairs(self.strands) do ln:hide() end
+	elseif #self.strands > 0 then
 		local rv, lv = body.RightVector, body.LookVector
 		for k, ln in ipairs(self.strands) do
 			local sp, sr = ln._p or {}, ln._r or {}
@@ -822,9 +825,9 @@ function Ring:set(cf, u)
 	local e = 1 - (1 - u) ^ 2.6
 	for k, p in ipairs(self.puffs) do
 		local ang = 2 * pi * k / self.n + p.j * 0.5
-		local R = s * (5 + 26 * e * (0.8 + 0.4 * p.j))
+		local R = s * (6 + 32 * e * (0.8 + 0.4 * p.j))
 		p.a.Position = V3(cos(ang) * R, s * (1.5 + 4 * e + 2 * p.j * e), sin(ang) * R)
-		local sz = s * (5 + 12 * e) * (0.8 + 0.5 * p.j)
+		local sz = s * (8 + 18 * e) * (0.8 + 0.5 * p.j)
 		p.bb.Size = UDim2.fromScale(sz, sz)
 		p.im.ImageTransparency = clamp(0.05 + 0.95 * u ^ 1.25 + (1 - seg01(u, 0, 0.04)) * 0.6, 0, 1)
 		p.im.Rotation = 360 * p.j + 40 * u

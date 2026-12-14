@@ -30,9 +30,9 @@ function S.update(m, t)
 	local camPos, look, V
 	if t < 2.2 then
 		local u = seg(t, 0, 2.2)
-		camPos = lerpV(V3(X0 - 66, 7, -96), V3(X0 - 50, 9, -104), u)
-		look = lerpV(V3(X0 - 52, 6, -40), V3(X0 - 30, 9, -36), u)
-		V = 58
+		camPos = lerpV(V3(X0 - 70, 6, -100), V3(X0 - 58, 7, -108), u)
+		look = lerpV(V3(X0 - 50, 7, -42), V3(X0 - 36, 8, -38), u)
+		V = 56
 	elseif t < 5.2 then
 		local u = seg(t, 2.2, 5.2)
 		camPos = lerpV(V3(X0 - 150, 5, -235), V3(X0 - 175, 6, -265), u)
@@ -40,10 +40,10 @@ function S.update(m, t)
 		V = 74
 	else
 		local u = seg(t, 5.2, 12)
-		camPos = lerpV(V3(X0 + 12, 6, -340), V3(X0 + 12, 6, -310), smooth(u))
-		local ly = 105 - 55 * smooth(seg(t, 9.9, 11.2))
-		look = V3(X0, ly, -walkFn(t) - 20)
-		V = 70
+		camPos = lerpV(V3(X0 + 34, 4, -262), V3(X0 + 30, 4, -246), smooth(u))
+		local ly = 104 - 52 * smooth(seg(t, 9.9, 11.2))
+		look = V3(X0, ly, -walkFn(t) - 30)
+		V = 74
 	end
 	local stand = seg(t, 1.8, 5.0)
 	WC.pose(m, {
