@@ -323,36 +323,25 @@ mk(1144, "cl_noon", function(lt, dur, S, tt)
 end, {focus = 6, far = 0.25})
 -- 1145: "She drew the wet leg back on," -- she sweeps a huge chalk line up the dripping leg
 mk(1145, "cl_noon", function(lt, dur, S, tt)
+  -- b3 v5: on the open plateau, sun side: she sweeps the fat white line up the dripping leg, the castle steadies above
   H.park(S, {"Sister", "Guard1", "Guard2"})
   local rd = sm(71.85, 73.4, tt)
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(rd), wobble = 0.2 * (1 - rd), mood = "surprised"})
-  local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
+  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(rd), wobble = 0.25 * (1 - rd), mood = "surprised"})
+  local f = att(m, "Foot" .. WETLEG) or (K.O.plat + V3(48, 0, 36))
   local s = act(S, "Sister")
-  local dC, free = clearDir(S, "_cd", f, 4, 30, V3(0, 0, 1))              -- b3 v2: the open, sunlit side of the foot
-  local rC = dC:Cross(UP)
-  if not S._fill then S._fill = (function(fo) local pt = K.part(fo, "Fill", V3(0.2, 0.2, 0.2), CF(), C(255, 255, 255), Enum.Material.SmoothPlastic); pt.Transparency = 1
-    local l = Instance.new("PointLight"); l.Range = 55; l.Brightness = 5; l.Shadows = false; l.Color = C(255, 246, 230); l.Parent = pt; return pt end)(X.sub("Shot")) end
-  local fill = S._fill
-  fill.CFrame = CF(f + dC * 9 + UP * 10)
-  local sp = f + dC * 2.4 + rC * 0.6                                     -- b3 v4: bright, simple, side-on: she reaches up the leg
-  if s then H.place(s, sp, f + rC * 0.6); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.45, lt / dur))); H.castFace(s, "sure", {x = 1}) end
-  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + dC * (9 + i * 2) + rC * (-7 - i * 3); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
-  local cam = f + dC * 4.5 + rC * (13 - 1.5 * lt) + UP * 3.2
-  return look(cam, f + dC * 1.8 + UP * (4 + 9 * rd)), 66
-end, {focus = 20})
+  local sp = f + V3(2.2, 0, 2.6)
+  if s then H.place(s, sp, f + V3(0, 0, 0.5)); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.45, lt / dur))); H.castFace(s, "sure", {x = 1}) end
+  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + V3(10 + i * 3, 0, 12 + i * 2); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
+  local cam = f + V3(8 - 0.8 * lt, 2.4, 8.5 - 0.6 * lt)
+  return look(cam, f + V3(1.2, 3 + 9 * rd, 1.2)), 70
+end, {focus = 10, far = 0.04})
 mk(1146, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
-  local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(1), mood = "happy", wag = 1})
-  local hp = towerHero(S, m, P.cheer, "joy")
-  local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
-  local dC, free = clearDir(S, "_cd", f, 6, 60, V3(0, 0, 1))
-  if not S._fill then S._fill = (function(fo) local pt = K.part(fo, "Fill", V3(0.2, 0.2, 0.2), CF(), C(255, 255, 255), Enum.Material.SmoothPlastic); pt.Transparency = 1
-    local l = Instance.new("PointLight"); l.Range = 60; l.Brightness = 5; l.Shadows = false; l.Color = C(255, 246, 230); l.Parent = pt; return pt end)(X.sub("Shot")) end
-  local fill = S._fill
-  fill.CFrame = CF(f + dC * 10 + UP * 18)
-  local rC = dC:Cross(UP)
-  local cam = f + dC * 6 + rC * (24 - 3 * lt) + UP * 4                   -- b3 v3: side-on, lit: the fat new leg, the castle steadying above
-  return look(cam, f + dC * 2 + UP * 30), 72
+  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(1), mood = "happy", wag = 1})
+  towerHero(S, m, P.cheer, "joy")
+  local f = att(m, "Foot" .. WETLEG) or (K.O.plat + V3(48, 0, 36))
+  local cam = f + V3(14, 3, 30 - 3 * lt)                                  -- b3 v5: sun side, low: the fat new leg up to the steady castle
+  return look(cam, f + V3(-6, 48, 0)), 76
 end, {focus = 40, far = 0})
 
 -- 12-14 v2: the castle's place during the ripple (1147-1155): standing on main street by the square, the redrawn leg thick
