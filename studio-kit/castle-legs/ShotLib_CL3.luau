@@ -128,10 +128,14 @@ mk(1132, "cl_noon", function(lt, dur, S, tt)
   local top = attCF(m, "TowerTop") or CF(K.O.plat + V3(0, 230, 0))
   local h = act(S, "Hero")
   local hp = top.Position
-  if h then H.place(h, hp, hp + V3(2, 0, 10)); pose(h, add(P.cheer, {rs = {0.2 * sin(tt * 7), 0, 0}})); H.heroFace(h, "joy", {look = Vector2.new(0, -0.2)}) end
-  local cam = hp + V3(lerp(46, 40, lt / dur), 12, lerp(62, 54, lt / dur))      -- b3 v2: wide from outside, the kid atop the tallest tower, town below
-  return look(cam, hp + V3(0, -30, 0)), 56
-end, {focus = 13, far = 0.05})
+  -- b4: high over the tower top from the castle's back: the kid scrambles up to the middle and throws his arms up at us; past him and
+  -- the merlons the whole town lies tiny far below (looking south and down, the sun behind the lens)
+  local u = sm(-0.15, 0.9, lt)
+  local p0 = hp + V3(0, 0, lerp(5.5, 1.5, u))
+  if h then H.place(h, p0, p0 + V3(0.3, 0, -10)); pose(h, H.mix(add(P.cling, {rs = {0.4 * sin(tt * 14), 0, 0}, ls = {-0.4 * sin(tt * 14), 0, 0}}), add(P.cheer, {rs = {0.2 * sin(tt * 7), 0, 0}}), u)); H.heroFace(h, (u > 0.6) and "joy" or "grin", {look = Vector2.new(0, 0.5)}) end
+  local cam = hp + V3(lerp(2.5, 1.5, lt / dur), lerp(10.5, 12, lt / dur), lerp(-8.5, -9.5, lt / dur))
+  return look(cam, hp + V3(0, -1.5, 11)), 62
+end, {focus = 12, far = 0.03, focusR = 30})
 
 -- ===== 1133: "and we went for a walk." -- the castle strides down main street over the roofs, townsfolk agape =====
 mk(1133, "cl_noon", function(lt, dur, S, tt)
@@ -280,10 +284,10 @@ mk(1141, "cl_noon", function(lt, dur, S, tt)
   local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), wobble = 0.6, mood = "worried"})
   local hp = towerHero(S, m, P.cling, "scared", {look = Vector2.new(0, -0.8)}) or (O + V3(0, 230, 0))
   local u = sm(0, 1, lt / dur)
-  local d = lerp(10, 5, u)
-  local V = H.dollyV(4.2, d, 0.32)
+  local d = lerp(10, 6, u)
+  local V = H.dollyV(4.2, d, 0.5)              -- b4: the kid half the frame (was a third) and the camera drops past his face: the stomach drop
   local face = hp + V3(0, 4.3, 0)
-  return look(face + V3(-0.6, 1.8, d), face + V3(0, -0.5, 0)), clamp(V, 30, 95)
+  return look(face + V3(-0.6, lerp(2.6, -0.4, u), d), face + V3(0, -0.6, 0)), clamp(V, 30, 95)
 end, {focus = 7, far = 0.3})
 mk(1142, "cl_noon", function(lt, dur, S, tt)
   -- b4: "My chalk was all used up." -- high front 3/4 over the parapet: on the swaying tower the kid holds up his empty chalky hand
