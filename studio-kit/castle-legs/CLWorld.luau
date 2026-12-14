@@ -325,15 +325,15 @@ function W.square()
   for i = -1, 1 do part(F, "LawCrestPt", V3(0.5, 1.1, 0.5), LB * CF(i * 0.8, 15.6, 0), C(222, 176, 62), M.Foil) end
   -- whitewashed walls round the square for the chalk drawings (west wall: small doodles; north-east wall: the horse wall)
   W.WALLS = {}
-  local function wallAt(name, cf, w, h)
-    local p = part(F, name, V3(w, h, 2), cf * CF(0, h / 2, 0), C(246, 242, 232), M.Plaster)
+  local function wallAt(name, cf, w, h, col)
+    local p = part(F, name, V3(w, h, 2), cf * CF(0, h / 2, 0), col or C(246, 242, 232), M.Plaster)
     part(F, name .. "Cap", V3(w + 0.6, 0.8, 2.6), cf * CF(0, h + 0.4, 0), COL.stone2, M.Limestone)
     W.WALLS[name] = cf * CF(0, 0, -1.05)          -- the face (local -Z) at ground level
     return p
   end
-  wallAt("DoodleWall", CF(S + V3(-58, 0, 26)) * ANG(0, -pi / 2, 0), 40, 9)
-  wallAt("HorseWall", CF(S + V3(40, 0, -40)) * ANG(0, rad(-60), 0), 34, 12)
-  wallAt("BirdWall", CF(S + V3(-30, 0, 44)) * ANG(0, pi, 0), 26, 9)
+  wallAt("DoodleWall", CF(S + V3(-58, 0, 26)) * ANG(0, -pi / 2, 0), 40, 9, C(188, 112, 90))
+  wallAt("HorseWall", CF(S + V3(40, 0, -40)) * ANG(0, rad(-60), 0), 34, 12, C(118, 126, 138))
+  wallAt("BirdWall", CF(S + V3(-30, 0, 44)) * ANG(0, pi, 0), 26, 9, C(104, 138, 178))
   -- market awnings (blue/white stripes), barrels, the hay wagon
   for i, p in ipairs({V3(-40, 0, -30), V3(42, 0, 18), V3(-44, 0, 6)}) do
     local cf = CF(S + p) * ANG(0, (i == 2) and -pi / 2 or pi / 2, 0)
@@ -458,7 +458,30 @@ function W.far()
   return "far ok"
 end
 
-local STEPS = {"terrain", "plateau", "square", "town", "roads", "fields", "far"}
+function W.doodles()
+  local X = require(RS:WaitForChild("CLFX"):Clone())
+  local F = K.folder("Doodles", K.root()); F:ClearAllChildren()
+  local sq = K.root():FindFirstChild("Square"); if not sq then return "no square" end
+  local function face(name) local w = sq:FindFirstChild(name); return w.CFrame * CF(0, -w.Size.Y / 2, -w.Size.Z / 2 - 0.03), w end
+  local list = {
+    {"DoodleWall", "sun", -14, 6.2, 0.9}, {"DoodleWall", "flower", -9, 2.0, 0.9}, {"DoodleWall", "flower", -7, 2.2, 0.8}, {"DoodleWall", "house", 10, 3.0, 1.1},
+    {"DoodleWall", "mouse", 13, 1.2, 0.6}, {"DoodleWall", "flower", 16, 2.0, 0.9},
+    {"BirdWall", "flower", 7.5, 2.0, 0.9}, {"BirdWall", "sun", 9.5, 6.2, 0.7}, {"BirdWall", "house", -8, 3.0, 1.0}, {"BirdWall", "flower", -11, 2.0, 0.8},
+    {"HorseWall", "flower", 11, 2.0, 0.9}, {"HorseWall", "sun", -12, 8.5, 0.8}, {"HorseWall", "mouse", -9, 1.2, 0.6},
+  }
+  for i, d in ipairs(list) do
+    local fc = face(d[1])
+    X.drawing(F, d[2], fc * CF(d[3], d[4], 0), d[5], {w = 0.22, seed = i})
+  end
+  -- doodles on the paving (flowers, a hopscotch-like ladder of houses, a sun)
+  local S = K.O.sq
+  for i, p in ipairs({V3(-30, 0.37, 30), V3(-36, 0.37, 18), V3(26, 0.37, -26), V3(8, 0.37, 36), V3(-12, 0.37, -30)}) do
+    X.drawing(F, (i % 2 == 0) and "sun" or "flower", CF(S + p) * ANG(rad(90), 0, 0) * ANG(0, 0, rad(i * 50)), 1.1, {w = 0.24, seed = 20 + i})
+  end
+  return "doodles " .. #F:GetChildren()
+end
+
+local STEPS = {"terrain", "plateau", "square", "town", "roads", "fields", "far", "doodles"}
 W.STEPS = STEPS
 function W.build(step) return W[step]() end
 function W.buildAll() local r = {}; for _, s in ipairs(STEPS) do r[#r + 1] = W[s]() end; return table.concat(r, "; ") end
