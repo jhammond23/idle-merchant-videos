@@ -264,11 +264,12 @@ function Lion.pose(m, p)
 	if typeof(st.face) == "Vector3" then
 		local d = headBase:PointToObjectSpace(st.face)
 		yaw = clamp(atan2(-d.X, -d.Z), -rad(70), rad(70))
-		tp = clamp(atan2(d.Y, sqrt(d.X * d.X + d.Z * d.Z)), -rad(25), rad(25)) * (1 - look)
+		-- aim the face at the target; the look-up is then added on top, so the face never turns past ~36 deg from it
+		tp = clamp(atan2(d.Y, sqrt(d.X * d.X + d.Z * d.Z)), -rad(40), rad(40))
 	end
 	-- looking up: the head tips back only ~40 deg (the drawn face must stay readable from the front); the body
 	-- rears up on its haunches and the pupils roll up to the top of the eye-whites
-	local headPitch = rad(40) * look - rad(30) * cow + tp + rad(3) * sin(2 * pi * t / 2.6)
+	local headPitch = rad(36) * look - rad(30) * cow + tp + rad(3) * sin(2 * pi * t / 2.6)
 	local headYaw = yaw + rad(16) * cow * (1 + 0.2 * sin(t * 1.3))
 	local head = headBase * CFrame.Angles(0, headYaw, 0) * CFrame.Angles(headPitch, 0, 0) * CFrame.new(0, 0, -1.0 * S)
 	local HS = S
