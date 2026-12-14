@@ -282,13 +282,14 @@ end
 ChalkLegs.dustEmitter = dustEmitter
 
 -- soft white chalk glow: one Highlight over a whole leg set (Roblox shows at most 31 Highlights at once)
-function ChalkLegs.glow(adornee, parent, fill, outline, color)
+ChalkLegs.EDGE = Color3.fromRGB(118, 134, 162)
+function ChalkLegs.glow(adornee, parent, fill, outline, color, edgeColor)
 	local h = Instance.new("Highlight")
 	h.Name = "ChalkGlow"
 	h.Adornee = adornee
 	h.FillColor = color or Color3.new(1, 1, 1)
 	h.FillTransparency = fill or 0.55
-	h.OutlineColor = color or Color3.new(1, 1, 1)
+	h.OutlineColor = edgeColor or ChalkLegs.EDGE
 	h.OutlineTransparency = outline or 0.4
 	h.DepthMode = Enum.HighlightDepthMode.Occluded
 	h.Parent = parent or adornee
@@ -508,7 +509,7 @@ function Leg:solve(a, P, C)
 	local wet = a.wet or 0
 	local redraw = a.redraw or 0
 	local rads = self.rads
-	local core = (#self.strands > 0) and lerp(1, 0.44, smooth(g / 0.1)) or 1
+	local core = (#self.strands > 0) and lerp(1, 0.5, smooth(g / 0.1)) or 1
 	for k = 0, n do
 		local u = k / n
 		local w = profile(s.seed, u)
@@ -533,8 +534,9 @@ function Leg:solve(a, P, C)
 			for _, ln in ipairs(self.strands) do ln:hide() end
 			for _, ln in ipairs(self.flicks) do ln:hide() end
 		else
-			for _, ln in ipairs(self.strands) do ln:setLook(self.main.color, self.main.baseT) end
-			strokeBundle(self.strands, pts, n, r, {rho0 = 0.5, rho1 = 1.0, r0 = 0.26, r1 = 0.46, turns = 1.3, a0 = -0.05, a1 = 0.06, b0 = 0.93, b1 = 1.05, seed = s.seed}, upto, ref, wet, P, C)
+			local shade = (self.main.color or ChalkLegs.WHITE):Lerp(Color3.fromRGB(196, 206, 224), 0.75)
+			for k, ln in ipairs(self.strands) do ln:setLook((k % 3 == 0) and shade or self.main.color, self.main.baseT) end
+			strokeBundle(self.strands, pts, n, r, {rho0 = 0.68, rho1 = 1.18, r0 = 0.26, r1 = 0.44, turns = 1.3, a0 = -0.05, a1 = 0.06, b0 = 0.93, b1 = 1.05, seed = s.seed}, upto, ref, wet, P, C)
 			-- stray short strokes flicking off the line
 			for k, ln in ipairs(self.flicks) do
 				local sd = s.seed + 91 * k
@@ -1039,7 +1041,7 @@ function ChalkLegs.attach(building, opts)
 	for i = 1, 4 do
 		ChalkLegs.newLeg(holder, {
 			i = i, hipL = hipL[i], topL = topL[i], edgeL = edgeL[i], l1 = L / 2, l2 = L / 2, r = r, seed = seed + i * 13.7,
-			n = lite and 8 or 14, lite = lite, dust = opts.dust or 6, strands = opts.strands or (lite and 3 or 5), flicks = opts.flicks or (lite and 1 or 2),
+			n = lite and 8 or 14, lite = lite, dust = opts.dust or 6, strands = opts.strands or (lite and 4 or 7), flicks = opts.flicks or (lite and 1 or 2),
 		}, style)
 	end
 	local cfg = {

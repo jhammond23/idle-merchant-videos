@@ -642,7 +642,7 @@ function WC.build(scale)
 			homes[idx] = V3(hip.X, 0, hip.Z)
 			CL.newLeg(legF, {
 				i = idx, hipL = hip, edgeL = face * sc, topL = (face + V3(0, 11, 0)) * sc, l1 = K.L / 2 * sc, l2 = K.L / 2 * sc, r = r,
-				seed = 3.7 + idx * 11.3, n = 22, lite = false, dust = 16, footW = 3.0 * r, footL = 5.0 * r, strands = 6, flicks = 2,
+				seed = 3.7 + idx * 11.3, n = 22, lite = false, dust = 16, footW = 3.0 * r, footL = 5.0 * r, strands = 9, flicks = 3,
 			}, style)
 		end
 	end
@@ -659,7 +659,7 @@ function WC.build(scale)
 		m:SetAttribute("home" .. i, homes[i])
 	end
 	for k, c in ipairs(contacts) do m:SetAttribute("contact" .. k, c) end
-	CL.glow(legF, m, 0.74, 0.5)
+	CL.glow(legF, m, 0.8, 0.45)
 	local fx = Instance.new("Folder")
 	fx.Name = "FX"
 	fx.Parent = m

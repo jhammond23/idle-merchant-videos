@@ -28,15 +28,16 @@ Lion.GOLD = Color3.fromRGB(255, 194, 52)
 Lion.GOLD_DEEP = Color3.fromRGB(236, 150, 34)
 
 -- strokes: name, segments, radius, draw order slot (0..1 start)
+-- strokes: name, segments, core radius, draw slot, extra scribble strokes around the core
 local STROKES = {
-	{"SpineL", 10, 0.5, 0.00}, {"SpineR", 10, 0.5, 0.02}, {"BellyL", 8, 0.45, 0.06}, {"BellyR", 8, 0.45, 0.08},
-	{"ChestL", 5, 0.45, 0.10}, {"ChestR", 5, 0.45, 0.11}, {"RumpL", 5, 0.45, 0.12}, {"RumpR", 5, 0.45, 0.13},
-	{"Ring1", 14, 0.38, 0.16}, {"Ring2", 14, 0.38, 0.18}, {"Ring3", 14, 0.38, 0.20},
-	{"Leg1", 8, 0.5, 0.24}, {"Leg2", 8, 0.5, 0.27}, {"Leg3", 8, 0.5, 0.30}, {"Leg4", 8, 0.5, 0.33},
+	{"SpineL", 10, 0.42, 0.00, 2}, {"SpineR", 10, 0.42, 0.02, 2}, {"BellyL", 8, 0.38, 0.06, 2}, {"BellyR", 8, 0.38, 0.08, 2},
+	{"ChestL", 5, 0.38, 0.10, 2}, {"ChestR", 5, 0.38, 0.11, 2}, {"RumpL", 5, 0.38, 0.12, 2}, {"RumpR", 5, 0.38, 0.13, 2},
+	{"Ring1", 14, 0.32, 0.16, 1}, {"Ring2", 14, 0.32, 0.18, 1}, {"Ring3", 14, 0.32, 0.20, 1},
+	{"Leg1", 8, 0.42, 0.24, 2}, {"Leg2", 8, 0.42, 0.27, 2}, {"Leg3", 8, 0.42, 0.30, 2}, {"Leg4", 8, 0.42, 0.33, 2},
 	{"Paw1", 6, 0.32, 0.36}, {"Paw2", 6, 0.32, 0.37}, {"Paw3", 6, 0.32, 0.38}, {"Paw4", 6, 0.32, 0.39},
-	{"Face", 16, 0.42, 0.44}, {"EarL", 6, 0.32, 0.50}, {"EarR", 6, 0.32, 0.51}, {"Nose", 4, 0.3, 0.53},
+	{"Face", 16, 0.36, 0.44, 1}, {"EarL", 6, 0.32, 0.50}, {"EarR", 6, 0.32, 0.51}, {"Nose", 4, 0.3, 0.53},
 	{"Mouth", 6, 0.28, 0.55}, {"BrowL", 3, 0.26, 0.56}, {"BrowR", 3, 0.26, 0.57},
-	{"Mane", 56, 0.36, 0.60}, {"Mane2", 40, 0.3, 0.70}, {"Tail", 10, 0.36, 0.80}, {"Tuft", 18, 0.3, 0.88},
+	{"Mane", 56, 0.36, 0.60}, {"Mane2", 40, 0.3, 0.70}, {"Tail", 10, 0.32, 0.80, 2}, {"Tuft", 18, 0.3, 0.88},
 }
 Lion.STROKES = STROKES
 
@@ -58,7 +59,10 @@ function Lion.build(scale)
 	lines.Name = "Lines"
 	lines.Parent = m
 	local style = {color = Lion.GOLD, material = Enum.Material.Salt, variant = CL.CHALK_VARIANT}
-	for _, s in ipairs(STROKES) do CL.newLine(lines, s[1], s[2], style) end
+	for _, s in ipairs(STROKES) do
+		CL.newLine(lines, s[1], s[2], style)
+		for k = 1, (s[5] or 0) do CL.newLine(lines, s[1] .. "_s" .. k, max(4, floor(s[2] * 0.7)), style) end
+	end
 	-- eyes: dark gold dots with a bright glint
 	local eyes = Instance.new("Model")
 	eyes.Name = "Eyes"
@@ -97,7 +101,13 @@ local function getRig(m)
 	local r = rigs[m]
 	if r then return r end
 	r = {sc = m:GetAttribute("Scale") or 1, root = m.Root, lines = {}, P = {}, C = {}, st = {}, rads = {}}
-	for _, s in ipairs(STROKES) do r.lines[s[1]] = CL.wrapLine(m.Lines[s[1]]) end
+	r.bundles = {}
+	for _, s in ipairs(STROKES) do
+		r.lines[s[1]] = CL.wrapLine(m.Lines[s[1]])
+		local b = {}
+		for k = 1, (s[5] or 0) do b[k] = CL.wrapLine(m.Lines[s[1] .. "_s" .. k]) end
+		r.bundles[s[1]] = b
+	end
 	r.eyes = m.Eyes
 	r.fill = m.Fill
 	r.anchors = m.Anchors
@@ -229,6 +239,14 @@ function Lion.pose(m, p)
 		end
 		local upto = seg01(draw, s[4], s[4] + 0.1)
 		lines[name]:set(pts, radii, upto, P, C)
+		local b = r.bundles[name]
+		if b and #b > 0 then
+			if upto <= 0.001 then
+				for _, ln in ipairs(b) do ln:hide() end
+			else
+				CL.strokeBundle(b, pts, #pts - 1, rad0, {rho0 = 0.8, rho1 = 1.5, r0 = 0.45, r1 = 0.75, turns = 1.1, a0 = -0.04, a1 = 0.08, b0 = 0.9, b1 = 1.04, seed = #name * 3.7 + (s[4] * 100)}, upto, body.RightVector, 0, P, C)
+			end
+		end
 	end
 	put("SpineL", L.spine) put("SpineR", R.spine) put("BellyL", L.belly) put("BellyR", R.belly)
 	put("ChestL", L.chest) put("ChestR", R.chest) put("RumpL", L.rump) put("RumpR", R.rump)
