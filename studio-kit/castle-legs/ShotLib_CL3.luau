@@ -299,8 +299,14 @@ mk(1146, "cl_noon", function(lt, dur, S, tt)
   return look(cam, f + V3(0, 60, -4)), 80
 end, {focus = 40, far = 0})
 
+-- 12-14 v2: the castle's place during the ripple (1147-1155): standing on main street by the square, the redrawn leg thick
+local function castleTown(tt)
+  return H.castlePose(CF(O + V3(0, 0, -30)) * ANG(0, pi, 0), {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, dust = 1, redraw = {0, 0, 1, 0}, wet = {0, 0, 1, 0}, mood = "happy", wag = 1, look = false, bridge = 0, tip = 0, wobble = 0})
+end
+L.castleTown = castleTown
 -- ===== 1147-1151: the ripple =====
 mk(1147, "cl_noon", function(lt, dur, S, tt)
+  castleTown(tt)
   H.park(S, {"Sister"})
   townRest()
   local b = house("OurHouse", {draw = sm(0, dur, lt) * 0.9, stand = 0, walk = 0, t = tt})
@@ -312,6 +318,7 @@ mk(1147, "cl_noon", function(lt, dur, S, tt)
   return look(cam, (hc * CF(-3, 0, 8)).Position), 52
 end, {focus = 30})
 mk(1148, "cl_noon", function(lt, dur, S, tt)
+  castleTown(tt)
   H.park(S, {"Sister"})
   townRest({OurHouse = true})
   local st = sm(T.house - 0.4, T.house + 0.9, tt)
@@ -340,6 +347,7 @@ riseShot(1151, "BellTower", T.bell, function(hc, lt, dur) return (hc * CF(2, 1, 
 
 -- ===== 1152-1153: every kid has chalk =====
 mk(1152, "cl_noon", function(lt, dur, S, tt)
+  castleTown(tt)
   H.park(S, {"Kid1", "Kid2", "Kid3", "Kid4", "Kid5", "Kid6", "Kid7", "Kid8"})
   townRest({OurHouse = true, Bakery = true, Windmill = true, BellTower = true})
   for _, nm in ipairs({"OurHouse", "Bakery", "Windmill", "BellTower"}) do house(nm, {draw = 1, stand = 1, walk = 0, t = tt}) end
@@ -358,6 +366,7 @@ mk(1152, "cl_noon", function(lt, dur, S, tt)
   return look(c + V3(14, 2.5, 22), c + V3(0, 3, 4)), 62
 end, {focus = 20})
 mk(1153, "cl_noon", function(lt, dur, S, tt)
+  castleTown(tt)
   H.park(S, {"Kid1", "Kid2", "Kid3", "Kid4", "Kid5", "Kid6", "Kid7", "Kid8"})
   local bs = allBuildings()
   for i, b in ipairs(bs) do
@@ -427,6 +436,7 @@ end, {focus = 200, far = 0, focusR = 600})
 
 -- ===== 1155: "and ran." -- guards run flat out; a walking house steps over them =====
 mk(1155, "cl_noon", function(lt, dur, S, tt)
+  castleTown(tt)
   H.park(S, {"Guard1", "Guard2", "Guard3", "Guard4"})
   local b = bld("House12") or allBuildings()[1]
   local hc = home(b)

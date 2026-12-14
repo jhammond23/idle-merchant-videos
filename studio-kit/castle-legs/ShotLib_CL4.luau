@@ -71,6 +71,7 @@ end
 -- ===== 1121: "and he drew a gold lion" -- the gold lines rise off the paving and wrap into the lion; it shakes its mane and roars =====
 local LC = SQ + V3(10, 0, -20)
 mk(1121, "cl_noon", function(lt, dur, S, tt)
+  standCastle(tt)
   H.park(S, {"Prince"})
   -- the flat outline from 1120 peels away as the standing lion is drawn
   local D = H.drawing("lionOutline", "lionOutline", CF(LC + V3(0, 0.37, 0)) * ANG(rad(90), 0, 0) * ANG(0, 0, rad(15)), 1.45, {w = 0.55, col = X.GOLD, seed = 3, mat = Enum.Material.Sand})
@@ -91,6 +92,7 @@ end, {focus = 20, far = 0.06})
 
 -- ===== 1122: "the size of a wagon." -- side wide: the lion beside the hay wagon, the same size; townsfolk scatter =====
 mk(1122, "cl_noon", function(lt, dur, S, tt)
+  standCastle(tt)
   H.park(S, {"Prince"})
   local wag = K.root():FindFirstChild("HayWagon", true)
   local wcf, wsz = CF(SQ + V3(30, 0, 30)), V3(10, 8, 22)

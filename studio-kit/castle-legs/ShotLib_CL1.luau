@@ -14,6 +14,12 @@ local P = H.P
 local act, pose, mix, add, knob = H.act, H.pose, H.mix, H.add, H.knob
 local mk = function(n, light, fn, o) return H.mk(L, n, light, fn, o) end
 local UP = V3(0, 1, 0)
+-- 12-14 v2: every town shot puts the castle where the story has it (1101 leaves it walking over the square):
+-- asleep on its hill before the rise (1102, 1103), standing on its hill after it (1112-1120)
+local function castleHome(tt, standing)
+  H.castlePose(H.HOME, {draw = standing and 1 or 0, stand = standing and 1 or 0, walk = 0, sit = 0, t = tt, eyes = standing and 1 or 0, wag = 0.2, dust = standing and 1 or 0, bridge = 0, tip = 0, wobble = 0, look = false, awake = standing and 1 or 0})
+end
+L.castleHome = castleHome
 
 -- a wall's face frame at ground level (local -Z = out of the wall, X = along it)
 local function wallFace(name)
@@ -24,6 +30,7 @@ L.wallFace = wallFace
 
 -- ===== 1102: "a kid draws with chalk" -- a kid finishes a chalk bird on the wall; it peels off and flies across the lens =====
 mk(1102, "cl_noon", function(lt, dur, S, tt)
+  castleHome(tt, false)
   H.park(S, {"Kid5"})
   local F = wallFace("BirdWall")
   local R, N = F.RightVector, F.LookVector
@@ -51,6 +58,7 @@ end, {focus = 9})
 
 -- ===== 1103: "comes alive." -- a chalk cat on the paving stretches, then trots between two laughing kids =====
 mk(1103, "cl_noon", function(lt, dur, S, tt)
+  castleHome(tt, false)
   H.park(S, {"Kid1", "Kid4"})
   local c = SQ + V3(-14, 0.36, 22)
   local base = CF(c) * ANG(rad(90), 0, 0)
@@ -67,6 +75,7 @@ end, {focus = 13})
 
 -- ===== 1112: "The king's own law says no kid may" -- crane down the law board to kids drawing tiny mice under it =====
 mk(1112, "cl_noon", function(lt, dur, S, tt)
+  castleHome(tt, true)
   H.park(S, {"Kid1", "Kid3", "Kid5"})
   local LB = CF(SQ + V3(-22, 0, -10))
   local face = LB * CF(0, 9.5, 0.33) * ANG(0, pi, 0)
@@ -91,6 +100,7 @@ end, {focus = 14})
 
 -- ===== 1113: "draw anything bigger than a cat." -- a chalk dog (bigger than the real cat beside it) wags; the cat hisses =====
 mk(1113, "cl_noon", function(lt, dur, S, tt)
+  castleHome(tt, true)
   H.park(S, {"Kid3", "Guard1", "Cat"})
   local F = wallFace("DoodleWall")
   local R, N = F.RightVector, F.LookVector
@@ -141,6 +151,7 @@ end
 L.swing, L.bucketCF = swing, bucketCF
 local LAWK = {"Guard1", "Guard2", "Kid2", "Kid6"}
 mk(1114, "cl_noon", function(lt, dur, S, tt)
+  castleHome(tt, true)
   H.park(S, LAWK)
   local hit = {0.62, 0.98}
   local wash = 0.5 * sm(hit[1], dur + 0.3, lt)
@@ -168,13 +179,14 @@ mk(1114, "cl_noon", function(lt, dur, S, tt)
   end
   -- the kid who still has chalk: in the near foreground, back to us, her chalk hidden behind her back
   local k = act(S, "Kid2")
-  if k then local q = spot(knob(10, 5.4), knob(11, -1.7)); H.place(k, q, F.Position + R * -1.5 + N * 1.5); pose(k, add(P.handsBack, {neck = {0.3, 0.15, 0}})); H.castFace(k, "scared", {x = 1}) end
+  if k then local q = spot(knob(10, 8.0), knob(11, -2.5)); H.place(k, q, F.Position + R * -1.5 + N * 1.5); pose(k, add(P.handsBack, {neck = {0.3, 0.15, 0}})); H.castFace(k, "scared", {x = 1}) end
   local k6 = act(S, "Kid6")
   if k6 then local q = spot(11, -4.6); H.place(k6, q, F.Position); pose(k6, P.gasp); H.castFace(k6, "scared", {x = 1}) end
   return look(camP + rt * 0.6 * (lt / dur), aimP), knob(12, 68)
 end, {focus = 15, far = 0.06, init = function(S) H.clearDrawings() end})
 H.SLOWMO[1114] = {k = 0.8}
 mk(1115, "cl_noon", function(lt, dur, S, tt)
+  castleHome(tt, true)
   H.park(S, {"Guard1", "Guard2", "Kid2"})
   local wash = 0.5 + 0.5 * sm(0, dur * 0.95, lt)
   local F = horse(S, tt, 0, wash)
@@ -205,6 +217,7 @@ end, {focus = 3, far = 0.12})
 
 -- ===== 1120: "Only the prince is allowed to draw big," -- gold strokes across the paving, seen from high overhead =====
 mk(1120, "cl_noon", function(lt, dur, S, tt)
+  castleHome(tt, true)
   H.park(S, {"Prince"})
   local c = SQ + V3(10, 0.37, -20)
   local base = CF(c) * ANG(rad(90), 0, 0) * ANG(0, 0, rad(15))
