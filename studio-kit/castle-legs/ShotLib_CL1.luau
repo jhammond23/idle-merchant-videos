@@ -188,7 +188,7 @@ H.SLOWMO[1114] = {k = 0.8}
 mk(1115, "cl_noon", function(lt, dur, S, tt)
   castleHome(tt, true)
   H.park(S, {"Guard1", "Guard2", "Kid2"})
-  local wash = 0.45 + 0.55 * sm(0, dur * 0.95, lt)
+  local wash = 0.12 + 0.8 * sm(0, dur, lt)
   local F = horse(S, tt, 0, wash)
   local R, N = F.RightVector, F.LookVector
   local pd = H.ensure("Puddle", function(f) return X.puddle(f, "Puddle", CF(F.Position + N * 1.8 + V3(0, 0.05, 0)), 6.5) end)
@@ -212,8 +212,8 @@ mk(1115, "cl_noon", function(lt, dur, S, tt)
   if k then local hc = k:FindFirstChild("HeldChalk"); if hc then hc.Size = V3(1.15, 0.32, 0.32) end end
   local kp = F.Position + R * knob(1, -1.6) + N * knob(2, 5.2)
   if k then H.place(k, kp, F.Position + R * -1.0); pose(k, add(P.handsBack, {neck = {0.35, 0, 0}})); H.castFace(k, "sad", {x = 1}) end
-  local cam = F.Position + R * knob(3, 5.5) + N * knob(4, 13 - 1.5 * lt) + UP * knob(5, 3.2)     -- b3: the dripping horse fills the frame, the kid small at the side
-  return look(cam, F.Position + R * knob(6, -0.8) + UP * lerp(knob(7, 5.0), knob(8, 3.6), lt / dur)), knob(9, 62)
+  local cam = F.Position + R * knob(3, 2.5) + N * knob(4, 15 - 1.5 * lt) + UP * knob(5, 3.6)     -- b3: the dripping horse fills the frame, the kid small at the side
+  return look(cam, F.Position + R * knob(6, 0.6) + UP * lerp(knob(7, 5.2), knob(8, 3.8), lt / dur)), knob(9, 64)
 end, {focus = 12, far = 0.05})
 
 -- ===== 1120: "Only the prince is allowed to draw big," -- gold strokes across the paving, seen from high overhead =====
