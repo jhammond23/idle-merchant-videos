@@ -1056,12 +1056,12 @@ function CA.clKing(par, pos, face, o)
   CA.panelSkirt(m, "LowerTorso", l.Y * 0.45, math.max(l.X, l.Z) * 0.64, l.Y * 0.95 + legL * 0.98, 8, 26, W, {trim = BL, name = "Gown", inner = W2, col2 = C(150, 180, 236)})
   -- b3: blue pyjama stripes over the belly and chest, and a floppy striped nightcap with a pompom under the crooked crown
   local SB = C(150, 180, 236)
-  for k = -2, 2 do local st = part(m, "Stripe", V3(u.X * 0.09, u.Y * 1.0, 0.06), CF(), SB, M.Fabric); CA.weld(m, "UpperTorso", st, CF(k * u.X * 0.22, -u.Y * 0.28, -u.Z * 0.12 - u.Z * 1.35 / 2 * math.cos(k * 0.42) - 0.02)) end
+  -- (chest stripes tried: read as fringe; dropped)
   local hs = sz(m, "Head")
   local hdp = m:FindFirstChild("FaceHead") and "FaceHead" or "Head"
-  local capC = {SB, W}
-  local prev = CF(0, hs.Y * 0.38, 0.05)
-  local seg = {{hs.X * 1.08, hs.Y * 0.42, 0}, {hs.X * 0.82, hs.Y * 0.4, 28}, {hs.X * 0.56, hs.Y * 0.38, 38}, {hs.X * 0.34, hs.Y * 0.36, 40}}
+  local capC = {C(70, 110, 200), SB}
+  local prev = CF(0, hs.Y * 0.44, 0.05)
+  local seg = {{hs.X * 0.98, hs.Y * 0.2, 0}, {hs.X * 0.74, hs.Y * 0.3, 55}, {hs.X * 0.5, hs.Y * 0.34, 40}, {hs.X * 0.3, hs.Y * 0.34, 30}}
   local cf = prev
   for k, sgm in ipairs(seg) do
     cf = cf * ANG(0, 0, rad(sgm[3]))
