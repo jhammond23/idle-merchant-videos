@@ -219,9 +219,8 @@ local function clearDir(S, key, f, h, reach, pref)
   prm.FilterDescendantsInstances = {H.castle(), workspace:FindFirstChild("Stage"), X.folder(), workspace.Terrain}
   local best, bf, bs
   for k = 0, 23 do
-    local a = rad(k * 15); local dir = V3(sin(a), 0, cos(a)); local o = f + UP * h
-    local r = workspace:Raycast(o, dir * reach, prm)
-    local free = r and (r.Position - o).Magnitude or reach
+    local a = rad(k * 15); local dir = V3(sin(a), 0, cos(a)); local free = reach
+    for _, hh in ipairs({1.5, h, 9, 14}) do local o = f + UP * hh; local r = workspace:Raycast(o, dir * reach, prm); if r then free = math.min(free, (r.Position - o).Magnitude) end end
     local sc = free + dir:Dot(pref) * reach * 0.25
     if not bs or sc > bs then best, bf, bs = dir, free, sc end
   end
@@ -325,18 +324,18 @@ end, {focus = 6, far = 0.25})
 -- 1145: "She drew the wet leg back on," -- she sweeps a huge chalk line up the dripping leg
 mk(1145, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Sister", "Guard1", "Guard2"})
-  local rd = sm(T.redraw - 0.1, T.redraw + 1.8, tt)
+  local rd = sm(71.85, 73.4, tt)
   local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(rd), wobble = 0.2 * (1 - rd), mood = "surprised"})
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
   local s = act(S, "Sister")
   local dC, free = clearDir(S, "_cd", f, 4, 30, V3(0, 0, 1))              -- b3 v2: the open, sunlit side of the foot
   local rC = dC:Cross(UP)
-  local dist = math.min(15, free - 2)
-  local sp = f + dC * 3.2 + rC * 1.4
+  local dist = math.min(17, free - 2)
+  local sp = f + dC * 6.5 + rC * 1.5
   if s then H.place(s, sp, f + rC * 0.5); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.5, lt / dur))); H.castFace(s, "sure", {x = 1}) end
-  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + dC * (dist - 3 - i) + rC * (-5 - i * 3); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
-  local cam = f + dC * dist + rC * (3 - 1.5 * lt) + UP * 3.2
-  return look(cam, f + dC * 2 + UP * (4 + 14 * rd)), 64
+  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + dC * (8 + i * 2) + rC * (-9 - i * 3); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
+  local cam = f + dC * dist + rC * (2.5 - 1.0 * lt) + UP * 2.2
+  return look(cam, f + dC * 5 + UP * (4 + 8 * rd)), 74
 end, {focus = 20})
 mk(1146, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})

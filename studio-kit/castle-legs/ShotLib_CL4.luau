@@ -35,7 +35,7 @@ local function lion(S)
   local m = LM.build(1); m.Parent = X.sub("Shot"); S._lion = m
   return m
 end
-local function poseLion(m, cf, p) if not m then return end; m:PivotTo(cf); pcall(Lion().pose, m, p) end
+local function poseLion(m, cf, p) if not m then return end; m:PivotTo(cf * CFrame.new(0, 0, (p and p.charge) or 0)); pcall(Lion().pose, m, p) end   -- b3: charge already moves the body along -Z
 local function goldPuff(S, key, at, n)
   local a = S["_gp" .. key]
   if not a then a = X.puffEmitter(X.sub("Shot"), "GoldPuff" .. key, X.GOLD, 2.2); S["_gp" .. key] = a end
@@ -157,30 +157,31 @@ end, {focus = 13, far = 0.04, focusR = 200})
 
 -- ===== 1125: "and up," -- the lion's eyeline: the legs, the knees, the castle's torn underside above =====
 mk(1125, "cl_noon", function(lt, dur, S, tt)
-  H.park(S, {})
-  local cm = standCastle(tt)
+  -- b3 v2: "and up," -- in front of the lion, low, past the hero's shoulder: its face tips up, eyes rolling up
+  H.park(S, {"Hero"})
+  standCastle(tt)
+  hero(S, "grin")
   local d = chargeD(tt)
   local lp = lionAt(d)
   local m = lion(S)
-  poseLion(m, CFrame.lookAt(lp, lp + LDIR), {t = tt, draw = 1, charge = d, lookUp = Lion() and Lion().steps(lookU(tt)) or 0, cower = 0, roar = 0})
-  local eye = lp + UP * knob(1, 13) + LDIR * knob(2, 9.5)
-  local belly = PL + V3(knob(3, 8), knob(4, 108), knob(5, 18))
-  local tilt = lerp(0.82, 1, sm(0, dur, lt))
-  return look(eye, eye:Lerp(belly, tilt)), knob(6, 74)
-end, {focus = 120, far = 0, focusR = 300})
+  local cam = lp + LDIR * 21 + LRT * 6 + UP * 2.2
+  local lu = Lion() and Lion().steps(lookU(tt)) or 0
+  poseLion(m, CFrame.lookAt(lp, lp + LDIR), {t = tt, draw = 1, charge = d, lookUp = lu, cower = 0, roar = 0, face = cam})
+  return look(cam, lp + LDIR * 7 + UP * (9 + 5 * lu)), 56
+end, {focus = 15, far = 0.04, focusR = 60})
 
--- ===== 1126: "and up." -- worm's-eye straight up the castle's front: the window eyes glow and look DOWN at us =====
 mk(1126, "cl_noon", function(lt, dur, S, tt)
-  H.park(S, {"King"})
-  local cam = PL + V3(knob(1, 4), 0, knob(2, 58))
-  cam = V3(cam.X, ground(cam.X, cam.Z) + 1.2, cam.Z)
-  local cm = standCastle(tt, {look = cam, mood = "proud", wag = 0.6})
-  if cm then pcall(H.wc().pose, cm, {eyes = 1, lookY = -1}) end
-  if okL2 and L2.kingAtWindow then L2.kingAtWindow(S, cm, {face = "surprised", pose = P.leanOut}) end
-  local eL, eR = wcAtt(cm, "EyeL"), wcAtt(cm, "EyeR")
-  local eyes = (eL and eR) and (eL + eR) / 2 or (PL + V3(0, 150, 44))
-  return look(cam, eyes + V3(0, lerp(-6, 4, sm(0, dur, lt)), 0)) * ANG(0, 0, rad(lerp(-4, 4, lt / dur))), knob(3, 76)
-end, {focus = 150, far = 0, focusR = 400})
+  -- b3 v2: "and up." -- close on the lion's face at the top of its look-up, eyes wide, the white legs looming behind
+  H.park(S, {})
+  standCastle(tt)
+  local d = chargeD(tt)
+  local lp = lionAt(d)
+  local m = lion(S)
+  local cam = lp + LDIR * 13 + LRT * 3.5 + UP * 1.6
+  local lu = Lion() and Lion().steps(lookU(tt)) or 0
+  poseLion(m, CFrame.lookAt(lp, lp + LDIR), {t = tt, draw = 1, charge = d, lookUp = lu, cower = 0, roar = 0, face = cam})
+  return look(cam - LDIR * 0.6 * lt, lp + LDIR * 7 + UP * (11 + 4 * lu)), 50
+end, {focus = 8, far = 0.04, focusR = 40})
 
 -- ===== 1127: "The lion hid behind the prince like a scared kitten." -- it backs off and cowers behind the (much smaller) prince =====
 mk(1127, "cl_noon", function(lt, dur, S, tt)
