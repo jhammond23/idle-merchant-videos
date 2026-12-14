@@ -560,9 +560,10 @@ mk(1155, "cl_noon", function(lt, dur, S, tt)
     local g = act(S, "Guard" .. i)
     if g then local dist = (tt - 89) * 22 + i * 3; local p = O + V3(-6 + i * 3, 0, 140 - dist); H.place(g, p, p + V3(0, 0, -10)); H.runAt(g, dist, "run", {rs = {1.6, 0, 0.6}, ls = {1.6, 0, -0.6}}); H.castFace(g, "scared", {x = 1}) end
   end
-  local cam = O + V3(16, 60, 150)
-  return look(cam, O + V3(0, 0, 118)), 58
-end, {focus = 60, far = 0})
+  local gz = 140 - ((tt - 89) * 22 + 7.5)            -- b4: low, ahead of the running guards, the walking house looming behind them (was a top-down street)
+  local cam = O + V3(3.5, 2.6, gz - 15)
+  return look(cam, O + V3(0, 7, gz + 12)), 62
+end, {focus = 16, far = 0.03, focusR = 30})
 
 -- ===== 1156-1157: the drawbridge tongue and the slide into the hay (the castle back home on its plateau) =====
 local HAY = K.O.plat + V3(4, 0, 50)
