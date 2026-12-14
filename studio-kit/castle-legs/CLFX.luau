@@ -326,14 +326,14 @@ function X.setWater(F, a, b, u, s, arc)
 end
 -- ===== a thrown stream of water (12-14 v2): a continuous arc of clear blue segments with a white foam core, widening as it flies =====
 function X.stream(par, name, n)
-  n = n or 16
+  n = n or 9
   local F = Instance.new("Model"); F.Name = name
   local segs = {}
   for i = 1, n do
     local w = Instance.new("Part"); w.Name = "Jet"; Instance.new("SpecialMesh", w).MeshType = Enum.MeshType.Sphere; w.Anchored = true; w.CanCollide = false; w.CanQuery = false; w.CanTouch = false; w.CastShadow = false
-    w.Material = M.SmoothPlastic; w.Color = C(160, 212, 245); w.Transparency = 0.42; w.Size = V3(1, 1, 1); w.CFrame = CF(0, -500, 0); w.Parent = F
+    w.Material = M.SmoothPlastic; w.Color = C(168, 214, 246); w.Transparency = 0.25; w.Size = V3(1, 1, 1); w.CFrame = CF(0, -500, 0); w.Parent = F
     local f = Instance.new("Part"); f.Name = "Foam"; Instance.new("SpecialMesh", f).MeshType = Enum.MeshType.Sphere; f.Anchored = true; f.CanCollide = false; f.CanQuery = false; f.CanTouch = false; f.CastShadow = false
-    f.Material = M.SmoothPlastic; f.Color = C(242, 250, 255); f.Transparency = 0.3; f.Size = V3(1, 1, 1); f.CFrame = CF(0, -500, 0); f.Parent = F
+    f.Material = M.SmoothPlastic; f.Color = C(244, 250, 255); f.Transparency = 0.12; f.Size = V3(1, 1, 1); f.CFrame = CF(0, -500, 0); f.Parent = F
     segs[i] = {w, f}
   end
   local head = Instance.new("Part"); head.Name = "Head"; head.Anchored = true; head.CanCollide = false; head.CanQuery = false; head.CanTouch = false; head.Transparency = 1; head.Size = V3(0.4, 0.4, 0.4); head.Parent = F
@@ -355,7 +355,7 @@ function X.setStream(S, a, b, u, w, arc, len)
     local L = (p1 - p0).Magnitude
     if vis and L > 0.02 then
       local ww = w * (0.45 + 0.75 * (x0 + x1) / 2) * (1 - 0.35 * (1 - (i / n)) * (u > 1 and 1 or 0))
-      sg[1].Size = V3(L * 1.9, ww, ww * 0.8); sg[2].Size = V3(L * 1.7, ww * 0.42, ww * 0.34)
+      sg[1].Size = V3(L * 1.5, ww, ww * 0.8); sg[2].Size = V3(L * 1.4, ww * 0.45, ww * 0.36)
       local cf = CFrame.lookAt((p0 + p1) / 2, p1) * ANG(0, rad(90), 0)
       Pl[#Pl + 1] = sg[1]; Cl[#Cl + 1] = cf; Pl[#Pl + 1] = sg[2]; Cl[#Cl + 1] = cf * CF(0, ww * 0.12, 0)
     else

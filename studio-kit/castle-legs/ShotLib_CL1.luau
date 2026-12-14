@@ -177,6 +177,7 @@ mk(1114, "cl_noon", function(lt, dur, S, tt)
     end
   end
   local k = act(S, "Kid2")
+  if k then local hc = k:FindFirstChild("HeldChalk"); if hc then hc.Size = V3(1.15, 0.32, 0.32) end end
   if k then local q = F.Position + R * knob(3, 0.8) + N * knob(4, 9.0); H.place(k, q, F.Position + R * 1.0); pose(k, add(P.handsBack, {neck = {0.3, 0.1, 0}})); H.castFace(k, "scared", {x = 1}) end
   local cam = F.Position + N * knob(5, 24) + R * (knob(6, 0.4) + 0.5 * lt / dur) + UP * knob(7, 8)
   return look(cam, F.Position + N * 1 + R * 0.4 + UP * knob(8, 5.8)), knob(9, 70)
@@ -206,6 +207,7 @@ mk(1115, "cl_noon", function(lt, dur, S, tt)
   end
   -- her hands behind her back, the chalk stick held tight (foreground), the horse dripping off the wall above
   local k = act(S, "Kid2")
+  if k then local hc = k:FindFirstChild("HeldChalk"); if hc then hc.Size = V3(1.15, 0.32, 0.32) end end
   local kp = F.Position + R * knob(1, -1.6) + N * knob(2, 5.2)
   if k then H.place(k, kp, F.Position + R * -1.0); pose(k, add(P.handsBack, {neck = {0.35, 0, 0}})); H.castFace(k, "sad", {x = 1}) end
   local cam = kp + R * knob(3, 0.7) + N * knob(4, 2.6) + UP * knob(5, 1.2)
