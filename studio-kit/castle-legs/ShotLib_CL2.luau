@@ -38,22 +38,22 @@ L.kingAtWindow = kingAtWindow
 -- ===== 1101 FRAME 0: low beside the kid, chalk raised; the castle mid-step over the town, a leg lifting, the king tiny in his window =====
 mk(1101, "cl_f0", function(lt, dur, S, tt)
   H.park(S, {"Hero", "King"})
-  local root = CF(SQ + V3(knob(1, 0), 0, knob(2, -70))) * ANG(0, pi, 0)
-  local d0 = knob(3, 30)
+  local root = CF(SQ + V3(knob(1, 0), 0, knob(2, -15))) * ANG(0, pi, 0)
+  local d0 = knob(3, 15)
   local m = H.castlePose(root, {draw = 1, stand = 1, sit = 0, walk = d0 + lt * knob(4, 9), t = tt, eyes = 1, wag = 0.6, dust = 1, bridge = 0, tip = 0, wobble = 0})
   kingAtWindow(S, m, {face = "angry", pose = P.shoutFist})
   local h = act(S, "Hero")
-  local hp = SQ + V3(knob(5, 3), 0, knob(6, 40))
-  local camP = hp + V3(knob(7, -2.6), knob(8, 1.5), knob(9, 4.2))
+  local hp = SQ + V3(knob(5, 3), 0, knob(6, 190))
+  local camP = hp + V3(knob(7, 2.4), knob(8, 1.2), knob(9, 7.6))
   if h then
-    H.place(h, hp, hp + V3(knob(10, -1.6), 0, -4))
-    pose(h, add(P.chalkUp, {neck = {0.05, rad(knob(11, -40)), 0}, waist = {0, rad(knob(12, -18)), 0}}))
+    H.place(h, hp, hp + V3(knob(10, 4), 0, -4))
+    pose(h, add(P.chalkUp, {neck = {0.05, rad(knob(11, -70)), 0}, waist = {0, rad(knob(12, -25)), 0}}))
     H.heroFace(h, "grin", {look = Vector2.new(-0.4, 0.1)})
   end
-  local aim = hp + V3(knob(13, 2), knob(14, 22), knob(15, -30))
+  local aim = hp + V3(knob(13, -1), knob(14, 40), knob(15, -100))
   local push = 1 - 0.06 * (lt / dur)
   local cam = aim + (camP - aim) * (1 + (push - 1) * 0.3)
-  return look(cam, aim), knob(16, 84) * push
+  return look(cam, aim), knob(16, 74) * push
 end, {focus = 6, far = 0.05, focusR = 400})
 
 -- ===== 1104: "I drew legs on the king's castle." -- crane down the castle's front to the kid at the wall's foot =====
