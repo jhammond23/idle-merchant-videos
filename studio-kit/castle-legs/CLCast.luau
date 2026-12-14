@@ -1022,7 +1022,7 @@ function CA.clKing(par, pos, face, o)
   -- the nightgown: a long gown to the ankles with a blue hem stripe, a collar with blue trim, four buttons, blue cuffs on the sleeves
   local legL = sz(m, "LeftUpperLeg").Y + sz(m, "LeftLowerLeg").Y
   local BL = C(70, 100, 190)
-  CA.panelSkirt(m, "LowerTorso", l.Y * 0.45, math.max(l.X, l.Z) * 0.66, l.Y * 0.5 + legL * 0.93, 5, 24, W, {trim = BL, name = "Gown", inner = W2})
+  CA.panelSkirt(m, "LowerTorso", l.Y * 0.45, math.max(l.X, l.Z) * 0.64, l.Y * 0.95 + legL * 0.98, 8, 26, W, {trim = BL, name = "Gown", inner = W2})
   local cr = part(m, "Collar", V3(0.22, math.max(u.X, u.Z) * 0.66, math.max(u.X, u.Z) * 0.66), CF(), W, M.Fabric, CYLT); CA.weld(m, "UpperTorso", cr, CF(0, u.Y * 0.48, 0) * ANG(0, 0, rad(90)))
   local ct = part(m, "CollarTrim", V3(0.1, math.max(u.X, u.Z) * 0.7, math.max(u.X, u.Z) * 0.7), CF(), BL, M.Fabric, CYLT); CA.weld(m, "UpperTorso", ct, CF(0, u.Y * 0.58, 0) * ANG(0, 0, rad(90)))
   for k = 0, 3 do local bt = K.ball(m, "Button", 0.26, V3(), C(236, 196, 80), M.Foil); bt.Anchored = false; CA.weld(m, "UpperTorso", bt, CF(0, u.Y * (0.3 - k * 0.32), -u.Z * 0.5 - u.Z * 0.35 * (k >= 2 and 1.2 or 0.6))) end
