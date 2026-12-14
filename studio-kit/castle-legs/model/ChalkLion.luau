@@ -90,7 +90,7 @@ function Lion.build(scale)
 		a.Parent = att
 	end
 	att.Parent = m
-	CL.glow(lines, m, 0.75, 0.45, Lion.GOLD)
+	CL.glow(lines, m, 0.75, 0.45, Lion.GOLD, Color3.fromRGB(176, 104, 28))
 	Lion.pose(m, {t = 0, draw = 1, charge = 0, lookUp = 0, cower = 0, roar = 0, fill = 0.35, glow = 1})
 	return m
 end
