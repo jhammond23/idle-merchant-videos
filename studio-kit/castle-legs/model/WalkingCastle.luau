@@ -605,7 +605,7 @@ function WC.build(scale)
 	legF.Name = "Legs"
 	legF.Parent = m
 	local r = K.legR * sc
-	local style = {color = CL.WHITE, material = M.Plaster, variant = CL.CHALK_VARIANT}
+	local style = {color = CL.WHITE, material = M.Salt, variant = CL.CHALK_VARIANT}
 	local hips, homes = {}, {}
 	local idx = 0
 	for _, sz in ipairs({-1, 1}) do

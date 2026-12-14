@@ -948,7 +948,7 @@ function ChalkLegs.attach(building, opts)
 	root.Parent = holder
 	holder.PrimaryPart = root
 	local lite = opts.lite ~= false
-	local style = {color = ChalkLegs.WHITE, material = Enum.Material.Plaster, variant = ChalkLegs.CHALK_VARIANT}
+	local style = {color = ChalkLegs.WHITE, material = Enum.Material.Salt, variant = ChalkLegs.CHALK_VARIANT}
 	for i = 1, 4 do
 		ChalkLegs.newLeg(holder, {
 			i = i, hipL = hipL[i], topL = topL[i], edgeL = edgeL[i], l1 = L / 2, l2 = L / 2, r = r, seed = seed + i * 13.7,
