@@ -378,8 +378,8 @@ mk(918, "au_noon", function(lt, dur, S, t)
   H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.3})
   H.crowd(t, "laugh", {at = at})
   local u = sm(0, dur, lt)
-  local cam = H.PRINCE + toH * lerp(H.knob(1, 4.5), 4.1, u) + sideV * H.knob(2, -0.2) + V3(0, H.knob(3, 3.9), 0)
-  return roll(look(cam, H.PRINCE + V3(0, H.knob(5, 3.8), 0)), H.knob(8, 6)), H.knob(7, 50), 0.0016
+  local cam = H.PRINCE + toH * lerp(H.knob(1, 4.4), 4.1, u) + sideV * H.knob(2, 1.9) + V3(0, H.knob(3, 3.9), 0)
+  return roll(look(cam, H.PRINCE + V3(0, H.knob(5, 3.85), 0)), H.knob(8, 6)), H.knob(7, 48), 0.0016
 end, {far = 0.3, focus = 4.3, focusR = 2.5})
 
 -- ===================== Gate 3: the rest of the ladder (903 905 906 908 911 912) =====================
@@ -606,8 +606,8 @@ mk(917, "au_noon", function(lt, dur, S, t)
   H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.3})
   H.crowd(t, "laugh", {at = O + V3(-0.2, 0, 3.4)})
   local u = sm(0, dur, lt)
-  local cam = mid + toD * lerp(H.knob(1, 6.2), 5.7, u) + V3(0, H.knob(2, 5.0), 0)
-  return look(cam, mid + V3(0, H.knob(5, 3.4), 0)), H.knob(7, 52), 0.0015
+  local cam = mid + toD * lerp(H.knob(1, 6.2), 5.7, u) + V3(0, H.knob(2, 4.6), 0)
+  return look(cam, mid + V3(0, H.knob(5, 3.6), 0)), H.knob(7, 47), 0.0015
 end, {far = 0.35, focus = 6.1, focusR = 2.4, camClear = 2})
 
 -- 919 I shrugged, put my hands in my pockets (close-up, eye level, slow push; half a second of being overlooked)
