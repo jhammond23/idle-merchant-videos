@@ -161,12 +161,12 @@ local function fourLines(S, st, tt)
     local function at(y)
       local k = (yT - y) / Lh
       local wx = wr * 0.42 * sin(k * 7.5 - tt * 11 + i) * (0.35 + 0.65 * k)
-      local wz = sw * 0.5 * sin(math.pi * clamp(k, 0, 1))
+      local wz = sw * 0.3 * sin(math.pi * clamp(k, 0, 1))
       return V3(x0 + wx, y, zf + 0.04 + wz)
     end
-    local w = FL.w * (1 + 1.2 * sw)
+    local w = FL.w * (1 + 0.6 * sw)
     local d0 = S._flP[i][0][2]
-    if u <= 0.001 then d0.Transparency = 1 else d0.Transparency = 0; d0.Size = V3(0.06 + 0.2 * sw, w * 1.08, w * 1.08); d0.CFrame = CF(at(yT)) * ANG(0, -pi / 2, 0) end
+    if u <= 0.001 then d0.Transparency = 1 else d0.Transparency = 0; d0.Size = V3(0.06 + 0.12 * sw, w * 1.08, w * 1.08); d0.CFrame = CF(at(yT)) * ANG(0, -pi / 2, 0) end
     for j = 1, FL.n do
       local c, d = S._flP[i][j][1], S._flP[i][j][2]
       local ya = yT - (j - 1) * Lh / FL.n
@@ -177,8 +177,8 @@ local function fourLines(S, st, tt)
         local pa, pb = at(ya), at(yb)
         local mid = (pa + pb) / 2; local len = (pa - pb).Magnitude
         local cf = CFrame.lookAt(mid, mid + V3(0, 0, 1), (pa - pb).Unit)
-        c.Size = V3(w, len, 0.06 + 0.2 * sw); c.CFrame = cf; c.Transparency = 0
-        d.Size = V3(0.06 + 0.2 * sw, w, w); d.CFrame = CF(pb) * ANG(0, -pi / 2, 0); d.Transparency = 0
+        c.Size = V3(w, len, 0.06 + 0.12 * sw); c.CFrame = cf; c.Transparency = 0
+        d.Size = V3(0.06 + 0.12 * sw, w, w); d.CFrame = CF(pb) * ANG(0, -pi / 2, 0); d.Transparency = 0
       end
     end
   end
@@ -191,7 +191,7 @@ local function flKid(S, target, lt, o)
   local h = act(S, "Hero"); if not h then return end
   local xs, yT, yB, zf, gy = flGeo()
   local base = o.base or V3(xs(o.bi or o.i or 1) + 1.45, gy - 0.9, zf + 1.05)
-  S._off = S._off or V3(); S._rx = S._rx or 1.2
+  S._off = S._off or V3(); S._rx = S._rx or 0
   local c = h:FindFirstChild("HeldChalk", true); local rh = h:FindFirstChild("RightHandSkin", true) or h:FindFirstChild("RightHand", true)
   if target and c and rh then
     local e1, e2 = c.CFrame * V3(c.Size.X / 2, 0, 0), c.CFrame * V3(-c.Size.X / 2, 0, 0)
@@ -200,7 +200,7 @@ local function flKid(S, target, lt, o)
     local off = S._off + V3(e.X, 0, e.Z) * 0.65
     if off.Magnitude > 2.6 then off = off.Unit * 2.6 end
     S._off = off
-    S._rx = clamp(S._rx + e.Y * 0.5, 0.1, 2.6)
+    S._rx = clamp(S._rx + e.Y * 0.5, -1.15, 1.5)   -- additive on drawLow rs 1.25
   end
   local pos = base + S._off
   local faceTo = pos + (o.dir or V3(-1, 0, -0.32)) * 10
@@ -218,17 +218,17 @@ local function flCast(S, tt) return H.castlePose(HOME, {draw = 0, stand = 0, wal
 mk(1104, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
   flCast(S, tt)
-  local u1 = clamp((lt - 0.45) / 1.35, 0, 1)
+  local u1 = clamp((lt - 0.6) / 1.2, 0, 1)
   local xs, yT, yB, zf = fourLines(S, {{u = u1}}, tt)
   local tgt = V3(xs(1), yT - u1 * (yT - yB) + ((u1 <= 0) and 0.1 or 0), zf + 0.14)
   flKid(S, tgt, lt, {i = 1, bi = 0.6 + 0.4 * u1, face = "grin", yaw = 0.25})
   local sc = V3(xs(1) - 0.9, yB + 1.05, zf)
   local camE = sc + V3(-3.9, 0.9, 5.9)
-  local u = sm(-0.45, 1.05, lt)
-  local cam = camE + V3(-6, 38, 70) * (1 - u) ^ 1.6
+  local u = sm(-0.35, 1.15, lt)
+  local cam = camE + V3(-6, 38, 70) * (1 - u) ^ 1.3
   local aim = lerp(K.O.plat + V3(14, 30, 30), sc + V3(0.9, -0.2, 0), u)
   return look(cam, aim), lerp(62, 50, u)
-end, {focus = function(lt, dur) return lerp(70, 6, sm(-0.45, 1.05, lt)) end})
+end, {focus = function(lt, dur) return lerp(70, 6, sm(-0.35, 1.15, lt)) end})
 
 -- ===== 1105: "All it took was four white" -- b4: beside the strokes, the kid's chalk snaps down strokes two, three and four =====
 mk(1105, "cl_noon", function(lt, dur, S, tt)
@@ -242,7 +242,7 @@ mk(1105, "cl_noon", function(lt, dur, S, tt)
   local tgt = V3(xs(i), yT - u * (yT - yB) + ((u <= 0) and 0.1 or 0), zf + 0.14)
   local done = u4 >= 1
   flKid(S, (not done) and tgt or nil, lt, {i = i, bi = done and 4 or (i - 1 + u), face = done and "grin" or "focus", yaw = done and 0.45 or 0.2, lift = done and 0.1 or -0.1,
-    pose = done and add(P.drawLow, {rs = {2.2, 0, 0.3}, re = {0.3, 0, 0}}) or nil})
+    pose = done and add(P.drawLow, {rs = {1.0, 0, 0.3}, re = {-0.1, 0, 0}}) or nil})
   local sc = V3(xs(2.5), yB + 1.05, zf)
   local cam = sc + V3(-4.4 - 0.5 * lt, 1.0, 6.6)
   return look(cam, sc + V3(1.0, -0.35, 0)), 54
@@ -257,7 +257,7 @@ mk(1106, "cl_noon", function(lt, dur, S, tt)
   local xs, yT, yB, zf = fourLines(S, {{u = 1}, {u = 1}, {u = 1}, {u = 1, wr = wr, sw = sw}}, tt)
   local look4 = sm(0.75, 1.05, lt)
   flKid(S, nil, lt, {i = 4, face = (look4 > 0.5) and "joy" or "grin", yaw = lerp(0.5, -0.1, look4), lift = lerp(0.15, -0.05, look4),
-    pose = add(P.drawLow, {rs = {2.3 + 0.15 * sin(tt * 9), 0, 0.3}, re = {0.3, 0, 0}})})
+    pose = add(P.drawLow, {rs = {1.1 + 0.15 * sin(tt * 9), 0, 0.3}, re = {-0.1, 0, 0}})})
   local sc = V3(xs(2.5), yB + 1.1, zf)
   local pu = sm(0.3, 1.7, lt)
   local cam = sc + V3(lerp(-3.4, -2.6, pu), lerp(1.2, 0.9, pu), lerp(7.6, 5.8, pu))
