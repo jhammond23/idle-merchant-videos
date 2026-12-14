@@ -124,48 +124,140 @@ local function atLine(S, m, i, lt, o)
   return look(cam, p + nw * 2.0 + UP * (o.aimY or 2.8) + tw * 0.4 * sg), hp
 end
 
--- ===== 1104: "I drew legs on the king's castle." -- crane down the castle's front to the kid drawing at the tower's foot =====
+-- ===== b4 THE FOUR LINES (1104-1106): four fat white chalk strokes on the cream plinth at the foot of the front wall (between the
+-- gate and the front-left tower, sunny south face). The kid crouches on the tower side facing along the wall; his chalk tip is kept
+-- on the growing stroke end by feedback (body slides along the wall, arm pitch). Stroke 1 is nearest the camera, stroke 4 nearest him.
+local FL = {dx = 0.95, w = 0.44, n = 9}
+local function flGeo()
+  local pl = K.O.plat
+  local face = pl.Z + 33.8 + 0.06
+  return function(i) return pl.X + 22.45 + (i - 1) * FL.dx end, pl.Y + 2.72, pl.Y + 0.28, face, pl.Y
+end
+L.flGeo = flGeo
+-- st[i] = {u = drawn 0..1 (top down), wr = wriggle 0..1, sw = swell 0..1}; returns the world point of the active stroke end
+local function fourLines(S, st, tt)
+  local xs, yT, yB, zf = flGeo()
+  local F = S._flF
+  if not (F and F.Parent) then
+    F = K.folder("B4Lines", X.sub("Shot")); S._flF = F; S._flP = {}
+    for i = 1, 4 do
+      S._flP[i] = {}
+      for j = 1, FL.n do
+        local c = K.part(F, "L" .. i .. "_" .. j, V3(FL.w, 0.4, 0.14), CF(), Color3.fromRGB(255, 255, 255), Enum.Material.SmoothPlastic); c.CastShadow = true
+        local g = K.part(F, "G" .. i .. "_" .. j, V3(FL.w * 0.55, 0.4, 0.1), CF(), Color3.fromRGB(240, 240, 236), Enum.Material.Salt); g.Transparency = 0.25; g.CastShadow = false
+        S._flP[i][j] = {c, g}
+      end
+    end
+  end
+  local Lh = yT - yB
+  for i = 1, 4 do
+    local s = st[i] or {}
+    local u = clamp(s.u or 0, 0, 1); local wr = s.wr or 0; local sw = s.sw or 0
+    local x0 = xs(i)
+    local yEnd = yT - u * Lh
+    local function at(y)
+      local k = (yT - y) / Lh
+      local wx = wr * 0.42 * sin(k * 7.5 - tt * 11 + i) * (0.35 + 0.65 * k)
+      local wz = sw * 0.55 * sin(math.pi * clamp(k, 0, 1))
+      return V3(x0 + wx + 0.05 * sin(k * 9 + i * 2.1), y, zf + 0.07 + wz)
+    end
+    for j = 1, FL.n do
+      local c, g = S._flP[i][j][1], S._flP[i][j][2]
+      local ya = yT - (j - 1) * Lh / FL.n
+      local yb = yT - j * Lh / FL.n
+      if u <= 0.001 or ya <= yEnd + 0.01 then c.Transparency = 1; g.Transparency = 1
+      else
+        yb = math.max(yb, yEnd)
+        local pa, pb = at(ya + 0.04), at(yb - 0.04)
+        local mid = (pa + pb) / 2; local len = (pa - pb).Magnitude
+        local w = FL.w * (1 + 1.3 * sw) * (1 + 0.08 * sin(j * 1.7 + i))
+        local cf = CFrame.lookAt(mid, mid + V3(0, 0, 1), (pa - pb).Unit)
+        c.Size = V3(w, len, 0.14 + 0.25 * sw); c.CFrame = cf; c.Transparency = 0
+        g.Size = V3(w * 0.5, len * 0.9, 0.1); g.CFrame = cf * CF(w * 0.28 * ((j % 2 == 0) and 1 or -1), 0, 0.06 + 0.12 * sw); g.Transparency = 0.3
+      end
+    end
+  end
+  return xs, yT, yB, zf
+end
+L.fourLines = fourLines
+-- the crouching kid drawing; target = world point for the chalk tip (nil = no drawing: o.pose); returns the head position
+local function flKid(S, target, lt, o)
+  o = o or {}
+  local h = act(S, "Hero"); if not h then return end
+  local xs, yT, yB, zf, gy = flGeo()
+  local base = o.base or V3(xs(o.bi or o.i or 1) + 1.75, gy - 0.9, zf + 1.05)
+  S._off = S._off or V3(); S._rx = S._rx or 1.2
+  local c = h:FindFirstChild("HeldChalk", true); local rh = h:FindFirstChild("RightHandSkin", true) or h:FindFirstChild("RightHand", true)
+  if target and c and rh then
+    local e1, e2 = c.CFrame * V3(c.Size.X / 2, 0, 0), c.CFrame * V3(-c.Size.X / 2, 0, 0)
+    local tip = ((e1 - rh.Position).Magnitude > (e2 - rh.Position).Magnitude) and e1 or e2
+    local e = target - tip
+    local off = S._off + V3(e.X, 0, e.Z) * 0.65
+    if off.Magnitude > 2.6 then off = off.Unit * 2.6 end
+    S._off = off
+    S._rx = clamp(S._rx + e.Y * 0.5, 0.1, 2.6)
+  end
+  local pos = base + S._off
+  local faceTo = pos + (o.dir or V3(-1, 0, -0.32)) * 10
+  H.place(h, pos, faceTo)
+  local arm = target and {rs = {S._rx, 0, o.rz or 0.25}, re = {0.25, 0, 0}} or {}
+  pose(h, add(add(o.pose or P.drawLow, arm), {neck = {o.lift or -0.1, o.yaw or 0, 0}}))
+  H.heroFace(h, o.face or "focus", {look = o.look or Vector2.new(0, -0.2)})
+  local hd = h:FindFirstChild("Head"); return hd and hd.Position
+end
+L.flKid = flKid
+local function flCast(S, tt) return H.castlePose(HOME, {draw = 0, stand = 0, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0, bridge = 0, tip = 0, wobble = 0}) end
+
+-- ===== 1104: "I drew legs on the king's castle." -- b4: already craning down the castle's sunny front to the kid's chalk at the foot
+-- of the wall; stroke one (fat, white) is drawn top-down under his hand as the camera lands beside it =====
 mk(1104, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
-  local m = H.castlePose(HOME, {draw = 0.06 * sm(0.6, 1, lt / dur), stand = 0, sit = 0, walk = 0, t = tt, eyes = 0, wag = 0.2, dust = 0, bridge = 0, tip = 0, wobble = 0, awake = 0})
-  local p, nw, tw = lineSpot(m, 1)
-  local endCF, hp = atLine(S, m, 1, lt, {face = "grin", out = 1.2, side = 8, up = 3.0, aimY = 3.0})
-  local u = sm(0, 1, lt / dur)
-  local cam = endCF.Position + V3(lerp(-60, 0, u), lerp(120, 0, u), lerp(260, 0, u))
-  local aim = lerp(K.O.plat + V3(10, 45, 0), p + UP * 2.4 + tw * 0.9, u)
-  return look(cam, aim), lerp(60, 56, u)
-end, {focus = function(lt, dur) return lerp(200, 8, sm(0, 1, lt / dur)) end})
+  flCast(S, tt)
+  local u1 = clamp((lt - 0.45) / 1.35, 0, 1)
+  local xs, yT, yB, zf = fourLines(S, {{u = u1}}, tt)
+  local tgt = V3(xs(1), yT - u1 * (yT - yB) + ((u1 <= 0) and 0.1 or 0), zf + 0.14)
+  flKid(S, tgt, lt, {i = 1, bi = 0.6 + 0.4 * u1, face = "grin", yaw = 0.25})
+  local sc = V3(xs(1) - 0.9, yB + 1.05, zf)
+  local camE = sc + V3(-3.6, 1.1, 5.4)
+  local u = sm(-0.45, 1.05, lt)
+  local cam = camE + V3(-6, 38, 70) * (1 - u) ^ 1.6
+  local aim = lerp(K.O.plat + V3(14, 30, 30), sc + V3(0.6, 0.35, 0), u)
+  return look(cam, aim), lerp(62, 46, u)
+end, {focus = function(lt, dur) return lerp(70, 6, sm(-0.45, 1.05, lt)) end})
 
--- ===== 1105: "All it took was four white" -- close beside the chalk: line one grows under his hand, his face in frame =====
+-- ===== 1105: "All it took was four white" -- b4: beside the strokes, the kid's chalk snaps down strokes two, three and four =====
 mk(1105, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
-  local m = H.castlePose(HOME, {draw = lerp(0.04, 0.25, sm(0, 0.85, lt / dur)), stand = 0, walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0, bridge = 0, tip = 0, wobble = 0})
-  local cf = atLine(S, m, 1, lt, {face = "focus", out = 1.0, side = 9 - 1.2 * lt / dur, up = 3.0, aimY = 2.4})
-  return cf, 50
-end, {focus = 7})
+  flCast(S, tt)
+  local u2, u3, u4 = clamp((lt + 0.12) / 0.34, 0, 1), clamp((lt - 0.32) / 0.34, 0, 1), clamp((lt - 0.76) / 0.34, 0, 1)
+  local xs, yT, yB, zf = fourLines(S, {{u = 1}, {u = u2}, {u = u3}, {u = u4}}, tt)
+  local i, u = 2, u2
+  if u2 >= 1 then i, u = 3, u3 end
+  if u3 >= 1 then i, u = 4, u4 end
+  local tgt = V3(xs(i), yT - u * (yT - yB) + ((u <= 0) and 0.1 or 0), zf + 0.14)
+  local done = u4 >= 1
+  flKid(S, (not done) and tgt or nil, lt, {i = i, bi = done and 4 or (i - 1 + u), face = done and "grin" or "focus", yaw = done and 0.45 or 0.2, lift = done and 0.1 or -0.1,
+    pose = done and add(P.drawLow, {rs = {2.2, 0, 0.3}, re = {0.3, 0, 0}}) or nil})
+  local sc = V3(xs(2.5), yB + 1.05, zf)
+  local cam = sc + V3(-3.9 - 0.5 * lt, 1.25, 5.6)
+  return look(cam, sc + V3(0.55, 0.45, 0)), 50
+end, {focus = 6})
 
--- ===== 1106: "lines at the bottom of the wall." -- three snap cuts: lines two, three, four; the fourth swells and wriggles =====
+-- ===== 1106: "lines at the bottom of the wall." -- b4: four white strokes side by side, the kid grinning at us; the fourth stroke
+-- starts to wriggle and swell off the wall (push in) =====
 mk(1106, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
-  local seg = (lt < 0.42) and 1 or ((lt < 0.84) and 2 or 3)
-  local d = (seg == 1) and lerp(0.27, 0.5, lt / 0.42) or ((seg == 2) and lerp(0.52, 0.75, (lt - 0.42) / 0.42) or lerp(0.77, 1, sm(0.84, 1.15, lt)))
-  local wr = (seg == 3) and sm(1.0, 1.4, lt) or 0
-  local m = H.castlePose(HOME, {draw = d, stand = wr * (0.02 + 0.014 * sin(tt * 15)), walk = 0, sit = 0, t = tt, eyes = 0, awake = 0, wag = 0.1, dust = 0.3 * wr, bridge = 0, tip = 0, wobble = 0})
-  local li = ({2, 3, 4})[seg]
-  local cf
-  if seg < 3 then
-    cf = atLine(S, m, li, lt, {face = "focus", out = 1.0, side = (seg == 1) and 6 or -6, up = 2.6})
-  else
-    local u = sm(1.05, 1.5, lt)
-    local p, nw, tw = lineSpot(m, li)
-    local h = act(S, "Hero")
-    local hp = p + nw * lerp(1.7, 4.5, u) + tw * 1.3
-    if h then H.place(h, hp, lerp(p, hp + nw * 10, u)); pose(h, mix(add(P.point, {rs = {0.35 * sin(lt * 11), 0, 0}}), P.chalkUp, u)); H.heroFace(h, (u > 0.5) and "joy" or "focus", {look = Vector2.new(0, 0.2)}) end
-    local cam = p + nw * 9.5 - tw * 2.5 + UP * 2.2
-    cf = look(cam, p + nw * 2.5 + UP * 3.2)
-  end
-  return cf, (seg == 3) and 66 or 60
-end, {focus = 5})
+  flCast(S, tt)
+  local wr, sw = sm(0.55, 1.35, lt), sm(0.8, 1.7, lt)
+  local xs, yT, yB, zf = fourLines(S, {{u = 1}, {u = 1}, {u = 1}, {u = 1, wr = wr, sw = sw}}, tt)
+  local look4 = sm(0.75, 1.05, lt)
+  flKid(S, nil, lt, {i = 4, face = (look4 > 0.5) and "joy" or "grin", yaw = lerp(0.5, -0.1, look4), lift = lerp(0.15, -0.05, look4),
+    pose = add(P.drawLow, {rs = {2.3 + 0.15 * sin(tt * 9), 0, 0.3}, re = {0.3, 0, 0}})})
+  local sc = V3(xs(2.5), yB + 1.1, zf)
+  local pu = sm(0.3, 1.7, lt)
+  local cam = sc + V3(lerp(-2.6, -2.2, pu), lerp(1.4, 1.0, pu), lerp(6.6, 4.6, pu))
+  return look(cam, lerp(sc + V3(0.3, 0.5, 0), V3(xs(4), yB + 1.2, zf), pu)), 52
+end, {focus = 6})
 
 -- ===== 1108: "and the whole castle stood up," -- extreme low from behind the kid on the moat bank: the castle rises past the frame =====
 H.SLOWMO[1108] = {k = 0.75, at = 11.4}
