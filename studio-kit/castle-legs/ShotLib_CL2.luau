@@ -27,7 +27,7 @@ local function kingAtWindow(S, m, o)
   if not wa then return end
   local wcf = wa.WorldCFrame
   local out = m:GetPivot().LookVector
-  local p = wcf.Position - out * (o.back or 1.2) - UP * (o.down or 4.2)
+  local p = wcf.Position - out * (o.back or 0.4) + UP * 0.05          -- feet on the balcony (the attachment is its top)
   H.place(k, p, p + out * 10)
   pose(k, o.pose or P.leanOut)
   if o.talk then H.talk(k, "King", o.face or "angry") else H.castFace(k, o.face or "angry", {x = o.x or 1}) end
@@ -125,12 +125,12 @@ mk(1110, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King"})
   local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, t = tt, eyes = 1, wag = 0.3, dust = 1, bridge = 0, tip = 0, wobble = 0})
   local lean = sm(0, 0.5, lt)
-  local k = kingAtWindow(S, m, {face = "shock", pose = mix({waist = {0, 0, 0}}, P.leanOut, lean), back = lerp(3, 1.2, lean)})
+  local k = kingAtWindow(S, m, {face = "shock", pose = mix({waist = {0, 0, 0}}, P.leanOut, lean), back = lerp(1.6, 0.4, lean)})
   local wa = wcAtt(m, "KingWindow") or (K.O.plat + V3(0, 160, 35))
   local out = m and m:GetPivot().LookVector or V3(0, 0, 1)
   local right = out:Cross(UP)
   local cam = wa + out * 11 - right * 6 + UP * 2.5
-  return look(cam + out * (-1.5 * lt / dur), wa + UP * -1.5 + out * 1.5 + V3(0, -6, 0) * 0), 58
+  return look(cam + out * (-1.5 * lt / dur), wa + UP * 2.5 + out * 1.0), 58
 end, {focus = 11})
 
 -- ===== 1111: "and shouted, 'Put my castle down!'" -- low from below the window looking up: he shouts and his crown slips =====
@@ -141,8 +141,8 @@ mk(1111, "cl_noon", function(lt, dur, S, tt)
   local wa = wcAtt(m, "KingWindow") or (K.O.plat + V3(0, 160, 35))
   local out = m and m:GetPivot().LookVector or V3(0, 0, 1)
   local right = out:Cross(UP)
-  local cam = wa + out * 9 + right * 3 - UP * 7
-  return look(cam, wa + out * 1.5 + UP * 1.0), lerp(52, 46, lt / dur)
+  local cam = wa + out * 10 + right * 3.5 - UP * 1.8
+  return look(cam, wa + out * 0.8 + UP * 3.6), lerp(52, 46, lt / dur)
 end, {focus = 10})
 
 -- ===== 1116: "So I called up to him," -- worm's-eye between the legs up to the king's window =====
@@ -188,8 +188,8 @@ mk(1118, "cl_noon", function(lt, dur, S, tt)
   end
   local wa = wcAtt(m, "KingWindow") or (K.O.plat + V3(0, 160, 35))
   local out = m and m:GetPivot().LookVector or V3(0, 0, 1)
-  local cam = wa + out * 7.5 + UP * 0.5
-  return look(cam - out * 0.6 * lt / dur, wa + out * 1.2 + UP * 0.6), 40
+  local cam = wa + out * 7.5 + UP * 4.2
+  return look(cam - out * 0.6 * lt / dur, wa + out * 0.9 + UP * 4.4), 40
 end, {focus = 7})
 
 -- ===== 1119: "My little sister dropped her chalk." -- she stands at the front of the crowd, mouth open; her chalk falls =====
