@@ -666,7 +666,7 @@ function CA.hero(par, pos, face, o)
   local skin = H.skin
   m:SetAttribute("Skin", skin)
   local bc = m:FindFirstChildOfClass("BodyColors"); if bc then bc:Destroy() end
-  local function dye(n, col, mat) local p = m:FindFirstChild(n); if p then p.Color = col; p.Material = mat or M.Fabric; if p:IsA("MeshPart") then p.TextureID = "" end end end
+  local function dye(n, col, mat) local p = m:FindFirstChild(n); if p then p.Color = col; p.Material = mat or M.Fabric; if p:IsA("MeshPart") then p.TextureID = ""; pcall(function() p.TextureContent = Content.none end) end end end
   -- 12-13 reshoot: the body IS the garment underneath (so no overlap can ever read as skin): torso and arms knit moss (the tunic and its
   -- sleeves), legs trouser brown, feet boot leather. Hands, neck and face are the only skin.
   dye("UpperTorso", H.moss); dye("LowerTorso", H.moss)
@@ -895,7 +895,7 @@ CA.HERO = {moss = C(46, 96, 178), moss2 = C(30, 64, 128), trousers = C(104, 78, 
   skin = C(232, 184, 146), rope = C(112, 76, 46), leather = C(150, 104, 62), leather2 = C(120, 80, 46), bootRoll = C(96, 66, 44), scuff = C(122, 96, 74)}
 CA.CHALK = C(250, 250, 244)
 CA.GOLDCHALK = C(244, 196, 66)
-local function dyeP(m, n, col, mat) local p = m:FindFirstChild(n); if p then p.Color = col; p.Material = mat or M.Fabric; if p:IsA("MeshPart") then pcall(function() p.TextureID = "" end) end end end
+local function dyeP(m, n, col, mat) local p = m:FindFirstChild(n); if p then p.Color = col; p.Material = mat or M.Fabric; if p:IsA("MeshPart") then pcall(function() p.TextureID = "" end); pcall(function() p.TextureContent = Content.none end) end end end
 CA.dyeP = dyeP
 local function noClothes(m)
   local sh = m:FindFirstChildOfClass("Shirt"); if sh then sh:Destroy() end
