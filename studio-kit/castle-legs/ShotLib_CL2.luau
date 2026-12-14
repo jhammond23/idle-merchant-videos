@@ -41,7 +41,7 @@ mk(1101, "cl_f0", function(lt, dur, S, tt)
   H.park(S, {"Hero", "King"})
   local wc = H.wc()
   local hp = SQ + V3(knob(5, 2), 0, knob(6, 150))
-  local camP = hp + V3(knob(7, 1.6), knob(8, 1.5), knob(9, 5.6))
+  local camP = hp + V3(knob(7, 0.7), knob(8, 1.5), knob(9, 6.2))
   local fwd = V3(knob(1, 0.05), 0, -1).Unit
   local rgt = fwd:Cross(UP)
   local footT = camP + fwd * knob(2, 52) + rgt * knob(3, 14)
@@ -258,7 +258,7 @@ mk(1119, "cl_noon", function(lt, dur, S, tt)
   local s = act(S, "Sister")
   if s then
     H.place(s, sp, sp + V3(10, 0, -2))
-    pose(s, add(P.gasp, {neck = {0.75, 0, 0}, rs = {0.25, 0, 0.2}, re = {0.2, 0, 0}}))
+    pose(s, add(P.gasp, {neck = {0.3, 0, 0}, rs = {0.25, 0, 0.2}, re = {0.2, 0, 0}}))
     H.castFace(s, "surprised", {x = 1})
     local ch = s:FindFirstChild("HeldChalk")
     if ch then
@@ -274,7 +274,7 @@ mk(1119, "cl_noon", function(lt, dur, S, tt)
     end
   end
   for i, nm in ipairs({"Kid1", "Kid4"}) do local k = act(S, nm); if k then local p = sp + V3(i == 1 and -4.5 or 5.5, 0, -2.5 - i); H.place(k, p, p + V3(0, 0, -10)); pose(k, add(P.gasp, {neck = {0.8, 0, 0}})); H.castFace(k, "surprised", {x = 1}) end end
-  local cam = sp + V3(4.6, 1.2, 1.6)                       -- b3: centred on her, ground in frame so the chalk drop reads
+  local cam = sp + V3(4.6, 2.3, 1.6)                       -- b3: centred on her, ground in frame so the chalk drop reads
   return look(cam + V3(-0.35 * lt, 0, -0.15 * lt), sp + V3(0.2, 2.5, -0.3)), 64
 end, {focus = 8, far = 0.05})
 

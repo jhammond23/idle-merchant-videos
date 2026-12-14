@@ -106,18 +106,20 @@ end, {focus = 12})
 
 -- ===== 1131: "It only listens to the kid who drew its legs." -- he rubs the chalk foot, its toes curl; high above, the king fumes =====
 mk(1131, "cl_noon", function(lt, dur, S, tt)
+  -- b3 v2: the castle bows its face right down to the kid (play-bow), eyes on him, while the king shouts at the window, ignored
   H.park(S, {"Hero", "King"})
-  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 1, t = tt, eyes = 1, wag = 0.8, dust = 1, bridge = 0.5, mood = "puppy"})
+  local hp = K.O.plat + V3(-6, 0, 132)
+  local bow = 0.3 + 0.6 * sm(-0.1, 0.8 * dur, lt)
+  local m = H.castlePose(HOME, {draw = 1, stand = 1, walk = 0, sit = 0, tip = bow, t = tt, eyes = 1, wag = 1, dust = 1, bridge = 0.25 + 0.2 * bow, mood = "puppy", look = hp + V3(0, 4, 0)})
   local KL = require(RS:WaitForChild("ShotLib_CL2"):Clone())
-  KL.kingAtWindow(S, m, {face = "angry", pose = P.pullCrown})
-  local f = att(m, "Foot2") or (K.O.plat + V3(-48, 0, 40))
+  KL.kingAtWindow(S, m, {face = "angry", pose = add(P.shoutFist, {rs = {0.3 * sin(tt * 12), 0, 0}}), talk = false})
   local h = act(S, "Hero")
-  local hp = f + V3(3.5, 0, 4)
-  if h then H.place(h, hp, f); pose(h, add(P.pat, {rs = {0.25 * sin(tt * 6), 0, 0}})); H.heroFace(h, "joy") end
-  local cam = hp + V3(9, 1.6, 22 - 3 * lt / dur)
-  local wa = att(m, "KingWindow") or (K.O.plat + V3(0, 140, 35))
-  return look(cam, lerp(hp + V3(-2, 4, -2), wa, sm(0.1, 1, lt / dur) * 0.3)), 70
-end, {focus = 10, far = 0.05})
+  if h then H.place(h, hp, hp + V3(1, 0, -10)); pose(h, add(P.handsBack, {neck = {0.45, 0, 0}})); H.heroFace(h, "grin", {look = Vector2.new(0, 0.6)}) end
+  local eL, eR = att(m, "EyeL"), att(m, "EyeR")
+  local face = (eL and eR) and (eL + eR) / 2 or (K.O.plat + V3(0, 60, 60))
+  local cam = hp + V3(6 - 1.5 * lt, 2.4, 14 - 2.5 * lt)
+  return look(cam, lerp(hp + V3(0, 4, 0), face, 0.62)), 64
+end, {focus = 14, far = 0.03})
 
 -- ===== 1132: "I climbed onto the tallest tower," -- orbit round the tower top, the town tiny below =====
 mk(1132, "cl_noon", function(lt, dur, S, tt)
@@ -127,8 +129,8 @@ mk(1132, "cl_noon", function(lt, dur, S, tt)
   local h = act(S, "Hero")
   local hp = top.Position
   if h then H.place(h, hp, hp + V3(2, 0, 10)); pose(h, add(P.cheer, {rs = {0.2 * sin(tt * 7), 0, 0}})); H.heroFace(h, "joy", {look = Vector2.new(0, -0.2)}) end
-  local cam = hp + V3(lerp(-7, -4, lt / dur), 6.5, lerp(-11, -8, lt / dur))       -- b3: over his shoulder, the town tiny below
-  return look(cam, hp + V3(5, -45, 70)), 66
+  local cam = hp + V3(lerp(46, 40, lt / dur), 12, lerp(62, 54, lt / dur))      -- b3 v2: wide from outside, the kid atop the tallest tower, town below
+  return look(cam, hp + V3(0, -30, 0)), 56
 end, {focus = 13, far = 0.05})
 
 -- ===== 1133: "and we went for a walk." -- the castle strides down main street over the roofs, townsfolk agape =====
@@ -168,8 +170,8 @@ mk(1135, "cl_noon", function(lt, dur, S, tt)
   local d = fn(tt)
   local m = H.castlePose(root, {draw = 1, stand = 1, sit = 0, walk = d, t = tt, eyes = 1, wag = 0.6, dust = 1})
   wcfx(m, fn, tt, {t0 = T.walk, fillDur = 1.2, fillDelay = 0.1})
-  local cam = O + V3(14, 300, d - 125 + 4 * lt)                -- b3: above the trail behind it (was over the castle's own roof)
-  return look(cam, O + V3(0, 0, d - 35)), 48
+  local cam = O + V3(14, 300, d - 200 + 4 * lt)                -- b3: above the trail behind it (was over the castle's own roof)
+  return look(cam, O + V3(0, 0, d - 110)), 48
 end, {focus = 300, far = 0})
 
 -- ===== 1136: "Then the king shouted, 'Guards!'" -- Dutch tilt from below the balcony =====
@@ -210,6 +212,21 @@ local WETLEG = 1          -- b3: Foot1 lands on open paving at the bucket spot (
 local function WV(x) local t = {0, 0, 0, 0}; t[WETLEG] = x; return t end
 -- 12-14 v2: cameras round the wet leg sit UNDER the castle (toward its root: open paving), never inside a house or a wall
 local function openCam(f, dist, h, side) local cm = H.castle(); local cc = cm and cm:GetPivot().Position or K.O.sq; local d = ((cc - f) * V3(1, 0, 1)).Unit; local r = d:Cross(V3(0, 1, 0)); return f + d * dist + r * side + V3(0, h, 0), d, r end
+-- b3: the most open direction round a point (12 rays, once per shot), preferring `pref`; returns dir, free distance
+local function clearDir(S, key, f, h, reach, pref)
+  if S[key] then return S[key][1], S[key][2] end
+  local prm = RaycastParams.new(); prm.FilterType = Enum.RaycastFilterType.Exclude
+  prm.FilterDescendantsInstances = {H.castle(), workspace:FindFirstChild("Stage"), X.folder(), workspace.Terrain}
+  local best, bf, bs
+  for k = 0, 23 do
+    local a = rad(k * 15); local dir = V3(sin(a), 0, cos(a)); local o = f + UP * h
+    local r = workspace:Raycast(o, dir * reach, prm)
+    local free = r and (r.Position - o).Magnitude or reach
+    local sc = free + dir:Dot(pref) * reach * 0.25
+    if not bs or sc > bs then best, bf, bs = dir, free, sc end
+  end
+  S[key] = {best, bf}; return best, bf
+end
 -- 1138: "The first bucket hit," -- SLOW MOTION: a water slug smacks into the leg, spray explodes
 H.SLOWMO[1138] = {k = 0.4, at = 60.0}
 mk(1138, "cl_noon", function(lt, dur, S, tt)
@@ -286,7 +303,7 @@ mk(1143, "cl_noon", function(lt, dur, S, tt)
   local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), wobble = 0.2, mood = "worried"})
   local s = act(S, "Sister")
   local u = sm(T.pick - 0.3, T.pick + 0.9, tt)
-  if s then H.place(s, SIS, SIS + V3(6, 0, -8)); pose(s, mix(P.pickUp, add(P.swordUp, {rs = {-1.0, 0, 0}}), u)); H.castFace(s, (u > 0.6) and "sure" or "unsure", {x = 1}) end
+  if s then H.place(s, SIS, SIS + V3(8, 0, 5)); pose(s, mix(P.pickUp, add(P.swordUp, {rs = {-1.0, 0, 0}}), u)); H.castFace(s, (u > 0.6) and "sure" or "unsure", {x = 1}) end
   local ch = H.ensure("SisChalk", function(fo) return CA.chalk(fo, CF(), 1.0, false, 0.21) end)
   local hand = s and (s:FindFirstChild("RightHandSkin") or s:FindFirstChild("RightHand"))
   if hand then
@@ -312,21 +329,24 @@ mk(1145, "cl_noon", function(lt, dur, S, tt)
   local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(rd), wobble = 0.2 * (1 - rd), mood = "surprised"})
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
   local s = act(S, "Sister")
-  local _, dC, rC = openCam(f, 0, 0, 0)
-  local sp = f - dC * 3.0 + rC * 1.6                                      -- b3: the sunny outer side of the foot
-  if s then H.place(s, sp, f); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.5, lt / dur))); H.castFace(s, "sure", {x = 1}) end
-  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f - dC * (11 + i * 2) + rC * (-9 - i * 4); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
-  local cam = f - dC * 13 + rC * (-6 + 2 * lt) + UP * 3.5
-  return look(cam, f - dC * 1.5 + UP * (5 + 16 * rd)), 62
+  local dC, free = clearDir(S, "_cd", f, 4, 30, V3(0, 0, 1))              -- b3 v2: the open, sunlit side of the foot
+  local rC = dC:Cross(UP)
+  local dist = math.min(15, free - 2)
+  local sp = f + dC * 3.2 + rC * 1.4
+  if s then H.place(s, sp, f + rC * 0.5); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.5, lt / dur))); H.castFace(s, "sure", {x = 1}) end
+  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + dC * (dist - 3 - i) + rC * (-5 - i * 3); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
+  local cam = f + dC * dist + rC * (3 - 1.5 * lt) + UP * 3.2
+  return look(cam, f + dC * 2 + UP * (4 + 14 * rd)), 64
 end, {focus = 20})
 mk(1146, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"Hero"})
   local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = WV(1), redraw = WV(1), mood = "happy", wag = 1})
   local hp = towerHero(S, m, P.cheer, "joy")
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
-  local _, dC, rC = openCam(f, 0, 0, 0)
-  local cam = f - dC * (34 - 3 * lt) + rC * 8 + UP * 6                     -- b3: from outside in daylight: the thick white leg, not the underside
-  return look(cam, f + UP * 40), 66
+  local dC, free = clearDir(S, "_cd", f, 6, 60, V3(0, 0, 1))
+  local dist = math.min(36, free - 3)
+  local cam = f + dC * (dist - 3 * lt) + dC:Cross(UP) * 5 + UP * 6       -- b3 v2: the open side: the thick white leg in daylight
+  return look(cam, f + UP * 38), 68
 end, {focus = 40, far = 0})
 
 -- 12-14 v2: the castle's place during the ripple (1147-1155): standing on main street by the square, the redrawn leg thick
