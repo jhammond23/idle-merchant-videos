@@ -81,7 +81,7 @@ mk(1121, "cl_noon", function(lt, dur, S, tt)
   standCastle(tt)
   H.park(S, {"Prince"})
   -- the flat outline from 1120 peels away as the standing lion is drawn
-  local D = H.drawing("lionOutline", "lionOutline", CF(LC + V3(0, 0.37, 0)) * ANG(rad(90), 0, 0) * ANG(0, 0, rad(15)), 1.45, {w = 0.55, col = X.GOLD, seed = 3, mat = Enum.Material.Sand})
+  local D = H.drawing("lionOutline", "lionOutline", CF(LC + V3(0, 0.8, 0)) * ANG(rad(90), 0, 0) * ANG(0, 0, rad(15)), 1.45, {w = 0.55, col = X.GOLD, seed = 3, mat = Enum.Material.Sand})
   X.setDrawing(D, {t = tt, reveal = 1 - sm(0.05, dur * 0.7, lt)})
   local m = lion(S)
   local cf = CFrame.lookAt(LC, LC + V3(0, 0, 1))

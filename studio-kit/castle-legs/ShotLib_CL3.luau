@@ -182,6 +182,8 @@ end, {focus = 25})
 
 -- ===== the wet leg (1138-1139, 1145-1146): leg 3 (back-left) is hit =====
 local WETLEG = 3
+-- 12-14 v2: cameras round the wet leg sit on the open side (toward the square centre), never inside a house
+local function openCam(f, dist, h, side) local d = ((K.O.sq - f) * V3(1, 0, 1)).Unit; local r = d:Cross(V3(0, 1, 0)); return f + d * dist + r * side + V3(0, h, 0), d, r end
 -- 1138: "The first bucket hit," -- SLOW MOTION: a water slug smacks into the leg, spray explodes
 H.SLOWMO[1138] = {k = 0.4, at = 60.0}
 mk(1138, "cl_noon", function(lt, dur, S, tt)
@@ -198,7 +200,7 @@ mk(1138, "cl_noon", function(lt, dur, S, tt)
   local u = clamp((tt - 59.75) / 0.5, 0, 1.1)
   X.setWater(w, from, hitP, u, 2.0, 3)
   if u >= 1 and not S._hit then S._hit = true; sp.Position = hitP; X.emit(sp, 120) end
-  local cam = f + V3(-6, 4, 22)
+  local cam = openCam(f, 22, 4, -6)
   return look(cam, f + V3(-4, 8, 0)), 58
 end, {focus = 22})
 -- 1139: "and one leg began to drip like wet paint." -- crane up the dripping leg to the leaning castle
@@ -211,7 +213,7 @@ mk(1139, "cl_noon", function(lt, dur, S, tt)
   X.setPuddle(pd, wet)
   for i = 1, 3 do local g = act(S, "Guard" .. i); if g then local p = f + V3(-10 - i * 3, 0, 8 - i * 4); H.place(g, p, f); pose(g, P.smug); H.castFace(g, "proud") end end
   local u = sm(0, 1, lt / dur)
-  local cam = f + V3(-26, lerp(3, 60, u), 30)
+  local cam = openCam(f, 36, lerp(3, 60, u), -14)
   return look(cam, f + V3(0, lerp(4, 110, u), 0)), 56
 end, {focus = 35})
 
@@ -284,10 +286,11 @@ mk(1145, "cl_noon", function(lt, dur, S, tt)
   local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, 1, 0}, redraw = {0, 0, rd, 0}, wobble = 0.2 * (1 - rd), mood = "surprised"})
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
   local s = act(S, "Sister")
-  local sp = f + V3(-2.5, 0, 3)
+  local _, dC, rC = openCam(f, 0, 0, 0)
+  local sp = f + dC * 3.2 + rC * -2.0
   if s then H.place(s, sp, f); pose(s, mix(P.drawLow, P.sweepUp, sm(0, 0.5, lt / dur))); H.castFace(s, "angry", {x = 1}) end
-  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + V3(-12 - i * 4, 0, 10 + i * 2); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
-  local cam = f + V3(-16, 4, 16) + V3(2 * lt, 0, 0)
+  for i = 1, 2 do local g = act(S, "Guard" .. i); if g then local p = f + dC * (10 + i * 2) + rC * (-12 - i * 4); H.place(g, p, f); pose(g, P.gasp); H.castFace(g, "surprised", {x = 1}) end end
+  local cam = openCam(f, 19, 4, -7 + 2 * lt)
   return look(cam, f + V3(0, 10 + 20 * rd, 0)), 64
 end, {focus = 20})
 mk(1146, "cl_noon", function(lt, dur, S, tt)
@@ -295,7 +298,7 @@ mk(1146, "cl_noon", function(lt, dur, S, tt)
   local m = H.castlePose(WALK0, {draw = 1, stand = 1, walk = walkD(T.guards - 3), sit = 0, t = tt, eyes = 1, dust = 1, wet = {0, 0, 1, 0}, redraw = {0, 0, 1, 0}, mood = "happy", wag = 1})
   local hp = towerHero(S, m, P.cheer, "joy")
   local f = att(m, "Foot" .. WETLEG) or (O + V3(48, 0, 30))
-  local cam = f + V3(-5, 1.5, 7)
+  local cam = openCam(f, 8, 1.5, -4)
   return look(cam, f + V3(0, 60, -4)), 80
 end, {focus = 40, far = 0})
 
@@ -378,8 +381,8 @@ mk(1153, "cl_noon", function(lt, dur, S, tt)
     local b = bs[(i * 3) % #bs + 1]; local k = act(S, "Kid" .. i)
     if b and k then local hc = home(b); local p = (hc * CF(-2, 0, (b:GetAttribute("D") or 12) / 2 + 2.5)).Position; H.place(k, p, (hc * CF(-2, 0, 0)).Position); pose(k, P.drawLow) end
   end
-  local cam = O + V3(30, 260, 160)
-  return look(cam, O + V3(10, 0, 60)), 54
+  local cam = O + V3(34, 105, 175)
+  return look(cam, O + V3(6, 0, 78)), 56
 end, {focus = 260, far = 0})
 
 -- ===== 1154: THE WHOLE TOWN STOOD UP (longest hold) -- every roof lifts on white legs behind the castle =====
