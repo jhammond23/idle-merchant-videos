@@ -376,7 +376,7 @@ end, {focus = 260, far = 0})
 -- ===== 1154: THE WHOLE TOWN STOOD UP (longest hold) -- every roof lifts on white legs behind the castle =====
 H.SLOWMO[1154] = {k = 0.7, at = 86.6}
 mk(1154, "cl_noon", function(lt, dur, S, tt)
-  H.park(S, {"Sister", "Kid1", "Kid2", "Kid3", "Kid5", "Guard1", "Guard2", "Hero"})
+  H.park(S, {"Sister", "Kid1", "Kid2", "Kid3", "Kid4", "Kid5", "Kid6", "Kid7", "Guard1", "Guard2", "Hero"})
   local bs = allBuildings()
   for i, b in ipairs(bs) do
     local nm = b.Name
@@ -388,10 +388,27 @@ mk(1154, "cl_noon", function(lt, dur, S, tt)
   local top = attCF(m, "TowerTop"); local h = act(S, "Hero"); if h and top then H.place(h, top.Position, top.Position + V3(0, 0, 10)); pose(h, P.cheer); H.heroFace(h, "joy") end
   H.crowd("Main", tt, "cheer", {lookAt = O + V3(0, 30, 120)})
   local base = O + V3(10, 0, 232)
-  local kids = {"Sister", "Kid1", "Kid2", "Kid3", "Kid5"}
+  -- 12-14 v2: eight kids with their chalk held high in a ragged row, townsfolk cheering among them
+  local kids = {"Kid4", "Sister", "Kid1", "Kid6", "Kid2", "Kid3", "Kid7", "Kid5"}
   for i, nm in ipairs(kids) do
     local k = act(S, nm)
-    if k then local p = base + V3(-8 + i * 3.4, 0, 3 + (i % 2) * 2); H.place(k, p, p + V3(0, 0, -10)); pose(k, P.cheer); H.castFace(k, "laugh", {x = 1}) end
+    if k then
+      local p = base + V3(-13.5 + i * 3.1, 0, 2 + ((i * 5) % 3) * 1.6)
+      H.place(k, p, p + V3((i - 4.5) * -0.6, 0, -10))
+      local bob = 0.12 * sin(tt * 7 + i * 1.7)
+      pose(k, (i % 3 == 0) and add(P.cheer, {rs = {bob, 0, 0}}) or add(P.chalkUp, {rs = {bob, 0, 0.1 * (i % 2)}, ls = {1.2 + bob, 0, -0.5}, neck = {0.35, 0, 0}}))
+      H.castFace(k, "laugh", {x = 1})
+    end
+  end
+  local OF = K.root():FindFirstChild("Crowd_Ours")
+  if OF then
+    for i, mm in ipairs(OF:GetChildren()) do
+      if mm:IsA("Model") then
+        local p = base + V3(-22 + ((i * 7) % 11) * 4.6, 0, -5 - (i % 4) * 4.5)
+        CA.place(mm, p, O + V3(0, 30, 40))
+        if H.LF and H.running() then H.LF.person(mm, i, tt, "cheer", {lookAt = O + V3(0, 60, 40), start = 86.5}); H.castFace(mm, "laugh") else CA.pose(mm, P.cheer) end
+      end
+    end
   end
   for i = 1, 2 do
     local g = act(S, "Guard" .. i)
@@ -496,8 +513,8 @@ mk(1160, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King", "Hero"})
   local m = townLine(tt, 90, 12)
   local top = attCF(m, "TowerTop"); local h = act(S, "Hero"); if h and top then H.place(h, top.Position, top.Position + V3(0, 0, -10)); pose(h, {rs = {2.6, 0, 0.6}, re = {0.3, 0, 0}, neck = {0.1, 0, 0}}); H.heroFace(h, "joy") end
-  local cam = K.O.plat + V3(knob(1, -2), knob(2, 22), knob(3, -14)) + V3(0, 0, 0.6 * lt)
+  local cam = K.O.plat + V3(knob(1, -2), knob(2, 12), knob(3, -40)) + V3(0, 0, 0.5 * lt)
   hayKing(S, tt, cam)
-  return look(cam, crest(-160) + V3(knob(4, 160), knob(5, -50), 0)), knob(6, 44)
-end, {focus = 600, far = 0, focusR = 3000})
+  return look(cam, crest(-160) + V3(knob(4, 150), knob(5, 30), 0)), knob(6, 26)
+end, {focus = 600, far = 0, focusR = 3000, over = {atmD = 0.16, haze = 0.45}})
 return L

@@ -77,14 +77,14 @@ local S = G.SHOTS
 local CASTS = {
   [1101] = {"Hero", "King"}, [1102] = {"Kid5"}, [1103] = {"Kid1", "Kid4"}, [1104] = {"Hero"}, [1105] = {"Hero"}, [1106] = {"Hero"},
   [1107] = {"Guard1", "Guard2", "Kid3"}, [1108] = {"Hero"}, [1109] = {"Hero"}, [1110] = {"King"}, [1111] = {"King"},
-  [1112] = {"Kid1", "Kid3", "Kid5"}, [1113] = {"Kid3", "Guard1"}, [1114] = {"Guard1", "Guard2", "Kid7", "Kid6"}, [1115] = {"Guard1", "Guard2", "Kid6"},
+  [1112] = {"Kid1", "Kid3", "Kid5"}, [1113] = {"Kid3", "Guard1"}, [1114] = {"Guard1", "Guard2", "Kid2", "Kid6"}, [1115] = {"Guard1", "Guard2", "Kid2"},
   [1116] = {"Hero", "King"}, [1117] = {"Hero"}, [1118] = {"King"}, [1119] = {"Sister", "Kid1", "Kid4"}, [1120] = {"Prince"}, [1121] = {"Prince"},
   [1122] = {"Prince"}, [1123] = {"Hero"}, [1124] = {"Hero"}, [1125] = {}, [1126] = {"King"}, [1127] = {"Prince"}, [1128] = {"HeroNoChalk"},
   [1129] = {"Hero"}, [1130] = {"Hero"}, [1131] = {"Hero", "King"}, [1132] = {"HeroNoChalk"}, [1133] = {"HeroNoChalk"}, [1134] = {}, [1135] = {},
   [1136] = {"King"}, [1137] = {"Guard1", "Guard2", "Guard3", "Guard4", "Guard5", "Guard6"}, [1138] = {"Guard1", "Guard2"}, [1139] = {"Guard1", "Guard2", "Guard3"},
   [1140] = {"HeroNoChalk", "King"}, [1141] = {"HeroNoChalk"}, [1142] = {"HeroNoChalk"}, [1143] = {"SisterNoChalk"}, [1144] = {"Sister"}, [1145] = {"Sister", "Guard1", "Guard2"},
   [1146] = {"HeroNoChalk"}, [1147] = {"Sister"}, [1148] = {"Sister"}, [1149] = {}, [1150] = {}, [1151] = {}, [1152] = {"Kid1", "Kid2", "Kid3", "Kid4", "Kid5", "Kid6", "Kid7", "Kid8"},
-  [1153] = {"Kid1", "Kid2", "Kid3", "Kid4", "Kid5", "Kid6", "Kid7", "Kid8"}, [1154] = {"Sister", "Kid1", "Kid2", "Kid3", "Kid5", "Guard1", "Guard2", "HeroNoChalk"},
+  [1153] = {"Kid1", "Kid2", "Kid3", "Kid4", "Kid5", "Kid6", "Kid7", "Kid8"}, [1154] = {"Sister", "Kid1", "Kid2", "Kid3", "Kid4", "Kid5", "Kid6", "Kid7", "Guard1", "Guard2", "HeroNoChalk"},
   [1155] = {"Guard1", "Guard2", "Guard3", "Guard4"}, [1156] = {"King"}, [1157] = {"King"}, [1158] = {"HeroNoChalk"}, [1159] = {"King"}, [1160] = {"King", "HeroNoChalk"},
 }
 G.CASTS = CASTS

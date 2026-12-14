@@ -47,7 +47,7 @@ mk(1101, "cl_f0", function(lt, dur, S, tt)
   H.crowd("Main", tt, "gasp", {lookAt = SQ + V3(0, 150, -10)})
   local h = act(S, "Hero")
   local hp = SQ + V3(knob(5, 2), 0, knob(6, 150))
-  local camP = hp + V3(knob(7, 2.0), knob(8, 1.6), knob(9, 6.6))
+  local camP = hp + V3(knob(7, 1.3), knob(8, 1.5), knob(9, 8.8))
   if h then
     local toCam = V3(camP.X - hp.X, 0, camP.Z - hp.Z).Unit
     local faceDir = (CFrame.fromAxisAngle(V3(0, 1, 0), rad(knob(10, 35))) * toCam)

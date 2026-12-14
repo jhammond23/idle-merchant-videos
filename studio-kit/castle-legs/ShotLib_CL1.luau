@@ -11,7 +11,7 @@ local sm, lerp, look = H.sm, H.lerp, H.look
 local O = H.O
 local SQ = K.O.sq
 local P = H.P
-local act, pose, mix, add = H.act, H.pose, H.mix, H.add
+local act, pose, mix, add, knob = H.act, H.pose, H.mix, H.add, H.knob
 local mk = function(n, light, fn, o) return H.mk(L, n, light, fn, o) end
 local UP = V3(0, 1, 0)
 
@@ -118,57 +118,90 @@ local function horse(S, tt, rear, wash)
   X.setDrawing(D, {t = tt, rear = rear, wash = wash})
   return F
 end
--- two guards throw buckets: water slugs from their buckets to the horse (u 0..1)
-local function throwWater(S, F, g, i, u0, lt)
-  local w = H.ensure("Water" .. i, function(f) return X.water(f, "Slug") end)
-  local sp = H.ensure("Splash" .. i, function(f) return X.splashEmitter(f, "Splash") end)
-  if not g then return end
-  local b = g:FindFirstChild("Bucket", true); local from = b and b:GetPivot().Position + V3(0, 1.4, 0) or g:GetPivot().Position + V3(0, 3, 0)
-  local to = F.Position + F.RightVector * (i == 1 and -1.5 or 1.5) + V3(0, 5.5 + i, 0) + F.LookVector * 0.3
-  local u = clamp((lt - u0) / 0.42, 0, 1.1)
-  X.setWater(w, from, to, u, 1.5, 2.5)
-  local key = "_hit" .. i
-  if u >= 1 and not S[key] then S[key] = true; sp.Position = to; X.emit(sp, 60) end
+-- 12-14 v2 LAW PICTURE: the guards swing their buckets two-handed (the bucket leaves the hand weld and follows a swing path),
+-- a clear arc of water flies to the horse, the horse smears into milky streaks; a small kid in front hides her chalk behind her back.
+local function bucketCF(gp, e)
+  local pos = gp * V3(lerp(0.9, 0.2, e), lerp(-1.9, 0.9, e) + 0.6 * sin(e * pi), lerp(1.1, -2.6, e))
+  return CF(pos) * (gp - gp.Position) * ANG(rad(lerp(25, -95, e)), 0, 0) * CF(0, -0.55, 0)
 end
+local SWB = {waist = {0.1, -0.25, 0}, rs = {-0.7, 0, 0.25}, re = {0.35, 0, 0}, ls = {-0.1, 0, -0.1}, le = {1.0, 0, 0}, neck = {0.05, 0, 0}, lk = {-0.25, 0, 0}}
+local SWF = {waist = {-0.3, 0.15, 0}, rs = {1.8, 0, 0.1}, re = {0.15, 0, 0}, ls = {1.65, 0, -0.15}, le = {0.35, 0, 0}, neck = {0.15, 0, 0}, rk = {-0.35, 0, 0}}
+local function swing(g, e)
+  local b = g:FindFirstChild("Bucket", true)
+  if b then
+    if not b:GetAttribute("Free") then
+      for _, d in ipairs(b:GetDescendants()) do if d:IsA("WeldConstraint") then d:Destroy() elseif d:IsA("BasePart") then d.Anchored = true end end
+      b:SetAttribute("Free", true)
+    end
+    b:PivotTo(bucketCF(g:GetPivot(), e) * CF(0, 0.527, 0) * ANG(0, 0, rad(90)))
+    local w = b:FindFirstChild("Water"); if w then w.Transparency = (e > 0.62) and 1 or 0.25 end
+  end
+  pose(g, mix(SWB, SWF, e))
+end
+L.swing, L.bucketCF = swing, bucketCF
+local LAWK = {"Guard1", "Guard2", "Kid2", "Kid6"}
 mk(1114, "cl_noon", function(lt, dur, S, tt)
-  H.park(S, {"Guard1", "Guard2", "Kid7", "Kid6"})
-  local F = horse(S, tt, 0.6 + 0.4 * sin(tt * 2.5), sm(0.75, 1.7, lt) * 0.3)
+  H.park(S, LAWK)
+  local hit = {0.62, 0.98}
+  local wash = 0.5 * sm(hit[1], dur + 0.3, lt)
+  local F = horse(S, tt, (1 - sm(hit[1], hit[1] + 0.45, lt)) * (0.65 + 0.35 * sin(tt * 2.5)), wash)
   local R, N = F.RightVector, F.LookVector
+  local camP = F.Position + R * knob(1, -7.5) + N * knob(2, 21) + UP * knob(3, 2.6)
+  local aimP = F.Position + R * knob(4, -0.3) + N * 2.5 + UP * knob(5, 5.4)
+  local fwd = ((aimP - camP) * V3(1, 0, 1)).Unit; local rt = fwd:Cross(UP)
+  local function spot(f, r) local q = camP + fwd * f + rt * r; return V3(q.X, F.Position.Y, q.Z) end
+  local gs = {spot(knob(6, 13.5), knob(7, 0.4)), spot(knob(8, 15.0), knob(9, 4.2))}
   for i, nm in ipairs({"Guard1", "Guard2"}) do
     local g = act(S, nm)
     if g then
-      local p = F.Position + R * (i == 1 and -4.5 or 4.0) + N * 7.5
-      H.place(g, p, F.Position + R * (i == 1 and -1 or 1) + V3(0, 0, 0))
-      local u0 = (i == 1) and 0.25 or 0.5
-      pose(g, mix(P.throwBack, P.throwFwd, sm(u0 - 0.15, u0 + 0.12, lt)))
+      local tgt = F.Position + R * (i == 1 and -1.0 or 2.2) + UP * (i == 1 and 6.2 or 8.0) + N * 0.25
+      H.place(g, gs[i], V3(tgt.X, gs[i].Y, tgt.Z))
+      local rel = hit[i] - 0.4
+      swing(g, sm(rel - 0.5, rel + 0.08, lt))
       H.castFace(g, "angry")
-      throwWater(S, F, g, i, u0, lt)
+      local st = H.ensure("Stream" .. i, function(f) return X.stream(f, "Stream") end)
+      local from = (bucketCF(g:GetPivot(), 0.62) * CF(0, 1.0, 0)).Position
+      X.setStream(st, from, tgt, (lt - rel) / 0.4, 1.8, 2.4, 0.6)
+      local sp = H.ensure("Splash" .. i, function(f) return X.splashEmitter(f, "Splash") end)
+      if lt >= rel + 0.4 and not S["_hit" .. i] then S["_hit" .. i] = true; sp.Position = tgt; X.emit(sp, 80) end
     end
   end
-  for i, nm in ipairs({"Kid7", "Kid6"}) do
-    local k = act(S, nm)
-    if k then local p = F.Position + R * (i == 1 and -11.5 or -9.5) + N * (7 + i * 1.5); H.place(k, p, F.Position); pose(k, P.gasp); H.castFace(k, "scared", {x = 1}) end
-  end
-  local cam = F.Position + R * -6 + N * 24 + UP * 5
-  return look(cam + R * 1.5 * (lt / dur), F.Position + N * 3 + R * -1 + UP * 5), 60
-end, {focus = 15, init = function(S) H.clearDrawings() end})
+  -- the kid who still has chalk: in the near foreground, back to us, her chalk hidden behind her back
+  local k = act(S, "Kid2")
+  if k then local q = spot(knob(10, 5.4), knob(11, -1.7)); H.place(k, q, F.Position + R * -1.5 + N * 1.5); pose(k, add(P.handsBack, {neck = {0.3, 0.15, 0}})); H.castFace(k, "scared", {x = 1}) end
+  local k6 = act(S, "Kid6")
+  if k6 then local q = spot(11, -4.6); H.place(k6, q, F.Position); pose(k6, P.gasp); H.castFace(k6, "scared", {x = 1}) end
+  return look(camP + rt * 0.6 * (lt / dur), aimP), knob(12, 68)
+end, {focus = 15, far = 0.06, init = function(S) H.clearDrawings() end})
 H.SLOWMO[1114] = {k = 0.8}
 mk(1115, "cl_noon", function(lt, dur, S, tt)
-  H.park(S, {"Guard1", "Guard2", "Kid6"})
-  local wash = 0.25 + 0.75 * sm(0, dur * 0.9, lt)
-  local F = horse(S, tt, 0.3 * (1 - wash), wash)
+  H.park(S, {"Guard1", "Guard2", "Kid2"})
+  local wash = 0.5 + 0.5 * sm(0, dur * 0.95, lt)
+  local F = horse(S, tt, 0, wash)
   local R, N = F.RightVector, F.LookVector
-  local pd = H.ensure("Puddle", function(f) return X.puddle(f, "Puddle", CF(F.Position + N * 2.2 + V3(0, 0.05, 0)), 6) end)
-  X.setPuddle(pd, sm(0.1, 1, wash))
+  local pd = H.ensure("Puddle", function(f) return X.puddle(f, "Puddle", CF(F.Position + N * 1.8 + V3(0, 0.05, 0)), 6.5) end)
+  X.setPuddle(pd, 0.35 + 0.65 * sm(0, dur, lt))
   for i, nm in ipairs({"Guard1", "Guard2"}) do
     local g = act(S, nm)
-    if g then local p = F.Position + R * (i == 1 and -5 or 5) + N * 6.5; H.place(g, p, F.Position + N * 20); pose(g, P.smug); H.castFace(g, "proud") end
+    if g then
+      local p = F.Position + R * (i == 1 and -6 or 6.5) + N * 7
+      H.place(g, p, F.Position + N * 20)
+      local b = g:FindFirstChild("Bucket", true)
+      if b then
+        if not b:GetAttribute("Free") then for _, d in ipairs(b:GetDescendants()) do if d:IsA("WeldConstraint") then d:Destroy() elseif d:IsA("BasePart") then d.Anchored = true end end; b:SetAttribute("Free", true) end
+        b:PivotTo(CF(p + R * (i == 1 and -1.6 or 1.6) + N * 0.3) * CF(0, 0.527, 0) * ANG(0, 0, rad(90)) * ANG(rad(70), 0, 0))
+        local w = b:FindFirstChild("Water"); if w then w.Transparency = 1 end
+      end
+      pose(g, P.smug); H.castFace(g, "proud")
+    end
   end
-  local k = act(S, "Kid6")
-  if k then local p = F.Position + R * -1.0 + N * 9; H.place(k, p, F.Position); pose(k, {neck = {-0.3, 0, 0}, rs = {0.1, 0, 0.1}, ls = {0.1, 0, -0.1}}); H.castFace(k, "sad", {x = 1}) end
-  local cam = F.Position + N * 5.5 + R * 2.5 + UP * 0.8
-  return look(cam, F.Position + UP * lerp(6.5, 3.5, lt / dur)), 66
-end, {focus = 6})
+  -- her hands behind her back, the chalk stick held tight (foreground), the horse dripping off the wall above
+  local k = act(S, "Kid2")
+  local kp = F.Position + R * knob(1, -1.6) + N * knob(2, 5.2)
+  if k then H.place(k, kp, F.Position + R * -1.0); pose(k, add(P.handsBack, {neck = {0.35, 0, 0}})); H.castFace(k, "sad", {x = 1}) end
+  local cam = kp + R * knob(3, 1.5) + N * knob(4, 2.3) + UP * knob(5, 1.3)
+  return look(cam, F.Position + R * knob(6, 0.8) + UP * lerp(knob(7, 6.0), knob(8, 4.0), lt / dur)), knob(9, 70)
+end, {focus = 3, far = 0.12})
 
 -- ===== 1120: "Only the prince is allowed to draw big," -- gold strokes across the paving, seen from high overhead =====
 mk(1120, "cl_noon", function(lt, dur, S, tt)

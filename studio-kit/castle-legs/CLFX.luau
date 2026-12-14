@@ -93,6 +93,7 @@ local MSv = game:GetService("MaterialService")
 local function mkP(m, shape, col, mat)
   local p = Instance.new("Part"); p.Shape = shape; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
   p.Material = mat or M.Salt; p.Color = col; p.TopSurface = Enum.SurfaceType.Smooth; p.BottomSurface = Enum.SurfaceType.Smooth
+  if (mat == nil or mat == M.Salt) and MSv:FindFirstChild("CL_ChalkV") then pcall(function() p.MaterialVariant = "CL_ChalkV" end) end
   p.Size = V3(0.3, 0.3, 0.3); p.CFrame = CF(0, -500, 0); p.Parent = m
   return p
 end
@@ -102,17 +103,42 @@ function X.drawing(par, kind, cf, scale, o)
   local m = Instance.new("Model"); m.Name = "Drawing_" .. kind
   local rng = Random.new(o.seed or 3)
   local D = {m = m, def = def, cf = cf, s = scale or 1, strokes = {}, kind = kind, len = 0, col = o.col or X.CHALK, r = (o.w or 0.26) / 2, th = o.thick or 0.07}
+  -- scribbled chalk (12-14 v2, to match the castle's stroke-bundle legs): every line is a thin core plus 2 looser passes with jitter,
+  -- ragged ends and one cool-grey pass; painted drawings (o.mat given, e.g. the law board) stay single lines
+  local passes = o.passes or ((o.mat == nil) and 3 or 1)
+  local GREY = C(212, 220, 232)
   for si, st in ipairs(def.strokes) do
-    local raw = {}
-    for _, q in ipairs(st[2]) do raw[#raw + 1] = {q[1] + rng:NextNumber(-0.025, 0.025), q[2] + rng:NextNumber(-0.025, 0.025)} end
-    local pts = catmull(raw, 0.28 / math.max(0.4, D.s))
-    local S2 = {bone = st[1], pts = pts, cyl = {}, ball = {}, at = D.len, r = D.r * (st[3] or 1) * rng:NextNumber(0.9, 1.1), drip = rng:NextNumber(0.4, 1.0), seed = rng:NextNumber(0, 10)}
-    local Ls = 0
-    for i = 1, #pts - 1 do Ls += math.sqrt((pts[i + 1][1] - pts[i][1]) ^ 2 + (pts[i + 1][2] - pts[i][2]) ^ 2) end
-    S2.L = Ls; D.len += Ls
-    for i = 1, #pts - 1 do S2.cyl[i] = mkP(m, Enum.PartType.Block, D.col, o.mat) end
-    for i = 1, #pts do S2.ball[i] = mkP(m, Enum.PartType.Cylinder, D.col, o.mat) end
-    D.strokes[#D.strokes + 1] = S2
+    local at0 = D.len
+    local drip0 = rng:NextNumber(0.4, 1.0)
+    for pz = 1, passes do
+      local jit = (pz == 1) and 0.02 or 0.055
+      local offu, offv = (pz == 1) and 0 or rng:NextNumber(-0.075, 0.075), (pz == 1) and 0 or rng:NextNumber(-0.075, 0.075)
+      local raw = {}
+      for _, q in ipairs(st[2]) do raw[#raw + 1] = {q[1] + offu + rng:NextNumber(-jit, jit), q[2] + offv + rng:NextNumber(-jit, jit)} end
+      local pts = catmull(raw, ((pz == 1) and 0.28 or 0.42) / math.max(0.4, D.s))
+      if pz > 1 and #pts > 6 then
+        local a, b = rng:NextInteger(1, 2), #pts - rng:NextInteger(0, 2)
+        local tp = {}; for i = a, b do tp[#tp + 1] = pts[i] end; pts = tp
+      end
+      local col = D.col
+      if pz == 3 and o.mat == nil then col = (D.col == X.CHALK) and GREY or D.col:Lerp(C(255, 250, 225), 0.4) end
+      local rr = D.r * (st[3] or 1) * ((passes == 1) and rng:NextNumber(0.9, 1.1) or ((pz == 1) and 0.74 or rng:NextNumber(0.42, 0.6)))
+      local S2 = {bone = st[1], pts = pts, cyl = {}, ball = {}, at = at0, r = rr, drip = (pz == 1) and drip0 or clamp(drip0 + rng:NextNumber(-0.3, 0.3), 0.3, 1.1), seed = rng:NextNumber(0, 10), core = (pz == 1)}
+      local Ls = 0
+      for i = 1, #pts - 1 do Ls += math.sqrt((pts[i + 1][1] - pts[i][1]) ^ 2 + (pts[i + 1][2] - pts[i][2]) ^ 2) end
+      S2.L = Ls; if pz == 1 then D.len += Ls end
+      for i = 1, #pts - 1 do S2.cyl[i] = mkP(m, Enum.PartType.Block, col, o.mat) end
+      for i = 1, #pts do S2.ball[i] = mkP(m, Enum.PartType.Cylinder, col, o.mat) end
+      -- milky streaks that run down from the line while it is washed off (core pass only)
+      if pz == 1 and o.mat == nil then
+        S2.streak = {}
+        for k = 1, math.min(3, math.max(1, math.floor(#pts / 6))) do
+          local sp = mkP(m, Enum.PartType.Block, C(236, 240, 244), M.SmoothPlastic); sp.Transparency = 1
+          S2.streak[k] = {p = sp, i = math.clamp(math.floor(#pts * (k - 0.5) / 3) + 1, 1, #pts), len = rng:NextNumber(0.7, 1.4)}
+        end
+      end
+      D.strokes[#D.strokes + 1] = S2
+    end
   end
   m.Parent = par
   X.setDrawing(D, {})
@@ -193,6 +219,21 @@ function X.setDrawing(D, o)
       wp[i] = base * V3(a[1] * s, (a[2] - dd) * s, -(lift + th * 0.5 + 0.01))
     end
     local nrm = base:VectorToWorldSpace(V3(0, 0, -1))
+    if st.streak then
+      local wv = (wash > 0) and clamp(wash * 1.25 - st.drip * 0.25, 0, 1) or 0
+      local dn = base:VectorToWorldSpace(V3(0, -1, 0))
+      for _, sk in ipairs(st.streak) do
+        local top = wp[sk.i]
+        if wv > 0.02 and top and not o.hide then
+          local Lk = wv * (2.5 + st.drip * 5) * sk.len * s
+          sk.p.Transparency = clamp(0.2 + 0.7 * wv * wv, 0, 0.95)
+          sk.p.Size = V3(math.max(rr * 1.3, 0.05), Lk, th * 0.8)
+          Pl[#Pl + 1] = sk.p; Cl[#Cl + 1] = CFrame.fromMatrix(top + dn * (Lk / 2), nrm:Cross(dn).Unit, -dn)
+        else
+          sk.p.Transparency = 1; Pl[#Pl + 1] = sk.p; Cl[#Cl + 1] = FARCF
+        end
+      end
+    end
     local acc = st.at
     local tailIdx = -1
     local show = not o.hide and acc < reveal
@@ -278,6 +319,49 @@ function X.setWater(F, a, b, u, s, arc)
     end
   end
 end
+-- ===== a thrown stream of water (12-14 v2): a continuous arc of clear blue segments with a white foam core, widening as it flies =====
+function X.stream(par, name, n)
+  n = n or 16
+  local F = Instance.new("Model"); F.Name = name
+  local segs = {}
+  for i = 1, n do
+    local w = Instance.new("Part"); w.Shape = Enum.PartType.Cylinder; w.Name = "Jet"; w.Anchored = true; w.CanCollide = false; w.CanQuery = false; w.CanTouch = false; w.CastShadow = false
+    w.Material = M.Glass; w.Color = C(140, 200, 238); w.Transparency = 0.38; w.Size = V3(1, 1, 1); w.CFrame = CF(0, -500, 0); w.Parent = F
+    local f = Instance.new("Part"); f.Shape = Enum.PartType.Cylinder; f.Name = "Foam"; f.Anchored = true; f.CanCollide = false; f.CanQuery = false; f.CanTouch = false; f.CastShadow = false
+    f.Material = M.SmoothPlastic; f.Color = C(240, 248, 255); f.Transparency = 0.45; f.Size = V3(1, 1, 1); f.CFrame = CF(0, -500, 0); f.Parent = F
+    segs[i] = {w, f}
+  end
+  local head = Instance.new("Part"); head.Name = "Head"; head.Anchored = true; head.CanCollide = false; head.CanQuery = false; head.CanTouch = false; head.Transparency = 1; head.Size = V3(0.4, 0.4, 0.4); head.Parent = F
+  K.emitter(head, "Drops", {tex = "rbxasset://textures/particles/sparkles_main.dds", col = C(190, 225, 255), s0 = 0.3, s1 = 0.15, a0 = 0.1, a1 = 0.4, l0 = 0.4, l1 = 0.8, v0 = 1, v1 = 4, spread = 180, acc = V3(0, -30, 0), le = 0.3, li = 0.7, rate = 60})
+  F.Parent = par
+  return {m = F, segs = segs, head = head}
+end
+-- u = head progress along the arc a -> b (0..1+), len = stream length (fraction of the arc), w = width at the far end
+function X.setStream(S, a, b, u, w, arc, len)
+  len = len or 0.5; w = w or 1.6
+  local function at(x) return a:Lerp(b, x) + V3(0, sin(x * pi) * (arc or 4), 0) end
+  local s1 = clamp(u, 0, 1); local s0 = clamp(u - len, 0, 1)
+  local n = #S.segs
+  local Pl, Cl = {}, {}
+  local vis = (s1 - s0) > 0.01
+  for i, sg in ipairs(S.segs) do
+    local x0 = s0 + (s1 - s0) * (i - 1) / n; local x1 = s0 + (s1 - s0) * i / n
+    local p0, p1 = at(x0), at(x1)
+    local L = (p1 - p0).Magnitude
+    if vis and L > 0.02 then
+      local ww = w * (0.45 + 0.75 * (x0 + x1) / 2) * (1 - 0.35 * (1 - (i / n)) * (u > 1 and 1 or 0))
+      sg[1].Size = V3(L * 1.25, ww, ww * 0.75); sg[2].Size = V3(L * 1.3, ww * 0.42, ww * 0.32)
+      local cf = CFrame.lookAt((p0 + p1) / 2, p1) * ANG(0, rad(90), 0)
+      Pl[#Pl + 1] = sg[1]; Cl[#Cl + 1] = cf; Pl[#Pl + 1] = sg[2]; Cl[#Cl + 1] = cf * CF(0, ww * 0.12, 0)
+    else
+      Pl[#Pl + 1] = sg[1]; Cl[#Cl + 1] = CF(0, -500, 0); Pl[#Pl + 1] = sg[2]; Cl[#Cl + 1] = CF(0, -500, 0)
+    end
+  end
+  workspace:BulkMoveTo(Pl, Cl, Enum.BulkMoveMode.FireCFrameChanged)
+  S.head.CFrame = CF(at(s1))
+  for _, e in ipairs(S.head:GetChildren()) do if e:IsA("ParticleEmitter") then e.Enabled = vis and u < 1 end end
+end
+
 -- the milky puddle (a flat translucent disc) at cf (ground), radius r, amount 0..1
 function X.puddle(par, name, cf, r)
   local p = Instance.new("Part"); p.Shape = Enum.PartType.Cylinder; p.Name = name; p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false

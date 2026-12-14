@@ -201,6 +201,8 @@ function H.mk(L, n, light, fn, o)
       pcall(function() workspace.Terrain.Decoration = false end)
       X.clear("Shot")
       for _, g in ipairs({"Square", "Moat", "Main", "Ours"}) do H.crowdHide(g, false) end
+      local OF = K.root():FindFirstChild("Crowd_Ours")           -- 1154 borrows our street's townsfolk: send them home
+      if OF and n ~= 1154 then for _, m in ipairs(OF:GetChildren()) do local b = m:IsA("Model") and m:GetAttribute("Base"); if b then CA.place(m, b, m:GetAttribute("Look")) end end end
       for k in pairs(S) do if type(k) == "string" and k:sub(1, 1) == "_" then S[k] = nil end end
       K.light(light, o.over)
       if o.init then o.init(S, t1 - t0, t0) end
