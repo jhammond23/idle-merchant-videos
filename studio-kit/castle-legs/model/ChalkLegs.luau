@@ -377,6 +377,7 @@ function ChalkLegs.wrapLeg(m)
 	return self
 end
 
+local CL_smoother = smoother
 local function profile(seed, s)
 	-- hand-drawn width: slow swell + a little fast wobble, a touch heavier where the stroke started and ended
 	local w = 1 + 0.2 * noise(seed, s * 2.6, 0.31) + 0.1 * noise(seed + 17.7, s * 8.3, 0.77) + 0.05 * noise(seed + 3.3, s * 23, 0.5)
@@ -442,7 +443,7 @@ function Leg:solve(a, P, C)
 	for k = 0, n do
 		local u = k / n
 		local w = profile(s.seed, u)
-		if wet > 0 then w *= 1 - 0.58 * wet * smooth((u - 0.42) / 0.38) end
+		if wet > 0 then w *= 1 - 0.5 * wet * CL_smoother((u - 0.36) / 0.5) end
 		rads[k + 1] = r * w
 	end
 	if g > 0.0005 then
@@ -530,24 +531,28 @@ function Leg:solve(a, P, C)
 			if dv < 0.03 or g < 0.05 then
 				sp.Transparency, dp.Transparency = 1, 1
 			else
-				local u = 0.5 + 0.065 * k
-				local idx = clamp(floor(u * n) + 1, 1, n)
+				local u = 0.48 + 0.068 * k
+				local idx = clamp(floor(u * n) + 1, 2, n)
 				local p0 = pts[idx]
-				local side = ((k % 2 == 0) and 1 or -1)
-				local off = body.RightVector * side * rads[idx] * 0.55 + body.LookVector * (((k % 3) - 1) * rads[idx] * 0.5)
-				local top0 = p0 + off - V3(0, rads[idx] * 0.4, 0)
-				local len = dv * s.r * (0.9 + 1.6 * ((k * 0.618) % 1))
-				local sr = s.r * 0.11 * (0.8 + 0.4 * ((k * 0.37) % 1))
+				local dir = (pts[idx + 1] - pts[idx - 1]).Unit
+				local down = V3(0, -1, 0)
+				local dperp = down - dir * down:Dot(dir)
+				dperp = (dperp.Magnitude > 1e-3) and dperp.Unit or V3(0, -1, 0)
+				local side = body.RightVector * (((k % 3) - 1) * 0.45)
+				-- the streak starts ON the underside of the leg and hangs from it
+				local top0 = p0 + (dperp + side).Unit * rads[idx] * 0.92
+				local len = dv * s.r * (0.5 + 1.1 * ((k * 0.618) % 1))
+				local sr = s.r * 0.07 * (0.8 + 0.4 * ((k * 0.37) % 1))
 				sp.Size = V3(len, 2 * sr, 2 * sr)
-				sp.Transparency = 0.12
+				sp.Transparency = 0.3
 				P[#P + 1] = sp
 				C[#C + 1] = frameX(top0 - V3(0, len * 0.5, 0), V3(0, -1, 0))
 				local ph = ((t * (0.9 + 0.13 * k)) + k * 0.381) % 1
 				local fall = max(0, (top0.Y - len) - base)
 				local dpos = top0 - V3(0, len + ph * ph * fall, 0)
-				local ds = sr * 2.6 * (1 - 0.4 * ph)
-				dp.Size = V3(ds, ds, ds)
-				dp.Transparency = 0.1 + 0.5 * ph
+				local ds = sr * 3.2 * (1 - 0.3 * ph)
+				dp.Size = V3(ds, ds * 1.3, ds)
+				dp.Transparency = 0.25 + 0.45 * ph
 				P[#P + 1] = dp
 				C[#C + 1] = CFrame.new(dpos)
 			end
