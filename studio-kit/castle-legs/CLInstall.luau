@@ -2,7 +2,7 @@
 local HS = game:GetService("HttpService")
 local RS, SS = game.ReplicatedStorage, game.ServerStorage
 local MAP = {CLCommon = RS, CLWorld = RS, CLCast = RS, CLFaces = RS, CLLife = RS, CL_LipSync = RS, CLFX = RS, CLShot = RS, CLStills = RS,
-  ShotLib_CL1 = RS, ShotLib_CL2 = RS, ShotLib_CL3 = RS, CLStage = SS}
+  ShotLib_CL1 = RS, ShotLib_CL2 = RS, ShotLib_CL3 = RS, CLStage = SS, CLDress = RS, CLLineup = SS}
 return function(sha, only)
   local out = {}
   for name, parent in pairs(MAP) do

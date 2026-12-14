@@ -118,10 +118,10 @@ end
 K.PRE = {
   -- bright storybook noon: deep blue sky, big white clouds, light haze, saturated, warm cream stone, white chalk that glows a little
   cl_noon = {clock = 12.6, br = 3.2, ex = 0.08, amb = C(112, 108, 104), out = C(160, 154, 146), envS = 0.55, soft = 0.12, atmD = 0.26, atmC = C(206, 224, 250), atmDecay = C(150, 186, 236), haze = 1.4, glare = 0.2, off = 0.15,
-    tint = C(255, 250, 240), sat = 0.12, con = 0.12, bloom = 0.35, bsize = 24, bthr = 1.6, rays = 0.06, cloud = {0.5, 0.68, C(255, 255, 255)}, stars = 0, lat = 40},
+    tint = C(255, 250, 240), sat = 0.12, con = 0.12, bloom = 0.35, bsize = 24, bthr = 1.6, rays = 0.06, cloud = {0.62, 0.78, C(255, 255, 255)}, stars = 0, lat = 40},
   -- the same, a touch warmer and brighter for frame 0 (brightness check mean >= 85)
   cl_f0 = {clock = 12.6, br = 3.4, ex = 0.16, amb = C(118, 114, 108), out = C(166, 160, 150), envS = 0.55, soft = 0.12, atmD = 0.26, atmC = C(206, 224, 250), atmDecay = C(150, 186, 236), haze = 1.3, glare = 0.2, off = 0.15,
-    tint = C(255, 250, 240), sat = 0.14, con = 0.12, bloom = 0.35, bsize = 24, bthr = 1.6, rays = 0.06, cloud = {0.5, 0.68, C(255, 255, 255)}, stars = 0, lat = 40},
+    tint = C(255, 250, 240), sat = 0.14, con = 0.12, bloom = 0.35, bsize = 24, bthr = 1.6, rays = 0.06, cloud = {0.62, 0.78, C(255, 255, 255)}, stars = 0, lat = 40},
 }
 local L = game:GetService("Lighting")
 local function eff(cls, name) local e = L:FindFirstChildOfClass(cls); if not e then e = Instance.new(cls); e.Name = name; e.Parent = L end; return e end
