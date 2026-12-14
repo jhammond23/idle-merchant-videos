@@ -977,10 +977,6 @@ function CA.clKing(par, pos, face, o)
   -- the round belly (a white ellipsoid on the front of both torso parts)
   local u = sz(m, "UpperTorso"); local l = sz(m, "LowerTorso")
   local b = K.ell(m, "Belly", V3(u.X * 1.08, u.Y * 1.05, u.Z * 1.35), CF(), W, M.Fabric); CA.weld(m, "UpperTorso", b, CF(0, -u.Y * 0.32, -u.Z * 0.12))
-  -- the nightshirt skirt to mid-shin
-  local w = math.max(l.X, l.Z)
-  local sk = part(m, "Nightshirt", V3(l.Y * 3.0, w * 1.28, w * 1.28), CF(), W, M.Fabric, CYLT); CA.weld(m, "LowerTorso", sk, CF(0, -l.Y * 1.35, 0) * ANG(0, 0, rad(90)))
-  local hem = part(m, "NightHem", V3(0.12, w * 1.31, w * 1.31), CF(), W2, M.Fabric, CYLT); CA.weld(m, "LowerTorso", hem, CF(0, -l.Y * 2.8, 0) * ANG(0, 0, rad(90)))
   -- the crown, crooked
   for _, a in ipairs(m:GetChildren()) do
     if a:IsA("Accessory") and a.Name:lower():find("crown") then

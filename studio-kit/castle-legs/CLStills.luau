@@ -46,4 +46,14 @@ function ST.finish()
   _G.CLW = {}
   return "finish"
 end
+-- a plain view for place stills: camera at O + c looking at O + a, portrait V
+function ST.view(c, a, V, light)
+  local O = K.O.town
+  K.light(light or "cl_noon")
+  local L = game:GetService("Lighting"); local dof = L:FindFirstChildOfClass("DepthOfFieldEffect"); if dof then dof.Enabled = false end
+  local cf = CFrame.lookAt(O + c, O + a)
+  K.setCam(cf, V or 60)
+  _G.CLLAST = {cf = cf, V = V or 60}
+  return "view"
+end
 return ST

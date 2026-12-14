@@ -141,8 +141,8 @@ mk(1111, "cl_noon", function(lt, dur, S, tt)
   local wa = wcAtt(m, "KingWindow") or (K.O.plat + V3(0, 160, 35))
   local out = m and m:GetPivot().LookVector or V3(0, 0, 1)
   local right = out:Cross(UP)
-  local cam = wa + out * 10 + right * 3.5 - UP * 1.8
-  return look(cam, wa + out * 0.8 + UP * 3.6), lerp(52, 46, lt / dur)
+  local cam = wa + out * 17 + right * 5 - UP * 3
+  return look(cam, wa + out * 0.8 + UP * 3.4), lerp(50, 44, lt / dur)
 end, {focus = 10})
 
 -- ===== 1116: "So I called up to him," -- worm's-eye between the legs up to the king's window =====
