@@ -127,7 +127,7 @@ end
 -- ===== b4 THE FOUR LINES (1104-1106): four fat white chalk strokes on the cream plinth at the foot of the front wall (between the
 -- gate and the front-left tower, sunny south face). The kid crouches on the tower side facing along the wall; his chalk tip is kept
 -- on the growing stroke end by feedback (body slides along the wall, arm pitch). Stroke 1 is nearest the camera, stroke 4 nearest him.
-local FL = {dx = 0.95, w = 0.34, n = 8}
+local FL = {dx = 0.8, w = 0.34, n = 8}
 local function flGeo()
   local pl = K.O.plat
   local face = pl.Z + 33.8 + 0.06
@@ -190,7 +190,7 @@ local function flKid(S, target, lt, o)
   o = o or {}
   local h = act(S, "Hero"); if not h then return end
   local xs, yT, yB, zf, gy = flGeo()
-  local base = o.base or V3(xs(o.bi or o.i or 1) + 1.75, gy - 0.9, zf + 1.05)
+  local base = o.base or V3(xs(o.bi or o.i or 1) + 1.45, gy - 0.9, zf + 1.05)
   S._off = S._off or V3(); S._rx = S._rx or 1.2
   local c = h:FindFirstChild("HeldChalk", true); local rh = h:FindFirstChild("RightHandSkin", true) or h:FindFirstChild("RightHand", true)
   if target and c and rh then
@@ -227,7 +227,7 @@ mk(1104, "cl_noon", function(lt, dur, S, tt)
   local u = sm(-0.45, 1.05, lt)
   local cam = camE + V3(-6, 38, 70) * (1 - u) ^ 1.6
   local aim = lerp(K.O.plat + V3(14, 30, 30), sc + V3(0.9, -0.2, 0), u)
-  return look(cam, aim), lerp(62, 46, u)
+  return look(cam, aim), lerp(62, 50, u)
 end, {focus = function(lt, dur) return lerp(70, 6, sm(-0.45, 1.05, lt)) end})
 
 -- ===== 1105: "All it took was four white" -- b4: beside the strokes, the kid's chalk snaps down strokes two, three and four =====
@@ -244,8 +244,8 @@ mk(1105, "cl_noon", function(lt, dur, S, tt)
   flKid(S, (not done) and tgt or nil, lt, {i = i, bi = done and 4 or (i - 1 + u), face = done and "grin" or "focus", yaw = done and 0.45 or 0.2, lift = done and 0.1 or -0.1,
     pose = done and add(P.drawLow, {rs = {2.2, 0, 0.3}, re = {0.3, 0, 0}}) or nil})
   local sc = V3(xs(2.5), yB + 1.05, zf)
-  local cam = sc + V3(-4.4 - 0.5 * lt, 1.0, 6.4)
-  return look(cam, sc + V3(0.8, -0.2, 0)), 50
+  local cam = sc + V3(-4.4 - 0.5 * lt, 1.0, 6.6)
+  return look(cam, sc + V3(1.0, -0.35, 0)), 54
 end, {focus = 6})
 
 -- ===== 1106: "lines at the bottom of the wall." -- b4: four white strokes side by side, the kid grinning at us; the fourth stroke
@@ -260,8 +260,8 @@ mk(1106, "cl_noon", function(lt, dur, S, tt)
     pose = add(P.drawLow, {rs = {2.3 + 0.15 * sin(tt * 9), 0, 0.3}, re = {0.3, 0, 0}})})
   local sc = V3(xs(2.5), yB + 1.1, zf)
   local pu = sm(0.3, 1.7, lt)
-  local cam = sc + V3(lerp(-2.8, -2.0, pu), lerp(1.2, 0.9, pu), lerp(7.2, 5.4, pu))
-  return look(cam, lerp(sc + V3(0.6, -0.25, 0), V3(xs(4) + 0.2, yB + 0.9, zf), pu)), 52
+  local cam = sc + V3(lerp(-3.4, -2.6, pu), lerp(1.2, 0.9, pu), lerp(7.6, 5.8, pu))
+  return look(cam, lerp(sc + V3(1.1, -0.4, 0), V3(xs(4) + 0.4, yB + 0.8, zf), pu)), 56
 end, {focus = 6})
 
 -- ===== 1108: "and the whole castle stood up," -- extreme low from behind the kid on the moat bank: the castle rises past the frame =====
