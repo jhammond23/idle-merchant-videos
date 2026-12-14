@@ -68,7 +68,7 @@ function Lion.build(scale)
 	eyes.Name = "Eyes"
 	eyes.Parent = m
 	for _, n in ipairs({"EyeL", "EyeR", "GlintL", "GlintR"}) do
-		local p = CL.mk(Enum.PartType.Ball, {color = n:sub(1, 3) == "Eye" and Color3.fromRGB(90, 46, 12) or Color3.fromRGB(255, 250, 220), material = Enum.Material.Neon, shadow = false}, n)
+		local p = CL.mk(Enum.PartType.Ball, {color = n:sub(1, 3) == "Eye" and Color3.fromRGB(34, 20, 8) or Color3.fromRGB(255, 250, 220), material = Enum.Material.Neon, shadow = false}, n)
 		p.Transparency = 0
 		p.Parent = eyes
 	end
