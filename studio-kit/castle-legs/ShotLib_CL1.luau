@@ -124,7 +124,7 @@ end, {focus = 7, init = function(S) end})
 -- ===== the horse wall (1114, 1115) =====
 local function horse(S, tt, rear, wash)
   local F = wallFace("HorseWall")
-  local D = H.drawing("horse", "horse", F * CF(0, 7.2, 0), 1.45, {w = 0.36, seed = 11})
+  local D = H.drawing("horse", "horse", F * CF(0, 5.6, 0), 1.45, {w = 0.38, seed = 11})
   X.setDrawing(D, {t = tt, rear = rear, wash = wash})
   return F
 end
@@ -157,14 +157,14 @@ mk(1114, "cl_noon", function(lt, dur, S, tt)
   H.park(S, LAWK)
   local hit = {0.62, 0.98}
   local wash = 0.5 * sm(hit[1], dur + 0.3, lt)
-  local F = horse(S, tt, (1 - sm(hit[1], hit[1] + 0.45, lt)) * (0.65 + 0.35 * sin(tt * 2.5)), wash)
+  local F = horse(S, tt, (1 - sm(hit[1], hit[1] + 0.45, lt)) * (0.55 + 0.45 * sin(tt * 2.5)), wash)
   local R, N = F.RightVector, F.LookVector
   for i, nm in ipairs({"Guard1", "Guard2"}) do
     local g = act(S, nm)
     if g then
       local sd = (i == 1) and -1 or 1
       local gp = F.Position + R * sd * knob(1, 5.8) + N * knob(2, 3.8)
-      local tgt = F.Position + R * sd * 1.2 + UP * (i == 1 and 6.6 or 8.2) + N * 0.25
+      local tgt = F.Position + R * sd * (i == 1 and 1.0 or -3.6) + UP * (i == 1 and 5.4 or 8.2) + N * 0.25
       H.place(g, gp, V3(tgt.X, gp.Y, tgt.Z))
       local rel = hit[i] - 0.4
       swing(g, sm(rel - 0.5, rel + 0.08, lt))

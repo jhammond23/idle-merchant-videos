@@ -51,13 +51,19 @@ DEF.dog = {bones = {body = {0, 0}, head = {1.9, 0.9}, tail = {-1.9, 0.4}, legFF 
     {"legFF", line(1.4, -0.6, 1.5, -2.2)}, {"legFB", line(0.9, -0.8, 0.8, -2.2)}, {"legBF", line(-1.2, -0.8, -1.1, -2.2)}, {"legBB", line(-1.7, -0.6, -1.9, -2.2)}}}
 DEF.mouse = {bones = {body = {0, 0}, tail = {-0.6, 0}},
   strokes = {{"body", circle(0, 0, 0.6, 0.38, 10)}, {"body", circle(0.55, 0.32, 0.18, 0.2, 6)}, {"body", line(0.6, 0.0, 0.95, -0.05)}, {"tail", line(-0.6, 0.0, -1.1, 0.3, -1.5, 0.05, -1.8, 0.25)}}}
-DEF.horse = {bones = {body = {0, 0}, neck = {2.2, 0.8}, tail = {-2.6, 0.6}, legFF = {1.7, -0.9}, legFB = {1.2, -0.9}, legBF = {-1.7, -0.9}, legBB = {-2.2, -0.9}},
+-- 12-14 v2 horse: a clear kid-drawn horse in profile (body, long neck, oval head with snout, ears, eye, zigzag mane, flowing tail, four legs with hoof flicks)
+local function rell(cx, cy, rx, ry, rot, n) local pts = {}; n = n or 12; for i = 0, n do local a = 2 * pi * i / n; local x, y = cos(a) * rx, sin(a) * ry; pts[#pts + 1] = {cx + x * cos(rot) - y * sin(rot), cy + x * sin(rot) + y * cos(rot)} end; return pts end
+DEF.horse = {bones = {body = {0, 0}, neck = {2.0, 0.8}, tail = {-2.6, 0.5}, legFF = {1.9, -0.9}, legFB = {1.3, -0.9}, legBF = {-1.6, -0.9}, legBB = {-2.2, -0.9}},
   strokes = {
-    {"body", circle(0, 0, 2.7, 1.25, 18)},
-    {"neck", line(1.9, 0.9, 2.7, 2.8, 3.3, 3.6, 4.6, 3.2, 4.7, 2.7, 3.6, 2.6, 2.8, 0.6)}, {"neck", line(3.0, 3.75, 3.2, 4.4, 3.5, 3.8)}, {"neck", circle(3.75, 3.25, 0.12, 0.12, 4), 0.8},
-    {"neck", line(2.1, 1.4, 1.9, 2.1, 2.5, 1.9, 2.3, 2.7, 2.9, 2.5, 2.8, 3.3, 3.2, 3.5)},
-    {"tail", line(-2.7, 0.6, -3.6, 0.4, -4.0, -0.6, -3.7, -1.6), 1.2}, {"tail", line(-2.7, 0.4, -3.3, -0.2, -3.4, -1.3)},
-    {"legFF", line(1.8, -0.9, 2.0, -2.2, 1.8, -3.4)}, {"legFB", line(1.2, -1.1, 1.1, -2.3, 1.3, -3.4)}, {"legBF", line(-1.7, -1.1, -1.9, -2.3, -1.6, -3.4)}, {"legBB", line(-2.3, -0.9, -2.5, -2.2, -2.4, -3.4)}}}
+    {"body", circle(0, 0, 2.6, 1.15, 18)},
+    {"neck", line(2.2, 0.55, 2.75, 1.5, 3.25, 2.25)}, {"neck", line(1.45, 1.0, 1.95, 2.1, 2.55, 2.95)},
+    {"neck", rell(3.55, 2.55, 1.15, 0.52, -0.45, 14)},
+    {"neck", line(2.65, 3.05, 2.8, 3.7, 3.05, 3.12)}, {"neck", line(2.98, 2.95, 3.3, 3.5, 3.38, 2.88)},
+    {"neck", circle(3.45, 2.78, 0.1, 0.1, 5), 0.9}, {"neck", circle(4.4, 2.08, 0.07, 0.07, 4), 0.7}, {"neck", line(4.05, 1.9, 4.35, 1.78)},
+    {"neck", line(2.45, 3.0, 1.95, 2.75, 2.25, 2.45, 1.75, 2.15, 2.05, 1.85, 1.5, 1.5, 1.7, 1.2)},
+    {"tail", line(-2.6, 0.5, -3.45, 0.65, -3.95, -0.2, -3.75, -1.45), 1.1}, {"tail", line(-2.6, 0.3, -3.2, -0.3, -3.35, -1.25)},
+    {"legFF", line(1.95, -0.85, 2.05, -2.1, 2.0, -3.0, 2.4, -3.02)}, {"legFB", line(1.3, -1.0, 1.22, -2.1, 1.28, -3.0, 1.66, -3.02)},
+    {"legBF", line(-1.55, -1.0, -1.72, -2.1, -1.62, -3.0, -1.25, -3.02)}, {"legBB", line(-2.2, -0.75, -2.4, -2.0, -2.32, -3.0, -1.95, -3.02)}}}
 DEF.flower = {bones = {body = {0, 0}}, strokes = {{"body", line(0, -1.6, 0.05, 0.4)}, {"body", circle(0, 0.75, 0.35, 0.35, 8)}, {"body", circle(0.55, 0.85, 0.3, 0.25, 7)}, {"body", circle(-0.55, 0.85, 0.3, 0.25, 7)}, {"body", circle(0, 1.3, 0.25, 0.3, 7)}, {"body", line(0.02, -0.8, 0.6, -0.4)}}}
 DEF.sun = {bones = {body = {0, 0}}, strokes = (function() local s = {{"body", circle(0, 0, 0.9, 0.9, 14)}}; for k = 0, 7 do local a = k * pi / 4; s[#s + 1] = {"body", line(cos(a) * 1.2, sin(a) * 1.2, cos(a) * 1.9, sin(a) * 1.9)} end; s[#s + 1] = {"body", line(-0.35, -0.25, 0, -0.45, 0.35, -0.25)}; return s end)()}
 DEF.house = {bones = {body = {0, 0}}, strokes = {{"body", line(-1, -1, 1, -1, 1, 0.6, -1, 0.6, -1, -1)}, {"body", line(-1.3, 0.5, 0, 1.7, 1.3, 0.5)}, {"body", line(-0.25, -1, -0.25, -0.1, 0.25, -0.1, 0.25, -1)}}}
@@ -195,7 +201,7 @@ function X.setDrawing(D, o)
   o = o or {}
   local s = D.s
   local base = D.cf * (o.move or CF())
-  if D.kind == "horse" and (o.rear or 0) > 0 then base = base * CF(-2.3 * s, -3.4 * s, 0) * ANG(0, 0, (o.rear or 0) * 0.55) * CF(2.3 * s, 3.4 * s, 0) end
+  if D.kind == "horse" and (o.rear or 0) > 0 then base = base * CF(-2.0 * s, -3.0 * s, 0) * ANG(0, 0, (o.rear or 0) * 0.38) * CF(2.0 * s, 3.0 * s, 0) end
   local lift = (o.peel or 0) * (o.lift or 0.6)
   local reveal = o.reveal and (o.reveal * D.len) or math.huge
   local wash = o.wash or 0
@@ -324,9 +330,9 @@ function X.stream(par, name, n)
   local F = Instance.new("Model"); F.Name = name
   local segs = {}
   for i = 1, n do
-    local w = Instance.new("Part"); w.Shape = Enum.PartType.Cylinder; w.Name = "Jet"; w.Anchored = true; w.CanCollide = false; w.CanQuery = false; w.CanTouch = false; w.CastShadow = false
-    w.Material = M.SmoothPlastic; w.Color = C(150, 205, 242); w.Transparency = 0.5; w.Size = V3(1, 1, 1); w.CFrame = CF(0, -500, 0); w.Parent = F
-    local f = Instance.new("Part"); f.Shape = Enum.PartType.Cylinder; f.Name = "Foam"; f.Anchored = true; f.CanCollide = false; f.CanQuery = false; f.CanTouch = false; f.CastShadow = false
+    local w = Instance.new("Part"); w.Name = "Jet"; Instance.new("SpecialMesh", w).MeshType = Enum.MeshType.Sphere; w.Anchored = true; w.CanCollide = false; w.CanQuery = false; w.CanTouch = false; w.CastShadow = false
+    w.Material = M.SmoothPlastic; w.Color = C(160, 212, 245); w.Transparency = 0.42; w.Size = V3(1, 1, 1); w.CFrame = CF(0, -500, 0); w.Parent = F
+    local f = Instance.new("Part"); f.Name = "Foam"; Instance.new("SpecialMesh", f).MeshType = Enum.MeshType.Sphere; f.Anchored = true; f.CanCollide = false; f.CanQuery = false; f.CanTouch = false; f.CastShadow = false
     f.Material = M.SmoothPlastic; f.Color = C(242, 250, 255); f.Transparency = 0.3; f.Size = V3(1, 1, 1); f.CFrame = CF(0, -500, 0); f.Parent = F
     segs[i] = {w, f}
   end
@@ -349,7 +355,7 @@ function X.setStream(S, a, b, u, w, arc, len)
     local L = (p1 - p0).Magnitude
     if vis and L > 0.02 then
       local ww = w * (0.45 + 0.75 * (x0 + x1) / 2) * (1 - 0.35 * (1 - (i / n)) * (u > 1 and 1 or 0))
-      sg[1].Size = V3(L * 1.02, ww, ww * 0.75); sg[2].Size = V3(L * 1.02, ww * 0.38, ww * 0.3)
+      sg[1].Size = V3(L * 1.9, ww, ww * 0.8); sg[2].Size = V3(L * 1.7, ww * 0.42, ww * 0.34)
       local cf = CFrame.lookAt((p0 + p1) / 2, p1) * ANG(0, rad(90), 0)
       Pl[#Pl + 1] = sg[1]; Cl[#Cl + 1] = cf; Pl[#Pl + 1] = sg[2]; Cl[#Cl + 1] = cf * CF(0, ww * 0.12, 0)
     else
