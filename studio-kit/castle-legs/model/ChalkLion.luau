@@ -169,7 +169,7 @@ local function ring(cf, rx, ry, n, sc, wob, seed)
 	return out
 end
 
-local function scribble(cf, R, n, sc, seed, t, flat, puff)
+local function scribble(cf, R, n, sc, seed, t, flat, puff, hole)
 	local out = {}
 	for k = 0, n do
 		local u = k / n
@@ -177,6 +177,14 @@ local function scribble(cf, R, n, sc, seed, t, flat, puff)
 		local ph = pi * (0.5 + 0.44 * sin(2 * pi * 2.2 * u + seed * 1.7))
 		local r = R * (1 + 0.16 * sin(2 * pi * 9 * u + seed * 3 + t * 2.1) + (puff or 0) * 0.25)
 		local p = V3(r * sin(ph) * cos(th), r * cos(ph), r * sin(ph) * sin(th) * (flat or 1))
+		if hole and p.Z < -hole * R then
+			-- keep the face clear: strokes that would cross the front are pushed out to the rim (a halo)
+			local xy = V3(p.X, p.Y, 0)
+			local mg = xy.Magnitude
+			local rr = R * (0.92 + 0.1 * sin(k * 1.7))
+			xy = (mg > 1e-3) and (xy / mg * rr) or V3(rr, 0, 0)
+			p = V3(xy.X, xy.Y, -hole * R)
+		end
 		out[k + 1] = cf * (p * sc)
 	end
 	return out
@@ -346,8 +354,8 @@ function Lion.pose(m, p)
 	end
 	-- the scribble mane: a ball of gold strokes around the face (puffs on a roar, flattens when cowering)
 	local maneC = head * CFrame.new(0, 0.1 * HS, 0.6 * HS)
-	put("Mane", scribble(maneC, 3.6 * (1 - 0.12 * cow), 56, HS, 1.7, t, 0.75, roar), 0.46)
-	put("Mane2", scribble(maneC * CFrame.Angles(0.6, 0.9, 0), 3.1 * (1 - 0.12 * cow), 40, HS, 4.1, t, 0.8, roar), 0.4)
+	put("Mane", scribble(maneC, 3.6 * (1 - 0.12 * cow), 56, HS, 1.7, t, 0.75, roar, 0.2), 0.46)
+	put("Mane2", scribble(maneC * CFrame.new(0, 0, 0.4), 3.1 * (1 - 0.12 * cow), 40, HS, 4.1, t, 0.8, roar, 0.1), 0.4)
 	-- tail: S-curve that sways, tucks under when cowering; scribble tuft at the end
 	local sway = sin(2 * pi * t / 1.9) * (1 - cow) + running * sin(2 * pi * ph * 2) * 0.6
 	local tailPts = {
