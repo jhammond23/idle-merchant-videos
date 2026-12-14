@@ -941,18 +941,30 @@ end
 -- a stick of white chalk as long as her forearm in her right hand.
 function CA.sister(par, pos, face, o)
   o = o or {}
-  -- house Mira (two brown braids, a layered peasant dress that deforms with the body), kid-sized, the dress dyed yellow
-  local m = CA.cast("Mira", "Sister", pos, face, par, {height = 3.95})
-  for _, a in ipairs(m:GetChildren()) do
-    if a:IsA("Accessory") and a.Name:lower():find("dress") then
-      for _, h in ipairs(a:GetDescendants()) do
-        if h:IsA("SurfaceAppearance") then h:Destroy()
-        elseif h:IsA("MeshPart") then pcall(function() h.TextureID = "" end); h.Color = C(250, 204, 58); h.Material = M.Fabric end
-      end
-    end
+  -- house TownKidBea (two braids), kid-sized: yellow dress (torso and sleeves dyed: no skin can show through), a flared skirt of
+  -- twelve thin panels round the hips (the legs swing inside it), cream stockings, brown shoes, skin hand copies, a white collar
+  local m = CA.cast("TownKidBea", "Sister", pos, face, par, {height = 3.95})
+  noClothes(m)
+  local Y, Y2 = C(250, 204, 58), C(230, 176, 36)
+  local skin = C(238, 190, 156)
+  for _, n in ipairs({"UpperTorso", "LowerTorso", "LeftUpperArm", "RightUpperArm"}) do dyeP(m, n, Y) end
+  for _, n in ipairs({"LeftLowerArm", "RightLowerArm"}) do dyeP(m, n, skin, M.SmoothPlastic) end
+  for _, n in ipairs({"LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg"}) do dyeP(m, n, C(246, 240, 226)) end
+  for _, n in ipairs({"LeftFoot", "RightFoot"}) do dyeP(m, n, C(120, 72, 44), M.Leather) end
+  local hd = m:FindFirstChild("Head"); if hd then hd.Color = skin end
+  m:SetAttribute("Skin", skin)
+  CA.skinHands(m, skin)
+  local l = sz(m, "LowerTorso"); local u = sz(m, "UpperTorso")
+  local n = 12; local r0 = math.max(l.X, l.Z) * 0.56; local a = rad(17); local Lp = l.Y * 2.1
+  for i = 0, n - 1 do
+    local th = i * 2 * pi / n
+    local w = 2 * pi * (r0 + Lp * math.sin(a) * 0.5) / n * 1.18
+    local pnl = part(m, "Skirt", V3(w, Lp, 0.09), CF(), (i % 2 == 0) and Y or Y2, M.Fabric)
+    CA.weld(m, "LowerTorso", pnl, CF(0, l.Y * 0.35, 0) * ANG(0, th, 0) * CF(0, 0, -r0) * ANG(-a, 0, 0) * CF(0, -Lp / 2, 0))
   end
-  local sh = m:FindFirstChildOfClass("Shirt"); if sh then sh.Color3 = C(250, 214, 90) end
-  if o.chalk ~= false then CA.giveChalk(m, "RightHand", 1.0, false, 0.21) end
+  local col = part(m, "Collar", V3(0.1, math.max(u.X, u.Z) * 0.6, math.max(u.X, u.Z) * 0.6), CF(), C(252, 250, 242), M.Fabric, CYLT); CA.weld(m, "UpperTorso", col, CF(0, u.Y * 0.47, 0) * ANG(0, 0, rad(90)))
+  for _, ac in ipairs(m:GetChildren()) do if ac:IsA("Accessory") then local h = ac:FindFirstChild("Handle"); if h then h.Color = C(150, 92, 46); if h:IsA("MeshPart") then pcall(function() h.TextureID = "" end) end; h.Material = M.SmoothPlastic end end end
+  if o.chalk ~= false then CA.giveChalk(m, "RightHandSkin", 1.0, false, 0.21) end
   m:SetAttribute("Kid", "sister")
   return m
 end
