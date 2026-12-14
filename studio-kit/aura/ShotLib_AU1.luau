@@ -370,17 +370,17 @@ mk(918, "au_noon", function(lt, dur, S, t)
     local ha = abs(sin(lt * pi * 4.6))
     local back = LFX and LFX.env(t, 31.5, 32.3, 0.18, 0.35) or 0
     H.place(pr, H.PRINCE + V3(0, 0.07 * ha, 0), at)
-    pose(pr, add(P.laughBend, {waist = {0.2 + 0.18 * back - 0.12 * ha, 0, 0.05 * sin(lt * 3.1)}, neck = {-0.12 - 0.22 * back + 0.08 * ha, 0.08 * sin(lt * 2.3), 0},
-      rs = {1.25 + 0.15 * ha, 0, 0.1}, re = {0.25, 0, 0}, ls = {0.55 + 0.25 * ha, 0, -0.35}, le = {1.75, 0, 0}}))
+    pose(pr, add(P.stand, {waist = {-0.06 + 0.12 * back - 0.1 * ha, 0, 0.05 * sin(lt * 3.1)}, neck = {-0.08 - 0.16 * back + 0.07 * ha, 0.08 * sin(lt * 2.3), 0},
+      rs = {1.4 + 0.12 * ha, 0, -0.1}, re = {0.15, 0, 0}, ls = {0.45 + 0.2 * ha, 0, -0.25}, le = {1.6, 0, 0}}))
     if LFX then LFX.castFace(pr, {t = t, ta = t, expr = "bigLaugh", blink = false, dart = 0, j = 0.7 + 0.3 * ha}) end
     local hd = pr:FindFirstChild("Head"); if hd then head = hd.Position end
   end
   H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.3})
   H.crowd(t, "laugh", {at = at})
   local u = sm(0, dur, lt)
-  local cam = H.PRINCE + toH * lerp(H.knob(1, 5.4), 4.9, u) + sideV * H.knob(2, -0.4) + V3(0, H.knob(3, 3.4), 0)
-  return roll(look(cam, H.PRINCE + V3(0, H.knob(5, 3.65), 0)), H.knob(8, 8)), H.knob(7, 60), 0.0016
-end, {far = 0.3, focus = 5.1, focusR = 2.5})
+  local cam = H.PRINCE + toH * lerp(H.knob(1, 4.5), 4.1, u) + sideV * H.knob(2, -0.2) + V3(0, H.knob(3, 3.9), 0)
+  return roll(look(cam, H.PRINCE + V3(0, H.knob(5, 3.8), 0)), H.knob(8, 6)), H.knob(7, 50), 0.0016
+end, {far = 0.3, focus = 4.3, focusR = 2.5})
 
 -- ===================== Gate 3: the rest of the ladder (903 905 906 908 911 912) =====================
 local GK = {"Guard1", "Guard2", "Guard3", "Guard4", "Spear1", "Spear2", "Spear3", "Spear4", "Shield1", "Shield2", "Shield3", "Shield4"}
@@ -600,7 +600,7 @@ mk(917, "au_noon", function(lt, dur, S, t)
   if sd then
     local ha = abs(sin(lt * pi * 5.0 + 1.9))
     H.place(sd, pS + V3(0, 0.05 * ha, 0), at)
-    pose(sd, add(P.point, {waist = {0.1 - 0.1 * ha, 0.1, 0}, neck = {-0.25 + 0.1 * ha, 0.1, 0}, rs = {1.85, 0, 0.05}, ls = {0.5 + 0.15 * ha, 0, -0.25}, le = {1.6, 0, 0}}))
+    pose(sd, add(P.point, {waist = {0.1 - 0.1 * ha, 0.1, 0}, neck = {-0.25 + 0.1 * ha, 0.1, 0}, rs = {0.12, 0, 0}, ls = {0.45 + 0.15 * ha, 0, -0.15}, le = {1.6, 0, 0}}))
     if LFX then LFX.castFace(sd, {t = t, ta = t, expr = "bigLaugh", blink = false, dart = 0, j = 0.6 + 0.4 * ha}) end
   end
   H.world(S, t, {pillar = {jitter = lt}, pillarMul = 0.3})

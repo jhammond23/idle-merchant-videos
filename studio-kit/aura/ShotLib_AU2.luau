@@ -290,16 +290,18 @@ mk(939, "au_night", function(lt, dur, S, t)
   H.crowd(t, "gasp", {at = H.heroAt(t)})
   local h = heroWalk(S, t)
   if h then H.heroAura(S, h, t) end
-  local cam = hb + dir * H.knob(1, 5.5) - side * H.knob(2, 4.5) + V3(0, H.knob(3, 2.0), 0)      -- v4b: nearer the line (was 4, 7, 1.8; FOV 86)
+  local cam = hb + dir * H.knob(1, 4.6) - side * H.knob(2, 7) + V3(0, H.knob(3, 1.8), 0)      -- v4b: v4's angle (the crown's landing stays), a hair further back
   -- the boy near at one edge, the prince far at the other (not behind him): aim on the bisector, tilted up for the falling crown
   local uP = (H.PRINCE + V3(0, 3, 0) - cam).Unit; local uB = (hb + V3(0, 2.5, 0) - cam).Unit
-  local aim = cam + (uP + uB).Unit * 10 + V3(0, H.knob(5, 2.6), 0)
-  -- v4b: and nobody stands beside or behind the prince (he reads against the empty paving)
-  clearLine({{cam, H.PRINCE}, {cam, hb}, {H.PRINCE + side * 5, H.PRINCE - side * 5}, {H.PRINCE, H.PRINCE - dir * 6}}, 3.5)
-  return look(cam, aim), H.knob(7, 74), 0.0004
+  local aim = cam + (uP * 0.55 + uB * 0.45).Unit * 10 + V3(0, H.knob(5, 2.6), 0)
+  -- v4b: nobody beside or behind the prince, nobody in the wedge between the two boys: he reads alone at the root of his beam, lit gold
+  local function past(q, f) return cam + (q - cam) * f end
+  clearLine({{cam, H.PRINCE}, {cam, hb}, {H.PRINCE + side * 5, H.PRINCE - side * 5}, {H.PRINCE, H.PRINCE - dir * 6},
+    {cam, past(H.PRINCE:Lerp(hb, 0.3), 1.25)}, {cam, past(H.PRINCE:Lerp(hb, 0.55), 1.25)}, {cam, past(H.PRINCE:Lerp(hb, 0.8), 1.25)}}, 3.5)
+  return look(cam, aim), H.knob(7, 88), 0.0004
 end, {far = 0.0, focus = 8, focusR = 60, camClear = 4, over = {dof = false, bloom = 0.25, bthr = 1.9}, init = function(S)
   local p = X.invis(X.sub("Props"), "PrinceGold", CF(0, -500, 0), V3(0.2, 0.2, 0.2))
-  local l = Instance.new("PointLight"); l.Color = C(255, 206, 120); l.Brightness = H.knob(12, 2.6); l.Range = 9; l.Shadows = false; l.Parent = p
+  local l = Instance.new("PointLight"); l.Color = C(255, 206, 120); l.Brightness = H.knob(12, 3.4); l.Range = 10; l.Shadows = false; l.Parent = p
   S._prLight = p
 end})
 
