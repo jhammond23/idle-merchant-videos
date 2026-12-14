@@ -183,7 +183,7 @@ mk(1136, "cl_noon", function(lt, dur, S, tt)
   local wa = att(m, "KingWindow") or (O + V3(0, 180, 0))
   local out = m and m:GetPivot().LookVector or V3(0, 0, 1)
   local right = out:Cross(UP)
-  local cam = wa + out * 14 + right * 4 + UP * 2.5 + out * (-1.5 * lt / dur)      -- b3: at his eye level (the rail hid him from below)
+  local cam = wa + out * 14 + right * 4 + UP * 2.5 + out * (-6 * lt / dur)      -- b3: at his eye level (the rail hid him from below)
   return look(cam, wa + UP * 4.6) * ANG(0, 0, rad(12)), 38
 end, {focus = 16})
 
@@ -566,8 +566,9 @@ mk(1156, "cl_noon", function(lt, dur, S, tt)
   local KL = require(RS:WaitForChild("ShotLib_CL2"):Clone())
   KL.kingAtWindow(S, m, {face = "scared", pose = P.leanOut})
   local bf = att(m, "BridgeFoot") or (K.O.plat + V3(0, 20, 40))
-  local cam = K.O.plat + V3(10, 6, 150)
-  return look(cam, bf + V3(0, 10, 0)), 62
+  local bt = att(m, "BridgeTop") or (bf + V3(0, 30, -10))
+  local cam = bf + V3(16 - 2 * lt, 9, 62 - 6 * lt)                         -- b3: closer: the tongue flops open under the king's window
+  return look(cam, bt:Lerp(bf, 0.3) + V3(0, 12, 0)), 60
 end, {focus = 120, far = 0})
 mk(1157, "cl_noon", function(lt, dur, S, tt)
   H.park(S, {"King"})
@@ -575,18 +576,24 @@ mk(1157, "cl_noon", function(lt, dur, S, tt)
   local bt, bf = att(m, "BridgeTop"), att(m, "BridgeFoot")
   local hay = H.ensure("Hay", function(fo) return CA.haystack(fo, CF(HAY), 1.4) end)
   local k = act(S, "King")
-  local u = sm(T.slid - 0.3, T.hay, tt)
+  local u = sm(T.slid - 0.62, T.hay, tt)
   if k and bt and bf then
     local p = bt:Lerp(bf, u)
     if tt > T.hay then p = HAY + V3(0, 3.2, 0) end
     H.place(k, p, p + (bf - bt).Unit * 10, (tt > T.hay) and CF() or ANG(rad(-25), 0, 0))
-    pose(k, (tt > T.hay) and P.haySit or P.slide); H.castFace(k, "surprised", {x = 1})
+    pose(k, (tt > T.hay) and P.haySit or add(P.slide, {rs = {0.5 * sin(tt * 17), 0, 0.3}, ls = {0.5 * sin(tt * 17 + 2), 0, -0.3}})); H.castFace(k, "surprised", {x = 1})
   end
   local pf = H.ensure("HayPuff", function(fo) return X.puffEmitter(fo, "Puff", C(236, 206, 120), 1.6) end)
   pf.Position = HAY + V3(0, 3, 0)
   if tt > T.hay and not S._hp then S._hp = true; X.emit(pf, 60) end
-  local cam = K.O.plat + V3(70, 12, 90)
-  return look(cam, (bt and bf) and (bt + bf) / 2 or K.O.plat), 56
+  -- b3: the camera rides beside him down the tongue, then holds on the hay poof
+  local kp = (bt and bf) and bt:Lerp(bf, u) or K.O.plat
+  if tt > T.hay then kp = HAY + V3(0, 3, 0) end
+  local sd = (bt and bf) and (bf - bt).Unit:Cross(UP) or V3(1, 0, 0)
+  local cam = kp + sd * 16 + V3(0, 3, 0) + ((bt and bf) and (bf - bt).Unit * -4 or V3())
+  if tt > T.hay then cam = HAY + sd * 15 + V3(0, 5, 10) end
+  S._cam = S._cam and S._cam:Lerp(cam, 0.35) or cam
+  return look(S._cam, kp + V3(0, 1.5, 0)), 58
 end, {focus = 90, far = 0})
 
 -- ===== 1158-1160: the town walks away over the southern ridge =====

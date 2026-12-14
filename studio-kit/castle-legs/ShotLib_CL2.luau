@@ -25,11 +25,26 @@ local function kingAtWindow(S, m, o)
   local k = act(S, "King"); if not (k and m) then return end
   local wa = m:FindFirstChild("KingWindow", true)
   if not wa then return end
+  if not m:GetAttribute("B3Win") then          -- b3: a stone arch with a thin gold keystone, a low sill, no toy-brick railings
+    m:SetAttribute("B3Win", true)
+    local stone = Color3.fromRGB(206, 192, 168)
+    local gi = 0
+    for _, d in ipairs(m:GetDescendants()) do
+      if d:IsA("BasePart") then
+        if d.Name == "BalconyRail" or d.Name == "BalconyPost" then d.Transparency = 1
+        elseif d.Name == "KingWinGold" then gi += 1; if gi ~= 4 then d.Color = stone; d.Material = Enum.Material.Slate end
+        elseif d.Name == "Balcony" then d.Color = stone; d.Material = Enum.Material.Slate end
+      end
+    end
+  end
   local wcf = wa.WorldCFrame
   local out = m:GetPivot().LookVector
   local p = wcf.Position - out * (o.back or 0.4) + UP * 0.05          -- feet on the balcony (the attachment is its top)
   H.place(k, p, p + out * 10)
-  pose(k, o.pose or P.leanOut)
+  local tt = _G.CLT or 0
+  local pd = o.still and 0 or 1                -- b3: he pounds the sill and bobs (the crown bounces with the head)
+  local hit = math.abs(sin(tt * 7.5))
+  pose(k, add(o.pose or P.leanOut, {waist = {0.08 * hit * pd, 0, 0}, neck = {0.1 * hit * pd, 0.12 * sin(tt * 3.1) * pd, 0}, le = {0.5 * hit * pd, 0, 0}, ls = {0.25 * hit * pd, 0, 0}}))
   if o.talk then H.talk(k, "King", o.face or "angry", {expr2 = "rage", gain = 1.15}) else H.castFace(k, o.face or "angry", {x = o.x or 1}) end
   return k
 end

@@ -1013,7 +1013,7 @@ function CA.panelSkirt(m, limbName, yTop, r0, len, tilt, n, col, o)
   for i = 0, n - 1 do
     local th = i * 2 * pi / n
     local w = 2 * pi * (r0 + len * math.sin(a)) / n * 1.12
-    local pnl = part(m, o.name or "Skirt", V3(w, len, 0.1), CF(), col, M.Fabric)
+    local pnl = part(m, o.name or "Skirt", V3(w, len, 0.1), CF(), (o.col2 and i % 2 == 1) and o.col2 or col, M.Fabric)
     local off = CF(0, yTop, 0) * ANG(0, th, 0) * CF(0, 0, -r0) * ANG(-a, 0, 0) * CF(0, -len / 2, 0)
     CA.weld(m, limbName, pnl, off)
     if o.trim then
@@ -1044,7 +1044,7 @@ function CA.clKing(par, pos, face, o)
   local W, W2 = C(248, 246, 238), C(226, 222, 210)
   for _, n in ipairs({"UpperTorso", "LowerTorso", "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg"}) do dyeP(m, n, W) end
   for _, n in ipairs({"LeftFoot", "RightFoot"}) do dyeP(m, n, C(170, 40, 50), M.Fabric) end          -- red slippers
-  local red = C(236, 140, 118)
+  local red = C(238, 118, 96)
   local hdk = m:FindFirstChild("Head"); if hdk then hdk.Color = red end
   CA.skinHands(m, C(240, 176, 150))
   -- the round belly (a white ellipsoid on the front of both torso parts)
@@ -1053,7 +1053,23 @@ function CA.clKing(par, pos, face, o)
   -- the nightgown: a long gown to the ankles with a blue hem stripe, a collar with blue trim, four buttons, blue cuffs on the sleeves
   local legL = sz(m, "LeftUpperLeg").Y + sz(m, "LeftLowerLeg").Y
   local BL = C(70, 100, 190)
-  CA.panelSkirt(m, "LowerTorso", l.Y * 0.45, math.max(l.X, l.Z) * 0.64, l.Y * 0.95 + legL * 0.98, 8, 26, W, {trim = BL, name = "Gown", inner = W2})
+  CA.panelSkirt(m, "LowerTorso", l.Y * 0.45, math.max(l.X, l.Z) * 0.64, l.Y * 0.95 + legL * 0.98, 8, 26, W, {trim = BL, name = "Gown", inner = W2, col2 = C(150, 180, 236)})
+  -- b3: blue pyjama stripes over the belly and chest, and a floppy striped nightcap with a pompom under the crooked crown
+  local SB = C(150, 180, 236)
+  for k = -2, 2 do local st = part(m, "Stripe", V3(u.X * 0.09, u.Y * 1.0, 0.06), CF(), SB, M.Fabric); CA.weld(m, "UpperTorso", st, CF(k * u.X * 0.22, -u.Y * 0.28, -u.Z * 0.12 - u.Z * 1.35 / 2 * math.cos(k * 0.42) - 0.02)) end
+  local hs = sz(m, "Head")
+  local hdp = m:FindFirstChild("FaceHead") and "FaceHead" or "Head"
+  local capC = {SB, W}
+  local prev = CF(0, hs.Y * 0.38, 0.05)
+  local seg = {{hs.X * 1.08, hs.Y * 0.42, 0}, {hs.X * 0.82, hs.Y * 0.4, 28}, {hs.X * 0.56, hs.Y * 0.38, 38}, {hs.X * 0.34, hs.Y * 0.36, 40}}
+  local cf = prev
+  for k, sgm in ipairs(seg) do
+    cf = cf * ANG(0, 0, rad(sgm[3]))
+    local cp = part(m, "Nightcap", V3(sgm[2], sgm[1], sgm[1]), CF(), capC[(k % 2) + 1], M.Fabric, CYLT)
+    CA.weld(m, hdp, cp, cf * CF(0, sgm[2] / 2, 0) * ANG(0, 0, rad(90)))
+    cf = cf * CF(0, sgm[2] * 0.9, 0)
+  end
+  local pp = K.ball(m, "Pompom", hs.X * 0.3, V3(), W, M.Fabric); pp.Anchored = false; CA.weld(m, hdp, pp, cf)
   local cr = part(m, "Collar", V3(0.22, math.max(u.X, u.Z) * 0.66, math.max(u.X, u.Z) * 0.66), CF(), W, M.Fabric, CYLT); CA.weld(m, "UpperTorso", cr, CF(0, u.Y * 0.48, 0) * ANG(0, 0, rad(90)))
   local ct = part(m, "CollarTrim", V3(0.1, math.max(u.X, u.Z) * 0.7, math.max(u.X, u.Z) * 0.7), CF(), BL, M.Fabric, CYLT); CA.weld(m, "UpperTorso", ct, CF(0, u.Y * 0.58, 0) * ANG(0, 0, rad(90)))
   for k = 0, 3 do local bt = K.ball(m, "Button", 0.26, V3(), C(236, 196, 80), M.Foil); bt.Anchored = false; CA.weld(m, "UpperTorso", bt, CF(0, u.Y * (0.3 - k * 0.32), -u.Z * 0.5 - u.Z * 0.35 * (k >= 2 and 1.2 or 0.6))) end
