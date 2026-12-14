@@ -91,12 +91,12 @@ function Lion.build(scale)
 	end
 	att.Parent = m
 	CL.glow(lines, m, 0.75, 0.45, Lion.GOLD, Color3.fromRGB(176, 104, 28))
-	Lion.pose(m, {t = 0, draw = 1, charge = 0, lookUp = 0, cower = 0, roar = 0, fill = 0.35, glow = 1})
+	Lion.pose(m, {t = 0, draw = 1, charge = 0, lookUp = 0, cower = 0, roar = 0, fill = 0, glow = 1, rings = false})
 	return m
 end
 
 local rigs = setmetatable({}, {__mode = "k"})
-local KEYS = {"t", "draw", "charge", "lookUp", "cower", "roar", "fill", "glow", "heading"}
+local KEYS = {"t", "draw", "charge", "lookUp", "cower", "roar", "fill", "glow", "heading", "rings"}
 local function getRig(m)
 	local r = rigs[m]
 	if r then return r end
@@ -250,9 +250,16 @@ function Lion.pose(m, p)
 	end
 	put("SpineL", L.spine) put("SpineR", R.spine) put("BellyL", L.belly) put("BellyR", R.belly)
 	put("ChestL", L.chest) put("ChestR", R.chest) put("RumpL", L.rump) put("RumpR", R.rump)
-	put("Ring1", ring(body * CFrame.new(0, 1.2 * S, -3.6 * S), 2.5 * bs, 2.5 * bs, 14, S, 0.08, 1))
-	put("Ring2", ring(body * CFrame.new(0, 0.6 * S, 0.2 * S), 2.6 * bs, 2.4 * bs, 14, S, 0.08, 2))
-	put("Ring3", ring(body * CFrame.new(0, 1.2 * S, 4.2 * S), 2.5, 2.3, 14, S, 0.08, 3))
+	if st.rings then
+		put("Ring1", ring(body * CFrame.new(0, 1.2 * S, -3.6 * S), 2.5 * bs, 2.5 * bs, 14, S, 0.08, 1))
+		put("Ring2", ring(body * CFrame.new(0, 0.6 * S, 0.2 * S), 2.6 * bs, 2.4 * bs, 14, S, 0.08, 2))
+		put("Ring3", ring(body * CFrame.new(0, 1.2 * S, 4.2 * S), 2.5, 2.3, 14, S, 0.08, 3))
+	else
+		for _, nm in ipairs({"Ring1", "Ring2", "Ring3"}) do
+			lines[nm]:hide()
+			for _, ln in ipairs(r.bundles[nm]) do ln:hide() end
+		end
+	end
 	-- legs: hips on the body, feet on the ground (gallop by distance, never sliding while planted)
 	local legs = {
 		{V3(-1.9, -0.6, -4.0), 0.00, -1}, {V3(1.9, -0.6, -4.0), 0.12, -1},
@@ -301,45 +308,46 @@ function Lion.pose(m, p)
 	-- head: looks up in steps, drops when cowering
 	local headPitch = rad(72) * look - rad(28) * cow + rad(4) * sin(2 * pi * t / 2.6)
 	local headYaw = rad(18) * cow * sin(t * 1.3) * 0.4 + rad(22) * cow
-	local head = body * CFrame.new(0, 3.6 * S, -7.4 * S) * CFrame.Angles(headPitch, headYaw, 0) * CFrame.new(0, 0, -1.2 * S)
-	put("Face", ring(head * CFrame.new(0, 0, -1.4 * S), 2.0, 2.15, 16, S, 0.06, 7))
+	local HS = S * 1.3
+	local head = body * CFrame.new(0, 4.4 * S, -7.6 * S) * CFrame.Angles(headPitch, headYaw, 0) * CFrame.new(0, 0, -1.4 * S)
+	put("Face", ring(head * CFrame.new(0, 0, -1.4 * HS), 2.0, 2.15, 16, HS, 0.06, 7))
 	local earBack = rad(60) * cow
 	for k, sx in ipairs({-1, 1}) do
-		local ec = head * CFrame.new(sx * 1.5 * S, 2.1 * S, -1.2 * S) * CFrame.Angles(-earBack, 0, sx * rad(-20))
+		local ec = head * CFrame.new(sx * 1.5 * HS, 2.1 * HS, -1.2 * HS) * CFrame.Angles(-earBack, 0, sx * rad(-20))
 		local ep = {}
 		for j = 0, 6 do
 			local a = pi + j / 6 * 2.2 * pi
-			ep[j + 1] = ec * (V3(cos(a) * 0.65, 0.6 + sin(a) * 0.7, 0) * S)
+			ep[j + 1] = ec * (V3(cos(a) * 0.65, 0.6 + sin(a) * 0.7, 0) * HS)
 		end
 		put(k == 1 and "EarL" or "EarR", ep)
 	end
-	put("Nose", curve(head, {V3(-0.45, -0.2, -1.6), V3(0, -0.75, -1.75), V3(0.45, -0.2, -1.6), V3(-0.45, -0.2, -1.6)}, 4, S))
+	put("Nose", curve(head, {V3(-0.45, -0.2, -1.6), V3(0, -0.75, -1.75), V3(0.45, -0.2, -1.6), V3(-0.45, -0.2, -1.6)}, 4, HS))
 	local mo = 0.25 + 1.2 * roar - 0.1 * cow
-	put("Mouth", curve(head, {V3(-0.8, -0.8 - 0.1 * mo, -1.45), V3(-0.3, -1.1 - 0.5 * mo, -1.55), V3(0, -0.85, -1.62), V3(0.3, -1.1 - 0.5 * mo, -1.55), V3(0.8, -0.8 - 0.1 * mo, -1.45)}, 6, S))
+	put("Mouth", curve(head, {V3(-0.8, -0.8 - 0.1 * mo, -1.45), V3(-0.3, -1.1 - 0.5 * mo, -1.55), V3(0, -0.85, -1.62), V3(0.3, -1.1 - 0.5 * mo, -1.55), V3(0.8, -0.8 - 0.1 * mo, -1.45)}, 6, HS))
 	local browUp = 0.35 * look + 0.25 * cow
-	put("BrowL", curve(head, {V3(-1.35, 0.95 + browUp * 0.2, -1.5), V3(-0.85, 1.15 + browUp, -1.55), V3(-0.35, 0.95 + browUp * 1.2, -1.55)}, 3, S))
-	put("BrowR", curve(head, {V3(1.35, 0.95 + browUp * 0.2, -1.5), V3(0.85, 1.15 + browUp, -1.55), V3(0.35, 0.95 + browUp * 1.2, -1.55)}, 3, S))
+	put("BrowL", curve(head, {V3(-1.35, 0.95 + browUp * 0.2, -1.5), V3(-0.85, 1.15 + browUp, -1.55), V3(-0.35, 0.95 + browUp * 1.2, -1.55)}, 3, HS))
+	put("BrowR", curve(head, {V3(1.35, 0.95 + browUp * 0.2, -1.5), V3(0.85, 1.15 + browUp, -1.55), V3(0.35, 0.95 + browUp * 1.2, -1.55)}, 3, HS))
 	-- eyes (wide when looking up, squeezed when cowering)
 	local eo = clamp(1 + 0.4 * look - 0.65 * cow, 0.25, 1.4)
 	for k, sx in ipairs({-1, 1}) do
 		local e = r.eyes[k == 1 and "EyeL" or "EyeR"]
 		local g = r.eyes[k == 1 and "GlintL" or "GlintR"]
-		local es = 0.75 * S * eo
+		local es = 0.75 * HS * eo
 		e.Size = V3(es, es, es)
 		g.Size = V3(es * 0.4, es * 0.4, es * 0.4)
-		local ec = head * CFrame.new(sx * 0.75 * S, 0.35 * S, -1.6 * S)
+		local ec = head * CFrame.new(sx * 0.75 * HS, 0.35 * HS, -1.6 * HS)
 		local vis = draw > 0.55
 		e.Transparency = vis and 0 or 1
 		g.Transparency = vis and 0 or 1
 		P[#P + 1] = e
 		C[#C + 1] = ec
 		P[#P + 1] = g
-		C[#C + 1] = ec * CFrame.new(-0.12 * S, 0.14 * S, -0.3 * S)
+		C[#C + 1] = ec * CFrame.new(-0.12 * HS, 0.14 * HS, -0.3 * HS)
 	end
 	-- the scribble mane: a ball of gold strokes around the face (puffs on a roar, flattens when cowering)
-	local maneC = head * CFrame.new(0, 0.1 * S, 0.3 * S)
-	put("Mane", scribble(maneC, 3.3 * (1 - 0.12 * cow), 56, S, 1.7, t, 0.75, roar))
-	put("Mane2", scribble(maneC * CFrame.Angles(0.6, 0.9, 0), 2.9 * (1 - 0.12 * cow), 40, S, 4.1, t, 0.8, roar))
+	local maneC = head * CFrame.new(0, 0.1 * HS, 0.6 * HS)
+	put("Mane", scribble(maneC, 3.6 * (1 - 0.12 * cow), 56, HS, 1.7, t, 0.75, roar), 0.46)
+	put("Mane2", scribble(maneC * CFrame.Angles(0.6, 0.9, 0), 3.1 * (1 - 0.12 * cow), 40, HS, 4.1, t, 0.8, roar), 0.4)
 	-- tail: S-curve that sways, tucks under when cowering; scribble tuft at the end
 	local sway = sin(2 * pi * t / 1.9) * (1 - cow) + running * sin(2 * pi * ph * 2) * 0.6
 	local tailPts = {
@@ -351,20 +359,20 @@ function Lion.pose(m, p)
 	put("Tuft", scribble(CFrame.new(tp[#tp]) * (body - body.Position), 0.95, 18, S, 2.3, t, 1, 0))
 	r.anchors.TailTip.WorldPosition = tp[#tp]
 	-- fill
-	local fl = clamp(st.fill or 0.35, 0, 1) * seg01(draw, 0.85, 1)
+	local fl = clamp(st.fill or 0, 0, 1) * seg01(draw, 0.85, 1)
 	local torso, hd = r.fill.Torso, r.fill.Head
 	local ft = 1 - 0.22 * fl
 	torso.Transparency = fl > 0.01 and ft or 1
 	hd.Transparency = fl > 0.01 and ft or 1
 	torso.Size = V3(4.4 * bs, 4.6 * bs, 12.6) * S
-	hd.Size = V3(4.6, 4.6, 3.6) * S
+	hd.Size = V3(4.6, 4.6, 3.6) * HS
 	P[#P + 1] = torso
 	C[#C + 1] = body * CFrame.new(0, 0.8 * S, 0)
 	P[#P + 1] = hd
 	C[#C + 1] = head * CFrame.new(0, 0, -0.2 * S)
 	-- anchors
 	r.anchors.Head.WorldCFrame = head
-	r.anchors.Mouth.WorldCFrame = head * CFrame.new(0, -1 * S, -1.6 * S)
+	r.anchors.Mouth.WorldCFrame = head * CFrame.new(0, -1 * HS, -1.6 * HS)
 	r.anchors.Back.WorldCFrame = body * CFrame.new(0, 3.4 * S, 0)
 	P[#P + 1] = r.anchors
 	C[#C + 1] = body
